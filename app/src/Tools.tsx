@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { findQuestion, getLesson, getTerm, glossary, lessonSummary, units, type Lesson } from './content'
 import { dueQuestionIds, nextReviewDate, reviewAnswer, setNote, useProgress } from './progress'
 import { Blocks, Inline } from './Text'
+import { ReviewTable } from './TruthTable'
 import { BackBar, Sheet, go, openTerm, useOpenTerm } from './ui'
 
 const formatDate = (iso: string) => {
@@ -324,6 +325,17 @@ export function ReviewPage() {
             </div>
           </details>
         )}
+        {q.type === 'truthTable' ? (
+          <ReviewTable
+            key={qid}
+            q={q}
+            onAnswer={(ok) => {
+              setPicked((x) => ({ ...x, [qid]: ok ? q.answerId : 'x' }))
+              if (ok) setRight((r) => r + 1)
+              reviewAnswer(qid, ok)
+            }}
+          />
+        ) : (
         <fieldset className="card question">
           <legend className="sr-only">שאלת חזרה</legend>
           <div className="prose q-prompt">
@@ -377,6 +389,7 @@ export function ReviewPage() {
             </div>
           )}
         </fieldset>
+        )}
       </main>
       <footer className="step-nav">
         <button className="btn" onClick={() => go('')}>

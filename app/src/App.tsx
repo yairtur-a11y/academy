@@ -270,6 +270,7 @@ function Syllabus() {
                 {doneInUnit}/{u.lessonIds.length}
               </span>
             </div>
+            {u.note && <p className="unit-note">{u.note}</p>}
             <ol className="lesson-list">
               {u.lessonIds.filter(show).map((id) => {
                 const l = getLesson(id)!

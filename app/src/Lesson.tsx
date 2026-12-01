@@ -8,6 +8,7 @@ import {
   lessonSteps,
   nextLessonId,
   getLesson,
+  isAnswered,
   screenStep,
   type Lesson,
   type Question,
@@ -27,6 +28,7 @@ import {
   useProgress,
 } from './progress'
 import { Blocks, Inline, markTerms } from './Text'
+import { PracticeTable, QuizTable } from './TruthTable'
 import { HomeButton, IconButton, LevelBadge, SettingsButton, SyllabusButton, go } from './ui'
 
 export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'done' }) {
@@ -265,7 +267,11 @@ function ScreenBody({
           {lesson.mode === 'check' ? (
             <QuizQuestion key={q.id} q={q} n={n} total={total} />
           ) : (
-            <PracticeQuestion key={q.id} q={q} n={n} total={total} />
+            q.type === 'truthTable' ? (
+              <PracticeTable key={q.id} q={q} />
+            ) : (
+              <PracticeQuestion key={q.id} q={q} n={n} total={total} />
+            )
           )}
         </section>
       )
@@ -325,7 +331,7 @@ function QuestionProgress({ lesson, current }: { lesson: Lesson; current: number
       <ol className="dots" aria-hidden="true">
         {lesson.questions.map((q, i) => {
           let cls = ''
-          if (lesson.mode === 'check') cls = p.choices[q.id] ? 'filled' : ''
+          if (lesson.mode === 'check') cls = isAnswered(q, p.choices[q.id]) ? 'filled' : ''
           else {
             const s = practiceState(p.tries[q.id] ?? [], q.answerId)
             cls = s.solved ? 'right' : s.failed ? 'wrong' : ''
@@ -431,6 +437,13 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
 
 /** Quiz: choose freely; feedback is revealed only after the whole quiz is submitted. */
 function QuizQuestion({ q, n, total }: { q: Question; n: number; total: number }) {
+  if (q.type === 'truthTable')
+    return (
+      <div className="card question tt-question">
+        <QuizTable q={q} />
+        <p className="meta">המשוב יוצג אחרי הגשת המבדק.</p>
+      </div>
+    )
   return <QuestionCard q={q} n={n} total={total} mode="quiz" />
 }
 
@@ -438,7 +451,7 @@ function QuizSubmit({ lesson, screens, goTo }: { lesson: Lesson; screens: Screen
   const p = useProgress()
   const submitted = !!p.submitted[lesson.id]
   const total = lesson.questions.length
-  const answered = lesson.questions.filter((q) => p.choices[q.id]).length
+  const answered = lesson.questions.filter((q) => isAnswered(q, p.choices[q.id])).length
   const score = lesson.questions.filter((q) => p.choices[q.id] === q.answerId).length
   const result = p.quiz[lesson.id]
   const screenOf = (i: number) => screens.findIndex((s) => s.kind === 'practice' && s.q === i)
@@ -451,12 +464,16 @@ function QuizSubmit({ lesson, screens, goTo }: { lesson: Lesson; screens: Screen
         <ol className="answer-list">
           {lesson.questions.map((q, i) => {
             const c = p.choices[q.id]
-            const label = q.options.find((o) => o.id === c)?.label
+            const done = isAnswered(q, c)
+            const label =
+              q.type === 'truthTable' ? 'הטבלה מולאה' : `תשובה ${q.options.find((o) => o.id === c)?.label ?? ''}`
             return (
               <li key={q.id}>
                 <button className="answer-row" onClick={() => goTo(screenOf(i))}>
                   <span>שאלה {i + 1}</span>
-                  <span className={c ? 'meta' : 'missing'}>{c ? `תשובה ${label}` : 'לא נענתה'}</span>
+                  <span className={done ? 'meta' : 'missing'}>
+                    {done ? label : q.type === 'truthTable' && c ? 'הטבלה לא מולאה עד הסוף' : 'לא נענתה'}
+                  </span>
                 </button>
               </li>
             )
@@ -501,7 +518,14 @@ function QuizSubmit({ lesson, screens, goTo }: { lesson: Lesson; screens: Screen
         </div>
       )}
       {lesson.questions.map((q, i) => (
-        <QuestionCard key={q.id} q={q} n={i + 1} total={total} mode="reveal" />
+        q.type === 'truthTable' ? (
+          <div key={q.id} className="card question tt-question">
+            <p className="q-num">שאלה {i + 1}</p>
+            <QuizTable q={q} reveal />
+          </div>
+        ) : (
+          <QuestionCard key={q.id} q={q} n={i + 1} total={total} mode="reveal" />
+        )
       ))}
       <button
         className="btn block"

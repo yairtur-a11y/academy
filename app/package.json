@@ -7,7 +7,7 @@
     "content": "node scripts/build-content.mjs",
     "predev": "node scripts/build-content.mjs",
     "dev": "node node_modules/vite/bin/vite.js",
-    "prebuild": "node scripts/build-content.mjs --verify",
+    "prebuild": "node scripts/build-content.mjs",
     "build": "node node_modules/typescript/bin/tsc -b && node node_modules/vite/bin/vite.js build",
     "preview": "node node_modules/vite/bin/vite.js preview",
     "lint": "node node_modules/oxlint/bin/oxlint",

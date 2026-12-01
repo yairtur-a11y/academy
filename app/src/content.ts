@@ -10,14 +10,26 @@ export type Block =
 
 export type Option = { id: string; label: string; text: string }
 
+export type TableCell = { text: string; blank: boolean; v?: 'T' | 'F' }
+
 export type Question = {
   id: string
+  /** 'choice': pick one option. 'truthTable': fill the blank cells with true/false. */
+  type: 'choice' | 'truthTable'
   prompt: Block[]
   options: Option[]
+  /** For a choice question the option id; for a truth table the blank cells' values in order, e.g. "TFTT". */
   answerId: string
   feedback: Record<string, string>
   principle: string
+  table?: { head: string[]; rows: TableCell[][] }
+  /** Text shown after the table. */
+  after?: Block[]
 }
+
+/** True once a quiz answer is complete: an option, or a truth table with no empty cells. */
+export const isAnswered = (q: Question, choice: string | undefined) =>
+  !!choice && (q.type !== 'truthTable' || !choice.includes('-'))
 
 export type Lesson = {
   id: string
@@ -48,6 +60,8 @@ export type Unit = {
   number: number
   title: string
   finalTask: string
+  /** Optional note shown under the unit in the syllabus. */
+  note: string
   lessonIds: string[]
 }
 

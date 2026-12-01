@@ -547,6 +547,29 @@ bdi { unicode-bidi: isolate; }
 .preview p:last-child { margin-block-end: 0; }
 .btn.danger { color: var(--wrong); border-color: var(--wrong); background: transparent; }
 
+/* ---------- interactive truth tables ---------- */
+
+.truth-table { text-align: center; }
+.truth-table th, .truth-table td { text-align: center; padding: 6px 4px; white-space: nowrap; vertical-align: middle; }
+.truth-table thead th { font-size: 0.85rem; }
+.tt-given { font-weight: 600; color: var(--ink-2); }
+.tt-cell {
+  inline-size: 44px; block-size: 40px; border-radius: 10px; cursor: pointer;
+  border: 1.5px dashed var(--line); background: var(--bg);
+  font-weight: 800; font-size: 1rem; line-height: 1; padding: 0;
+}
+.tt-cell:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tt-cell.is-empty { color: var(--ink-2); }
+.tt-cell.is-t, .tt-cell.is-f { border-style: solid; background: var(--surface); }
+.tt-cell.is-t { color: var(--accent); }
+.tt-cell.right { border-color: var(--right); background: var(--right-soft); color: var(--right); }
+.tt-cell.wrong { border-color: var(--wrong); background: var(--wrong-soft); color: var(--wrong); }
+.tt-cell.reveal { border: 2.5px solid var(--wrong); background: var(--surface); color: var(--ink); }
+.tt-cell:disabled { cursor: default; opacity: 1; }
+.tt-question .btn.primary { margin-block-start: 12px; }
+.tt-legend { margin-block: 4px 8px; }
+.unit-note { font-size: 0.85rem; color: var(--accent); margin: 2px 4px 6px; }
+
 .backup { margin-block-start: 24px; }
 .backup-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .backup-actions .btn { flex: 1; }

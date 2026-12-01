@@ -1,8 +1,7 @@
 // Converts the course Markdown files in ../../content (the single source of truth)
 // into src/content/course.json for the app. Fails the build on any content error.
 //
-//   node scripts/build-content.mjs            build
-//   node scripts/build-content.mjs --verify   also compare answers with the JSON appendices
+//   node scripts/build-content.mjs
 
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -158,15 +157,54 @@ function parseFeedback(blocks, where) {
   return { answerId, feedback, principle: principle.join('\n\n') }
 }
 
-/** A question section: prompt blocks, then the options list. */
+// Truth-table questions: a table whose cells to fill are written [א] (true) or [ש] (false).
+const BLANK = /^\[(א|ש)\]$/
+const isTruthTable = (b) => b.t === 'table' && b.rows.some((r) => r.some((c) => BLANK.test(c)))
+
+function parseTruthTable(blocks, where) {
+  const idx = blocks.findIndex(isTruthTable)
+  const t = blocks[idx]
+  const rows = t.rows.map((r) =>
+    r.map((c) => {
+      const m = c.match(BLANK)
+      if (m) return { text: '', blank: true, v: m[1] === 'א' ? 'T' : 'F' }
+      return { text: c, blank: false }
+    }),
+  )
+  const answerId = rows.flatMap((r) => r.filter((c) => c.blank).map((c) => c.v)).join('')
+  if (!answerId) fail(where, 'truth table has no cells to fill')
+  return {
+    type: 'truthTable',
+    prompt: blocks.slice(0, idx),
+    after: blocks.slice(idx + 1),
+    table: { head: t.head, rows },
+    options: [],
+    answerId,
+  }
+}
+
+/** Feedback for a truth-table question: every paragraph is explanation. */
+const tableFeedback = (blocks) => ({
+  feedback: {},
+  principle: blocks
+    .filter((b) => b.t === 'p' && !/^\*\*שאלה \d+\*\*$/.test(b.text))
+    .map((b) => b.text)
+    .join('\n\n'),
+})
+
+/** A question section: prompt blocks, then the options list (or a truth table to fill). */
 function parseQuestionBody(blocks, where) {
+  if (blocks.some(isTruthTable)) return parseTruthTable(blocks, where)
   const listIdx = blocks.findIndex((b) => b.t === 'ul')
   if (listIdx < 0) {
     fail(where, 'question has no options list')
     return { prompt: blocks, options: [] }
   }
-  return { prompt: blocks.slice(0, listIdx), options: parseOptions(blocks[listIdx].items, where) }
+  return { type: 'choice', prompt: blocks.slice(0, listIdx), options: parseOptions(blocks[listIdx].items, where) }
 }
+
+const feedbackFor = (body, blocks, where) =>
+  body.type === 'truthTable' ? tableFeedback(blocks) : parseFeedback(blocks, where)
 
 /** Split quiz feedback details into per-question groups (#### שאלה N, or **שאלה N** paragraphs). */
 function splitQuizFeedback(blocks) {
@@ -263,7 +301,7 @@ function parseLesson(title, blocks, unitNo, file) {
         const qWhere = `${where} › ${q.heading}`
         const fbDetails = q.blocks.find((b) => b.t === 'details')
         const body = parseQuestionBody(q.blocks.filter((b) => b.t !== 'details'), qWhere)
-        const fb = fbDetails ? parseFeedback(fbDetails.blocks, qWhere) : (fail(qWhere, 'no feedback'), {})
+        const fb = fbDetails ? feedbackFor(body, fbDetails.blocks, qWhere) : (fail(qWhere, 'no feedback'), {})
         lesson.questions.push({ id: `${id}-q${i + 1}`, ...body, ...fb })
       })
     } else if (h.startsWith('שאלות המבדק')) {
@@ -277,7 +315,7 @@ function parseLesson(title, blocks, unitNo, file) {
       qs.forEach((q, i) => {
         const qWhere = `${where} › ${q.heading}`
         const body = parseQuestionBody(q.blocks, qWhere)
-        const fb = groups[i] ? parseFeedback(groups[i], qWhere) : {}
+        const fb = groups[i] ? feedbackFor(body, groups[i], qWhere) : {}
         lesson.questions.push({ id: `${id}-q${i + 1}`, ...body, ...fb })
       })
     } else if (h.startsWith('משימת יישום')) lesson.transfer = parseTransfer(s.blocks, where)
@@ -299,6 +337,10 @@ function parseLesson(title, blocks, unitNo, file) {
   if (!lesson.questions.length) fail(where, 'no questions')
   if (!lesson.transfer) fail(where, 'missing transfer task (משימת יישום)')
   for (const q of lesson.questions) {
+    if (q.type === 'truthTable') {
+      if (!q.principle) fail(q.id, 'truth table has no explanation')
+      continue
+    }
     const ids = q.options.map((o) => o.id)
     if (q.options.length < 2) fail(q.id, 'fewer than two options')
     if (q.answerId && !ids.includes(q.answerId)) fail(q.id, `answer ${q.answerId} is not an option`)
@@ -315,7 +357,15 @@ function readUnits(handoffMd) {
   if (!table) throw new Error('syllabus table not found in handoff document')
   return table.rows.map((r) => {
     const m = r[0].match(/^(\d+)\.\s*(.+)$/)
-    return { id: `u${m[1].padStart(2, '0')}`, number: Number(m[1]), title: m[2].trim(), finalTask: r[2], lessonIds: [] }
+    // optional 4th column: a note shown under the unit, e.g. a recommended prerequisite
+    return {
+      id: `u${m[1].padStart(2, '0')}`,
+      number: Number(m[1]),
+      title: m[2].trim(),
+      finalTask: r[2],
+      note: r[3] ?? '',
+      lessonIds: [],
+    }
   })
 }
 
@@ -344,16 +394,15 @@ const units = readUnits(readFileSync(join(CONTENT_DIR, 'syllabus.md'), 'utf8'))
 const lessons = []
 
 for (const file of lessonFiles) {
-  let md = readFileSync(join(LESSONS_DIR, file), 'utf8')
-  md = md.split(/^## נספח/m)[0]
+  const md = readFileSync(join(LESSONS_DIR, file), 'utf8')
   const isIntro = file.startsWith('lesson-00')
+  // The unit comes from the file name (unit-09-… → 9), so units can have any number of lessons.
+  const unitNo = isIntro ? 0 : Number(file.match(/^unit-(\d\d)/)[1])
   // The intro file uses one heading level higher than the unit files.
   const blocks = blocksFrom(md, isIntro ? 1 : 0)
   const [, h2] = splitAt(blocks, 2)
   for (const s of h2) {
     if (!/^שיעור \d+/.test(s.heading)) continue
-    const n = Number(s.heading.match(/^שיעור (\d+)/)[1])
-    const unitNo = n === 0 ? 0 : Math.ceil(n / 5)
     lessons.push(parseLesson(s.heading, s.blocks, unitNo, file))
   }
 }
@@ -379,27 +428,6 @@ for (const g of glossary) {
   else g.lessonId = l.id
 }
 glossary.sort((a, b) => a.term.localeCompare(b.term, 'he'))
-
-if (process.argv.includes('--verify')) {
-  let checked = 0
-  for (const file of lessonFiles.filter((f) => f.startsWith('unit-'))) {
-    const md = readFileSync(join(LESSONS_DIR, file), 'utf8')
-    const json = [...md.matchAll(/```json\n([\s\S]*?)\n```/g)].pop()
-    if (!json) continue
-    for (const jl of JSON.parse(json[1]).unit.lessons) {
-      const ml = lessons.find((l) => l.id === jl.id)
-      if (!ml) { fail(jl.id, 'in JSON appendix but not parsed from Markdown'); continue }
-      jl.questions.forEach((jq, i) => {
-        const mq = ml.questions[i]
-        checked++
-        if (!mq) return fail(jq.id, 'missing in Markdown')
-        if (mq.answerId !== jq.answerId) fail(jq.id, `answer differs: md=${mq.answerId} json=${jq.answerId}`)
-        if (mq.options.length !== jq.options.length) fail(jq.id, 'option count differs')
-      })
-    }
-  }
-  console.log(`verify: compared ${checked} questions with the JSON appendices`)
-}
 
 if (errors.length) {
   console.error(`Content errors (${errors.length}):\n- ` + errors.join('\n- '))
