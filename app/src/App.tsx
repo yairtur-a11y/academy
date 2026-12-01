@@ -188,7 +188,8 @@ function Home() {
           {due > 0 && <span className="badge" aria-hidden="true">{due}</span>}
         </a>
         <a href="#/glossary" className="tool-tile">
-          <span className="tool-icon" aria-hidden="true">א–ת</span>
+          {/* no icon here; the empty slot keeps the text aligned with the other tiles */}
+          <span className="tool-icon" aria-hidden="true">&nbsp;</span>
           <span className="tool-name">מילון</span>
           <span className="meta">מונחי הקורס</span>
         </a>
