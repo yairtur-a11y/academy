@@ -19,6 +19,7 @@ import {
   newQuizAttempt,
   practiceState,
   setActive,
+  setCompleted,
   setWriting,
   submitQuiz,
   toggleCriterion,
@@ -26,7 +27,7 @@ import {
   useProgress,
 } from './progress'
 import { Blocks, Inline, markTerms } from './Text'
-import { TextSizeButton, go } from './ui'
+import { HomeButton, IconButton, LevelBadge, SettingsButton, SyllabusButton, go } from './ui'
 
 export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'done' }) {
   const p = useProgress()
@@ -36,6 +37,8 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
   const [noteOpen, setNoteOpen] = useState(false)
   const closeNote = useCallback(() => setNoteOpen(false), [])
   const hasNote = !!p.notes[lesson.id]?.trim()
+  const unit = getUnit(lesson.unitId)
+  const completed = p.completed.includes(lesson.id)
 
   useEffect(() => {
     if (step !== 'done') setActive(lesson.id, step)
@@ -65,23 +68,23 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
   return (
     <div className="lesson-shell">
       <header className="topbar lesson-top">
-        <button className="link back" onClick={() => go('syllabus')} aria-label="יציאה לסילבוס">
-          <span aria-hidden="true">→</span> סילבוס
-        </button>
-        <p className="top-title">
-          שיעור {lesson.number}
-          {lesson.mode === 'check' ? ' · מבדק' : ''}
-        </p>
         <div className="top-actions">
-          <button
-            className={`icon-btn${hasNote ? ' has-note' : ''}`}
-            onClick={() => setNoteOpen(true)}
-            aria-label={hasNote ? 'ההערה שלך לשיעור' : 'הוספת הערה לשיעור'}
-            title="הערה"
-          >
-            <span aria-hidden="true">✎</span>
-          </button>
-          <TextSizeButton />
+          <HomeButton />
+          <SyllabusButton />
+        </div>
+        <div className="top-title" title={lesson.title}>
+          <span className="top-kicker">
+            שיעור {lesson.number}
+            {unit?.number ? ` · יחידה ${unit.number}` : ''}
+            {lesson.mode === 'check' ? ' · מבדק' : ''}
+          </span>
+          <span className="top-name">{lesson.title}</span>
+        </div>
+        <div className="top-actions">
+          <IconButton label={hasNote ? 'ההערה שלך לשיעור' : 'הוספת הערה לשיעור'} onClick={() => setNoteOpen(true)} active={hasNote}>
+            ✎
+          </IconButton>
+          <SettingsButton />
         </div>
       </header>
       <NoteSheet lesson={lesson} open={noteOpen} onClose={closeNote} />
@@ -118,9 +121,22 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
             {step === 0 && (
               <header className="lesson-head">
                 <h1>{lesson.title}</h1>
-                <p className="meta">
-                  כ־{lesson.minutes} דקות · {getUnit(lesson.unitId)?.number ? `יחידה ${getUnit(lesson.unitId)!.number}` : 'מבוא'}
+                <p className="meta row-meta">
+                  <span>כ־{lesson.minutes} דקות</span>
+                  <span>{unit?.number ? `יחידה ${unit.number}: ${unit.title}` : 'מבוא'}</span>
+                  <LevelBadge level={lesson.level} />
                 </p>
+                <button
+                  className={`done-toggle${completed ? ' on' : ''}`}
+                  role="checkbox"
+                  aria-checked={completed}
+                  onClick={() => setCompleted(lesson.id, !completed)}
+                >
+                  <span className="box" aria-hidden="true">
+                    {completed ? '✓' : ''}
+                  </span>
+                  {completed ? 'השיעור מסומן כנלמד' : 'סמן את השיעור כנלמד'}
+                </button>
                 <p className="objective">
                   <strong>מטרת השיעור</strong> · <Inline text={lesson.objective} />
                 </p>
@@ -263,10 +279,12 @@ function ScreenBody({
 
 /** The reading step. Glossary terms link on first appearance; enrichment cards come last. */
 function Explain({ lesson }: { lesson: Lesson }) {
+  const { termLinks } = useProgress()
   const sections = useMemo(() => {
+    if (termLinks === false) return lesson.explain
     const seen = new Set<string>()
     return lesson.explain.map((s) => ({ ...s, blocks: markTerms(s.blocks, seen) }))
-  }, [lesson])
+  }, [lesson, termLinks])
   return (
     <section className="prose reading" aria-label="הסבר">
       {sections.map((s, i) => (
@@ -665,6 +683,15 @@ function Done({ lesson }: { lesson: Lesson }) {
         <button className="btn block" onClick={() => go('syllabus')}>
           לסילבוס
         </button>
+        {p.completed.includes(lesson.id) ? (
+          <button className="link center" onClick={() => setCompleted(lesson.id, false)}>
+            ביטול הסימון ״נלמד״
+          </button>
+        ) : (
+          <button className="link center" onClick={() => setCompleted(lesson.id, true)}>
+            סמן שוב כנלמד
+          </button>
+        )}
       </div>
     </section>
   )

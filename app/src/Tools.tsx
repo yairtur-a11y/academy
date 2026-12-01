@@ -230,6 +230,7 @@ export function NotesPage() {
 
 // ---------- spaced review ----------
 
+/** Fallback when the setting is missing (older saved progress). */
 const SESSION_SIZE = 10
 
 export function ReviewPage() {
@@ -238,7 +239,7 @@ export function ReviewPage() {
   const [queue] = useState(() =>
     dueQuestionIds(p)
       .filter((id) => findQuestion(id))
-      .slice(0, SESSION_SIZE),
+      .slice(0, p.reviewSize ?? SESSION_SIZE),
   )
   const [i, setI] = useState(0)
   const [picked, setPicked] = useState<Record<string, string>>({})

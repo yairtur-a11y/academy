@@ -25,6 +25,8 @@ export type Lesson = {
   number: number
   title: string
   minutes: number
+  /** 1 = בסיסי, 2 = בינוני, 3 = מאתגר */
+  level: 1 | 2 | 3
   objective: string
   mode: 'practice' | 'check'
   opening: Block[]
@@ -56,7 +58,9 @@ export const lessons = course.lessons
 export const units = course.units
 export const glossary = course.glossary
 
-export const getTerm = (term: string) => glossary.find((g) => g.term === term)
+export const LEVEL_LABEL = { 1: 'בסיסי', 2: 'בינוני', 3: 'מאתגר' } as const
+
+export const getTerm =(term: string) => glossary.find((g) => g.term === term)
 
 /** Key points: the written summary when there is one, otherwise the principles from the questions. */
 export function lessonSummary(l: Lesson): string[] {

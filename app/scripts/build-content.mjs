@@ -1,4 +1,4 @@
-// Converts the course Markdown files (the single source of truth, one folder up)
+// Converts the course Markdown files in ../../content (the single source of truth)
 // into src/content/course.json for the app. Fails the build on any content error.
 //
 //   node scripts/build-content.mjs            build
@@ -12,7 +12,10 @@ import { gfmTable } from 'micromark-extension-gfm-table'
 import { gfmTableFromMarkdown } from 'mdast-util-gfm-table'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const CONTENT_DIR = resolve(here, '..', '..')
+// content/syllabus.md (unit titles), content/glossary.md, content/lessons/*.md
+const CONTENT_DIR = resolve(here, '..', '..', 'content')
+const LESSONS_DIR = join(CONTENT_DIR, 'lessons')
+const LEVELS = ['בסיסי', 'בינוני', 'מאתגר']
 const OUT = resolve(here, '..', 'src', 'content', 'course.json')
 const errors = []
 const fail = (where, msg) => errors.push(`${where}: ${msg}`)
@@ -205,6 +208,8 @@ function parseLesson(title, blocks, unitNo, file) {
     number,
     title: m[2].trim(),
     minutes: null,
+    /** 1 = בסיסי, 2 = בינוני, 3 = מאתגר */
+    level: null,
     objective: '',
     mode: 'practice',
     opening: [],
@@ -226,6 +231,12 @@ function parseLesson(title, blocks, unitNo, file) {
     const t = stripBold(b.text)
     const dur = t.match(/^משך משוער\s*·\s*(\d+)/)
     if (dur) lesson.minutes = Number(dur[1])
+    const lvl = t.match(/^רמת קושי\s*·\s*(\S+)/)
+    if (lvl) {
+      const i = LEVELS.indexOf(lvl[1])
+      if (i < 0) fail(where, `unknown difficulty "${lvl[1]}" (use ${LEVELS.join(' / ')})`)
+      else lesson.level = i + 1
+    }
     const obj = t.match(/^מטרת השיעור\s*·\s*([\s\S]+)$/)
     if (obj) lesson.objective = obj[1].trim()
   }
@@ -280,6 +291,7 @@ function parseLesson(title, blocks, unitNo, file) {
 
   // validation
   if (!lesson.minutes) fail(where, 'missing duration (משך משוער)')
+  if (!lesson.level) fail(where, 'missing difficulty (רמת קושי)')
   if (!lesson.objective) fail(where, 'missing objective (מטרת השיעור)')
   if (!lesson.opening.length && !lesson.explain.length) fail(where, 'missing opening (פתיחה)')
   if (lesson.mode === 'practice' && !lesson.explain.length) fail(where, 'missing explanation sections')
@@ -325,14 +337,14 @@ function readGlossary(md) {
 
 // ---------- Main ----------
 
-const files = readdirSync(CONTENT_DIR)
-const handoffFile = files.find((f) => f.startsWith('logic-course-handoff'))
-const lessonFiles = files.filter((f) => /^(lesson-00|unit-\d\d)-.*\.md$/.test(f)).sort()
-const units = readUnits(readFileSync(join(CONTENT_DIR, handoffFile), 'utf8'))
+const lessonFiles = readdirSync(LESSONS_DIR)
+  .filter((f) => /^(lesson-00|unit-\d\d)-.*\.md$/.test(f))
+  .sort()
+const units = readUnits(readFileSync(join(CONTENT_DIR, 'syllabus.md'), 'utf8'))
 const lessons = []
 
 for (const file of lessonFiles) {
-  let md = readFileSync(join(CONTENT_DIR, file), 'utf8')
+  let md = readFileSync(join(LESSONS_DIR, file), 'utf8')
   md = md.split(/^## נספח/m)[0]
   const isIntro = file.startsWith('lesson-00')
   // The intro file uses one heading level higher than the unit files.
@@ -357,7 +369,7 @@ for (const l of lessons) {
 }
 for (const u of units) if (!u.lessonIds.length) fail(u.id, 'unit has no lessons')
 
-const glossary = files.includes('glossary.md') ? readGlossary(readFileSync(join(CONTENT_DIR, 'glossary.md'), 'utf8')) : []
+const glossary = readGlossary(readFileSync(join(CONTENT_DIR, 'glossary.md'), 'utf8'))
 const terms = new Set()
 for (const g of glossary) {
   if (terms.has(g.term)) fail('glossary.md', `duplicate term "${g.term}"`)
@@ -371,7 +383,7 @@ glossary.sort((a, b) => a.term.localeCompare(b.term, 'he'))
 if (process.argv.includes('--verify')) {
   let checked = 0
   for (const file of lessonFiles.filter((f) => f.startsWith('unit-'))) {
-    const md = readFileSync(join(CONTENT_DIR, file), 'utf8')
+    const md = readFileSync(join(LESSONS_DIR, file), 'utf8')
     const json = [...md.matchAll(/```json\n([\s\S]*?)\n```/g)].pop()
     if (!json) continue
     for (const jl of JSON.parse(json[1]).unit.lessons) {

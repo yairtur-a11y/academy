@@ -1,20 +1,14 @@
 import { useEffect, useState } from 'react'
-import { getLesson, lessons, units, lessonScreens } from './content'
 import { useRegisterSW } from 'virtual:pwa-register/react'
-import {
-  dismissStorageProblem,
-  exportProgress,
-  getStorageProblem,
-  importProgress,
-  useProgress,
-  type Progress,
-} from './progress'
+import { getLesson, lessons, units, lessonScreens } from './content'
+import { dismissStorageProblem, dueQuestionIds, getStorageProblem, setCompleted, useProgress, type Progress } from './progress'
 import { LessonView } from './Lesson'
+import { SettingsPage } from './Settings'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
-import { dueQuestionIds } from './progress'
-import { TextSizeButton, go } from './ui'
+import { HomeButton, LevelBadge, SettingsButton, go } from './ui'
 
-// Hash routes: #/  ·  #/syllabus  ·  #/lesson/<id>/<step>  ·  #/lesson/<id>/done
+// Hash routes: #/ · #/syllabus · #/settings · #/glossary · #/summaries · #/notes · #/review
+//              #/lesson/<id>/<step> · #/lesson/<id>/done
 function useRoute() {
   const [hash, setHash] = useState(() => location.hash)
   useEffect(() => {
@@ -26,7 +20,8 @@ function useRoute() {
 }
 
 function continueTarget(p: Progress): string {
-  if (p.active && getLesson(p.active.lessonId)) return `lesson/${p.active.lessonId}/${p.active.step}`
+  if (p.active && getLesson(p.active.lessonId) && !p.completed.includes(p.active.lessonId))
+    return `lesson/${p.active.lessonId}/${p.active.step}`
   const next = lessons.find((l) => !p.completed.includes(l.id))
   return next ? `lesson/${next.id}/0` : 'syllabus'
 }
@@ -36,9 +31,15 @@ export default function App() {
   const p = useProgress()
   const problem = getStorageProblem()
 
+  // Display settings live on <html> as data attributes; the CSS reads them.
   useEffect(() => {
-    document.documentElement.dataset.size = String(p.textSize)
-  }, [p.textSize])
+    const d = document.documentElement.dataset
+    d.size = String(p.textSize)
+    d.font = p.font
+    d.spacing = p.spacing
+    if (p.theme === 'system') delete d.theme
+    else d.theme = p.theme
+  }, [p.textSize, p.font, p.spacing, p.theme])
 
   let view
   if (route[0] === 'lesson' && route[1] && getLesson(route[1])) {
@@ -47,6 +48,7 @@ export default function App() {
     const step = route[2] === 'done' ? 'done' : Math.min(Math.max(Number(route[2]) || 0, 0), screens.length - 1)
     view = <LessonView key={lesson.id} lesson={lesson} step={step} />
   } else if (route[0] === 'syllabus') view = <Syllabus />
+  else if (route[0] === 'settings') view = <SettingsPage />
   else if (route[0] === 'glossary') view = <GlossaryPage />
   else if (route[0] === 'summaries') view = <SummariesPage />
   else if (route[0] === 'notes') view = <NotesPage />
@@ -118,45 +120,6 @@ function UpdatePrompt() {
   )
 }
 
-function Backup() {
-  const [msg, setMsg] = useState<string | null>(null)
-  return (
-    <details className="disclosure backup">
-      <summary>גיבוי ההתקדמות</summary>
-      <div className="disclosure-body">
-        <p className="meta">
-          ההתקדמות והטקסטים שכתבת נשמרים רק במכשיר הזה. מדי פעם כדאי לשמור עותק, למשל ב״קבצים״ או ב־iCloud.
-        </p>
-        <div className="backup-actions">
-          <button className="btn" onClick={() => exportProgress()}>
-            שמירת גיבוי
-          </button>
-          <label className="btn">
-            שחזור מגיבוי
-            <input
-              type="file"
-              accept="application/json,.json"
-              className="sr-only"
-              onChange={async (e) => {
-                const f = e.target.files?.[0]
-                e.target.value = ''
-                if (!f) return
-                if (!confirm('השחזור יחליף את ההתקדמות הנוכחית במכשיר. להמשיך?')) return
-                setMsg((await importProgress(f)) ?? 'ההתקדמות שוחזרה.')
-              }}
-            />
-          </label>
-        </div>
-        {msg && (
-          <p className="meta" role="status">
-            {msg}
-          </p>
-        )}
-      </div>
-    </details>
-  )
-}
-
 function Home() {
   const p = useProgress()
   const done = p.completed.length
@@ -170,10 +133,13 @@ function Home() {
   return (
     <main className="page home">
       <header className="home-head">
-        <p className="eyebrow">קורס מבוא</p>
-        <h1>לוגיקה ובניית טיעון</h1>
-        <p className="lede">היסקים, ראיות ובניית טיעון. שיעור קצר בכל פעם.</p>
+        <div>
+          <p className="eyebrow">קורס מבוא</p>
+          <h1>לוגיקה ובניית טיעון</h1>
+        </div>
+        <SettingsButton />
       </header>
+      <p className="lede">היסקים, ראיות ובניית טיעון. שיעור קצר בכל פעם.</p>
 
       <section className="card continue" aria-labelledby="cont-h">
         {targetLesson ? (
@@ -184,7 +150,11 @@ function Home() {
             <h2>
               <span className="lesson-num">שיעור {targetLesson.number}</span> {targetLesson.title}
             </h2>
-            <p className="meta">כ־{targetLesson.minutes} דקות{targetLesson.mode === 'check' ? ' · מבדק' : ''}</p>
+            <p className="meta row-meta">
+              <span>כ־{targetLesson.minutes} דקות</span>
+              {targetLesson.mode === 'check' && <span>מבדק</span>}
+              <LevelBadge level={targetLesson.level} />
+            </p>
             <button className="btn primary block" onClick={() => go(target)}>
               {inProgress ? 'המשך' : 'התחל'}
             </button>
@@ -206,12 +176,9 @@ function Home() {
         </p>
       </section>
 
-      <nav className="home-actions">
-        <button className="btn block" onClick={() => go('syllabus')}>
-          לסילבוס המלא
-        </button>
-        <TextSizeButton />
-      </nav>
+      <button className="btn block" onClick={() => go('syllabus')}>
+        לסילבוס המלא
+      </button>
 
       <nav className="tools" aria-label="כלי למידה">
         <a href="#/review" className="tool-tile">
@@ -236,24 +203,61 @@ function Home() {
           <span className="meta">{notes ? `${notes} הערות` : 'ההערות שלך'}</span>
         </a>
       </nav>
-      <Backup />
     </main>
   )
 }
 
+type Filter = 'all' | 'todo' | 'done'
+
 function Syllabus() {
   const p = useProgress()
+  const [filter, setFilter] = useState<Filter>(() => {
+    try {
+      return (sessionStorage.getItem('syllabus-filter') as Filter) || 'all'
+    } catch {
+      return 'all'
+    }
+  })
+  const pick = (f: Filter) => {
+    setFilter(f)
+    try {
+      sessionStorage.setItem('syllabus-filter', f)
+    } catch {
+      /* ignore */
+    }
+  }
+  const show = (id: string) =>
+    filter === 'all' || (filter === 'done' ? p.completed.includes(id) : !p.completed.includes(id))
+  const visibleUnits = units.filter((u) => u.lessonIds.some(show))
+
   return (
     <main className="page syllabus">
       <header className="topbar">
-        <button className="link back" onClick={() => go('')}>
-          <span aria-hidden="true">→</span> בית
-        </button>
+        <HomeButton />
         <h1>סילבוס</h1>
-        <TextSizeButton />
+        <SettingsButton />
       </header>
 
-      {units.map((u) => {
+      <div className="segmented" role="radiogroup" aria-label="אילו שיעורים להציג">
+        {(
+          [
+            ['all', `הכול (${lessons.length})`],
+            ['todo', `לא נלמדו (${lessons.length - p.completed.length})`],
+            ['done', `נלמדו (${p.completed.length})`],
+          ] as const
+        ).map(([f, label]) => (
+          <button key={f} role="radio" aria-checked={filter === f} onClick={() => pick(f)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <p className="meta hint">לחיצה על העיגול מסמנת שיעור כנלמד, או מבטלת את הסימון.</p>
+
+      {visibleUnits.length === 0 && (
+        <p className="empty">{filter === 'done' ? 'עדיין לא סימנת שיעורים כנלמדים.' : 'כל השיעורים נלמדו. כל הכבוד!'}</p>
+      )}
+
+      {visibleUnits.map((u) => {
         const doneInUnit = u.lessonIds.filter((id) => p.completed.includes(id)).length
         return (
           <section key={u.id} className="unit" aria-labelledby={`${u.id}-h`}>
@@ -267,34 +271,43 @@ function Syllabus() {
               </span>
             </div>
             <ol className="lesson-list">
-              {u.lessonIds.map((id) => {
+              {u.lessonIds.filter(show).map((id) => {
                 const l = getLesson(id)!
                 const done = p.completed.includes(id)
-                const active = p.active?.lessonId === id
+                const active = p.active?.lessonId === id && !done
                 const q = p.quiz[id]
                 const step = active ? p.active!.step : 0
                 return (
-                  <li key={id}>
-                    <a href={`#/lesson/${id}/${step}`} className={`lesson-row${done ? ' done' : ''}${active ? ' active' : ''}`}>
-                      <span className="status" aria-hidden="true">
-                        {done ? '✓' : active ? '●' : l.number}
+                  <li key={id} className={`lesson-row${done ? ' done' : ''}${active ? ' active' : ''}`}>
+                    <button
+                      className="status"
+                      role="checkbox"
+                      aria-checked={done}
+                      aria-label={`שיעור ${l.number}: ${done ? 'נלמד. לחץ לביטול הסימון' : 'סמן כנלמד'}`}
+                      onClick={() => setCompleted(id, !done)}
+                    >
+                      <span aria-hidden="true">{done ? '✓' : l.number}</span>
+                    </button>
+                    <a href={`#/lesson/${id}/${step}`} className="row-link">
+                      <span className="row-title">{l.title}</span>
+                      <span className="meta row-meta">
+                        <span>כ־{l.minutes} דק׳</span>
+                        {l.mode === 'check' && <span>מבדק</span>}
+                        <LevelBadge level={l.level} />
+                        {q && (
+                          <span>
+                            ציון {q.last}/{q.total}
+                            {q.attempts > 1 ? `, מיטבי ${q.best}/${q.total}` : ''}
+                          </span>
+                        )}
+                        {active && <span className="in-progress">בתהליך</span>}
                       </span>
-                      <span className="row-text">
-                        <span className="row-title">{l.title}</span>
-                        <span className="meta">
-                          כ־{l.minutes} דק׳
-                          {l.mode === 'check' ? ' · מבדק' : ''}
-                          {q ? ` · ציון ${q.last}/${q.total}${q.attempts > 1 ? `, מיטבי ${q.best}/${q.total}` : ''}` : ''}
-                          {active ? ' · בתהליך' : ''}
-                        </span>
-                      </span>
-                      <span className="sr-only">{done ? 'הושלם' : active ? 'בתהליך' : ''}</span>
                     </a>
                   </li>
                 )
               })}
             </ol>
-            {u.number > 0 && <p className="final-task">משימת הסיום: {u.finalTask}</p>}
+            {u.number > 0 && filter === 'all' && <p className="final-task">משימת הסיום: {u.finalTask}</p>}
           </section>
         )
       })}

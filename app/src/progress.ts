@@ -24,8 +24,18 @@ export type Progress = {
   notes: Record<string, string>
   /** Spaced review: Leitner box and next due date (YYYY-MM-DD) per question id. */
   srs: Record<string, { box: number; due: string }>
-  textSize: 0 | 1 | 2
+  // ---- settings ----
+  textSize: 0 | 1 | 2 | 3
+  font: 'system' | 'heebo' | 'frank'
+  spacing: 'normal' | 'relaxed'
+  theme: 'system' | 'light' | 'dark'
+  /** Questions per spaced-review session. */
+  reviewSize: 5 | 10 | 20
+  /** Link glossary terms inside explanations. */
+  termLinks: boolean
 }
+
+export type Settings = Pick<Progress, 'textSize' | 'font' | 'spacing' | 'theme' | 'reviewSize' | 'termLinks'>
 
 const empty = (): Progress => ({
   schemaVersion: 1,
@@ -39,8 +49,17 @@ const empty = (): Progress => ({
   criteria: {},
   notes: {},
   srs: {},
-  textSize: 1,
+  ...DEFAULT_SETTINGS,
 })
+
+export const DEFAULT_SETTINGS: Settings = {
+  textSize: 1,
+  font: 'system',
+  spacing: 'normal',
+  theme: 'system',
+  reviewSize: 10,
+  termLinks: true,
+}
 
 let storageProblem: string | null = null
 
@@ -240,4 +259,28 @@ export async function importProgress(file: File): Promise<string | null> {
   }
 }
 
-export const setTextSize =(s: 0 | 1 | 2) => update((p) => ({ ...p, textSize: s }))
+export const setSetting = <K extends keyof Settings>(key: K, value: Settings[K]) =>
+  update((p) => ({ ...p, [key]: value }))
+
+/** Mark a lesson as done or not done, from the syllabus or the lesson itself. */
+export function setCompleted(lessonId: string, done: boolean) {
+  update((p) => ({
+    ...p,
+    completed: done ? [...new Set([...p.completed, lessonId])] : p.completed.filter((id) => id !== lessonId),
+  }))
+}
+
+/** Clears all learning progress but keeps the display settings. */
+export function resetProgress() {
+  update((p) => {
+    const keep: Settings = {
+      textSize: p.textSize,
+      font: p.font,
+      spacing: p.spacing,
+      theme: p.theme,
+      reviewSize: p.reviewSize,
+      termLinks: p.termLinks,
+    }
+    return { ...empty(), ...keep }
+  })
+}
