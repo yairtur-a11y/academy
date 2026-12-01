@@ -32,7 +32,8 @@ function inline(nodes) {
         case 'delete':
           return inline(n.children)
         case 'inlineCode':
-          return n.value
+          // `formula` stays marked so the app can show it as an isolated left-to-right run
+          return '`' + n.value + '`'
         case 'break':
           return '\n'
         default:
@@ -214,6 +215,10 @@ function parseLesson(title, blocks, unitNo, file) {
     practiceIntro: [],
     questions: [],
     transfer: null,
+    /** Key points from a "### סיכום" section; the app falls back to the question principles. */
+    summary: [],
+    /** Optional "### העשרה — title" cards, e.g. logical notation. */
+    enrichments: [],
   }
 
   for (const b of pre) {
@@ -265,7 +270,12 @@ function parseLesson(title, blocks, unitNo, file) {
         lesson.questions.push({ id: `${id}-q${i + 1}`, ...body, ...fb })
       })
     } else if (h.startsWith('משימת יישום')) lesson.transfer = parseTransfer(s.blocks, where)
-    else lesson.explain.push({ heading: h, blocks: s.blocks })
+    else if (h.startsWith('סיכום')) {
+      lesson.summary = s.blocks.filter((b) => b.t === 'ul' || b.t === 'ol').flatMap((b) => b.items)
+      if (!lesson.summary.length) fail(where, 'summary section has no bullet list')
+    } else if (h.startsWith('העשרה')) {
+      lesson.enrichments.push({ title: h.replace(/^העשרה\s*[—-]?\s*/, ''), blocks: s.blocks })
+    } else lesson.explain.push({ heading: h, blocks: s.blocks })
   }
 
   // validation
@@ -295,6 +305,22 @@ function readUnits(handoffMd) {
     const m = r[0].match(/^(\d+)\.\s*(.+)$/)
     return { id: `u${m[1].padStart(2, '0')}`, number: Number(m[1]), title: m[2].trim(), finalTask: r[2], lessonIds: [] }
   })
+}
+
+// ---------- Glossary ----------
+// glossary.md: "## term (english) · שיעור N" followed by the definition.
+
+function readGlossary(md) {
+  const [, sections] = splitAt(blocksFrom(md), 2)
+  return sections.map((s) => {
+    const m = s.heading.match(/^(.+?)\s*\((.+?)\)\s*·\s*שיעור\s*(\d+)$/)
+    if (!m) {
+      fail('glossary.md', `heading should be "מונח (english) · שיעור N": "${s.heading}"`)
+      return null
+    }
+    if (!s.blocks.length) fail('glossary.md', `"${m[1]}" has no definition`)
+    return { term: m[1].trim(), en: m[2].trim(), lesson: Number(m[3]), blocks: s.blocks }
+  }).filter(Boolean)
 }
 
 // ---------- Main ----------
@@ -331,6 +357,17 @@ for (const l of lessons) {
 }
 for (const u of units) if (!u.lessonIds.length) fail(u.id, 'unit has no lessons')
 
+const glossary = files.includes('glossary.md') ? readGlossary(readFileSync(join(CONTENT_DIR, 'glossary.md'), 'utf8')) : []
+const terms = new Set()
+for (const g of glossary) {
+  if (terms.has(g.term)) fail('glossary.md', `duplicate term "${g.term}"`)
+  terms.add(g.term)
+  const l = lessons.find((x) => x.number === g.lesson)
+  if (!l) fail('glossary.md', `"${g.term}" points to missing lesson ${g.lesson}`)
+  else g.lessonId = l.id
+}
+glossary.sort((a, b) => a.term.localeCompare(b.term, 'he'))
+
 if (process.argv.includes('--verify')) {
   let checked = 0
   for (const file of lessonFiles.filter((f) => f.startsWith('unit-'))) {
@@ -358,6 +395,8 @@ if (errors.length) {
 }
 
 mkdirSync(dirname(OUT), { recursive: true })
-writeFileSync(OUT, JSON.stringify({ schemaVersion: 1, units, lessons }, null, 1))
+writeFileSync(OUT, JSON.stringify({ schemaVersion: 1, units, lessons, glossary }, null, 1))
 const q = lessons.reduce((n, l) => n + l.questions.length, 0)
-console.log(`content: ${lessons.length} lessons, ${q} questions, ${units.length} units -> src/content/course.json`)
+console.log(
+  `content: ${lessons.length} lessons, ${q} questions, ${units.length} units, ${glossary.length} glossary terms -> src/content/course.json`,
+)

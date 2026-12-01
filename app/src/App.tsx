@@ -10,6 +10,8 @@ import {
   type Progress,
 } from './progress'
 import { LessonView } from './Lesson'
+import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
+import { dueQuestionIds } from './progress'
 import { TextSizeButton, go } from './ui'
 
 // Hash routes: #/  ·  #/syllabus  ·  #/lesson/<id>/<step>  ·  #/lesson/<id>/done
@@ -45,6 +47,10 @@ export default function App() {
     const step = route[2] === 'done' ? 'done' : Math.min(Math.max(Number(route[2]) || 0, 0), screens.length - 1)
     view = <LessonView key={lesson.id} lesson={lesson} step={step} />
   } else if (route[0] === 'syllabus') view = <Syllabus />
+  else if (route[0] === 'glossary') view = <GlossaryPage />
+  else if (route[0] === 'summaries') view = <SummariesPage />
+  else if (route[0] === 'notes') view = <NotesPage />
+  else if (route[0] === 'review') view = <ReviewPage key={location.hash} />
   else view = <Home />
 
   return (
@@ -58,6 +64,7 @@ export default function App() {
         </div>
       )}
       {view}
+      <TermSheet />
       <UpdatePrompt />
     </>
   )
@@ -157,6 +164,8 @@ function Home() {
   const targetLesson = target.startsWith('lesson/') ? getLesson(target.split('/')[1]) : null
   const inProgress = !!p.active && targetLesson?.id === p.active.lessonId
   const pct = Math.round((done / lessons.length) * 100)
+  const due = dueQuestionIds(p).length
+  const notes = Object.values(p.notes).filter((t) => t.trim()).length
 
   return (
     <main className="page home">
@@ -202,6 +211,30 @@ function Home() {
           לסילבוס המלא
         </button>
         <TextSizeButton />
+      </nav>
+
+      <nav className="tools" aria-label="כלי למידה">
+        <a href="#/review" className="tool-tile">
+          <span className="tool-icon" aria-hidden="true">↻</span>
+          <span className="tool-name">חזרה</span>
+          <span className="meta">{due > 0 ? `${due} שאלות להיום` : 'אין חזרה להיום'}</span>
+          {due > 0 && <span className="badge" aria-hidden="true">{due}</span>}
+        </a>
+        <a href="#/glossary" className="tool-tile">
+          <span className="tool-icon" aria-hidden="true">א–ת</span>
+          <span className="tool-name">מילון</span>
+          <span className="meta">מונחי הקורס</span>
+        </a>
+        <a href="#/summaries" className="tool-tile">
+          <span className="tool-icon" aria-hidden="true">≡</span>
+          <span className="tool-name">סיכומים</span>
+          <span className="meta">עיקרי כל שיעור</span>
+        </a>
+        <a href="#/notes" className="tool-tile">
+          <span className="tool-icon" aria-hidden="true">✎</span>
+          <span className="tool-name">הערות</span>
+          <span className="meta">{notes ? `${notes} הערות` : 'ההערות שלך'}</span>
+        </a>
       </nav>
       <Backup />
     </main>

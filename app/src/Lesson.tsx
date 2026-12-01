@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { NoteSheet, SummaryCard } from './Tools'
 import {
   STEP_LABEL,
   getUnit,
@@ -24,7 +25,7 @@ import {
   tryAnswer,
   useProgress,
 } from './progress'
-import { Blocks, Inline } from './Text'
+import { Blocks, Inline, markTerms } from './Text'
 import { TextSizeButton, go } from './ui'
 
 export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'done' }) {
@@ -32,6 +33,9 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
   const screens = lessonScreens(lesson)
   const steps = lessonSteps(lesson)
   const mainRef = useRef<HTMLElement>(null)
+  const [noteOpen, setNoteOpen] = useState(false)
+  const closeNote = useCallback(() => setNoteOpen(false), [])
+  const hasNote = !!p.notes[lesson.id]?.trim()
 
   useEffect(() => {
     if (step !== 'done') setActive(lesson.id, step)
@@ -68,8 +72,19 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
           שיעור {lesson.number}
           {lesson.mode === 'check' ? ' · מבדק' : ''}
         </p>
-        <TextSizeButton />
+        <div className="top-actions">
+          <button
+            className={`icon-btn${hasNote ? ' has-note' : ''}`}
+            onClick={() => setNoteOpen(true)}
+            aria-label={hasNote ? 'ההערה שלך לשיעור' : 'הוספת הערה לשיעור'}
+            title="הערה"
+          >
+            <span aria-hidden="true">✎</span>
+          </button>
+          <TextSizeButton />
+        </div>
       </header>
+      <NoteSheet lesson={lesson} open={noteOpen} onClose={closeNote} />
 
       {screen && (
         <nav className="stepper" aria-label="שלבי השיעור">
@@ -181,18 +196,7 @@ function ScreenBody({
         </section>
       )
     case 'explain':
-      return (
-        <section className="prose reading" aria-label="הסבר">
-          {lesson.explain.map((s, i) => (
-            <section key={i}>
-              <h2>
-                <Inline text={s.heading} />
-              </h2>
-              <Blocks blocks={s.blocks} />
-            </section>
-          ))}
-        </section>
-      )
+      return <Explain lesson={lesson} />
     case 'example': {
       const ex = lesson.example!
       return (
@@ -255,6 +259,41 @@ function ScreenBody({
     case 'transfer':
       return <Transfer lesson={lesson} />
   }
+}
+
+/** The reading step. Glossary terms link on first appearance; enrichment cards come last. */
+function Explain({ lesson }: { lesson: Lesson }) {
+  const sections = useMemo(() => {
+    const seen = new Set<string>()
+    return lesson.explain.map((s) => ({ ...s, blocks: markTerms(s.blocks, seen) }))
+  }, [lesson])
+  return (
+    <section className="prose reading" aria-label="הסבר">
+      {sections.map((s, i) => (
+        <section key={i}>
+          <h2>
+            <Inline text={s.heading} />
+          </h2>
+          <Blocks blocks={s.blocks} />
+        </section>
+      ))}
+      {lesson.enrichments.length > 0 && (
+        <div className="enrichments">
+          {lesson.enrichments.map((e, i) => (
+            <details key={i} className="disclosure enrichment">
+              <summary>
+                <span className="tag">העשרה</span> <Inline text={e.title} />
+              </summary>
+              <div className="disclosure-body prose">
+                <Blocks blocks={e.blocks} />
+              </div>
+            </details>
+          ))}
+          <p className="meta">כרטיסי ההעשרה אינם חובה. אפשר להמשיך גם בלי לפתוח אותם.</p>
+        </div>
+      )}
+    </section>
+  )
 }
 
 /** Row of dots, one per question: answered/settled questions are filled. */
@@ -408,7 +447,14 @@ function QuizSubmit({ lesson, screens, goTo }: { lesson: Lesson; screens: Screen
         <button
           className="btn primary block"
           disabled={answered < total}
-          onClick={() => submitQuiz(lesson.id, score, total)}
+          onClick={() =>
+            submitQuiz(
+              lesson.id,
+              score,
+              total,
+              Object.fromEntries(lesson.questions.map((q) => [q.id, p.choices[q.id] === q.answerId])),
+            )
+          }
         >
           {answered < total ? `נענו ${answered} מתוך ${total}` : 'הגשה'}
         </button>
@@ -598,6 +644,7 @@ function Done({ lesson }: { lesson: Lesson }) {
           {q.attempts > 1 ? ` · מיטבי ${q.best}/${q.total}` : ''}
         </p>
       )}
+      <SummaryCard lesson={lesson} />
       {unitEnd && (
         <div className="card unit-summary">
           <p className="eyebrow">{unit!.title}</p>

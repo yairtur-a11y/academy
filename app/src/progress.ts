@@ -20,6 +20,10 @@ export type Progress = {
   writing: Record<string, string>
   /** Self-check criteria ticked per lesson. */
   criteria: Record<string, boolean[]>
+  /** Personal note per lesson. */
+  notes: Record<string, string>
+  /** Spaced review: Leitner box and next due date (YYYY-MM-DD) per question id. */
+  srs: Record<string, { box: number; due: string }>
   textSize: 0 | 1 | 2
 }
 
@@ -33,6 +37,8 @@ const empty = (): Progress => ({
   quiz: {},
   writing: {},
   criteria: {},
+  notes: {},
+  srs: {},
   textSize: 1,
 })
 
@@ -107,15 +113,62 @@ export function tryAnswer(qid: string, optionId: string, answerId: string) {
   update((p) => {
     const tries = p.tries[qid] ?? []
     if (practiceState(tries, answerId).done || tries.includes(optionId)) return p
-    return { ...p, tries: { ...p.tries, [qid]: [...tries, optionId] } }
+    const next = [...tries, optionId]
+    const s = practiceState(next, answerId)
+    let srs = p.srs
+    // Once settled, the question joins spaced review: right first time → box 1, otherwise box 0.
+    if (s.done && !p.srs[qid]) srs = { ...p.srs, [qid]: schedule(s.solved && next.length === 1 ? 1 : 0) }
+    return { ...p, tries: { ...p.tries, [qid]: next }, srs }
   })
 }
 
-export function submitQuiz(lessonId: string, score: number, total: number) {
+// ---------- spaced review (Leitner boxes) ----------
+
+/** Days until the next review, by box. */
+const INTERVALS = [1, 3, 7, 16, 35]
+
+export function today(offsetDays = 0) {
+  const d = new Date()
+  d.setDate(d.getDate() + offsetDays)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+const schedule = (box: number) => {
+  const b = Math.max(0, Math.min(box, INTERVALS.length - 1))
+  return { box: b, due: today(INTERVALS[b]) }
+}
+
+export const dueQuestionIds = (p: Progress) =>
+  Object.entries(p.srs)
+    .filter(([, s]) => s.due <= today())
+    .sort((a, b) => a[1].due.localeCompare(b[1].due) || a[1].box - b[1].box)
+    .map(([id]) => id)
+
+export const nextReviewDate = (p: Progress) =>
+  Object.values(p.srs)
+    .map((s) => s.due)
+    .sort()[0] ?? null
+
+/** A review answer moves the question up a box, or back to the first box when wrong. */
+export function reviewAnswer(qid: string, correct: boolean) {
+  update((p) => {
+    const box = p.srs[qid]?.box ?? 0
+    return { ...p, srs: { ...p.srs, [qid]: schedule(correct ? box + 1 : 0) } }
+  })
+}
+
+export const setNote = (lessonId: string, text: string) =>
+  update((p) => ({ ...p, notes: { ...p.notes, [lessonId]: text } }))
+
+/** Submits a quiz attempt. `results` maps question id to whether it was answered correctly. */
+export function submitQuiz(lessonId: string, score: number, total: number, results: Record<string, boolean> = {}) {
   update((p) => {
     const prev = p.quiz[lessonId]
+    const srs = { ...p.srs }
+    for (const [qid, ok] of Object.entries(results)) if (!srs[qid]) srs[qid] = schedule(ok ? 1 : 0)
     return {
       ...p,
+      srs,
       submitted: { ...p.submitted, [lessonId]: true },
       quiz: {
         ...p.quiz,

@@ -35,7 +35,11 @@ export type Lesson = {
   practiceIntro: Block[]
   questions: Question[]
   transfer: { prompt: Block[]; solution: Block[]; criteria: string[] }
+  summary: string[]
+  enrichments: { title: string; blocks: Block[] }[]
 }
+
+export type GlossaryEntry = { term: string; en: string; lesson: number; lessonId: string; blocks: Block[] }
 
 export type Unit = {
   id: string
@@ -45,11 +49,23 @@ export type Unit = {
   lessonIds: string[]
 }
 
-type Course = { schemaVersion: number; units: Unit[]; lessons: Lesson[] }
+type Course = { schemaVersion: number; units: Unit[]; lessons: Lesson[]; glossary: GlossaryEntry[] }
 
 export const course = raw as unknown as Course
 export const lessons = course.lessons
 export const units = course.units
+export const glossary = course.glossary
+
+export const getTerm = (term: string) => glossary.find((g) => g.term === term)
+
+/** Key points: the written summary when there is one, otherwise the principles from the questions. */
+export function lessonSummary(l: Lesson): string[] {
+  if (l.summary.length) return l.summary
+  return [...new Set(l.questions.map((q) => q.principle).filter(Boolean))]
+}
+
+const questionIndex = new Map(lessons.flatMap((l) => l.questions.map((q) => [q.id, { lesson: l, question: q }] as const)))
+export const findQuestion = (qid: string) => questionIndex.get(qid)
 
 const byId = new Map(lessons.map((l) => [l.id, l]))
 export const getLesson = (id: string) => byId.get(id)

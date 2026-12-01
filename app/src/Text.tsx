@@ -1,11 +1,87 @@
 import { Fragment, type ReactNode } from 'react'
-import type { Block } from './content'
+import { glossary, type Block } from './content'
+import { openTerm } from './ui'
+
+// ---------- glossary links ----------
+// Terms are marked as [[term|text as written]] before rendering, so linking stays a pure step.
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const TERM_RE = glossary.length
+  ? new RegExp(
+      // optional Hebrew prefix letters (ה, ו, ב, ל, מ, ש, כ), whole word only
+      `(^|[^א-ת])([והבלמשכ]{0,2})(${[...glossary]
+        .map((g) => g.term)
+        .sort((a, b) => b.length - a.length)
+        .map(escape)
+        .join('|')})(?![א-ת])`,
+      'g',
+    )
+  : null
+
+function markText(text: string, seen: Set<string>) {
+  if (!TERM_RE) return text
+  return text.replace(TERM_RE, (all, before: string, prefix: string, term: string) => {
+    if (seen.has(term)) return all
+    seen.add(term)
+    return `${before}[[${term}|${prefix}${term}]]`
+  })
+}
+
+/** Returns a copy of the blocks where the first appearance of each glossary term is marked as a link. */
+export function markTerms(blocks: Block[], seen: Set<string>): Block[] {
+  return blocks.map((b): Block => {
+    switch (b.t) {
+      case 'p':
+        return { ...b, text: markText(b.text, seen) }
+      case 'ol':
+      case 'ul':
+        return { ...b, items: b.items.map((i) => markText(i, seen)) }
+      case 'quote':
+        return { ...b, blocks: markTerms(b.blocks, seen) }
+      default:
+        return b
+    }
+  })
+}
+
+function withTerms(text: string, key: string): ReactNode[] {
+  const parts = text.split(/\[\[([^|\]]+)\|([^\]]+)\]\]/)
+  if (parts.length === 1) return isolate(text, key)
+  const out: ReactNode[] = []
+  for (let i = 0; i < parts.length; i += 3) {
+    out.push(...isolate(parts[i], `${key}-${i}`))
+    if (parts[i + 1])
+      out.push(
+        <button key={`${key}-term-${i}`} className="term" onClick={() => openTerm(parts[i + 1])}>
+          {parts[i + 2]}
+        </button>,
+      )
+  }
+  return out
+}
 
 // Latin words, logical symbols and formulas inside Hebrew text are isolated as LTR runs,
 // so parentheses and punctuation around them keep their right-to-left order.
 const LTR_RUN = /[A-Za-z][A-Za-z0-9 →↔⇔¬∧∨'’.\-]*[A-Za-z0-9]|[A-Za-z]/g
 
+/** `formula` in the Markdown becomes one LTR-isolated run; other Latin runs are isolated automatically. */
 function isolate(text: string, key: string): ReactNode[] {
+  if (text.includes('`')) {
+    const parts = text.split(/`([^`]+)`/)
+    return parts.flatMap((part, i): ReactNode[] =>
+      i % 2 === 1
+        ? [
+            <bdi dir="ltr" className="formula" key={`${key}-f${i}`}>
+              {part}
+            </bdi>,
+          ]
+        : isolateLatin(part, `${key}-${i}`),
+    )
+  }
+  return isolateLatin(text, key)
+}
+
+function isolateLatin(text: string, key: string): ReactNode[] {
   const out: ReactNode[] = []
   let last = 0
   let i = 0
@@ -28,7 +104,11 @@ export function Inline({ text }: { text: string }) {
   return (
     <>
       {parts.map((part, i) =>
-        i % 2 === 1 ? <strong key={i}>{isolate(part, `b${i}`)}</strong> : <Fragment key={i}>{isolate(part, `t${i}`)}</Fragment>,
+        i % 2 === 1 ? (
+          <strong key={i}>{withTerms(part, `b${i}`)}</strong>
+        ) : (
+          <Fragment key={i}>{withTerms(part, `t${i}`)}</Fragment>
+        ),
       )}
     </>
   )
