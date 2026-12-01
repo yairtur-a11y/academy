@@ -77,6 +77,26 @@ export const STEP_LABEL: Record<StepKind, string> = {
   transfer: 'יישום',
 }
 
+/**
+ * The screens a lesson is paged through. Each question gets its own screen;
+ * a quiz adds a submit screen after its last question.
+ */
+export type Screen =
+  | { kind: Exclude<StepKind, 'practice'> }
+  | { kind: 'practice'; q: number }
+  | { kind: 'submit' }
+
+export function lessonScreens(l: Lesson): Screen[] {
+  return lessonSteps(l).flatMap((kind): Screen[] => {
+    if (kind !== 'practice') return [{ kind }]
+    const qs = l.questions.map((_, q): Screen => ({ kind: 'practice', q }))
+    return l.mode === 'check' ? [...qs, { kind: 'submit' }] : qs
+  })
+}
+
+/** The stepper chip a screen belongs to. */
+export const screenStep = (s: Screen): StepKind => (s.kind === 'submit' ? 'practice' : s.kind)
+
 export function lessonSteps(l: Lesson): StepKind[] {
   const s: StepKind[] = []
   if (l.opening.length || l.recall) s.push('opening')

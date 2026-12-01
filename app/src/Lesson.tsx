@@ -3,21 +3,25 @@ import {
   STEP_LABEL,
   getUnit,
   isLastInUnit,
+  lessonScreens,
   lessonSteps,
   nextLessonId,
   getLesson,
+  screenStep,
   type Lesson,
   type Question,
+  type Screen,
 } from './content'
 import {
-  checkAnswer,
   choose,
   completeLesson,
   newQuizAttempt,
+  practiceState,
   setActive,
   setWriting,
   submitQuiz,
   toggleCriterion,
+  tryAnswer,
   useProgress,
 } from './progress'
 import { Blocks, Inline } from './Text'
@@ -25,6 +29,7 @@ import { TextSizeButton, go } from './ui'
 
 export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'done' }) {
   const p = useProgress()
+  const screens = lessonScreens(lesson)
   const steps = lessonSteps(lesson)
   const mainRef = useRef<HTMLElement>(null)
 
@@ -35,9 +40,18 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
   }, [lesson.id, step])
 
   const quizLocked = lesson.mode === 'check' && !p.submitted[lesson.id]
-  const kind = step === 'done' ? null : steps[step]
-  const isLast = step !== 'done' && step === steps.length - 1
-  const blockNext = kind === 'practice' && quizLocked
+  const screen = step === 'done' ? null : screens[step]
+  const isLast = step !== 'done' && step === screens.length - 1
+  const goTo = (i: number) => go(`lesson/${lesson.id}/${i}`)
+
+  // Practice: move on only after the question is settled (right, or missed twice).
+  // Quiz: the application task opens after the quiz is submitted.
+  let blockNext: string | null = null
+  if (screen?.kind === 'practice' && lesson.mode === 'practice') {
+    const q = lesson.questions[screen.q]
+    if (!practiceState(p.tries[q.id] ?? [], q.answerId).done) blockNext = 'בחר תשובה כדי להמשיך'
+  }
+  if (screen?.kind === 'submit' && quizLocked) blockNext = 'משימת היישום נפתחת אחרי הגשת המבדק'
 
   const finish = () => {
     completeLesson(lesson.id)
@@ -57,18 +71,20 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
         <TextSizeButton />
       </header>
 
-      {step !== 'done' && (
+      {screen && (
         <nav className="stepper" aria-label="שלבי השיעור">
           <ol>
             {steps.map((s, i) => {
-              const locked = s === 'transfer' && lesson.mode === 'check' && quizLocked
+              const current = steps.indexOf(screenStep(screen))
+              const first = screens.findIndex((x) => screenStep(x) === s)
+              const locked = s === 'transfer' && quizLocked
               return (
                 <li key={s}>
                   <button
-                    className={`step-chip${i === step ? ' current' : ''}${i < step ? ' past' : ''}`}
-                    aria-current={i === step ? 'step' : undefined}
+                    className={`step-chip${i === current ? ' current' : ''}${i < current ? ' past' : ''}`}
+                    aria-current={i === current ? 'step' : undefined}
                     disabled={locked}
-                    onClick={() => go(`lesson/${lesson.id}/${i}`)}
+                    onClick={() => goTo(first)}
                   >
                     {STEP_LABEL[s]}
                   </button>
@@ -80,7 +96,7 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
       )}
 
       <main className="page lesson" ref={mainRef} tabIndex={-1}>
-        {step === 'done' ? (
+        {!screen ? (
           <Done lesson={lesson} />
         ) : (
           <>
@@ -95,14 +111,14 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
                 </p>
               </header>
             )}
-            <StepBody lesson={lesson} kind={kind!} />
+            <ScreenBody lesson={lesson} screen={screen} goTo={goTo} screens={screens} />
           </>
         )}
       </main>
 
-      {step !== 'done' && (
+      {screen && (
         <footer className="step-nav">
-          <button className="btn" disabled={step === 0} onClick={() => go(`lesson/${lesson.id}/${step - 1}`)}>
+          <button className="btn" disabled={step === 0} onClick={() => goTo((step as number) - 1)}>
             <span aria-hidden="true">→</span> הקודם
           </button>
           {isLast ? (
@@ -112,8 +128,8 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
           ) : (
             <button
               className="btn primary"
-              disabled={blockNext}
-              onClick={() => go(`lesson/${lesson.id}/${step + 1}`)}
+              disabled={!!blockNext}
+              onClick={() => goTo((step as number) + 1)}
               aria-describedby={blockNext ? 'next-hint' : undefined}
             >
               הבא <span aria-hidden="true">←</span>
@@ -121,7 +137,7 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
           )}
           {blockNext && (
             <p id="next-hint" className="nav-hint">
-              משימת היישום נפתחת אחרי הגשת המבדק
+              {blockNext}
             </p>
           )}
         </footer>
@@ -130,8 +146,18 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
   )
 }
 
-function StepBody({ lesson, kind }: { lesson: Lesson; kind: string }) {
-  switch (kind) {
+function ScreenBody({
+  lesson,
+  screen,
+  screens,
+  goTo,
+}: {
+  lesson: Lesson
+  screen: Screen
+  screens: Screen[]
+  goTo: (i: number) => void
+}) {
+  switch (screen.kind) {
     case 'opening':
       return (
         <section aria-label="פתיחה">
@@ -198,43 +224,202 @@ function StepBody({ lesson, kind }: { lesson: Lesson; kind: string }) {
           <p className="meta">אפשר לחזור לשלב הזה בכל רגע בזמן המבדק.</p>
         </section>
       )
-    case 'practice':
-      return lesson.mode === 'check' ? <Quiz lesson={lesson} /> : <Practice lesson={lesson} />
+    case 'practice': {
+      const q = lesson.questions[screen.q]
+      const n = screen.q + 1
+      const total = lesson.questions.length
+      return (
+        <section aria-label={`שאלה ${n} מתוך ${total}`}>
+          <QuestionProgress lesson={lesson} current={screen.q} />
+          {/* The Markdown practice intros describe the old "open feedback" flow, so practice shows its own line. */}
+          {screen.q === 0 &&
+            (lesson.mode === 'practice' ? (
+              <p className="meta">בחר תשובה. אם טעית, יש לך עוד ניסיון אחד.</p>
+            ) : (
+              lesson.practiceIntro.length > 0 && (
+                <div className="prose muted">
+                  <Blocks blocks={lesson.practiceIntro} />
+                </div>
+              )
+            ))}
+          {lesson.mode === 'check' ? (
+            <QuizQuestion key={q.id} q={q} n={n} total={total} />
+          ) : (
+            <PracticeQuestion key={q.id} q={q} n={n} total={total} />
+          )}
+        </section>
+      )
+    }
+    case 'submit':
+      return <QuizSubmit lesson={lesson} screens={screens} goTo={goTo} />
     case 'transfer':
       return <Transfer lesson={lesson} />
   }
-  return null
 }
 
-function Practice({ lesson }: { lesson: Lesson }) {
+/** Row of dots, one per question: answered/settled questions are filled. */
+function QuestionProgress({ lesson, current }: { lesson: Lesson; current: number }) {
+  const p = useProgress()
   return (
-    <section aria-label="תרגול">
-      <h2 className="step-title">תרגול</h2>
-      <div className="prose muted">
-        <Blocks blocks={lesson.practiceIntro} />
-      </div>
-      {lesson.questions.map((q, i) => (
-        <QuestionCard key={q.id} q={q} n={i + 1} mode="practice" />
-      ))}
-    </section>
+    <div className="q-progress">
+      <p className="eyebrow">
+        {lesson.mode === 'check' ? 'שאלות המבדק' : 'תרגול'} · שאלה {current + 1} מתוך {lesson.questions.length}
+      </p>
+      <ol className="dots" aria-hidden="true">
+        {lesson.questions.map((q, i) => {
+          let cls = ''
+          if (lesson.mode === 'check') cls = p.choices[q.id] ? 'filled' : ''
+          else {
+            const s = practiceState(p.tries[q.id] ?? [], q.answerId)
+            cls = s.solved ? 'right' : s.failed ? 'wrong' : ''
+          }
+          return <li key={q.id} className={`${cls}${i === current ? ' current' : ''}`} />
+        })}
+      </ol>
+    </div>
   )
 }
 
-function Quiz({ lesson }: { lesson: Lesson }) {
+/**
+ * Practice: tapping an option answers at once. A wrong answer gets one more try;
+ * after a second miss the correct answer and the explanation are shown.
+ */
+function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: number }) {
   const p = useProgress()
-  const submitted = !!p.submitted[lesson.id]
-  const answered = lesson.questions.filter((q) => p.choices[q.id]).length
-  const total = lesson.questions.length
-  const score = lesson.questions.filter((q) => p.choices[q.id] === q.answerId).length
-  const result = p.quiz[lesson.id]
+  const tries = p.tries[q.id] ?? []
+  const { solved, failed, done } = practiceState(tries, q.answerId)
+  const wrongs = tries.filter((t) => t !== q.answerId)
+  const verdictRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (tries.length) verdictRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  }, [tries.length])
 
   return (
-    <section aria-label="שאלות המבדק">
-      <h2 className="step-title">שאלות המבדק</h2>
-      {!submitted && (
-        <p className="meta">ענה על כל השאלות ואז הגש. המשוב נחשף אחרי ההגשה.</p>
-      )}
-      {submitted && result && (
+    <fieldset className="card question">
+      <legend className="sr-only">
+        שאלה {n} מתוך {total}
+      </legend>
+      <div className="prose q-prompt">
+        <Blocks blocks={q.prompt} />
+      </div>
+      <div className="options" role="radiogroup" aria-label={`תשובות לשאלה ${n}`}>
+        {q.options.map((o) => {
+          const isAnswer = o.id === q.answerId
+          const wasWrong = wrongs.includes(o.id)
+          const state = done && isAnswer ? 'right' : wasWrong ? 'wrong' : done ? 'other' : ''
+          // Explain each wrong pick right away; once settled, explain the correct one too.
+          // After a second miss every option is explained.
+          const showFeedback = wasWrong || (done && isAnswer) || failed
+          return (
+            <div key={o.id} className={`option ${state}`}>
+              <button
+                role="radio"
+                aria-checked={tries[tries.length - 1] === o.id}
+                aria-label={`${o.label} ${o.text.replace(/\*\*/g, '')}`}
+                disabled={done || wasWrong}
+                className="option-btn"
+                onClick={() => tryAnswer(q.id, o.id, q.answerId)}
+              >
+                <span className="opt-label" aria-hidden="true">
+                  {o.label}
+                </span>
+                <span className="opt-text">
+                  <Inline text={o.text} />
+                </span>
+                {state === 'right' && <span className="opt-mark">{solved ? 'נכון' : 'התשובה הנכונה'}</span>}
+                {state === 'wrong' && <span className="opt-mark">לא נכון</span>}
+              </button>
+              {showFeedback && (
+                <p className="opt-feedback">
+                  <Inline text={q.feedback[o.id]} />
+                </p>
+              )}
+            </div>
+          )
+        })}
+      </div>
+
+      <div ref={verdictRef} aria-live="polite">
+        {tries.length > 0 && !done && (
+          <div className="verdict wrong">
+            <p className="verdict-line">לא מדויק. נסה שוב.</p>
+            <p className="meta">נשאר לך עוד ניסיון אחד.</p>
+          </div>
+        )}
+        {solved && (
+          <div className="verdict right">
+            <p className="verdict-line">{tries.length === 1 ? 'נכון!' : 'נכון, בניסיון השני.'}</p>
+            {q.principle && (
+              <p className="principle">
+                <Inline text={q.principle} />
+              </p>
+            )}
+          </div>
+        )}
+        {failed && (
+          <div className="verdict wrong">
+            <p className="verdict-line">התשובה הנכונה מסומנת בירוק.</p>
+            {q.principle && (
+              <p className="principle">
+                <Inline text={q.principle} />
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+    </fieldset>
+  )
+}
+
+/** Quiz: choose freely; feedback is revealed only after the whole quiz is submitted. */
+function QuizQuestion({ q, n, total }: { q: Question; n: number; total: number }) {
+  return <QuestionCard q={q} n={n} total={total} mode="quiz" />
+}
+
+function QuizSubmit({ lesson, screens, goTo }: { lesson: Lesson; screens: Screen[]; goTo: (i: number) => void }) {
+  const p = useProgress()
+  const submitted = !!p.submitted[lesson.id]
+  const total = lesson.questions.length
+  const answered = lesson.questions.filter((q) => p.choices[q.id]).length
+  const score = lesson.questions.filter((q) => p.choices[q.id] === q.answerId).length
+  const result = p.quiz[lesson.id]
+  const screenOf = (i: number) => screens.findIndex((s) => s.kind === 'practice' && s.q === i)
+
+  if (!submitted) {
+    return (
+      <section aria-label="הגשת המבדק">
+        <h2 className="step-title">הגשת המבדק</h2>
+        <p className="meta">אחרי ההגשה יוצגו הציון והמשוב לכל השאלות.</p>
+        <ol className="answer-list">
+          {lesson.questions.map((q, i) => {
+            const c = p.choices[q.id]
+            const label = q.options.find((o) => o.id === c)?.label
+            return (
+              <li key={q.id}>
+                <button className="answer-row" onClick={() => goTo(screenOf(i))}>
+                  <span>שאלה {i + 1}</span>
+                  <span className={c ? 'meta' : 'missing'}>{c ? `תשובה ${label}` : 'לא נענתה'}</span>
+                </button>
+              </li>
+            )
+          })}
+        </ol>
+        <button
+          className="btn primary block"
+          disabled={answered < total}
+          onClick={() => submitQuiz(lesson.id, score, total)}
+        >
+          {answered < total ? `נענו ${answered} מתוך ${total}` : 'הגשה'}
+        </button>
+      </section>
+    )
+  }
+
+  return (
+    <section aria-label="תוצאות המבדק">
+      <h2 className="step-title">תוצאות המבדק</h2>
+      {result && (
         <div className={`card score ${score >= 4 ? 'good' : 'warn'}`} role="status">
           <p className="score-num">
             {score}/{total}
@@ -252,35 +437,37 @@ function Quiz({ lesson }: { lesson: Lesson }) {
         </div>
       )}
       {lesson.questions.map((q, i) => (
-        <QuestionCard key={q.id} q={q} n={i + 1} mode={submitted ? 'reveal' : 'quiz'} />
+        <QuestionCard key={q.id} q={q} n={i + 1} total={total} mode="reveal" />
       ))}
-      {!submitted ? (
-        <button
-          className="btn primary block"
-          disabled={answered < total}
-          onClick={() => submitQuiz(lesson.id, score, total)}
-        >
-          {answered < total ? `נענו ${answered} מתוך ${total}` : 'הגשה'}
-        </button>
-      ) : (
-        <button className="btn block" onClick={() => newQuizAttempt(lesson.id, lesson.questions.map((q) => q.id))}>
-          ניסיון חדש
-        </button>
-      )}
+      <button
+        className="btn block"
+        onClick={() => {
+          newQuizAttempt(lesson.id, lesson.questions.map((q) => q.id))
+          goTo(screenOf(0))
+        }}
+      >
+        ניסיון חדש
+      </button>
     </section>
   )
 }
 
-function QuestionCard({ q, n, mode }: { q: Question; n: number; mode: 'practice' | 'quiz' | 'reveal' }) {
+/** Quiz question, before submission (choose) or after it (show everything). */
+function QuestionCard({ q, n, total, mode }: { q: Question; n: number; total: number; mode: 'quiz' | 'reveal' }) {
   const p = useProgress()
   const chosen = p.choices[q.id]
-  const revealed = mode === 'reveal' || (mode === 'practice' && !!p.checked[q.id])
-  const locked = mode === 'reveal'
+  const revealed = mode === 'reveal'
   const correct = chosen === q.answerId
 
   return (
     <fieldset className="card question">
-      <legend className="q-num">שאלה {n}</legend>
+      {revealed ? (
+        <legend className="q-num">שאלה {n}</legend>
+      ) : (
+        <legend className="sr-only">
+          שאלה {n} מתוך {total}
+        </legend>
+      )}
       <div className="prose q-prompt">
         <Blocks blocks={q.prompt} />
       </div>
@@ -295,7 +482,7 @@ function QuestionCard({ q, n, mode }: { q: Question; n: number; mode: 'practice'
                 role="radio"
                 aria-checked={isChosen}
                 aria-label={`${o.label} ${o.text.replace(/\*\*/g, '')}`}
-                disabled={locked}
+                disabled={revealed}
                 className="option-btn"
                 onClick={() => choose(q.id, o.id)}
               >
@@ -320,22 +507,17 @@ function QuestionCard({ q, n, mode }: { q: Question; n: number; mode: 'practice'
           )
         })}
       </div>
-      {mode === 'practice' && !revealed && (
-        <button className="btn primary" disabled={!chosen} onClick={() => checkAnswer(q.id)}>
-          בדיקה
-        </button>
-      )}
       {revealed && (
-        <div className={`verdict ${correct ? 'right' : 'wrong'}`} role="status">
-          <p className="verdict-line">{!chosen ? 'לא נבחרה תשובה.' : correct ? 'נכון.' : 'לא מדויק.'}</p>
+        <div className={`verdict ${correct ? 'right' : 'wrong'}`}>
+          <p className="verdict-line">{correct ? 'נכון.' : 'לא מדויק.'}</p>
           {q.principle && (
             <p className="principle">
               <Inline text={q.principle} />
             </p>
           )}
-          {mode === 'practice' && !correct && <p className="meta">אפשר לבחור תשובה אחרת.</p>}
         </div>
       )}
+      {!revealed && <p className="meta">{chosen ? 'הבחירה נשמרה. אפשר לשנות עד ההגשה.' : 'המשוב יוצג אחרי הגשת המבדק.'}</p>}
     </fieldset>
   )
 }

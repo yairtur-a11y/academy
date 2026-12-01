@@ -9,10 +9,10 @@ export type Progress = {
   /** Lesson the learner is in the middle of, and the step they were on. */
   active: { lessonId: string; step: number } | null
   completed: string[]
-  /** Selected option per question id (practice and the current quiz attempt). */
+  /** Selected option per quiz question id, for the current quiz attempt. */
   choices: Record<string, string>
-  /** Practice questions whose answer has been checked. */
-  checked: Record<string, boolean>
+  /** Options tried, in order, per practice question id (at most two). */
+  tries: Record<string, string[]>
   /** Quiz lessons whose current attempt has been submitted. */
   submitted: Record<string, boolean>
   quiz: Record<string, QuizResult>
@@ -28,7 +28,7 @@ const empty = (): Progress => ({
   active: null,
   completed: [],
   choices: {},
-  checked: {},
+  tries: {},
   submitted: {},
   quiz: {},
   writing: {},
@@ -93,7 +93,23 @@ export const setActive = (lessonId: string, step: number) =>
 export const choose = (qid: string, optionId: string) =>
   update((p) => ({ ...p, choices: { ...p.choices, [qid]: optionId } }))
 
-export const checkAnswer = (qid: string) => update((p) => ({ ...p, checked: { ...p.checked, [qid]: true } }))
+export const MAX_TRIES = 2
+
+/** Practice question outcome: still open, answered right, or missed twice. */
+export function practiceState(tries: string[], answerId: string) {
+  const solved = tries[tries.length - 1] === answerId
+  const failed = !solved && tries.length >= MAX_TRIES
+  return { solved, failed, done: solved || failed }
+}
+
+/** Records a practice answer. Ignored once the question is settled or for an option already tried. */
+export function tryAnswer(qid: string, optionId: string, answerId: string) {
+  update((p) => {
+    const tries = p.tries[qid] ?? []
+    if (practiceState(tries, answerId).done || tries.includes(optionId)) return p
+    return { ...p, tries: { ...p.tries, [qid]: [...tries, optionId] } }
+  })
+}
 
 export function submitQuiz(lessonId: string, score: number, total: number) {
   update((p) => {

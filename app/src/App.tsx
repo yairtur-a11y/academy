@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getLesson, lessons, units, lessonSteps } from './content'
+import { getLesson, lessons, units, lessonScreens } from './content'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import {
   dismissStorageProblem,
@@ -41,8 +41,8 @@ export default function App() {
   let view
   if (route[0] === 'lesson' && route[1] && getLesson(route[1])) {
     const lesson = getLesson(route[1])!
-    const steps = lessonSteps(lesson)
-    const step = route[2] === 'done' ? 'done' : Math.min(Math.max(Number(route[2]) || 0, 0), steps.length - 1)
+    const screens = lessonScreens(lesson)
+    const step = route[2] === 'done' ? 'done' : Math.min(Math.max(Number(route[2]) || 0, 0), screens.length - 1)
     view = <LessonView key={lesson.id} lesson={lesson} step={step} />
   } else if (route[0] === 'syllabus') view = <Syllabus />
   else view = <Home />
