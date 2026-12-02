@@ -15,6 +15,8 @@
 - `docs/learning-tools.md`: מפרט כלי הלמידה ואיך בוחרים כלי לשיעור.
 - `app/`: React 19, TypeScript ו־Vite, עם vite-plugin-pwa. הממיר `app/scripts/build-content.mjs` הופך כל קורס ל־`app/src/content/courses/<id>.json`, ומפיק גם את `catalog.json`. הקבצים האלה נוצרים בבנייה, לא נשמרים ב־Git, ולא עורכים אותם ידנית.
 - `app/src/content.ts`: הקורס הפתוח. `loadCourse(id)` טוען את התוכן שלו כקובץ נפרד, ו־`lessons`, `units` ו־`glossary` מתעדכנים בהתאם. מסך הבית של האקדמיה הוא `#/`, וכתובות בתוך קורס הן `#/<id>/...`. השם `APP_NAME` מוגדר ב־content.ts. ב־`ui.tsx`, הפונקציות `go` ו־`href` מוסיפות את מזהה הקורס, ו־`goApp` משמשת למסכים כלליים כמו `#/settings`.
+- `app/src/LearningTools.tsx`: כלי הלמידה שבתוך ההסבר (evidence, roles, fix, order, compare, case). הממיר מפרק כל גוש כזה לנתונים ונותן לו מזהה קבוע, והמצב שלו נשמר ב־`progress.tools`. `TruthTable.tsx` מטפל גם בטבלאות אמת וגם בטבלאות עם ערכים.
+- `courses/tools-demo/`: קורס הדגמה בטיוטה, עם דוגמה פועלת לכל כלי. כשמוסיפים כלי חדש, מוסיפים לו דוגמה שם.
 - `sources/`: חומרי מקור של הבעלים. מוחרגת מ־Git, כי המאגר ציבורי. לא מעתיקים ממנה קטעים ארוכים לשיעורים. כותבים מחדש ומפנים.
 
 ## עבודה

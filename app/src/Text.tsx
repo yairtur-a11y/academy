@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from 'react'
 import { glossary, type Block } from './content'
+import { ToolBlock } from './LearningTools'
 import { openTerm } from './ui'
 
 // ---------- glossary links ----------
@@ -72,7 +73,9 @@ function withTerms(text: string, key: string): ReactNode[] {
 
 // Latin words, logical symbols and formulas inside Hebrew text are isolated as LTR runs,
 // so parentheses and punctuation around them keep their right-to-left order.
-const LTR_RUN = /[A-Za-z][A-Za-z0-9 →↔⇔¬∧∨'’.\-]*[A-Za-z0-9]|[A-Za-z]/g
+// Covers terms like "M&A", "Pre-Money", "S&P 500", "Earn-out", and amounts like "$10M" or "12.5x".
+const LTR_RUN =
+  /[$€£]?\d[\d,.]*[A-Za-z]+(?![A-Za-z])|[$€£]\d[\d,.]*|[A-Za-z][A-Za-z0-9 →↔⇔¬∧∨'’.\-&/]*[A-Za-z0-9]|[A-Za-z]/g
 
 /** `formula` in the Markdown becomes one LTR-isolated run; other Latin runs are isolated automatically. */
 function isolate(text: string, key: string): ReactNode[] {
@@ -200,6 +203,8 @@ function BlockView({ b }: { b: Block }) {
           </table>
         </div>
       )
+    case 'tool':
+      return <ToolBlock kind={b.kind} id={b.id} data={b.data} />
     case 'details':
       return (
         <details className="disclosure">

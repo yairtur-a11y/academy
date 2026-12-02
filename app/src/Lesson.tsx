@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { NoteSheet, SummaryCard } from './Tools'
+import { NoteSheet, RecallSummary, SaveForReview } from './Tools'
 import {
   STEP_LABEL,
   getUnit,
@@ -28,7 +28,7 @@ import {
   useProgress,
 } from './progress'
 import { Blocks, Inline, markTerms } from './Text'
-import { PracticeTable, QuizTable } from './TruthTable'
+import { PracticeTable, QuizTable, tableCorrect } from './TruthTable'
 import { HomeButton, IconButton, LevelBadge, SettingsButton, SyllabusButton, go } from './ui'
 
 export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'done' }) {
@@ -267,12 +267,13 @@ function ScreenBody({
           {lesson.mode === 'check' ? (
             <QuizQuestion key={q.id} q={q} n={n} total={total} />
           ) : (
-            q.type === 'truthTable' ? (
+            q.type !== 'choice' ? (
               <PracticeTable key={q.id} q={q} />
             ) : (
               <PracticeQuestion key={q.id} q={q} n={n} total={total} />
             )
           )}
+          {lesson.mode === 'practice' && <SaveForReview itemKey={q.id} label="השאלה" />}
         </section>
       )
     }
@@ -295,9 +296,12 @@ function Explain({ lesson }: { lesson: Lesson }) {
     <section className="prose reading" aria-label="הסבר">
       {sections.map((s, i) => (
         <section key={i}>
-          <h2>
-            <Inline text={s.heading} />
-          </h2>
+          <div className="section-head">
+            <h2>
+              <Inline text={s.heading} />
+            </h2>
+            <SaveForReview itemKey={`sec:${lesson.id}:${i}`} label="הקטע" compact />
+          </div>
           <Blocks blocks={s.blocks} />
         </section>
       ))}
@@ -437,7 +441,7 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
 
 /** Quiz: choose freely; feedback is revealed only after the whole quiz is submitted. */
 function QuizQuestion({ q, n, total }: { q: Question; n: number; total: number }) {
-  if (q.type === 'truthTable')
+  if (q.type !== 'choice')
     return (
       <div className="card question tt-question">
         <QuizTable q={q} />
@@ -452,7 +456,8 @@ function QuizSubmit({ lesson, screens, goTo }: { lesson: Lesson; screens: Screen
   const submitted = !!p.submitted[lesson.id]
   const total = lesson.questions.length
   const answered = lesson.questions.filter((q) => isAnswered(q, p.choices[q.id])).length
-  const score = lesson.questions.filter((q) => p.choices[q.id] === q.answerId).length
+  const right = (q: Question) => (q.type === 'choice' ? p.choices[q.id] === q.answerId : tableCorrect(q, p.choices[q.id]))
+  const score = lesson.questions.filter(right).length
   const result = p.quiz[lesson.id]
   const screenOf = (i: number) => screens.findIndex((s) => s.kind === 'practice' && s.q === i)
 
@@ -466,13 +471,13 @@ function QuizSubmit({ lesson, screens, goTo }: { lesson: Lesson; screens: Screen
             const c = p.choices[q.id]
             const done = isAnswered(q, c)
             const label =
-              q.type === 'truthTable' ? 'הטבלה מולאה' : `תשובה ${q.options.find((o) => o.id === c)?.label ?? ''}`
+              q.type !== 'choice' ? 'הטבלה מולאה' : `תשובה ${q.options.find((o) => o.id === c)?.label ?? ''}`
             return (
               <li key={q.id}>
                 <button className="answer-row" onClick={() => goTo(screenOf(i))}>
                   <span>שאלה {i + 1}</span>
                   <span className={done ? 'meta' : 'missing'}>
-                    {done ? label : q.type === 'truthTable' && c ? 'הטבלה לא מולאה עד הסוף' : 'לא נענתה'}
+                    {done ? label : q.type !== 'choice' && c ? 'הטבלה לא מולאה עד הסוף' : 'לא נענתה'}
                   </span>
                 </button>
               </li>
@@ -487,7 +492,7 @@ function QuizSubmit({ lesson, screens, goTo }: { lesson: Lesson; screens: Screen
               lesson.id,
               score,
               total,
-              Object.fromEntries(lesson.questions.map((q) => [q.id, p.choices[q.id] === q.answerId])),
+              Object.fromEntries(lesson.questions.map((q) => [q.id, right(q)])),
             )
           }
         >
@@ -518,7 +523,7 @@ function QuizSubmit({ lesson, screens, goTo }: { lesson: Lesson; screens: Screen
         </div>
       )}
       {lesson.questions.map((q, i) => (
-        q.type === 'truthTable' ? (
+        q.type !== 'choice' ? (
           <div key={q.id} className="card question tt-question">
             <p className="q-num">שאלה {i + 1}</p>
             <QuizTable q={q} reveal />
@@ -686,7 +691,7 @@ function Done({ lesson }: { lesson: Lesson }) {
           {q.attempts > 1 ? ` · מיטבי ${q.best}/${q.total}` : ''}
         </p>
       )}
-      <SummaryCard lesson={lesson} />
+      <RecallSummary lesson={lesson} />
       {unitEnd && (
         <div className="card unit-summary">
           <p className="eyebrow">{unit!.title}</p>

@@ -81,6 +81,9 @@ function toBlock(n, headingShift) {
       const [head, ...rows] = n.children.map((r) => r.children.map((c) => inline(c.children).trim()))
       return { t: 'table', head, rows, align: n.align ?? [] }
     }
+    case 'code':
+      // ```evidence, ```case … — an interactive tool, parsed when the lesson is assembled
+      return TOOL_KINDS.has(n.lang) ? { t: 'tool', kind: n.lang, src: n.value } : null
     case 'thematicBreak':
       return null
     default:
@@ -158,24 +161,35 @@ function parseFeedback(blocks, where) {
   return { answerId, feedback, principle: principle.join('\n\n') }
 }
 
-// Truth-table questions: a table whose cells to fill are written [א] (true) or [ש] (false).
-const BLANK = /^\[(א|ש)\]$/
-const isTruthTable = (b) => b.t === 'table' && b.rows.some((r) => r.some((c) => BLANK.test(c)))
+// Tables to fill: cells the learner fills are written in square brackets with the right value.
+// All blanks א or ש → a truth table (tap to toggle). Anything else → a fill table (type a value).
+const BLANK = /^\[([^\]]+)\]$/
+const isFillTable = (b) => b.t === 'table' && b.rows.some((r) => r.some((c) => BLANK.test(c)))
 
-function parseTruthTable(blocks, where) {
-  const idx = blocks.findIndex(isTruthTable)
+/** Same rule as normalizeCell in app/src/content.ts: numbers compare by value, text ignores case and spacing. */
+function normalizeCell(v) {
+  const s = String(v).trim().replace(/[\s,₪$€£%]/g, '').replace(/[−–]/g, '-')
+  if (/^-?\d+(\.\d+)?$/.test(s)) return String(Number(s))
+  return s.toLowerCase()
+}
+
+function parseTableQuestion(blocks, where) {
+  const idx = blocks.findIndex(isFillTable)
   const t = blocks[idx]
+  const values = t.rows.flatMap((r) => r.map((c) => c.match(BLANK)?.[1].trim()).filter((v) => v !== undefined))
+  const truth = values.every((v) => v === 'א' || v === 'ש')
   const rows = t.rows.map((r) =>
     r.map((c) => {
       const m = c.match(BLANK)
-      if (m) return { text: '', blank: true, v: m[1] === 'א' ? 'T' : 'F' }
-      return { text: c, blank: false }
+      if (!m) return { text: c, blank: false }
+      const v = m[1].trim()
+      return truth ? { text: '', blank: true, v: v === 'א' ? 'T' : 'F' } : { text: '', blank: true, v }
     }),
   )
-  const answerId = rows.flatMap((r) => r.filter((c) => c.blank).map((c) => c.v)).join('')
-  if (!answerId) fail(where, 'truth table has no cells to fill')
+  if (!truth && values.some((v) => v.includes('|'))) fail(where, 'a value to fill cannot contain "|"')
+  const answerId = truth ? values.map((v) => (v === 'א' ? 'T' : 'F')).join('') : values.map(normalizeCell).join('|')
   return {
-    type: 'truthTable',
+    type: truth ? 'truthTable' : 'fillTable',
     prompt: blocks.slice(0, idx),
     after: blocks.slice(idx + 1),
     table: { head: t.head, rows },
@@ -184,7 +198,7 @@ function parseTruthTable(blocks, where) {
   }
 }
 
-/** Feedback for a truth-table question: every paragraph is explanation. */
+/** Feedback for a table question: every paragraph is explanation. */
 const tableFeedback = (blocks) => ({
   feedback: {},
   principle: blocks
@@ -193,19 +207,212 @@ const tableFeedback = (blocks) => ({
     .join('\n\n'),
 })
 
-/** A question section: prompt blocks, then the options list (or a truth table to fill). */
-function parseQuestionBody(blocks, where) {
-  if (blocks.some(isTruthTable)) return parseTruthTable(blocks, where)
+// "**מיומנות** · היפוך תנאי" inside a question links it to parallel review questions.
+const SKILL = /^\*\*מיומנות\*\*\s*·\s*(.+)$/
+
+/** A question section: prompt blocks, then the options list (or a table to fill). */
+function parseQuestionBody(raw, where) {
+  const skillBlock = raw.find((b) => b.t === 'p' && SKILL.test(b.text))
+  const skill = skillBlock ? skillBlock.text.match(SKILL)[1].trim() : ''
+  const blocks = raw.filter((b) => b !== skillBlock)
+  if (blocks.some(isFillTable)) return { ...parseTableQuestion(blocks, where), skill }
   const listIdx = blocks.findIndex((b) => b.t === 'ul')
   if (listIdx < 0) {
     fail(where, 'question has no options list')
-    return { prompt: blocks, options: [] }
+    return { prompt: blocks, options: [], skill }
   }
-  return { type: 'choice', prompt: blocks.slice(0, listIdx), options: parseOptions(blocks[listIdx].items, where) }
+  return { type: 'choice', prompt: blocks.slice(0, listIdx), options: parseOptions(blocks[listIdx].items, where), skill }
 }
 
 const feedbackFor = (body, blocks, where) =>
-  body.type === 'truthTable' ? tableFeedback(blocks) : parseFeedback(blocks, where)
+  body.type === 'choice' ? parseFeedback(blocks, where) : tableFeedback(blocks)
+
+// ---------- Interactive tools: ```evidence, ```roles, ```fix, ```order, ```compare, ```case ----------
+// The fence holds Markdown. Paragraphs that start with a known field name and a colon ("הסבר: …")
+// begin that field; everything up to the next field belongs to it.
+
+const TOOL_KINDS = new Set(['evidence', 'roles', 'fix', 'order', 'compare', 'case'])
+const FIELD_NAMES = ['קביעה', 'תפקידים', 'תיקונים', 'תשובה', 'בדיקה עצמית', 'הסבר', 'סדר גמיש', 'שאלה', 'דיון', 'ניתוח']
+const FIELD = new RegExp(`^(${FIELD_NAMES.join('|')}):\\s*([\\s\\S]*)$`)
+
+// One-line fields hold only their own line; what follows them belongs to the main part again.
+const LINE_FIELDS = new Set(['קביעה', 'תפקידים', 'תשובה', 'סדר גמיש'])
+
+/** Splits blocks into the main part (outside any field) and the fields: { name: { text, blocks } }. */
+function fields(blocks) {
+  const pre = []
+  const out = {}
+  let cur = null
+  for (const b of blocks) {
+    const m = b.t === 'p' ? b.text.replace(/^\*\*([^*]+?):\*\*/, '$1:').match(FIELD) : null
+    if (m) {
+      const f = (out[m[1]] = { text: m[2].trim(), blocks: m[2].trim() ? [{ t: 'p', text: m[2].trim() }] : [] })
+      cur = LINE_FIELDS.has(m[1]) ? null : f
+    } else if (cur) cur.blocks.push(b)
+    else pre.push(b)
+  }
+  return [pre, out]
+}
+
+/** "[x] text" list items → { mark, text }. */
+const ITEM = /^\[([^\]]*)\]\s*([\s\S]+)$/
+function markedItems(list, where) {
+  return list.items.map((raw) => {
+    const m = raw.match(ITEM)
+    if (!m) {
+      fail(where, `item should start with [x], [ ] or a role in brackets: "${raw.slice(0, 40)}"`)
+      return { mark: '', text: raw }
+    }
+    return { mark: m[1].trim(), text: m[2].trim() }
+  })
+}
+
+const isChecked = (mark) => /^[xX✓✔]$/.test(mark)
+const lastList = (blocks) => {
+  for (let i = blocks.length - 1; i >= 0; i--) if (blocks[i].t === 'ul' || blocks[i].t === 'ol') return i
+  return -1
+}
+
+function parseEvidence(blocks, where) {
+  const [pre, f] = fields(blocks)
+  const li = lastList(pre)
+  if (li < 0) return fail(where, 'evidence: no list of sentences')
+  const items = markedItems(pre[li], where).map((it) => ({ text: it.text, ok: isChecked(it.mark) }))
+  if (!f['קביעה']?.text) fail(where, 'evidence: missing "קביעה:"')
+  if (items.length < 2) fail(where, 'evidence: needs at least two sentences')
+  if (!items.some((it) => it.ok)) fail(where, 'evidence: mark the supporting sentences with [x]')
+  if (!f['הסבר']?.blocks.length) fail(where, 'evidence: missing "הסבר:"')
+  return { prompt: pre.filter((_, i) => i !== li), claim: f['קביעה']?.text ?? '', items, explain: f['הסבר']?.blocks ?? [] }
+}
+
+function parseRoles(blocks, where) {
+  const [pre, f] = fields(blocks)
+  const roles = (f['תפקידים']?.text ?? '').split(/[,،·]/).map((s) => s.trim()).filter(Boolean)
+  if (roles.length < 2) fail(where, 'roles: "תפקידים:" needs at least two roles, separated by commas')
+  const li = lastList(pre)
+  if (li < 0) return fail(where, 'roles: no list of sentences')
+  const items = markedItems(pre[li], where).map((it) => ({ text: it.text, role: it.mark }))
+  for (const it of items) if (!roles.includes(it.role)) fail(where, `roles: "${it.role}" is not one of the roles`)
+  if (!f['הסבר']?.blocks.length) fail(where, 'roles: missing "הסבר:"')
+  return { prompt: pre.filter((_, i) => i !== li), roles, items, explain: f['הסבר']?.blocks ?? [] }
+}
+
+function parseFix(blocks, where) {
+  const [pre, f] = fields(blocks)
+  const li = lastList(pre)
+  if (li < 0) return fail(where, 'fix: no list of lines')
+  const items = markedItems(pre[li], where).map((it) => ({ text: it.text, wrong: isChecked(it.mark) }))
+  if (!items.some((it) => it.wrong)) fail(where, 'fix: mark the wrong line with [x]')
+  const optList = f['תיקונים']?.blocks.find((b) => b.t === 'ul')
+  const options = optList ? parseOptions(optList.items, where) : null
+  let answerId = null
+  if (options) {
+    const m = (f['תשובה']?.text ?? '').match(/^([א-ה])/)
+    answerId = m ? LETTERS[m[1]] : null
+    if (!answerId || !options.some((o) => o.id === answerId)) fail(where, 'fix: "תשובה:" should name one of the fixes (א׳, ב׳ …)')
+  }
+  const criteria = f['בדיקה עצמית']?.blocks.filter((b) => b.t === 'ul').flatMap((b) => b.items) ?? []
+  if (!options && !criteria.length) fail(where, 'fix: give "תיקונים:" with an answer, or "בדיקה עצמית:" for a written fix')
+  if (!f['הסבר']?.blocks.length) fail(where, 'fix: missing "הסבר:"')
+  return { prompt: pre.filter((_, i) => i !== li), items, options, answerId, criteria, explain: f['הסבר']?.blocks ?? [] }
+}
+
+function parseOrder(blocks, where) {
+  const [pre, f] = fields(blocks)
+  const li = lastList(pre)
+  if (li < 0) return fail(where, 'order: no list of cards')
+  const items = pre[li].items
+  if (items.length < 3) fail(where, 'order: needs at least three cards')
+  // "סדר גמיש: 3 אחרי 1, 4 אחרי 2" — only these constraints count; otherwise the listed order is the answer.
+  const after = f['סדר גמיש']
+    ? [...f['סדר גמיש'].text.matchAll(/(\d+)\s*אחרי\s*(\d+)/g)].map((m) => [Number(m[1]) - 1, Number(m[2]) - 1])
+    : null
+  if (after && (!after.length || after.some(([a, b]) => !items[a] || !items[b])))
+    fail(where, 'order: "סדר גמיש:" should list pairs like "3 אחרי 1" with card numbers that exist')
+  if (!f['הסבר']?.blocks.length) fail(where, 'order: missing "הסבר:"')
+  return { prompt: pre.filter((_, i) => i !== li), items, after, explain: f['הסבר']?.blocks ?? [] }
+}
+
+function parseCompare(blocks, where) {
+  const [pre, f] = fields(blocks)
+  const ti = pre.findIndex((b) => b.t === 'table')
+  if (ti < 0) return fail(where, 'compare: no table')
+  const t = pre[ti]
+  if (t.head.length < 3) fail(where, 'compare: the table needs a criteria column and at least two options')
+  if (f['שאלה'] && !f['הסבר']) fail(where, 'compare: a "שאלה:" needs a "הסבר:" to reveal')
+  return {
+    prompt: pre.filter((_, i) => i !== ti),
+    head: t.head,
+    rows: t.rows,
+    question: f['שאלה']?.blocks ?? [],
+    explain: f['הסבר']?.blocks ?? [],
+  }
+}
+
+/** A staged case: "## שלב …" sections, optional "## ומה אם …" with "### variant" parts, and "## ניתוח". */
+function parseCase(blocks, where) {
+  const [intro, sections] = splitAt(blocks, 2)
+  const steps = []
+  let summary = []
+  for (const s of sections) {
+    if (s.heading.startsWith('שלב')) {
+      const [facts, f] = fields(s.blocks)
+      const q = f['שאלה']
+      const optList = q?.blocks.find((b) => b.t === 'ul')
+      const options = optList ? parseOptions(optList.items, where) : null
+      let answerId = null
+      if (options && f['תשובה']) {
+        const m = f['תשובה'].text.match(/^([א-ה])/)
+        answerId = m ? LETTERS[m[1]] : null
+        if (!answerId) fail(where, 'case: "תשובה:" should be a letter (א׳, ב׳ …)')
+      }
+      if (!q) fail(where, `case: "${s.heading}" has no "שאלה:"`)
+      if (!f['דיון']?.blocks.length) fail(where, `case: "${s.heading}" has no "דיון:"`)
+      steps.push({
+        kind: 'stage',
+        title: s.heading.replace(/^שלב\s*[\d]*\s*[:—-]?\s*/, ''),
+        facts: steps.length === 0 ? [...intro, ...facts] : facts,
+        question: q ? q.blocks.filter((b) => b !== optList) : [],
+        options,
+        answerId,
+        discussion: f['דיון']?.blocks ?? [],
+      })
+    } else if (s.heading.startsWith('ומה אם')) {
+      const [lead, parts] = splitAt(s.blocks, 3)
+      const variants = parts.map((v) => {
+        const [facts, f] = fields(v.blocks)
+        if (!f['ניתוח']?.blocks.length) fail(where, `case: variant "${v.heading}" has no "ניתוח:"`)
+        return { label: v.heading, facts, analysis: f['ניתוח']?.blocks ?? [] }
+      })
+      if (variants.length < 2) fail(where, 'case: "ומה אם" needs at least two "### variant" parts')
+      steps.push({ kind: 'whatif', title: s.heading.replace(/^ומה אם\s*[:—-]?\s*/, ''), prompt: lead, variants })
+    } else if (s.heading.startsWith('ניתוח')) summary = s.blocks
+    else fail(where, `case: unknown part "${s.heading}" (use שלב, ומה אם, ניתוח)`)
+  }
+  if (!steps.some((s) => s.kind === 'stage')) fail(where, 'case: needs at least one "## שלב"')
+  return { steps, summary }
+}
+
+const TOOL_PARSERS = {
+  evidence: parseEvidence,
+  roles: parseRoles,
+  fix: parseFix,
+  order: parseOrder,
+  compare: parseCompare,
+  case: parseCase,
+}
+
+/** Parses every tool block in a lesson part and gives it a stable id (lesson id + running number). */
+function prepareTools(blocks, lessonId, counter, where) {
+  for (const b of blocks) {
+    if (b.t === 'tool') {
+      counter.n++
+      b.id = `${lessonId}-t${counter.n}`
+      b.data = TOOL_PARSERS[b.kind](blocksFrom(b.src), `${where} › ${b.kind}`) ?? null
+      delete b.src
+    } else if (b.blocks) prepareTools(b.blocks, lessonId, counter, where)
+  }
+}
 
 /** Split quiz feedback details into per-question groups (#### שאלה N, or **שאלה N** paragraphs). */
 function splitQuizFeedback(blocks) {
@@ -263,6 +470,10 @@ function parseLesson(title, blocks, unitNo, file) {
     summary: [],
     /** Optional "### העשרה — title" cards, e.g. logical notation. */
     enrichments: [],
+    /** Prompt for writing a summary from memory, from the paragraphs in "### סיכום". */
+    summaryPrompt: '',
+    /** "### שאלות חזרה": shown only in spaced review, as parallel versions of questions with the same skill. */
+    reviewQuestions: [],
   }
 
   for (const b of pre) {
@@ -319,14 +530,29 @@ function parseLesson(title, blocks, unitNo, file) {
         const fb = groups[i] ? feedbackFor(body, groups[i], qWhere) : {}
         lesson.questions.push({ id: `${id}-q${i + 1}`, ...body, ...fb })
       })
+    } else if (h.startsWith('שאלות חזרה')) {
+      const [, qs] = splitAt(s.blocks, 4)
+      qs.forEach((q, i) => {
+        const qWhere = `${where} › ${h} › ${q.heading}`
+        const fbDetails = q.blocks.find((b) => b.t === 'details')
+        const body = parseQuestionBody(q.blocks.filter((b) => b.t !== 'details'), qWhere)
+        const fb = fbDetails ? feedbackFor(body, fbDetails.blocks, qWhere) : (fail(qWhere, 'no feedback'), {})
+        if (!body.skill) fail(qWhere, 'a review question needs "**מיומנות** · …"')
+        lesson.reviewQuestions.push({ id: `${id}-r${i + 1}`, ...body, ...fb })
+      })
     } else if (h.startsWith('משימת יישום')) lesson.transfer = parseTransfer(s.blocks, where)
     else if (h.startsWith('סיכום')) {
       lesson.summary = s.blocks.filter((b) => b.t === 'ul' || b.t === 'ol').flatMap((b) => b.items)
+      lesson.summaryPrompt = s.blocks.filter((b) => b.t === 'p').map((b) => b.text).join(' ')
       if (!lesson.summary.length) fail(where, 'summary section has no bullet list')
     } else if (h.startsWith('העשרה')) {
       lesson.enrichments.push({ title: h.replace(/^העשרה\s*[—-]?\s*/, ''), blocks: s.blocks })
     } else lesson.explain.push({ heading: h, blocks: s.blocks })
   }
+
+  const counter = { n: 0 }
+  for (const part of [lesson.opening, lesson.caseText, lesson.example?.blocks ?? [], ...lesson.explain.map((s) => s.blocks), ...lesson.enrichments.map((e) => e.blocks)])
+    prepareTools(part, id, counter, where)
 
   // validation
   if (!lesson.minutes) fail(where, 'missing duration (משך משוער)')
@@ -337,9 +563,9 @@ function parseLesson(title, blocks, unitNo, file) {
   if (lesson.mode === 'check' && !lesson.caseText.length) fail(where, 'quiz missing case (המקרה)')
   if (!lesson.questions.length) fail(where, 'no questions')
   if (!lesson.transfer) fail(where, 'missing transfer task (משימת יישום)')
-  for (const q of lesson.questions) {
-    if (q.type === 'truthTable') {
-      if (!q.principle) fail(q.id, 'truth table has no explanation')
+  for (const q of [...lesson.questions, ...lesson.reviewQuestions]) {
+    if (q.type !== 'choice') {
+      if (!q.principle) fail(q.id, 'table question has no explanation')
       continue
     }
     const ids = q.options.map((o) => o.id)
@@ -456,6 +682,16 @@ function buildCourse(dir) {
     else g.lessonId = l.id
   }
   glossary.sort((a, b) => a.term.localeCompare(b.term, 'he'))
+
+  // Every lesson a term appears in, besides the one that introduces it (for the term sheet).
+  const lessonText = new Map(lessons.map((l) => [l.id, JSON.stringify([l.opening, l.explain, l.example, l.caseText, l.enrichments])]))
+  for (const g of glossary) g.appearsIn = lessons.filter((l) => l.id !== g.lessonId && lessonText.get(l.id).includes(g.term)).map((l) => l.id)
+
+  // Parallel review questions must share a skill with a question learners actually practise.
+  const skills = new Set(lessons.flatMap((l) => l.questions.map((q) => q.skill).filter(Boolean)))
+  for (const l of lessons)
+    for (const q of l.reviewQuestions)
+      if (q.skill && !skills.has(q.skill)) fail(q.id, `no practice question has the skill "${q.skill}"`)
   return { meta, units, lessons, glossary }
 }
 

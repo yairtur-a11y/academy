@@ -8,18 +8,31 @@ export type Block =
   | { t: 'ol' | 'ul'; items: string[] }
   | { t: 'table'; head: string[]; rows: string[][]; align: (string | null)[] }
   | { t: 'details'; summary: string; blocks: Block[] }
+  | { t: 'tool'; kind: ToolKind; id: string; data: unknown }
+
+export type ToolKind = 'evidence' | 'roles' | 'fix' | 'order' | 'compare' | 'case'
 
 export type Option = { id: string; label: string; text: string }
 
-export type TableCell = { text: string; blank: boolean; v?: 'T' | 'F' }
+/** A table cell. Blank cells hold the right value: 'T'/'F' in a truth table, the text to type in a fill table. */
+export type TableCell = { text: string; blank: boolean; v?: string }
+
+/** Same rule as normalizeCell in the build script: numbers compare by value, text ignores case and spacing. */
+export function normalizeCell(v: string) {
+  const s = v.trim().replace(/[\s,₪$€£%]/g, '').replace(/[−–]/g, '-')
+  if (/^-?\d+(\.\d+)?$/.test(s)) return String(Number(s))
+  return s.toLowerCase()
+}
 
 export type Question = {
   id: string
-  /** 'choice': pick one option. 'truthTable': fill the blank cells with true/false. */
-  type: 'choice' | 'truthTable'
+  /** 'choice': pick one option. 'truthTable': set blank cells to true/false. 'fillTable': type values into blank cells. */
+  type: 'choice' | 'truthTable' | 'fillTable'
+  /** Skill tag ("**מיומנות** · …"): questions with the same skill stand in for each other in review. */
+  skill?: string
   prompt: Block[]
   options: Option[]
-  /** For a choice question the option id; for a truth table the blank cells' values in order, e.g. "TFTT". */
+  /** Choice: the option id. Truth table: the blanks in order, e.g. "TFTT". Fill table: normalized values joined by "|". */
   answerId: string
   feedback: Record<string, string>
   principle: string
@@ -28,9 +41,13 @@ export type Question = {
   after?: Block[]
 }
 
-/** True once a quiz answer is complete: an option, or a truth table with no empty cells. */
-export const isAnswered = (q: Question, choice: string | undefined) =>
-  !!choice && (q.type !== 'truthTable' || !choice.includes('-'))
+/** True once a quiz answer is complete: an option, or a table with no empty cells. */
+export const isAnswered = (q: Question, choice: string | undefined) => {
+  if (!choice) return false
+  if (q.type === 'truthTable') return !choice.includes('-')
+  if (q.type === 'fillTable') return choice.split('|').every((v) => v !== '')
+  return true
+}
 
 export type Lesson = {
   id: string
@@ -52,9 +69,21 @@ export type Lesson = {
   transfer: { prompt: Block[]; solution: Block[]; criteria: string[] }
   summary: string[]
   enrichments: { title: string; blocks: Block[] }[]
+  /** Prompt for the summary written from memory; empty means the default prompt. */
+  summaryPrompt: string
+  /** Parallel questions used only in spaced review. */
+  reviewQuestions: Question[]
 }
 
-export type GlossaryEntry = { term: string; en: string; lesson: number; lessonId: string; blocks: Block[] }
+export type GlossaryEntry = {
+  term: string
+  en: string
+  lesson: number
+  lessonId: string
+  blocks: Block[]
+  /** Other lessons the term appears in. */
+  appearsIn: string[]
+}
 
 export type Unit = {
   id: string
@@ -114,6 +143,7 @@ export let glossary: GlossaryEntry[] = []
 let loadedId: string | null = null
 let questionIndex = new Map<string, { lesson: Lesson; question: Question }>()
 let byId = new Map<string, Lesson>()
+let sectionIndex = new Map<string, { lesson: Lesson; section: Lesson['explain'][number] }>()
 
 export const loadedCourseId = () => loadedId
 
@@ -128,7 +158,12 @@ export async function loadCourse(id: string) {
   lessons = c.lessons
   units = c.units
   glossary = c.glossary
-  questionIndex = new Map(lessons.flatMap((l) => l.questions.map((q) => [q.id, { lesson: l, question: q }] as const)))
+  questionIndex = new Map(
+    lessons.flatMap((l) => [...l.questions, ...l.reviewQuestions].map((q) => [q.id, { lesson: l, question: q }] as const)),
+  )
+  sectionIndex = new Map(
+    lessons.flatMap((l) => l.explain.map((s, i) => [`${l.id}:${i}`, { lesson: l, section: s }] as const)),
+  )
   byId = new Map(lessons.map((l) => [l.id, l]))
   loadedId = id
   openCourseProgress(id)
@@ -145,6 +180,17 @@ export function lessonSummary(l: Lesson): string[] {
 }
 
 export const findQuestion = (qid: string) => questionIndex.get(qid)
+
+/** Questions that test the same skill, the given one first. Review rotates through them. */
+export function sameSkill(qid: string): string[] {
+  const q = questionIndex.get(qid)?.question
+  if (!q?.skill) return [qid]
+  const others = [...questionIndex.values()].filter((x) => x.question.skill === q.skill && x.question.id !== qid)
+  return [qid, ...others.map((x) => x.question.id)]
+}
+
+/** An explanation section saved for review: key "<lessonId>:<index>". */
+export const findSection = (key: string) => sectionIndex.get(key)
 
 export const getLesson = (id: string) => byId.get(id)
 export const getUnit = (id: string) => units.find((u) => u.id === id)

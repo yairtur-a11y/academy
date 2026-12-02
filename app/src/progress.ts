@@ -26,8 +26,17 @@ export type CourseProgress = {
   criteria: Record<string, boolean[]>
   /** Personal note per lesson. */
   notes: Record<string, string>
-  /** Spaced review: Leitner box and next due date (YYYY-MM-DD) per question id. */
-  srs: Record<string, { box: number; due: string }>
+  /**
+   * Spaced review: Leitner box, next due date (YYYY-MM-DD) and times reviewed, per item.
+   * Items are question ids, "term:<term>" for a saved concept, or "sec:<lessonId>:<index>" for a saved section.
+   */
+  srs: Record<string, { box: number; due: string; n?: number }>
+  /** Items the learner added to review with "שמור לחזרה". */
+  saved: string[]
+  /** Summary written from memory, per lesson. */
+  summaries: Record<string, string>
+  /** State of each interactive tool in the lessons, by tool id. */
+  tools: Record<string, unknown>
 }
 
 export type Settings = {
@@ -73,6 +82,9 @@ const emptyCourse = (): CourseProgress => ({
   criteria: {},
   notes: {},
   srs: {},
+  saved: [],
+  summaries: {},
+  tools: {},
 })
 const COURSE_KEYS = Object.keys(emptyCourse()) as (keyof CourseProgress)[]
 
@@ -254,13 +266,33 @@ export const nextReviewDate = (p: Progress) =>
     .map((s) => s.due)
     .sort()[0] ?? null
 
-/** A review answer moves the question up a box, or back to the first box when wrong. */
-export function reviewAnswer(qid: string, correct: boolean) {
+/** A review answer moves the item up a box, or back to the first box when wrong. */
+export function reviewAnswer(key: string, correct: boolean) {
   update((p) => {
-    const box = p.srs[qid]?.box ?? 0
-    return { ...p, srs: { ...p.srs, [qid]: schedule(correct ? box + 1 : 0) } }
+    const prev = p.srs[key]
+    const box = prev?.box ?? 0
+    return { ...p, srs: { ...p.srs, [key]: { ...schedule(correct ? box + 1 : 0), n: (prev?.n ?? 0) + 1 } } }
   })
 }
+
+/** "שמור לחזרה": the item joins the review queue for today, or leaves it when tapped again. */
+export function toggleSaved(key: string) {
+  update((p) => {
+    if (p.saved.includes(key)) {
+      const srs = { ...p.srs }
+      // A question also reviewed from practice stays in review; a saved-only item leaves with the mark.
+      if (key.includes(':')) delete srs[key]
+      return { ...p, saved: p.saved.filter((k) => k !== key), srs }
+    }
+    return { ...p, saved: [...p.saved, key], srs: { ...p.srs, [key]: { box: 0, due: today(), n: p.srs[key]?.n ?? 0 } } }
+  })
+}
+
+export const setSummary = (lessonId: string, text: string) =>
+  update((p) => ({ ...p, summaries: { ...p.summaries, [lessonId]: text } }))
+
+export const setToolState = (toolId: string, state: unknown) =>
+  update((p) => ({ ...p, tools: { ...p.tools, [toolId]: state } }))
 
 export const setNote = (lessonId: string, text: string) =>
   update((p) => ({ ...p, notes: { ...p.notes, [lessonId]: text } }))

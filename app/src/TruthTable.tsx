@@ -1,39 +1,67 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Question } from './content'
+import { normalizeCell, type Question } from './content'
 import { choose, practiceState, tryAnswer, useProgress } from './progress'
 import { Blocks, Inline } from './Text'
 
-// Interactive truth tables. The learner taps each empty cell to set it to
-// א (true) or ש (false). Values are kept as a string, one character per blank
-// cell in reading order: 'T', 'F', or '-' for a cell not filled yet.
+// Tables to fill, in two kinds:
+// - Truth table: the learner taps each empty cell to set it to א (true) or ש (false).
+//   Values are kept as a string, one character per blank: 'T', 'F', or '-' for not filled yet.
+// - Fill table: the learner types a value (a number, a word). Values are kept as the typed
+//   texts joined by "|"; numbers compare by value, so "1,200" matches "1200".
 
 type Mark = 'right' | 'wrong' | 'reveal' | undefined
 
 const SHOW = { T: 'א', F: 'ש', '-': '' } as const
 const SAY = { T: 'אמת', F: 'שקר', '-': 'לא מולא' } as const
 
-const blankCount = (q: Question) => q.answerId.length
+const isFill = (q: Question) => q.type === 'fillTable'
+/** The right value of each blank, in reading order. */
+const expected = (q: Question): string[] =>
+  isFill(q) ? q.table!.rows.flatMap((r) => r.filter((c) => c.blank).map((c) => c.v ?? '')) : [...q.answerId]
+const blankCount = (q: Question) => expected(q).length
+
+const decode = (q: Question, s: string | undefined): string[] => {
+  const n = blankCount(q)
+  if (!s) return Array(n).fill(isFill(q) ? '' : '-')
+  return isFill(q) ? s.split('|').concat(Array(n).fill('')).slice(0, n) : [...s]
+}
+const encode = (q: Question, v: string[]) => (isFill(q) ? v.map((x) => x.replace(/\|/g, '')).join('|') : v.join(''))
+/** The form stored as a practice try, comparable to answerId. */
+const encodeTry = (q: Question, v: string[]) => (isFill(q) ? v.map(normalizeCell).join('|') : v.join(''))
+const cellOk = (q: Question, v: string[], i: number) =>
+  isFill(q) ? normalizeCell(v[i]) === normalizeCell(expected(q)[i]) : v[i] === q.answerId[i]
+const isEmpty = (q: Question, v: string) => (isFill(q) ? v.trim() === '' : v === '-')
+const complete = (q: Question, v: string[]) => v.every((x) => !isEmpty(q, x))
+
+/** True when a stored answer (quiz choice) is right. */
+export const tableCorrect = (q: Question, stored: string | undefined) => {
+  const v = decode(q, stored)
+  return complete(q, v) && v.every((_, i) => cellOk(q, v, i))
+}
+
 const nextValue = (v: string) => (v === 'T' ? 'F' : 'T')
 
-/** The table itself. `marks[i]` colours blank cell i; with 'reveal' it shows the correct value. */
+/** The table itself. `marks[i]` colours blank cell i; with 'reveal' it shows the right value. */
 function Grid({
   q,
   values,
   marks = [],
   locked,
-  onToggle,
+  onChange,
 }: {
   q: Question
-  values: string
+  values: string[]
   marks?: Mark[]
   locked?: boolean
-  onToggle?: (i: number) => void
+  onChange?: (i: number, value: string) => void
 }) {
   const t = q.table!
+  const right = expected(q)
+  const fill = isFill(q)
   let k = -1
   return (
     <div className="table-wrap tt-wrap">
-      <table className="truth-table">
+      <table className={fill ? 'truth-table fill-table' : 'truth-table'}>
         <thead>
           <tr>
             {t.head.map((h, i) => (
@@ -56,15 +84,38 @@ function Grid({
                 k++
                 const i = k
                 const mark = marks[i]
+                const where = `שורה ${r + 1}, עמודה ${t.head[j].replace(/[`*]/g, '')}`
+                if (fill) {
+                  const numeric = /^-?[\d,.]+%?$/.test(right[i].trim())
+                  return (
+                    <td key={j}>
+                      {mark === 'reveal' ? (
+                        <span className="fill-cell reveal" aria-label={`${where}: ${right[i]}`}>
+                          <bdi>{right[i]}</bdi>
+                          {values[i] && <s className="fill-was">{values[i]}</s>}
+                        </span>
+                      ) : (
+                        <input
+                          className={`fill-cell${mark ? ` ${mark}` : ''}`}
+                          value={values[i]}
+                          readOnly={locked}
+                          inputMode={numeric ? 'decimal' : 'text'}
+                          dir="auto"
+                          aria-label={where}
+                          onChange={(e) => onChange?.(i, e.target.value)}
+                        />
+                      )}
+                    </td>
+                  )
+                }
                 const v = (mark === 'reveal' ? q.answerId[i] : values[i]) as 'T' | 'F' | '-'
-                const label = `שורה ${r + 1}, עמודה ${t.head[j].replace(/`/g, '')}: ${SAY[v]}`
                 return (
                   <td key={j}>
                     <button
                       className={`tt-cell ${v === '-' ? 'is-empty' : v === 'T' ? 'is-t' : 'is-f'}${mark ? ` ${mark}` : ''}`}
                       disabled={locked}
-                      aria-label={label}
-                      onClick={() => onToggle?.(i)}
+                      aria-label={`${where}: ${SAY[v]}`}
+                      onClick={() => onChange?.(i, nextValue(values[i]))}
                     >
                       {SHOW[v] || <span aria-hidden="true">?</span>}
                     </button>
@@ -79,11 +130,19 @@ function Grid({
   )
 }
 
-const Legend = () => (
+const Legend = ({ q }: { q: Question }) => (
   <p className="meta tt-legend">
-    לחיצה על תא מחליפה בין <strong>א</strong> (אמת) ל<strong>ש</strong> (שקר).
+    {isFill(q) ? (
+      'מלא את התאים הריקים. במספרים אפשר לכתוב עם פסיקים או בלעדיהם.'
+    ) : (
+      <>
+        לחיצה על תא מחליפה בין <strong>א</strong> (אמת) ל<strong>ש</strong> (שקר).
+      </>
+    )}
   </p>
 )
+
+const setAt = (v: string[], i: number, x: string) => v.map((y, k) => (k === i ? x : y))
 
 /** Practice: fill, check; one more try after a miss; after two misses the right table is shown. */
 export function PracticeTable({ q }: { q: Question }) {
@@ -91,8 +150,8 @@ export function PracticeTable({ q }: { q: Question }) {
   const tries = p.tries[q.id] ?? []
   const { solved, failed, done } = practiceState(tries, q.answerId)
   const last = tries[tries.length - 1]
-  const n = blankCount(q)
-  const [draft, setDraft] = useState(() => last ?? '-'.repeat(n))
+  const lastV = last ? decode(q, last) : null
+  const [draft, setDraft] = useState<string[]>(() => decode(q, last))
   const verdictRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -100,28 +159,23 @@ export function PracticeTable({ q }: { q: Question }) {
   }, [tries.length])
 
   // After a miss, cells still holding the checked wrong value stay red until changed.
-  const marks: Mark[] = Array.from({ length: n }, (_, i) => {
+  const marks: Mark[] = draft.map((_, i) => {
     if (solved) return 'right'
-    if (failed) return draft[i] === q.answerId[i] ? 'right' : 'reveal'
-    if (last && draft[i] === last[i] && last[i] !== q.answerId[i]) return 'wrong'
+    if (failed) return cellOk(q, draft, i) ? 'right' : 'reveal'
+    if (lastV && encodeTry(q, [draft[i]]) === encodeTry(q, [lastV[i]]) && !cellOk(q, lastV, i)) return 'wrong'
     return undefined
   })
-  const wrongCount = last && !done ? [...last].filter((v, i) => v !== q.answerId[i]).length : 0
-  const complete = !draft.includes('-')
+  const wrongCount = lastV && !done ? lastV.filter((_, i) => !cellOk(q, lastV, i)).length : 0
+  const full = complete(q, draft)
+  const same = last === encodeTry(q, draft)
 
   return (
     <div className="card question tt-question">
       <div className="prose q-prompt">
         <Blocks blocks={q.prompt} />
       </div>
-      {!done && <Legend />}
-      <Grid
-        q={q}
-        values={draft}
-        marks={marks}
-        locked={done}
-        onToggle={(i) => setDraft((d) => d.slice(0, i) + nextValue(d[i]) + d.slice(i + 1))}
-      />
+      {!done && <Legend q={q} />}
+      <Grid q={q} values={draft} marks={marks} locked={done} onChange={(i, x) => setDraft((d) => setAt(d, i, x))} />
       {q.after && q.after.length > 0 && (
         <div className="prose">
           <Blocks blocks={q.after} />
@@ -130,10 +184,10 @@ export function PracticeTable({ q }: { q: Question }) {
       {!done && (
         <button
           className="btn primary"
-          disabled={!complete || draft === last}
-          onClick={() => tryAnswer(q.id, draft, q.answerId)}
+          disabled={!full || same}
+          onClick={() => tryAnswer(q.id, encodeTry(q, draft), q.answerId)}
         >
-          {!complete ? 'מלא את כל התאים' : draft === last ? 'שנה תא כדי לבדוק שוב' : 'בדיקה'}
+          {!full ? 'מלא את כל התאים' : same ? 'שנה תא כדי לבדוק שוב' : 'בדיקה'}
         </button>
       )}
       <div ref={verdictRef} aria-live="polite">
@@ -169,24 +223,21 @@ export function PracticeTable({ q }: { q: Question }) {
 /** Quiz: fill freely; feedback only after submission (reveal). */
 export function QuizTable({ q, reveal }: { q: Question; reveal?: boolean }) {
   const p = useProgress()
-  const n = blankCount(q)
-  const values = p.choices[q.id] ?? '-'.repeat(n)
-  const marks: Mark[] | undefined = reveal
-    ? Array.from({ length: n }, (_, i) => (values[i] === q.answerId[i] ? 'right' : 'reveal'))
-    : undefined
-  const correct = values === q.answerId
+  const values = decode(q, p.choices[q.id])
+  const marks: Mark[] | undefined = reveal ? values.map((_, i) => (cellOk(q, values, i) ? 'right' : 'reveal')) : undefined
+  const correct = tableCorrect(q, p.choices[q.id])
   return (
     <>
       <div className="prose q-prompt">
         <Blocks blocks={q.prompt} />
       </div>
-      {!reveal && <Legend />}
+      {!reveal && <Legend q={q} />}
       <Grid
         q={q}
         values={values}
         marks={marks}
         locked={reveal}
-        onToggle={(i) => choose(q.id, values.slice(0, i) + nextValue(values[i]) + values.slice(i + 1))}
+        onChange={(i, x) => choose(q.id, encode(q, setAt(values, i, x)))}
       />
       {q.after && q.after.length > 0 && (
         <div className="prose">
@@ -207,36 +258,28 @@ export function QuizTable({ q, reveal }: { q: Question; reveal?: boolean }) {
 
 /** Spaced review: one check, then the answer. */
 export function ReviewTable({ q, onAnswer }: { q: Question; onAnswer: (correct: boolean) => void }) {
-  const n = blankCount(q)
-  const [draft, setDraft] = useState('-'.repeat(n))
+  const [draft, setDraft] = useState<string[]>(() => decode(q, undefined))
   const [checked, setChecked] = useState(false)
-  const correct = draft === q.answerId
-  const marks: Mark[] | undefined = checked
-    ? Array.from({ length: n }, (_, i) => (draft[i] === q.answerId[i] ? 'right' : 'reveal'))
-    : undefined
+  const correct = draft.every((_, i) => cellOk(q, draft, i))
+  const marks: Mark[] | undefined = checked ? draft.map((_, i) => (cellOk(q, draft, i) ? 'right' : 'reveal')) : undefined
+  const full = complete(q, draft)
   return (
     <div className="card question tt-question">
       <div className="prose q-prompt">
         <Blocks blocks={q.prompt} />
       </div>
-      {!checked && <Legend />}
-      <Grid
-        q={q}
-        values={draft}
-        marks={marks}
-        locked={checked}
-        onToggle={(i) => setDraft((d) => d.slice(0, i) + nextValue(d[i]) + d.slice(i + 1))}
-      />
+      {!checked && <Legend q={q} />}
+      <Grid q={q} values={draft} marks={marks} locked={checked} onChange={(i, x) => setDraft((d) => setAt(d, i, x))} />
       {!checked ? (
         <button
           className="btn primary"
-          disabled={draft.includes('-')}
+          disabled={!full}
           onClick={() => {
             setChecked(true)
             onAnswer(correct)
           }}
         >
-          {draft.includes('-') ? 'מלא את כל התאים' : 'בדיקה'}
+          {full ? 'בדיקה' : 'מלא את כל התאים'}
         </button>
       ) : (
         <div className={`verdict ${correct ? 'right' : 'wrong'}`} aria-live="polite">
