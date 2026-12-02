@@ -11,7 +11,7 @@ export type Block =
   | { t: 'details'; summary: string; blocks: Block[] }
   | { t: 'tool'; kind: ToolKind; id: string; data: unknown }
 
-export type ToolKind = 'evidence' | 'roles' | 'fix' | 'order' | 'compare' | 'case'
+export type ToolKind = 'evidence' | 'roles' | 'fix' | 'order' | 'compare' | 'case' | 'simulate'
 
 export type Option = { id: string; label: string; text: string }
 

@@ -2,6 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import type { Block, Option, ToolKind } from './content'
 import { setToolState, useProgress } from './progress'
 import { Blocks, Inline } from './Text'
+import { SimulateTool, type Simulate } from './Simulator'
 
 // Interactive tools placed inside lesson text (```evidence, ```roles … in the Markdown).
 // Each keeps its state in progress under its tool id, so it survives leaving the lesson.
@@ -37,6 +38,7 @@ const TITLES: Record<ToolKind, string> = {
   order: 'סידור לפי הסדר',
   compare: 'השוואה',
   case: 'מקרה בשלבים',
+  simulate: 'סימולטור',
 }
 
 export function ToolBlock({ kind, id, data }: { kind: ToolKind; id: string; data: unknown }) {
@@ -55,6 +57,8 @@ export function ToolBlock({ kind, id, data }: { kind: ToolKind; id: string; data
         return <CompareTool d={data as Compare} />
       case 'case':
         return <CaseTool id={id} d={data as Case} />
+      case 'simulate':
+        return <SimulateTool id={id} d={data as Simulate} />
     }
   })()
   return (

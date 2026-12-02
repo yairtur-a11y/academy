@@ -233,7 +233,7 @@ const feedbackFor = (body, blocks, where) =>
 // The fence holds Markdown. Paragraphs that start with a known field name and a colon ("הסבר: …")
 // begin that field; everything up to the next field belongs to it.
 
-const TOOL_KINDS = new Set(['evidence', 'roles', 'fix', 'order', 'compare', 'case'])
+const TOOL_KINDS = new Set(['evidence', 'roles', 'fix', 'order', 'compare', 'case', 'simulate'])
 const FIELD_NAMES = ['קביעה', 'תפקידים', 'תיקונים', 'תשובה', 'בדיקה עצמית', 'הסבר', 'סדר גמיש', 'שאלה', 'דיון', 'ניתוח']
 const FIELD = new RegExp(`^(${FIELD_NAMES.join('|')}):\\s*([\\s\\S]*)$`)
 
@@ -395,6 +395,182 @@ function parseCase(blocks, where) {
   return { steps, summary }
 }
 
+// ---------- ```simulate: sliders and results computed from a small, closed formula language ----------
+// Lines in the fence:
+//   קלט: id | label | unit | min..max | step | start
+//   ביניים: id = formula
+//   תוצאה: id = formula | label | unit
+//   פס: id, id, …            (optional: a stacked bar of these results)
+// Everything else is Markdown: a prompt, and the fields "שאלה:" (predict first) and "הסבר:".
+// Formulas allow numbers, ids, + - * / ( ), comparisons, and min, max, abs, round, if(cond, a, b).
+// They are compiled here into a small tree; the app only evaluates the tree, never code.
+
+const SIM_FUNCS = { min: [1, Infinity], max: [1, Infinity], abs: [1, 1], round: [1, 2], if: [3, 3] }
+
+function compileFormula(src, known, where) {
+  const toks = []
+  const re = /\s*(?:(\d+(?:\.\d+)?)|([A-Za-z_][A-Za-z0-9_]*)|(<=|>=|==|!=|[-+*/(),<>]))/y
+  let i = 0
+  const s = src.trim()
+  while (i < s.length) {
+    re.lastIndex = i
+    const m = re.exec(s)
+    if (!m || m[0].length === 0) throw new Error(`unexpected "${s.slice(i, i + 8)}"`)
+    toks.push(m[1] ? { num: Number(m[1]) } : m[2] ? { id: m[2] } : { op: m[3] })
+    i = re.lastIndex
+    while (i < s.length && /\s/.test(s[i])) i++
+  }
+  let p = 0
+  const peek = () => toks[p]
+  const isOp = (o) => peek()?.op === o
+  const expect = (o) => {
+    if (!isOp(o)) throw new Error(`expected "${o}"`)
+    p++
+  }
+  const cmp = () => {
+    let a = add()
+    while (peek() && ['<', '>', '<=', '>=', '==', '!='].includes(peek().op)) {
+      const op = toks[p++].op
+      a = { op, a, b: add() }
+    }
+    return a
+  }
+  const add = () => {
+    let a = mul()
+    while (isOp('+') || isOp('-')) {
+      const op = toks[p++].op
+      a = { op, a, b: mul() }
+    }
+    return a
+  }
+  const mul = () => {
+    let a = unary()
+    while (isOp('*') || isOp('/')) {
+      const op = toks[p++].op
+      a = { op, a, b: unary() }
+    }
+    return a
+  }
+  const unary = () => {
+    if (isOp('-')) {
+      p++
+      return { op: 'neg', a: unary() }
+    }
+    return atom()
+  }
+  const atom = () => {
+    const t = toks[p++]
+    if (!t) throw new Error('formula ends too early')
+    if (t.num !== undefined) return { n: t.num }
+    if (t.op === '(') {
+      const e = cmp()
+      expect(')')
+      return e
+    }
+    if (t.id) {
+      if (isOp('(')) {
+        const arity = SIM_FUNCS[t.id]
+        if (!arity) throw new Error(`unknown function "${t.id}"`)
+        p++
+        const args = [cmp()]
+        while (isOp(',')) {
+          p++
+          args.push(cmp())
+        }
+        expect(')')
+        if (args.length < arity[0] || args.length > arity[1]) throw new Error(`${t.id}() takes ${arity[0]}–${arity[1]} arguments`)
+        return { f: t.id, args }
+      }
+      if (!known.has(t.id)) throw new Error(`unknown name "${t.id}" (define it earlier)`)
+      return { v: t.id }
+    }
+    throw new Error(`unexpected "${t.op}"`)
+  }
+  try {
+    const tree = cmp()
+    if (p !== toks.length) throw new Error(`unexpected "${toks[p].op ?? toks[p].id ?? toks[p].num}"`)
+    return tree
+  } catch (e) {
+    fail(where, `simulate: formula "${src}": ${e.message}`)
+    return { n: 0 }
+  }
+}
+
+/** Same evaluation as the app (src/Simulator.tsx), used here to check the start values. */
+function evalFormula(t, env) {
+  if (t.n !== undefined) return t.n
+  if (t.v !== undefined) return env[t.v]
+  if (t.f) {
+    const a = t.args.map((x) => evalFormula(x, env))
+    if (t.f === 'if') return a[0] ? a[1] : a[2]
+    if (t.f === 'round') return Math.round(a[0] * 10 ** (a[1] ?? 0)) / 10 ** (a[1] ?? 0)
+    return t.f === 'abs' ? Math.abs(a[0]) : Math[t.f](...a)
+  }
+  const x = evalFormula(t.a, env)
+  if (t.op === 'neg') return -x
+  const y = evalFormula(t.b, env)
+  return { '+': x + y, '-': x - y, '*': x * y, '/': x / y, '<': +(x < y), '>': +(x > y), '<=': +(x <= y), '>=': +(x >= y), '==': +(x === y), '!=': +(x !== y) }[t.op]
+}
+
+const SIM_LINE = /^(קלט|ביניים|תוצאה|פס):\s*(.+)$/
+
+function parseSimulate(src, where) {
+  const known = new Set()
+  const inputs = []
+  const steps = []
+  let bar = null
+  const rest = []
+  for (const line of src.split('\n')) {
+    const m = line.trim().match(SIM_LINE)
+    if (!m) {
+      rest.push(line)
+      continue
+    }
+    const [, kind, body] = m
+    const parts = body.split('|').map((s) => s.trim())
+    if (kind === 'קלט') {
+      const [id, label, unit, range, step, start] = parts
+      const r = (range ?? '').match(/^(-?\d+(?:\.\d+)?)\s*\.\.\s*(-?\d+(?:\.\d+)?)$/)
+      const inp = { id, label, unit: unit ?? '', min: r ? +r[1] : NaN, max: r ? +r[2] : NaN, step: +step, start: +start }
+      if (!/^[A-Za-z_]\w*$/.test(id ?? '')) fail(where, `simulate: input name "${id}" should be English letters`)
+      if (!label) fail(where, `simulate: input "${id}" has no label`)
+      if (!(inp.min < inp.max) || !(inp.step > 0) || !(inp.start >= inp.min && inp.start <= inp.max))
+        fail(where, `simulate: input "${id}" needs "min..max | step | start" with start inside the range`)
+      if (known.has(id)) fail(where, `simulate: "${id}" is defined twice`)
+      known.add(id)
+      inputs.push(inp)
+    } else if (kind === 'ביניים' || kind === 'תוצאה') {
+      const eq = parts[0].match(/^([A-Za-z_]\w*)\s*=\s*(.+)$/)
+      if (!eq) {
+        fail(where, `simulate: "${kind}:" should look like "name = formula"`)
+        continue
+      }
+      const [, id, formula] = eq
+      const tree = compileFormula(formula, known, where)
+      if (known.has(id)) fail(where, `simulate: "${id}" is defined twice`)
+      known.add(id)
+      if (kind === 'תוצאה' && !parts[1]) fail(where, `simulate: result "${id}" has no label`)
+      steps.push({ id, tree, show: kind === 'תוצאה', label: parts[1] ?? '', unit: parts[2] ?? '' })
+    } else bar = parts[0].split(',').map((s) => s.trim()).filter(Boolean)
+  }
+  if (!inputs.length) fail(where, 'simulate: needs at least one "קלט:" line')
+  if (!steps.some((s) => s.show)) fail(where, 'simulate: needs at least one "תוצאה:" line')
+  const results = new Set(steps.filter((s) => s.show).map((s) => s.id))
+  if (bar) {
+    if (bar.length < 2) fail(where, 'simulate: "פס:" needs at least two results')
+    for (const id of bar) if (!results.has(id)) fail(where, `simulate: "פס:" names "${id}", which is not a result`)
+  }
+  // Check that the start values give finite numbers.
+  const env = Object.fromEntries(inputs.map((i) => [i.id, i.start]))
+  for (const s of steps) {
+    env[s.id] = evalFormula(s.tree, env)
+    if (!Number.isFinite(env[s.id])) fail(where, `simulate: "${s.id}" is not a number at the start values`)
+  }
+  const [pre, f] = fields(blocksFrom(rest.join('\n')))
+  if (f['שאלה'] && !f['הסבר']) fail(where, 'simulate: a "שאלה:" needs a "הסבר:" to reveal')
+  return { prompt: pre, inputs, steps, bar, question: f['שאלה']?.blocks ?? [], explain: f['הסבר']?.blocks ?? [] }
+}
+
 const TOOL_PARSERS = {
   evidence: parseEvidence,
   roles: parseRoles,
@@ -410,7 +586,10 @@ function prepareTools(blocks, lessonId, counter, where) {
     if (b.t === 'tool') {
       counter.n++
       b.id = `${lessonId}-t${counter.n}`
-      b.data = TOOL_PARSERS[b.kind](blocksFrom(b.src), `${where} › ${b.kind}`) ?? null
+      b.data =
+        b.kind === 'simulate'
+          ? parseSimulate(b.src, where)
+          : (TOOL_PARSERS[b.kind](blocksFrom(b.src), `${where} › ${b.kind}`) ?? null)
       delete b.src
     } else if (b.blocks) prepareTools(b.blocks, lessonId, counter, where)
   }
