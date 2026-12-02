@@ -83,6 +83,8 @@ function toBlock(n, headingShift) {
     }
     case 'code':
       // ```evidence, ```case … — an interactive tool, parsed when the lesson is assembled
+      // ```clause — contract wording in English, shown left-to-right. Line breaks are joined into one paragraph
+      if (n.lang === 'clause') return { t: 'clause', text: n.value.replace(/\s*\n\s*/g, ' ').trim() }
       return TOOL_KINDS.has(n.lang) ? { t: 'tool', kind: n.lang, src: n.value } : null
     case 'thematicBreak':
       return null

@@ -94,7 +94,25 @@ function isolate(text: string, key: string): ReactNode[] {
   return isolateLatin(text, key)
 }
 
+// An English quotation between Hebrew gershayim (״Section 3.14(c) of the …״) is one LTR run,
+// so its own punctuation and parentheses keep their order. Only multi-word quotes with no Hebrew letters
+// qualify, starting with a Latin letter or digit, so the gap between two short quotes (״P״, ״Q״) never matches.
+const EN_QUOTE = /״([A-Za-z0-9][^״֐-׿]*\s[^״֐-׿]*[^\s״])״/
+
 function isolateLatin(text: string, key: string): ReactNode[] {
+  const q = text.match(EN_QUOTE)
+  if (q && q.index !== undefined) {
+    const end = q.index + q[0].length
+    return [
+      ...isolateLatin(text.slice(0, q.index), `${key}-a`),
+      '״',
+      <bdi dir="ltr" lang="en" key={`${key}-q`}>
+        {q[1]}
+      </bdi>,
+      '״',
+      ...isolateLatin(text.slice(end), `${key}-b`),
+    ]
+  }
   const out: ReactNode[] = []
   let last = 0
   let i = 0
@@ -155,6 +173,12 @@ function BlockView({ b }: { b: Block }) {
       return (
         <blockquote>
           <Blocks blocks={b.blocks} />
+        </blockquote>
+      )
+    case 'clause':
+      return (
+        <blockquote className="clause" dir="ltr" lang="en">
+          {b.text}
         </blockquote>
       )
     case 'ol':

@@ -25,6 +25,17 @@
 
 ההרחבה נפתחת מתחת לפסקה, ונסגרת באותה לחיצה. הקריאה ממשיכה מאותה נקודה. גם מונחים כמו M&A, S&P 500 ו־Earn-out מוצגים כאן בכיוון הנכון בתוך משפט בעברית.
 
+### נוסח חוזי באנגלית
+
+גוש `clause` מציג נוסח חוזי משמאל לימין. מספר סעיף בתוך משפט בעברית, כמו `3.14(c)`, נכתב בתוך backticks:
+
+```clause
+Any disclosure set forth in any section of the Disclosure Schedule shall
+be deemed disclosed for purposes of each other section to which the
+relevance of such disclosure is reasonably apparent on the face of such
+disclosure.
+```
+
 ### כרטיס השוואה
 
 ```compare

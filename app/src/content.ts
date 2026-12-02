@@ -5,6 +5,7 @@ export type Block =
   | { t: 'p'; text: string }
   | { t: 'h'; depth: number; text: string }
   | { t: 'quote'; blocks: Block[] }
+  | { t: 'clause'; text: string }
   | { t: 'ol' | 'ul'; items: string[] }
   | { t: 'table'; head: string[]; rows: string[][]; align: (string | null)[] }
   | { t: 'details'; summary: string; blocks: Block[] }
