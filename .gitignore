@@ -4,3 +4,6 @@ app/src/content/course.json
 .claude/settings.local.json
 *.log
 .DS_Store
+
+# source materials for courses (books, PDFs, slides) stay local, never published
+sources/

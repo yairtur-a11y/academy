@@ -1,5 +1,7 @@
-// Converts the course Markdown files in ../../content (the single source of truth)
+// Converts the course Markdown files in ../../courses/logic (the single source of truth)
 // into src/content/course.json for the app. Fails the build on any content error.
+// The app still serves one course; reading every folder under courses/ comes with the
+// multi-course engine.
 //
 //   node scripts/build-content.mjs
 
@@ -11,8 +13,8 @@ import { gfmTable } from 'micromark-extension-gfm-table'
 import { gfmTableFromMarkdown } from 'mdast-util-gfm-table'
 
 const here = dirname(fileURLToPath(import.meta.url))
-// content/syllabus.md (unit titles), content/glossary.md, content/lessons/*.md
-const CONTENT_DIR = resolve(here, '..', '..', 'content')
+// courses/logic/syllabus.md (unit titles), glossary.md, lessons/*.md
+const CONTENT_DIR = resolve(here, '..', '..', 'courses', 'logic')
 const LESSONS_DIR = join(CONTENT_DIR, 'lessons')
 const LEVELS = ['בסיסי', 'בינוני', 'מאתגר']
 const OUT = resolve(here, '..', 'src', 'content', 'course.json')
@@ -349,12 +351,12 @@ function parseLesson(title, blocks, unitNo, file) {
   return lesson
 }
 
-// ---------- Syllabus metadata from the handoff document ----------
+// ---------- Unit metadata from syllabus.md ----------
 
-function readUnits(handoffMd) {
-  const blocks = blocksFrom(handoffMd)
+function readUnits(syllabusMd) {
+  const blocks = blocksFrom(syllabusMd)
   const table = blocks.find((b) => b.t === 'table' && b.head[0] === 'יחידה')
-  if (!table) throw new Error('syllabus table not found in handoff document')
+  if (!table) throw new Error('unit table not found in syllabus.md')
   return table.rows.map((r) => {
     const m = r[0].match(/^(\d+)\.\s*(.+)$/)
     // optional 4th column: a note shown under the unit, e.g. a recommended prerequisite
