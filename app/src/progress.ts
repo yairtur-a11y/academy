@@ -1,11 +1,15 @@
 import { useSyncExternalStore } from 'react'
 
-const KEY = 'logic-course:progress'
+// Stored as one object for all courses: display settings, plus learning progress per course.
+// The first version kept a single course under 'logic-course:progress'; it is read once and left in place.
+const KEY = 'academy:progress'
+const LEGACY_KEY = 'logic-course:progress'
+const LEGACY_COURSE = 'logic'
 
 export type QuizResult = { last: number; best: number; attempts: number; total: number }
 
-export type Progress = {
-  schemaVersion: 1
+/** Learning progress in one course. */
+export type CourseProgress = {
   /** Lesson the learner is in the middle of, and the step they were on. */
   active: { lessonId: string; step: number } | null
   completed: string[]
@@ -24,7 +28,9 @@ export type Progress = {
   notes: Record<string, string>
   /** Spaced review: Leitner box and next due date (YYYY-MM-DD) per question id. */
   srs: Record<string, { box: number; due: string }>
-  // ---- settings ----
+}
+
+export type Settings = {
   textSize: 0 | 1 | 2 | 3
   font: 'system' | 'heebo' | 'frank'
   spacing: 'normal' | 'relaxed'
@@ -35,10 +41,28 @@ export type Progress = {
   termLinks: boolean
 }
 
-export type Settings = Pick<Progress, 'textSize' | 'font' | 'spacing' | 'theme' | 'reviewSize' | 'termLinks'>
+/** What the screens see: the open course's progress together with the settings. */
+export type Progress = CourseProgress & Settings
 
-const empty = (): Progress => ({
-  schemaVersion: 1,
+type Stored = {
+  schemaVersion: 2
+  settings: Settings
+  /** The course opened last, for "continue where you left off". */
+  lastCourse: string | null
+  courses: Record<string, CourseProgress>
+}
+
+export const DEFAULT_SETTINGS: Settings = {
+  textSize: 1,
+  font: 'system',
+  spacing: 'normal',
+  theme: 'system',
+  reviewSize: 10,
+  termLinks: true,
+}
+const SETTING_KEYS = Object.keys(DEFAULT_SETTINGS) as (keyof Settings)[]
+
+const emptyCourse = (): CourseProgress => ({
   active: null,
   completed: [],
   choices: {},
@@ -49,50 +73,109 @@ const empty = (): Progress => ({
   criteria: {},
   notes: {},
   srs: {},
-  ...DEFAULT_SETTINGS,
 })
+const COURSE_KEYS = Object.keys(emptyCourse()) as (keyof CourseProgress)[]
 
-export const DEFAULT_SETTINGS: Settings = {
-  textSize: 1,
-  font: 'system',
-  spacing: 'normal',
-  theme: 'system',
-  reviewSize: 10,
-  termLinks: true,
+const emptyStored = (): Stored => ({ schemaVersion: 2, settings: { ...DEFAULT_SETTINGS }, lastCourse: null, courses: {} })
+
+function pick<T>(data: Record<string, unknown>, keys: (keyof T)[]): Partial<T> {
+  return Object.fromEntries(keys.filter((k) => (k as string) in data).map((k) => [k, data[k as string]])) as Partial<T>
 }
 
-let storageProblem: string | null = null
-
-function load(): Progress {
-  try {
-    const raw = localStorage.getItem(KEY)
-    if (!raw) return empty()
-    const data = JSON.parse(raw)
-    if (data?.schemaVersion !== 1) throw new Error('unknown schema')
-    return { ...empty(), ...data }
-  } catch {
-    storageProblem = 'לא הצלחנו לקרוא את ההתקדמות השמורה. אפשר להמשיך ללמוד, וההתקדמות תישמר מעכשיו.'
-    return empty()
+/** A first-version save (one course, settings mixed in) as the stored shape. */
+function fromLegacy(data: Record<string, unknown>): Stored {
+  return {
+    schemaVersion: 2,
+    settings: { ...DEFAULT_SETTINGS, ...pick<Settings>(data, SETTING_KEYS) },
+    lastCourse: LEGACY_COURSE,
+    courses: { [LEGACY_COURSE]: { ...emptyCourse(), ...pick<CourseProgress>(data, COURSE_KEYS) } },
   }
 }
 
-let state: Progress = load()
+const isLegacy = (data: unknown): data is Record<string, unknown> =>
+  (data as { schemaVersion?: number })?.schemaVersion === 1 && Array.isArray((data as { completed?: unknown }).completed)
+const isStored = (data: unknown): data is Stored =>
+  (data as { schemaVersion?: number })?.schemaVersion === 2 && typeof (data as Stored).courses === 'object'
+
+/** Fills in anything missing from a stored object (older or hand-edited backups). */
+const normalize = (data: Stored): Stored => ({
+  ...emptyStored(),
+  ...data,
+  settings: { ...DEFAULT_SETTINGS, ...data.settings },
+  courses: data.courses ?? {},
+})
+
+let storageProblem: string | null = null
+
+function load(): Stored {
+  try {
+    const raw = localStorage.getItem(KEY)
+    if (raw) {
+      const data = JSON.parse(raw)
+      if (!isStored(data)) throw new Error('unknown schema')
+      return normalize(data)
+    }
+    const legacy = localStorage.getItem(LEGACY_KEY)
+    if (!legacy) return emptyStored()
+    const data = JSON.parse(legacy)
+    if (!isLegacy(data)) throw new Error('unknown schema')
+    const migrated = fromLegacy(data)
+    localStorage.setItem(KEY, JSON.stringify(migrated))
+    return migrated
+  } catch {
+    storageProblem = 'לא הצלחנו לקרוא את ההתקדמות השמורה. אפשר להמשיך ללמוד, וההתקדמות תישמר מעכשיו.'
+    return emptyStored()
+  }
+}
+
+let stored: Stored = load()
+/** The course whose progress the screens see; set when a course is opened. */
+let current: string | null = null
 const listeners = new Set<() => void>()
+
+function makeView(): Progress {
+  const c = current ? stored.courses[current] : undefined
+  return { ...emptyCourse(), ...c, ...stored.settings }
+}
+let view: Progress = makeView()
 
 function save() {
   try {
-    localStorage.setItem(KEY, JSON.stringify(state))
+    localStorage.setItem(KEY, JSON.stringify(stored))
     if (storageProblem?.startsWith('השמירה')) storageProblem = null
   } catch {
     storageProblem = 'השמירה במכשיר נכשלה. אפשר להמשיך ללמוד, אבל ייתכן שההתקדמות לא תישמר.'
   }
 }
 
-export function update(fn: (p: Progress) => Progress) {
-  state = fn(state)
+function commit(next: Stored) {
+  stored = next
+  view = makeView()
   save()
   listeners.forEach((l) => l())
 }
+
+/** Changes the open course's progress or the settings. */
+export function update(fn: (p: Progress) => Progress) {
+  const next = fn(view)
+  if (next === view) return
+  const data = next as unknown as Record<string, unknown>
+  commit({
+    ...stored,
+    settings: { ...stored.settings, ...pick<Settings>(data, SETTING_KEYS) },
+    courses: current
+      ? { ...stored.courses, [current]: { ...emptyCourse(), ...pick<CourseProgress>(data, COURSE_KEYS) } }
+      : stored.courses,
+  })
+}
+
+/** Points progress at a course. Called by loadCourse. */
+export function openCourseProgress(id: string) {
+  current = id
+  commit({ ...stored, lastCourse: id })
+}
+
+export const lastCourseId = () => stored.lastCourse
 
 export function useProgress(): Progress {
   return useSyncExternalStore(
@@ -100,7 +183,7 @@ export function useProgress(): Progress {
       listeners.add(cb)
       return () => listeners.delete(cb)
     },
-    () => state,
+    () => view,
   )
 }
 
@@ -229,7 +312,7 @@ export function completeLesson(lessonId: string) {
 
 export async function exportProgress() {
   const date = new Date().toISOString().slice(0, 10)
-  const file = new File([JSON.stringify(state, null, 1)], `logic-course-backup-${date}.json`, {
+  const file = new File([JSON.stringify(stored, null, 1)], `academy-backup-${date}.json`, {
     type: 'application/json',
   })
   // On iPhone the share sheet offers "Save to Files"; elsewhere fall back to a download.
@@ -247,12 +330,18 @@ export async function exportProgress() {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-/** Returns an error message, or null when the backup was restored. */
+/**
+ * Restores a backup. Returns an error message, or null when it was restored.
+ * A backup from the first version holds the logic course only, so other courses are kept.
+ */
 export async function importProgress(file: File): Promise<string | null> {
   try {
     const data = JSON.parse(await file.text())
-    if (data?.schemaVersion !== 1 || !Array.isArray(data.completed)) return 'הקובץ אינו גיבוי של הקורס.'
-    update(() => ({ ...empty(), ...data }))
+    if (isStored(data)) commit(normalize(data))
+    else if (isLegacy(data)) {
+      const old = fromLegacy(data)
+      commit({ ...stored, settings: old.settings, courses: { ...stored.courses, ...old.courses } })
+    } else return 'הקובץ אינו גיבוי של האפליקציה.'
     return null
   } catch {
     return 'לא הצלחנו לקרוא את הקובץ.'
@@ -270,17 +359,8 @@ export function setCompleted(lessonId: string, done: boolean) {
   }))
 }
 
-/** Clears all learning progress but keeps the display settings. */
+/** Clears the learning progress in the open course. Settings and other courses are kept. */
 export function resetProgress() {
-  update((p) => {
-    const keep: Settings = {
-      textSize: p.textSize,
-      font: p.font,
-      spacing: p.spacing,
-      theme: p.theme,
-      reviewSize: p.reviewSize,
-      termLinks: p.termLinks,
-    }
-    return { ...empty(), ...keep }
-  })
+  if (!current) return
+  commit({ ...stored, courses: { ...stored.courses, [current]: emptyCourse() } })
 }

@@ -1,8 +1,23 @@
 import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
+import { loadedCourseId } from './content'
 
+// Routes inside a course start with its id: #/logic/syllabus. App-wide pages don't: #/settings.
+
+/** A path inside the open course: coursePath('syllabus') → 'logic/syllabus'. */
+const coursePath = (path: string) => [loadedCourseId(), path].filter(Boolean).join('/')
+
+/** Navigates inside the open course. go('') is the course home. */
 export const go = (path: string) => {
+  location.hash = '#/' + coursePath(path)
+}
+
+/** Navigates to an app-wide page, outside any course. */
+export const goApp = (path: string) => {
   location.hash = '#/' + path
 }
+
+/** Link target inside the open course. */
+export const href = (path: string) => '#/' + coursePath(path)
 
 /** Square icon button used in the top bars. */
 export function IconButton({ label, onClick, children, active }: { label: string; onClick: () => void; children: ReactNode; active?: boolean }) {
@@ -23,7 +38,7 @@ export const HomeButton = () => (
 )
 
 export const SettingsButton = () => (
-  <IconButton label="הגדרות" onClick={() => go('settings')}>
+  <IconButton label="הגדרות" onClick={() => goApp('settings')}>
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="3" />
       <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />

@@ -13,7 +13,8 @@
 - `courses/<id>/`: התוכן, ב־Markdown. זה מקור האמת היחיד. הפורמט מתואר ב־[docs/authoring-guide.md](docs/authoring-guide.md).
 - `courses/<id>/notes/progress.md`: התקדמות והחלטות של קורס אחד.
 - `docs/learning-tools.md`: מפרט כלי הלמידה ואיך בוחרים כלי לשיעור.
-- `app/`: React 19, TypeScript ו־Vite, עם vite-plugin-pwa. הממיר `app/scripts/build-content.mjs` הופך את ה־Markdown ל־`app/src/content/course.json`. הקובץ הזה נוצר בבנייה, לא נשמר ב־Git, ולא עורכים אותו ידנית.
+- `app/`: React 19, TypeScript ו־Vite, עם vite-plugin-pwa. הממיר `app/scripts/build-content.mjs` הופך כל קורס ל־`app/src/content/courses/<id>.json`, ומפיק גם את `catalog.json`. הקבצים האלה נוצרים בבנייה, לא נשמרים ב־Git, ולא עורכים אותם ידנית.
+- `app/src/content.ts`: הקורס הפתוח. `loadCourse(id)` טוען את התוכן שלו כקובץ נפרד, ו־`lessons`, `units` ו־`glossary` מתעדכנים בהתאם. כתובות בתוך קורס: `#/<id>/...`. ב־`ui.tsx`, הפונקציות `go` ו־`href` מוסיפות את מזהה הקורס, ו־`goApp` משמשת למסכים כלליים כמו `#/settings`.
 - `sources/`: חומרי מקור של הבעלים. מוחרגת מ־Git, כי המאגר ציבורי. לא מעתיקים ממנה קטעים ארוכים לשיעורים. כותבים מחדש ומפנים.
 
 ## עבודה
@@ -21,7 +22,7 @@
 - הרצה מקומית: `preview_start` עם `logic-app`, מתוך `.claude/launch.json`. בדיקת תוכן: `cd app && npm run content`. בנייה מלאה: `npm run build`.
 - אחרי שינוי שנראה באפליקציה, בודקים בדפדפן ברוחב של טלפון.
 - `git push` ל־`main` מפרסם מיד לאייפון. לכן דוחפים רק אחרי שהבנייה עוברת, ורק באישור.
-- ההתקדמות של הלומד נשמרת ב־localStorage תחת `logic-course:progress`. שינוי במבנה שלה חייב לכלול המרה של הנתונים הקיימים, כדי שההתקדמות לא תאבד.
+- ההתקדמות של הלומד נשמרת ב־localStorage תחת `academy:progress`, בגרסה 2: הגדרות משותפות, והתקדמות נפרדת לכל קורס. הנתונים מהגרסה הראשונה (`logic-course:progress`) מומרים פעם אחת, והמפתח הישן נשאר במקומו. גם שחזור מגיבוי מקבל את שתי הגרסאות. שינוי במבנה חייב לכלול המרה של הנתונים הקיימים, כדי שההתקדמות לא תאבד.
 - כלי למידה נבנים ככלי כללי, שכל קורס יכול להשתמש בו. לא כותבים בקוד שום דבר שתלוי בקורס מסוים.
 
 ## תוכן

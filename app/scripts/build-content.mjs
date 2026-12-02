@@ -1,11 +1,10 @@
-// Converts the course Markdown files in ../../courses/logic (the single source of truth)
-// into src/content/course.json for the app. Fails the build on any content error.
-// The app still serves one course; reading every folder under courses/ comes with the
-// multi-course engine.
+// Converts every course under ../../courses (the single source of truth) into
+// src/content/courses/<id>.json, plus src/content/catalog.json listing the courses.
+// Fails the build on any content error.
 //
 //   node scripts/build-content.mjs
 
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { fromMarkdown } from 'mdast-util-from-markdown'
@@ -13,13 +12,13 @@ import { gfmTable } from 'micromark-extension-gfm-table'
 import { gfmTableFromMarkdown } from 'mdast-util-gfm-table'
 
 const here = dirname(fileURLToPath(import.meta.url))
-// courses/logic/syllabus.md (unit titles), glossary.md, lessons/*.md
-const CONTENT_DIR = resolve(here, '..', '..', 'courses', 'logic')
-const LESSONS_DIR = join(CONTENT_DIR, 'lessons')
+// courses/<id>/course.md (title, status), syllabus.md (unit titles), glossary.md, lessons/*.md
+const COURSES_DIR = resolve(here, '..', '..', 'courses')
 const LEVELS = ['בסיסי', 'בינוני', 'מאתגר']
-const OUT = resolve(here, '..', 'src', 'content', 'course.json')
+const OUT_DIR = resolve(here, '..', 'src', 'content')
 const errors = []
-const fail = (where, msg) => errors.push(`${where}: ${msg}`)
+let currentCourse = ''
+const fail = (where, msg) => errors.push(`${currentCourse ? currentCourse + ' › ' : ''}${where}: ${msg}`)
 
 // ---------- Markdown -> simple block tree ----------
 
@@ -387,58 +386,121 @@ function readGlossary(md) {
   }).filter(Boolean)
 }
 
+// ---------- course.md ----------
+// "# Title" followed by "**key** · value" lines, like the lesson header.
+
+const META_KEYS = { 'שם קצר': 'short', 'סוג': 'kind', 'תיאור': 'description', 'מצב': 'status' }
+const STATUS = { 'פורסם': 'published', 'טיוטה': 'draft' }
+
+function readMeta(md) {
+  const blocks = blocksFrom(md)
+  const title = blocks.find((b) => b.t === 'h' && b.depth === 1)?.text ?? ''
+  const meta = { title, short: '', kind: '', description: '', status: '' }
+  for (const b of blocks) {
+    if (b.t !== 'p') continue
+    const m = stripBold(b.text).match(/^(.+?)\s*·\s*([\s\S]+)$/)
+    if (m && META_KEYS[m[1].trim()]) meta[META_KEYS[m[1].trim()]] = m[2].trim()
+  }
+  if (!meta.title) fail('course.md', 'missing "# title"')
+  if (!meta.short) meta.short = meta.title
+  if (!STATUS[meta.status]) fail('course.md', `status (מצב) should be ${Object.keys(STATUS).join(' / ')}`)
+  meta.status = STATUS[meta.status] ?? 'draft'
+  return meta
+}
+
+// ---------- One course ----------
+
+function buildCourse(dir) {
+  const lessonsDir = join(dir, 'lessons')
+  const meta = readMeta(readFileSync(join(dir, 'course.md'), 'utf8'))
+  const lessonFiles = readdirSync(lessonsDir)
+    .filter((f) => /^(lesson-00|unit-\d\d)-.*\.md$/.test(f))
+    .sort()
+  const units = readUnits(readFileSync(join(dir, 'syllabus.md'), 'utf8'))
+  const lessons = []
+
+  for (const file of lessonFiles) {
+    const md = readFileSync(join(lessonsDir, file), 'utf8')
+    const isIntro = file.startsWith('lesson-00')
+    // The unit comes from the file name (unit-09-… → 9), so units can have any number of lessons.
+    const unitNo = isIntro ? 0 : Number(file.match(/^unit-(\d\d)/)[1])
+    // The intro file uses one heading level higher than the unit files.
+    const blocks = blocksFrom(md, isIntro ? 1 : 0)
+    const [, h2] = splitAt(blocks, 2)
+    for (const s of h2) {
+      if (!/^שיעור \d+/.test(s.heading)) continue
+      lessons.push(parseLesson(s.heading, s.blocks, unitNo, file))
+    }
+  }
+
+  lessons.sort((a, b) => a.number - b.number)
+  const seen = new Set()
+  for (const l of lessons) {
+    if (seen.has(l.id)) fail(l.id, 'duplicate lesson id')
+    seen.add(l.id)
+    const u = units.find((x) => x.id === l.unitId)
+    if (!u) fail(l.id, `unit ${l.unitId} not in syllabus`)
+    else u.lessonIds.push(l.id)
+  }
+  for (const u of units) if (!u.lessonIds.length) fail(u.id, 'unit has no lessons')
+
+  // The glossary is optional: a new course can start without one.
+  const glossaryFile = join(dir, 'glossary.md')
+  const glossary = existsSync(glossaryFile) ? readGlossary(readFileSync(glossaryFile, 'utf8')) : []
+  const terms = new Set()
+  for (const g of glossary) {
+    if (terms.has(g.term)) fail('glossary.md', `duplicate term "${g.term}"`)
+    terms.add(g.term)
+    const l = lessons.find((x) => x.number === g.lesson)
+    if (!l) fail('glossary.md', `"${g.term}" points to missing lesson ${g.lesson}`)
+    else g.lessonId = l.id
+  }
+  glossary.sort((a, b) => a.term.localeCompare(b.term, 'he'))
+  return { meta, units, lessons, glossary }
+}
+
 // ---------- Main ----------
 
-const lessonFiles = readdirSync(LESSONS_DIR)
-  .filter((f) => /^(lesson-00|unit-\d\d)-.*\.md$/.test(f))
+// Course ids share the hash routes with app pages (#/<course>/…, #/settings).
+const RESERVED = new Set(['settings', 'lesson', 'syllabus', 'glossary', 'summaries', 'notes', 'review'])
+const ids = readdirSync(COURSES_DIR, { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => d.name)
   .sort()
-const units = readUnits(readFileSync(join(CONTENT_DIR, 'syllabus.md'), 'utf8'))
-const lessons = []
 
-for (const file of lessonFiles) {
-  const md = readFileSync(join(LESSONS_DIR, file), 'utf8')
-  const isIntro = file.startsWith('lesson-00')
-  // The unit comes from the file name (unit-09-… → 9), so units can have any number of lessons.
-  const unitNo = isIntro ? 0 : Number(file.match(/^unit-(\d\d)/)[1])
-  // The intro file uses one heading level higher than the unit files.
-  const blocks = blocksFrom(md, isIntro ? 1 : 0)
-  const [, h2] = splitAt(blocks, 2)
-  for (const s of h2) {
-    if (!/^שיעור \d+/.test(s.heading)) continue
-    lessons.push(parseLesson(s.heading, s.blocks, unitNo, file))
+const built = []
+for (const id of ids) {
+  currentCourse = id
+  if (!/^[a-z][a-z0-9-]*$/.test(id)) fail('folder', 'course folder names are lowercase English, digits and dashes')
+  if (RESERVED.has(id)) fail('folder', `"${id}" is reserved for an app page`)
+  if (!existsSync(join(COURSES_DIR, id, 'course.md'))) {
+    fail('folder', 'missing course.md')
+    continue
+  }
+  try {
+    built.push({ id, ...buildCourse(join(COURSES_DIR, id)) })
+  } catch (e) {
+    fail('build', e.message)
   }
 }
-
-lessons.sort((a, b) => a.number - b.number)
-const seen = new Set()
-for (const l of lessons) {
-  if (seen.has(l.id)) fail(l.id, 'duplicate lesson id')
-  seen.add(l.id)
-  const u = units.find((x) => x.id === l.unitId)
-  if (!u) fail(l.id, `unit ${l.unitId} not in syllabus`)
-  else u.lessonIds.push(l.id)
-}
-for (const u of units) if (!u.lessonIds.length) fail(u.id, 'unit has no lessons')
-
-const glossary = readGlossary(readFileSync(join(CONTENT_DIR, 'glossary.md'), 'utf8'))
-const terms = new Set()
-for (const g of glossary) {
-  if (terms.has(g.term)) fail('glossary.md', `duplicate term "${g.term}"`)
-  terms.add(g.term)
-  const l = lessons.find((x) => x.number === g.lesson)
-  if (!l) fail('glossary.md', `"${g.term}" points to missing lesson ${g.lesson}`)
-  else g.lessonId = l.id
-}
-glossary.sort((a, b) => a.term.localeCompare(b.term, 'he'))
+currentCourse = ''
+if (!built.length) fail('courses', 'no courses found')
 
 if (errors.length) {
   console.error(`Content errors (${errors.length}):\n- ` + errors.join('\n- '))
   process.exit(1)
 }
 
-mkdirSync(dirname(OUT), { recursive: true })
-writeFileSync(OUT, JSON.stringify({ schemaVersion: 1, units, lessons, glossary }, null, 1))
-const q = lessons.reduce((n, l) => n + l.questions.length, 0)
-console.log(
-  `content: ${lessons.length} lessons, ${q} questions, ${units.length} units, ${glossary.length} glossary terms -> src/content/course.json`,
-)
+rmSync(OUT_DIR, { recursive: true, force: true })
+mkdirSync(join(OUT_DIR, 'courses'), { recursive: true })
+const catalog = []
+for (const { id, meta, units, lessons, glossary } of built) {
+  writeFileSync(join(OUT_DIR, 'courses', `${id}.json`), JSON.stringify({ schemaVersion: 1, units, lessons, glossary }, null, 1))
+  const q = lessons.reduce((n, l) => n + l.questions.length, 0)
+  catalog.push({ id, ...meta, lessons: lessons.length, units: units.length })
+  console.log(
+    `${id}: ${lessons.length} lessons, ${q} questions, ${units.length} units, ${glossary.length} glossary terms${meta.status === 'draft' ? ' (draft)' : ''}`,
+  )
+}
+writeFileSync(join(OUT_DIR, 'catalog.json'), JSON.stringify(catalog, null, 1))
+console.log(`-> src/content/ (${catalog.length} courses)`)

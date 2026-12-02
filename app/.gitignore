@@ -24,4 +24,4 @@ dist-ssr
 *.sw?
 
 # generated from the Markdown lessons
-src/content/course.json
+src/content/

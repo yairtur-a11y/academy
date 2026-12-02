@@ -6,21 +6,31 @@ import { openTerm } from './ui'
 // Terms are marked as [[term|text as written]] before rendering, so linking stays a pure step.
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-const TERM_RE = glossary.length
-  ? new RegExp(
-      // optional Hebrew prefix letters (ה, ו, ב, ל, מ, ש, כ), whole word only
-      `(^|[^א-ת])([והבלמשכ]{0,2})(${[...glossary]
-        .map((g) => g.term)
-        .sort((a, b) => b.length - a.length)
-        .map(escape)
-        .join('|')})(?![א-ת])`,
-      'g',
-    )
-  : null
+// Built once per course: the glossary changes when another course is opened.
+let reFor: typeof glossary | null = null
+let termRe: RegExp | null = null
+function termRegExp() {
+  if (reFor !== glossary) {
+    reFor = glossary
+    termRe = glossary.length
+      ? new RegExp(
+          // optional Hebrew prefix letters (ה, ו, ב, ל, מ, ש, כ), whole word only
+          `(^|[^א-ת])([והבלמשכ]{0,2})(${[...glossary]
+            .map((g) => g.term)
+            .sort((a, b) => b.length - a.length)
+            .map(escape)
+            .join('|')})(?![א-ת])`,
+          'g',
+        )
+      : null
+  }
+  return termRe
+}
 
 function markText(text: string, seen: Set<string>) {
-  if (!TERM_RE) return text
-  return text.replace(TERM_RE, (all, before: string, prefix: string, term: string) => {
+  const re = termRegExp()
+  if (!re) return text
+  return text.replace(re,(all, before: string, prefix: string, term: string) => {
     if (seen.has(term)) return all
     seen.add(term)
     return `${before}[[${term}|${prefix}${term}]]`

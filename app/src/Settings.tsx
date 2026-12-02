@@ -7,6 +7,7 @@ import {
   useProgress,
   type Settings,
 } from './progress'
+import { courseMeta } from './content'
 import { BackBar } from './ui'
 
 /** A row of mutually exclusive choices, shown as a segmented control. */
@@ -180,11 +181,14 @@ export function SettingsPage() {
 
       <section aria-labelledby="s-reset">
         <h2 id="s-reset" className="settings-h">התחלה מחדש</h2>
-        <p className="meta">מוחק את ההתקדמות, התשובות, ההערות והחזרה המרווחת. ההגדרות נשמרות.</p>
+        <p className="meta">
+          מוחק את ההתקדמות, התשובות, ההערות והחזרה המרווחת בקורס ״{courseMeta.title}״. קורסים אחרים וההגדרות נשמרים.
+        </p>
         <button
           className="btn danger"
           onClick={() => {
-            if (!confirm('למחוק את כל ההתקדמות במכשיר? אי אפשר לבטל את הפעולה. כדאי לשמור גיבוי קודם.')) return
+            if (!confirm(`למחוק את ההתקדמות בקורס ״${courseMeta.title}״? אי אפשר לבטל את הפעולה. כדאי לשמור גיבוי קודם.`))
+              return
             resetProgress()
             setMsg('ההתקדמות אופסה.')
           }}

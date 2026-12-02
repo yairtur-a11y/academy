@@ -1,14 +1,33 @@
 import { useEffect, useState } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
-import { getLesson, lessons, units, lessonScreens } from './content'
-import { dismissStorageProblem, dueQuestionIds, getStorageProblem, setCompleted, useProgress, type Progress } from './progress'
+import {
+  catalog,
+  courseMeta,
+  findCourse,
+  getLesson,
+  lessons,
+  lessonScreens,
+  loadCourse,
+  loadedCourseId,
+  units,
+} from './content'
+import {
+  dismissStorageProblem,
+  dueQuestionIds,
+  getStorageProblem,
+  lastCourseId,
+  setCompleted,
+  useProgress,
+  type Progress,
+} from './progress'
 import { LessonView } from './Lesson'
 import { SettingsPage } from './Settings'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
-import { HomeButton, LevelBadge, SettingsButton, go } from './ui'
+import { HomeButton, LevelBadge, SettingsButton, go, href } from './ui'
 
-// Hash routes: #/ · #/syllabus · #/settings · #/glossary · #/summaries · #/notes · #/review
-//              #/lesson/<id>/<step> · #/lesson/<id>/done
+// Hash routes: #/settings, and inside a course (#/<course>/…):
+//   #/<course> · /syllabus · /glossary · /summaries · /notes · /review
+//   /lesson/<id>/<step> · /lesson/<id>/done
 function useRoute() {
   const [hash, setHash] = useState(() => location.hash)
   useEffect(() => {
@@ -41,18 +60,38 @@ export default function App() {
     else d.theme = p.theme
   }, [p.textSize, p.font, p.spacing, p.theme])
 
+  // Which course the route needs. Settings use the open course (its reset button acts on it).
+  const isSettings = route[0] === 'settings'
+  const routeCourse = findCourse(route[0])?.id
+  const fallback = findCourse(loadedCourseId() ?? lastCourseId() ?? undefined)?.id ?? catalog[0]?.id
+  const want = routeCourse ?? fallback
+  const [, setLoaded] = useState<string | null>(null)
+
+  // Links without a course (the first version's #/lesson/…, or #/) go to the last course.
+  const path = route.join('/')
+  useEffect(() => {
+    if (!routeCourse && !isSettings && want) location.replace(`#/${[want, path].filter(Boolean).join('/')}`)
+  }, [routeCourse, isSettings, want, path])
+
+  useEffect(() => {
+    if (want && loadedCourseId() !== want) loadCourse(want).then(() => setLoaded(want))
+  }, [want])
+
+  if (!want || loadedCourseId() !== want) return null
+  const rest = routeCourse ? route.slice(1) : route
+
   let view
-  if (route[0] === 'lesson' && route[1] && getLesson(route[1])) {
-    const lesson = getLesson(route[1])!
+  if (isSettings) view = <SettingsPage />
+  else if (rest[0] === 'lesson' && rest[1] && getLesson(rest[1])) {
+    const lesson = getLesson(rest[1])!
     const screens = lessonScreens(lesson)
-    const step = route[2] === 'done' ? 'done' : Math.min(Math.max(Number(route[2]) || 0, 0), screens.length - 1)
+    const step = rest[2] === 'done' ? 'done' : Math.min(Math.max(Number(rest[2]) || 0, 0), screens.length - 1)
     view = <LessonView key={lesson.id} lesson={lesson} step={step} />
-  } else if (route[0] === 'syllabus') view = <Syllabus />
-  else if (route[0] === 'settings') view = <SettingsPage />
-  else if (route[0] === 'glossary') view = <GlossaryPage />
-  else if (route[0] === 'summaries') view = <SummariesPage />
-  else if (route[0] === 'notes') view = <NotesPage />
-  else if (route[0] === 'review') view = <ReviewPage key={location.hash} />
+  } else if (rest[0] === 'syllabus') view = <Syllabus />
+  else if (rest[0] === 'glossary') view = <GlossaryPage />
+  else if (rest[0] === 'summaries') view = <SummariesPage />
+  else if (rest[0] === 'notes') view = <NotesPage />
+  else if (rest[0] === 'review') view = <ReviewPage key={location.hash} />
   else view = <Home />
 
   return (
@@ -134,12 +173,12 @@ function Home() {
     <main className="page home">
       <header className="home-head">
         <div>
-          <p className="eyebrow">קורס מבוא</p>
-          <h1>לוגיקה ובניית טיעון</h1>
+          {courseMeta.kind && <p className="eyebrow">{courseMeta.kind}</p>}
+          <h1>{courseMeta.title}</h1>
         </div>
         <SettingsButton />
       </header>
-      <p className="lede">היסקים, ראיות ובניית טיעון. שיעור קצר בכל פעם.</p>
+      {courseMeta.description && <p className="lede">{courseMeta.description}</p>}
 
       <section className="card continue" aria-labelledby="cont-h">
         {targetLesson ? (
@@ -181,24 +220,24 @@ function Home() {
       </button>
 
       <nav className="tools" aria-label="כלי למידה">
-        <a href="#/review" className="tool-tile">
+        <a href={href('review')} className="tool-tile">
           <span className="tool-icon" aria-hidden="true">↻</span>
           <span className="tool-name">חזרה</span>
           <span className="meta">{due > 0 ? `${due} שאלות להיום` : 'אין חזרה להיום'}</span>
           {due > 0 && <span className="badge" aria-hidden="true">{due}</span>}
         </a>
-        <a href="#/glossary" className="tool-tile">
+        <a href={href('glossary')} className="tool-tile">
           {/* no icon here; the empty slot keeps the text aligned with the other tiles */}
           <span className="tool-icon" aria-hidden="true">&nbsp;</span>
           <span className="tool-name">מילון</span>
           <span className="meta">מונחי הקורס</span>
         </a>
-        <a href="#/summaries" className="tool-tile">
+        <a href={href('summaries')} className="tool-tile">
           <span className="tool-icon" aria-hidden="true">≡</span>
           <span className="tool-name">סיכומים</span>
           <span className="meta">עיקרי כל שיעור</span>
         </a>
-        <a href="#/notes" className="tool-tile">
+        <a href={href('notes')} className="tool-tile">
           <span className="tool-icon" aria-hidden="true">✎</span>
           <span className="tool-name">הערות</span>
           <span className="meta">{notes ? `${notes} הערות` : 'ההערות שלך'}</span>
@@ -290,7 +329,7 @@ function Syllabus() {
                     >
                       <span aria-hidden="true">{done ? '✓' : l.number}</span>
                     </button>
-                    <a href={`#/lesson/${id}/${step}`} className="row-link">
+                    <a href={href(`lesson/${id}/${step}`)} className="row-link">
                       <span className="row-title">{l.title}</span>
                       <span className="meta row-meta">
                         <span>כ־{l.minutes} דק׳</span>

@@ -1,4 +1,5 @@
-import raw from './content/course.json'
+import catalogRaw from './content/catalog.json'
+import { openCourseProgress } from './progress'
 
 export type Block =
   | { t: 'p'; text: string }
@@ -67,14 +68,58 @@ export type Unit = {
 
 type Course = { schemaVersion: number; units: Unit[]; lessons: Lesson[]; glossary: GlossaryEntry[] }
 
-export const course = raw as unknown as Course
-export const lessons = course.lessons
-export const units = course.units
-export const glossary = course.glossary
+// ---------- courses ----------
+// catalog.json lists every course; each course's content is its own chunk, loaded when opened.
+
+export type CourseMeta = {
+  id: string
+  title: string
+  short: string
+  kind: string
+  description: string
+  status: 'published' | 'draft'
+  lessons: number
+  units: number
+}
+
+/** Draft courses show only in development. */
+export const catalog = (catalogRaw as CourseMeta[]).filter((c) => c.status === 'published' || import.meta.env.DEV)
+export const findCourse = (id: string | undefined) => catalog.find((c) => c.id === id)
+
+const loaders = import.meta.glob<{ default: unknown }>('./content/courses/*.json')
+const loaderFor = (id: string) => loaders[`./content/courses/${id}.json`]
+
+// The open course. These are live bindings: importers see the new values after loadCourse.
+export let courseMeta: CourseMeta = catalog[0]
+export let lessons: Lesson[] = []
+export let units: Unit[] = []
+export let glossary: GlossaryEntry[] = []
+let loadedId: string | null = null
+let questionIndex = new Map<string, { lesson: Lesson; question: Question }>()
+let byId = new Map<string, Lesson>()
+
+export const loadedCourseId = () => loadedId
+
+/** Opens a course: loads its content and points progress at it. */
+export async function loadCourse(id: string) {
+  if (loadedId === id) return
+  const meta = findCourse(id)
+  const load = loaderFor(id)
+  if (!meta || !load) throw new Error(`unknown course ${id}`)
+  const c = (await load()).default as Course
+  courseMeta = meta
+  lessons = c.lessons
+  units = c.units
+  glossary = c.glossary
+  questionIndex = new Map(lessons.flatMap((l) => l.questions.map((q) => [q.id, { lesson: l, question: q }] as const)))
+  byId = new Map(lessons.map((l) => [l.id, l]))
+  loadedId = id
+  openCourseProgress(id)
+}
 
 export const LEVEL_LABEL = { 1: 'בסיסי', 2: 'בינוני', 3: 'מאתגר' } as const
 
-export const getTerm =(term: string) => glossary.find((g) => g.term === term)
+export const getTerm = (term: string) => glossary.find((g) => g.term === term)
 
 /** Key points: the written summary when there is one, otherwise the principles from the questions. */
 export function lessonSummary(l: Lesson): string[] {
@@ -82,10 +127,8 @@ export function lessonSummary(l: Lesson): string[] {
   return [...new Set(l.questions.map((q) => q.principle).filter(Boolean))]
 }
 
-const questionIndex = new Map(lessons.flatMap((l) => l.questions.map((q) => [q.id, { lesson: l, question: q }] as const)))
 export const findQuestion = (qid: string) => questionIndex.get(qid)
 
-const byId = new Map(lessons.map((l) => [l.id, l]))
 export const getLesson = (id: string) => byId.get(id)
 export const getUnit = (id: string) => units.find((u) => u.id === id)
 

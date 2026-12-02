@@ -3,7 +3,7 @@ import { findQuestion, getLesson, getTerm, glossary, lessonSummary, units, type 
 import { dueQuestionIds, nextReviewDate, reviewAnswer, setNote, useProgress } from './progress'
 import { Blocks, Inline } from './Text'
 import { ReviewTable } from './TruthTable'
-import { BackBar, Sheet, go, openTerm, useOpenTerm } from './ui'
+import { BackBar, Sheet, go, href, openTerm, useOpenTerm } from './ui'
 
 const formatDate = (iso: string) => {
   const [y, m, d] = iso.split('-').map(Number)
@@ -95,7 +95,7 @@ export function GlossaryPage() {
               <div className="prose">
                 <Blocks blocks={g.blocks} />
               </div>
-              <a className="meta g-link" href={`#/lesson/${g.lessonId}/0`}>
+              <a className="meta g-link" href={href(`lesson/${g.lessonId}/0`)}>
                 שיעור {g.lesson}: {getLesson(g.lessonId)?.title}
               </a>
             </dd>
@@ -163,7 +163,7 @@ export function SummariesPage() {
                         </li>
                       ))}
                     </ul>
-                    <a className="meta" href={`#/lesson/${id}/0`}>
+                    <a className="meta" href={href(`lesson/${id}/0`)}>
                       לשיעור ←
                     </a>
                   </div>
@@ -217,7 +217,7 @@ export function NotesPage() {
           const l = getLesson(id)!
           return (
             <article key={id} className="card note">
-              <a className="eyebrow" href={`#/lesson/${id}/0`}>
+              <a className="eyebrow" href={href(`lesson/${id}/0`)}>
                 שיעור {l.number}: {l.title}
               </a>
               <p className="note-text">{text}</p>
