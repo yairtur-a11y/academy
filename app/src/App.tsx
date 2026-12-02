@@ -17,6 +17,7 @@ import {
 import {
   dismissStorageProblem,
   dueQuestionIds,
+  exportProgress,
   getStorageProblem,
   lastCourseId,
   progressIn,
@@ -99,6 +100,7 @@ export default function App() {
 
   return (
     <>
+      {OLD_ADDRESS && <MovedBanner />}
       {problem && (
         <div className="banner" role="alert">
           <span>{problem}</span>
@@ -111,6 +113,30 @@ export default function App() {
       <TermSheet />
       <UpdatePrompt />
     </>
+  )
+}
+
+// The app first lived at /logic-course/. That copy stays online until the move is done, with this notice.
+const NEW_ADDRESS = 'https://yairtur-a11y.github.io/academy/'
+const OLD_ADDRESS = location.pathname.includes('/logic-course')
+
+/** On the old address: save a backup here, then open the new address and restore it there. */
+function MovedBanner() {
+  return (
+    <div className="banner moved" role="alert">
+      <span>
+        <strong>האפליקציה עברה לכתובת חדשה.</strong> שמור גיבוי כאן, פתח את הכתובת החדשה, התקן אותה במסך הבית ושחזר בה את
+        הגיבוי מ״הגדרות״.
+      </span>
+      <span className="moved-actions">
+        <button className="btn" onClick={() => exportProgress()}>
+          שמירת גיבוי
+        </button>
+        <a className="btn primary" href={NEW_ADDRESS}>
+          לכתובת החדשה
+        </a>
+      </span>
+    </div>
   )
 }
 
