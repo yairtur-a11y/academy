@@ -497,7 +497,9 @@ const catalog = []
 for (const { id, meta, units, lessons, glossary } of built) {
   writeFileSync(join(OUT_DIR, 'courses', `${id}.json`), JSON.stringify({ schemaVersion: 1, units, lessons, glossary }, null, 1))
   const q = lessons.reduce((n, l) => n + l.questions.length, 0)
-  catalog.push({ id, ...meta, lessons: lessons.length, units: units.length })
+  // A short lesson list, so the academy home can show progress and the next lesson without loading the course.
+  const index = lessons.map((l) => ({ id: l.id, number: l.number, title: l.title, minutes: l.minutes, level: l.level, mode: l.mode }))
+  catalog.push({ id, ...meta, lessons: lessons.length, units: units.length, index })
   console.log(
     `${id}: ${lessons.length} lessons, ${q} questions, ${units.length} units, ${glossary.length} glossary terms${meta.status === 'draft' ? ' (draft)' : ''}`,
   )

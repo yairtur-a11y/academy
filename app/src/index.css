@@ -586,3 +586,27 @@ bdi { unicode-bidi: isolate; }
 }
 .toast span { flex: 1; min-inline-size: 12em; }
 .toast .btn { min-block-size: 40px; padding-block: 6px; }
+
+/* ---------- academy home: course catalog ---------- */
+
+.academy .home-head h1 { font-size: 1.7rem; }
+.section-h { font-size: 1rem; margin: 28px 0 10px; }
+.course-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.course-card {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 16px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line);
+  color: inherit; text-decoration: none;
+}
+.course-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.course-card .course-title { font-size: 1.2rem; font-weight: 700; line-height: 1.35; }
+.course-card .bar { margin-block-start: 10px; }
+.draft-tag {
+  margin-inline-start: 8px; padding: 1px 8px; border-radius: 99px;
+  background: var(--warn-soft); color: var(--ink-2); font-weight: 600;
+}
+.course-tag { color: var(--ink-2); font-weight: 600; }
+
+/* course home: a way back to the catalog above the title */
+.back-to-academy { text-decoration: none; margin-block-start: calc(8px + env(safe-area-inset-top)); margin-inline-start: -4px; font-size: 0.9rem; }
+.home-head.course-head { padding-block-start: 4px; }

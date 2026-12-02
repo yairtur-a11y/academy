@@ -12,9 +12,9 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'icon.svg'],
       manifest: {
-        name: 'לוגיקה ובניית טיעון',
-        short_name: 'לוגיקה',
-        description: 'קורס מבוא בלוגיקה ובניית טיעון',
+        name: 'האקדמיה של יאיר',
+        short_name: 'האקדמיה',
+        description: 'קורסים אישיים, שיעור קצר בכל פעם',
         lang: 'he',
         dir: 'rtl',
         display: 'standalone',

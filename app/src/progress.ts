@@ -177,6 +177,9 @@ export function openCourseProgress(id: string) {
 
 export const lastCourseId = () => stored.lastCourse
 
+/** Saved progress in any course, open or not. Read it during render under useProgress, which re-renders on changes. */
+export const progressIn = (id: string): CourseProgress => ({ ...emptyCourse(), ...stored.courses[id] })
+
 export function useProgress(): Progress {
   return useSyncExternalStore(
     (cb) => {

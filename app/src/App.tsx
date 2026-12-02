@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import {
+  APP_NAME,
   catalog,
+  continuePoint,
   courseMeta,
   findCourse,
   getLesson,
@@ -10,22 +12,23 @@ import {
   loadCourse,
   loadedCourseId,
   units,
+  type LessonInfo,
 } from './content'
 import {
   dismissStorageProblem,
   dueQuestionIds,
   getStorageProblem,
   lastCourseId,
+  progressIn,
   setCompleted,
   useProgress,
-  type Progress,
 } from './progress'
 import { LessonView } from './Lesson'
 import { SettingsPage } from './Settings'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
-import { HomeButton, LevelBadge, SettingsButton, go, href } from './ui'
+import { HomeButton, LevelBadge, SettingsButton, go, goApp, href } from './ui'
 
-// Hash routes: #/settings, and inside a course (#/<course>/…):
+// Hash routes: #/ (academy home) · #/settings, and inside a course (#/<course>/…):
 //   #/<course> · /syllabus · /glossary · /summaries · /notes · /review
 //   /lesson/<id>/<step> · /lesson/<id>/done
 function useRoute() {
@@ -36,13 +39,6 @@ function useRoute() {
     return () => removeEventListener('hashchange', on)
   }, [])
   return hash.replace(/^#\/?/, '').split('/').filter(Boolean)
-}
-
-function continueTarget(p: Progress): string {
-  if (p.active && getLesson(p.active.lessonId) && !p.completed.includes(p.active.lessonId))
-    return `lesson/${p.active.lessonId}/${p.active.step}`
-  const next = lessons.find((l) => !p.completed.includes(l.id))
-  return next ? `lesson/${next.id}/0` : 'syllabus'
 }
 
 export default function App() {
@@ -60,28 +56,35 @@ export default function App() {
     else d.theme = p.theme
   }, [p.textSize, p.font, p.spacing, p.theme])
 
-  // Which course the route needs. Settings use the open course (its reset button acts on it).
+  // #/ is the academy home and needs no course. Settings use the open course (its reset button acts on it).
+  const isAcademy = route.length === 0
   const isSettings = route[0] === 'settings'
   const routeCourse = findCourse(route[0])?.id
   const fallback = findCourse(loadedCourseId() ?? lastCourseId() ?? undefined)?.id ?? catalog[0]?.id
-  const want = routeCourse ?? fallback
+  const want = isAcademy ? null : (routeCourse ?? fallback)
   const [, setLoaded] = useState<string | null>(null)
 
-  // Links without a course (the first version's #/lesson/…, or #/) go to the last course.
+  // Links without a course (the first version's #/lesson/…) go to the last course.
   const path = route.join('/')
   useEffect(() => {
-    if (!routeCourse && !isSettings && want) location.replace(`#/${[want, path].filter(Boolean).join('/')}`)
-  }, [routeCourse, isSettings, want, path])
+    if (!isAcademy && !routeCourse && !isSettings && want) location.replace(`#/${want}/${path}`)
+  }, [isAcademy, routeCourse, isSettings, want, path])
 
   useEffect(() => {
     if (want && loadedCourseId() !== want) loadCourse(want).then(() => setLoaded(want))
   }, [want])
 
-  if (!want || loadedCourseId() !== want) return null
+  const inCourse = !isAcademy && !isSettings && loadedCourseId() === want
+  useEffect(() => {
+    document.title = inCourse ? `${courseMeta.short} · ${APP_NAME}` : APP_NAME
+  }, [inCourse, want])
+
+  if (!isAcademy && (!want || loadedCourseId() !== want)) return null
   const rest = routeCourse ? route.slice(1) : route
 
   let view
-  if (isSettings) view = <SettingsPage />
+  if (isAcademy) view = <AcademyHome />
+  else if (isSettings) view = <SettingsPage />
   else if (rest[0] === 'lesson' && rest[1] && getLesson(rest[1])) {
     const lesson = getLesson(rest[1])!
     const screens = lessonScreens(lesson)
@@ -140,7 +143,7 @@ function UpdatePrompt() {
   }
   return (
     <div className="toast" role="status">
-      <span>{needRefresh ? 'יש גרסה חדשה של הקורס.' : 'הקורס שמור במכשיר וזמין גם בלי אינטרנט.'}</span>
+      <span>{needRefresh ? 'יש גרסה חדשה של האפליקציה.' : 'האפליקציה שמורה במכשיר וזמינה גם בלי אינטרנט.'}</span>
       {needRefresh && (
         <button className="btn primary" onClick={() => updateServiceWorker(true)}>
           עדכן
@@ -159,19 +162,101 @@ function UpdatePrompt() {
   )
 }
 
+/** The lesson to pick up in a course, as a card with a start or continue button. */
+function ContinueCard({ courseId, index, courseTitle }: { courseId: string; index: LessonInfo[]; courseTitle?: string }) {
+  const cp = progressIn(courseId)
+  const point = continuePoint(index, cp)
+  if (!point) {
+    return (
+      <section className="card continue" aria-labelledby="cont-h">
+        <h2 id="cont-h">סיימת את כל השיעורים{courseTitle ? ` בקורס ״${courseTitle}״` : ''}</h2>
+        <p className="meta">אפשר לחזור לכל שיעור מהסילבוס.</p>
+      </section>
+    )
+  }
+  const { lesson, step, inProgress } = point
+  const label = inProgress ? 'ממשיכים מאיפה שעצרת' : cp.completed.length === 0 ? 'מתחילים' : 'השיעור הבא'
+  return (
+    <section className="card continue" aria-labelledby="cont-h">
+      <p className="eyebrow" id="cont-h">
+        {label}
+        {courseTitle && <span className="course-tag"> · {courseTitle}</span>}
+      </p>
+      <h2>
+        <span className="lesson-num">שיעור {lesson.number}</span> {lesson.title}
+      </h2>
+      <p className="meta row-meta">
+        <span>כ־{lesson.minutes} דקות</span>
+        {lesson.mode === 'check' && <span>מבדק</span>}
+        <LevelBadge level={lesson.level} />
+      </p>
+      <button className="btn primary block" onClick={() => goApp(`${courseId}/lesson/${lesson.id}/${step}`)}>
+        {inProgress ? 'המשך' : 'התחל'}
+      </button>
+    </section>
+  )
+}
+
+/** #/ — every course, and a shortcut back into the one opened last. */
+function AcademyHome() {
+  useProgress() // re-render when progress changes
+  const last = findCourse(lastCourseId() ?? undefined)
+  return (
+    <main className="page home academy">
+      <header className="home-head">
+        <div>
+          <h1>{APP_NAME}</h1>
+        </div>
+        <SettingsButton />
+      </header>
+      <p className="lede">קורסים בנושאים שונים. שיעור קצר בכל פעם.</p>
+
+      {last && <ContinueCard courseId={last.id} index={last.index} courseTitle={catalog.length > 1 ? last.short : undefined} />}
+
+      <h2 className="section-h">הקורסים</h2>
+      <ul className="course-list">
+        {catalog.map((c) => {
+          const done = progressIn(c.id).completed.filter((id) => c.index.some((l) => l.id === id)).length
+          const pct = Math.round((done / Math.max(c.lessons, 1)) * 100)
+          return (
+            <li key={c.id}>
+              <a className="course-card" href={`#/${c.id}`}>
+                {c.kind && (
+                  <span className="eyebrow">
+                    {c.kind}
+                    {c.status === 'draft' && <span className="draft-tag">טיוטה</span>}
+                  </span>
+                )}
+                <span className="course-title">{c.title}</span>
+                {c.description && <span className="meta">{c.description}</span>}
+                <span className="bar" role="progressbar" aria-label="התקדמות" aria-valuenow={done} aria-valuemin={0} aria-valuemax={c.lessons}>
+                  <span style={{ inlineSize: `${pct}%` }} />
+                </span>
+                <span className="meta">
+                  {done === 0 ? `${c.lessons} שיעורים` : `${done} מתוך ${c.lessons} שיעורים הושלמו`}
+                </span>
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </main>
+  )
+}
+
 function Home() {
   const p = useProgress()
   const done = p.completed.length
-  const target = continueTarget(p)
-  const targetLesson = target.startsWith('lesson/') ? getLesson(target.split('/')[1]) : null
-  const inProgress = !!p.active && targetLesson?.id === p.active.lessonId
   const pct = Math.round((done / lessons.length) * 100)
   const due = dueQuestionIds(p).length
   const notes = Object.values(p.notes).filter((t) => t.trim()).length
 
   return (
     <main className="page home">
-      <header className="home-head">
+      <a className="link back-to-academy" href="#/">
+        <span aria-hidden="true">›</span> כל הקורסים
+      </a>
+      <header className="home-head course-head">
         <div>
           {courseMeta.kind && <p className="eyebrow">{courseMeta.kind}</p>}
           <h1>{courseMeta.title}</h1>
@@ -180,31 +265,7 @@ function Home() {
       </header>
       {courseMeta.description && <p className="lede">{courseMeta.description}</p>}
 
-      <section className="card continue" aria-labelledby="cont-h">
-        {targetLesson ? (
-          <>
-            <p className="eyebrow" id="cont-h">
-              {done === 0 && !inProgress ? 'מתחילים' : inProgress ? 'ממשיכים מאיפה שעצרת' : 'השיעור הבא'}
-            </p>
-            <h2>
-              <span className="lesson-num">שיעור {targetLesson.number}</span> {targetLesson.title}
-            </h2>
-            <p className="meta row-meta">
-              <span>כ־{targetLesson.minutes} דקות</span>
-              {targetLesson.mode === 'check' && <span>מבדק</span>}
-              <LevelBadge level={targetLesson.level} />
-            </p>
-            <button className="btn primary block" onClick={() => go(target)}>
-              {inProgress ? 'המשך' : 'התחל'}
-            </button>
-          </>
-        ) : (
-          <>
-            <h2 id="cont-h">סיימת את כל השיעורים</h2>
-            <p className="meta">אפשר לחזור לכל שיעור מהסילבוס.</p>
-          </>
-        )}
-      </section>
+      <ContinueCard courseId={courseMeta.id} index={lessons} />
 
       <section className="progress-summary" aria-label="התקדמות">
         <div className="bar" role="progressbar" aria-valuenow={done} aria-valuemin={0} aria-valuemax={lessons.length}>

@@ -1,5 +1,5 @@
 import catalogRaw from './content/catalog.json'
-import { openCourseProgress } from './progress'
+import { openCourseProgress, type CourseProgress } from './progress'
 
 export type Block =
   | { t: 'p'; text: string }
@@ -68,6 +68,8 @@ export type Unit = {
 
 type Course = { schemaVersion: number; units: Unit[]; lessons: Lesson[]; glossary: GlossaryEntry[] }
 
+export const APP_NAME = 'האקדמיה של יאיר'
+
 // ---------- courses ----------
 // catalog.json lists every course; each course's content is its own chunk, loaded when opened.
 
@@ -80,6 +82,21 @@ export type CourseMeta = {
   status: 'published' | 'draft'
   lessons: number
   units: number
+  /** Every lesson in order, without its content. */
+  index: LessonInfo[]
+}
+
+export type LessonInfo = Pick<Lesson, 'id' | 'number' | 'title' | 'minutes' | 'level' | 'mode'>
+
+/** Where to pick a course up: the lesson in progress, otherwise the first one not done. Null when all are done. */
+export function continuePoint(
+  index: LessonInfo[],
+  p: Pick<CourseProgress, 'active' | 'completed'>,
+): { lesson: LessonInfo; step: number; inProgress: boolean } | null {
+  const active = p.active && index.find((l) => l.id === p.active!.lessonId)
+  if (active && !p.completed.includes(active.id)) return { lesson: active, step: p.active!.step, inProgress: true }
+  const next = index.find((l) => !p.completed.includes(l.id))
+  return next ? { lesson: next, step: 0, inProgress: false } : null
 }
 
 /** Draft courses show only in development. */
