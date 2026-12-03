@@ -155,14 +155,50 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
   )
 }
 
+function CalculationCard({ title, expression }: { title: string; expression: string }) {
+  const rows: { operator: string; term: string }[] = []
+  let depth = 0
+  let start = 0
+  let operator = '='
+
+  for (let i = 0; i < expression.length; i++) {
+    const character = expression[i]
+    if (character === '(') depth++
+    if (character === ')') depth--
+    if (depth === 0 && '+-−±×÷*/'.includes(character) && expression[i - 1] === ' ' && expression[i + 1] === ' ') {
+      rows.push({ operator, term: expression.slice(start, i).trim() })
+      operator = character
+      start = i + 1
+    }
+  }
+  rows.push({ operator, term: expression.slice(start).trim() })
+
+  return (
+    <div className="calculation-card" dir={/[א-ת]/.test(title + expression) ? 'rtl' : 'ltr'}>
+      <strong><Inline text={title.trim()} /></strong>
+      <ul>
+        {rows.map(({ operator, term }, index) => (
+          <li key={index}>
+            <bdi dir="ltr" className="calculation-sign">{operator}</bdi>
+            <span><Inline text={term} /></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 function BlockView({ b }: { b: Block }) {
   switch (b.t) {
-    case 'p':
+    case 'p': {
+      const equation = b.text.match(/^`([^`=]+)\s+=\s+([^`=]+)`$/)
+      if (equation) return <CalculationCard title={equation[1]} expression={equation[2]} />
       return (
         <p>
           <Inline text={b.text} />
         </p>
       )
+    }
     case 'h':
       return (
         <h4>
