@@ -625,9 +625,19 @@ function parseTransfer(blocks, where) {
 function parseLesson(title, blocks, unitNo, file) {
   const m = title.match(/^שיעור (\d+)\s*[—-]\s*(.+)$/)
   const number = Number(m[1])
-  const id = `u${String(Math.max(unitNo, 1)).padStart(2, '0')}-l${String(number).padStart(2, '0')}`
-  const where = `${file} › ${id}`
+  const idPrefix = `u${String(Math.max(unitNo, 1)).padStart(2, '0')}-l`
+  const defaultId = idPrefix + String(number).padStart(2, '0')
   const [pre, sections] = splitAt(blocks, 3)
+  // A renumbered lesson can keep its saved progress and existing URLs.
+  const savedId = pre
+    .filter((block) => block.t === 'p')
+    .map((block) => stripBold(block.text).match(/^מזהה שיעור קיים\s*·\s*(.*)$/))
+    .find(Boolean)?.[1]?.trim()
+  if (savedId !== undefined && !new RegExp(`^${idPrefix}\\d{2,}$`).test(savedId)) {
+    fail(`${file} › ${defaultId}`, 'existing lesson id must belong to the same unit')
+  }
+  const id = savedId || defaultId
+  const where = `${file} › ${id}`
 
   const lesson = {
     id,
@@ -840,7 +850,7 @@ function buildCourse(dir) {
     }
   }
 
-  lessons.sort((a, b) => a.number - b.number)
+  lessons.sort((a, b) => a.unitId.localeCompare(b.unitId) || a.number - b.number)
   const seen = new Set()
   for (const l of lessons) {
     if (seen.has(l.id)) fail(l.id, 'duplicate lesson id')
