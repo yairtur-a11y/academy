@@ -2,7 +2,7 @@
 
 ## שיעור 35 — מ־EV למחיר המניות: מזומן, חוב ופריטים דמויי חוב
 
-**משך משוער** · 17 דקות
+**משך משוער** · 18 דקות
 
 **רמת קושי** · מאתגר
 
@@ -1084,7 +1084,7 @@ For purposes of the Closing Statement, the Specific Accounting Principles and th
 
 ## שיעור 39 — Earn-out: מדד, חשבונאות ומוצר שמשולב אצל הרוכש
 
-**משך משוער** · 18 דקות
+**משך משוער** · 17 דקות
 
 **רמת קושי** · מאתגר
 
@@ -1366,7 +1366,7 @@ For purposes of the Closing Statement, the Specific Accounting Principles and th
 
 ## שיעור 40 — Earn-out: התחייבויות תפעוליות, האצה וסיווג כשכר
 
-**משך משוער** · 18 דקות
+**משך משוער** · 17 דקות
 
 **רמת קושי** · מאתגר
 
@@ -1643,7 +1643,7 @@ For purposes of the Closing Statement, the Specific Accounting Principles and th
 
 ## שיעור 41 — מבדק היחידה — חשבון המחיר של חברת קו
 
-**משך משוער** · 25 דקות
+**משך משוער** · 20 דקות
 
 **רמת קושי** · מאתגר
 
