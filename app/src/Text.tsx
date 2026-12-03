@@ -7,21 +7,33 @@ import { openTerm } from './ui'
 // Terms are marked as [[term|text as written]] before rendering, so linking stays a pure step.
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+// A multi-word term also matches with the definite article inside it ("מאגר האופציות" for
+// "מאגר אופציות"), and Latin terms match in any letter case ("carry" for "Carry").
+// A term that ends in a Latin letter also matches its English plural ("LPs" for "LP").
+const termPattern = (t: string) => escape(t).replace(/ (?=[א-ת])/g, ' ה?') + (/[A-Za-z]$/.test(t) ? 's?' : '')
+const termKey = (s: string) => s.toLowerCase().replace(/ ה(?=[א-ת])/g, ' ')
 // Built once per course: the glossary changes when another course is opened.
 let reFor: typeof glossary | null = null
 let termRe: RegExp | null = null
+let termByKey = new Map<string, string>()
 function termRegExp() {
   if (reFor !== glossary) {
     reFor = glossary
+    termByKey = new Map(
+      glossary.flatMap((g) => {
+        const k = termKey(g.term)
+        return /[a-z]$/.test(k) ? [[k + 's', g.term] as const, [k, g.term] as const] : [[k, g.term] as const]
+      }),
+    )
     termRe = glossary.length
       ? new RegExp(
           // optional Hebrew prefix letters (ה, ו, ב, ל, מ, ש, כ), whole word only
-          `(^|[^א-ת])([והבלמשכ]{0,2})(${[...glossary]
+          `(^|[^א-תA-Za-z])([והבלמשכ]{0,2})(${[...glossary]
             .map((g) => g.term)
             .sort((a, b) => b.length - a.length)
-            .map(escape)
-            .join('|')})(?![א-ת])`,
-          'g',
+            .map(termPattern)
+            .join('|')})(?![א-תA-Za-z])`,
+          'gi',
         )
       : null
   }
@@ -31,10 +43,11 @@ function termRegExp() {
 function markText(text: string, seen: Set<string>) {
   const re = termRegExp()
   if (!re) return text
-  return text.replace(re,(all, before: string, prefix: string, term: string) => {
-    if (seen.has(term)) return all
+  return text.replace(re, (all, before: string, prefix: string, written: string) => {
+    const term = termByKey.get(termKey(written))
+    if (!term || seen.has(term)) return all
     seen.add(term)
-    return `${before}[[${term}|${prefix}${term}]]`
+    return `${before}[[${term}|${prefix}${written}]]`
   })
 }
 

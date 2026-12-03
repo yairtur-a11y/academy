@@ -876,7 +876,11 @@ function buildCourse(dir) {
 
   // Every lesson a term appears in, besides the one that introduces it (for the term sheet).
   const lessonText = new Map(lessons.map((l) => [l.id, JSON.stringify([l.opening, l.explain, l.example, l.caseText, l.enrichments])]))
-  for (const g of glossary) g.appearsIn = lessons.filter((l) => l.id !== g.lessonId && lessonText.get(l.id).includes(g.term)).map((l) => l.id)
+  // Same matching as the app (Text.tsx): the definite article may appear inside a multi-word term, Latin in any case.
+  for (const g of glossary) {
+    const re = new RegExp(`(^|[^א-תA-Za-z])[והבלמשכ]{0,2}${g.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ (?=[א-ת])/g, ' ה?')}${/[A-Za-z]$/.test(g.term) ? 's?' : ''}(?![א-תA-Za-z])`, 'i')
+    g.appearsIn = lessons.filter((l) => l.id !== g.lessonId && re.test(lessonText.get(l.id))).map((l) => l.id)
+  }
 
   // Parallel review questions must share a skill with a question learners actually practise.
   const skills = new Set(lessons.flatMap((l) => l.questions.map((q) => q.skill).filter(Boolean)))
