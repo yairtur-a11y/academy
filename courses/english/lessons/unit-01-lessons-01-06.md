@@ -4,7 +4,7 @@
 
 ## שיעור 1 — to ואחריה ing
 
-**משך משוער** · 16 דקות
+**משך משוער** · 17 דקות
 
 **רמת קושי** · בסיסי
 
@@ -69,7 +69,9 @@ I'm looking forward to seeing you.
 | with a view to | במטרה ל־ (רשמי) | with a view to settling the dispute |
 | admit to | מודה ב־ | He admitted to signing the letter. |
 
-זהירות, אחרי שם עצם המצב הפוך. ב־the right to terminate, the decision to sell, the obligation to pay ו־an attempt to settle, ה־to היא חלק משם הפועל, ולכן בא אחריה פועל בסיסי. זה נפוץ מאוד בחוזים: ״The buyer has the right to terminate the agreement״, ולא ״to terminating״. מילת היחס to מופיעה בעיקר בצירופים קבועים כמו אלה שבטבלה.
+זהירות, אחרי הרבה שמות עצם המצב הפוך. ב־the right to terminate, the decision to sell, the obligation to pay ו־an attempt to settle, ה־to היא חלק משם הפועל, ולכן בא אחריה פועל בסיסי. זה נפוץ מאוד בחוזים: ״The buyer has the right to terminate the agreement״, ולא ״to terminating״.
+
+אבל לא אחרי כל שם עצם. יש שמות עצם שבאה אחריהם מילת היחס to, ואז ing: an objection to paying, a commitment to reducing costs, the key to winning. לכן לומדים את הצירוף השלם, ומבחן ההחלפה מכריע גם כאן: ״an objection to the fee״ תקין, ולכן to היא מילת יחס. ״the right to the termination״ לא אומר את מה שרצית, ולכן to terminate.
 
 ### מלכודת: used to מול be used to
 
@@ -789,14 +791,14 @@ By the time we arrived, the film had already started.
 | משפט | הצורה הנכונה |
 | --- | --- |
 | By the time I arrived, the meeting ___. (already / end) | [had already ended / had ended already] |
-| She realised she ___ her phone at home. (leave) | [had left] |
+| She realised she ___ her phone at home. (leave) | [had left / left] |
 | On Monday the buyer ___ the notice, and on Tuesday he called us. (send) | [sent] |
 | We discovered that the seller ___ the defect. (hide) | [had hidden] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורות 1, 2 ו־4 יש נקודה בעבר (arrived, realised, discovered), ופעולה שהייתה גמורה לפניה. לכן had + V3. שים לב לצורות הלא סדירות: left, hidden. בשורה 3 האירועים מסופרים לפי הסדר, ולכן עבר פשוט מספיק.
+בשורות 1, 2 ו־4 יש נקודה בעבר (arrived, realised, discovered), ופעולה שהייתה גמורה לפניה. לכן had + V3. שים לב לצורות הלא סדירות: left, hidden. בשורה 2 תשמע גם ״she left״, בעיקר באנגלית אמריקאית, כי realised כבר מבהיר את הסדר. בכתיבה מקצועית had left ברור יותר. בשורה 3 האירועים מסופרים לפי הסדר, ולכן עבר פשוט מספיק.
 
 </details>
 
@@ -1124,15 +1126,15 @@ past perfect מסמן מה היה גמור לפני נקודה בעבר. העת�
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| By Friday, we ___ the draft. (finish) | [will have finished] |
+| By Friday, we ___ the draft. (finish) | [will have finished / will finish] |
 | The payment ___ by the time you read this. (transfer) | [will have been transferred] |
 | We ___ you the signed copy tomorrow morning. (send) | [will send] |
-| By 2030, the firm ___ two new offices. (open) | [will have opened] |
+| By 2030, the firm ___ two new offices. (open) | [will have opened / will open] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורות 1 ו־4 יש נקודה בעתיד (by Friday, by 2030) ומה שיהיה גמור עד אליה: will have + V3. בשורה 2 התשלום לא מעביר את עצמו, ולכן סביל: will have been + V3. בשורה 3 זו פעולה פשוטה בעתיד, בלי נקודה שעד אליה משהו יהיה גמור, ולכן will send.
+בשורות 1 ו־4 יש נקודה בעתיד (by Friday, by 2030) ומה שיהיה גמור עד אליה: will have + V3. גם will finish ו־will open נכונים כאן, ונפוצים במיילים. will have + V3 מדגיש את המצב בנקודה ההיא: מה כבר יהיה גמור. בשורה 2 התשלום לא מעביר את עצמו, ולכן סביל: will have been + V3. בשורה 3 זו פעולה פשוטה בעתיד, בלי נקודה שעד אליה משהו יהיה גמור, ולכן will send.
 
 </details>
 
@@ -1144,7 +1146,7 @@ past perfect מסמן מה היה גמור לפני נקודה בעבר. העת�
 
 - א׳. By the time the court rules, the company ___ out of money. (run)
 - ב׳. We ___ you the draft tomorrow morning. (send)
-- ג׳. By the end of the year, we ___ all the old files. (scan)
+- ג׳. By the time you land, the meeting ___. (already / end)
 
 <details>
 <summary>פתח משוב</summary>
@@ -1153,9 +1155,9 @@ past perfect מסמן מה היה גמור לפני נקודה בעבר. העת�
 
 - **א׳.** by the time מציב נקודה בעתיד, והמצב בה הוא מה שחשוב: will have run.
 - **ב׳.** נכון. זו פעולה פשוטה בעתיד, בלי נקודה שעד אליה משהו יהיה גמור: will send.
-- **ג׳.** by the end of the year מתאר מה יהיה גמור עד אז: will have scanned.
+- **ג׳.** already מתאר מצב גמור בנקודה בעתיד: will already have ended. ״will already end״ לא אומר את זה.
 
-העיקרון: העתיד המושלם נחוץ כשיש נקודה בעתיד ושואלים מה יהיה גמור עד אליה.
+העיקרון: העתיד המושלם נחוץ כשרוצים לומר מה כבר יהיה גמור בנקודה בעתיד, בעיקר עם already ועם by the time. עם by ותאריך, גם will + פועל בדרך כלל תקין.
 
 </details>
 
@@ -1169,12 +1171,12 @@ past perfect מסמן מה היה גמור לפני נקודה בעבר. העת�
 | --- | --- |
 | By Monday, the contract ___ by both parties. (sign) | [will have been signed] |
 | By Monday, both parties ___ the contract. (sign) | [will have signed] |
-| By the closing date, the mortgage ___. (discharge) | [will have been discharged] |
+| By the closing date, the mortgage ___. (discharge) | [will have been discharged / will be discharged] |
 
 <details>
 <summary>פתח משוב</summary>
 
-כשהנושא הוא the contract או the mortgage, הם לא עושים את הפעולה, ולכן סביל: will have been + V3. כשהנושא הוא both parties, הם החותמים, ולכן פעיל.
+כשהנושא הוא the contract או the mortgage, הם לא עושים את הפעולה, ולכן סביל: will have been + V3. במשכנתה גם will be discharged נכון. הדבר החשוב הוא הסביל. כשהנושא הוא both parties, הם החותמים, ולכן פעיל.
 
 </details>
 
@@ -1188,13 +1190,13 @@ past perfect מסמן מה היה גמור לפני נקודה בעבר. העת�
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| By the end of March, we ___ the due diligence. (complete) | [will have completed] |
+| By the end of March, we ___ the due diligence. (complete) | [will have completed / will complete] |
 | We ___ the draft to the bank tomorrow. (send) | [will send] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה הראשונה יש נקודה בעתיד (by the end of March) ומה שיהיה גמור עד אליה: will have + V3. בשורה השנייה זו פעולה פשוטה בעתיד: will send.
+בשורה הראשונה יש נקודה בעתיד (by the end of March) ומה שיהיה גמור עד אליה: will have + V3, וגם will complete נכון. בשורה השנייה זו פעולה פשוטה בעתיד: will send.
 
 </details>
 
@@ -1632,7 +1634,7 @@ The supplier is alleged to have delivered defective goods in March. It is said t
 
 | שורה | הצורה הנכונה |
 | --- | --- |
-| 4. We suggest ___ the notice by Monday. (send) | [sending] |
+| 4. We suggest ___ the notice by Monday. (send) | [sending / that you send] |
 | 6. When we checked the register, the seller ___ the shares. (already / transfer) | [had already transferred / had transferred already] |
 | 7. By the closing date, the mortgage ___. (discharge) | [will have been discharged / will be discharged] |
 | 8. The seller's CEO is believed ___ the country last month. (leave) | [to have left] |
@@ -1682,7 +1684,7 @@ The supplier is alleged to have delivered defective goods in March. It is said t
 
 #### שאלה 4
 
-שורה 4: בלי נושא אחרי suggest בא ing. אפשר גם ״We suggest that you send״.
+שורה 4: בלי נושא אחרי suggest בא ing. ״We suggest that you send״ טוב עוד יותר במייל ללקוח, כי הוא אומר במפורש מי צריך לשלוח.
 
 שורה 6: העברת המניות הייתה גמורה לפני הבדיקה ברשם, ולכן had transferred.
 
