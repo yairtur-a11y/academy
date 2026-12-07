@@ -292,17 +292,15 @@ function Home() {
 
   return (
     <main className="page home">
-      <a className="link back-to-academy" href="#/">
-        <span aria-hidden="true">›</span> כל הקורסים
-      </a>
-      <header className="home-head course-head">
-        <div>
-          {courseMeta.kind && <p className="eyebrow">{courseMeta.kind}</p>}
-          <h1>{courseMeta.title}</h1>
-        </div>
+      <header className="academy-band course-band">
+        <a className="band-back" href="#/">
+          <span aria-hidden="true">›</span> כל הקורסים
+        </a>
         <SettingsButton />
+        {courseMeta.kind && <p className="band-kind">{courseMeta.kind}</p>}
+        <h1>{courseMeta.title}</h1>
       </header>
-      {courseMeta.description && <p className="lede">{courseMeta.description}</p>}
+      {courseMeta.description && <p className="lede course-lede">{courseMeta.description}</p>}
 
       <ContinueCard courseId={courseMeta.id} index={lessons} />
 
