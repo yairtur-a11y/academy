@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import {
   APP_NAME,
@@ -12,6 +12,7 @@ import {
   loadCourse,
   loadedCourseId,
   units,
+  type CourseMeta,
   type LessonInfo,
 } from './content'
 import {
@@ -223,10 +224,11 @@ function ContinueCard({ courseId, index, courseTitle }: { courseId: string; inde
   )
 }
 
-/** #/ — every course, and a shortcut back into the one opened last. */
+/** #/ — every course as a cover, the one opened last first. Each cover leads straight to that course's next lesson. */
 function AcademyHome() {
   useProgress() // re-render when progress changes
-  const last = findCourse(lastCourseId() ?? undefined)
+  const lastId = lastCourseId()
+  const courses = [...catalog].sort((a, b) => Number(b.id === lastId) - Number(a.id === lastId))
   return (
     <main className="page home academy">
       <header className="home-head">
@@ -237,36 +239,56 @@ function AcademyHome() {
       </header>
       <p className="lede">קורסים בנושאים שונים. שיעור קצר בכל פעם.</p>
 
-      {last && <ContinueCard courseId={last.id} index={last.index} courseTitle={catalog.length > 1 ? last.short : undefined} />}
-
       <h2 className="section-h">הקורסים</h2>
       <ul className="course-list">
-        {catalog.map((c) => {
-          const done = progressIn(c.id).completed.filter((id) => c.index.some((l) => l.id === id)).length
-          const pct = Math.round((done / Math.max(c.lessons, 1)) * 100)
-          return (
-            <li key={c.id}>
-              <a className="course-card" href={`#/${c.id}`}>
-                {c.kind && (
-                  <span className="eyebrow">
-                    {c.kind}
-                    {c.status === 'draft' && <span className="draft-tag">טיוטה</span>}
-                  </span>
-                )}
-                <span className="course-title">{c.title}</span>
-                {c.description && <span className="meta">{c.description}</span>}
-                <span className="bar" role="progressbar" aria-label="התקדמות" aria-valuenow={done} aria-valuemin={0} aria-valuemax={c.lessons}>
-                  <span style={{ inlineSize: `${pct}%` }} />
-                </span>
-                <span className="meta">
-                  {done === 0 ? `${c.lessons} שיעורים` : `${done} מתוך ${c.lessons} שיעורים הושלמו`}
-                </span>
-              </a>
-            </li>
-          )
-        })}
+        {courses.map((c) => (
+          <CourseCover key={c.id} c={c} />
+        ))}
       </ul>
     </main>
+  )
+}
+
+/** A course on the academy home: a coloured band with its name, then its next lesson and progress. */
+function CourseCover({ c }: { c: CourseMeta }) {
+  const cp = progressIn(c.id)
+  const done = cp.completed.filter((id) => c.index.some((l) => l.id === id)).length
+  const pct = Math.round((done / Math.max(c.lessons, 1)) * 100)
+  const point = continuePoint(c.index, cp)
+  const label = !point ? '' : point.inProgress ? 'ממשיכים' : done === 0 ? 'מתחילים' : 'הבא'
+  return (
+    <li className="cover" style={c.color ? ({ '--course': c.color } as CSSProperties) : undefined}>
+      <a className="cover-band" href={`#/${c.id}`}>
+        {c.kind && (
+          <span className="cover-kind">
+            {c.kind}
+            {c.status === 'draft' && <span className="draft-tag">טיוטה</span>}
+          </span>
+        )}
+        <span className="cover-title">{c.title}</span>
+      </a>
+      <div className="cover-body">
+        {point ? (
+          <button className="cover-next" onClick={() => goApp(`${c.id}/lesson/${point.lesson.id}/${point.step}`)}>
+            <span className="cover-next-text">
+              <span className="cover-next-label">{label}</span>
+              <span className="cover-next-title">
+                שיעור {point.lesson.number} · {point.lesson.title}
+              </span>
+            </span>
+            <span className="cover-go" aria-hidden="true">
+              ←
+            </span>
+          </button>
+        ) : (
+          <p className="meta">סיימת את כל השיעורים בקורס.</p>
+        )}
+        <span className="bar" role="progressbar" aria-label="התקדמות" aria-valuenow={done} aria-valuemin={0} aria-valuemax={c.lessons}>
+          <span style={{ inlineSize: `${pct}%` }} />
+        </span>
+        <span className="meta">{done === 0 ? `${c.lessons} שיעורים` : `${done} מתוך ${c.lessons} שיעורים הושלמו`}</span>
+      </div>
+    </li>
   )
 }
 
