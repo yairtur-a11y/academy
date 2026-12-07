@@ -224,67 +224,61 @@ function ContinueCard({ courseId, index, courseTitle }: { courseId: string; inde
   )
 }
 
-/** #/ — every course as a cover, the one opened last first. Each cover leads straight to that course's next lesson. */
+/** #/ — a coloured header, then every course as a row, the one opened last first. */
 function AcademyHome() {
   useProgress() // re-render when progress changes
   const lastId = lastCourseId()
   const courses = [...catalog].sort((a, b) => Number(b.id === lastId) - Number(a.id === lastId))
+  const total = catalog.reduce((n, c) => n + progressIn(c.id).completed.filter((id) => c.index.some((l) => l.id === id)).length, 0)
   return (
     <main className="page home academy">
-      <header className="home-head academy-head">
-        <h1>{APP_NAME}</h1>
+      <header className="academy-band">
         <SettingsButton />
+        <h1>{APP_NAME}</h1>
+        {total > 0 && <p>{total === 1 ? 'שיעור אחד הושלם' : `${total} שיעורים הושלמו`}</p>}
       </header>
 
-      <h2 className="section-h">הקורסים</h2>
-      <ul className="course-list">
+      <ul className="course-rows">
         {courses.map((c) => (
-          <CourseCover key={c.id} c={c} />
+          <CourseRow key={c.id} c={c} />
         ))}
       </ul>
     </main>
   )
 }
 
-/** A course on the academy home: a band with its name, then its next lesson and progress. */
-function CourseCover({ c }: { c: CourseMeta }) {
+/** A course on the academy home: its name and where you are lead to the course; the arrow continues its next lesson. */
+function CourseRow({ c }: { c: CourseMeta }) {
   const cp = progressIn(c.id)
   const done = cp.completed.filter((id) => c.index.some((l) => l.id === id)).length
   const pct = Math.round((done / Math.max(c.lessons, 1)) * 100)
   const point = continuePoint(c.index, cp)
-  const label = !point ? '' : point.inProgress ? 'ממשיכים' : done === 0 ? 'מתחילים' : 'הבא'
+  const where = !point
+    ? 'סיימת את הקורס'
+    : done === 0 && !point.inProgress
+      ? `עוד לא התחלת · ${c.lessons} שיעורים`
+      : `שיעור ${point.lesson.number} מתוך ${c.lessons}`
   return (
-    <li className="cover">
-      <a className="cover-band" href={`#/${c.id}`}>
-        {c.kind && (
-          <span className="cover-kind">
-            {c.kind}
-            {c.status === 'draft' && <span className="draft-tag">טיוטה</span>}
-          </span>
-        )}
-        <span className="cover-title">{c.title}</span>
-      </a>
-      <div className="cover-body">
-        {point ? (
-          <button className="cover-next" onClick={() => goApp(`${c.id}/lesson/${point.lesson.id}/${point.step}`)}>
-            <span className="cover-next-text">
-              <span className="cover-next-label">{label}</span>
-              <span className="cover-next-title">
-                שיעור {point.lesson.number} · {point.lesson.title}
-              </span>
-            </span>
-            <span className="cover-go" aria-hidden="true">
-              ←
-            </span>
-          </button>
-        ) : (
-          <p className="meta">סיימת את כל השיעורים בקורס.</p>
-        )}
+    <li className="course-row">
+      <a className="course-row-main" href={`#/${c.id}`}>
+        <span className="course-row-title">
+          {c.title}
+          {c.status === 'draft' && <span className="draft-tag">טיוטה</span>}
+        </span>
+        <span className="course-row-where">{where}</span>
         <span className="bar" role="progressbar" aria-label="התקדמות" aria-valuenow={done} aria-valuemin={0} aria-valuemax={c.lessons}>
           <span style={{ inlineSize: `${pct}%` }} />
         </span>
-        <span className="meta">{done === 0 ? `${c.lessons} שיעורים` : `${done} מתוך ${c.lessons} שיעורים הושלמו`}</span>
-      </div>
+      </a>
+      {point && (
+        <button
+          className="course-row-go"
+          aria-label={`${point.inProgress ? 'להמשיך' : 'להתחיל'} את שיעור ${point.lesson.number}: ${point.lesson.title}`}
+          onClick={() => goApp(`${c.id}/lesson/${point.lesson.id}/${point.step}`)}
+        >
+          ←
+        </button>
+      )}
     </li>
   )
 }
