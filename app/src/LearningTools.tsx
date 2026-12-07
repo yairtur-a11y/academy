@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import type { Block, Option, ToolKind } from './content'
 import { setToolState, useProgress } from './progress'
-import { Blocks, Inline } from './Text'
+import { Blocks, Inline, ltr } from './Text'
 import { SimulateTool, type Simulate } from './Simulator'
 
 // Interactive tools placed inside lesson text (```evidence, ```roles … in the Markdown).
@@ -294,7 +294,7 @@ function FixTool({ id, d }: { id: string; d: Fix }) {
                       <span className="opt-label" aria-hidden="true">
                         {o.label}
                       </span>
-                      <span className="opt-text">
+                      <span className="opt-text" {...ltr(o.text)}>
                         <Inline text={o.text} />
                       </span>
                       {state === 'right' && <span className="opt-mark">{picked ? 'נכון' : 'התיקון הנכון'}</span>}
@@ -612,7 +612,7 @@ function CaseStage({
                   <span className="opt-label" aria-hidden="true">
                     {o.label}
                   </span>
-                  <span className="opt-text">
+                  <span className="opt-text" {...ltr(o.text)}>
                     <Inline text={o.text} />
                   </span>
                   {state === 'right' && <span className="opt-mark">{picked ? 'נכון' : 'התשובה המועדפת'}</span>}

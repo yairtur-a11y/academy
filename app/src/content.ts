@@ -18,12 +18,23 @@ export type Option = { id: string; label: string; text: string }
 /** A table cell. Blank cells hold the right value: 'T'/'F' in a truth table, the text to type in a fill table. */
 export type TableCell = { text: string; blank: boolean; v?: string }
 
-/** Same rule as normalizeCell in the build script: numbers compare by value, text ignores case and spacing. */
+/**
+ * Same rule as normalizeCell in the build script: numbers compare by value, text ignores case and spacing,
+ * curly apostrophes (as the iPhone keyboard types them) and a full stop or other end mark.
+ */
 export function normalizeCell(v: string) {
-  const s = v.trim().replace(/[\s,₪$€£%]/g, '').replace(/[−–]/g, '-')
+  const s = v
+    .trim()
+    .replace(/[\s,₪$€£%]/g, '')
+    .replace(/[−–]/g, '-')
+    .replace(/[’‘`]/g, "'")
+    .replace(/[.!?]+$/, '')
   if (/^-?\d+(\.\d+)?$/.test(s)) return String(Number(s))
   return s.toLowerCase()
 }
+
+/** A cell may accept several answers, written "who / that" (a slash with a space on each side). */
+export const acceptedValues = (v: string) => v.split(' / ')
 
 export type Question = {
   id: string

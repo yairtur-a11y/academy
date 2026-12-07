@@ -201,13 +201,20 @@ function CalculationCard({ title, expression }: { title: string; expression: str
   )
 }
 
+/**
+ * A paragraph, list item or table cell of two English words or more, with no Hebrew, is a line of English:
+ * it runs left to right. A lone term ("Pre-Money", "$10M") keeps the cell's direction.
+ */
+export const englishOnly = (s: string) => /[A-Za-z]+[^A-Za-z֐-׿]+[A-Za-z]+/.test(s) && !/[֐-׿]/.test(s)
+export const ltr = (s: string) => (englishOnly(s) ? ({ dir: 'ltr', lang: 'en' } as const) : {})
+
 function BlockView({ b }: { b: Block }) {
   switch (b.t) {
     case 'p': {
       const equation = b.text.match(/^`([^`=]+)\s+=\s+([^`=]+)`$/)
       if (equation) return <CalculationCard title={equation[1]} expression={equation[2]} />
       return (
-        <p>
+        <p {...ltr(b.text)}>
           <Inline text={b.text} />
         </p>
       )
@@ -236,7 +243,7 @@ function BlockView({ b }: { b: Block }) {
       return (
         <Tag>
           {b.items.map((it, i) => (
-            <li key={i}>
+            <li key={i} {...ltr(it)}>
               <Inline text={it} />
             </li>
           ))}
@@ -261,11 +268,11 @@ function BlockView({ b }: { b: Block }) {
                 <tr key={i} className={r[0].startsWith('סך הכול') ? 'total' : undefined}>
                   {r.map((c, j) =>
                     j === 0 ? (
-                      <th key={j} scope="row">
+                      <th key={j} scope="row" {...ltr(c)}>
                         <Inline text={c} />
                       </th>
                     ) : (
-                      <td key={j} className={b.align[j] ? 'num' : undefined}>
+                      <td key={j} className={b.align[j] ? 'num' : undefined} {...ltr(c)}>
                         <Inline text={c} />
                       </td>
                     ),

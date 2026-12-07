@@ -170,7 +170,12 @@ const isFillTable = (b) => b.t === 'table' && b.rows.some((r) => r.some((c) => B
 
 /** Same rule as normalizeCell in app/src/content.ts: numbers compare by value, text ignores case and spacing. */
 function normalizeCell(v) {
-  const s = String(v).trim().replace(/[\s,₪$€£%]/g, '').replace(/[−–]/g, '-')
+  const s = String(v)
+    .trim()
+    .replace(/[\s,₪$€£%]/g, '')
+    .replace(/[−–]/g, '-')
+    .replace(/[’‘`]/g, "'")
+    .replace(/[.!?]+$/, '')
   if (/^-?\d+(\.\d+)?$/.test(s)) return String(Number(s))
   return s.toLowerCase()
 }

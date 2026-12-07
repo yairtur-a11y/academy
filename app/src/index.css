@@ -582,6 +582,8 @@ bdi { unicode-bidi: isolate; }
 .truth-table { text-align: center; }
 .truth-table th, .truth-table td { text-align: center; padding: 6px 4px; white-space: nowrap; vertical-align: middle; }
 .truth-table thead th { font-size: 0.85rem; }
+/* A given cell in a fill table may hold a whole sentence: it wraps, so the learner reads it without scrolling sideways. */
+.fill-table td.tt-given { white-space: normal; text-align: start; min-inline-size: 9em; }
 .tt-given { font-weight: 600; color: var(--ink-2); }
 .tt-cell {
   inline-size: 44px; block-size: 40px; border-radius: 10px; cursor: pointer;

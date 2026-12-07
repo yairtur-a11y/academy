@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { normalizeCell, type Question } from './content'
+import { acceptedValues, normalizeCell, type Question } from './content'
 import { choose, practiceState, tryAnswer, useProgress } from './progress'
-import { Blocks, Inline } from './Text'
+import { Blocks, Inline, englishOnly } from './Text'
 
 // Tables to fill, in two kinds:
 // - Truth table: the learner taps each empty cell to set it to א (true) or ש (false).
@@ -29,7 +29,9 @@ const encode = (q: Question, v: string[]) => (isFill(q) ? v.map((x) => x.replace
 /** The form stored as a practice try, comparable to answerId. */
 const encodeTry = (q: Question, v: string[]) => (isFill(q) ? v.map(normalizeCell).join('|') : v.join(''))
 const cellOk = (q: Question, v: string[], i: number) =>
-  isFill(q) ? normalizeCell(v[i]) === normalizeCell(expected(q)[i]) : v[i] === q.answerId[i]
+  isFill(q) ? acceptedValues(expected(q)[i]).some((a) => normalizeCell(a) === normalizeCell(v[i])) : v[i] === q.answerId[i]
+/** What to store as a practice try: a fully right table is stored as answerId, so a second accepted form also counts as solved. */
+const practiceTry = (q: Question, v: string[]) => (v.every((_, i) => cellOk(q, v, i)) ? q.answerId : encodeTry(q, v))
 const isEmpty = (q: Question, v: string) => (isFill(q) ? v.trim() === '' : v === '-')
 const complete = (q: Question, v: string[]) => v.every((x) => !isEmpty(q, x))
 
@@ -77,7 +79,7 @@ function Grid({
               {row.map((c, j) => {
                 if (!c.blank)
                   return (
-                    <td key={j} className="tt-given">
+                    <td key={j} className="tt-given" {...(englishOnly(c.text) ? { dir: 'ltr', lang: 'en' } : {})}>
                       <Inline text={c.text} />
                     </td>
                   )
@@ -100,6 +102,9 @@ function Grid({
                           value={values[i]}
                           readOnly={locked}
                           inputMode={numeric ? 'decimal' : 'text'}
+                          autoCapitalize="off"
+                          autoCorrect="off"
+                          spellCheck={false}
                           dir="auto"
                           aria-label={where}
                           onChange={(e) => onChange?.(i, e.target.value)}
@@ -185,7 +190,7 @@ export function PracticeTable({ q }: { q: Question }) {
         <button
           className="btn primary"
           disabled={!full || same}
-          onClick={() => tryAnswer(q.id, encodeTry(q, draft), q.answerId)}
+          onClick={() => tryAnswer(q.id, practiceTry(q, draft), q.answerId)}
         >
           {!full ? 'מלא את כל התאים' : same ? 'שנה תא כדי לבדוק שוב' : 'בדיקה'}
         </button>

@@ -27,7 +27,7 @@ import {
   tryAnswer,
   useProgress,
 } from './progress'
-import { Blocks, Inline, markTerms } from './Text'
+import { Blocks, Inline, ltr, markTerms } from './Text'
 import { PracticeTable, QuizTable, tableCorrect } from './TruthTable'
 import { HomeButton, IconButton, LevelBadge, SettingsButton, SyllabusButton, go } from './ui'
 
@@ -391,7 +391,7 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
                 <span className="opt-label" aria-hidden="true">
                   {o.label}
                 </span>
-                <span className="opt-text">
+                <span className="opt-text" {...ltr(o.text)}>
                   <Inline text={o.text} />
                 </span>
                 {state === 'right' && <span className="opt-mark">{solved ? 'נכון' : 'התשובה הנכונה'}</span>}
@@ -582,7 +582,7 @@ function QuestionCard({ q, n, total, mode }: { q: Question; n: number; total: nu
                 <span className="opt-label" aria-hidden="true">
                   {o.label}
                 </span>
-                <span className="opt-text">
+                <span className="opt-text" {...ltr(o.text)}>
                   <Inline text={o.text} />
                 </span>
                 {revealed && (isAnswer || isChosen) && (

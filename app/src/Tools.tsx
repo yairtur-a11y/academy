@@ -12,7 +12,7 @@ import {
   type Question,
 } from './content'
 import { dueQuestionIds, nextReviewDate, reviewAnswer, setNote, setSummary, toggleSaved, useProgress } from './progress'
-import { Blocks, Inline } from './Text'
+import { Blocks, Inline, ltr } from './Text'
 import { ReviewTable } from './TruthTable'
 import { BackBar, Sheet, go, href, openTerm, useOpenTerm } from './ui'
 
@@ -559,7 +559,7 @@ function ReviewChoice({ q, chosen, onPick }: { q: Question; chosen: string | und
                 <span className="opt-label" aria-hidden="true">
                   {o.label}
                 </span>
-                <span className="opt-text">
+                <span className="opt-text" {...ltr(o.text)}>
                   <Inline text={o.text} />
                 </span>
                 {state === 'right' && <span className="opt-mark">{chosen === o.id ? 'נכון' : 'התשובה הנכונה'}</span>}
