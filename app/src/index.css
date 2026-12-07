@@ -622,6 +622,9 @@ bdi { unicode-bidi: isolate; }
 /* ---------- academy home: course catalog ---------- */
 
 .academy .home-head h1 { font-size: 1.7rem; }
+.academy-head { flex-direction: column; align-items: center; gap: 4px; padding-block-start: calc(12px + env(safe-area-inset-top)); }
+.academy-head h1 { margin: 0; text-align: center; }
+.academy-head > :last-child { order: -1; align-self: flex-end; }
 .section-h { font-size: 1rem; margin: 28px 0 10px; }
 .course-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .course-card {

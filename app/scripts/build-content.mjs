@@ -811,13 +811,13 @@ function readGlossary(md) {
 // ---------- course.md ----------
 // "# Title" followed by "**key** · value" lines, like the lesson header.
 
-const META_KEYS = { 'שם קצר': 'short', 'סוג': 'kind', 'תיאור': 'description', 'מצב': 'status', 'צבע': 'color' }
+const META_KEYS = { 'שם קצר': 'short', 'סוג': 'kind', 'תיאור': 'description', 'מצב': 'status' }
 const STATUS = { 'פורסם': 'published', 'טיוטה': 'draft' }
 
 function readMeta(md) {
   const blocks = blocksFrom(md)
   const title = blocks.find((b) => b.t === 'h' && b.depth === 1)?.text ?? ''
-  const meta = { title, short: '', kind: '', description: '', status: '', color: '' }
+  const meta = { title, short: '', kind: '', description: '', status: '' }
   for (const b of blocks) {
     if (b.t !== 'p') continue
     const m = stripBold(b.text).match(/^(.+?)\s*·\s*([\s\S]+)$/)
@@ -825,7 +825,6 @@ function readMeta(md) {
   }
   if (!meta.title) fail('course.md', 'missing "# title"')
   if (!meta.short) meta.short = meta.title
-  if (meta.color && !/^#[0-9a-fA-F]{6}$/.test(meta.color)) fail('course.md', `color (צבע) should look like #2f5d50, got "${meta.color}"`)
   if (!STATUS[meta.status]) fail('course.md', `status (מצב) should be ${Object.keys(STATUS).join(' / ')}`)
   meta.status = STATUS[meta.status] ?? 'draft'
   return meta

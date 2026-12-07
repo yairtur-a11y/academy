@@ -122,7 +122,6 @@ export type CourseMeta = {
   description: string
   status: 'published' | 'draft'
   /** The cover colour on the academy home, like #2f5d50. White text sits on it. */
-  color?: string
   lessons: number
   units: number
   /** Every lesson in order, without its content. */

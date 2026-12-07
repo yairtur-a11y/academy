@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useState } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import {
   APP_NAME,
@@ -231,13 +231,10 @@ function AcademyHome() {
   const courses = [...catalog].sort((a, b) => Number(b.id === lastId) - Number(a.id === lastId))
   return (
     <main className="page home academy">
-      <header className="home-head">
-        <div>
-          <h1>{APP_NAME}</h1>
-        </div>
+      <header className="home-head academy-head">
+        <h1>{APP_NAME}</h1>
         <SettingsButton />
       </header>
-      <p className="lede">קורסים בנושאים שונים. שיעור קצר בכל פעם.</p>
 
       <h2 className="section-h">הקורסים</h2>
       <ul className="course-list">
@@ -249,7 +246,7 @@ function AcademyHome() {
   )
 }
 
-/** A course on the academy home: a coloured band with its name, then its next lesson and progress. */
+/** A course on the academy home: a band with its name, then its next lesson and progress. */
 function CourseCover({ c }: { c: CourseMeta }) {
   const cp = progressIn(c.id)
   const done = cp.completed.filter((id) => c.index.some((l) => l.id === id)).length
@@ -257,7 +254,7 @@ function CourseCover({ c }: { c: CourseMeta }) {
   const point = continuePoint(c.index, cp)
   const label = !point ? '' : point.inProgress ? 'ממשיכים' : done === 0 ? 'מתחילים' : 'הבא'
   return (
-    <li className="cover" style={c.color ? ({ '--course': c.color } as CSSProperties) : undefined}>
+    <li className="cover">
       <a className="cover-band" href={`#/${c.id}`}>
         {c.kind && (
           <span className="cover-kind">
