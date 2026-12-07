@@ -314,7 +314,7 @@ function Home() {
       </section>
 
       <button className="btn block" onClick={() => go('syllabus')}>
-        לסילבוס המלא
+        כל השיעורים
       </button>
 
       <nav className="tools" aria-label="כלי למידה">
