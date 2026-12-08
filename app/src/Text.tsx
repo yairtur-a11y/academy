@@ -130,7 +130,7 @@ function isolateLatin(text: string, key: string): ReactNode[] {
   let last = 0
   let i = 0
   for (const m of text.matchAll(LTR_RUN)) {
-    if (m.index > last) out.push(text.slice(last, m.index))
+    if (m.index > last) out.push(...checkMarks(text.slice(last, m.index), `${key}-m${i}`))
     out.push(
       <bdi dir="ltr" key={`${key}-${i++}`}>
         {m[0]}
@@ -138,8 +138,26 @@ function isolateLatin(text: string, key: string): ReactNode[] {
     )
     last = m.index + m[0].length
   }
-  if (last < text.length) out.push(text.slice(last))
+  if (last < text.length) out.push(...checkMarks(text.slice(last), `${key}-m${i}`))
   return out
+}
+
+// ✓ after a correct example and ✗ after a wrong one are coloured, so they stand out on the phone.
+function checkMarks(text: string, key: string): ReactNode[] {
+  if (!/[✓✗]/.test(text)) return [text]
+  return text.split(/([✓✗])/).map((part, i) =>
+    part === '✓' ? (
+      <span className="mark-ok" aria-label="נכון" key={`${key}-${i}`}>
+        ✓
+      </span>
+    ) : part === '✗' ? (
+      <span className="mark-bad" aria-label="שגוי" key={`${key}-${i}`}>
+        ✗
+      </span>
+    ) : (
+      part
+    ),
+  )
 }
 
 /** Renders inline text: **bold** plus LTR isolation. */

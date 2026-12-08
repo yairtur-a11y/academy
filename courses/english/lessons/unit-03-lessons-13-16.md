@@ -44,7 +44,7 @@ His argument doesn't hold water.
 <details>
 <summary>פתח תשובה</summary>
 
-> If the client agrees, we will sign next week.
+> If the client agrees, we will sign next week. ✓
 
 אחרי if בא הווה, גם כשמדברים על העתיד. will נשאר רק בחלק השני, של התוצאה.
 
@@ -83,13 +83,13 @@ His argument doesn't hold water.
 
 damage הוא חריג. הוא נשמע כמו תוצאה, אבל בא עם do, או עם cause:
 
-> The storm did serious damage to the building.
+> The storm did serious damage to the building. ✓
 
 ובמסמך רשמי מחליפים לפעמים את do בפועל מדויק יותר:
 
-> We conducted research on the market.
+> We conducted research on the market. ✓
 
-> We carried out due diligence on the target.
+> We carried out due diligence on the target. ✓
 
 גם do נכון כאן, רק פחות רשמי.
 
@@ -105,24 +105,24 @@ take בא עם צעדים, עם אחריות ועם אירוע שמתקיים:
 | take responsibility for | לוקחים אחריות על |
 | take place | מתקיים |
 
-> The hearing will take place on 4 May.
+> The hearing will take place on 4 May. ✓
 
 פגישה ושיחה באות עם have. בעברית ״עושים פגישה״, אבל באנגלית ״יש״ פגישה:
 
-> We had a meeting with the bank.
+> We had a meeting with the bank. ✓
 
-> We will have a call next week.
+> We will have a call next week. ✓
 
 במכתב רשמי, לפגישה אפשר לכתוב גם hold:
 
-> We held a meeting with the bank.
+> We held a meeting with the bank. ✓
 
 <details>
 <summary>להעמקה: take עם decision</summary>
 
 באנגלית בריטית מקובל גם take לפני decision:
 
-> The board took a decision.
+> The board took a decision. ✓
 
 זו לא טעות. אבל make מתאים לכל קורא, ולכן הוא הבחירה הבטוחה.
 
@@ -163,7 +163,7 @@ take בא עם צעדים, עם אחריות ועם אירוע שמתקיים:
 
 take effect פירושו ״נכנס לתוקף״. ועוד דבר קטן: sign בא בלי on.
 
-> The parties signed the contract.
+> The parties signed the contract. ✓
 
 כשלא בטוחים, מחפשים בגוגל את שתי האפשרויות בתוך מירכאות, ומשווים כמה תוצאות יש לכל אחת. פער גדול מכריע. פער קטן אומר שכנראה שתיהן מקובלות. אפשר גם לבדוק במילון של מילים שבאות יחד, כמו Oxford Collocations Dictionary.
 
@@ -173,23 +173,23 @@ take effect פירושו ״נכנס לתוקף״. ועוד דבר קטן: sign �
 
 טיוטה של מייל ללקוח:
 
-> Our team made due diligence on the target last month. The seller did a mistake in the financial statements, and the parties have not yet reached an agreement on the price.
+> Our team made due diligence on the target last month. The seller did a mistake in the financial statements, and the parties have not yet reached an agreement on the price. ✗
 
 בודקים כל פועל כללי שבא לפני מילה. יש כאן שתי טעויות.
 
 **הראשונה.** בדיקת נאותות היא עבודה שמבצעים, ולכן do ולא make:
 
-> Our team did due diligence on the target.
+> Our team did due diligence on the target. ✓
 
 **השנייה.** טעות ״עושים״ בעברית, אבל באנגלית make:
 
-> The seller made a mistake.
+> The seller made a mistake. ✓
 
 **ומה שתקין.** reached עם agreement הוא בדיוק הזוג מהטבלה. לא נוגעים בו.
 
 הנוסח המתוקן:
 
-> Our team did due diligence on the target last month. The seller made a mistake in the financial statements, and the parties have not yet reached an agreement on the price.
+> Our team did due diligence on the target last month. The seller made a mistake in the financial statements, and the parties have not yet reached an agreement on the price. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
@@ -484,7 +484,7 @@ On the contrary פירושו ״להפך״, ו-shall היא מילה של חוז�
 <details>
 <summary>פתח תשובה</summary>
 
-> The seller made a mistake in the invoice.
+> The seller made a mistake in the invoice. ✓
 
 טעות באה עם make, ולא עם do.
 
@@ -497,7 +497,7 @@ On the contrary פירושו ״להפך״, ו-shall היא מילה של חוז�
 <details>
 <summary>פתח תשובה</summary>
 
-> When we called the bank, the seller had already signed the guarantee.
+> When we called the bank, the seller had already signed the guarantee. ✓
 
 החתימה כבר הייתה גמורה לפני השיחה, ולכן had signed.
 
@@ -516,11 +516,11 @@ On the contrary פירושו ״להפך״, ו-shall היא מילה של חוז�
 
 מצד שני: שני הצדדים נכונים.
 
-> Working from home saves time. On the other hand, it can be lonely.
+> Working from home saves time. On the other hand, it can be lonely. ✓
 
 להפך: המשפט השני דוחה את הראשון.
 
-> The delay did not hurt the client. On the contrary, it gave him time to raise funds.
+> The delay did not hurt the client. On the contrary, it gave him time to raise funds. ✓
 
 **הבדיקה:** תרגם לעברית. אם ״להפך״ נשמע מוזר, כתוב On the other hand, או פשוט However, שפירושו ״עם זאת״.
 
@@ -530,13 +530,13 @@ On the contrary פירושו ״להפך״, ו-shall היא מילה של חוז�
 
 אחרי Although בא משפט שלם: מישהו או משהו, ומה הוא עשה או היה.
 
-> Although the delay was short, the client complained.
+> Although the delay was short, the client complained. ✓
 
 אחרי Despite בא דבר, כמו the delay. זה כמו ה-to של הדבר משיעור 1. ואם רוצים לכתוב אחריו פעולה, הופכים אותה לדבר עם ing:
 
-> Despite the delay, we closed on time.
+> Despite the delay, we closed on time. ✓
 
-> Despite missing the first deadline, we closed on time.
+> Despite missing the first deadline, we closed on time. ✓
 
 **הבדיקה:** מה בא אחרי ״למרות״? אם יש שם משפט שלם, כתוב Although. אם יש שם דבר, כתוב Despite.
 
@@ -553,11 +553,11 @@ On the contrary פירושו ״להפך״, ו-shall היא מילה של חוז�
 
 However פותח משפט חדש, אחרי נקודה:
 
-> The fee is high. However, the service is excellent.
+> The fee is high. However, the service is excellent. ✓
 
 הרבה כותבים However אחרי פסיק, באמצע משפט. במכתב רשמי זו טעות. כותבים לפניו נקודה, או נקודה-פסיק:
 
-> The fee is high; however, the service is excellent.
+> The fee is high; however, the service is excellent. ✓
 
 ואם רוצים לחבר את שני החלקים במילה אחת, כותבים but.
 
@@ -572,11 +572,11 @@ However פותח משפט חדש, אחרי נקודה:
 
 בחוזה בעברית כותבים ״השוכר ישלם את דמי השכירות״. זו לא תחזית. זו חובה. באנגלית, את החובה הזאת כותבים עם shall:
 
-> The Tenant shall pay the rent on the first day of each month.
+> The Tenant shall pay the rent on the first day of each month. ✓
 
 כשאתה ממליץ, או אומר מה דעתך, כותבים should. זה כמו ״כדאי ש...״ או ״צריך ש...״ בעברית:
 
-> In my view, employees should work from the office.
+> In my view, employees should work from the office. ✓
 
 עם shall, אותו משפט נשמע כמו סעיף בתקנון, ולא כמו דעה.
 
@@ -587,11 +587,11 @@ However פותח משפט חדש, אחרי נקודה:
 
 מחוץ לחוזים, shall מופיע בעיקר בשאלה מנומסת:
 
-> Shall we start?
+> Shall we start? ✓
 
 באנגלית בריטית הוא משמש לפעמים גם לעתיד, אבל רק עם I או we, ובסגנון קצת מיושן:
 
-> We shall reply next week.
+> We shall reply next week. ✓
 
 </details>
 
@@ -616,28 +616,28 @@ But ו-So בתחילת משפט אינם טעות. אבל במכתב לבית מ
 
 בחיבור כתבת:
 
-> crucial not only for efficiency, but also to the well-being...
+> crucial not only for efficiency, but also to the well-being... ✗
 
 crucial עם to לבד הוא תקין. הבעיה אחרת. not only ו-but also מחלקים את המשפט לשני חצאים, וכל חצי צריך להיפתח באותה צורה. בשם המקצועי זה נקרא הקבלה. פתחת את החצי הראשון ב-for, ולכן גם השני נפתח ב-for:
 
-> crucial not only for efficiency, but also for the well-being...
+> crucial not only for efficiency, but also for the well-being... ✓
 
 **הבדיקה:** קרא רק את המילה שמיד אחרי not only, ואת המילה שמיד אחרי but also. הן צריכות להיות מאותו סוג: for ו-for, to ו-to, פועל ופועל.
 
 אותו דבר עם both… and:
 
-> The fee covers both the drafting and the filing.
+> The fee covers both the drafting and the filing. ✓
 
 <details>
 <summary>להעמקה: משפט שנפתח ב-Not only</summary>
 
 כשהמשפט נפתח ב-Not only, הסדר מתהפך, כמו בשאלה:
 
-> Not only did the seller miss the deadline, but he also ignored our letters.
+> Not only did the seller miss the deadline, but he also ignored our letters. ✓
 
 זה מבנה רשמי ומודגש. אפשר תמיד לוותר עליו:
 
-> The seller not only missed the deadline but also ignored our letters.
+> The seller not only missed the deadline but also ignored our letters. ✓
 
 </details>
 
@@ -645,25 +645,25 @@ crucial עם to לבד הוא תקין. הבעיה אחרת. not only ו-but als
 
 טיוטה של מייל לצד השני:
 
-> We got the bank's reply yesterday. On the contrary, they still want a guarantee. Despite we objected, they didn't change their position.
+> We got the bank's reply yesterday. On the contrary, they still want a guarantee. Despite we objected, they didn't change their position. ✗
 
 יש כאן שתי טעויות.
 
 **הראשונה.** המשפט השני לא אומר שהראשון לא נכון. הוא רק מוסיף נתון שלא ציפינו לו. לכן לא ״להפך״, אלא However:
 
-> However, they still require a guarantee.
+> However, they still require a guarantee. ✓
 
 **השנייה.** אחרי Despite בא כאן משפט שלם. צריך דבר אחרי Despite, או Although לפני המשפט:
 
-> Despite our objection, ...
+> Despite our objection, ... ✓
 
-> Although we objected, ...
+> Although we objected, ... ✓
 
 **ועוד הערה.** got ו-didn't אינם טעות. אבל במכתב רשמי עדיף received ו-did not.
 
 הנוסח המתוקן:
 
-> We received the bank's reply yesterday. However, they still require a guarantee. Despite our objection, they did not change their position.
+> We received the bank's reply yesterday. However, they still require a guarantee. Despite our objection, they did not change their position. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
@@ -955,7 +955,7 @@ A settlement would save not only legal costs but also management time. Although 
 <details>
 <summary>פתח תשובה</summary>
 
-> The office is cheap. On the other hand, it is far from the court.
+> The office is cheap. On the other hand, it is far from the court. ✓
 
 המשפט השני לא אומר שהראשון לא נכון. הוא מוסיף צד. גם However מתאים.
 
@@ -968,7 +968,7 @@ A settlement would save not only legal costs but also management time. Although 
 <details>
 <summary>פתח תשובה</summary>
 
-> We look forward to hearing from you.
+> We look forward to hearing from you. ✓
 
 אפשר לשים אחרי to דבר, כמו your reply. לכן ing. נחזור לזה בהמשך השיעור.
 
@@ -1005,13 +1005,13 @@ A settlement would save not only legal costs but also management time. Although 
 
 according to פירושו ״לפי״, כשמייחסים מידע למקור. in accordance with פירושו ״בהתאם ל-״, כשפעולה תואמת כלל או סעיף:
 
-> According to the bank, the loan was approved.
+> According to the bank, the loan was approved. ✓
 
-> Payment will be made in accordance with clause 4.
+> Payment will be made in accordance with clause 4. ✓
 
 subjected to תקין, אבל במשמעות אחרת: ״הועמד ל-״.
 
-> The company was subjected to an audit.
+> The company was subjected to an audit. ✓
 
 ויש מילים שהמילה הקטנה שלהן משנה את המשמעות:
 
@@ -1052,7 +1052,7 @@ subjected to תקין, אבל במשמעות אחרת: ״הועמד ל-״.
 
 ו-attend to תקין, אבל במשמעות אחרת: ״מטפל ב-״.
 
-> I will attend to the matter.
+> I will attend to the matter. ✓
 
 </details>
 
@@ -1062,11 +1062,11 @@ subjected to תקין, אבל במשמעות אחרת: ״הועמד ל-״.
 
 אותו כלל חל על כל המילים הקטנות: for, on, in, of, before, after, without. אחריהן בא דבר. ואם בא פועל, הוא מקבל ing:
 
-> The seller is responsible for delivering the goods.
+> The seller is responsible for delivering the goods. ✓
 
-> Before approving the budget, the board asked for a report.
+> Before approving the budget, the board asked for a report. ✓
 
-> The tenant paid without waiting for an invoice.
+> The tenant paid without waiting for an invoice. ✓
 
 אם המילה הקטנה היא to, עושים את הבדיקה משיעור 1: שים the meeting במקום הפועל. אם המשפט תקין, כותבים ing. אם הוא נשבר, כותבים את הפועל כמו שהוא.
 
@@ -1074,29 +1074,29 @@ subjected to תקין, אבל במשמעות אחרת: ״הועמד ל-״.
 
 טיוטה של מייל ללקוח:
 
-> The supplier is responsible on the delivery and must comply to the safety rules. Any penalty will be paid in accordance to clause 5. We would like to discuss about it at the meeting.
+> The supplier is responsible on the delivery and must comply to the safety rules. Any penalty will be paid in accordance to clause 5. We would like to discuss about it at the meeting. ✗
 
 בודקים כל מילה קטנה שבאה אחרי מילה. יש כאן ארבע טעויות.
 
 **הראשונה.** אחראי ״על״, אבל באנגלית הזוג הוא responsible for:
 
-> The supplier is responsible for the delivery
+> The supplier is responsible for the delivery ✓
 
 **השנייה.** הזוג הוא comply with:
 
-> must comply with the safety rules
+> must comply with the safety rules ✓
 
 **השלישית.** הזוג הוא in accordance with:
 
-> in accordance with clause 5
+> in accordance with clause 5 ✓
 
 **הרביעית.** discuss בא בלי מילה קטנה:
 
-> We would like to discuss it at the meeting.
+> We would like to discuss it at the meeting. ✓
 
 הנוסח המתוקן:
 
-> The supplier is responsible for the delivery and must comply with the safety rules. Any penalty will be paid in accordance with clause 5. We would like to discuss it at the meeting.
+> The supplier is responsible for the delivery and must comply with the safety rules. Any penalty will be paid in accordance with clause 5. We would like to discuss it at the meeting. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 

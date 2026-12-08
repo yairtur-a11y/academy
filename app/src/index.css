@@ -462,6 +462,9 @@ bdi { unicode-bidi: isolate; }
   text-decoration: underline dotted var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px;
 }
 .term:focus-visible { outline: 2px solid var(--accent); border-radius: 3px; }
+.mark-ok, .mark-bad { font-weight: 700; padding-inline: 0.15em; }
+.mark-ok { color: var(--right); }
+.mark-bad { color: var(--wrong); }
 
 .summary ul, .summary-list { padding-inline-start: 1.2em; margin: 6px 0 4px; }
 .summary li, .summary-list li { margin-block-end: 0.4em; }

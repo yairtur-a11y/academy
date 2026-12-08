@@ -4,7 +4,7 @@
 
 ## שיעור 17 - מתי הפועל מקבל s
 
-**משך משוער** · 20 דקות
+**משך משוער** · 21 דקות
 
 **רמת קושי** · בינוני
 
@@ -45,7 +45,7 @@
 <details>
 <summary>פתח תשובה</summary>
 
-> We would like to discuss the delay, and the supplier must comply with the safety rules.
+> We would like to discuss the delay, and the supplier must comply with the safety rules. ✓
 
 אחרי discuss לא כותבים about, ואחרי comply בא with. המילה הקטנה הולכת עם המילה שלפניה, ולכן לומדים אותן יחד, כזוג.
 
@@ -58,7 +58,7 @@
 <details>
 <summary>פתח תשובה</summary>
 
-> We recommend that the client accept the offer.
+> We recommend that the client accept the offer. ✓
 
 אפשר גם should accept. בלי s, אף שמדובר בלקוח אחד. זכור את זה. בשיעור הזה נלמד מתי כן מוסיפים s, ושני הכללים צריכים לחיות יחד.
 
@@ -80,11 +80,11 @@
 
 בשם המקצועי, מי שהמשפט מדבר עליו נקרא נושא. בדרך כלל הוא בא לפני הפועל, והפועל מתאים לו. ברוב המשפטים הנושא הוא גם הנושא:
 
-> The client signs the agreement.
+> The client signs the agreement. ✓
 
 אבל לא תמיד. כאן הנושא הוא החוזה, ומי שחתם הוא מישהו אחר:
 
-> The contract was signed yesterday.
+> The contract was signed yesterday. ✓
 
 לכן השאלה הנכונה היא לא ״מי עשה?״, אלא ״על מי או על מה המשפט מדבר?״.
 
@@ -112,9 +112,9 @@
 
 אותה שאלה אחרי who ו-which: על מי הן מדברות?
 
-> the lawyer who works on the file
+> the lawyer who works on the file ✓
 
-> the lawyers who work on the file
+> the lawyers who work on the file ✓
 
 וכש-which מדברת על מצב שלם, כמו בחיבור שלך, הפועל מקבל s.
 
@@ -151,28 +151,28 @@ each of פירושו ״כל אחד מ-״. גם בעברית אומרים ״כל 
 
 ויש צירוף אחד הפוך. the number of הוא ״המספר״, אחד. אבל a number of פירושו ״כמה״, ולכן הפועל כמו אחרי ״כמה״:
 
-> The number of claims has grown.
+> The number of claims has grown. ✓
 
-> A number of clients have complained.
+> A number of clients have complained. ✓
 
 <details>
 <summary>להעמקה: neither of them are, ו-one of the lawyers who</summary>
 
 בדיבור שומעים הרבה את הצורה הזאת:
 
-> Neither of them are ready.
+> Neither of them are ready. ✗
 
 בכתיבה מקצועית הצורה הבטוחה היא is.
 
 אחרי one of the… who יש מקרה מיוחד:
 
-> She is one of the lawyers who work on the case.
+> She is one of the lawyers who work on the case. ✓
 
 כאן who מדברת על עורכי הדין, כמה, ולכן work. היא אחת מהם. גם works נפוץ מאוד, אבל work היא הצורה הזהירה.
 
 ובצירוף neither… nor, הפועל מתאים למילה הקרובה אליו:
 
-> Neither the buyer nor the sellers are ready.
+> Neither the buyer nor the sellers are ready. ✓
 
 כדי שזה לא יישמע מוזר, שמים את ה״כמה״ אחרון.
 
@@ -182,32 +182,32 @@ each of פירושו ״כל אחד מ-״. גם בעברית אומרים ״כל 
 
 the board, the committee, the company, the firm: אלה קבוצות של אנשים, אבל באנגלית מתייחסים אליהן כאל אחד. גם בעברית אומרים ״הדירקטוריון אישר״, ולא ״אישרו״.
 
-> The board has approved the deal.
+> The board has approved the deal. ✓
 
 ולכן גם ״שלה״ הוא its, ולא their:
 
-> The company has changed its policy.
+> The company has changed its policy. ✓
 
 <details>
 <summary>להעמקה: אנגלית בריטית, data ו-criteria</summary>
 
 באנגלית בריטית מקובל גם לכתוב על קבוצה כמו על כמה:
 
-> The board have approved the deal.
+> The board have approved the deal. ✓
 
 זו לא טעות. אבל ״אחד״ הוא הבחירה הבטוחה, והעיקר לא לערבב: has עם its, או have עם their.
 
 המילה data היא במקור ״כמה״, והיום מקובלת גם כ״אחד״. שתי הצורות תקינות:
 
-> The data are attached.
+> The data are attached. ✓
 
-> The data is attached.
+> The data is attached. ✓
 
 המילה criteria היא תמיד ״כמה״. ה״אחד״ הוא criterion:
 
-> The criteria are set out below.
+> The criteria are set out below. ✓
 
-> The main criterion is cost.
+> The main criterion is cost. ✓
 
 </details>
 
@@ -224,7 +224,7 @@ the board, the committee, the company, the firm: אלה קבוצות של אנש
 
 גם אחרי shall, may, must, will ו-can אין s:
 
-> The Seller shall deliver the goods.
+> The Seller shall deliver the goods. ✓
 
 הטעות ״shall delivers״ מופיעה לפעמים בטיוטות של חוזים.
 
@@ -233,9 +233,9 @@ the board, the committee, the company, the firm: אלה קבוצות של אנש
 
 אחרי suggest, insist ו-demand הפועל נשאר בלי s, כשהם הצעה או דרישה. אבל לפעמים suggest פירושו ״מעיד״, ו-insist פירושו ״טוען בתוקף״. אז חוזרים לכלל הרגיל, עם s:
 
-> The report suggests that the company needs more capital.
+> The report suggests that the company needs more capital. ✓
 
-> The defendant insists that he was not present.
+> The defendant insists that he was not present. ✓
 
 </details>
 
@@ -243,7 +243,7 @@ the board, the committee, the company, the firm: אלה קבוצות של אנש
 
 פסקה מטיוטה של מייל ללקוח:
 
-> The list of documents that the bank requested are attached. Each of the guarantors have signed the guarantee. The board has approved the loan, and we recommend that the company signs the agreement before Friday.
+> The list of documents that the bank requested are attached. Each of the guarantors have signed the guarantee. The board has approved the loan, and we recommend that the company signs the agreement before Friday. ✗
 
 בודקים כל פועל בהווה, ושואלים: מי הנושא?
 
@@ -253,23 +253,23 @@ the board, the committee, the company, the firm: אלה קבוצות של אנש
 
 רשימה אחת, ולכן is:
 
-> The list of documents that the bank requested is attached.
+> The list of documents that the bank requested is attached. ✓
 
 **השני.** מי חתם? כל אחד מהערבים. כמו ״כל אחד חתם״ בעברית:
 
-> Each of the guarantors has signed the guarantee.
+> Each of the guarantors has signed the guarantee. ✓
 
 **השלישי.** the board היא קבוצה, ולכן has. זה תקין.
 
 **הרביעי.** הפועל בא אחרי recommend that, ולכן בלי s:
 
-> we recommend that the company sign the agreement before Friday.
+> we recommend that the company sign the agreement before Friday. ✓
 
 זו הטעות שקורית כשזוכרים את ה-s, ושוכחים את החריג.
 
 הנוסח המתוקן:
 
-> The list of documents that the bank requested is attached. Each of the guarantors has signed the guarantee. The board has approved the loan, and we recommend that the company sign the agreement before Friday.
+> The list of documents that the bank requested is attached. Each of the guarantors has signed the guarantee. The board has approved the loan, and we recommend that the company sign the agreement before Friday. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
@@ -580,7 +580,7 @@ inefficient · waste · among · crucial · efficiency · dedicate
 <details>
 <summary>פתח תשובה</summary>
 
-> One of the conditions in the loan agreements has not been met.
+> One of the conditions in the loan agreements has not been met. ✓
 
 מה שלא התקיים הוא תנאי אחד, one. conditions ו-agreements רק קרובות לפועל.
 
@@ -593,7 +593,7 @@ inefficient · waste · among · crucial · efficiency · dedicate
 <details>
 <summary>פתח תשובה</summary>
 
-> By Friday, the contract will have been signed by both parties.
+> By Friday, the contract will have been signed by both parties. ✓
 
 החוזה לא חותם בעצמו. חותמים עליו, ולכן been.
 
@@ -639,7 +639,7 @@ inefficient · waste · among · crucial · efficiency · dedicate
 
 בשפה רשמית effect יכולה להיות גם פעולה, במשמעות ״לבצע״:
 
-> to effect a transfer
+> to effect a transfer ✓
 
 זה נדיר. ברוב המקרים: affect היא הפעולה, ו-effect היא הדבר.
 
@@ -760,7 +760,7 @@ transfer הוא פועל עם הדגש בסוף, trans-FER, ולכן transferred
 
 טיוטה של מייל ללקוח:
 
-> We have recieved the bank's comments. The new clause will not effect the price, but it's main purpose is to protect the principle amount. The first payment occured on 3 March.
+> We have recieved the bank's comments. The new clause will not effect the price, but it's main purpose is to protect the principle amount. The first payment occured on 3 March. ✗
 
 **בודק האיות.** הוא מסמן שתי מילים, ומתקנים אותן:
 
@@ -775,7 +775,7 @@ transfer הוא פועל עם הדגש בסוף, trans-FER, ולכן transferred
 
 הנוסח המתוקן:
 
-> We have received the bank's comments. The new clause will not affect the price, but its main purpose is to protect the principal amount. The first payment occurred on 3 March.
+> We have received the bank's comments. The new clause will not affect the price, but its main purpose is to protect the principal amount. The first payment occurred on 3 March. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
