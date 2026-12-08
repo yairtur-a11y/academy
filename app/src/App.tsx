@@ -213,7 +213,7 @@ function ContinueCard({ courseId, index, courseTitle }: { courseId: string; inde
         <span className="lesson-num">שיעור {lesson.number}</span> {lesson.title}
       </h2>
       <p className="meta row-meta">
-        <span>כ־{lesson.minutes} דקות</span>
+        <span>כ-{lesson.minutes} דקות</span>
         {lesson.mode === 'check' && <span>מבדק</span>}
         <LevelBadge level={lesson.level} />
       </p>
@@ -224,7 +224,7 @@ function ContinueCard({ courseId, index, courseTitle }: { courseId: string; inde
   )
 }
 
-/** #/ — a coloured header, then every course as a row, the one opened last first. */
+/** #/ - a coloured header, then every course as a row, the one opened last first. */
 function AcademyHome() {
   useProgress() // re-render when progress changes
   const lastId = lastCourseId()
@@ -430,7 +430,7 @@ function Syllabus() {
                     <a href={href(`lesson/${id}/${step}`)} className="row-link">
                       <span className="row-title">{l.title}</span>
                       <span className="meta row-meta">
-                        <span>כ־{l.minutes} דק׳</span>
+                        <span>כ-{l.minutes} דק׳</span>
                         {l.mode === 'check' && <span>מבדק</span>}
                         <LevelBadge level={l.level} />
                         {q && (

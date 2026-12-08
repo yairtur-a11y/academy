@@ -695,7 +695,7 @@ function parseLesson(title, blocks, unitNo, file) {
       lesson.recall = { prompt: s.blocks.filter((b) => b.t !== 'details'), answer: d ? d.blocks : [] }
     } else if (h.startsWith('דוגמה מודרכת')) {
       const d = s.blocks.find((b) => b.t === 'details')
-      const sub = h.split(/\s+—\s+/)[1] ?? ''
+      const sub = h.match(/^דוגמה מודרכת\s+[—-]\s+(.+)$/)?.[1] ?? ''
       lesson.example = {
         subtitle: sub,
         blocks: s.blocks.filter((b) => b.t !== 'details'),

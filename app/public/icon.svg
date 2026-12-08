@@ -1,6 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#2f5d50"/>
-  <!-- an open book: two pages meeting at the spine -->
-  <path d="M248 150 C206 122 140 112 86 122 V378 C140 368 206 378 248 406 Z" fill="#f7f4ee"/>
-  <path d="M264 150 C306 122 372 112 426 122 V378 C372 368 306 378 264 406 Z" fill="#f7f4ee"/>
+  <rect width="512" height="512" fill="#2f4a6d"/>
+  <!-- the owl: body, wings, belly, face discs, eyes, beak, feet -->
+  <g transform="translate(256 290) scale(1.1) translate(-256 -290)">
+    <path d="M150 116 C204 136 232 146 256 148 C280 146 308 136 362 116 C384 170 402 232 400 302 C398 392 338 448 256 448 C174 448 114 392 112 302 C110 232 128 170 150 116 Z" fill="#d38b4f"/>
+    <path d="M114 286 C106 350 128 410 184 436 C166 396 160 346 176 304 C160 286 132 280 114 286 Z M398 286 C406 350 384 410 328 436 C346 396 352 346 336 304 C352 286 380 280 398 286 Z" fill="#a8633a"/>
+    <path d="M256 330 C310 330 342 368 340 404 C330 432 296 446 256 446 C216 446 182 432 172 404 C170 368 202 330 256 330 Z" fill="#f6ead6"/>
+    <path d="M222 372 q12 12 24 0 M266 372 q12 12 24 0 M200 400 q12 12 24 0 M244 400 q12 12 24 0 M288 400 q12 12 24 0" fill="none" stroke="#d9bf97" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="200" cy="246" r="70" fill="#f6ead6"/>
+    <circle cx="312" cy="246" r="70" fill="#f6ead6"/>
+    <circle cx="200" cy="246" r="46" fill="#fff"/>
+    <circle cx="206" cy="250" r="31" fill="#23344d"/>
+    <circle cx="196" cy="238" r="10" fill="#fff"/>
+    <circle cx="215" cy="261" r="4.5" fill="#fff"/>
+    <circle cx="312" cy="246" r="46" fill="#fff"/>
+    <circle cx="306" cy="250" r="31" fill="#23344d"/>
+    <circle cx="296" cy="238" r="10" fill="#fff"/>
+    <circle cx="315" cy="261" r="4.5" fill="#fff"/>
+    <path d="M238 290 Q256 282 274 290 Q264 312 256 326 Q248 312 238 290 Z" fill="#f2b134"/>
+    <path d="M212 440 q8 18 16 0 q8 18 16 0 z M268 440 q8 18 16 0 q8 18 16 0 z" fill="#f2b134"/>
+  </g>
 </svg>

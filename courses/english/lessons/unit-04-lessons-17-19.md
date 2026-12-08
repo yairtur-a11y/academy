@@ -1,8 +1,8 @@
-# אנגלית מדויקת — שיעורים 17–19
+# אנגלית מדויקת - שיעורים 17-19
 
-יחידה 4 עוסקת בבדיקה של הרגע האחרון לפני שליחה: ה־s של הפועל, ואיות. אלה טעויות קטנות, אבל קורא מקצועי רואה אותן ראשונות. בשיעור 17 נלמד מתי הפועל מקבל s, גם במשפט ארוך. בשיעור 18 נעבור על טעויות האיות שחוזרות במסמכים משפטיים, ועל שגרת הגהה קבועה. היחידה, והקורס כולו, נגמרים במבדק ובהשלמת רשימת ההגהה האישית.
+יחידה 4 עוסקת בבדיקה של הרגע האחרון לפני שליחה: ה-s של הפועל, ואיות. אלה טעויות קטנות, אבל קורא מקצועי רואה אותן ראשונות. בשיעור 17 נלמד מתי הפועל מקבל s, גם במשפט ארוך. בשיעור 18 נעבור על טעויות האיות שחוזרות במסמכים משפטיים, ועל שגרת הגהה קבועה. היחידה, והקורס כולו, נגמרים במבדק ובהשלמת רשימת ההגהה האישית.
 
-## שיעור 17 — מתי הפועל מקבל s
+## שיעור 17 - מתי הפועל מקבל s
 
 **משך משוער** · 20 דקות
 
@@ -108,15 +108,15 @@
 | The terms of the agreement are unclear. | The terms are unclear. |
 | The CEO, together with two directors, has signed. | The CEO has signed. |
 
-בשורה האחרונה, together with לא מוסיף עוד מישהו שחותם. מי שחותם הוא ה־CEO, אחד, ולכן has.
+בשורה האחרונה, together with לא מוסיף עוד מישהו שחותם. מי שחותם הוא ה-CEO, אחד, ולכן has.
 
-אותה שאלה אחרי who ו־which: על מי הן מדברות?
+אותה שאלה אחרי who ו-which: על מי הן מדברות?
 
 > the lawyer who works on the file
 
 > the lawyers who work on the file
 
-וכש־which מדברת על מצב שלם, כמו בחיבור שלך, הפועל מקבל s.
+וכש-which מדברת על מצב שלם, כמו בחיבור שלך, הפועל מקבל s.
 
 ```roles
 סמן בכל משפט: הנושא, הפועל, ותוספת שאפשר לכסות.
@@ -139,7 +139,7 @@
 
 ### מילים שנראות כמו כמה, אבל הן אחד
 
-each of פירושו ״כל אחד מ־״. גם בעברית אומרים ״כל אחד מהם חתם״, ולא ״חתמו״. כך גם באנגלית. אחרי המילים האלה הפועל כמו אחרי ״אחד״:
+each of פירושו ״כל אחד מ-״. גם בעברית אומרים ״כל אחד מהם חתם״, ולא ״חתמו״. כך גם באנגלית. אחרי המילים האלה הפועל כמו אחרי ״אחד״:
 
 | המילה | דוגמה |
 | --- | --- |
@@ -156,7 +156,7 @@ each of פירושו ״כל אחד מ־״. גם בעברית אומרים ״כל
 > A number of clients have complained.
 
 <details>
-<summary>להעמקה: neither of them are, ו־one of the lawyers who</summary>
+<summary>להעמקה: neither of them are, ו-one of the lawyers who</summary>
 
 בדיבור שומעים הרבה את הצורה הזאת:
 
@@ -189,7 +189,7 @@ the board, the committee, the company, the firm: אלה קבוצות של אנש
 > The company has changed its policy.
 
 <details>
-<summary>להעמקה: אנגלית בריטית, data ו־criteria</summary>
+<summary>להעמקה: אנגלית בריטית, data ו-criteria</summary>
 
 באנגלית בריטית מקובל גם לכתוב על קבוצה כמו על כמה:
 
@@ -213,7 +213,7 @@ the board, the committee, the company, the firm: אלה קבוצות של אנש
 
 ### ובלי s: אחרי recommend that
 
-בשיעור 2 למדת שאחרי recommend that ו־require that הפועל נשאר כמו שהוא, בלי s. גם כשמדובר באחד:
+בשיעור 2 למדת שאחרי recommend that ו-require that הפועל נשאר כמו שהוא, בלי s. גם כשמדובר באחד:
 
 | משפט רגיל: עם s | אחרי recommend that: בלי s |
 | --- | --- |
@@ -222,16 +222,16 @@ the board, the committee, the company, the firm: אלה קבוצות של אנש
 
 אבל הפועל הראשון במשפט מקבל s כרגיל. בשורה השנייה, requires מקבל s, כי מי שדורש הוא הבנק. רק provide, שבא אחרי that, נשאר בלי s.
 
-גם אחרי shall, may, must, will ו־can אין s:
+גם אחרי shall, may, must, will ו-can אין s:
 
 > The Seller shall deliver the goods.
 
 הטעות ״shall delivers״ מופיעה לפעמים בטיוטות של חוזים.
 
 <details>
-<summary>להעמקה: suggest ו־insist</summary>
+<summary>להעמקה: suggest ו-insist</summary>
 
-אחרי suggest, insist ו־demand הפועל נשאר בלי s, כשהם הצעה או דרישה. אבל לפעמים suggest פירושו ״מעיד״, ו־insist פירושו ״טוען בתוקף״. אז חוזרים לכלל הרגיל, עם s:
+אחרי suggest, insist ו-demand הפועל נשאר בלי s, כשהם הצעה או דרישה. אבל לפעמים suggest פירושו ״מעיד״, ו-insist פירושו ״טוען בתוקף״. אז חוזרים לכלל הרגיל, עם s:
 
 > The report suggests that the company needs more capital.
 
@@ -265,13 +265,13 @@ the board, the committee, the company, the firm: אלה קבוצות של אנש
 
 > we recommend that the company sign the agreement before Friday.
 
-זו הטעות שקורית כשזוכרים את ה־s, ושוכחים את החריג.
+זו הטעות שקורית כשזוכרים את ה-s, ושוכחים את החריג.
 
 הנוסח המתוקן:
 
 > The list of documents that the bank requested is attached. Each of the guarantors has signed the guarantee. The board has approved the loan, and we recommend that the company sign the agreement before Friday.
 
-#### נסה בעצמך — איזו שורה שגויה?
+#### נסה בעצמך - איזו שורה שגויה?
 
 ```fix
 פסקה מתוך דוח ללקוח. באחת השורות יש טעות.
@@ -306,11 +306,11 @@ the board, the committee, the company, the firm: אלה קבוצות של אנש
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה — א׳**
+**תשובה נכונה - א׳**
 
 - **א׳.** נכון. מכסים את האמצע ונשאר The list. רשימה אחת, ולכן is.
 - **ב׳.** מה שלא ברור הם התנאים, terms, כמה. לכן are. agreement רק קרובה לפועל.
-- **ג׳.** הפועל הותאם ל־documents, שקרובה אליו. אבל מה שלא שלם הוא הרשימה.
+- **ג׳.** הפועל הותאם ל-documents, שקרובה אליו. אבל מה שלא שלם הוא הרשימה.
 
 העיקרון: מכסים את מה שבאמצע, ומתאימים את הפועל למה שנשאר.
 
@@ -334,9 +334,9 @@ the board, the committee, the company, the firm: אלה קבוצות של אנש
 <details>
 <summary>פתח משוב</summary>
 
-בשורות 2, 4 ו־6 זה משפט רגיל בהווה, ומדובר באחד: הלקוח, הבנק, כל אחד מהלווים. לכן has, requires ו־holds.
+בשורות 2, 4 ו-6 זה משפט רגיל בהווה, ומדובר באחד: הלקוח, הבנק, כל אחד מהלווים. לכן has, requires ו-holds.
 
-בשורות 1 ו־3 הפועל בא אחרי recommend that ו־requires that. לכן הוא נשאר כמו שהוא, גם כשמדובר באחד. גם should מקובל שם.
+בשורות 1 ו-3 הפועל בא אחרי recommend that ו-requires that. לכן הוא נשאר כמו שהוא, גם כשמדובר באחד. גם should מקובל שם.
 
 בשורה 5 הפועל בא אחרי shall, ולכן הוא נשאר כמו שהוא.
 
@@ -344,7 +344,7 @@ the board, the committee, the company, the firm: אלה קבוצות של אנש
 
 #### שאלה 3
 
-**מיומנות** · מילים כמו each ו־neither
+**מיומנות** · מילים כמו each ו-neither
 
 השלם את שני המקומות במשפט:
 
@@ -357,7 +357,7 @@ A number of clients ___ complained about the new fees, and the number of complai
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה — ג׳**
+**תשובה נכונה - ג׳**
 
 - **א׳.** a number of פירושו ״כמה לקוחות״, ולכן have.
 - **ב׳.** the number הוא ״המספר״, אחד, ולכן is.
@@ -383,7 +383,7 @@ A number of clients ___ complained about the new fees, and the number of complai
 <details>
 <summary>פתח משוב</summary>
 
-חברה, משרד, דירקטוריון וועדה הם קבוצות, ובאנגלית מתייחסים אליהן כאל אחד. לכן has ו־is, ו״שלה״ הוא its, ולא their.
+חברה, משרד, דירקטוריון וועדה הם קבוצות, ובאנגלית מתייחסים אליהן כאל אחד. לכן has ו-is, ו״שלה״ הוא its, ולא their.
 
 בשורה 3 גם are מתקבל, כי באנגלית בריטית זה מקובל. במסמך עצמו בוחרים צורה אחת ולא מערבבים.
 
@@ -402,7 +402,7 @@ A number of clients ___ complained about the new fees, and the number of complai
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה — ב׳**
+**תשובה נכונה - ב׳**
 
 - **א׳.** תקין. requires, כי מי שדורש הוא הבנק. submit בא אחרי requires that, ולכן בלי s.
 - **ב׳.** נכון, כאן הטעות. מי שדורשת היא המדיניות, אחת, ולכן requires. ״be approved״ אחרי that תקין.
@@ -434,7 +434,7 @@ A number of clients ___ complained about the new fees, and the number of complai
 
 בשורה 2 מה שבמחלוקת הוא העלות, cost. התיקונים והשוכרים הם רק תוספת באמצע.
 
-בשורה 3 together with לא מוסיף עוד מישהו שחותם. מי שחתם הוא ה־CEO.
+בשורה 3 together with לא מוסיף עוד מישהו שחותם. מי שחתם הוא ה-CEO.
 
 בשורה 4 מה שלא ברור הם התנאים, terms, כמה. לכן are.
 
@@ -442,7 +442,7 @@ A number of clients ___ complained about the new fees, and the number of complai
 
 #### שאלה 2
 
-**מיומנות** · מילים כמו each ו־neither
+**מיומנות** · מילים כמו each ו-neither
 
 השלם את הפועל שבסוגריים בצורה המתאימה.
 
@@ -456,7 +456,7 @@ A number of clients ___ complained about the new fees, and the number of complai
 <details>
 <summary>פתח משוב</summary>
 
-each of, neither of ו־every מדברים על כל אחד לחוד, ולכן has. בדיבור שומעים לפעמים have אחרי neither of, אבל בכתיבה מקצועית has.
+each of, neither of ו-every מדברים על כל אחד לחוד, ולכן has. בדיבור שומעים לפעמים have אחרי neither of, אבל בכתיבה מקצועית has.
 
 a number of פירושו ״כמה״, ולכן have.
 
@@ -475,13 +475,13 @@ a number of פירושו ״כמה״, ולכן have.
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה — ג׳**
+**תשובה נכונה - ג׳**
 
-- **א׳.** has מתייחס לוועדה כאל אחת, ו־their כאילו היא כמה. זה ערבוב.
-- **ב׳.** גם כאן ערבוב, בכיוון ההפוך: have כאילו היא כמה, ו־its כאילו היא אחת.
-- **ג׳.** נכון. הוועדה היא אחת, גם בפועל וגם במילה ״שלה״: has ו־its.
+- **א׳.** has מתייחס לוועדה כאל אחת, ו-their כאילו היא כמה. זה ערבוב.
+- **ב׳.** גם כאן ערבוב, בכיוון ההפוך: have כאילו היא כמה, ו-its כאילו היא אחת.
+- **ג׳.** נכון. הוועדה היא אחת, גם בפועל וגם במילה ״שלה״: has ו-its.
 
-העיקרון: קבוצה היא אחת. הפועל וה״שלה״ מתאימים לזה: has ו־its.
+העיקרון: קבוצה היא אחת. הפועל וה״שלה״ מתאימים לזה: has ו-its.
 
 </details>
 
@@ -498,9 +498,9 @@ a number of פירושו ״כמה״, ולכן have.
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה — ב׳**
+**תשובה נכונה - ב׳**
 
-- **א׳.** שני הפעלים הפוכים. require צריך s, כי מי שדורש הוא המלווה. ו־sign צריך להישאר בלי s, כי הוא בא אחרי that.
+- **א׳.** שני הפעלים הפוכים. require צריך s, כי מי שדורש הוא המלווה. ו-sign צריך להישאר בלי s, כי הוא בא אחרי that.
 - **ב׳.** נכון. requires, כי המלווה דורש. sign בלי s, כי הוא בא אחרי requires that.
 - **ג׳.** דרישה היא על מה שיקרה, ולכן לא בעבר. אחרי requires that הפועל נשאר כמו שהוא.
 
@@ -527,8 +527,8 @@ The terms of the revised offer are better than we expected. Each of the sharehol
 **בדיקה עצמית**
 
 - במשפט הארוך כיסית את מה שבאמצע, והפועל מתאים למה שנשאר.
-- אחרי each ו־neither הפועל כמו אחרי ״אחד״.
-- the board או the committee: אחד, ולכן has ו־its, ולא their.
+- אחרי each ו-neither הפועל כמו אחרי ״אחד״.
+- the board או the committee: אחד, ולכן has ו-its, ולא their.
 - אחרי recommend that הפועל בלי s.
 - במסמך האמיתי בדקת כל פועל בהווה, ותיקנת אם צריך.
 
@@ -540,11 +540,11 @@ The terms of the revised offer are better than we expected. Each of the sharehol
 
 - בהווה, כשמדובר באחד, הפועל מקבל s: he signs, they sign.
 - במשפט ארוך מכסים את מה שבאמצע, ומתאימים את הפועל למה שנשאר.
-- each, every, neither of, one of ו־the number of הם ״אחד״. a number of הוא ״כמה״.
-- קבוצה כמו the board או the company היא אחת: has ו־its.
-- אחרי recommend that ו־require that הפועל בלי s, וגם אחרי shall, may ו־must. אבל הפועל הראשון במשפט מקבל s כרגיל.
+- each, every, neither of, one of ו-the number of הם ״אחד״. a number of הוא ״כמה״.
+- קבוצה כמו the board או the company היא אחת: has ו-its.
+- אחרי recommend that ו-require that הפועל בלי s, וגם אחרי shall, may ו-must. אבל הפועל הראשון במשפט מקבל s כרגיל.
 
-## שיעור 18 — איות
+## שיעור 18 - איות
 
 **משך משוער** · 19 דקות
 
@@ -558,7 +558,7 @@ The terms of the revised offer are better than we expected. Each of the sharehol
 
 inefficiante · waist · amont · crutical · efficiancy · dedicat
 
-ב־waist התכוונת ל״לבזבז״. נסה לכתוב כל מילה נכון לפני שתפתח את התשובה.
+ב-waist התכוונת ל״לבזבז״. נסה לכתוב כל מילה נכון לפני שתפתח את התשובה.
 
 <details>
 <summary>הצג את הנוסח הנכון</summary>
@@ -582,7 +582,7 @@ inefficient · waste · among · crucial · efficiency · dedicate
 
 > One of the conditions in the loan agreements has not been met.
 
-מה שלא התקיים הוא תנאי אחד, one. conditions ו־agreements רק קרובות לפועל.
+מה שלא התקיים הוא תנאי אחד, one. conditions ו-agreements רק קרובות לפועל.
 
 </details>
 
@@ -628,7 +628,7 @@ inefficient · waste · among · crucial · efficiency · dedicate
 | statute | חוק | statue: פסל |
 | precede | לבוא לפני | proceed: להמשיך |
 
-הבדיקה ל־its: קרא במקומה it is. אם המשפט הגיוני, כותבים it's. אם לא, its:
+הבדיקה ל-its: קרא במקומה it is. אם המשפט הגיוני, כותבים it's. אם לא, its:
 
 > It's not clear. ✓ (It is not clear)
 
@@ -641,7 +641,7 @@ inefficient · waste · among · crucial · efficiency · dedicate
 
 > to effect a transfer
 
-זה נדיר. ברוב המקרים: affect היא הפעולה, ו־effect היא הדבר.
+זה נדיר. ברוב המקרים: affect היא הפעולה, ו-effect היא הדבר.
 
 </details>
 
@@ -666,12 +666,12 @@ inefficient · waste · among · crucial · efficiency · dedicate
 
 **הבדיקה:** אמור את המילה בקול, ושים לב איפה הדגש. oc-CUR, re-FER, com-MIT: הדגש בסוף, ולכן מכפילים. OF-fer, HAP-pen: הדגש לא בסוף, ולכן לא.
 
-וזה רק לפני ed ו־ing. לפני ment לא מכפילים: commitment, עם t אחת.
+וזה רק לפני ed ו-ing. לפני ment לא מכפילים: commitment, עם t אחת.
 
 <details>
 <summary>להעמקה: הכלל המלא, ומילים ללמוד בעל פה</summary>
 
-מכפילים רק כשהמילה נגמרת בתנועה אחת (a, e, i, o, u) ואחריה אות אחת. כשיש שתי תנועות, כמו ב־appear, לא מכפילים: appeared.
+מכפילים רק כשהמילה נגמרת בתנועה אחת (a, e, i, o, u) ואחריה אות אחת. כשיש שתי תנועות, כמו ב-appear, לא מכפילים: appeared.
 
 transfer הוא פועל עם הדגש בסוף, trans-FER, ולכן transferred.
 
@@ -697,7 +697,7 @@ transfer הוא פועל עם הדגש בסוף, trans-FER, ולכן transferred
 | relief | receipt |
 | achieve | deceive |
 
-וכשה־c נשמעת ״ש״, נשארים עם ie: efficient, sufficient, ancient. זה הדפוס של efficiency מהחיבור שלך.
+וכשה-c נשמעת ״ש״, נשארים עם ie: efficient, sufficient, ancient. זה הדפוס של efficiency מהחיבור שלך.
 
 <details>
 <summary>להעמקה: מילים שלא לפי הכלל</summary>
@@ -716,9 +716,9 @@ transfer הוא פועל עם הדגש בסוף, trans-FER, ולכן transferred
 <details>
 <summary>להעמקה: יוצאי דופן</summary>
 
-זו נטייה, ולא כלל קבוע. accessible, deductible ו־convertible נכתבות ible, למרות ש־access, deduct ו־convert הן מילים.
+זו נטייה, ולא כלל קבוע. accessible, deductible ו-convertible נכתבות ible, למרות ש-access, deduct ו-convert הן מילים.
 
-ואחרי c או g שנשמעות רך (״ס״ או ״ג׳״), ה־e נשארת לפני able: enforceable, noticeable, manageable. בלעדיה ה־c הייתה נקראת ״ק״.
+ואחרי c או g שנשמעות רך (״ס״ או ״ג׳״), ה-e נשארת לפני able: enforceable, noticeable, manageable. בלעדיה ה-c הייתה נקראת ״ק״.
 
 </details>
 
@@ -738,20 +738,20 @@ transfer הוא פועל עם הדגש בסוף, trans-FER, ולכן transferred
 הכלל: בוחרים גרסה אחת לכל מסמך, ונצמדים אליה. בדרך כלל לפי הלקוח, או לפי הטיוטה של הצד השני. שתי גרסאות באותו מסמך נראות רשלניות, גם אם כל מילה לבדה תקינה.
 
 <details>
-<summary>להעמקה: licence, practice, מילים שתמיד ise, ו־judgment</summary>
+<summary>להעמקה: licence, practice, מילים שתמיד ise, ו-judgment</summary>
 
-בבריטית licence ו־practice הם הדבר (הרישיון, הפרקטיקה), ו־license ו־practise הם הפעולה. באמריקאית license ו־practice משמשות לשניהם.
+בבריטית licence ו-practice הם הדבר (הרישיון, הפרקטיקה), ו-license ו-practise הם הפעולה. באמריקאית license ו-practice משמשות לשניהם.
 
-יש מילים שנכתבות עם ise בשתי הגרסאות, ו־ize בהן היא טעות: advise, exercise, comprise, supervise, revise, otherwise.
+יש מילים שנכתבות עם ise בשתי הגרסאות, ו-ize בהן היא טעות: advise, exercise, comprise, supervise, revise, otherwise.
 
-ו־judgment: באמריקאית תמיד כך. בבריטית judgement מקובל בשימוש כללי, אבל החלטה של בית משפט נכתבת בדרך כלל judgment.
+ו-judgment: באמריקאית תמיד כך. בבריטית judgement מקובל בשימוש כללי, אבל החלטה של בית משפט נכתבת בדרך כלל judgment.
 
 </details>
 
 ### שגרת הגהה לפני שליחה
 
 1. מגדירים את שפת הבדיקה לפי המסמך: UK או US.
-2. מריצים בודק איות, ובודקים כל סימון. לא מקבלים את ההצעה הראשונה בעיניים עצומות. crutical עלולה להפוך ל־critical, ו־amont ל־amount. שתיהן מילים אמיתיות, אבל לא אלה שהתכוונת אליהן. ולא לוחצים Ignore All על מילה שאתה לא בטוח בה.
+2. מריצים בודק איות, ובודקים כל סימון. לא מקבלים את ההצעה הראשונה בעיניים עצומות. crutical עלולה להפוך ל-critical, ו-amont ל-amount. שתיהן מילים אמיתיות, אבל לא אלה שהתכוונת אליהן. ולא לוחצים Ignore All על מילה שאתה לא בטוח בה.
 3. מחפשים (Ctrl+F) את המילים הדומות: its, affect, effect, principle, principal, lose, loose.
 4. קוראים פעם נוספת רק בשביל הפעלים: לכל פועל בהווה שואלים מי הנושא.
 5. קוראים לאט, משפט אחרי משפט, עדיף בהדפסה. שמות, סכומים ותאריכים בודקים מול המקור.
@@ -767,7 +767,7 @@ transfer הוא פועל עם הדגש בסוף, trans-FER, ולכן transferred
 - recieved ← received. אחרי c שנשמעת ״ס״ כותבים ei.
 - occured ← occurred. הדגש על cur, ולכן rr.
 
-**המילים הדומות.** על שאר המילים בודק האיות שותק, כי הן מילים אמיתיות. בודק דקדוק, כמו Editor ב־Word או Grammarly, תופס חלק מהן, אבל לא את כולן. לכן מחפשים אותן:
+**המילים הדומות.** על שאר המילים בודק האיות שותק, כי הן מילים אמיתיות. בודק דקדוק, כמו Editor ב-Word או Grammarly, תופס חלק מהן, אבל לא את כולן. לכן מחפשים אותן:
 
 - effect: כאן צריך פעולה, ״להשפיע״. לכן affect.
 - it's: קוראים במקומה it is, וזה לא הגיוני. זו שייכות, ״המטרה שלו״, ולכן its.
@@ -777,7 +777,7 @@ transfer הוא פועל עם הדגש בסוף, trans-FER, ולכן transferred
 
 > We have received the bank's comments. The new clause will not affect the price, but its main purpose is to protect the principal amount. The first payment occurred on 3 March.
 
-#### נסה בעצמך — איזו שורה שגויה?
+#### נסה בעצמך - איזו שורה שגויה?
 
 ```fix
 פסקה מתוך מייל לבנק. באחת השורות יש טעות איות.
@@ -820,7 +820,7 @@ transfer הוא פועל עם הדגש בסוף, trans-FER, ולכן transferred
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה — ג׳**
+**תשובה נכונה - ג׳**
 
 - **א׳.** recieved לא קיימת באנגלית, ולכן בודק איות יסמן אותה.
 - **ב׳.** גם occured לא קיימת, וגם היא תסומן.
@@ -850,7 +850,7 @@ transfer הוא פועל עם הדגש בסוף, trans-FER, ולכן transferred
 
 בשורה 1 אי אפשר לקרוא כאן it is, ולכן its.
 
-בשורות 2 ו־3: in principle הוא ״עקרונית״, ו־principal amount הוא הקרן.
+בשורות 2 ו-3: in principle הוא ״עקרונית״, ו-principal amount הוא הקרן.
 
 בשורה 4 צריך ״לאבד״: lose.
 
@@ -876,13 +876,13 @@ transfer הוא פועל עם הדגש בסוף, trans-FER, ולכן transferred
 <details>
 <summary>פתח משוב</summary>
 
-ב־refer, begin ו־commit הדגש בסוף, ולכן מכפילים: referred, beginning, committed.
+ב-refer, begin ו-commit הדגש בסוף, ולכן מכפילים: referred, beginning, committed.
 
-ב־offer הדגש בהתחלה, ולכן offered.
+ב-offer הדגש בהתחלה, ולכן offered.
 
 לפני ment לא מכפילים: commitment.
 
-cancelled הוא האיות הבריטי, ו־canceled האמריקאי. שניהם נכונים.
+cancelled הוא האיות הבריטי, ו-canceled האמריקאי. שניהם נכונים.
 
 </details>
 
@@ -899,10 +899,10 @@ cancelled הוא האיות הבריטי, ו־canceled האמריקאי. שני�
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה — א׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** נכון. ב־receive ה־c נשמעת ״ס״, ולכן ei. ב־sufficient היא נשמעת ״ש״, ולכן ie.
-- **ב׳.** ב־received ה־c נשמעת ״ס״, ולכן ei, ולא ie.
+- **א׳.** נכון. ב-receive ה-c נשמעת ״ס״, ולכן ei. ב-sufficient היא נשמעת ״ש״, ולכן ie.
+- **ב׳.** ב-received ה-c נשמעת ״ס״, ולכן ei, ולא ie.
 - **ג׳.** sufficient נכתבת כמו efficient: cient. זה אותו דפוס כמו efficiancy בחיבור שלך.
 
 העיקרון: אחרי c שנשמעת ״ס״ כותבים ei (receive). אחרי c שנשמעת ״ש״ כותבים ie (sufficient).
@@ -931,7 +931,7 @@ acceptable: מורידים את הסיומת ונשארת accept, ולכן able.
 
 admissible: admiss אינה מילה, ולכן ible.
 
-crucial ו־inefficient הן המילים מהחיבור שלך: cial כמו special, ו־cient כמו sufficient.
+crucial ו-inefficient הן המילים מהחיבור שלך: cial כמו special, ו-cient כמו sufficient.
 
 payable תקין: pay היא מילה, ולכן able.
 
@@ -952,7 +952,7 @@ payable תקין: pay היא מילה, ולכן able.
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה — ב׳**
+**תשובה נכונה - ב׳**
 
 - **א׳.** תקין. counsel הוא עורך הדין. council היא מועצה.
 - **ב׳.** נכון, כאן הטעות. אפשר לקרוא כאן it is, ולכן It's.
@@ -1003,9 +1003,9 @@ travel: הדגש בהתחלה, ולכן באמריקאית traveled. בבריט�
 
 believe: אין c לפני, ולכן i לפני e.
 
-receipt ו־received: ה־c נשמעת ״ס״, ולכן ei. השורה השלישית תקינה.
+receipt ו-received: ה-c נשמעת ״ס״, ולכן ei. השורה השלישית תקינה.
 
-efficiency היא המילה מהחיבור שלך: ה־c נשמעת ״ש״, ולכן ie, ובסוף ency.
+efficiency היא המילה מהחיבור שלך: ה-c נשמעת ״ש״, ולכן ie, ובסוף ency.
 
 </details>
 
@@ -1032,7 +1032,7 @@ recoverable: נשארת recover, מילה שלמה, ולכן able.
 
 among בלי t, כמו בחיבור שלך.
 
-separate: יש בה ״a rat״, sep-a-rate, ו־e בסוף, שלא שומעים.
+separate: יש בה ״a rat״, sep-a-rate, ו-e בסוף, שלא שומעים.
 
 reasonable תקין: reason היא מילה, ולכן able.
 
@@ -1042,7 +1042,7 @@ reasonable תקין: reason היא מילה, ולכן able.
 
 כתוב פסקה של ארבעה עד חמישה משפטים ממייל ללקוח על תשלום שהתעכב. השתמש בלפחות ארבע מהמילים: received, its, principal, affect או effect, occurred, payable, commitment.
 
-אחר כך פתח מייל או מסמך אמיתי שכתבת באנגלית השבוע, והפעל עליו את שגרת ההגהה: בודק איות בשפה הנכונה, ואז חיפוש של its, affect, effect, principle, principal, lose ו־loose.
+אחר כך פתח מייל או מסמך אמיתי שכתבת באנגלית השבוע, והפעל עליו את שגרת ההגהה: בודק איות בשפה הנכונה, ואז חיפוש של its, affect, effect, principle, principal, lose ו-loose.
 
 <details>
 <summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
@@ -1052,8 +1052,8 @@ We have received the borrower's letter. The delay occurred because its bank chan
 **בדיקה עצמית**
 
 - כל its בפסקה הוא שייכות. אם אפשר לקרוא במקומה it is או it has, צריך it's.
-- affect היא הפעולה, ו־effect הוא הדבר.
-- occurred עם cc ו־rr, ו־commitment עם mm ו־t אחת.
+- affect היא הפעולה, ו-effect הוא הדבר.
+- occurred עם cc ו-rr, ו-commitment עם mm ו-t אחת.
 - כל הפסקה באותה גרסה, בריטית או אמריקאית.
 - במסמך האמיתי הרצת בודק איות בשפה הנכונה, בדקת כל הצעה שלו לפני שקיבלת אותה, וחיפשת את המילים הדומות.
 
@@ -1065,22 +1065,22 @@ We have received the borrower's letter. The delay occurred because its bank chan
 
 - בודק איות תופס מילה שלא קיימת, ולא מילה קיימת במקום הלא נכון: waist, its, principle. גם את ההצעות שלו בודקים.
 - זוגות לזכור: affect/effect, principal/principle, its/it's, lose/loose, counsel/council, statute/statue.
-- אות כפולה לפני ed ו־ing כשהדגש בסוף: occurred, referred, committed. לא כשהדגש בהתחלה: offered. ולא לפני ment: commitment.
+- אות כפולה לפני ed ו-ing כשהדגש בסוף: occurred, referred, committed. לא כשהדגש בהתחלה: offered. ולא לפני ment: commitment.
 - ei אחרי c שנשמעת ״ס״ (receive). able כשנשארת מילה שלמה, ible כשלא.
 - איות בריטי ואמריקאי נכונים שניהם. בוחרים אחד לכל מסמך.
 - שגרה: שפת בדיקה, בודק איות, חיפוש מילים דומות, קריאה של הפעלים, קריאה איטית.
 
-## שיעור 19 — מבדק היחידה — מייל אחד, ה־s של הפועל ואיות
+## שיעור 19 - מבדק היחידה - מייל אחד, ה-s של הפועל ואיות
 
 **משך משוער** · 14 דקות
 
 **רמת קושי** · מאתגר
 
-**מטרת השיעור** · למצוא ולתקן טעויות ב־s של הפועל ובאיות כשהן מעורבבות, ולהשאיר בשקט שורות תקינות שנראות חשודות.
+**מטרת השיעור** · למצוא ולתקן טעויות ב-s של הפועל ובאיות כשהן מעורבבות, ולהשאיר בשקט שורות תקינות שנראות חשודות.
 
 ### פתיחה
 
-זה המבדק של היחידה האחרונה בקורס. תקרא טיוטה של מייל ללקוח. בחלק מהשורות יש טעויות ב־s של הפועל או באיות. בחלק אחר יש שורות תקינות שנראות כמו טעות: פועל בלי s אחרי that, the board עם has, ואיות בריטי.
+זה המבדק של היחידה האחרונה בקורס. תקרא טיוטה של מייל ללקוח. בחלק מהשורות יש טעויות ב-s של הפועל או באיות. בחלק אחר יש שורות תקינות שנראות כמו טעות: פועל בלי s אחרי that, the board עם has, ואיות בריטי.
 
 קרא את כל המייל לפני השאלות. בכל שורה שאל שתי שאלות: מי הנושא של כל פועל, והאם יש מילה שבודק איות לא יתפוס. המשוב מוצג רק אחרי שתענה על כל השאלות.
 
@@ -1106,9 +1106,9 @@ We have received the borrower's letter. The delay occurred because its bank chan
 
 #### שאלה 1
 
-**מיומנות** · מילים כמו each ו־neither
+**מיומנות** · מילים כמו each ו-neither
 
-באיזו מהשורות 3, 5 ו־6 יש טעות?
+באיזו מהשורות 3, 5 ו-6 יש טעות?
 
 - א׳. שורה 5
 - ב׳. שורה 3
@@ -1140,7 +1140,7 @@ We have received the borrower's letter. The delay occurred because its bank chan
 
 #### שאלה 4
 
-תקן את הפועל בשורות 2 ו־9, בלי לשנות את הזמן. בשורה 12 השלם את הפועל כמו שהוא צריך להיות.
+תקן את הפועל בשורות 2 ו-9, בלי לשנות את הזמן. בשורה 12 השלם את הפועל כמו שהוא צריך להיות.
 
 | שורה | הצורה הנכונה |
 | --- | --- |
@@ -1150,10 +1150,10 @@ We have received the borrower's letter. The delay occurred because its bank chan
 
 #### שאלה 5
 
-מה נכון לגבי its בשורה 2, ו־instalments בשורה 8?
+מה נכון לגבי its בשורה 2, ו-instalments בשורה 8?
 
-- א׳. בשתיהן יש טעות: צריך it's ו־installments.
-- ב׳. שתיהן תקינות: its היא שייכות, ו־instalments באיות בריטי.
+- א׳. בשתיהן יש טעות: צריך it's ו-installments.
+- ב׳. שתיהן תקינות: its היא שייכות, ו-instalments באיות בריטי.
 - ג׳. רק instalments שגויה, כי המילה נכתבת תמיד עם ll.
 
 <details>
@@ -1161,7 +1161,7 @@ We have received the borrower's letter. The delay occurred because its bank chan
 
 #### שאלה 1
 
-**תשובה נכונה — א׳**
+**תשובה נכונה - א׳**
 
 - **א׳.** נכון. each הוא כל אחד, ולכן has. shareholders רק קרובה לפועל.
 - **ב׳.** שורה 3 תקינה. the board היא קבוצה, ובאנגלית מתייחסים אליה כאל אחת, ולכן has.
@@ -1171,7 +1171,7 @@ We have received the borrower's letter. The delay occurred because its bank chan
 
 #### שאלה 2
 
-**תשובה נכונה — ג׳**
+**תשובה נכונה - ג׳**
 
 - **א׳.** אחרי requires that הפועל נשאר כמו שהוא, גם כשמדובר באחד. זה החריג משיעור 2.
 - **ב׳.** requires הוא הפועל הראשון, ומי שדורש הוא הבנק, אחד. לכן s.
@@ -1181,9 +1181,9 @@ We have received the borrower's letter. The delay occurred because its bank chan
 
 #### שאלה 3
 
-שורה 1: received. ה־c נשמעת ״ס״, ולכן ei.
+שורה 1: received. ה-c נשמעת ״ס״, ולכן ei.
 
-שורה 7: שתי המילים תקינות. in principle הוא ״עקרונית״, ו־affect היא הפעולה ״להשפיע״.
+שורה 7: שתי המילים תקינות. in principle הוא ״עקרונית״, ו-affect היא הפעולה ״להשפיע״.
 
 שורה 8: principal, כי הכוונה לקרן ההלוואה. אותה מילה, principle, נכונה בשורה 7 ושגויה כאן.
 
@@ -1193,7 +1193,7 @@ We have received the borrower's letter. The delay occurred because its bank chan
 
 שורה 12: acceptable. מורידים את הסיומת ונשארת accept, ולכן able.
 
-בודק איות היה מסמן את recieved, occured ו־acceptible. את principle ואת loose הוא לא היה מסמן, כי הן מילים אמיתיות.
+בודק איות היה מסמן את recieved, occured ו-acceptible. את principle ואת loose הוא לא היה מסמן, כי הן מילים אמיתיות.
 
 #### שאלה 4
 
@@ -1205,10 +1205,10 @@ We have received the borrower's letter. The delay occurred because its bank chan
 
 #### שאלה 5
 
-**תשובה נכונה — ב׳**
+**תשובה נכונה - ב׳**
 
-- **א׳.** it's אומרת it is, וזה לא מתאים כאן. ו־installments היא האיות האמריקאי, לא תיקון.
-- **ב׳.** נכון. its היא ההצעה ״שלו״, של הבנק. ו־instalment עם l אחת היא הגרסה הבריטית. כדאי רק לבדוק שכל המייל כתוב באותה גרסה.
+- **א׳.** it's אומרת it is, וזה לא מתאים כאן. ו-installments היא האיות האמריקאי, לא תיקון.
+- **ב׳.** נכון. its היא ההצעה ״שלו״, של הבנק. ו-instalment עם l אחת היא הגרסה הבריטית. כדאי רק לבדוק שכל המייל כתוב באותה גרסה.
 - **ג׳.** instalment עם l אחת היא האיות הבריטי, והוא נכון.
 
 לפני שמתקנים איות, שואלים: זו טעות, או גרסה אחרת?
@@ -1217,11 +1217,11 @@ We have received the borrower's letter. The delay occurred because its bank chan
 
 ### משימת יישום
 
-זו משימת הסיום של היחידה ושל הקורס. הגה את הטקסט הבא, בערך 150 מילים מתזכיר ללקוח. מצא בו את כל הטעויות, וכתוב לכל אחת את התיקון ואת הכלל. רוב הטעויות הן ב־s של הפועל ובאיות, אבל יש גם כמה מיחידות 1-3. ויש בו גם שורות תקינות שנראות חשודות.
+זו משימת הסיום של היחידה ושל הקורס. הגה את הטקסט הבא, בערך 150 מילים מתזכיר ללקוח. מצא בו את כל הטעויות, וכתוב לכל אחת את התיקון ואת הכלל. רוב הטעויות הן ב-s של הפועל ובאיות, אבל יש גם כמה מיחידות 1-3. ויש בו גם שורות תקינות שנראות חשודות.
 
 > We have reviewed the draft share purchase agreement. The warranties in clause 7 is broader than the seller expected, and neither of the seller's directors have signed the disclosure letter. When we received the draft, the seller already sent it to the bank. The committee that oversees the deal has asked whether the price can be adjusted. The mechanism is reasonable, but it's wording should be clarified. The seller suggested to extend the closing date by a month. We recommend that the buyer insist on a specific indemnity, since the tax claim effects the valuation. The number of open issues have also grown since last week. The seller has refered us to a side letter, which we have not yet recieved. Each of these points need to be resolved before signing. We would be happy to discuss about them at your convenience, and we look forward to hear from you.
 
-אחר כך השלם את רשימת ההגהה האישית שהתחלת בשיעור 6, והרחבת בשיעורים 12 ו־16. החלף את השורה ״התאמה ואיות״ משיעור 6 בשורות חדשות, בניסוח שלך: אחת ל־s של הפועל, ואחת לאיות. בשורה של suggest ו־recommend הוסף: הפועל הראשון עדיין מקבל s. שגרת ההגהה משיעור 18 היא איך בודקים. הרשימה היא מה בודקים. בסוף, הפעל את הרשימה המלאה על מסמך אמיתי שכתבת באנגלית השבוע.
+אחר כך השלם את רשימת ההגהה האישית שהתחלת בשיעור 6, והרחבת בשיעורים 12 ו-16. החלף את השורה ״התאמה ואיות״ משיעור 6 בשורות חדשות, בניסוח שלך: אחת ל-s של הפועל, ואחת לאיות. בשורה של suggest ו-recommend הוסף: הפועל הראשון עדיין מקבל s. שגרת ההגהה משיעור 18 היא איך בודקים. הרשימה היא מה בודקים. בסוף, הפעל את הרשימה המלאה על מסמך אמיתי שכתבת באנגלית השבוע.
 
 <details>
 <summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
@@ -1263,12 +1263,12 @@ We have received the borrower's letter. The delay occurred because its bank chan
 
 **שורות חדשות לרשימת ההגהה, לדוגמה** (במקום ״התאמה ואיות״ משיעור 6)
 
-- כל פועל בהווה: מי הנושא? מכסה את מה שבאמצע. each, every, neither of, one of ו־the number of הם ״אחד״.
-- the board, the company: אחד, עם has ו־its.
+- כל פועל בהווה: מי הנושא? מכסה את מה שבאמצע. each, every, neither of, one of ו-the number of הם ״אחד״.
+- the board, the company: אחד, עם has ו-its.
 - בודק איות בשפת המסמך (UK או US): בדקתי כל הצעה לפני שקיבלתי אותה? והמסמך כולו באותה גרסה?
 - חיפוש של המילים הדומות שלי: its, affect, effect, principal, principle, lose, loose.
-- ed ו־ing: הדגש בסוף? אם כן, אות כפולה.
-- ובשורה הקיימת של suggest ו־recommend: אחרי that בלי s, אבל הפועל הראשון עדיין מקבל s.
+- ed ו-ing: הדגש בסוף? אם כן, אות כפולה.
+- ובשורה הקיימת של suggest ו-recommend: אחרי that בלי s, אבל הפועל הראשון עדיין מקבל s.
 
 **בדיקה עצמית**
 
@@ -1284,8 +1284,8 @@ We have received the borrower's letter. The delay occurred because its bank chan
 
 כתוב את רשימת ההגהה המלאה שלך מהזיכרון, בלי להסתכל. אחר כך כתוב משפט אחד: איזה דפוס מכל הקורס עדיין תופס אותך הכי הרבה.
 
-- ה־s של הפועל: מוצאים מי הנושא, ומתאימים לו את הפועל. each, neither of ו־one of הם ״אחד״.
-- החריג נשאר: אחרי recommend that ו־require that הפועל בלי s, גם כשמדובר באחד.
+- ה-s של הפועל: מוצאים מי הנושא, ומתאימים לו את הפועל. each, neither of ו-one of הם ״אחד״.
+- החריג נשאר: אחרי recommend that ו-require that הפועל בלי s, גם כשמדובר באחד.
 - בודק איות לא יתפוס מילה אמיתית במקום הלא נכון. בשביל זה יש רשימת מילים דומות.
 - גרסה בריטית או אמריקאית אינה טעות. בוחרים אחת לכל מסמך.
 - הקורס כולו: צורות הפועל, משפטים מורכבים, מילים ומשלב, ודיוק. אף אחד מהם לא נבדק לבד בכתיבה אמיתית, ולכן רשימת ההגהה האישית היא הכלי שנשאר איתך אחרי הקורס.

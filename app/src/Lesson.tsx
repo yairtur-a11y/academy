@@ -124,7 +124,7 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
               <header className="lesson-head">
                 <h1>{lesson.title}</h1>
                 <p className="meta row-meta">
-                  <span>כ־{lesson.minutes} דקות</span>
+                  <span>כ-{lesson.minutes} דקות</span>
                   <span>{unit?.number ? `יחידה ${unit.number}: ${unit.title}` : 'מבוא'}</span>
                   <LevelBadge level={lesson.level} />
                 </p>

@@ -17,4 +17,4 @@
 - כללים שמוצגים כמוחלטים כשהם בעצם נטייה או העדפה של משלב.
 - הבדלים בין אנגלית אמריקאית לבריטית שמוצגים כטעות.
 - כלל אצבע שמתאים לדפוס אחד אבל מוביל לטעות במבנה דומה בשפה משפטית (למשל the right to terminate, The evidence suggests that he knew, The funds were used to pay).
-- התחביר של כלי הלמידה מתואר ב־`docs/authoring-guide.md`.
+- התחביר של כלי הלמידה מתואר ב-`docs/authoring-guide.md`.

@@ -45,7 +45,7 @@ function evaluate(t: Tree, env: Record<string, number>): number {
 
 /** "$M" → $12.5M, "%" → 25%, "x" → 3x, "$" → $4.67, anything else → "12 units". */
 export function formatValue(v: number, unit: string): string {
-  if (!Number.isFinite(v)) return '—'
+  if (!Number.isFinite(v)) return '-'
   const n = Math.abs(v) < 1e-9 ? 0 : v
   const s = n.toLocaleString('en-US', { maximumFractionDigits: 2 })
   if (unit === '$M') return n < 0 ? `-$${s.slice(1)}M` : `$${s}M`

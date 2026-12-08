@@ -150,7 +150,7 @@ export function SettingsPage() {
         <h2 id="s-backup" className="settings-h">גיבוי ושחזור</h2>
         <p className="meta">
           ההתקדמות, התשובות שכתבת, ההערות וההגדרות נשמרים רק במכשיר הזה. מדי פעם כדאי לשמור עותק, למשל ב״קבצים״ או
-          ב־iCloud.
+          ב-iCloud.
         </p>
         <div className="backup-actions">
           <button className="btn" onClick={() => exportProgress()}>
