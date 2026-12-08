@@ -35,15 +35,19 @@ I'm looking forward to seeing you.
 
 > I want to see you.
 
+בשם המקצועי, to יחד עם הפועל שאחריה נקראים שם הפועל. הפועל עצמו בא כמו שהוא, בלי שום תוספת. לצורה הזאת קוראים צורת הבסיס.
+
 אבל יש גם to אחרת. היא באה לפני דבר, כמו ״ל־״ במילים ״למשרד״ או ״לפגישה״:
 
 > I went to the office.
 
 > I look forward to the meeting.
 
+בשם המקצועי, to כזו נקראת מילת יחס. גם for, with ו־on הן מילות יחס.
+
 אחרי ה־to השנייה חייב לבוא דבר, ולא פעולה. ומה אם רוצים לומר משהו כמו ״לראות״? הופכים את הפעולה לדבר.
 
-בעברית עושים את זה כל הזמן: ״לחתום״ הופך ל״החתימה״, ו״לשלם״ הופך ל״התשלום״. באנגלית עושים את זה בעזרת ing:
+בעברית עושים את זה כל הזמן: ״לחתום״ הופך ל״החתימה״, ו״לשלם״ הופך ל״התשלום״. באנגלית עושים את זה בעזרת ing. בשם המקצועי, פועל עם ing שמשמש כדבר נקרא gerund:
 
 | פעולה | דבר |
 | --- | --- |
@@ -896,6 +900,8 @@ had עושה כאן את העבודה של ״כבר, עוד לפני כן״.
 | When I arrived, the film started. | הסרט התחיל בדיוק כשהגעתי. |
 | When I arrived, the film had started. | הסרט התחיל עוד לפני שהגעתי. פספסתי את ההתחלה. |
 
+בלי had, כמו במשפט הראשון, זה עבר פשוט: הצורה הרגילה לדבר שקרה.
+
 had הוא לא קישוט. הוא המידע עצמו: מה קרה קודם.
 
 ### איך יודעים אם צריך had
@@ -1330,6 +1336,8 @@ will have מדגיש את המצב ביום ההוא: מה כבר יהיה גמ�
 
 > The contract will be signed.
 
+בשם המקצועי, משפט כזה נקרא סביל.
+
 ובעתיד המושלם, been:
 
 > The contract will have been signed.
@@ -1497,16 +1505,16 @@ The report will finish by Friday.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| By Monday, the contract ___ by both parties. (sign) | [will have been signed] |
-| By Monday, both parties ___ the contract. (sign) | [will have signed] |
+| By Monday, the contract ___ by both parties. (sign) | [will have been signed / will be signed] |
+| By Monday, both parties ___ the contract. (sign) | [will have signed / will sign] |
 | By the closing date, the mortgage ___. (discharge) | [will have been discharged / will be discharged] |
 
 <details>
 <summary>פתח משוב</summary>
 
-החוזה והמשכנתה לא עושים את הפעולה, ולכן been. במשכנתה גם will be discharged נכון. העיקר הוא להוסיף be או been.
+החוזה והמשכנתה לא עושים את הפעולה, ולכן be או been. עם by ומועד, גם will be וגם will have been נכונים. העיקר הוא להוסיף be או been.
 
-כשמדובר בשני הצדדים, הם אלה שחותמים. לכן בלי been.
+כשמדובר בשני הצדדים, הם אלה שחותמים. לכן בלי be ובלי been, ונכון גם will sign וגם will have signed.
 
 </details>
 
@@ -2184,6 +2192,6 @@ We regret to inform you that the closing will be delayed. When we received the b
 
 כתוב את רשימת ההגהה שלך מהזיכרון, בלי להסתכל.
 
-- בכתיבה אמיתית אין כותרת שאומרת איזה נושא נבדק. בודקים כל שורה לפי רשימה.
+- בכתיבה אמיתית אין כותרת שאומרת איזה דפוס נבדק. בודקים כל שורה לפי רשימה.
 - שורה שנראית חשודה היא לא בהכרח שגויה. למשל שורות 3, 5 ו־9 במייל.
 - have מסמן ״קרה קודם״: בעבר, בעתיד, ובמבנה is said.
