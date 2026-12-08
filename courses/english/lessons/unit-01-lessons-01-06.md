@@ -406,11 +406,11 @@ In addition to reviewing the draft, we have prepared a short summary of the main
 
 ## שיעור 2 — suggest ו־recommend
 
-**משך משוער** · 15 דקות
+**משך משוער** · 16 דקות
 
 **רמת קושי** · בסיסי
 
-**מטרת השיעור** · לנסח המלצה והצעה באנגלית בלי המבנה העברי ״הציע לו לעשות״.
+**מטרת השיעור** · לכתוב המלצה באנגלית בלי המבנה העברי ״הציע לו לעשות״.
 
 ### פתיחה
 
@@ -418,95 +418,158 @@ In addition to reviewing the draft, we have prepared a short summary of the main
 
 She suggested to take a taxi.
 
-המשפט נשמע טבעי, כי הוא תרגום מדויק של ״היא הציעה לקחת מונית״. אבל הוא שגוי. נסה לתקן אותו בעצמך לפני שתפתח את התשובה.
+המשפט נשמע טבעי, כי הוא תרגום מדויק של ״היא הציעה לקחת מונית״. אבל הוא שגוי. נסה לתקן אותו בעצמך, ורק אז פתח את התשובה.
 
 <details>
 <summary>הצג את הנוסח הנכון</summary>
 
 She suggested taking a taxi.
 
-באנגלית suggest לא מקבל to ופועל אחריו.
+אחרי suggest לא כותבים to ופועל.
 
 </details>
 
-בעבודה של עורך דין זה חשוב במיוחד, כי ״אנחנו ממליצים ש...״ הוא אחד המשפטים הנפוצים בחוות דעת ובמייל ללקוח.
+בעבודה של עורך דין זה חשוב במיוחד. ״אנחנו ממליצים ש...״ הוא אחד המשפטים הנפוצים בחוות דעת ובמייל ללקוח.
 
 ### שחזור קצר מהשיעור הקודם
 
-איך יודעים אם to היא מילת יחס, ומה בא אחריה אז?
+איך יודעים אם אחרי to בא ing?
 
 <details>
 <summary>פתח תשובה</summary>
 
-אם אפשר לשים אחריה שם עצם רגיל (״look forward to the meeting״), היא מילת יחס, ואחריה בא פועל בצורת ing: ״look forward to meeting״.
+שמים דבר רגיל במקום הפועל, למשל the meeting. אם המשפט עדיין תקין, בא ing:
+
+> I look forward to the meeting. ✓
+
+> I look forward to meeting you.
 
 </details>
 
-### המבנה העברי שלא עובר לאנגלית
+### מה שעובד בעברית ולא באנגלית
 
-בעברית אומרים ״הציע לו לבוא״ או ״המליץ לה לחתום״: אדם, ואחריו שם פועל. באנגלית הפועל suggest לא מקבל את המבנה הזה. אלה שגיאות:
+בעברית אומרים ״הציע לו לבוא״ או ״המליץ לה לחתום״. קודם האדם, ואחריו ״ל־״ ופעולה.
 
-- ״I suggest you to call him״
-- ״She suggested to take a taxi״
+אחרי suggest המבנה הזה לא עובד. שני המשפטים האלה שגויים:
 
-עם recommend המצב פחות חד. ״We recommend him to sign״ מופיע באנגלית בריטית, אבל באנגלית אמריקאית הוא נחשב טעות. בכתיבה מקצועית הצורה הבטוחה היא recommend that.
+> I suggest you to call him. ✗
 
-### שלוש התבניות הנכונות
+> She suggested to take a taxi. ✗
 
-| תבנית | דוגמה | מתי |
-| --- | --- | --- |
-| suggest + ing | She suggested taking a taxi. | ההצעה כללית, בלי לציין מי יעשה |
-| suggest (that) + נושא + פועל בסיסי | He suggested that we leave earlier. | רוצים לציין מי יעשה |
-| suggest + שם עצם | I suggested a different approach. | ההצעה היא דבר, לא פעולה |
-
-אותן תבניות עובדות גם עם recommend ו־propose. בדיבור מקובל להשמיט את that: ״I suggest you call him״.
-
-### הפועל הבסיסי אחרי that
-
-אחרי suggest, recommend, insist, require ו־demand ואחריהם that, הפועל בא בצורת הבסיס, גם בגוף שלישי:
-
-- We recommend that the client accept the offer.
-- The bank requires that the borrower provide a guarantee.
-
-״accept״ בלי s, ו־״provide״ בלי s. זה נשמע מוזר בהתחלה, אבל זו הצורה הרשמית והנכונה בכתיבה מקצועית. גם ״that the client should accept״ מקובל.
+הכלל פשוט: אחרי suggest אף פעם לא בא to ופועל. גם עם recommend עדיף להימנע מהמבנה הזה.
 
 <details>
-<summary>ומה באנגלית בריטית?</summary>
+<summary>להעמקה: recommend ואחריו אדם</summary>
 
-הצורה ״that the client accepts״ נפוצה בדיבור בבריטניה. בכתיבה משפטית עדיף הבסיס, או should.
+המשפט הזה מופיע לפעמים באנגלית בריטית:
+
+> We recommend him to sign.
+
+באנגלית אמריקאית הוא נחשב טעות. לכן בכתיבה מקצועית עדיף לא להשתמש בו.
 
 </details>
 
-**זהירות: לא כל suggest הוא הצעה.** הכלל חל רק כש־suggest ו־insist מביעים הצעה או דרישה. כש־suggest פירושו ״מעיד על״, וכש־insist פירושו ״עומד על כך שזו האמת״, הפועל אחרי that רגיל, לפי הזמן:
+### מה כן כותבים
 
-- The evidence suggests that the defendant knew about the defect.
-- He insisted that he was innocent.
+יש שתי דרכים עיקריות.
 
-זה נפוץ מאוד בכתבי טענות. הבדיקה: אם אפשר לתרגם ״מציע ש...״ או ״דורש ש...״, הפועל בסיסי. אם אפשר לתרגם ״מעיד ש...״ או ״עומד על כך ש...״, הפועל רגיל.
+**כשלא חשוב מי יעשה,** מוסיפים ing לפועל, כמו בשיעור הקודם:
 
-### ומה כן מקבל ״אדם + to״
+> She suggested taking a taxi.
 
-אם רוצים לציין את האדם ואחריו to, בוחרים פועל אחר. אלה פעלים שהמבנה הזה כן מתאים להם:
+**כשרוצים לומר מי יעשה,** כותבים that, ואחריו את מי שיעשה ואת הפועל:
 
-| פועל | דוגמה |
+> I suggest that you call him.
+
+ואם ההצעה היא דבר ולא פעולה, כותבים אותו ישר אחרי suggest:
+
+> I suggested a different approach.
+
+כל זה עובד אותו דבר גם עם recommend. בדיבור מקובל להשמיט את that:
+
+> I suggest you call him.
+
+### אחרי that: הפועל כמו שהוא
+
+כשממליצים עם that, הפועל בא כמו שהוא. בלי s, גם כשמדובר בלקוח אחד:
+
+> We recommend that the client accept the offer.
+
+לא accepts, אלא accept. זה נשמע מוזר בהתחלה, אבל זו הצורה הרשמית.
+
+ההיגיון דומה לעברית. אומרים ״אנחנו ממליצים שהלקוח יקבל״, ולא ״שהלקוח מקבל״. ההמלצה לא מתארת מה קורה. היא מתארת מה צריך לקרות.
+
+אפשר גם להוסיף should לפני הפועל:
+
+> We recommend that the client should accept the offer.
+
+כך גם אחרי דרישה, למשל עם require:
+
+> The bank requires that the borrower provide a guarantee.
+
+<details>
+<summary>להעמקה: עוד מילים שעובדות כך</summary>
+
+אותו דבר קורה אחרי המילים האלה, כשבא אחריהן that:
+
+| מילה | משמעות |
 | --- | --- |
-| advise | I advised him to sign. |
-| ask | She asked us to wait. |
-| urge | We urge the board to approve the deal. |
-| encourage | They encouraged her to apply. |
-| tell | I told him to call the bank. |
+| propose | מציע |
+| demand | דורש |
+| insist | עומד על כך |
 
-כלל אצבע: suggest ו־recommend ← that או ing. advise, ask, urge ← אדם + to.
+בדיבור בבריטניה תשמע לפעמים גם accepts. בכתיבה משפטית עדיף accept, או should לפניו.
+
+</details>
+
+### מלכודת: כש־suggest פירושו ״מעיד״
+
+suggest לא תמיד פירושו ״מציע״. לפעמים פירושו ״מעיד״ או ״מראה ש־״:
+
+> The evidence suggests that the defendant knew about the defect.
+
+הראיות לא מציעות כלום. הן מעידות על עובדה. לכן הפועל כאן רגיל, בזמן שמתאים: knew.
+
+איך מבדילים? תרגם לעברית. אם יוצא ״מציע ש־״, הפועל כמו שהוא. אם יוצא ״מעיד ש־״, הפועל רגיל. זה נפוץ מאוד בכתבי טענות.
+
+### ומה אם רוצים אדם ואחריו to
+
+לפעמים רוצים בדיוק את המבנה העברי: ״יעץ לו לחתום״. אז בוחרים פועל אחר. אחרי הפעלים האלה כן בא אדם, ואחריו to:
+
+| פועל | משמעות | דוגמה |
+| --- | --- | --- |
+| advise | מייעץ | I advised him to sign. |
+| ask | מבקש | She asked us to wait. |
+| urge | מפציר | We urge the board to approve the deal. |
+| encourage | מעודד | They encouraged her to apply. |
+| tell | אומר ל־ | I told him to call the bank. |
+
+### לזכור
+
+- אחרי suggest לא בא אדם ואחריו to. גם עם recommend עדיף להימנע מזה.
+- כשלא חשוב מי יעשה: ing.
+- כשחשוב מי יעשה: that, ואחריו מי שיעשה והפועל כמו שהוא.
+- כשרוצים אדם ואחריו to, בוחרים פועל אחר, כמו advise.
 
 ### דוגמה מודרכת
 
-> המלצה בטיוטת חוות דעת: ״We recommend the company to obtain a tax ruling before signing.״
+המלצה בטיוטה של חוות דעת:
 
-1. מזהים את הפועל: recommend. המבנה ״אדם + to״ איתו לא בטוח, וחלק מהקוראים יראו בו טעות.
-2. בוחרים תבנית. רוצים לציין מי יעשה, ולכן: recommend that + נושא + פועל בסיסי.
-3. ״the company״ הוא גוף שלישי, אבל אחרי that הפועל בצורת הבסיס: obtain ולא obtains.
+> We recommend the company to obtain a tax ruling before signing.
 
-הנוסח המתוקן: ״We recommend that the company obtain a tax ruling before signing.״ חלופה עם פועל אחר: ״We advise the company to obtain a tax ruling.״
+**מה הבעיה?** אחרי recommend בא כאן אדם, ואחריו to. זה המבנה העברי, ועדיף להימנע ממנו.
+
+**רוצים לומר מי יעשה,** ולכן כותבים that, ואחריו את מי שיעשה ואת הפועל.
+
+**בודקים את הפועל.** אחרי that הוא בא כמו שהוא: obtain, בלי s.
+
+הנוסח המתוקן:
+
+> We recommend that the company obtain a tax ruling before signing.
+
+אפשר גם לבחור פועל שכן בא עם אדם ואחריו to:
+
+> We advise the company to obtain a tax ruling.
 
 #### נסה בעצמך — איזו שורה שגויה?
 
@@ -525,14 +588,14 @@ She suggested taking a taxi.
 
 תשובה: ב׳
 
-הסבר: suggest לא מקבל ״אדם + to״. התבנית הנכונה היא suggest that + נושא + פועל בסיסי. בתיקון א׳ נוצר ״suggest you signing״, שגם הוא לא תקין. בתיקון ג׳ נשאר suggest to, שהוא בדיוק הטעות מהמבחן. השורה השלישית תקינה, כי advise כן מקבל ״אדם + to״.
+הסבר: אחרי suggest לא בא אדם ואחריו to. הנכון: that, ואחריו מי שיעשה והפועל כמו שהוא. בתיקון א׳ נוצר צירוף שגוי אחר. בתיקון ג׳ נשאר to אחרי suggest, בדיוק כמו הטעות מהמבחן. השורה השלישית תקינה, כי advise כן בא עם אדם ואחריו to.
 ```
 
 ### תרגול
 
 #### שאלה 1
 
-**מיומנות** · suggest: התבניות הנכונות
+**מיומנות** · suggest: מה בא אחריו
 
 איזה משפט כתוב נכון?
 
@@ -545,17 +608,17 @@ She suggested taking a taxi.
 
 **תשובה נכונה — ב׳**
 
-- **א׳.** suggest לא מקבל ״אדם + to״. אפשר ״I suggest you call him״, בלי to.
-- **ב׳.** נכון. suggest + ing היא אחת משלוש התבניות הנכונות.
-- **ג׳.** suggest לא מקבל to ופועל אחריו.
+- **א׳.** אחרי suggest לא בא אדם ואחריו to. בלי to המשפט היה תקין.
+- **ב׳.** נכון. כשלא אומרים מי יעשה, מוסיפים ing.
+- **ג׳.** אחרי suggest לא בא to ופועל.
 
-העיקרון: אחרי suggest באים ing, that + נושא + פועל, או שם עצם. אף פעם לא suggest + to + פועל. מותר suggest to + אדם + that, כי שם to היא מילת יחס: ״We suggested to the client that he wait״.
+העיקרון: אחרי suggest בא ing, או that ואחריו מי שיעשה. אף פעם לא to ופועל.
 
 </details>
 
 #### שאלה 2
 
-**מיומנות** · suggest: התבניות הנכונות
+**מיומנות** · suggest: מה בא אחריו
 
 השלם את הפועל שבסוגריים בצורה המתאימה.
 
@@ -564,20 +627,22 @@ She suggested taking a taxi.
 | She suggested ___ the meeting. (postpone) | [postponing] |
 | I recommend ___ a lawyer before signing. (consult) | [consulting] |
 | He suggested that we ___ earlier. (leave) | [leave / should leave] |
-| They recommended that the client ___ the offer. (accept) | [accept / should accept] |
+| They recommended that the tenant ___ the lease. (renew) | [renew / should renew] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשתי השורות הראשונות אין נושא אחרי הפועל, ולכן ing. בשתי האחרונות יש that ונושא, ולכן פועל בסיסי, גם כשהנושא בגוף שלישי (the client accept, בלי s). גם should מקובל: ״should leave״, ״should accept״.
+בשתי השורות הראשונות לא כתוב מי יעשה, ולכן ing.
+
+בשתי האחרונות יש that, ואחריו מי שיעשה. לכן הפועל כמו שהוא, בלי s, גם כשמדובר בשוכר אחד. גם should לפני הפועל מקובל.
 
 </details>
 
 #### שאלה 3
 
-**מיומנות** · פעלים שמקבלים אדם + to
+**מיומנות** · פעלים שבאים עם אדם ואחריו to
 
-באיזה משפט המבנה ״אדם + to״ תקין?
+באיזה משפט המבנה ״אדם ואחריו to״ תקין?
 
 - א׳. We demand the board to approve the deal.
 - ב׳. We suggest the board to approve the deal.
@@ -588,40 +653,44 @@ She suggested taking a taxi.
 
 **תשובה נכונה — ג׳**
 
-- **א׳.** demand לא מקבל ״אדם + to״. נכון: ״We demand that the board approve the deal״.
-- **ב׳.** גם suggest לא מקבל את המבנה הזה.
-- **ג׳.** נכון. urge, כמו advise ו־ask, בנוי מאדם ואחריו to.
+- **א׳.** גם demand לא בא עם אדם ואחריו to. אחריו כותבים that.
+- **ב׳.** suggest לא בא עם אדם ואחריו to.
+- **ג׳.** נכון. urge, כמו advise, בא עם אדם ואחריו to.
 
-העיקרון: כשרוצים ״אדם + to״, בוחרים advise, ask, urge או encourage.
+העיקרון: כשרוצים אדם ואחריו to, בוחרים פועל כמו advise או urge.
 
 </details>
 
 #### שאלה 4
 
-**מיומנות** · פועל בסיסי אחרי that
+**מיומנות** · הפועל אחרי suggest that ו־recommend that
 
-בחוות דעת כתוב: ״We recommend that the client **accept** the offer״. מה נכון לגבי accept?
+בחוות דעת כתוב:
 
-- א׳. זה נכון: אחרי recommend that הפועל בא בצורת הבסיס, גם בגוף שלישי.
-- ב׳. צריך accepts, כי the client הוא גוף שלישי יחיד.
-- ג׳. accepts נכון באותה מידה בכתיבה משפטית, וזו רק העדפת סגנון.
+> We recommend that the client accept the offer.
+
+מה נכון לגבי המילה accept?
+
+- א׳. היא נכונה. בהמלצה עם that הפועל בא כמו שהוא.
+- ב׳. צריך accepts, כי מדובר בלקוח אחד.
+- ג׳. גם accepts נכון בכתיבה משפטית. זה עניין של סגנון.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה — א׳**
 
-- **א׳.** נכון. אחרי פעלים של המלצה ודרישה ואחריהם that, הפועל בא בצורת הבסיס.
-- **ב׳.** במשפט רגיל זה היה נכון. אבל אחרי recommend that הכלל הרגיל של s בגוף שלישי לא חל.
-- **ג׳.** ״accepts״ מופיע בדיבור בריטי, אבל בכתיבה רשמית הצורה הבסיסית (או should) היא הסטנדרט.
+- **א׳.** נכון. ההמלצה מתארת מה צריך לקרות, ולכן הפועל כמו שהוא.
+- **ב׳.** במשפט רגיל זה היה נכון. אבל בהמלצה עם that לא מוסיפים s.
+- **ג׳.** accepts נשמע לפעמים בדיבור בבריטניה. בכתיבה רשמית כותבים את הפועל כמו שהוא, או should לפניו.
 
-העיקרון: אחרי פעלים של המלצה ודרישה (recommend, suggest, require) ו־that: נושא + פועל בסיסי. כש־suggest פירושו ״מעיד על״, הפועל רגיל.
+העיקרון: בהמלצה או בדרישה עם that, הפועל בא כמו שהוא, בלי s.
 
 </details>
 
 #### שאלה 5
 
-**מיומנות** · פעלים שמקבלים אדם + to
+**מיומנות** · פעלים שבאים עם אדם ואחריו to
 
 השלם את המילה או המילים החסרות.
 
@@ -635,7 +704,11 @@ She suggested taking a taxi.
 <details>
 <summary>פתח משוב</summary>
 
-advise ו־ask מקבלים אדם ואחריו to. suggest בלי נושא מקבל ing. requires that מקבל נושא ופועל בסיסי, גם בגוף שלישי.
+בשורות 1 ו־2 הפועל בא עם אדם, ואחריו to.
+
+בשורה 3 לא כתוב מי יעשה, ולכן ing.
+
+בשורה 4 יש that, ואחריו מי שיעשה. לכן הפועל כמו שהוא, בלי s.
 
 </details>
 
@@ -643,7 +716,7 @@ advise ו־ask מקבלים אדם ואחריו to. suggest בלי נושא מק
 
 #### שאלה 1
 
-**מיומנות** · suggest: התבניות הנכונות
+**מיומנות** · suggest: מה בא אחריו
 
 השלם את הפועל שבסוגריים בצורה המתאימה.
 
@@ -651,18 +724,20 @@ advise ו־ask מקבלים אדם ואחריו to. suggest בלי נושא מק
 | --- | --- |
 | The client suggested ___ the closing. (delay) | [delaying] |
 | We suggest that the buyer ___ a lawyer. (hire) | [hire / should hire] |
-| The lawyer suggested to the client that she ___ the offer. (reject) | [reject / should reject] |
+| We recommend that the seller ___ the defect before closing. (repair) | [repair / should repair] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה הראשונה אין נושא אחרי suggested, ולכן ing. בשתי האחרות יש that ונושא, ולכן פועל בסיסי, גם בגוף שלישי. בשורה האחרונה to היא מילת יחס לפני מקבל ההצעה (״suggested to the client״), וזה מבנה תקין.
+בשורה הראשונה לא כתוב מי יעשה, ולכן ing.
+
+בשתי האחרות יש that, ואחריו מי שיעשה. לכן הפועל כמו שהוא, בלי s.
 
 </details>
 
 #### שאלה 2
 
-**מיומנות** · פעלים שמקבלים אדם + to
+**מיומנות** · פעלים שבאים עם אדם ואחריו to
 
 באיזה משפט צריך לתקן את המבנה?
 
@@ -675,19 +750,21 @@ advise ו־ask מקבלים אדם ואחריו to. suggest בלי נושא מק
 
 **תשובה נכונה — ב׳**
 
-- **א׳.** תקין. advise מקבל ״אדם + to״.
-- **ב׳.** נכון, כאן צריך לתקן. suggest לא מקבל ״אדם + to״: ״We suggested that the client wait״.
-- **ג׳.** תקין. ask מקבל ״אדם + to״.
+- **א׳.** תקין. advise בא עם אדם ואחריו to.
+- **ב׳.** נכון, כאן צריך לתקן. אחרי suggest כותבים that, ואחריו מי שיעשה, בלי to.
+- **ג׳.** תקין. ask בא עם אדם ואחריו to.
 
-העיקרון: advise, ask, urge ו־tell מקבלים ״אדם + to״. suggest לא.
+העיקרון: advise ו־ask באים עם אדם ואחריו to. suggest לא.
 
 </details>
 
 #### שאלה 3
 
-**מיומנות** · פועל בסיסי אחרי that
+**מיומנות** · הפועל אחרי suggest that ו־recommend that
 
-השלם: ״The documents suggest that the seller ___ about the defect.״
+השלם את המשפט:
+
+The documents suggest that the seller ___ about the defect.
 
 - א׳. know
 - ב׳. should know
@@ -698,19 +775,19 @@ advise ו־ask מקבלים אדם ואחריו to. suggest בלי נושא מק
 
 **תשובה נכונה — ג׳**
 
-- **א׳.** פועל בסיסי בא רק כש־suggest הוא הצעה. כאן המסמכים לא מציעים כלום, הם מעידים.
-- **ב׳.** should מתאים להצעה (״אנחנו מציעים שהוא ידע״), וזו לא המשמעות.
+- **א׳.** הפועל בא כמו שהוא רק כש־suggest פירושו ״מציע״. המסמכים לא מציעים כלום. הם מעידים.
+- **ב׳.** should מתאים להצעה, וזו לא המשמעות כאן.
 - **ג׳.** נכון. suggest כאן פירושו ״מעיד״, ולכן הפועל רגיל, בעבר.
 
-העיקרון: suggest במובן ״מציע״: פועל בסיסי. suggest במובן ״מעיד״: פועל רגיל לפי הזמן.
+העיקרון: suggest במובן ״מציע״: הפועל כמו שהוא. suggest במובן ״מעיד״: פועל רגיל, בזמן שמתאים.
 
 </details>
 
 ### משימת יישום
 
-כתוב שני משפטים מחוות דעת קצרה ללקוח שמתלבט אם לחתום על הסכם שכירות: המלצה אחת עם recommend that, ועצה אחת עם advise.
+כתוב שני משפטים מחוות דעת קצרה ללקוח, שמתלבט אם לחתום על הסכם שכירות. משפט אחד עם recommend that, ומשפט אחד עם advise.
 
-אחר כך פתח מייל או מסמך אמיתי שכתבת באנגלית השבוע. מצא בו כל suggest ו־recommend, ובדוק את המבנה שאחריהם.
+אחר כך פתח מייל או מסמך אמיתי שכתבת באנגלית השבוע. מצא בו כל suggest ו־recommend, ובדוק מה בא אחריהם.
 
 <details>
 <summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
@@ -719,30 +796,30 @@ We recommend that the company sign the lease only after the landlord approves th
 
 **בדיקה עצמית**
 
-- אחרי recommend that בא נושא ופועל בסיסי (sign, בלי s).
-- אחרי advise בא אדם ואחריו to.
-- אין suggest to או recommend + אדם + to.
+- אחרי recommend that בא מי שיעשה, והפועל כמו שהוא: sign, בלי s.
+- אחרי advise בא אדם, ואחריו to.
+- אחרי suggest אין to ופועל.
 - במסמך האמיתי בדקת כל suggest ו־recommend.
 
 </details>
 
 ### סיכום
 
-כתוב את שלוש התבניות של suggest, עם דוגמה לכל אחת.
+כתוב את שתי הדרכים הנכונות להמליץ עם suggest, ותן דוגמה לכל אחת.
 
-- suggest לא מקבל ״אדם + to״. עם recommend זה מקובל רק באנגלית בריטית, ולכן עדיף recommend that.
-- התבניות: suggest + ing, suggest that + נושא + פועל בסיסי, suggest + שם עצם.
-- אחרי that הפועל בצורת הבסיס, גם בגוף שלישי: that the client accept.
-- כש־suggest פירושו ״מעיד על״, הפועל רגיל: The evidence suggests that he knew.
-- כשרוצים אדם + to: advise, ask, urge, encourage, tell.
+- אחרי suggest לא בא אדם ואחריו to. גם עם recommend עדיף להימנע מזה.
+- כשלא חשוב מי יעשה: ing.
+- כשחשוב מי יעשה: that, ואחריו מי שיעשה והפועל כמו שהוא, בלי s.
+- כש־suggest פירושו ״מעיד״, הפועל רגיל, בזמן שמתאים.
+- כשרוצים אדם ואחריו to, בוחרים פועל אחר, כמו advise או ask.
 
 ## שיעור 3 — Past perfect: העבר של העבר
 
-**משך משוער** · 14 דקות
+**משך משוער** · 15 דקות
 
 **רמת קושי** · בינוני
 
-**מטרת השיעור** · לסמן בזמן הפועל מה קרה קודם, כשמספרים על שתי נקודות בעבר.
+**מטרת השיעור** · לסמן בפועל מה קרה קודם, כשמספרים על שני אירועים בעבר.
 
 ### פתיחה
 
@@ -750,72 +827,146 @@ We recommend that the company sign the lease only after the landlord approves th
 
 By the time we arrived, the film already started.
 
-בעברית המשפט ״עד שהגענו, הסרט כבר התחיל״ ברור לגמרי. באנגלית חסר כאן משהו. נסה לתקן בעצמך לפני שתפתח את התשובה.
+בעברית המשפט ״עד שהגענו, הסרט כבר התחיל״ ברור לגמרי. באנגלית חסרה כאן מילה אחת. נסה לתקן בעצמך, ורק אז פתח את התשובה.
 
 <details>
 <summary>הצג את הנוסח הנכון</summary>
 
 By the time we arrived, the film had already started.
 
-באנגלית, הזמן של הפועל הוא שמסמן מה קרה קודם.
+באנגלית, המילה had היא שמסמנת מה קרה קודם.
 
 </details>
 
 ### שחזור קצר מהשיעור הקודם
 
-תקן: ״We suggest the client to accept the offer.״
+תקן את המשפט:
+
+We suggest the client to accept the offer.
 
 <details>
 <summary>פתח תשובה</summary>
 
-״We suggest that the client accept the offer״, או ״We advise the client to accept the offer״. suggest לא מקבל ״אדם + to״.
+אחרי suggest לא בא אדם ואחריו to. אפשר לכתוב כך:
+
+> We suggest that the client accept the offer.
+
+או לבחור פועל אחר:
+
+> We advise the client to accept the offer.
 
 </details>
 
-### העבר של העבר
+### מה had עושה
 
-כשמספרים על העבר, לפעמים צריך לציין שמשהו קרה **עוד לפני** הנקודה שמספרים עליה. בשביל זה יש past perfect: had ואחריו הצורה השלישית של הפועל (V3). למשל: had signed, had left, had gone.
+בעברית אומרים:
 
-| זמן | צורה | מתי |
+״כשהגענו, הסרט כבר התחיל.״
+
+המילה ״כבר״ וההקשר מספיקים, ומבינים שהסרט התחיל קודם. באנגלית זה לא מספיק. צריך לסמן את זה בפועל עצמו, בעזרת had:
+
+> When we arrived, the film had started.
+
+had עושה כאן את העבודה של ״כבר, עוד לפני כן״.
+
+### איך בונים את זה
+
+כותבים had, ואחריו את הצורה השלישית של הפועל. זו הצורה שבאה אחרי have, כמו ב־I have signed:
+
+| פועל | עבר | הצורה השלישית |
 | --- | --- | --- |
-| עבר פשוט | signed | הנקודה שמספרים עליה |
-| past perfect | had signed | משהו שקרה לפני הנקודה הזאת |
+| sign | signed | signed |
+| leave | left | left |
+| go | went | gone |
 
-בעברית אין זמן כזה. אומרים ״הסרט כבר התחיל״ ומבינים מההקשר. לכן קל לשכוח אותו באנגלית.
+לכן: had signed, had left, had gone. לזה קוראים past perfect.
 
 ### ההבדל שהוא עושה
 
-שני משפטים שנבדלים רק בזמן, עם משמעות שונה:
+שני משפטים שנבדלים רק במילה had:
 
 | משפט | משמעות |
 | --- | --- |
-| When I arrived, the film started. | הגעתי, ואז הסרט התחיל. בדיוק כשהגעתי. |
-| When I arrived, the film had started. | כשהגעתי הסרט כבר רץ. פספסתי את ההתחלה. |
+| When I arrived, the film started. | הסרט התחיל בדיוק כשהגעתי. |
+| When I arrived, the film had started. | הסרט התחיל עוד לפני שהגעתי. פספסתי את ההתחלה. |
 
-כאן past perfect הוא לא קישוט, אלא המידע עצמו: מה קרה קודם.
+had הוא לא קישוט. הוא המידע עצמו: מה קרה קודם.
 
-### מתי משתמשים
+### איך יודעים אם צריך had
 
-- **עם by the time, already, before ו־when,** כשצריך להבהיר שמשהו היה גמור קודם: ״By the time the court ruled, the company had gone bankrupt״.
-- **בדיבור עקיף.** ״I sent it״ הופך בדרך כלל ל־״He said he had sent it״. גם ״He said he sent it״ מקובל, אבל בכתיבה מקצועית had sent היא הצורה הבטוחה.
-- **אחרי realised, found out ו־discovered:** ״She realised she had left her phone at home״.
-- **בתנאי על העבר ובחרטה:** ״If I had known…״, ״I wish I had…״. נגיע לזה ביחידה 2.
+שאל שתי שאלות:
 
-### מתי עבר פשוט מספיק
+1. יש כאן שני אירועים בעבר, ואחד מהם קרה קודם?
+2. בלי had, הקורא עלול לחשוב שהם קרו יחד, או בסדר אחר?
 
-כשמספרים אירועים בסדר שבו הם קרו, עבר פשוט מספיק: ״I woke up, had coffee and left״. גם עם before ו־after הסדר לרוב ברור מהמילה עצמה, ולכן שתי הצורות נכונות: ״I left after I finished״ וגם ״I left after I had finished״.
+אם התשובה לשתיהן כן, האירוע שקרה קודם מקבל had:
 
-כלל אצבע: שאל ״האם יש כאן שתי נקודות בעבר, ואחת מהן קרתה קודם, והסדר לא ברור בלי הזמן?״ אם כן, הקודמת מקבלת had.
+> By the time the court ruled, the company had gone bankrupt.
+
+כשמספרים אירועים בסדר שבו הם קרו, אין צורך ב־had. הסדר ברור:
+
+> I opened the email, read it and called the client.
+
+<details>
+<summary>להעמקה: before ו־after</summary>
+
+המילים before ו־after כבר אומרות מה קרה קודם. לכן כאן שתי הצורות נכונות:
+
+> I left after I finished.
+
+> I left after I had finished.
+
+</details>
+
+### מילים שמזמינות had
+
+| מילה | דוגמה |
+| --- | --- |
+| by the time | By the time we signed, the price had gone up. |
+| already | By then, the seller had already sold the property. |
+| realised | She realised she had left her phone at home. |
+| found out | We found out that the seller had hidden the defect. |
+
+### כשמספרים מה מישהו אמר
+
+מישהו אמר:
+
+> I sent it.
+
+כשמספרים על זה אחר כך, ״הוא אמר״ הוא אירוע בעבר. השליחה קרתה עוד לפני כן. לכן had:
+
+> He said he had sent it.
+
+<details>
+<summary>להעמקה: גם בלי had</summary>
+
+גם המשפט הזה מקובל:
+
+> He said he sent it.
+
+בכתיבה מקצועית had ברור יותר, ולכן בטוח יותר.
+
+</details>
+
+### לזכור
+
+- had ואחריו הצורה השלישית: had signed, had left.
+- had מסמן מה קרה קודם, כשמספרים על שני אירועים בעבר.
+- כשמספרים לפי הסדר, אין צורך ב־had.
 
 ### דוגמה מודרכת
 
-> מתוך תיאור עובדות בכתב טענות: ״When the buyer sent the notice, the seller already transferred the shares to a third party.״
+מתוך תיאור עובדות בכתב טענות:
 
-1. יש שתי נקודות בעבר: שליחת ההודעה, והעברת המניות.
-2. איזו קרתה קודם? העברת המניות. היא הייתה גמורה כשההודעה נשלחה.
-3. בלי שינוי, הקורא עלול להבין שהשתיים קרו באותו זמן, וזה בדיוק העניין שבמחלוקת. לכן העברת המניות מקבלת past perfect.
+> When the buyer sent the notice, the seller already transferred the shares to a third party.
 
-הנוסח המתוקן: ״When the buyer sent the notice, the seller had already transferred the shares to a third party.״
+**שני אירועים בעבר:** שליחת ההודעה, והעברת המניות.
+
+**מה קרה קודם?** העברת המניות. היא כבר הייתה גמורה כשההודעה נשלחה.
+
+**בלי had,** הקורא עלול להבין שהשתיים קרו יחד. וזה בדיוק העניין שבמחלוקת. לכן העברת המניות מקבלת had:
+
+> When the buyer sent the notice, the seller had already transferred the shares to a third party.
 
 #### נסה בעצמך — איזו שורה שגויה?
 
@@ -834,7 +985,7 @@ By the time we arrived, the film had already started.
 
 תשובה: ג׳
 
-הסבר: ״By then״ מציב נקודה בעבר (3 במרץ), והמכירה הייתה גמורה לפניה. לכן had sold. בתיקון א׳ יש present perfect, שמחבר את הפעולה להווה ולא לנקודה בעבר. בתיקון ב׳ המכירה הייתה עדיין בתהליך, וזו משמעות אחרת. בשורות 3 ו־4 האירועים מסופרים לפי הסדר, ולכן עבר פשוט מספיק.
+הסבר: ״By then״ פירושו ״עד אז״, כלומר עד 3 במרץ. המכירה הייתה גמורה לפני כן, ולכן had sold. תיקון א׳ מחבר את המכירה להווה, ולא לאירוע בעבר. בתיקון ב׳ המכירה עדיין נמשכת, וזו משמעות אחרת. בשורות 3 ו־4 האירועים מסופרים לפי הסדר, ולכן אין צורך ב־had.
 ```
 
 ### תרגול
@@ -843,7 +994,9 @@ By the time we arrived, the film had already started.
 
 **מיומנות** · past perfect: מה קרה קודם
 
-מה המשמעות של ״When the police arrived, the thief had escaped״?
+מה המשמעות של המשפט הזה?
+
+When the police arrived, the thief had escaped.
 
 - א׳. הגנב ברח ברגע שהמשטרה הגיעה.
 - ב׳. הגנב כבר לא היה שם כשהמשטרה הגיעה.
@@ -854,11 +1007,11 @@ By the time we arrived, the film had already started.
 
 **תשובה נכונה — ב׳**
 
-- **א׳.** זו המשמעות של ״the thief escaped״, בעבר פשוט: קודם הגיעה המשטרה, ואז הוא ברח.
-- **ב׳.** נכון. had escaped מסמן שהבריחה הייתה גמורה לפני ההגעה.
+- **א׳.** זו המשמעות בלי had: קודם הגיעה המשטרה, ואז הוא ברח.
+- **ב׳.** נכון. had מסמן שהבריחה הייתה גמורה לפני שהמשטרה הגיעה.
 - **ג׳.** had escaped אומר שהבריחה הצליחה.
 
-העיקרון: past perfect מסמן מה היה גמור לפני נקודה אחרת בעבר.
+העיקרון: had מסמן מה היה גמור לפני אירוע אחר בעבר.
 
 </details>
 
@@ -878,15 +1031,19 @@ By the time we arrived, the film had already started.
 <details>
 <summary>פתח משוב</summary>
 
-בשורות 1, 2 ו־4 יש נקודה בעבר (arrived, realised, discovered), ופעולה שהייתה גמורה לפניה. לכן had + V3. שים לב לצורות הלא סדירות: left, hidden. בשורה 2 תשמע גם ״she left״, בעיקר באנגלית אמריקאית, כי realised כבר מבהיר את הסדר. בכתיבה מקצועית had left ברור יותר. בשורה 3 האירועים מסופרים לפי הסדר, ולכן עבר פשוט מספיק.
+בשורות 1, 2 ו־4 יש אירוע בעבר, ופעולה שהייתה גמורה לפניו. לכן had והצורה השלישית. שים לב לצורות של leave ו־hide: left ו־hidden.
+
+בשורה 2 גם בלי had מקובל, כי realised כבר מבהיר מה קרה קודם. בכתיבה מקצועית had ברור יותר.
+
+בשורה 3 האירועים מסופרים לפי הסדר, ולכן אין צורך ב־had.
 
 </details>
 
 #### שאלה 3
 
-**מיומנות** · מתי עבר פשוט מספיק
+**מיומנות** · מתי אין צורך ב־had
 
-באיזה משפט past perfect **לא נחוץ**, ועבר פשוט מספיק?
+באיזה משפט **אין צורך** ב־had?
 
 - א׳. I opened the email, read it and called the client.
 - ב׳. By the time we signed, the price had gone up.
@@ -897,19 +1054,23 @@ By the time we arrived, the film had already started.
 
 **תשובה נכונה — א׳**
 
-- **א׳.** נכון. האירועים מסופרים בסדר שבו קרו, ולכן עבר פשוט מספיק.
-- **ב׳.** כאן had gone up מסמן שהמחיר עלה לפני החתימה. בלי זה הסדר לא ברור.
-- **ג׳.** השקר קרה לפני שהיא גילתה. אחרי found out, past perfect הוא הצורה הרגילה.
+- **א׳.** נכון. האירועים מסופרים בסדר שבו קרו, ולכן אין צורך ב־had.
+- **ב׳.** כאן had מסמן שהמחיר עלה לפני החתימה. בלעדיו הסדר לא ברור.
+- **ג׳.** השקר קרה לפני שהיא גילתה. אחרי found out, had הוא הצורה הרגילה.
 
-העיקרון: past perfect נחוץ כשיש שתי נקודות בעבר, והסדר ביניהן לא ברור בלעדיו.
+העיקרון: had נחוץ כשיש שני אירועים בעבר, והסדר ביניהם לא ברור בלעדיו.
 
 </details>
 
 #### שאלה 4
 
-**מיומנות** · past perfect בדיבור עקיף
+**מיומנות** · לספר מה מישהו אמר
 
-מישהו אמר: ״I signed the contract.״ איך מדווחים על זה אחר כך?
+מישהו אמר:
+
+I signed the contract.
+
+איך מספרים על זה אחר כך?
 
 - א׳. He said he signs the contract.
 - ב׳. He said he has signed the contract.
@@ -921,18 +1082,18 @@ By the time we arrived, the film had already started.
 **תשובה נכונה — ג׳**
 
 - **א׳.** signs הוא הווה, והחתימה כבר הייתה.
-- **ב׳.** has signed מחבר את החתימה להווה. אחרי said בעבר, בדרך כלל זזים צעד אחורה.
-- **ג׳.** נכון. signed בדיבור הישיר הופך ל־had signed בדיווח.
+- **ב׳.** has signed מחבר את החתימה להווה. אבל ״הוא אמר״ הוא אירוע בעבר.
+- **ג׳.** נכון. החתימה קרתה לפני שהוא אמר את זה, ולכן had.
 
-העיקרון: בדיבור עקיף אחרי פועל בעבר, עבר פשוט הופך בדרך כלל ל־past perfect. בכתיבה מקצועית זו הצורה הבטוחה, אבל גם העבר הפשוט מקובל.
+העיקרון: כשמספרים מה מישהו אמר על העבר, בדרך כלל מוסיפים had.
 
 </details>
 
 #### שאלה 5
 
-**מיומנות** · מתי עבר פשוט מספיק
+**מיומנות** · מתי אין צורך ב־had
 
-כאן לא כל משפט צריך past perfect. השלם את הפועל בצורה המתאימה.
+כאן לא כל משפט צריך had. השלם את הפועל בצורה המתאימה.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
@@ -943,7 +1104,11 @@ By the time we arrived, the film had already started.
 <details>
 <summary>פתח משוב</summary>
 
-במשפט הראשון הרכבת יצאה לפני שהגעתי, ובגלל זה לקחתי מונית, ולכן had left. במשפט השני האירועים בסדר שבו קרו, ולכן עבר פשוט. במשפט השלישי before כבר מסמן את הסדר, ולכן שתי הצורות נכונות.
+במשפט הראשון הרכבת יצאה לפני שהגעתי, ובגלל זה לקחתי מונית. לכן had left.
+
+במשפט השני האירועים מסופרים בסדר שבו קרו, ולכן אין צורך ב־had.
+
+במשפט השלישי המילה before כבר אומרת מה קרה קודם. לכן שתי הצורות נכונות.
 
 </details>
 
@@ -953,7 +1118,9 @@ By the time we arrived, the film had already started.
 
 **מיומנות** · past perfect: מה קרה קודם
 
-מה המשמעות של ״When the auditors arrived, the CFO had deleted the files״?
+מה המשמעות של המשפט הזה?
+
+When the auditors arrived, the CFO had deleted the files.
 
 - א׳. סמנכ״ל הכספים מחק את הקבצים אחרי שהמבקרים הגיעו.
 - ב׳. הקבצים כבר היו מחוקים כשהמבקרים הגיעו.
@@ -964,17 +1131,17 @@ By the time we arrived, the film had already started.
 
 **תשובה נכונה — ב׳**
 
-- **א׳.** זו המשמעות של ״deleted״ בעבר פשוט, לפי הסדר.
-- **ב׳.** נכון. had deleted מסמן שהמחיקה הייתה גמורה לפני ההגעה.
-- **ג׳.** זו המשמעות של ״was deleting״.
+- **א׳.** זו המשמעות בלי had: האירועים לפי הסדר.
+- **ב׳.** נכון. had מסמן שהמחיקה הייתה גמורה לפני שהמבקרים הגיעו.
+- **ג׳.** זו המשמעות של was deleting: הוא היה באמצע המחיקה.
 
-העיקרון: had + V3 מסמן מה היה גמור לפני נקודה אחרת בעבר.
+העיקרון: had והצורה השלישית מסמנים מה היה גמור לפני אירוע אחר בעבר.
 
 </details>
 
 #### שאלה 2
 
-**מיומנות** · מתי עבר פשוט מספיק
+**מיומנות** · מתי אין צורך ב־had
 
 השלם את הפועל שבסוגריים בצורה המתאימה.
 
@@ -986,15 +1153,21 @@ By the time we arrived, the film had already started.
 <details>
 <summary>פתח משוב</summary>
 
-במשפט הראשון האירועים מסופרים לפי הסדר, ולכן עבר פשוט. במשפט השני המועד עבר לפני הערעור, ובלי had הקורא יבין שהשניים קרו יחד.
+במשפט הראשון האירועים מסופרים לפי הסדר, ולכן אין צורך ב־had.
+
+במשפט השני המועד עבר לפני הערעור. בלי had, הקורא יבין שהשניים קרו יחד.
 
 </details>
 
 #### שאלה 3
 
-**מיומנות** · past perfect בדיבור עקיף
+**מיומנות** · לספר מה מישהו אמר
 
-העד אמר: ״I saw the defendant at the office.״ איך מדווחים על זה בכתב טענות?
+העד אמר:
+
+I saw the defendant at the office.
+
+איך מספרים על זה בכתב טענות?
 
 - א׳. The witness said he had seen the defendant at the office.
 - ב׳. The witness said he has seen the defendant at the office.
@@ -1005,17 +1178,17 @@ By the time we arrived, the film had already started.
 
 **תשובה נכונה — א׳**
 
-- **א׳.** נכון. saw בדיבור הישיר הופך בדרך כלל ל־had seen בדיווח.
-- **ב׳.** has seen מחבר את הראייה להווה, ולא מתאים אחרי said.
+- **א׳.** נכון. הוא ראה את הנתבע לפני שאמר את זה, ולכן had seen.
+- **ב׳.** has seen מחבר את הראייה להווה, ולא מתאים אחרי ״העד אמר״.
 - **ג׳.** sees הוא הווה, והראייה כבר הייתה.
 
-העיקרון: בדיבור עקיף אחרי פועל בעבר, עבר פשוט הופך בדרך כלל ל־past perfect.
+העיקרון: כשמספרים מה מישהו אמר על העבר, בדרך כלל מוסיפים had.
 
 </details>
 
 ### משימת יישום
 
-כתוב שלושה משפטים שמתארים עובדות של סכסוך: הודעה שנשלחה, ומשהו שהצד השני כבר עשה לפני כן. השתמש ב־past perfect במקום אחד בלבד, איפה שהוא באמת נחוץ.
+כתוב שלושה משפטים שמתארים עובדות של סכסוך: הודעה שנשלחה, ומשהו שהצד השני כבר עשה לפני כן. השתמש ב־had במקום אחד בלבד, איפה שהוא באמת נחוץ.
 
 אחר כך פתח מסמך אמיתי שכתבת באנגלית, שמתאר אירועים בעבר: מייל, מכתב או תיאור עובדות. מצא בו מקום אחד שבו הסדר בין שני אירועים לא ברור בלי had.
 
@@ -1026,29 +1199,30 @@ On 10 May the tenant sent a letter terminating the lease. By that date, the land
 
 **בדיקה עצמית**
 
-- past perfect מופיע רק במשפט שמתאר משהו שקרה לפני נקודה אחרת בעבר.
-- שאר המשפטים בעבר פשוט, לפי הסדר.
-- הצורה היא had + V3.
-- במסמך האמיתי בדקת את המקומות שבהם מופיעים by then, already או when.
+- had מופיע רק במשפט שמתאר משהו שקרה לפני אירוע אחר בעבר.
+- שאר המשפטים בעבר רגיל, לפי הסדר.
+- אחרי had באה הצורה השלישית: signed.
+- במסמך האמיתי בדקת את המקומות שבהם מופיעים already, by then או when.
 
 </details>
 
 ### סיכום
 
-כתוב במשפט אחד מתי צריך past perfect, ומתי עבר פשוט מספיק.
+כתוב במשפט אחד מתי צריך had, ומתי אין בו צורך.
 
-- past perfect = had + V3. הוא מסמן מה קרה לפני נקודה אחרת בעבר.
-- הוא משנה משמעות: ״the film started״ מול ״the film had started״.
-- משתמשים בו עם by the time ו־already, בדיבור עקיף ואחרי realised או found out.
-- כשמספרים לפי הסדר, או כש־before ו־after כבר מסמנים אותו, עבר פשוט מספיק.
+- past perfect הוא had ואחריו הצורה השלישית: had signed, had left.
+- הוא מסמן מה קרה קודם, כשמספרים על שני אירועים בעבר.
+- הוא משנה משמעות: עם had, הסרט התחיל עוד לפני שהגעתי.
+- הוא נפוץ אחרי by the time ו־already, וכשמספרים מה מישהו אמר.
+- כשמספרים לפי הסדר, אין צורך ב־had.
 
 ## שיעור 4 — עתיד מושלם: will have done
 
-**משך משוער** · 15 דקות
+**משך משוער** · 16 דקות
 
 **רמת קושי** · בינוני
 
-**מטרת השיעור** · לתאר מה יהיה גמור עד נקודה בעתיד, כולל בסביל.
+**מטרת השיעור** · לתאר מה כבר יהיה גמור עד מועד בעתיד, וגם כשמישהו אחר עושה את הפעולה.
 
 ### פתיחה
 
@@ -1056,40 +1230,60 @@ On 10 May the tenant sent a letter terminating the lease. By that date, the land
 
 The report will finish by the end of the week.
 
-יש כאן טעות במבנה. לפני שתמשיך, שאל את עצמך: האם הדוח הוא זה שמסיים משהו? נסה לתקן, ורק אז פתח את התשובה.
+יש כאן טעות. לפני שתמשיך, שאל את עצמך: האם הדוח הוא זה שמסיים משהו? נסה לתקן, ורק אז פתח את התשובה.
 
 <details>
 <summary>הצג את הנוסח הנכון</summary>
 
 The report will be finished by the end of the week.
 
-דוח לא מסיים כלום בעצמו, ולכן צריך סביל. כשרוצים להדגיש את המצב בנקודה ההיא, כלומר שעד סוף השבוע הוא כבר יהיה גמור, כותבים ״will have been finished״. בשיעור הזה נלמד את הצורה הזאת.
+דוח לא מסיים כלום בעצמו. מישהו אחר מסיים אותו, ולכן צריך be.
+
+בשיעור הזה נלמד גם איך אומרים שעד סוף השבוע הוא כבר יהיה גמור:
+
+The report will have been finished by the end of the week.
 
 </details>
 
 ### שחזור קצר מהשיעור הקודם
 
-מה ההבדל בין ״When I arrived, the film started״ לבין ״When I arrived, the film had started״?
+מה ההבדל בין שני המשפטים?
+
+> When I arrived, the film started.
+
+> When I arrived, the film had started.
 
 <details>
 <summary>פתח תשובה</summary>
 
-במשפט הראשון הסרט התחיל כשהגעתי. בשני הוא כבר רץ לפני שהגעתי. had מסמן מה קרה קודם.
+במשפט הראשון הסרט התחיל בדיוק כשהגעתי. בשני הוא התחיל עוד לפני שהגעתי. had מסמן מה קרה קודם.
 
 </details>
 
-ועוד אחת, משיעור 1. תקן: ״In addition to review the draft, we checked the tax issues.״
+ועוד אחת, משיעור 1. תקן את המשפט:
+
+In addition to review the draft, we checked the tax issues.
 
 <details>
 <summary>פתח תשובה</summary>
 
-״In addition to reviewing the draft״. ״in addition to the review״ תקין, ולכן to היא מילת יחס, ובא אחריה ing.
+> In addition to reviewing the draft, we checked the tax issues.
+
+אפשר לשים the review במקום הפועל, והמשפט נשאר תקין. לכן ing.
 
 </details>
 
-### הצד העתידי של past perfect
+### had בעתיד
 
-past perfect מסמן מה היה גמור לפני נקודה בעבר. העתיד המושלם (future perfect) עושה אותו דבר בעתיד: נקודה בעתיד, ופעולה שתהיה גמורה עד אליה. הצורה: will have + V3.
+בשיעור הקודם ראינו ש־had מסמן מה היה גמור לפני אירוע בעבר. אותו רעיון עובד גם בעתיד.
+
+בוחרים מועד בעתיד, ואומרים מה כבר יהיה גמור עד אליו:
+
+> By Friday, we will have finished the draft.
+
+כלומר: ״עד יום שישי, הטיוטה כבר תהיה גמורה״.
+
+הצורה: will have, ואחריו הצורה השלישית של הפועל. לזה קוראים future perfect, עתיד מושלם.
 
 | משפט | משמעות |
 | --- | --- |
@@ -1097,38 +1291,80 @@ past perfect מסמן מה היה גמור לפני נקודה בעבר. העת�
 | By the time you read this, I will have left. | כשתקרא את זה, אני כבר לא אהיה כאן. |
 | By 2030, the firm will have opened two new offices. | עד 2030 יהיו לפירמה שני משרדים חדשים. |
 
-מילת הסימן הכי נפוצה היא by: by Friday, by the end of the month, by the time.
+המילה הנפוצה ביותר כאן היא by, במובן ״עד״.
 
-### כשהנושא לא עושה את הפעולה: סביל
+### כשאין מועד: will רגיל
 
-דוח לא גומר את עצמו. מישהו גומר אותו. כשהנושא של המשפט הוא מי שהפעולה נעשית לו, צריך סביל (passive). בעתיד המושלם הסביל הוא will have been + V3:
+כשמתארים פעולה פשוטה בעתיד, בלי מועד שעד אליו משהו יהיה גמור, מספיק will:
 
-| פעיל | סביל |
+> We will send you the draft tomorrow.
+
+<details>
+<summary>להעמקה: מתי גם will מספיק</summary>
+
+גם עם by ותאריך, will רגיל נכון, ונפוץ במיילים:
+
+> We will finish the draft by Friday.
+
+will have מדגיש את המצב ביום ההוא: מה כבר יהיה גמור. הוא נחוץ בעיקר עם already:
+
+> By the time you land, the meeting will already have ended.
+
+וכשמדברים על משך זמן שמסתיים במועד בעתיד, אפשר להוסיף been ו־ing:
+
+> By next year, I will have been working here for ten years.
+
+</details>
+
+### כשמישהו אחר עושה את הפעולה
+
+בעברית אומרים ״החוזה ייחתם״, ולא ״החוזה יחתום״. חוזה לא חותם על כלום. חותמים עליו.
+
+גם באנגלית. כשהדבר שמדברים עליו לא עושה את הפעולה בעצמו, מוסיפים be לפני הצורה השלישית:
+
+> The contract will be signed.
+
+ובעתיד המושלם, been:
+
+> The contract will have been signed.
+
+| הוא עושה את הפעולה | עושים לו את הפעולה |
 | --- | --- |
 | We will have finished the report. | The report will have been finished. |
 | The bank will have transferred the payment. | The payment will have been transferred. |
 
-זו הייתה הבעיה העיקרית בשאלה מהמבחן. ״The report will finish״ אומר שהדוח הוא זה שמסיים משהו.
+**הבדיקה:** שאל ״האם הדבר הזה עושה את הפעולה בעצמו?״ דוח לא מסיים, תשלום לא מעביר, חוזה לא חותם. אם לא, צריך be או been.
 
-### מה כן ומה לא חובה
+זו הייתה הטעות במבחן. המשפט הזה אומר שהדוח הוא זה שמסיים משהו:
 
-בשיחה רגילה ״We'll finish by Friday״ נכון וטבעי לגמרי, וגם בסביל ״The report will be finished by Friday״. העתיד המושלם נחוץ כשרוצים לתאר את המצב בנקודה ההיא, כלומר מה כבר יהיה גמור, בעיקר אחרי by the time או כשהנקודה בעתיד פותחת את המשפט: ״By Friday, we will have…״.
+> The report will finish. ✗
 
-<details>
-<summary>להעמקה: משך עד נקודה בעתיד</summary>
+### לזכור
 
-כשמדברים על משך שמסתיים בנקודה בעתיד, אפשר will have been + ing: ״By next year, I will have been working here for ten years״. גם ״will have worked״ נכון, וה־ing מדגישה את המשך.
-
-</details>
+- מה כבר יהיה גמור עד מועד בעתיד: will have, ואחריו הצורה השלישית.
+- המילה הנפוצה כאן: by, במובן ״עד״.
+- כשהדבר לא עושה את הפעולה בעצמו: will have been, ואחריו הצורה השלישית.
+- פעולה פשוטה בעתיד, בלי מועד: will.
 
 ### דוגמה מודרכת
 
-> מייל לקונה, לפני מועד ההשלמה: ״By the closing date, the seller will deliver all the documents, and the mortgage will discharge.״
+מייל לקונה, לפני מועד ההשלמה:
 
-1. ״By the closing date״ היא נקודה בעתיד, והמשפט מתאר מה יהיה גמור עד אליה. לכן will have + V3: ״will have delivered״.
-2. ״the mortgage will discharge״: המשכנתה לא מסלקת את עצמה, מישהו מסלק אותה. לכן סביל: ״will have been discharged״. discharge הוא המונח המקצועי לסילוק משכנתה (ולא remove).
+> By the closing date, the seller will deliver all the documents, and the mortgage will discharge.
 
-הנוסח המתוקן: ״By the closing date, the seller will have delivered all the documents, and the mortgage will have been discharged.״
+**החלק הראשון.** המשפט נפתח במועד בעתיד, ומתאר מה יהיה גמור עד אליו. לכן will have:
+
+> the seller will have delivered all the documents
+
+**החלק השני.** המשכנתה לא מסלקת את עצמה. מישהו מסלק אותה. לכן been:
+
+> the mortgage will have been discharged
+
+המילה discharge היא המונח המקצועי לסילוק משכנתה.
+
+הנוסח המתוקן:
+
+> By the closing date, the seller will have delivered all the documents, and the mortgage will have been discharged.
 
 #### נסה בעצמך — איזו שורה שגויה?
 
@@ -1147,7 +1383,7 @@ past perfect מסמן מה היה גמור לפני נקודה בעבר. העת�
 
 תשובה: א׳
 
-הסבר: הגרסה הסופית לא חותמת, חותמים עליה, ולכן צריך סביל: will have been signed. ״by both parties״ מראה שיש מישהו אחר שעושה את הפעולה. תיקון ב׳ עדיין פעיל, וגם בלי have. בתיקון ג׳ אין צורה שלישית. השורה השנייה תקינה: ״we will have received״ הוא פעיל, כי אנחנו מקבלים.
+הסבר: הגרסה הסופית לא חותמת. חותמים עליה. לכן צריך been. גם סוף השורה מראה שמישהו אחר חותם: שני הצדדים. בתיקון ב׳ הגרסה עדיין חותמת, וגם חסר have. בתיקון ג׳ חסרה הצורה השלישית: signed. השורה השנייה תקינה, כי אנחנו אלה שמקבלים.
 ```
 
 ### תרגול
@@ -1167,34 +1403,36 @@ past perfect מסמן מה היה גמור לפני נקודה בעבר. העת�
 
 **תשובה נכונה — א׳**
 
-- **א׳.** נכון. נקודה בעתיד (by Friday) ופעולה שתהיה גמורה עד אליה: will have + V3.
-- **ב׳.** have finished הוא present perfect, ששייך להווה ולא לנקודה בעתיד.
-- **ג׳.** had finished הוא past perfect, ששייך לנקודה בעבר.
+- **א׳.** נכון. יש מועד בעתיד, ומה שיהיה גמור עד אליו: will have.
+- **ב׳.** have finished בלי will שייך להווה, ולא למועד בעתיד.
+- **ג׳.** had finished שייך לעבר, כמו בשיעור הקודם.
 
-העיקרון: by + זמן בעתיד, ומה שיהיה גמור עד אז, מקבל will have + V3.
+העיקרון: מועד בעתיד, ומה שיהיה גמור עד אליו: will have והצורה השלישית.
 
 </details>
 
 #### שאלה 2
 
-**מיומנות** · עתיד מושלם: פעיל מול סביל
+**מיומנות** · עתיד מושלם: מי עושה את הפעולה
 
-למה ״The report will finish by Friday״ שגוי?
+למה המשפט הזה שגוי?
 
-- א׳. כי עם by תמיד בא עתיד מושלם, ולכן צריך will have finished.
-- ב׳. כי הדוח לא מסיים כלום בעצמו, וצריך סביל: will be finished או will have been finished.
-- ג׳. כי צריך will be finishing, שמתאר פעולה שנמשכת עד יום שישי.
+The report will finish by Friday.
+
+- א׳. כי עם by תמיד צריך will have.
+- ב׳. כי הדוח לא מסיים כלום בעצמו, ולכן חסר be או been.
+- ג׳. כי צריך will be finishing, פעולה שנמשכת עד יום שישי.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה — ב׳**
 
-- **א׳.** ״The report will have finished״ עדיין פעיל: הדוח עדיין מסיים משהו. וגם אין חובה בעתיד מושלם עם by.
-- **ב׳.** נכון. כשהנושא הוא מי שהפעולה נעשית לו, צריך סביל.
-- **ג׳.** גם זה פעיל, ומשמעותו שהדוח עסוק בלסיים משהו.
+- **א׳.** גם עם will have, הדוח עדיין ״מסיים משהו״. וגם אין חובה להשתמש ב־will have.
+- **ב׳.** נכון. הדוח לא עושה את הפעולה, ולכן צריך be או been.
+- **ג׳.** גם כאן הדוח עושה את הפעולה. המשמעות: הדוח עסוק בלסיים משהו.
 
-העיקרון: שאל ״האם הנושא עושה את הפעולה?״ אם לא, צריך סביל.
+העיקרון: שאל ״האם הדבר הזה עושה את הפעולה בעצמו?״ אם לא, צריך be או been.
 
 </details>
 
@@ -1214,7 +1452,11 @@ past perfect מסמן מה היה גמור לפני נקודה בעבר. העת�
 <details>
 <summary>פתח משוב</summary>
 
-בשורות 1 ו־4 יש נקודה בעתיד (by Friday, by 2030) ומה שיהיה גמור עד אליה: will have + V3. גם will finish ו־will open נכונים כאן, ונפוצים במיילים. will have + V3 מדגיש את המצב בנקודה ההיא: מה כבר יהיה גמור. בשורה 2 התשלום לא מעביר את עצמו, ולכן סביל: will have been + V3. בשורה 3 זו פעולה פשוטה בעתיד, בלי נקודה שעד אליה משהו יהיה גמור, ולכן will send.
+בשורות 1 ו־4 יש מועד בעתיד, ומה שיהיה גמור עד אליו: will have. גם will רגיל נכון כאן, ונפוץ במיילים.
+
+בשורה 2 התשלום לא מעביר את עצמו, ולכן been.
+
+בשורה 3 זו פעולה פשוטה בעתיד, בלי מועד שעד אליו משהו יהיה גמור. לכן will send.
 
 </details>
 
@@ -1222,7 +1464,7 @@ past perfect מסמן מה היה גמור לפני נקודה בעבר. העת�
 
 **מיומנות** · עתיד מושלם: מה יהיה גמור
 
-באיזה משפט עתיד פשוט (will + פועל) **מספיק**, ואין צורך בעתיד מושלם?
+באיזה משפט **מספיק** will רגיל, בלי have?
 
 - א׳. By the time the court rules, the company ___ out of money. (run)
 - ב׳. We ___ you the draft tomorrow morning. (send)
@@ -1233,19 +1475,19 @@ past perfect מסמן מה היה גמור לפני נקודה בעבר. העת�
 
 **תשובה נכונה — ב׳**
 
-- **א׳.** by the time מציב נקודה בעתיד, והמצב בה הוא מה שחשוב: will have run.
-- **ב׳.** נכון. זו פעולה פשוטה בעתיד, בלי נקודה שעד אליה משהו יהיה גמור: will send.
-- **ג׳.** already מתאר מצב גמור בנקודה בעתיד: will already have ended. ״will already end״ לא אומר את זה.
+- **א׳.** יש כאן מועד בעתיד: פסק הדין. מה שיקרה עד אליו: will have run.
+- **ב׳.** נכון. זו פעולה פשוטה בעתיד, בלי מועד שעד אליו משהו יהיה גמור.
+- **ג׳.** יש כאן מועד בעתיד: הנחיתה. הפגישה כבר תיגמר עד אז: will already have ended.
 
-העיקרון: העתיד המושלם נחוץ כשרוצים לומר מה כבר יהיה גמור בנקודה בעתיד, בעיקר עם already ועם by the time. עם by ותאריך, גם will + פועל בדרך כלל תקין.
+העיקרון: will have נחוץ כשאומרים מה כבר יהיה גמור במועד בעתיד. לפעולה פשוטה בעתיד מספיק will.
 
 </details>
 
 #### שאלה 5
 
-**מיומנות** · עתיד מושלם: פעיל מול סביל
+**מיומנות** · עתיד מושלם: מי עושה את הפעולה
 
-השלם. בכל משפט החלט: פעיל או סביל?
+השלם. בכל משפט שאל: מי עושה את הפעולה?
 
 | משפט | הצורה הנכונה |
 | --- | --- |
@@ -1256,7 +1498,9 @@ past perfect מסמן מה היה גמור לפני נקודה בעבר. העת�
 <details>
 <summary>פתח משוב</summary>
 
-כשהנושא הוא the contract או the mortgage, הם לא עושים את הפעולה, ולכן סביל: will have been + V3. במשכנתה גם will be discharged נכון. הדבר החשוב הוא הסביל. כשהנושא הוא both parties, הם החותמים, ולכן פעיל.
+החוזה והמשכנתה לא עושים את הפעולה, ולכן been. במשכנתה גם will be discharged נכון. העיקר הוא להוסיף be או been.
+
+כשמדובר בשני הצדדים, הם אלה שחותמים. לכן בלי been.
 
 </details>
 
@@ -1276,15 +1520,19 @@ past perfect מסמן מה היה גמור לפני נקודה בעבר. העת�
 <details>
 <summary>פתח משוב</summary>
 
-בשורה הראשונה יש נקודה בעתיד (by the end of March) ומה שיהיה גמור עד אליה: will have + V3, וגם will complete נכון. בשורה השנייה זו פעולה פשוטה בעתיד: will send.
+בשורה הראשונה יש מועד בעתיד, ומה שיהיה גמור עד אליו: will have. גם will רגיל נכון כאן.
+
+בשורה השנייה זו פעולה פשוטה בעתיד: will send.
 
 </details>
 
 #### שאלה 2
 
-**מיומנות** · עתיד מושלם: פעיל מול סביל
+**מיומנות** · עתיד מושלם: מי עושה את הפעולה
 
-השלם: ״By the closing date, all the shares ___ to the buyer.״
+השלם את המשפט:
+
+By the closing date, all the shares ___ to the buyer.
 
 - א׳. will have transferred
 - ב׳. will have been transferred
@@ -1295,19 +1543,19 @@ past perfect מסמן מה היה גמור לפני נקודה בעבר. העת�
 
 **תשובה נכונה — ב׳**
 
-- **א׳.** פעיל: המניות הן שמעבירות משהו.
-- **ב׳.** נכון. המניות לא מעבירות את עצמן, ולכן סביל: will have been + V3.
-- **ג׳.** גם פעיל, וגם בלי have.
+- **א׳.** כאן המניות הן שמעבירות משהו.
+- **ב׳.** נכון. המניות לא מעבירות את עצמן, ולכן been.
+- **ג׳.** גם כאן המניות מעבירות משהו, וגם חסר have.
 
-העיקרון: שאל ״האם הנושא עושה את הפעולה?״ אם לא, סביל: will have been + V3.
+העיקרון: שאל ״האם הדבר הזה עושה את הפעולה בעצמו?״ אם לא, צריך been.
 
 </details>
 
 ### משימת יישום
 
-כתוב לוח זמנים קצר ללקוח, בשלושה משפטים, לקראת חתימה על הסכם: מה יהיה גמור עד שלושה מועדים. השתמש לפחות פעם אחת בעתיד מושלם פעיל, ופעם אחת בסביל.
+כתוב לוח זמנים קצר ללקוח, בשלושה משפטים, לקראת חתימה על הסכם: מה יהיה גמור עד שלושה מועדים. במשפט אחד לפחות, מי שמדברים עליו עושה את הפעולה. במשפט אחר, מישהו אחר עושה אותה.
 
-אחר כך פתח מייל אמיתי שכתבת באנגלית עם לוח זמנים או מועד. מצא בו כל by + מועד, ובדוק: האם הנושא עושה את הפעולה?
+אחר כך פתח מייל אמיתי שכתבת באנגלית, עם לוח זמנים או מועד. מצא בו כל by ומועד, ובדוק: מי עושה את הפעולה?
 
 <details>
 <summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
@@ -1316,29 +1564,29 @@ By Tuesday, we will have sent you the revised draft. By Thursday, the other side
 
 **בדיקה עצמית**
 
-- כל משפט פותח בנקודה בעתיד (by…).
-- הפעיל: will have + V3. הסביל: will have been + V3.
-- בדקת בכל משפט אם הנושא עושה את הפעולה.
-- במייל האמיתי בדקת כל by + מועד.
+- כל משפט נפתח במועד בעתיד, עם by.
+- כשמי שמדברים עליו עושה את הפעולה: will have, והצורה השלישית.
+- כשמישהו אחר עושה אותה: will have been, והצורה השלישית.
+- במייל האמיתי בדקת כל by ומועד.
 
 </details>
 
 ### סיכום
 
-כתוב במשפט אחד מתי משתמשים בעתיד מושלם, ומתי הוא בסביל.
+כתוב במשפט אחד מתי משתמשים ב־will have, ומתי מוסיפים been.
 
-- עתיד מושלם = will have + V3: מה יהיה גמור עד נקודה בעתיד.
-- מילת הסימן: by (by Friday, by the time).
-- סביל: will have been + V3, כשהנושא לא עושה את הפעולה. גם will be + V3 נכון, כשלא מדגישים את המצב בנקודה.
-- לפעולה פשוטה בעתיד מספיק will + פועל.
+- will have והצורה השלישית: מה כבר יהיה גמור עד מועד בעתיד.
+- המילה הנפוצה כאן: by, במובן ״עד״.
+- כשהדבר לא עושה את הפעולה בעצמו: will have been. גם will be מתאים, כשלא מדגישים את המצב במועד.
+- לפעולה פשוטה בעתיד מספיק will.
 
 ## שיעור 5 — is said to have done
 
-**משך משוער** · 15 דקות
+**משך משוער** · 16 דקות
 
 **רמת קושי** · מאתגר
 
-**מטרת השיעור** · לנסח ״נטען ש…״ ו״מאמינים ש…״ במבנה הרשמי, ולבחור את צורת הפועל לפי הזמן.
+**מטרת השיעור** · לכתוב ״נטען ש…״ ו״מאמינים ש…״ במבנה הרשמי, ולבחור את הצורה הנכונה אחרי to.
 
 ### פתיחה
 
@@ -1346,7 +1594,7 @@ By Tuesday, we will have sent you the revised draft. By Thursday, the other side
 
 The company is thought ___ millions over the last year.
 
-איך היית משלים? חשוב על זה רגע לפני שתפתח את התשובה.
+איך היית משלים? חשוב על זה רגע, ורק אז פתח את התשובה.
 
 <details>
 <summary>הצג את התשובה</summary>
@@ -1355,71 +1603,148 @@ The company is thought to have lost millions over the last year.
 
 </details>
 
-זה מבנה רשמי שנפוץ מאוד בעיתונות ובמסמכים משפטיים. בכתב אישום או בתביעה הוא מופיע כמעט בכל עמוד: ״The defendant is alleged to have misappropriated funds״.
+זה מבנה רשמי, ונפוץ מאוד בעיתונות ובמסמכים משפטיים. בכתב אישום או בתביעה הוא מופיע כמעט בכל עמוד:
+
+> The defendant is alleged to have misappropriated funds.
 
 ### שחזור קצר מהשיעור הקודם
 
-השלם: ״By the end of the month, the shares ___ (transfer) to the buyer.״
+השלם את המשפט, עם הפועל transfer:
+
+By the end of the month, the shares ___ to the buyer.
 
 <details>
 <summary>פתח תשובה</summary>
 
-״will have been transferred״. נקודה בעתיד, והמניות לא מעבירות את עצמן, ולכן עתיד מושלם בסביל.
+> By the end of the month, the shares will have been transferred to the buyer.
+
+יש מועד בעתיד, והמניות לא מעבירות את עצמן. לכן will have been.
 
 </details>
 
-ועוד אחת, משיעור 2. תקן: ״We suggest you to sign only after the bank confirms the loan.״
+ועוד אחת, משיעור 2. תקן את המשפט:
+
+We suggest you to sign only after the bank confirms the loan.
 
 <details>
 <summary>פתח תשובה</summary>
 
-״We suggest that you sign only after the bank confirms the loan״. suggest לא מקבל ״אדם + to״.
+> We suggest that you sign only after the bank confirms the loan.
+
+אחרי suggest לא בא אדם ואחריו to.
 
 </details>
 
-### שתי דרכים לומר את אותו דבר
+### שתי דרכים לומר אותו דבר
 
-| מבנה | דוגמה |
+בעברית אומרים ״מאמינים שהוא עזב את הארץ״. גם באנגלית אפשר לכתוב כך:
+
+> It is believed that he left the country.
+
+אבל יש דרך קצרה ורשמית יותר. מעבירים את האדם לתחילת המשפט:
+
+> He is believed to have left the country.
+
+שני המשפטים אומרים בדיוק אותו דבר. בכתבי טענות ובעיתונות תפגוש בעיקר את השני.
+
+### למה to have
+
+במשפט הראשון העבר מופיע בפועל עצמו: left. כמו בעברית: ״עזב״.
+
+במשפט השני הפועל בא אחרי to. ואחרי to אי אפשר לכתוב עבר. אין דבר כזה to left.
+
+לכן have עושה את העבודה של העבר. כותבים to have, ואחריו את הצורה השלישית:
+
+> to have left
+
+זה אותו have מהשיעורים הקודמים. בכל המקרים הוא מסמן ״קרה קודם״:
+
+| צורה | קרה לפני... |
 | --- | --- |
-| It is + believed + that + משפט | It is believed that he left the country. |
-| הנושא + is believed + to + פועל | He is believed to have left the country. |
+| had left | אירוע בעבר |
+| will have left | מועד בעתיד |
+| to have left | הרגע שבו אומרים את זה |
 
-שתיהן נכונות. המבנה השני קצר ורשמי יותר, והוא שם את האדם או החברה בתחילת המשפט. בו יש בחירה שצריך לעשות: איזו צורה של הפועל באה אחרי to.
+### הבדיקה
 
-### הצורה אחרי to אומרת מתי
+שאל: האם הדבר קרה לפני שאומרים אותו?
 
-הצורה של הפועל אחרי to אומרת מתי הדבר קרה, ביחס לאמירה עצמה:
+אם כן, to have והצורה השלישית:
 
-| מתי | צורה | דוגמה |
+> The company is thought to have lost millions last year.
+
+אם הוא קורה עכשיו, או בדרך כלל, to והפועל כמו שהוא:
+
+> She is said to be the best tax lawyer in town.
+
+<details>
+<summary>להעמקה: גם על העתיד</summary>
+
+אחרי expected, to והפועל כמו שהוא מתארים משהו שיקרה בעתיד:
+
+> The investigation is expected to take a year.
+
+</details>
+
+### עוד שתי צורות
+
+לפעמים רוצים לומר שמשהו נמשך ממש עכשיו, או שמישהו אחר עשה אותו. לשם כך יש עוד שתי צורות, מאותם חלקים:
+
+| מה רוצים לומר | צורה | דוגמה |
 | --- | --- | --- |
-| באותו זמן, הרגל או עתיד | to + פועל | She is said to be the best tax lawyer in town. |
-| קודם | to have + V3 | He is believed to have left yesterday. |
-| מתמשך עכשיו | to be + ing | They are thought to be negotiating. |
-| קודם, בסביל | to have been + V3 | The files are reported to have been destroyed. |
+| קורה עכשיו, או בדרך כלל | to + הפועל | She is said to be the best tax lawyer in town. |
+| קרה קודם | to have + הצורה השלישית | He is believed to have left yesterday. |
+| נמשך ממש עכשיו | to be + ing | They are thought to be negotiating. |
+| מישהו אחר עשה את זה קודם | to have been + הצורה השלישית | The files are reported to have been destroyed. |
 
-to + פועל מתאר גם הרגל (״He is said to work 14 hours a day״) וגם עתיד, בעיקר אחרי expected: ״The investigation is expected to take a year״.
+הבדיקה הראשונה תמיד זהה: קרה קודם, או עכשיו? אחר כך, כמו בשיעור הקודם: האם הדבר עשה את הפעולה בעצמו? מסמכים לא משמידים את עצמם, ולכן been.
 
-הבדיקה: שאל אם הדבר קרה **לפני** שאומרים אותו. אם כן, to have + V3. במשפט מהמבחן החברה הפסידה כסף במהלך השנה שעברה, והאמירה היא עכשיו. לכן to have lost.
+### המילים שבונות את המבנה
 
-זה אותו רעיון משיעורים 3 ו־4: have מסמן שמשהו היה גמור לפני נקודת ייחוס. ב־had done הנקודה בעבר, ב־will have done היא בעתיד, וב־to have done הנקודה היא האמירה עצמה.
+| מילה | משמעות |
+| --- | --- |
+| said | אומרים ש־ |
+| believed | מאמינים ש־ |
+| thought | חושבים ש־ |
+| known | ידוע ש־ |
+| reported | מדווח ש־ |
+| expected | צפוי |
+| alleged | נטען ש־ |
 
-### הפעלים שבונים את המבנה
+החשובה ביותר למשפטן היא alleged:
 
-- **בסביל:** said, thought, believed, reported, known, expected, considered, understood, alleged.
-- **בלי סביל, באותו מבנה:** seem ו־appear. ״He seems to have forgotten the meeting״ פירושו ״נראה שהוא שכח״.
+> The defendant is alleged to have breached the agreement.
 
-### במסמכים משפטיים
+ההפרה הנטענת קרתה לפני הטענה, ולכן to have. המבנה גם שומר על זהירות: הכותב מייחס את הטענה למישהו אחר, ולא קובע אותה בעצמו.
 
-alleged הוא הפועל החשוב ביותר כאן. ״The defendant is alleged to have breached the agreement״. to have חובה, כי ההפרה הנטענת קרתה לפני הטענה. המבנה גם מבטא זהירות: הכותב מייחס את הטענה לאחר, ולא קובע אותה בעצמו.
+### seem ו־appear
+
+seem ו־appear עובדים באותה דרך, אבל בלי is לפניהם:
+
+> He seems to have forgotten the meeting.
+
+פירושו: ״נראה שהוא שכח את הפגישה״. השכחה קרתה קודם, ולכן to have.
+
+### לזכור
+
+- המבנה הקצר מעביר את האדם לתחילת המשפט.
+- קרה לפני שאומרים אותו: to have, והצורה השלישית.
+- קורה עכשיו: to, והפועל כמו שהוא.
+- אותו דבר אחרי seem ו־appear.
 
 ### דוגמה מודרכת
 
-> טיוטת פסקה בכתב הגנה: ״It is alleged that the defendant signed the guarantee in 2023. The plaintiff is said to know about the defect at the time.״
+טיוטה של פסקה בכתב הגנה:
 
-1. המשפט הראשון תקין. אפשר לקצר אותו למבנה השני: ״The defendant is alleged to have signed the guarantee in 2023״. החתימה קרתה לפני הטענה, ולכן to have signed.
-2. במשפט השני, הידיעה הייתה ״at the time״, כלומר בעבר, לפני האמירה. ״to know״ מתאר ידיעה עכשיו, ולכן צריך ״to have known״.
+> It is alleged that the defendant signed the guarantee in 2023. The plaintiff is said to know about the defect at the time.
 
-הנוסח המתוקן: ״The defendant is alleged to have signed the guarantee in 2023. The plaintiff is said to have known about the defect at the time.״
+**המשפט הראשון** תקין. אפשר לקצר אותו למבנה הקצר. החתימה קרתה לפני הטענה, ולכן to have:
+
+> The defendant is alleged to have signed the guarantee in 2023.
+
+**המשפט השני** מדבר על ידיעה ״באותו זמן״, כלומר בעבר, לפני האמירה. הצורה שכתובה בו מתארת ידיעה עכשיו. לכן צריך to have:
+
+> The plaintiff is said to have known about the defect at the time.
 
 #### נסה בעצמך — איזו שורה שגויה?
 
@@ -1438,16 +1763,18 @@ alleged הוא הפועל החשוב ביותר כאן. ״The defendant is alleg
 
 תשובה: ב׳
 
-הסבר: העזיבה קרתה בחודש שעבר, לפני האמירה, ולכן to have + V3. תיקון א׳ ותיקון ג׳ אינם צורות תקינות אחרי to. השורה השנייה תקינה: הוא גר בקפריסין עכשיו, ולכן to be living. השורה השלישית היא סביל של פעולה קודמת: to have been destroyed.
+הסבר: העזיבה קרתה בחודש שעבר, לפני האמירה. לכן to have, והצורה השלישית: left. תיקונים א׳ ו־ג׳ אינם צורות תקינות אחרי to. השורה השנייה תקינה: הוא גר בקפריסין עכשיו, ולכן to be living. בשורה השלישית המסמכים הושמדו קודם, על ידי מישהו אחר, ולכן to have been.
 ```
 
 ### תרגול
 
 #### שאלה 1
 
-**מיומנות** · to have done: קודם מול עכשיו
+**מיומנות** · is said to: קרה קודם או עכשיו
 
-השלם: ״The company is thought ___ millions last year.״
+השלם את המשפט:
+
+The company is thought ___ millions last year.
 
 - א׳. to lose
 - ב׳. to have lost
@@ -1458,11 +1785,11 @@ alleged הוא הפועל החשוב ביותר כאן. ״The defendant is alleg
 
 **תשובה נכונה — ב׳**
 
-- **א׳.** to lose מתאר פעולה באותו זמן כמו האמירה. ההפסד קרה בשנה שעברה.
-- **ב׳.** נכון. ההפסד קרה לפני האמירה, ולכן to have + V3.
-- **ג׳.** אחרי is thought בא to ופועל, לא ing.
+- **א׳.** to lose מתאר משהו שקורה עכשיו. ההפסד קרה בשנה שעברה.
+- **ב׳.** נכון. ההפסד קרה לפני האמירה, ולכן to have.
+- **ג׳.** אחרי is thought בא to, ולא ing.
 
-העיקרון: אם הדבר קרה לפני שאומרים אותו, to have + V3.
+העיקרון: אם הדבר קרה לפני שאומרים אותו: to have, והצורה השלישית.
 
 </details>
 
@@ -1482,13 +1809,19 @@ alleged הוא הפועל החשוב ביותר כאן. ״The defendant is alleg
 <details>
 <summary>פתח משוב</summary>
 
-היא עורכת הדין הטובה ביותר עכשיו, ולכן to be. העזיבה הייתה אתמול, ולכן to have left. המשא ומתן נמשך עכשיו, ולכן to be + ing. המסמכים הושמדו קודם, ומישהו אחר השמיד אותם, ולכן to have been + V3.
+היא עורכת הדין הטובה ביותר עכשיו, ולכן to be.
+
+העזיבה הייתה אתמול, ולכן to have left.
+
+המשא ומתן נמשך עכשיו, ולכן to be ו־ing.
+
+המסמכים הושמדו קודם, ומישהו אחר השמיד אותם. לכן to have been.
 
 </details>
 
 #### שאלה 3
 
-**מיומנות** · to have done: קודם מול עכשיו
+**מיומנות** · is said to: קרה קודם או עכשיו
 
 איזה ניסוח מתאים לכתב תביעה, שמייחס לנתבע הפרה שקרתה בשנה שעברה?
 
@@ -1501,19 +1834,21 @@ alleged הוא הפועל החשוב ביותר כאן. ״The defendant is alleg
 
 **תשובה נכונה — ב׳**
 
-- **א׳.** to breach מתאר פעולה באותו זמן. ההפרה הנטענת הייתה בשנה שעברה.
-- **ב׳.** נכון. alleged + to have + V3: הטענה עכשיו, וההפרה קודם.
-- **ג׳.** אחרי is alleged בא to ופועל.
+- **א׳.** to breach מתאר משהו שקורה עכשיו. ההפרה הנטענת הייתה בשנה שעברה.
+- **ב׳.** נכון. הטענה עכשיו, וההפרה קודם. לכן to have.
+- **ג׳.** אחרי is alleged בא to.
 
-העיקרון: ב־is alleged to have done, ה־have מסמן שהמעשה הנטען קרה לפני הטענה.
+העיקרון: המעשה הנטען קרה לפני הטענה, ולכן to have.
 
 </details>
 
 #### שאלה 4
 
-**מיומנות** · seem ו־appear + to have
+**מיומנות** · seem ו־appear: מה בא אחריהם
 
-איזה משפט אומר את אותו דבר כמו ״It seems that he forgot the meeting״?
+איזה משפט אומר את אותו דבר כמו המשפט הזה?
+
+It seems that he forgot the meeting.
 
 - א׳. He seems to forget the meeting.
 - ב׳. He seems forgetting the meeting.
@@ -1524,11 +1859,11 @@ alleged הוא הפועל החשוב ביותר כאן. ״The defendant is alleg
 
 **תשובה נכונה — ג׳**
 
-- **א׳.** ״seems to forget״ מתאר הרגל: נראה שהוא נוטה לשכוח. זה לא אותו דבר.
-- **ב׳.** אחרי seem בא to ופועל, לא ing.
-- **ג׳.** נכון. השכחה קרתה לפני ה״נראה״, ולכן to have + V3.
+- **א׳.** הצורה הזאת מתארת הרגל: הוא נוטה לשכוח. זה לא אותו דבר.
+- **ב׳.** אחרי seem בא to, ולא ing.
+- **ג׳.** נכון. השכחה קרתה קודם, ולכן to have.
 
-העיקרון: seem ו־appear עובדים כמו is said: to + פועל, או to have + V3 לדבר שקרה קודם.
+העיקרון: seem ו־appear עובדים כמו is said. לדבר שקרה קודם: to have.
 
 </details>
 
@@ -1536,7 +1871,7 @@ alleged הוא הפועל החשוב ביותר כאן. ״The defendant is alleg
 
 **מיומנות** · is said to: ארבע הצורות
 
-שכתב כל משפט למבנה הקצר. השלם את מה שבא אחרי הנושא.
+שכתב כל משפט למבנה הקצר. השלם את מה שחסר.
 
 | משפט מלא | המבנה הקצר |
 | --- | --- |
@@ -1547,7 +1882,11 @@ alleged הוא הפועל החשוב ביותר כאן. ״The defendant is alleg
 <details>
 <summary>פתח משוב</summary>
 
-ההתפטרות קרתה לפני האמירה: to have resigned. הרווחיות היא עכשיו: to be. הכספים הועברו קודם, ומישהו אחר העביר אותם: to have been transferred.
+ההתפטרות קרתה לפני האמירה, ולכן to have resigned.
+
+הרווחיות היא עכשיו, ולכן to be.
+
+הכספים הועברו קודם, ומישהו אחר העביר אותם. לכן to have been transferred.
 
 </details>
 
@@ -1555,9 +1894,11 @@ alleged הוא הפועל החשוב ביותר כאן. ״The defendant is alleg
 
 #### שאלה 1
 
-**מיומנות** · to have done: קודם מול עכשיו
+**מיומנות** · is said to: קרה קודם או עכשיו
 
-השלם: ״The accountant is alleged ___ the figures in 2024.״
+השלם את המשפט:
+
+The accountant is alleged ___ the figures in 2024.
 
 - א׳. to falsify
 - ב׳. to be falsifying
@@ -1568,11 +1909,11 @@ alleged הוא הפועל החשוב ביותר כאן. ״The defendant is alleg
 
 **תשובה נכונה — ג׳**
 
-- **א׳.** to + פועל מתאר את אותו זמן או הרגל. הזיוף הנטען היה ב־2024.
-- **ב׳.** to be + ing מתאר משהו שנמשך עכשיו.
-- **ג׳.** נכון. הזיוף קרה לפני הטענה, ולכן to have + V3.
+- **א׳.** to falsify מתאר משהו שקורה עכשיו, או בדרך כלל. הזיוף הנטען היה ב־2024.
+- **ב׳.** הצורה הזאת מתארת משהו שנמשך ממש עכשיו.
+- **ג׳.** נכון. הזיוף קרה לפני הטענה, ולכן to have.
 
-העיקרון: אם הדבר קרה לפני שאומרים אותו: to have + V3.
+העיקרון: אם הדבר קרה לפני שאומרים אותו: to have, והצורה השלישית.
 
 </details>
 
@@ -1591,15 +1932,21 @@ alleged הוא הפועל החשוב ביותר כאן. ״The defendant is alleg
 <details>
 <summary>פתח משוב</summary>
 
-המצב הקשה הוא עכשיו: to be. החוזה נחתם קודם, ומישהו חתם עליו: to have been + V3. המשא ומתן נמשך עכשיו: to be + ing.
+המצב הקשה הוא עכשיו, ולכן to be.
+
+החוזה נחתם קודם, ומישהו חתם עליו. לכן to have been.
+
+המשא ומתן נמשך עכשיו, ולכן to be ו־ing.
 
 </details>
 
 #### שאלה 3
 
-**מיומנות** · seem ו־appear + to have
+**מיומנות** · seem ו־appear: מה בא אחריהם
 
-״It appears that the buyer missed the deadline.״ איזה משפט אומר את אותו דבר?
+איזה משפט אומר את אותו דבר כמו המשפט הזה?
+
+It appears that the buyer missed the deadline.
 
 - א׳. The buyer appears to have missed the deadline.
 - ב׳. The buyer appears to miss the deadline.
@@ -1610,17 +1957,21 @@ alleged הוא הפועל החשוב ביותר כאן. ״The defendant is alleg
 
 **תשובה נכונה — א׳**
 
-- **א׳.** נכון. ההחמצה קרתה לפני ה״נראה״, ולכן to have + V3.
-- **ב׳.** to miss מתאר הרגל או את אותו זמן, לא משהו שכבר קרה.
-- **ג׳.** אחרי appear בא to ופועל, לא ing.
+- **א׳.** נכון. ההחמצה קרתה קודם, ולכן to have.
+- **ב׳.** to miss מתאר הרגל, או משהו שקורה עכשיו. לא משהו שכבר קרה.
+- **ג׳.** אחרי appear בא to, ולא ing.
 
-העיקרון: seem ו־appear עובדים כמו is said: to have + V3 לדבר שקרה קודם.
+העיקרון: seem ו־appear עובדים כמו is said. לדבר שקרה קודם: to have.
 
 </details>
 
 ### משימת יישום
 
-כתוב שלושה משפטים מתוך תיאור טענות של צד שכנגד, במבנה ״is alleged / is said / is believed to…״: פעולה אחת שקרתה בעבר, מצב אחד בהווה, ופעולה אחת בסביל.
+כתוב שלושה משפטים מתוך תיאור הטענות של הצד שכנגד, במבנה הקצר שלמדנו:
+
+- פעולה אחת שקרתה בעבר.
+- מצב אחד שקיים עכשיו.
+- פעולה אחת שמישהו אחר עשה קודם.
 
 אחר כך פתח כתב טענות או מכתב באנגלית שכתבת או קראת לאחרונה. מצא בו כל alleged, said או believed, ובדוק את הצורה שאחרי to.
 
@@ -1631,22 +1982,22 @@ The supplier is alleged to have delivered defective goods in March. It is said t
 
 **בדיקה עצמית**
 
-- לפעולה שקרתה קודם: to have + V3.
-- למצב בהווה: to + פועל בסיסי.
-- לסביל של פעולה קודמת: to have been + V3.
+- לפעולה שקרתה קודם: to have, והצורה השלישית.
+- למצב שקיים עכשיו: to, והפועל כמו שהוא.
+- לפעולה שמישהו אחר עשה קודם: to have been, והצורה השלישית.
 - במסמך האמיתי בדקת כל alleged, said ו־believed.
 
 </details>
 
 ### סיכום
 
-כתוב את ארבע הצורות שיכולות לבוא אחרי ״is said to״, ומתי משתמשים בכל אחת.
+כתוב את ארבע הצורות שיכולות לבוא אחרי ״is said״, ומתי משתמשים בכל אחת.
 
-- ״He is believed to have left״ = ״It is believed that he left״. המבנה הקצר רשמי יותר.
-- באותו זמן, הרגל או עתיד: to + פועל. קודם: to have + V3. מתמשך: to be + ing. קודם בסביל: to have been + V3.
-- have מסמן ״קודם לנקודת הייחוס״, כמו ב־had done וב־will have done.
-- הפעלים: said, thought, believed, reported, known, expected, alleged, ובלי סביל seem ו־appear.
-- במסמכים משפטיים: ״is alleged to have done״.
+- המבנה הקצר מעביר את האדם לתחילת המשפט. הוא רשמי יותר.
+- קרה קודם: to have והצורה השלישית. קורה עכשיו: to והפועל כמו שהוא.
+- נמשך ממש עכשיו: to be ו־ing. מישהו אחר עשה את זה קודם: to have been.
+- have מסמן ״קרה קודם״, כמו ב־had left וב־will have left.
+- במסמכים משפטיים המילה החשובה היא alleged.
 
 ## שיעור 6 — מבדק היחידה — מייל אחד, חמישה דפוסים
 
@@ -1654,13 +2005,13 @@ The supplier is alleged to have delivered defective goods in March. It is said t
 
 **רמת קושי** · מאתגר
 
-**מטרת השיעור** · למצוא ולתקן טעויות מכל חמשת הדפוסים כשהן מעורבבות, בלי לדעת מראש איזה נושא נבדק, ולהשאיר בשקט שורות תקינות שנראות חשודות.
+**מטרת השיעור** · למצוא ולתקן טעויות מכל חמשת השיעורים כשהן מעורבבות, ולהשאיר כמו שהן שורות תקינות שנראות חשודות.
 
 ### פתיחה
 
-בכתיבה אמיתית אף אחד לא אומר לך ״עכשיו past perfect״. במבדק הזה תקרא טיוטה של מייל ללקוח. בחלק מהשורות יש טעויות מכל חמשת השיעורים, ובחלק אחר יש שורות תקינות שנראות כמו טעות.
+בכתיבה אמיתית אף אחד לא אומר לך ״עכשיו past perfect״. במבדק הזה תקרא טיוטה של מייל ללקוח. בחלק מהשורות יש טעויות מכל חמשת השיעורים. בחלק אחר יש שורות תקינות שנראות כמו טעות.
 
-קרא את כל המייל לפני השאלות. לכל שורה שנראית לך חשודה, נסה לנסח לעצמך את הכלל שהיא עוברת או נכשלת בו. המשוב מוצג רק אחרי שתענה על כל השאלות.
+קרא את כל המייל לפני השאלות. לכל שורה שנראית לך חשודה, נסה לומר לעצמך באיזו בדיקה היא עוברת או נכשלת. המשוב מוצג רק אחרי שתענה על כל השאלות.
 
 ### המקרה
 
@@ -1690,23 +2041,23 @@ The supplier is alleged to have delivered defective goods in March. It is said t
 
 #### שאלה 2
 
-**מיומנות** · פועל בסיסי אחרי that
+**מיומנות** · הפועל אחרי suggest that ו־recommend that
 
-מה נכון לגבי שורה 5, ״The evidence suggests that the seller knew about the defect״?
+מה נכון לגבי שורה 5?
 
-- א׳. צריך ״know״, כי אחרי suggest that בא פועל בסיסי.
+- א׳. צריך know, כי זו הצורה שבאה אחרי suggest.
 - ב׳. השורה תקינה, כי suggest כאן פירושו ״מעיד״.
-- ג׳. צריך ״should know״, כי זו הצורה הרשמית אחרי suggest.
+- ג׳. צריך להוסיף should, כי זו הצורה הרשמית בהמלצה.
 
 #### שאלה 3
 
 **מיומנות** · used to מול be used to
 
-מה נכון לגבי שורה 9, ״The deposit was used to pay the seller's debts״?
+מה נכון לגבי שורה 9?
 
-- א׳. צריך ״to paying״, כי was used to פירושו ״רגיל ל־״.
-- ב׳. צריך ״used for pay״, כי used to מתאר רק הרגל בעבר.
-- ג׳. השורה תקינה: was used פירושו ״שימש״, ולכן to pay.
+- א׳. צריך ing, כי הכוונה היא ״רגיל ל־״.
+- ב׳. השורה שגויה, כי used to פירושו תמיד ״פעם״.
+- ג׳. השורה תקינה: הפיקדון ״שימש כדי״ לשלם, ולכן הפועל כמו שהוא.
 
 #### שאלה 4
 
@@ -1721,13 +2072,13 @@ The supplier is alleged to have delivered defective goods in March. It is said t
 
 #### שאלה 5
 
-**מיומנות** · מתי עבר פשוט מספיק
+**מיומנות** · מתי אין צורך ב־had
 
-מה נכון לגבי שורה 1, ״Thank you for your patience while we completed the review״?
+מה נכון לגבי שורה 1?
 
-- א׳. צריך ״had completed״, כי הבדיקה כבר הסתיימה.
-- ב׳. השורה תקינה: הסבלנות והבדיקה היו באותו זמן, ואין אירוע שקדם לאחר.
-- ג׳. צריך ״have completed״, כי הבדיקה קשורה להווה.
+- א׳. צריך had completed, כי הבדיקה כבר הסתיימה.
+- ב׳. השורה תקינה: הסבלנות והבדיקה היו באותו זמן.
+- ג׳. צריך have completed, כי הבדיקה קשורה להווה.
 
 <details>
 <summary>פתח תשובות ומשוב אחרי שענית על כל השאלות</summary>
@@ -1736,39 +2087,39 @@ The supplier is alleged to have delivered defective goods in March. It is said t
 
 **תשובה נכונה — ג׳**
 
-- **א׳.** שורה 3 תקינה. אחרי שם עצם כמו right, ה־to היא חלק משם הפועל: the right to terminate.
-- **ב׳.** שורה 9 תקינה. was used to כאן פירושו ״שימש ל־״, ולכן פועל בסיסי.
-- **ג׳.** נכון. ״look forward to the guarantee״ תקין, ולכן to היא מילת יחס: ״look forward to receiving״.
+- **א׳.** שורה 3 תקינה. אחרי right בא הפועל כמו שהוא, כמו בשיעור 1.
+- **ב׳.** שורה 9 תקינה. הפיקדון ״שימש כדי״ לשלם, ולכן הפועל כמו שהוא.
+- **ג׳.** נכון. אפשר לשים כאן the guarantee במקום הפועל, והמשפט תקין. לכן ing: receiving.
 
-שלוש השורות נראות דומות, ורק בדיקת ההחלפה מבדילה ביניהן.
+שלוש השורות נראות דומות. רק הבדיקה מבדילה ביניהן.
 
 #### שאלה 2
 
 **תשובה נכונה — ב׳**
 
-- **א׳.** פועל בסיסי בא רק כש־suggest הוא הצעה. הראיות לא מציעות כלום.
-- **ב׳.** נכון. suggest במובן ״מעיד״ מקבל פועל רגיל, לפי הזמן.
+- **א׳.** הפועל בא כמו שהוא רק כש־suggest פירושו ״מציע״. הראיות לא מציעות כלום.
+- **ב׳.** נכון. כש־suggest פירושו ״מעיד״, הפועל רגיל, בזמן שמתאים.
 - **ג׳.** should מתאים להצעה, וזו לא המשמעות כאן.
 
-לפני שמתקנים אחרי suggest that, שואלים: הצעה או עדות?
+לפני שמתקנים אחרי suggest, שואלים: הצעה או עדות?
 
 #### שאלה 3
 
 **תשובה נכונה — ג׳**
 
-- **א׳.** ״The deposit was accustomed to…״ לא הגיוני, ולכן זה לא ״רגיל ל־״.
-- **ב׳.** used for paying אפשרי, אבל used to pay תקין, וזה הסביל של use.
-- **ג׳.** נכון. הפיקדון שימש לתשלום החובות.
+- **א׳.** הפיקדון לא ״רגיל״ לשום דבר. לכן זה לא ״רגיל ל־״.
+- **ב׳.** used to פירושו ״פעם״ רק כשאין לפניו was. כאן was used פירושו ״שימש״.
+- **ג׳.** נכון. הפיקדון שימש כדי לשלם את החובות.
 
-הבדיקה: אם אפשר להחליף ב־accustomed, זה ״רגיל ל־״ ו־ing. אם לא, פועל בסיסי.
+הבדיקה משיעור 1: תרגם לעברית. ״רגיל ל־״: ing. ״שימש כדי״: הפועל כמו שהוא.
 
 #### שאלה 4
 
-שורה 4: בלי נושא אחרי suggest בא ing. ״We suggest that you send״ טוב עוד יותר במייל ללקוח, כי הוא אומר במפורש מי צריך לשלוח.
+שורה 4: לא כתוב מי ישלח, ולכן ing. אפשר גם עם that, ואחריו you send. במייל ללקוח זה טוב עוד יותר, כי ברור מי צריך לשלוח.
 
-שורה 6: העברת המניות הייתה גמורה לפני הבדיקה ברשם, ולכן had transferred.
+שורה 6: העברת המניות הייתה גמורה לפני הבדיקה ברשם, ולכן had.
 
-שורה 7: המשכנתה לא מסלקת את עצמה, ולכן סביל. will have been discharged מדגיש את המצב במועד ההשלמה. גם will be discharged נכון.
+שורה 7: המשכנתה לא מסלקת את עצמה, ולכן been. גם will be discharged נכון.
 
 שורה 8: העזיבה קרתה בחודש שעבר, לפני האמירה, ולכן to have left.
 
@@ -1776,9 +2127,9 @@ The supplier is alleged to have delivered defective goods in March. It is said t
 
 **תשובה נכונה — ב׳**
 
-- **א׳.** had מסמן פעולה שהייתה גמורה לפני נקודה אחרת בעבר. כאן while מחבר שני דברים שקרו יחד.
-- **ב׳.** נכון. while פירושו ״בזמן ש־״, ולכן עבר פשוט מספיק.
-- **ג׳.** ״while we have completed״ לא מתאים: הבדיקה הסתיימה, ו־while מצמיד אותה לזמן הסבלנות, בעבר.
+- **א׳.** had מסמן פעולה שהייתה גמורה לפני אירוע אחר. כאן while מחבר שני דברים שקרו יחד.
+- **ב׳.** נכון. while פירושו ״בזמן ש־״, ולכן אין צורך ב־had.
+- **ג׳.** הבדיקה כבר הסתיימה, ו־while מצמיד אותה לזמן הסבלנות. זה עבר, ולא הווה.
 
 לא כל עבר צריך had. שואלים: יש כאן שני אירועים, ואחד מהם היה גמור לפני השני?
 
@@ -1786,7 +2137,13 @@ The supplier is alleged to have delivered defective goods in March. It is said t
 
 ### משימת יישום
 
-זו משימת הסיום של היחידה. כתוב מייל קצר ללקוח, בחמישה עד שבעה משפטים, על עיכוב בעסקה. השתמש בכל אחד מחמשת הדפוסים לפחות פעם אחת: to ואחריה ing, המלצה עם suggest או recommend, past perfect, עתיד מושלם, ו־is said / is believed to have.
+זו משימת הסיום של היחידה. כתוב מייל קצר ללקוח, בחמישה עד שבעה משפטים, על עיכוב בעסקה. השתמש בכל אחד מחמשת הדפוסים לפחות פעם אחת:
+
+- to ואחריה ing.
+- המלצה עם suggest או recommend.
+- had, למה שקרה קודם.
+- will have, למה שיהיה גמור עד מועד.
+- המבנה הקצר עם believed או alleged.
 
 אחר כך בנה לעצמך רשימת הגהה אישית: שורה אחת לכל דפוס, עם השאלה שתשאל את עצמך לפני ששולחים. שמור אותה, ותוסיף לה שורות ביחידות הבאות.
 
@@ -1799,12 +2156,12 @@ We regret to inform you that the closing will be delayed. When we received the b
 
 **רשימת הגהה לדוגמה**
 
-- to ואחריה פועל: אפשר לשים שם עצם במקום? אם כן, ing.
-- suggest או recommend: יש אחריו that ונושא? אם כן, פועל בסיסי. ואם suggest פירושו ״מעיד״, פועל רגיל.
+- to ואחריה פועל: אפשר לשים the meeting במקום הפועל? אם כן, ing.
+- suggest או recommend: יש אחריו that? אם כן, הפועל כמו שהוא. אם suggest פירושו ״מעיד״, פועל רגיל.
 - שני אירועים בעבר: הסדר ביניהם ברור בלי had?
-- by + מועד בעתיד: מה יהיה גמור עד אז, והאם הנושא עושה את הפעולה?
-- is said / believed / alleged to: הדבר קרה לפני האמירה? אם כן, to have.
-- התאמה ואיות: s בגוף שלישי בפועל רגיל, ובדיקת איות לפני שליחה.
+- by ומועד בעתיד: מה יהיה גמור עד אז? והאם הדבר עושה את הפעולה בעצמו?
+- alleged, said או believed: הדבר קרה לפני האמירה? אם כן, to have.
+- התאמה ואיות: s אחרי he או she בפועל רגיל, ובדיקת איות לפני ששולחים.
 
 **בדיקה עצמית**
 
@@ -1820,5 +2177,5 @@ We regret to inform you that the closing will be delayed. When we received the b
 כתוב את רשימת ההגהה שלך מהזיכרון, בלי להסתכל.
 
 - בכתיבה אמיתית אין כותרת שאומרת איזה נושא נבדק. בודקים כל שורה לפי רשימה.
-- שורה שנראית חשודה היא לא בהכרח שגויה: the right to terminate, suggests that he knew, was used to pay.
-- have מסמן ״קודם לנקודת הייחוס״: had done, will have done, to have done.
+- שורה שנראית חשודה היא לא בהכרח שגויה. למשל שורות 3, 5 ו־9 במייל.
+- have מסמן ״קרה קודם״: בעבר, בעתיד, ובמבנה is said.

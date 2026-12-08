@@ -1,145 +1,225 @@
 # אנגלית מדויקת — שיעורים 13–16
 
-יחידה 3 עוסקת במילים שהדקדוק לא מכריע בהן: איזה פועל הולך עם איזה שם עצם, איזו מילה מקשרת מתאימה למשמעות ולמשלב, ואיזו מילת יחס באה אחרי מילה מסוימת. כאן אין כלל אחד שפותר הכול. לומדים צירופים כיחידה, ובודקים אותם מול הרגל של תרגום מעברית. כל שיעור פותח בטעות מהמבחן או מהחיבור, והיחידה נגמרת במבדק ובשכתוב של פסקה לא רשמית לפסקה רשמית.
+יחידה 3 עוסקת במילים שהדקדוק לא מכריע בהן: איזה פועל בא עם איזו מילה, איזו מילה מחברת בין שני רעיונות, ואיזו מילה קטנה (for, with, on) באה אחרי מילה מסוימת. כאן אין כלל אחד שפותר הכול. לומדים את המילים בזוגות, ובודקים אותן מול ההרגל לתרגם מעברית. כל שיעור פותח בטעות מהמבחן או מהחיבור, והיחידה נגמרת במבדק ובשכתוב של פסקה יומיומית לפסקה רשמית.
 
-## שיעור 13 — צירופים קבועים
+## שיעור 13 — מילים שבאות יחד: make, do, take
 
-**משך משוער** · 16 דקות
+**משך משוער** · 17 דקות
 
 **רמת קושי** · בינוני
 
-**מטרת השיעור** · לבחור את הפועל שהולך עם שם העצם (make או do, take או have, וצירופים משפטיים קבועים), במקום לתרגם אותו מעברית.
+**מטרת השיעור** · לבחור את הפועל שבא עם המילה שאחריו (make או do, take או have), במקום לתרגם אותו מעברית.
 
 ### פתיחה
 
-זו אחת משאלות הצירופים במבחן הרמה שבהן טעית:
+זו אחת השאלות במבחן הרמה שבהן טעית:
 
 The new findings ___ doubt on the earlier study.
 
-בעברית ״מטילים ספק״, ותרגום מילה במילה מוביל ל־put. נסה להשלים בעצמך לפני שתפתח את התשובה.
+בעברית ״מטילים ספק״, ולכן קל לכתוב put. נסה להשלים בעצמך, ורק אז פתח את התשובה.
 
 <details>
 <summary>הצג את הנוסח הנכון</summary>
 
 The new findings cast doubt on the earlier study.
 
-גם ״throw doubt on״ נכון, אבל cast נפוץ הרבה יותר. ״put doubt on״ הוא תרגום מעברית. באותו מבחן היו עוד שתי שאלות מהסוג הזה: ״The negotiations broke down״ ו־״His argument doesn't hold water״. אף אחת מהן לא שאלת דקדוק. בכולן צריך לדעת איזו מילה באה עם איזו.
+put הוא תרגום מעברית. באנגלית ספק ״מטילים״ עם cast. במבחן היו עוד שתי שאלות כאלה:
+
+The negotiations broke down.
+
+His argument doesn't hold water.
+
+אף אחת מהן לא שאלה של דקדוק. בכולן צריך לדעת איזו מילה באה עם איזו.
 
 </details>
 
-בשיעור הזה נלמד את הצירופים שהכי חשובים בכתיבה משפטית ועסקית, ואת המלכודות שהעברית טומנת בהם.
+בשיעור הזה נלמד איך בוחרים את הפועל לפי המילה שאחריו, ואת הזוגות החשובים בכתיבה משפטית.
 
 ### שחזור קצר מהשיעור הקודם
 
-ביחידה 2 עסקנו במשפטי תנאי. תקן: ״If the client will agree, we will sign next week.״
+ביחידה 2 עסקנו במשפטי תנאי. תקן את המשפט:
+
+> If the client will agree, we will sign next week.
 
 <details>
 <summary>פתח תשובה</summary>
 
-״If the client agrees, we will sign next week״. אחרי if שמדבר על העתיד בא בדרך כלל הווה פשוט, ו־will נשאר בחלק של התוצאה.
+> If the client agrees, we will sign next week.
+
+אחרי if בא הווה, גם כשמדברים על העתיד. will נשאר רק בחלק השני, של התוצאה.
 
 </details>
 
-### מה זה צירוף קבוע
+### מילים שבאות יחד
 
-צירוף קבוע (collocation) הוא זוג מילים שדוברי אנגלית פשוט אומרים כך. אין בו היגיון שאפשר לגזור: מקבלים החלטה (make a decision), אבל עושים מחקר (do research) ונוקטים צעדים (take steps). מי שמתרגם מעברית ״עשה טעות״ יכתוב ״did a mistake״, והקורא יבין, אבל יזהה מיד שהכותב לא דובר אנגלית.
+בעברית ״מקבלים החלטה״. אף אחד לא אומר ״עושים החלטה״, אף שזה אותו רעיון. ומי שאומר ״לוקחים החלטה״, מבינים אותו, אבל שומעים מיד שזה תרגום.
 
-כלל אצבע: כשכותבים פועל כללי (עשה, לקח, נתן) לפני שם עצם, עוצרים. כאן הטעות הכי סבירה. לומדים את הצירוף כיחידה, ומתחילים משם העצם: הוא קובע את הפועל.
+באנגלית זה בדיוק אותו דבר. יש מילים שפשוט באות יחד, ואין היגיון שאפשר לגזור מהן:
 
-### make מול do
-
-| פועל | הולך עם |
+| בעברית | באנגלית |
 | --- | --- |
-| make | a decision, a mistake, a payment |
-| do | research, due diligence, damage |
+| מקבלים החלטה | make a decision |
+| עושים מחקר | do research |
+| נוקטים צעדים | take steps |
 
-כלל אצבע, לא מושלם: make הוא לייצר תוצאה מסוימת (החלטה, תשלום). do הוא לבצע פעילות או עבודה (מחקר, בדיקה). damage הוא חריג שצריך לזכור: ״do damage״, או ״cause damage״.
+מי שמתרגם ״עשה טעות״ מילה במילה, כותב did במקום made. הקורא יבין, אבל יזהה מיד שהאנגלית מתורגמת.
 
-בכתיבה רשמית מחליפים לעיתים קרובות את do בפועל מדויק יותר: ״conduct research״, ״carry out due diligence״. גם ״do due diligence״ נכון, אבל פחות רשמי.
+הכלל: המילה שאחרי הפועל בוחרת את הפועל. לכן מתחילים ממנה. לא שואלים ״איך אומרים עשה״, אלא ״מה עושים באנגלית עם decision״.
 
-### take ו־have
+**הבדיקה:** בכל פעם שאתה כותב make, do, take או have לפני מילה, עצור. שאל את עצמך: בחרתי בפועל הזה כי כך אומרים באנגלית, או כי תרגמתי מעברית?
 
-| פועל | הולך עם | דוגמה |
-| --- | --- | --- |
-| take | steps, place, responsibility for | The hearing will take place on 4 May. |
-| have / hold | a meeting | We held a meeting with the bank. |
+### make או do
 
-take place הוא ״מתקיים״. בעברית ״לעשות פגישה״, אבל באנגלית ״have a meeting״, ובכתיבה רשמית ״hold a meeting״.
-
-״take a decision״ מקובל באנגלית בריטית, ולכן הוא לא טעות. ״make a decision״ מתאים לכל קורא.
-
-### צירופים משפטיים ועסקיים
-
-| צירוף | משמעות |
+| make | do |
 | --- | --- |
-| reach an agreement | להגיע להסכם |
-| enter into an agreement | להתקשר בהסכם |
-| meet a deadline | לעמוד במועד |
-| raise an objection | להעלות התנגדות |
-| draw a conclusion | להסיק מסקנה |
-| cast doubt on | להטיל ספק ב־ |
+| a decision | research |
+| a mistake | business |
+| a payment | due diligence |
 
-והמלכודות העבריות:
+כלל אצבע: make כשנוצרת תוצאה, משהו אחד שאפשר להצביע עליו: החלטה, טעות, תשלום. do כשמבצעים עבודה: מחקר, עסקים, בדיקת נאותות.
 
-| בעברית | טעות | נכון |
+<details>
+<summary>להעמקה: חריג אחד, וניסוח רשמי יותר</summary>
+
+damage הוא חריג. הוא נשמע כמו תוצאה, אבל בא עם do, או עם cause:
+
+> The storm did serious damage to the building.
+
+ובמסמך רשמי מחליפים לפעמים את do בפועל מדויק יותר:
+
+> We conducted research on the market.
+
+> We carried out due diligence on the target.
+
+גם do נכון כאן, רק פחות רשמי.
+
+</details>
+
+### take או have
+
+take בא עם צעדים, עם אחריות ועם אירוע שמתקיים:
+
+| באנגלית | בעברית |
+| --- | --- |
+| take steps | נוקטים צעדים |
+| take responsibility for | לוקחים אחריות על |
+| take place | מתקיים |
+
+> The hearing will take place on 4 May.
+
+פגישה ושיחה באות עם have. בעברית ״עושים פגישה״, אבל באנגלית ״יש״ פגישה:
+
+> We had a meeting with the bank.
+
+> We will have a call next week.
+
+במכתב רשמי, לפגישה אפשר לכתוב גם hold:
+
+> We held a meeting with the bank.
+
+<details>
+<summary>להעמקה: take עם decision</summary>
+
+באנגלית בריטית מקובל גם take לפני decision:
+
+> The board took a decision.
+
+זו לא טעות. אבל make מתאים לכל קורא, ולכן הוא הבחירה הבטוחה.
+
+</details>
+
+### ביטויים משפטיים
+
+אלה הזוגות שחוזרים הכי הרבה במסמכים:
+
+| באנגלית | בעברית |
+| --- | --- |
+| reach an agreement | מגיעים להסכם |
+| enter into an agreement | מתקשרים בהסכם |
+| meet a deadline | עומדים במועד |
+| raise an objection | מעלים התנגדות |
+| draw a conclusion | מסיקים מסקנה |
+| cast doubt on | מטילים ספק ב־ |
+
+ושלוש מלכודות, שבהן התרגום מעברית מוביל לפועל הלא נכון:
+
+| בעברית | תרגום שגוי | נכון |
 | --- | --- | --- |
 | עשה טעות | do a mistake | make a mistake |
-| נקט צעדים | make steps | take steps |
-| הסיק מסקנה | take a conclusion | draw / reach a conclusion |
+| הסיק מסקנה | take a conclusion | draw a conclusion |
 | הטיל ספק | put doubt on | cast doubt on |
 
 <details>
-<summary>רשימה מלאה: עוד צירופים שכדאי להכיר</summary>
+<summary>להעמקה: עוד זוגות, ואיך בודקים כשלא בטוחים</summary>
 
-- **make:** an offer, an effort, a claim, progress, arrangements.
-- **do:** business, work, a favour.
-- **take:** action, measures, effect (נכנס לתוקף), into account.
-- **have:** a call, a look, an impact on.
-- **reach:** a settlement, a conclusion. **raise:** concerns, an issue.
-- **breach:** a contract, an obligation. **pay:** attention to. **strike:** a balance, a deal.
-- **sign a contract,** בלי on.
+| פועל | בא עם |
+| --- | --- |
+| make | an offer, an effort, a claim, progress |
+| take | action, effect, into account |
+| reach | a settlement |
+| raise | concerns, an issue |
+| breach | a contract, an obligation |
+| strike | a deal, a balance |
 
-כשלא בטוחים, מחפשים את שם העצם במילון צירופים, למשל Oxford Collocations Dictionary, או מחפשים בגוגל את שתי האפשרויות במירכאות ומשווים. פער גדול מכריע. פער קטן אומר שכנראה שתיהן מקובלות.
+take effect פירושו ״נכנס לתוקף״. ועוד דבר קטן: sign בא בלי on.
+
+> The parties signed the contract.
+
+כשלא בטוחים, מחפשים בגוגל את שתי האפשרויות בתוך מירכאות, ומשווים כמה תוצאות יש לכל אחת. פער גדול מכריע. פער קטן אומר שכנראה שתיהן מקובלות. אפשר גם לבדוק במילון של מילים שבאות יחד, כמו Oxford Collocations Dictionary.
 
 </details>
 
 ### דוגמה מודרכת
 
-> טיוטה של מייל ללקוח: ״Our team made the due diligence on the target last month. The seller did a mistake in the financial statements, and the parties have not yet reached an agreement on the price.״
+טיוטה של מייל ללקוח:
 
-1. ״made the due diligence״: בדיקת נאותות היא פעילות שמבצעים, ולכן לא make. מתקנים ל־״carried out due diligence״, או בפחות רשמיות ״did due diligence״.
-2. ״did a mistake״: טעות ״עושים״ בעברית, אבל באנגלית make: ״made a mistake״.
-3. ״reached an agreement on the price״ תקין. reach הוא הפועל הקבוע של agreement. לא מתקנים מה שלא שבור.
+> Our team made due diligence on the target last month. The seller did a mistake in the financial statements, and the parties have not yet reached an agreement on the price.
 
-הנוסח המתוקן: ״Our team carried out due diligence on the target last month. The seller made a mistake in the financial statements, and the parties have not yet reached an agreement on the price.״
+בודקים כל פועל כללי שבא לפני מילה. יש כאן שתי טעויות.
+
+**הראשונה.** בדיקת נאותות היא עבודה שמבצעים, ולכן do ולא make:
+
+> Our team did due diligence on the target.
+
+**השנייה.** טעות ״עושים״ בעברית, אבל באנגלית make:
+
+> The seller made a mistake.
+
+**ומה שתקין.** reached עם agreement הוא בדיוק הזוג מהטבלה. לא נוגעים בו.
+
+הנוסח המתוקן:
+
+> Our team did due diligence on the target last month. The seller made a mistake in the financial statements, and the parties have not yet reached an agreement on the price.
 
 #### נסה בעצמך — איזו שורה שגויה?
 
 ```fix
 סיכום ביקור בנכס, לפני מסירה. באחת השורות יש טעות.
 
-- [x] The tenant made serious damage to the floors before leaving.
 - [ ] The landlord raised an objection to the final inspection.
+- [x] The tenant made no steps to repair the floors.
 - [ ] Both parties entered into a settlement agreement in May.
 - [ ] A second inspection will take place next Tuesday.
 
 תיקונים:
-- א׳. The tenant did serious damage to the floors before leaving.
-- ב׳. The tenant took serious damage to the floors before leaving.
-- ג׳. The tenant made serious damages to the floors before leaving.
+- א׳. The tenant did no steps to repair the floors.
+- ב׳. The tenant took no steps to repair the floors.
+- ג׳. The tenant made no actions to repair the floors.
 
-תשובה: א׳
+תשובה: ב׳
 
-הסבר: damage הולך עם do (או cause), ולא עם make. בתיקון ב׳ take לא הולך עם damage. בתיקון ג׳ נשאר make, ו־damages ברבים פירושו ״פיצויים״, כלומר משמעות אחרת. השורות האחרות תקינות: raise an objection, enter into an agreement ו־take place הם הצירופים הקבועים.
+הסבר: צעדים ״נוקטים״ באנגלית עם take. בתיקון א׳ הוחלף make ב־do, ושניהם לא באים עם steps. בתיקון ג׳ הוחלפה המילה steps, אבל make עדיין לא מתאים. השורות האחרות תקינות: raise, enter into ו־take place הם הזוגות מהטבלאות.
 ```
 
 ### תרגול
 
 #### שאלה 1
 
-**מיומנות** · make מול do
+**מיומנות** · make או do
 
-השלם: ״Our client wants to ___ business with suppliers in Germany.״
+השלם את המשפט:
+
+Our client wants to ___ business with suppliers in Germany.
 
 - א׳. make
 - ב׳. do
@@ -150,17 +230,17 @@ take place הוא ״מתקיים״. בעברית ״לעשות פגישה״, אב
 
 **תשובה נכונה — ב׳**
 
-- **א׳.** ״make business״ היא טעות נפוצה. עסקים הם פעילות, ולכן do.
-- **ב׳.** נכון. do business with.
-- **ג׳.** take לא הולך עם business. הוא הולך עם steps ו־place.
+- **א׳.** make עם business היא טעות נפוצה. עסקים הם פעילות, ולכן do.
+- **ב׳.** נכון. עסקים ״עושים״ גם באנגלית, עם do.
+- **ג׳.** take לא בא עם business. הוא בא עם steps ועם place.
 
-העיקרון: פעילות ועבודה (business, research, due diligence) מקבלות do. תוצאה מסוימת (decision, payment) מקבלת make.
+העיקרון: עבודה ופעילות באות עם do. תוצאה, כמו החלטה או תשלום, באה עם make.
 
 </details>
 
 #### שאלה 2
 
-**מיומנות** · make מול do
+**מיומנות** · make או do
 
 השלם בצורה הנכונה של make או do.
 
@@ -174,15 +254,19 @@ take place הוא ״מתקיים״. בעברית ״לעשות פגישה״, אב
 <details>
 <summary>פתח משוב</summary>
 
-payment ו־decision מקבלים make. research ו־due diligence הם פעילות, ולכן do. בשורה השלישית גם take a decision נכון, באנגלית בריטית, ולכן גם הוא מתקבל.
+payment ו־decision באים עם make. research ו־due diligence הם עבודה, ולכן do.
+
+בשורה השלישית מתקבל גם take, שמקובל באנגלית בריטית.
 
 </details>
 
 #### שאלה 3
 
-**מיומנות** · צירופים משפטיים
+**מיומנות** · ביטויים משפטיים: איזה פועל
 
-השלם: ״After a long night of talks, the parties finally ___ an agreement.״
+השלם את המשפט:
+
+After a long night of talks, the parties finally ___ an agreement.
 
 - א׳. arrived
 - ב׳. took
@@ -193,9 +277,9 @@ payment ו־decision מקבלים make. research ו־due diligence הם פעיל
 
 **תשובה נכונה — ג׳**
 
-- **א׳.** arrive צריך at: ״arrived at an agreement״. בלי at המשפט שגוי.
-- **ב׳.** take לא הולך עם agreement.
-- **ג׳.** נכון. reach an agreement, בלי מילת יחס.
+- **א׳.** אחרי arrive צריך את המילה at. בלעדיה המשפט שגוי.
+- **ב׳.** take לא בא עם agreement.
+- **ג׳.** נכון. להסכם מגיעים עם reach, בלי שום מילה באמצע.
 
 העיקרון: להסכם ״מגיעים״ עם reach. לא מתרגמים את ״הגיעו ל־״.
 
@@ -203,9 +287,11 @@ payment ו־decision מקבלים make. research ו־due diligence הם פעיל
 
 #### שאלה 4
 
-**מיומנות** · take ו־have
+**מיומנות** · take או have
 
-השלם: ״The CFO must ___ responsibility for the reporting error.״
+השלם את המשפט:
+
+The CFO must ___ responsibility for the reporting error.
 
 - א׳. take
 - ב׳. do
@@ -216,17 +302,17 @@ payment ו־decision מקבלים make. research ו־due diligence הם פעיל
 
 **תשובה נכונה — א׳**
 
-- **א׳.** נכון. take responsibility for, כמו בעברית ״לקחת אחריות״.
-- **ב׳.** do לא הולך עם responsibility.
-- **ג׳.** give responsibility פירושו להטיל אחריות על מישהו אחר, וזו לא המשמעות כאן.
+- **א׳.** נכון. בדיוק כמו בעברית: ״לוקחים אחריות״.
+- **ב׳.** do לא בא עם responsibility.
+- **ג׳.** give פירושו לתת אחריות למישהו אחר. זו לא המשמעות כאן.
 
-העיקרון: אחריות, צעדים ואירוע שמתקיים מקבלים take: take responsibility, take steps, take place.
+העיקרון: צעדים, אחריות ואירוע שמתקיים באים עם take.
 
 </details>
 
 #### שאלה 5
 
-**מיומנות** · צירופים משפטיים
+**מיומנות** · ביטויים משפטיים: איזה פועל
 
 השלם בצורה הנכונה של אחד הפעלים: reach, meet, raise, draw, enter, do, put. לא כל הפעלים נחוצים.
 
@@ -241,7 +327,17 @@ payment ו־decision מקבלים make. research ו־due diligence הם פעיל
 <details>
 <summary>פתח משוב</summary>
 
-meet a deadline, raise an objection, enter into an agreement, draw conclusions, reach an agreement. בשורה הרביעית גם reach conclusions נכון. do ו־put לא מתאימים לאף שורה: ״do a deadline״ ו־״put an objection״ הם תרגום מעברית.
+שורה 1: במועד ״עומדים״ עם meet.
+
+שורה 2: התנגדות ״מעלים״ עם raise.
+
+שורה 3: בהסכם ״מתקשרים״ עם enter into.
+
+שורה 4: מסקנות ״מסיקים״ עם draw. מתקבל גם reach.
+
+שורה 5: להסכם ״מגיעים״ עם reach.
+
+do ו־put לא מתאימים לאף שורה. הם תרגום מעברית.
 
 </details>
 
@@ -249,7 +345,7 @@ meet a deadline, raise an objection, enter into an agreement, draw conclusions, 
 
 #### שאלה 1
 
-**מיומנות** · make מול do
+**מיומנות** · make או do
 
 באיזה משפט צריך לתקן את הפועל?
 
@@ -262,17 +358,17 @@ meet a deadline, raise an objection, enter into an agreement, draw conclusions, 
 
 **תשובה נכונה — א׳**
 
-- **א׳.** נכון, כאן צריך לתקן. תשלום make: ״made a payment״.
-- **ב׳.** תקין. החלטה make: make a decision.
-- **ג׳.** תקין. עסקים do: do business.
+- **א׳.** נכון, כאן צריך לתקן. תשלום בא עם make, ולכן made.
+- **ב׳.** תקין. החלטה באה עם make.
+- **ג׳.** תקין. עסקים באים עם do.
 
-העיקרון: payment ו־decision מקבלים make. business, research ו־damage מקבלים do.
+העיקרון: payment ו־decision באים עם make. business ו־research באים עם do.
 
 </details>
 
 #### שאלה 2
 
-**מיומנות** · take ו־have
+**מיומנות** · take או have
 
 השלם בצורה הנכונה של take או have.
 
@@ -285,15 +381,19 @@ meet a deadline, raise an objection, enter into an agreement, draw conclusions, 
 <details>
 <summary>פתח משוב</summary>
 
-פגישה ״יש״: have a meeting, ובכתיבה רשמית hold a meeting. צעדים נוקטים ואירוע מתקיים עם take: take steps, take place.
+פגישה באה עם have, ובמכתב רשמי גם עם hold.
+
+צעדים ואירוע שמתקיים באים עם take.
 
 </details>
 
 #### שאלה 3
 
-**מיומנות** · צירופים משפטיים
+**מיומנות** · ביטויים משפטיים: איזה פועל
 
-השלם: ״The bank statements ___ doubt on the director's testimony.״
+השלם את המשפט:
+
+The bank statements ___ doubt on the director's testimony.
 
 - א׳. put
 - ב׳. cast
@@ -304,19 +404,19 @@ meet a deadline, raise an objection, enter into an agreement, draw conclusions, 
 
 **תשובה נכונה — ב׳**
 
-- **א׳.** ״put doubt on״ הוא תרגום של ״מטילים ספק״.
-- **ב׳.** נכון. cast doubt on. גם throw doubt on נכון, אבל פחות נפוץ.
-- **ג׳.** make לא הולך עם doubt בצירוף הזה.
+- **א׳.** put הוא תרגום של ״מטילים ספק״.
+- **ב׳.** נכון. ספק מטילים עם cast. גם throw נכון, אבל פחות נפוץ.
+- **ג׳.** make לא בא עם doubt בביטוי הזה.
 
-העיקרון: ספק ״מטילים״ באנגלית עם cast: cast doubt on.
+העיקרון: ספק ״מטילים״ באנגלית עם cast.
 
 </details>
 
 ### משימת יישום
 
-כתוב שלושה או ארבעה משפטים במייל ללקוח, שמעדכנים על משא ומתן עם הצד השני. השתמש בלפחות ארבעה צירופים מהשיעור, למשל reach an agreement, meet the deadline, raise an objection, take steps, make a decision.
+כתוב שלושה או ארבעה משפטים במייל ללקוח, שמעדכנים על משא ומתן עם הצד השני. השתמש בלפחות ארבעה זוגות מהשיעור, למשל עם agreement, deadline, objection, steps או decision.
 
-אחר כך פתח מייל אמיתי שכתבת באנגלית השבוע. מצא בו כל פועל כללי (make, do, take, give, have) שבא לפני שם עצם, ובדוק שהצירוף לא תורגם מעברית. רשום לעצמך כל צירוף שגוי שמצאת, עם התיקון.
+אחר כך פתח מייל אמיתי שכתבת באנגלית השבוע. מצא בו כל make, do, take, give או have שבא לפני מילה, ובדוק שהזוג לא תורגם מעברית. רשום לעצמך כל זוג שגוי שמצאת, עם התיקון.
 
 <details>
 <summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
@@ -325,30 +425,30 @@ At yesterday's meeting, the buyer raised an objection to the warranty period. We
 
 **בדיקה עצמית**
 
-- כל שם עצם מקבל את הפועל שלו: make a decision, take steps, reach an agreement, meet a deadline, raise an objection.
-- אין ״do a mistake״, ״make research״, ״take a conclusion״ או ״put doubt on״.
-- אם לא היית בטוח בצירוף, בדקת אותו במילון צירופים או בחיפוש במירכאות.
-- במייל האמיתי בדקת כל פועל כללי שבא לפני שם עצם, ורשמת את הצירופים השגויים שמצאת.
+- כל מילה קיבלה את הפועל שלה: decision עם make, steps עם take, agreement עם reach, deadline עם meet.
+- אין do לפני mistake, make לפני research, או put לפני doubt.
+- אם לא היית בטוח בזוג, בדקת אותו בחיפוש במירכאות.
+- במייל האמיתי בדקת כל פועל כללי שבא לפני מילה, ורשמת את הזוגות השגויים שמצאת.
 
 </details>
 
 ### סיכום
 
-נסה לכתוב חמישה צירופים מהשיעור, אחד לכל פועל: make, do, take, reach ו־meet.
+נסה לכתוב חמישה זוגות מהשיעור, אחד לכל פועל: make, do, take, reach ו־meet.
 
-- צירוף קבוע לומדים כיחידה, ומתחילים משם העצם: הוא קובע את הפועל.
-- make לתוצאה (decision, payment, mistake). do לפעילות (research, business, due diligence), וגם do damage.
-- take לצעדים, לאחריות ולאירוע שמתקיים: take steps, take responsibility, take place. פגישה: have או hold.
-- צירופים משפטיים: reach an agreement, enter into an agreement, meet a deadline, raise an objection, draw a conclusion, cast doubt on.
-- המלכודות: make a mistake, take steps, draw a conclusion, cast doubt on.
+- יש מילים שבאות יחד. המילה שאחרי הפועל בוחרת אותו, ולכן מתחילים ממנה.
+- make לתוצאה: החלטה, טעות, תשלום. do לעבודה: מחקר, עסקים, בדיקת נאותות.
+- take לצעדים, לאחריות ולאירוע שמתקיים. פגישה ושיחה באות עם have.
+- להסכם מגיעים עם reach, במועד עומדים עם meet, וספק מטילים עם cast.
+- הבדיקה: לפני כל make, do, take או have שואלים אם כך אומרים באנגלית, או שתרגמתי.
 
-## שיעור 14 — מילים מקשרות ומשלב
+## שיעור 14 — מילים שמחברות רעיונות, ו־shall
 
 **משך משוער** · 18 דקות
 
 **רמת קושי** · בינוני
 
-**מטרת השיעור** · לבחור מילה מקשרת לפי המשמעות והמבנה, להבחין בין shall ל־should, ולבנות not only… but also בהקבלה.
+**מטרת השיעור** · לבחור מילה שמחברת בין רעיונות לפי מה שרצית לומר, לכתוב אחריה את מה שהיא דורשת, ולהבחין בין shall ל־should.
 
 ### פתיחה
 
@@ -360,7 +460,7 @@ On the contrary, I do understand that commuting...
 
 ...employees shall work from the office.
 
-רצית לומר ״מצד שני, אני מבין ש...״, ו״לדעתי העובדים צריכים לעבוד מהמשרד״. בכל שורה יש מילה אחת שאומרת משהו אחר. נסה לתקן לפני שתפתח את התשובה.
+רצית לומר ״מצד שני, אני מבין ש...״, ו״לדעתי העובדים צריכים לעבוד מהמשרד״. בכל שורה יש מילה אחת שאומרת משהו אחר ממה שהתכוונת. נסה לתקן, ורק אז פתח את התשובה.
 
 <details>
 <summary>הצג את הנוסח הנכון</summary>
@@ -369,114 +469,201 @@ On the other hand, I do understand that commuting...
 
 ...employees should work from the office.
 
-On the contrary פירושו ״להפך״, ו־shall הוא לשון של חוזה. שתי הטעויות לא דקדוקיות. הן מילים במשמעות לא נכונה או במשלב לא נכון.
+On the contrary פירושו ״להפך״, ו־shall היא מילה של חוזה. אלה לא טעויות של דקדוק. המילים פשוט אומרות משהו אחר ממה שרצית.
 
 </details>
+
+בשיעור הזה נעבור על כמה מילים שמחברות בין רעיונות. בכל אחת בודקים שני דברים: מה היא אומרת, ומה צריך לבוא אחריה.
 
 ### שחזור קצר מהשיעור הקודם
 
-תקן: ״The seller did a mistake in the invoice.״
+תקן את המשפט:
+
+> The seller did a mistake in the invoice.
 
 <details>
 <summary>פתח תשובה</summary>
 
-״The seller made a mistake in the invoice״. טעות make, ולא do.
+> The seller made a mistake in the invoice.
+
+טעות באה עם make, ולא עם do.
 
 </details>
 
-ועוד אחת, משיעור 3. השלם: ״When we called the bank, the seller ___ (already / sign) the guarantee.״
+ועוד אחת, משיעור 3. השלם את הפועל שבסוגריים:
+
+> When we called the bank, the seller ___ the guarantee. (already / sign)
 
 <details>
 <summary>פתח תשובה</summary>
 
-״had already signed״. החתימה הייתה גמורה לפני השיחה, ולכן past perfect.
+> When we called the bank, the seller had already signed the guarantee.
+
+החתימה כבר הייתה גמורה לפני השיחה, ולכן had signed.
 
 </details>
 
-### On the other hand מול On the contrary
+### מצד שני, או להפך
 
-שתיהן נראות כמו ״מצד שני״, אבל הן עושות דברים שונים:
+בעברית ״מצד שני״ ו״להפך״ אומרים דברים שונים. ״מצד שני״ מוסיף צד, והדבר הראשון נשאר נכון. ״להפך״ אומר שמה שנאמר קודם לא נכון.
 
-| מילה | משמעות | מה היא עושה |
-| --- | --- | --- |
-| On the other hand | מצד שני | מוסיפה צד נוסף, שלא מבטל את הראשון |
-| On the contrary | להפך | דוחה את מה שנאמר, ואומרת שההפך נכון |
+באנגלית זה אותו דבר:
 
-- ״Working from home saves time. On the other hand, it can be lonely.״ שני הצדדים נכונים.
-- ״The delay did not hurt the client. On the contrary, it gave him time to raise funds.״ המשפט השני דוחה את הרעיון שהעיכוב הזיק.
+| באנגלית | בעברית |
+| --- | --- |
+| On the other hand | מצד שני |
+| On the contrary | להפך |
 
-כלל אצבע: On the contrary בא כמעט תמיד אחרי משפט שלילי או אחרי טענה שדוחים. אם שני הצדדים נשארים נכונים, כותבים On the other hand או However.
+מצד שני: שני הצדדים נכונים.
 
-### ניגוד: However, Although, Despite
+> Working from home saves time. On the other hand, it can be lonely.
 
-שלוש מילים שמביעות ניגוד, וכל אחת דורשת מבנה אחר:
+להפך: המשפט השני דוחה את הראשון.
 
-| מילה | מה בא אחריה | דוגמה |
-| --- | --- | --- |
-| However, | משפט חדש, אחרי נקודה | The fee is high. However, the service is excellent. |
-| Although / Even though | משפט (נושא ופועל) | Although the delay was short, the client complained. |
-| Despite / In spite of | שם עצם או ing | Despite the delay, we closed on time. |
+> The delay did not hurt the client. On the contrary, it gave him time to raise funds.
 
-הטעות הנפוצה: ״Despite the delay was short״. אחרי Despite לא בא משפט. מתקנים ל־״Although the delay was short״, או ל־״Despite the fact that the delay was short״. גם ״Despite of״ שגוי: despite בלי of, או in spite of.
+**הבדיקה:** תרגם לעברית. אם ״להפך״ נשמע מוזר, כתוב On the other hand, או פשוט However, שפירושו ״עם זאת״.
+
+### Although או Despite
+
+שתיהן אומרות ״למרות״. ההבדל הוא במה שבא אחריהן.
+
+אחרי Although בא משפט שלם: מישהו או משהו, ומה הוא עשה או היה.
+
+> Although the delay was short, the client complained.
+
+אחרי Despite בא דבר, כמו the delay. זה כמו ה־to של הדבר משיעור 1. ואם רוצים לכתוב אחריו פעולה, הופכים אותה לדבר עם ing:
+
+> Despite the delay, we closed on time.
+
+> Despite missing the first deadline, we closed on time.
+
+**הבדיקה:** מה בא אחרי ״למרות״? אם יש שם משפט שלם, כתוב Although. אם יש שם דבר, כתוב Despite.
+
+הטעות הנפוצה היא לכתוב אחרי Despite משפט שלם:
+
+> Despite the delay was short ✗
+
+> Although the delay was short ✓
+
+ועוד דבר קטן: אחרי despite לא כותבים of.
 
 <details>
-<summary>להעמקה: However באמצע משפט</summary>
+<summary>להעמקה: However, ועוד כמה פרטים</summary>
 
-״The fee is high, however the service is excellent״ נפוץ, אבל בכתיבה רשמית זו טעות פיסוק: However לא מחבר שני משפטים עם פסיק. כותבים נקודה או נקודה־פסיק לפניו: ״The fee is high; however, the service is excellent״. מי שרוצה לחבר במילה אחת, כותב but.
+However פותח משפט חדש, אחרי נקודה:
+
+> The fee is high. However, the service is excellent.
+
+הרבה כותבים However אחרי פסיק, באמצע משפט. במכתב רשמי זו טעות. כותבים לפניו נקודה, או נקודה־פסיק:
+
+> The fee is high; however, the service is excellent.
+
+ואם רוצים לחבר את שני החלקים במילה אחת, כותבים but.
+
+עוד שני פרטים:
+
+- in spite of זהה ל־despite. שם ה־of כן במקומה.
+- Even though הוא כמו Although, רק חזק יותר. גם אחריו בא משפט שלם.
 
 </details>
 
-### shall מול should
+### shall או should
 
-shall הוא מילה של חוזה. הוא מטיל חובה על צד: ״The Tenant shall pay the rent on the first day of each month״. בחיבור, בחוות דעת או במייל, כשמביעים דעה או המלצה, כותבים should. ״employees shall work from the office״ נשמע כמו הוראה בתקנון, ולא כמו דעה.
+בחוזה בעברית כותבים ״השוכר ישלם את דמי השכירות״. זו לא תחזית. זו חובה. באנגלית, את החובה הזאת כותבים עם shall:
 
-מחוץ לחוזים, shall מופיע בעיקר בשאלה מנומסת (״Shall we start?״). באנגלית בריטית הוא משמש גם כעתיד, אבל רק עם I ו־we, ובסגנון מיושן מעט: ״We shall reply next week״.
+> The Tenant shall pay the rent on the first day of each month.
+
+כשאתה ממליץ, או אומר מה דעתך, כותבים should. זה כמו ״כדאי ש...״ או ״צריך ש...״ בעברית:
+
+> In my view, employees should work from the office.
+
+עם shall, אותו משפט נשמע כמו סעיף בתקנון, ולא כמו דעה.
+
+**הבדיקה:** לפני כל shall שאל: זה סעיף שמטיל חובה? אם לא, כתוב should.
 
 <details>
-<summary>להעמקה: מילים שמורידות את הרמה</summary>
+<summary>להעמקה: shall מחוץ לחוזה</summary>
 
-אלה לא טעויות, אבל במכתב רשמי עדיף הטור הימני:
+מחוץ לחוזים, shall מופיע בעיקר בשאלה מנומסת:
 
-| פחות רשמי | רשמי |
+> Shall we start?
+
+באנגלית בריטית הוא משמש לפעמים גם לעתיד, אבל רק עם I או we, ובסגנון קצת מיושן:
+
+> We shall reply next week.
+
+</details>
+
+<details>
+<summary>להעמקה: מילים יומיומיות ומילים רשמיות</summary>
+
+אלה לא טעויות. אבל במכתב רשמי עדיפות המילים שבעמודה ״רשמי״:
+
+| יומיומי | רשמי |
 | --- | --- |
 | get | receive, obtain |
-| a lot of | many (לדברים שסופרים), a great deal of / a significant amount of (לדברים שלא סופרים) |
+| a lot of | many, a significant number of |
 | things, stuff | matters, issues |
 | don't, we'll | do not, we will |
-| But / So (בתחילת משפט) | However, / Therefore, |
+| But, So (בתחילת משפט) | However, Therefore |
 
-But ו־So בתחילת משפט אינם שגיאה, וכותבים טובים משתמשים בהם. במכתב לבית משפט או לצד השני, However ו־Therefore בטוחים יותר.
+But ו־So בתחילת משפט אינם טעות. אבל במכתב לבית משפט או לצד השני, However ו־Therefore בטוחים יותר.
 
 </details>
 
-### הקבלה: not only… but also
+### not only… but also: שני חצאים באותה צורה
 
-בחיבור כתבת: ״crucial not only for efficiency, but also to the well-being...״. crucial to לבדו נכון. הבעיה היא ההקבלה (parallelism): אחרי not only ואחרי but also באים שני חלקים באותו מבנה. פתחת ב־for, ולכן גם החלק השני צריך for: ״not only for efficiency, but also for the well-being...״.
+בחיבור כתבת:
 
-| שגוי | נכון |
-| --- | --- |
-| not only for the buyer but also to the bank | not only for the buyer but also for the bank |
-| The policy not only reduces costs but also the risk. | The policy reduces not only costs but also the risk. |
-| relevant to both the tax issue and to the VAT issue | relevant both to the tax issue and to the VAT issue |
+> crucial not only for efficiency, but also to the well-being...
 
-אותו כלל חל על both… and ועל either… or: מה שבא אחרי המילה הראשונה ומה שבא אחרי השנייה הם באותו מבנה.
+crucial עם to לבד הוא תקין. הבעיה אחרת. not only ו־but also מחלקים את המשפט לשני חצאים, וכל חצי צריך להיפתח באותה צורה. פתחת את החצי הראשון ב־for, ולכן גם השני נפתח ב־for:
+
+> crucial not only for efficiency, but also for the well-being...
+
+**הבדיקה:** קרא רק את המילה שמיד אחרי not only, ואת המילה שמיד אחרי but also. הן צריכות להיות מאותו סוג: for ו־for, to ו־to, פועל ופועל.
+
+אותו דבר עם both… and:
+
+> The fee covers both the drafting and the filing.
 
 <details>
 <summary>להעמקה: משפט שנפתח ב־Not only</summary>
 
-כשהמשפט נפתח ב־Not only, הסדר מתהפך כמו בשאלה: ״Not only did the seller miss the deadline, but he also ignored our letters״. ולא ״Not only the seller missed…״. זה מבנה רשמי ומודגש, ואפשר תמיד לוותר עליו: ״The seller not only missed the deadline but also ignored our letters״.
+כשהמשפט נפתח ב־Not only, הסדר מתהפך, כמו בשאלה:
+
+> Not only did the seller miss the deadline, but he also ignored our letters.
+
+זה מבנה רשמי ומודגש. אפשר תמיד לוותר עליו:
+
+> The seller not only missed the deadline but also ignored our letters.
 
 </details>
 
 ### דוגמה מודרכת
 
-> טיוטה של מייל לצד השני: ״We got the bank's reply yesterday. On the contrary, they still want a guarantee. Despite we objected, they didn't change their position.״
+טיוטה של מייל לצד השני:
 
-1. ״On the contrary״: המשפט השני לא דוחה את הראשון. הוא מוסיף נתון שמנוגד לציפייה. לכן ״However״.
-2. ״Despite we objected״: אחרי Despite בא שם עצם. ״Despite our objection״, או ״Although we objected״.
-3. ״got״ ו־״didn't״ אינם טעות, אבל במכתב רשמי עדיף ״received״ ו־״did not״.
+> We got the bank's reply yesterday. On the contrary, they still want a guarantee. Despite we objected, they didn't change their position.
 
-הנוסח המתוקן: ״We received the bank's reply yesterday. However, they still require a guarantee. Despite our objection, they did not change their position.״
+יש כאן שתי טעויות.
+
+**הראשונה.** המשפט השני לא אומר שהראשון לא נכון. הוא רק מוסיף נתון שלא ציפינו לו. לכן לא ״להפך״, אלא However:
+
+> However, they still require a guarantee.
+
+**השנייה.** אחרי Despite בא כאן משפט שלם. צריך דבר אחרי Despite, או Although לפני המשפט:
+
+> Despite our objection, ...
+
+> Although we objected, ...
+
+**ועוד הערה.** got ו־didn't אינם טעות. אבל במכתב רשמי עדיף received ו־did not.
+
+הנוסח המתוקן:
+
+> We received the bank's reply yesterday. However, they still require a guarantee. Despite our objection, they did not change their position.
 
 #### נסה בעצמך — איזו שורה שגויה?
 
@@ -495,16 +682,18 @@ But ו־So בתחילת משפט אינם שגיאה, וכותבים טובים 
 
 תשובה: ג׳
 
-הסבר: benefit בא ישר לפני המושא, ולכן אחרי not only ואחרי but also באים שני שמות עצם, בלי מילת יחס. בתיקון א׳ הוחלפה מילת יחס מיותרת באחרת. בתיקון ב׳ ההקבלה עדיין שבורה, והפעם בחלק הראשון. השורות האחרות תקינות: אחרי Although בא משפט, On the contrary דוחה את ״did not reject״, ו־shall מופיע בציטוט מחוזה.
+הסבר: אחרי benefit בא ישר מי שנהנה, בלי מילה באמצע. לכן גם אחרי but also לא כותבים for. בתיקון א׳ הוחלפה for ב־to, אבל עדיין יש מילה מיותרת. בתיקון ב׳ החצאים עדיין לא באותה צורה, והפעם הבעיה בחצי הראשון. השורות האחרות תקינות: אחרי Although בא משפט שלם, On the contrary דוחה את מה שנאמר לפניו, ו־shall מופיע בציטוט מחוזה.
 ```
 
 ### תרגול
 
 #### שאלה 1
 
-**מיומנות** · מילות ניגוד
+**מיומנות** · ניגוד: איזו מילה מתאימה
 
-השלם: ״The new office is close to the court. ___, the rent is very high.״
+השלם את המשפט:
+
+The new office is close to the court. ___, the rent is very high.
 
 - א׳. On the contrary
 - ב׳. On the other hand
@@ -515,17 +704,17 @@ But ו־So בתחילת משפט אינם שגיאה, וכותבים טובים 
 
 **תשובה נכונה — ב׳**
 
-- **א׳.** On the contrary דוחה את המשפט הקודם. כאן שני הצדדים נכונים: המשרד קרוב, וגם יקר.
-- **ב׳.** נכון. On the other hand מוסיף צד נוסף בלי לבטל את הראשון.
-- **ג׳.** Although מחבר שני חלקים של אותו משפט. בתחילת משפט חדש, עם פסיק אחריו, הוא שגוי.
+- **א׳.** On the contrary אומר ״להפך״. אבל כאן שני הצדדים נכונים: המשרד קרוב, וגם יקר.
+- **ב׳.** נכון. On the other hand מוסיף צד, בלי לבטל את הראשון.
+- **ג׳.** אחרי Although חייב לבוא משפט שלם. הוא לא עומד לבד בתחילת משפט, עם פסיק אחריו.
 
-העיקרון: מוסיפים צד: On the other hand או However. דוחים את מה שנאמר: On the contrary.
+העיקרון: מוסיפים צד עם On the other hand או However. אומרים ״להפך״ עם On the contrary.
 
 </details>
 
 #### שאלה 2
 
-**מיומנות** · מילות ניגוד
+**מיומנות** · ניגוד: איזו מילה מתאימה
 
 השלם באחת המילים: Although, Despite, However, On the contrary, Because, In addition. לא כל המילים נחוצות.
 
@@ -539,15 +728,25 @@ But ו־So בתחילת משפט אינם שגיאה, וכותבים טובים 
 <details>
 <summary>פתח משוב</summary>
 
-אחרי Despite בא שם עצם או ing (missing), ואחרי Although משפט (the witness was nervous). However פותח משפט חדש ומוסיף צד. בשורה האחרונה הנתבע עשה את ההפך ממה שנשאל, ולכן On the contrary. Because ו־In addition לא מתאימים לאף שורה, כי בכולן יש ניגוד.
+שורה 1: אחרי המילה בא missing, פעולה שהפכה לדבר. לכן Despite.
+
+שורה 2: אחרי המילה בא משפט שלם: העדה הייתה לחוצה. לכן Although.
+
+שורה 3: שני הצדדים נכונים, ולכן However.
+
+שורה 4: הנתבע עשה את ההפך ממה שנשאל, ולכן On the contrary.
+
+Because ו־In addition לא מתאימים, כי בכל השורות יש ניגוד.
 
 </details>
 
 #### שאלה 3
 
-**מיומנות** · shall מול should
+**מיומנות** · shall או should
 
-במזכר לדירקטוריון: ״We believe the company ___ appoint an independent auditor.״
+במזכר לדירקטוריון, השלם את המשפט:
+
+We believe the company ___ appoint an independent auditor.
 
 - א׳. shall
 - ב׳. will
@@ -562,15 +761,15 @@ But ו־So בתחילת משפט אינם שגיאה, וכותבים טובים 
 - **ב׳.** will הוא תחזית: ״אנחנו מאמינים שהחברה תמנה״. זו לא המלצה.
 - **ג׳.** נכון. should מביע המלצה או דעה.
 
-העיקרון: shall לחובות בחוזה. should להמלצה ולדעה.
+העיקרון: shall לחובה בחוזה. should להמלצה ולדעה.
 
 </details>
 
 #### שאלה 4
 
-**מיומנות** · הקבלה
+**מיומנות** · not only ו־both: שני החצאים
 
-איזה משפט בנוי בהקבלה מלאה?
+באיזה משפט שני החצאים באותה צורה?
 
 - א׳. The audit found errors not only in the invoices but also the contracts.
 - ב׳. The audit found errors not only in the invoices but also in the contracts.
@@ -581,17 +780,17 @@ But ו־So בתחילת משפט אינם שגיאה, וכותבים טובים 
 
 **תשובה נכונה — ב׳**
 
-- **א׳.** אחרי not only בא ״in the invoices״, ואחרי but also רק ״the contracts״, בלי in. החלקים לא מקבילים.
-- **ב׳.** נכון. שני החלקים פותחים ב־in.
-- **ג׳.** אחרי not only בא פועל (found), ואחרי but also מילת יחס (in). ההקבלה שבורה.
+- **א׳.** אחרי not only בא in, ואחרי but also אין in. החצאים לא באותה צורה.
+- **ב׳.** נכון. שני החצאים נפתחים ב־in.
+- **ג׳.** אחרי not only בא פועל, found, ואחרי but also בא in. החצאים לא באותה צורה.
 
-העיקרון: מה שבא אחרי not only ומה שבא אחרי but also הם באותו מבנה.
+העיקרון: המילה שאחרי not only והמילה שאחרי but also הן מאותו סוג.
 
 </details>
 
 #### שאלה 5
 
-**מיומנות** · הקבלה
+**מיומנות** · not only ו־both: שני החצאים
 
 השלם מילה אחת.
 
@@ -605,7 +804,9 @@ But ו־So בתחילת משפט אינם שגיאה, וכותבים טובים 
 <details>
 <summary>פתח משוב</summary>
 
-בכל שורה החלק השני חוזר על המבנה של הראשון: to… to, for… for, to… to. בשורה השלישית החלק הראשון הוא פועל בסיסי (pay), ולכן גם השני: repair.
+בכל שורה החצי השני נפתח כמו הראשון: to ו־to, for ו־for, to ו־to.
+
+בשורה השלישית החצי הראשון נפתח בפועל כמו שהוא, pay. לכן גם השני: repair.
 
 </details>
 
@@ -613,9 +814,11 @@ But ו־So בתחילת משפט אינם שגיאה, וכותבים טובים 
 
 #### שאלה 1
 
-**מיומנות** · מילות ניגוד
+**מיומנות** · ניגוד: איזו מילה מתאימה
 
-השלם: ״Despite ___ the deadline, the court accepted the appeal.״
+השלם את המשפט:
+
+Despite ___ the deadline, the court accepted the appeal.
 
 - א׳. missing
 - ב׳. they missed
@@ -626,17 +829,17 @@ But ו־So בתחילת משפט אינם שגיאה, וכותבים טובים 
 
 **תשובה נכונה — א׳**
 
-- **א׳.** נכון. אחרי Despite בא ing או שם עצם.
-- **ב׳.** אחרי Despite לא בא משפט. אפשר ״Although they missed the deadline״.
-- **ג׳.** despite לא מקבל of. in spite of כן.
+- **א׳.** נכון. אחרי Despite בא דבר, או פעולה עם ing.
+- **ב׳.** אחרי Despite לא בא משפט שלם. עם they missed צריך Although.
+- **ג׳.** אחרי despite לא כותבים of.
 
-העיקרון: Despite + שם עצם או ing. Although + משפט.
+העיקרון: אחרי Despite בא דבר או ing. אחרי Although בא משפט שלם.
 
 </details>
 
 #### שאלה 2
 
-**מיומנות** · shall מול should
+**מיומנות** · shall או should
 
 באיזה משפט shall במקומו?
 
@@ -651,17 +854,17 @@ But ו־So בתחילת משפט אינם שגיאה, וכותבים טובים 
 
 - **א׳.** זו דעה, ולכן should.
 - **ב׳.** נכון. זה סעיף חוזה שמטיל חובה על צד, ושם shall במקומו.
-- **ג׳.** גם זו דעה: ״We think the client should accept״.
+- **ג׳.** גם זו דעה, ולכן should.
 
-העיקרון: shall מטיל חובה בחוזה. דעה והמלצה: should.
+העיקרון: shall מטיל חובה בחוזה. לדעה ולהמלצה כותבים should.
 
 </details>
 
 #### שאלה 3
 
-**מיומנות** · הקבלה
+**מיומנות** · not only ו־both: שני החצאים
 
-איזה משפט בנוי בהקבלה מלאה?
+באיזה משפט שני החצאים באותה צורה?
 
 - א׳. The report is relevant both to the tax issue and to the labour issue.
 - ב׳. The report is relevant both to the tax issue and for the labour issue.
@@ -672,19 +875,19 @@ But ו־So בתחילת משפט אינם שגיאה, וכותבים טובים 
 
 **תשובה נכונה — א׳**
 
-- **א׳.** נכון. אחרי both ואחרי and בא אותו מבנה: to the… to the.
-- **ב׳.** מילת היחס התחלפה באמצע. relevant בא עם to, בשני החלקים.
-- **ג׳.** to מופיעה לפני both, ושוב אחרי and. אפשר ״relevant to both the tax issue and the labour issue״, או ״relevant both to… and to…״.
+- **א׳.** נכון. שני החצאים נפתחים ב־to.
+- **ב׳.** החצי השני נפתח ב־for. relevant בא עם to, בשני החצאים.
+- **ג׳.** to כתובה פעמיים: לפני both, ושוב אחרי and. החצאים לא באותה צורה.
 
-העיקרון: both… and, כמו not only… but also: שני החלקים באותו מבנה.
+העיקרון: both… and, כמו not only… but also: שני החצאים נפתחים באותה צורה.
 
 </details>
 
 ### משימת יישום
 
-כתוב פסקה של ארבעה או חמישה משפטים מחוות דעת ללקוח, שמתלבט אם להתפשר בתביעה. הצג יתרון אחד וחיסרון אחד, והשתמש ב־On the other hand או However, ב־Although או Despite, וב־not only… but also. כתוב במשלב רשמי.
+כתוב פסקה של ארבעה או חמישה משפטים מחוות דעת ללקוח, שמתלבט אם להתפשר בתביעה. הצג יתרון אחד וחיסרון אחד. השתמש ב־On the other hand או However, ב־Although או Despite, וב־not only… but also. כתוב בסגנון רשמי.
 
-אחר כך פתח מייל או מסמך אמיתי שכתבת באנגלית השבוע. בדוק כל מילה מקשרת: האם היא אומרת מה שרצית (מוסיפה צד או דוחה), והאם המבנה שאחריה נכון. בדוק גם כל shall, וכל not only או both.
+אחר כך פתח מייל או מסמך אמיתי שכתבת באנגלית השבוע. בדוק כל מילה שמחברת בין רעיונות: האם היא אומרת מה שרצית, והאם מה שבא אחריה מתאים לה. בדוק גם כל shall, וכל not only או both.
 
 <details>
 <summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
@@ -693,11 +896,11 @@ A settlement would save not only legal costs but also management time. Although 
 
 **בדיקה עצמית**
 
-- On the other hand או However מוסיפים צד, ולא דוחים את הקודם.
-- אחרי Although בא משפט, ואחרי Despite שם עצם.
-- החלקים אחרי not only ואחרי but also באותו מבנה.
-- shall לא מופיע מחוץ לציטוט מחוזה.
-- במסמך האמיתי בדקת כל מילה מקשרת, כל shall וכל זוג של not only או both.
+- On the other hand או However מוסיפים צד. הם לא אומרים ״להפך״.
+- אחרי Although בא משפט שלם, ואחרי Despite בא דבר.
+- אחרי not only ואחרי but also באה מילה מאותו סוג.
+- shall לא מופיע, אלא אם ציטטת חוזה.
+- במסמך האמיתי בדקת כל מילה שמחברת, כל shall וכל זוג של not only או both.
 
 </details>
 
@@ -705,18 +908,18 @@ A settlement would save not only legal costs but also management time. Although 
 
 כתוב במשפט אחד את ההבדל בין On the other hand לבין On the contrary, ובמשפט נוסף מה בא אחרי Despite ומה אחרי Although.
 
-- On the other hand = מצד שני, מוסיף צד. On the contrary = להפך, דוחה את מה שנאמר.
-- However פותח משפט חדש. Although + משפט. Despite + שם עצם או ing, בלי of.
-- shall לחובות בחוזה. should להמלצה ולדעה.
-- not only… but also ו־both… and: שני החלקים באותו מבנה.
+- On the other hand הוא ״מצד שני״, ומוסיף צד. On the contrary הוא ״להפך״, ואומר שמה שנאמר לא נכון.
+- אחרי Although בא משפט שלם. אחרי Despite בא דבר, או פעולה עם ing.
+- shall הוא חובה בחוזה. should הוא המלצה או דעה.
+- not only… but also ו־both… and: שני החצאים נפתחים באותה צורה.
 
-## שיעור 15 — מילות יחס
+## שיעור 15 — המילה הקטנה שאחרי המילה: for, with, on
 
-**משך משוער** · 16 דקות
+**משך משוער** · 17 דקות
 
 **רמת קושי** · בינוני
 
-**מטרת השיעור** · לכתוב את מילת היחס שהמילה דורשת (responsible for, comply with), לוותר עליה כשאין צורך, ולכתוב ing אחריה.
+**מטרת השיעור** · לכתוב את המילה הקטנה (for, with, on) שבאה עם כל מילה, לוותר עליה כשאין צורך, ולכתוב ing כשבא אחריה פועל.
 
 ### פתיחה
 
@@ -724,109 +927,176 @@ A settlement would save not only legal costs but also management time. Although 
 
 ...don't relate with the company.
 
-רצית לומר שעובדים מרחוק לא מרגישים חלק מהחברה. נסה לתקן לפני שתפתח את התשובה.
+רצית לומר שעובדים מרחוק לא מרגישים חלק מהחברה. נסה לתקן, ורק אז פתח את התשובה.
 
 <details>
 <summary>הצג את הנוסח הנכון</summary>
 
 ...don't relate to the company.
 
-במשמעות ״מרגיש קשר״, relate בא עם to. ואם רוצים לדייק עוד: ״don't identify with the company״, או בפשטות ״don't feel part of the company״. בכל המקרים, מילת היחס היא חלק מהפועל, ולא תרגום של ״עם״.
+כשמדובר בתחושה של קשר, relate בא עם to. אפשר גם לנסח אחרת:
+
+...don't identify with the company.
+
+...don't feel part of the company.
+
+בכל המקרים, המילה הקטנה היא חלק מהפועל. היא לא תרגום של ״עם״.
 
 </details>
+
+בשיעור הזה נלמד לבחור את המילה הקטנה שבאה אחרי פועל, כמו for, with או on. בדקדוק קוראים לה ״מילת יחס״. כאן נקרא לה פשוט ״המילה הקטנה״.
 
 ### שחזור קצר מהשיעור הקודם
 
-תקן: ״The office is cheap. On the contrary, it is far from the court.״
+תקן את המשפט:
+
+> The office is cheap. On the contrary, it is far from the court.
 
 <details>
 <summary>פתח תשובה</summary>
 
-״On the other hand, it is far from the court״, או ״However,״. המשפט השני לא דוחה את הראשון, הוא מוסיף צד.
+> The office is cheap. On the other hand, it is far from the court.
+
+המשפט השני לא אומר שהראשון לא נכון. הוא מוסיף צד. גם However מתאים.
 
 </details>
 
-ועוד אחת, משיעור 1. השלם: ״We look forward to ___ (hear) from you.״
+ועוד אחת, משיעור 1. השלם את הפועל שבסוגריים:
+
+> We look forward to ___ from you. (hear)
 
 <details>
 <summary>פתח תשובה</summary>
 
-״hearing״. to כאן היא מילת יחס, ולכן ing. נחזור לכלל הזה בהמשך השיעור.
+> We look forward to hearing from you.
+
+אפשר לשים אחרי to דבר, כמו your reply. לכן ing. נחזור לזה בהמשך השיעור.
 
 </details>
 
-### מילת היחס שייכת למילה שלפניה
+### המילה הקטנה באה עם המילה שלפניה
 
-בעברית ״אחראי על״, ״תלוי ב־״ ו״דן ב־״. באנגלית responsible for, depend on, ו־discuss בלי מילת יחס בכלל. אין דרך לגזור את מילת היחס מהעברית, ואין דרך לגזור אותה מהמשמעות. לומדים כל מילה עם מילת היחס שלה, כזוג.
+בעברית אומרים ״אחראי על״, ״תלוי ב־״ ו״מציית ל־״. אתה לא חושב על זה, כי שמעת את הזוגות האלה כל החיים. ״אחראי ב־״ היה נשמע לך מוזר מיד.
 
-כלל אצבע: כשאתה כותב מילת יחס אחרי פועל, תואר או שם עצם, שאל אם בחרת אותה כי זה הזוג באנגלית, או כי זה התרגום של המילה העברית.
+באנגלית זה אותו דבר, אבל הזוגות אחרים:
+
+| בעברית | באנגלית |
+| --- | --- |
+| אחראי על | responsible for |
+| תלוי ב־ | depend on |
+
+אין דרך לנחש את המילה הקטנה מהעברית, וגם לא מהמשמעות. לומדים כל מילה יחד עם המילה הקטנה שלה, כזוג.
+
+**הבדיקה:** כשאתה כותב for, with, on או to אחרי מילה, שאל את עצמך: בחרתי בה כי זה הזוג באנגלית, או כי תרגמתי מעברית?
 
 ### הזוגות החשובים לעורך דין
 
 | נכון | בעברית | טעות נפוצה |
 | --- | --- | --- |
-| responsible for | אחראי על / ל־ | responsible on |
-| comply with | לציית ל־, לעמוד ב־ | comply to |
+| responsible for | אחראי על | responsible on |
+| comply with | מציית ל־, עומד ב־ | comply to |
 | in accordance with | בהתאם ל־ | in accordance to |
-| according to | לפי (מקור) | accordingly to |
-| subject to | בכפוף ל־ | subjected to (במשמעות ״בכפוף ל־״) |
 | entitled to | זכאי ל־ | entitled for |
+| subject to | בכפוף ל־ | subjected to |
 | depend on | תלוי ב־ | depend of |
-| consist of | מורכב מ־ | consist from |
-
-in accordance with מתאר פעולה שתואמת כלל או סעיף: ״payment in accordance with clause 4״. according to מייחס מידע למקור: ״according to the bank״. ו־subjected to תקין במשמעות אחרת: ״subjected to an audit״ פירושו ״הועמד לביקורת״.
 
 <details>
-<summary>להעמקה: מילים עם כמה מילות יחס</summary>
+<summary>להעמקה: זוגות דומים עם משמעות אחרת</summary>
 
-יש מילים שמילת היחס שלהן משנה את המשמעות:
+according to פירושו ״לפי״, כשמייחסים מידע למקור. in accordance with פירושו ״בהתאם ל־״, כשפעולה תואמת כלל או סעיף:
 
-- agree with אדם או דעה, agree to הצעה, agree on תנאים: ״We agreed on the price״.
-- responsible for משימה, responsible to אדם שמדווחים לו: ״responsible to the board״.
-- liable for הנזק (״liable for the damage״), liable to הנפגע או לקנס (״liable to a fine״), ו־liable on מסמך או ערבות (״liable on the guarantee״).
-- in breach of: ״in breach of the agreement״.
-- different from בטוח בכל מקום. different to מקובל באנגלית בריטית, ו־different than באמריקאית.
+> According to the bank, the loan was approved.
+
+> Payment will be made in accordance with clause 4.
+
+subjected to תקין, אבל במשמעות אחרת: ״הועמד ל־״.
+
+> The company was subjected to an audit.
+
+ויש מילים שהמילה הקטנה שלהן משנה את המשמעות:
+
+| באנגלית | בעברית |
+| --- | --- |
+| agree with | מסכים עם אדם או דעה |
+| agree to | מסכים להצעה |
+| agree on | מסכימים על תנאים |
+| responsible to | אחראי בפני מישהו |
+| liable for | אחראי לנזק |
+| consist of | מורכב מ־ |
+| different from | שונה מ־ |
 
 </details>
 
-### פעלים בלי מילת יחס
+### פעלים שבאים בלי מילה קטנה
 
-כאן הטעות הפוכה: בעברית יש מילת יחס, ובאנגלית אין.
+כאן הטעות הפוכה. בעברית יש מילה קטנה, ובאנגלית אין. הפועל בא ישר לפני הדבר:
 
-| בעברית | באנגלית | טעות נפוצה |
+| בעברית | נכון | טעות נפוצה |
 | --- | --- | --- |
-| דן ב־ | discuss the issue | discuss about |
-| פנה אל | contact the bank | contact to / with |
-| השתתף ב־ | attend the hearing | attend to the hearing (במשמעות ״השתתף״) |
-| ביקש | request a meeting | request for a meeting |
-| הדגיש את | emphasise the point | emphasise on |
+| דן בנושא | discuss the issue | discuss about |
+| פנה לבנק | contact the bank | contact to |
+| השתתף בדיון | attend the hearing | attend to |
+| ביקש פגישה | request a meeting | request for |
+| הדגיש את הנקודה | emphasise the point | emphasise on |
 
-attend to תקין במשמעות אחרת: ״attend to the matter״ פירושו ״טיפל בעניין״.
+<details>
+<summary>להעמקה: כשהפועל הופך לדבר</summary>
 
-שים לב: שם העצם כן מקבל מילת יחס. ״discuss the issue״, אבל ״a discussion about the issue״. ״request information״, אבל ״a request for information״. ״emphasise the risk״, אבל ״emphasis on the risk״.
+כשהפועל הופך לדבר, המילה הקטנה חוזרת:
 
-### אחרי מילת יחס: ing
+| פועל | דבר |
+| --- | --- |
+| discuss the issue | a discussion about the issue |
+| request information | a request for information |
+| emphasise the risk | emphasis on the risk |
 
-זה הכלל משיעור 1, והוא חל כמעט על כל מילת יחס, לא רק על to. כשבא פועל אחרי מילת יחס, הוא בצורת ing:
+ו־attend to תקין, אבל במשמעות אחרת: ״מטפל ב־״.
 
-- The seller is responsible for delivering the goods.
-- Before approving the budget, the board asked for a report.
-- The tenant paid the rent without waiting for an invoice.
+> I will attend to the matter.
 
-החריג: אחרי but ו־except, בעיקר אחרי do, בא פועל בסיסי: ״They did nothing but complain״.
+</details>
 
-כשמילת היחס היא to, עושים את בדיקת ההחלפה משיעור 1: אם אפשר לשים שם עצם רגיל אחרי to, היא מילת יחס, ובא אחריה ing. אחרי agree to ואחרי שם עצם כמו right בא פועל בסיסי, כי שם to היא חלק משם הפועל.
+### ואחרי המילה הקטנה: ing
+
+את זה כבר ראית בשיעור 1. אחרי ה־to של הדבר בא דבר. ואם רוצים לכתוב שם פעולה, הופכים אותה לדבר עם ing.
+
+אותו כלל חל על כל המילים הקטנות: for, on, in, of, before, after, without. אחריהן בא דבר. ואם בא פועל, הוא מקבל ing:
+
+> The seller is responsible for delivering the goods.
+
+> Before approving the budget, the board asked for a report.
+
+> The tenant paid without waiting for an invoice.
+
+אם המילה הקטנה היא to, עושים את הבדיקה משיעור 1: שים the meeting במקום הפועל. אם המשפט תקין, כותבים ing. אם הוא נשבר, כותבים את הפועל כמו שהוא.
 
 ### דוגמה מודרכת
 
-> טיוטה של מייל ללקוח: ״The supplier is responsible on the delivery and must comply to the safety rules. Any penalty will be paid in accordance to clause 5. We would like to discuss about it at the meeting.״
+טיוטה של מייל ללקוח:
 
-1. ״responsible on״: הזוג הוא responsible for. ״responsible for the delivery״.
-2. ״comply to״: הזוג הוא comply with. ״comply with the safety rules״.
-3. ״in accordance to״: הצירוף הוא in accordance with. ״in accordance with clause 5״.
-4. ״discuss about״: discuss לא מקבל מילת יחס. ״discuss it״.
+> The supplier is responsible on the delivery and must comply to the safety rules. Any penalty will be paid in accordance to clause 5. We would like to discuss about it at the meeting.
 
-הנוסח המתוקן: ״The supplier is responsible for the delivery and must comply with the safety rules. Any penalty will be paid in accordance with clause 5. We would like to discuss it at the meeting.״
+בודקים כל מילה קטנה שבאה אחרי מילה. יש כאן ארבע טעויות.
+
+**הראשונה.** אחראי ״על״, אבל באנגלית הזוג הוא responsible for:
+
+> The supplier is responsible for the delivery
+
+**השנייה.** הזוג הוא comply with:
+
+> must comply with the safety rules
+
+**השלישית.** הזוג הוא in accordance with:
+
+> in accordance with clause 5
+
+**הרביעית.** discuss בא בלי מילה קטנה:
+
+> We would like to discuss it at the meeting.
+
+הנוסח המתוקן:
+
+> The supplier is responsible for the delivery and must comply with the safety rules. Any penalty will be paid in accordance with clause 5. We would like to discuss it at the meeting.
 
 #### נסה בעצמך — איזו שורה שגויה?
 
@@ -845,16 +1115,18 @@ attend to תקין במשמעות אחרת: ״attend to the matter״ פירוש�
 
 תשובה: ב׳
 
-הסבר: הזוג הוא depend on. ״depend of״, ״depend from״ ו־״depend in״ הם תרגומים של ״תלוי ב־״ או השפעה של שפות אחרות. השורות האחרות תקינות: entitled to ו־subject to הם הזוגות הנכונים, ו־contact בא בלי מילת יחס.
+הסבר: הזוג הוא depend on. of, from ו־in הם תרגום של ״תלוי ב־״, או השפעה של שפות אחרות. השורות האחרות תקינות: entitled to ו־subject to הם הזוגות הנכונים, ו־contact בא בלי מילה קטנה.
 ```
 
 ### תרגול
 
 #### שאלה 1
 
-**מיומנות** · מילת היחס של המילה
+**מיומנות** · המילה הקטנה שאחרי המילה
 
-השלם: ״Under clause 8, the employee is ___ three months' notice.״
+השלם את המשפט:
+
+Under clause 8, the employee is ___ three months' notice.
 
 - א׳. entitled for
 - ב׳. entitled to
@@ -865,19 +1137,19 @@ attend to תקין במשמעות אחרת: ״attend to the matter״ פירוש�
 
 **תשובה נכונה — ב׳**
 
-- **א׳.** תרגום של ״זכאי ל־״ דרך for. הזוג באנגלית הוא entitled to.
-- **ב׳.** נכון. entitled to + מה שמגיע.
+- **א׳.** for הוא תרגום של ״זכאי ל־״. באנגלית הזוג הוא entitled to.
+- **ב׳.** נכון. ״זכאי ל־״ באנגלית הוא entitled to.
 - **ג׳.** with לא בא עם entitled.
 
-העיקרון: entitled to, subject to, comply with, responsible for: לומדים כל מילה עם מילת היחס שלה.
+העיקרון: לומדים כל מילה עם המילה הקטנה שלה: entitled to, comply with, responsible for.
 
 </details>
 
 #### שאלה 2
 
-**מיומנות** · פועל עם מילת יחס או בלעדיה
+**מיומנות** · פועל עם מילה קטנה או בלעדיה
 
-השלם את הפועל שבסוגריים, ואחריו מילת יחס רק אם צריך.
+השלם את הפועל שבסוגריים, ואחריו מילה קטנה רק אם צריך.
 
 | משפט | השלמה |
 | --- | --- |
@@ -890,15 +1162,19 @@ attend to תקין במשמעות אחרת: ״attend to the matter״ פירוש�
 <details>
 <summary>פתח משוב</summary>
 
-discuss, contact ו־attend באים ישר לפני המושא, אף שבעברית יש ״דן ב־״, ״פנה אל״ ו״השתתף ב־״. comply ו־depend חייבים מילת יחס: comply with, depend on (ובכתיבה רשמית גם upon).
+discuss, contact ו־attend באים ישר לפני הדבר, אף שבעברית אומרים ״דן ב־״, ״פנה אל״ ו״השתתף ב־״.
+
+comply ו־depend חייבים מילה קטנה: with ו־on. במסמך רשמי אחרי depend מתקבל גם upon.
 
 </details>
 
 #### שאלה 3
 
-**מיומנות** · מילת היחס של המילה
+**מיומנות** · המילה הקטנה שאחרי המילה
 
-השלם: ״The parties will share the costs ___ the agreement.״
+השלם את המשפט:
+
+The parties will share the costs ___ the agreement.
 
 - א׳. in accordance to
 - ב׳. accordingly to
@@ -909,11 +1185,11 @@ discuss, contact ו־attend באים ישר לפני המושא, אף שבעבר
 
 **תשובה נכונה — ג׳**
 
-- **א׳.** הטעות הנפוצה. הצירוף הוא in accordance with.
-- **ב׳.** accordingly הוא תואר הפועל ״בהתאם״, ולא בא לפני to.
-- **ג׳.** נכון. פעולה שתואמת מסמך: in accordance with.
+- **א׳.** זו הטעות הנפוצה. הזוג הוא in accordance with.
+- **ב׳.** accordingly פירושו ״בהתאם לכך״, והוא לא בא לפני to.
+- **ג׳.** נכון. פעולה שתואמת הסכם: in accordance with.
 
-העיקרון: in accordance with = בהתאם ל־. according to = לפי (מקור).
+העיקרון: ״בהתאם ל־״ הוא in accordance with, עם with.
 
 </details>
 
@@ -921,7 +1197,9 @@ discuss, contact ו־attend באים ישר לפני המושא, אף שבעבר
 
 **מיומנות** · to: לפני פעולה או לפני דבר
 
-השלם: ״The new procedure will contribute to ___ costs.״
+השלם את המשפט:
+
+The new procedure will contribute to ___ costs.
 
 - א׳. reduce
 - ב׳. reducing
@@ -932,17 +1210,17 @@ discuss, contact ו־attend באים ישר לפני המושא, אף שבעבר
 
 **תשובה נכונה — ב׳**
 
-- **א׳.** ״contribute to the savings״ תקין, ולכן to כאן היא מילת יחס, ולא בא אחריה פועל בסיסי.
-- **ב׳.** נכון. אחרי מילת היחס to בא ing.
-- **ג׳.** הסביל לא מתאים: הנוהל מפחית את העלויות, ו־to כאן מילת יחס.
+- **א׳.** אפשר לשים אחרי to דבר, כמו savings. לכן זו ה־to של הדבר, ואחריה ing.
+- **ב׳.** נכון. reducing הוא הפעולה שהפכה לדבר.
+- **ג׳.** כאן הנוהל מפחית את העלויות, ולא העלויות ״מופחתות״. וגם אחרי ה־to הזאת לא בא הפועל כמו שהוא.
 
-העיקרון: בדיקת ההחלפה משיעור 1 עובדת גם כאן: אם אפשר שם עצם אחרי to, בא ing.
+העיקרון: הבדיקה משיעור 1 עובדת גם כאן: אם אפשר לשים דבר אחרי to, בא ing.
 
 </details>
 
 #### שאלה 5
 
-**מיומנות** · פועל אחרי מילת יחס
+**מיומנות** · פועל אחרי מילה קטנה
 
 כאן הצורה משתנה ממשפט למשפט. השלם את הפועל שבסוגריים.
 
@@ -957,7 +1235,9 @@ discuss, contact ו־attend באים ישר לפני המושא, אף שבעבר
 <details>
 <summary>פתח משוב</summary>
 
-prior to, in, the key to ו־instead of הם מילות יחס, ולכן ing. ״the key to success״ תקין, ולכן גם שם to היא מילת יחס. אחרי refuse to בא פועל בסיסי, כי to שם היא חלק משם הפועל: ״refused to the merger״ לא תקין.
+שורות 1, 2, 3 ו־5: אחרי prior to, in, the key to ו־instead of בא דבר. לכן ing. בשורה 3 אפשר לשים אחרי to דבר, כמו success, ולכן גם שם ing.
+
+שורה 4: אחרי refused בא הפועל כמו שהוא. אי אפשר לשים שם דבר כמו the merger.
 
 </details>
 
@@ -965,9 +1245,11 @@ prior to, in, the key to ו־instead of הם מילות יחס, ולכן ing. ״
 
 #### שאלה 1
 
-**מיומנות** · מילת היחס של המילה
+**מיומנות** · המילה הקטנה שאחרי המילה
 
-השלם: ״The decision is ___ appeal within 30 days.״
+השלם את המשפט:
+
+The decision is ___ appeal within 30 days.
 
 - א׳. subject to
 - ב׳. subjected to
@@ -978,17 +1260,17 @@ prior to, in, the key to ו־instead of הם מילות יחס, ולכן ing. ״
 
 **תשובה נכונה — א׳**
 
-- **א׳.** נכון. subject to appeal = ניתן לערעור, בכפוף לערעור.
-- **ב׳.** subjected to פירושו ״הועמד ל־״ (״subjected to an audit״), וזו לא המשמעות.
+- **א׳.** נכון. subject to פירושו ״בכפוף ל־״: אפשר לערער על ההחלטה.
+- **ב׳.** subjected to פירושו ״הועמד ל־״, וזו לא המשמעות כאן.
 - **ג׳.** for לא בא עם subject במשמעות הזאת.
 
-העיקרון: בכפוף ל־ = subject to. subjected to = הועמד ל־.
+העיקרון: ״בכפוף ל־״ הוא subject to, בלי ed.
 
 </details>
 
 #### שאלה 2
 
-**מיומנות** · פועל עם מילת יחס או בלעדיה
+**מיומנות** · פועל עם מילה קטנה או בלעדיה
 
 באיזה משפט יש מילה מיותרת?
 
@@ -1001,17 +1283,17 @@ prior to, in, the key to ו־instead of הם מילות יחס, ולכן ing. ״
 
 **תשובה נכונה — א׳**
 
-- **א׳.** נכון, on מיותרת. הפועל emphasise בא ישר לפני המושא: ״emphasised the deadline״.
-- **ב׳.** תקין. שם העצם emphasis מקבל on.
-- **ג׳.** תקין. comment מקבל on.
+- **א׳.** נכון, on מיותרת. emphasise בא ישר לפני הדבר.
+- **ב׳.** תקין. כאן emphasis הוא דבר ולא פועל, והוא כן בא עם on.
+- **ג׳.** תקין. comment בא עם on.
 
-העיקרון: הפועל בלי מילת יחס (emphasise, discuss, request), ושם העצם איתה (emphasis on, discussion about, request for).
+העיקרון: emphasise ו־discuss באים בלי מילה קטנה. כשהם הופכים לדבר, היא חוזרת.
 
 </details>
 
 #### שאלה 3
 
-**מיומנות** · פועל אחרי מילת יחס
+**מיומנות** · פועל אחרי מילה קטנה
 
 השלם את הפועל שבסוגריים.
 
@@ -1024,15 +1306,21 @@ prior to, in, the key to ו־instead of הם מילות יחס, ולכן ing. ״
 <details>
 <summary>פתח משוב</summary>
 
-on ו־after הם מילות יחס, ולכן ing (אחרי after גם having reviewed נכון). ״the right to sublet״: אחרי שם עצם כמו right, to היא חלק משם הפועל, ולכן פועל בסיסי.
+שורות 1 ו־2: אחרי on ואחרי after בא דבר, ולכן ing. אחרי after מתקבל גם having reviewed.
+
+שורה 3: אחרי right בא הפועל כמו שהוא, בדיוק כמו בשיעור 1.
 
 </details>
 
 ### משימת יישום
 
-כתוב שלושה או ארבעה משפטים במייל ללקוח, שמתארים את החובות של קבלן לפי הסכם. השתמש ב־responsible for, comply with, in accordance with ו־subject to, ולפחות פעם אחת בפועל אחרי מילת יחס.
+כתוב שלושה או ארבעה משפטים במייל ללקוח, שמתארים את החובות של קבלן לפי הסכם. השתמש בזוגות האלה:
 
-אחר כך פתח מייל או מסמך אמיתי שכתבת באנגלית השבוע. סמן כל מילת יחס שבאה אחרי פועל, תואר או שם עצם, ובדוק שזה הזוג באנגלית ולא התרגום מעברית.
+responsible for, comply with, in accordance with, subject to
+
+ולפחות פעם אחת כתוב פועל עם ing אחרי מילה קטנה.
+
+אחר כך פתח מייל או מסמך אמיתי שכתבת באנגלית השבוע. סמן כל מילה קטנה שבאה אחרי פועל או תואר, ובדוק שזה הזוג באנגלית ולא תרגום מעברית.
 
 <details>
 <summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
@@ -1041,22 +1329,22 @@ Under the agreement, the contractor is responsible for obtaining all building pe
 
 **בדיקה עצמית**
 
-- כל מילה באה עם מילת היחס שלה: responsible for, comply with, in accordance with, subject to, entitled to.
-- אחרי מילת יחס בא שם עצם או ing: for obtaining, of completing.
-- אין מילת יחס מיותרת אחרי discuss, contact, attend או request.
-- במסמך האמיתי בדקת כל מילת יחס שבאה אחרי פועל, תואר או שם עצם.
+- כל מילה באה עם המילה הקטנה שלה, כמו בטבלה.
+- אחרי מילה קטנה בא דבר, או פועל עם ing, כמו for obtaining.
+- אין מילה מיותרת אחרי discuss, contact, attend או request.
+- במסמך האמיתי בדקת כל מילה קטנה שבאה אחרי פועל או תואר.
 
 </details>
 
 ### סיכום
 
-כתוב חמישה זוגות של מילה ומילת היחס שלה, וזוג אחד של פועל שבא בלי מילת יחס.
+כתוב חמישה זוגות של מילה והמילה הקטנה שלה, ופועל אחד שבא בלי מילה קטנה.
 
-- מילת היחס שייכת למילה שלפניה. לומדים אותן כזוג, ולא מתרגמים מעברית.
-- הזוגות: responsible for, comply with, in accordance with, subject to, entitled to, depend on, consist of.
-- discuss, contact, attend, request ו־emphasise באים בלי מילת יחס. שם העצם שלהם כן מקבל: a request for, emphasis on.
-- אחרי מילת יחס, פועל בא כמעט תמיד בצורת ing: prior to submitting, instead of terminating.
-- אחרי to שהיא חלק משם הפועל בא פועל בסיסי: the right to sublet, refused to approve.
+- המילה הקטנה (for, with, on) באה עם המילה שלפניה. לומדים אותן כזוג, ולא מתרגמים מעברית.
+- הזוגות: responsible for, comply with, entitled to, subject to, depend on, וגם in accordance with.
+- discuss, contact, attend, request ו־emphasise באים בלי מילה קטנה.
+- אחרי מילה קטנה בא דבר. ואם בא פועל, הוא מקבל ing.
+- אחרי to עושים את הבדיקה משיעור 1: אם אפשר לשים דבר, ing. אם לא, הפועל כמו שהוא.
 
 ## שיעור 16 — מבדק היחידה — מייל אחד, שלושה דפוסים
 
@@ -1064,13 +1352,13 @@ Under the agreement, the contractor is responsible for obtaining all building pe
 
 **רמת קושי** · מאתגר
 
-**מטרת השיעור** · למצוא ולתקן טעויות בצירופים, במילים מקשרות ובמילות יחס כשהן מעורבבות, ולהשאיר בשקט שורות תקינות שנראות חשודות.
+**מטרת השיעור** · למצוא ולתקן טעויות מכל שלושת השיעורים כשהן מעורבבות, ולהשאיר בשקט שורות תקינות שנראות חשודות.
 
 ### פתיחה
 
-במבדק הזה תקרא טיוטה של מייל ללקוח. בחלק מהשורות יש טעויות מכל שלושת השיעורים, ובחלק אחר יש שורות תקינות שנראות כמו טעות.
+במבדק הזה תקרא טיוטה של מייל ללקוח. בחלק מהשורות יש טעויות מכל שלושת השיעורים. בחלק אחר יש שורות תקינות שנראות כמו טעות.
 
-קרא את כל המייל לפני השאלות. לכל שורה חשודה, שאל: האם הפועל מתאים לשם העצם? האם המילה המקשרת אומרת מה שהכותב רצה? האם מילת היחס היא הזוג באנגלית? המשוב מוצג רק אחרי שתענה על כל השאלות.
+קרא את כל המייל לפני השאלות. לכל שורה חשודה, שאל שלוש שאלות. האם הפועל מתאים למילה שאחריו? האם המילה שמחברת אומרת מה שהכותב רצה? האם המילה הקטנה היא הזוג באנגלית? המשוב מוצג רק אחרי שתענה על כל השאלות.
 
 ### המקרה
 
@@ -1092,7 +1380,7 @@ Under the agreement, the contractor is responsible for obtaining all building pe
 
 #### שאלה 1
 
-**מיומנות** · make מול do
+**מיומנות** · make או do
 
 באיזו מהשורות 2, 3 ו־7 יש טעות?
 
@@ -1102,7 +1390,7 @@ Under the agreement, the contractor is responsible for obtaining all building pe
 
 #### שאלה 2
 
-**מיומנות** · מילות ניגוד
+**מיומנות** · ניגוד: איזו מילה מתאימה
 
 באיזו מהשורות 4, 5 ו־11 יש טעות?
 
@@ -1112,7 +1400,7 @@ Under the agreement, the contractor is responsible for obtaining all building pe
 
 #### שאלה 3
 
-**מיומנות** · take ו־have
+**מיומנות** · take או have
 
 באיזו מהשורות 1, 3 ו־10 יש טעות?
 
@@ -1122,9 +1410,9 @@ Under the agreement, the contractor is responsible for obtaining all building pe
 
 #### שאלה 4
 
-**מיומנות** · מילת היחס של המילה
+**מיומנות** · המילה הקטנה שאחרי המילה
 
-לכל שורה, כתוב את מילת היחס שצריכה לבוא במקום החסר. אם השורה תקינה, כתוב את המילה שכבר מופיעה בה.
+לכל שורה, כתוב את המילה הקטנה שצריכה לבוא במקום החסר. אם השורה תקינה, כתוב את המילה שכבר מופיעה בה.
 
 | שורה | השלמה |
 | --- | --- |
@@ -1135,9 +1423,11 @@ Under the agreement, the contractor is responsible for obtaining all building pe
 
 #### שאלה 5
 
-**מיומנות** · shall מול should
+**מיומנות** · shall או should
 
-מה נכון לגבי שורה 8, ״In our view, the tenant shall exercise the renewal option״?
+מה נכון לגבי שורה 8?
+
+In our view, the tenant shall exercise the renewal option.
 
 - א׳. השורה תקינה: shall רשמי יותר מ־should, ולכן מתאים למכתב ללקוח.
 - ב׳. צריך should: זו המלצה, ו־shall מטיל חובה כמו בסעיף חוזה.
@@ -1150,21 +1440,21 @@ Under the agreement, the contractor is responsible for obtaining all building pe
 
 **תשובה נכונה — ב׳**
 
-- **א׳.** שורה 3 תקינה. אחרי מילת היחס for בא ing: responsible for repairing.
-- **ב׳.** נכון. research היא פעילות, ולכן do, או בניסוח רשמי conduct או carry out: ״we did some research״.
-- **ג׳.** שורה 7 תקינה. enter into הוא הצירוף הקבוע של הסכם.
+- **א׳.** שורה 3 תקינה. אחרי for בא ing.
+- **ב׳.** נכון. מחקר הוא עבודה, ולכן did ולא made. במכתב רשמי אפשר גם conducted.
+- **ג׳.** שורה 7 תקינה. בהסכם ״מתקשרים״ עם enter into.
 
-מתחילים משם העצם: research מקבל do.
+מתחילים מהמילה שאחרי הפועל: research בא עם do.
 
 #### שאלה 2
 
 **תשובה נכונה — א׳**
 
-- **א׳.** נכון. שורה 4 לא דוחה את שורה 3, אלא מוסיפה צד: המשכיר מתקן את הגג, והשוכר את הפנים. לכן However, On the other hand או By contrast.
-- **ב׳.** שורה 11 תקינה. look forward to מסתיים במילת יחס, ולכן receiving.
-- **ג׳.** שורה 5 תקינה. אחרי Despite בא שם עצם (the landlord's delays), ו־meet a deadline הוא הצירוף הנכון.
+- **א׳.** נכון. שורה 4 לא אומרת ששורה 3 לא נכונה. היא מוסיפה צד: המשכיר מתקן את הגג, והשוכר את מה שבפנים. לכן However או On the other hand.
+- **ב׳.** שורה 11 תקינה. אחרי look forward to בא ing.
+- **ג׳.** שורה 5 תקינה. אחרי Despite בא דבר, ובמועד ״עומדים״ עם meet.
 
-גם Nevertheless לא מתאים לשורה 4, אף שבשיעור 14 הוא התקבל במשפט אחר. Nevertheless פירושו ״למרות זאת״: הוא מתאים כשהמשפט השני סותר ציפייה שהראשון יצר. כאן שורה 3 לא יוצרת ציפייה ששורה 4 סותרת. היא רק מחלקת את התיקונים בין שני הצדדים.
+On the contrary מתאים רק כשאומרים ״להפך״. כאן שני הצדדים נכונים.
 
 #### שאלה 3
 
@@ -1172,7 +1462,7 @@ Under the agreement, the contractor is responsible for obtaining all building pe
 
 - **א׳.** שורה 1 תקינה.
 - **ב׳.** שורה 3 תקינה, כמו בשאלה 1.
-- **ג׳.** נכון. שיחה ״יש״: ״We will have a call with the landlord's lawyer״. do a call הוא תרגום של ״לעשות שיחה״.
+- **ג׳.** נכון. שיחה באה עם have, ולא עם do. do הוא תרגום של ״לעשות שיחה״.
 
 #### שאלה 4
 
@@ -1182,27 +1472,27 @@ Under the agreement, the contractor is responsible for obtaining all building pe
 
 שורה 7: enter into, והשורה תקינה.
 
-שורה 9: important to לבדו תקין, אבל החלק הראשון פותח ב־for, ולכן גם החלק אחרי but also צריך for. זו בדיוק הטעות מהחיבור.
+שורה 9: important עם to לבד הוא תקין. אבל החצי הראשון נפתח ב־for, ולכן גם החצי שאחרי but also נפתח ב־for. זו בדיוק הטעות מהחיבור.
 
 #### שאלה 5
 
 **תשובה נכונה — ב׳**
 
 - **א׳.** shall לא ״רשמי יותר״. הוא מטיל חובה, ובמכתב ללקוח הוא נשמע כמו הוראה.
-- **ב׳.** נכון. ״In our view״ פותח המלצה, ולכן should.
-- **ג׳.** will היה הופך את ההמלצה לתחזית. וגם בבריטית shall כעתיד בא רק עם I ו־we.
+- **ב׳.** נכון. In our view פותח המלצה, ולכן should.
+- **ג׳.** will היה הופך את ההמלצה לתחזית. וגם בבריטית, shall בא לעתיד רק עם I ו־we.
 
-לפני כל shall שואלים: האם זה סעיף שמטיל חובה, או דעה?
+לפני כל shall שואלים: זה סעיף שמטיל חובה, או דעה?
 
 </details>
 
 ### משימת יישום
 
-זו משימת הסיום של היחידה. לפניך פסקה ממייל פנימי, לא רשמי וגם עם טעויות. שכתב אותה לפסקה רשמית שאפשר לשלוח ללקוח, בארבעה עד שישה משפטים. תקן את הצירופים ואת מילות היחס, והשתמש במילה מקשרת רק כשיש קשר אמיתי בין המשפטים.
+זו משימת הסיום של היחידה. לפניך פסקה ממייל פנימי. היא יומיומית, ויש בה גם טעויות. שכתב אותה לפסקה רשמית שאפשר לשלוח ללקוח, בארבעה עד שישה משפטים. תקן את הפעלים שבאים עם המילים ואת המילים הקטנות. השתמש במילה שמחברת רק כשיש קשר אמיתי בין המשפטים.
 
 > Hi, just wanted to let you know we got the bank's comments. On the contrary, they want a lot of changes to the loan agreement. We did a decision to discuss about them with you before we answer. But the deal is important not only for you but also to the bank, so we'll try to make the deadline.
 
-אחר כך הוסף לרשימת ההגהה האישית שהתחלת בשיעור 6 שורה לכל דפוס מהיחידה: צירופים, מילים מקשרות, shall ו־should, הקבלה ומילות יחס. נסח כל שורה כשאלה שתשאל את עצמך לפני ששולחים.
+אחר כך הוסף לרשימת ההגהה האישית שהתחלת בשיעור 6 שורה לכל דפוס מהיחידה: הפועל שבא עם המילה, מילים שמחברות רעיונות, shall או should, שני החצאים של not only, והמילה הקטנה. נסח כל שורה כשאלה שתשאל את עצמך לפני ששולחים.
 
 לבסוף פתח מייל אמיתי ששלחת באנגלית החודש. עבור עליו עם כל הרשימה, כולל השורות מיחידה 1, וספור כמה ממצאים היו לכל שורה. השורות עם הכי הרבה ממצאים הן אלה שכדאי לבדוק ראשונות.
 
@@ -1213,18 +1503,18 @@ We have received the bank's comments on the loan agreement, in which it requests
 
 **שורות לדוגמה לרשימת ההגהה**
 
-- פועל כללי (make, do, take, have) לפני שם עצם: זה הצירוף באנגלית, או תרגום מעברית?
-- מילה מקשרת: היא מוסיפה צד (However, On the other hand) או דוחה (On the contrary)? אחרי Despite שם עצם, ואחרי Although משפט.
+- make, do, take או have לפני מילה: כך אומרים באנגלית, או שתרגמתי?
+- מילה שמחברת: היא מוסיפה צד (However), או אומרת ״להפך״ (On the contrary)? אחרי Despite בא דבר, ואחרי Although משפט שלם.
 - shall: זה סעיף שמטיל חובה? אם זו דעה או המלצה, should.
-- not only… but also, both… and: שני החלקים באותו מבנה?
-- מילת יחס אחרי פועל, תואר או שם עצם: זה הזוג (comply with, responsible for)? ואחריה פועל בצורת ing.
+- not only או both: שני החצאים נפתחים באותה צורה?
+- מילה קטנה אחרי מילה: זה הזוג באנגלית? ואם בא אחריה פועל, הוא עם ing?
 
 **בדיקה עצמית**
 
-- On the contrary נמחק, כי אין כאן דחייה של משהו שנאמר. מילה מקשרת נשארת רק כשיש ניגוד אמיתי.
-- did a decision הפך ל־decided או made a decision, ו־make the deadline ל־meet the deadline.
-- discuss בלי about, ו־for בשני החלקים של not only… but also.
-- אין קיצורים, got, a lot of, Hi או just wanted.
+- On the contrary נמחק, כי אין כאן ״להפך״. מילה שמחברת נשארת רק כשיש ניגוד אמיתי.
+- decision בא עם make, או פשוט decided. deadline בא עם meet.
+- discuss בא בלי about, ו־for מופיע בשני החצאים של not only.
+- אין קיצורים כמו we'll, ואין got, a lot of, Hi או just wanted.
 - הרשימה האישית כוללת עכשיו את שורות יחידה 1 ואת שורות היחידה הזאת, בניסוח שלך.
 - עברת על מייל אמיתי עם כל הרשימה, וספרת את הממצאים לכל שורה.
 
@@ -1234,6 +1524,6 @@ We have received the bank's comments on the loan agreement, in which it requests
 
 כתוב מהזיכרון את השורות שהוספת לרשימת ההגהה ביחידה הזאת.
 
-- צירופים, מילים מקשרות ומילות יחס לא נפתרים בכלל אחד. בודקים כל זוג מילים מול הרגל התרגום מעברית.
-- שורה שנראית חשודה היא לא בהכרח שגויה: responsible for repairing, entered into the lease, Despite the landlord's delays.
-- הפועל נקבע לפי שם העצם, המילה המקשרת לפי המשמעות והמבנה, ומילת היחס לפי המילה שלפניה.
+- כאן אין כלל אחד שפותר הכול. בודקים כל זוג מילים מול ההרגל לתרגם מעברית.
+- שורה שנראית חשודה לא תמיד שגויה. למשל שורה 3, שבה אחרי for בא ing, ושורה 5, שבה אחרי Despite בא דבר.
+- הפועל נבחר לפי המילה שאחריו. המילה שמחברת נבחרת לפי מה שרוצים לומר. המילה הקטנה נבחרת לפי המילה שלפניה.
