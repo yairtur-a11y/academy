@@ -879,7 +879,7 @@ We will send the draft as soon as the client ___ its comments.
 
 בכל שורה התוצאה מכריעה: would, would have או will.
 
-בשורה 1 זה הביטוי הקבוע ״במקומך״. בכתיבה כותבים were, ו-was נשמע בדיבור.
+בשורה 1 זה הביטוי הקבוע ״במקומך״. בכתיבה רשמית were, ו-was מקובל בכתיבה פחות רשמית.
 
 בשורה 2 התוצאה היא would have, כלומר משהו שלא קרה בעבר, ולכן had disclosed.
 
@@ -1431,7 +1431,7 @@ The client would rather we ___ the settlement offer to the press.
 | --- | --- |
 | We lost the case. I wish we ___ more evidence. (submit) | [had submitted] |
 | I wish I ___ the answer, but I don't. (know) | [knew] |
-| It's Friday afternoon. I hope you ___ a good weekend. (have) | [have / will have] |
+| It's Friday afternoon. I hope you ___ a good weekend. (have) | [have / will have / are going to have] |
 
 <details>
 <summary>פתח משוב</summary>

@@ -4,7 +4,7 @@
 
 ## שיעור 1 - אחרי to: הפועל כמו שהוא, או ing
 
-**משך משוער** · 19 דקות
+**משך משוער** · 20 דקות
 
 **רמת קושי** · בסיסי
 
@@ -101,9 +101,26 @@
 
 הערה על שכיחות: התפקיד הראשון נפוץ הרבה יותר. אבל השכיחות לא קובעת את הצורה. התפקיד קובע.
 
+**נסה עכשיו.** השלם את sign בשני המשפטים, ורק אז פתח את התשובה:
+
+> We decided to ___ the agreement.
+
+> We look forward to ___ the agreement.
+
+<details>
+<summary>הצג תשובה</summary>
+
+> We decided to sign the agreement. ✓
+
+> We look forward to signing the agreement. ✓
+
+אחרי decide, ה-to היא חלק מהפועל, ולכן הפועל כמו שהוא. אחרי look forward, ה-to היא מילת יחס, ולכן ing.
+
+</details>
+
 ### הבדיקה: שים דבר במקום הפועל, ומתי היא לא מכריעה
 
-כשאתה לא בטוח איזו to זו, שים במקום הפועל דבר רגיל, למשל the meeting.
+כשאתה לא בטוח איזו to זו, שים במקום הפועל דבר שמתאים למשמעות של המשפט, למשל the meeting.
 
 אם המשפט נשבר, to היא חלק מהפועל, והפועל בא כמו שהוא:
 
@@ -117,7 +134,17 @@
 
 > I look forward to seeing you. ✓
 
-**איפה הבדיקה לא מכריעה.** כשהמשפט נשבר, התשובה בטוחה: הפועל כמו שהוא. כשהמשפט תקין, זה רק סימן. יש מילים שאחריהן באות שתי האפשרויות: דבר, ואחריו גם פועל כמו שהוא. שלוש החשובות הן agree, right ו-obligation:
+**איפה הבדיקה לא מכריעה.** הבדיקה היא כלי עזר, והצירוף עצמו הוא שקובע. היא עובדת רק כשהמשפט נשבר בגלל המבנה, ולא כי הדבר שבחרת לא מתאים למשמעות. למשל, זה נשמע מוזר:
+
+> the key to the meeting
+
+אבל עם דבר שמתאים למשמעות, הצירוף תקין, ולכן גם ing:
+
+> The key to success is preparation. ✓
+
+> The key to winning is preparation. ✓
+
+וגם כשהמשפט תקין, זה רק סימן. יש מילים שאחריהן באות שתי האפשרויות: דבר, ואחריו גם פועל כמו שהוא. שלוש החשובות הן agree, right ו-obligation:
 
 > She agreed to the fee. ✓
 
@@ -707,7 +734,7 @@ suggest לא תמיד פירושו ״מציע״. לפעמים פירושו ״מ�
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| She suggested ___ the meeting. (postpone) | [postponing] |
+| She suggested ___ the meeting. (postpone) | [postponing / that we postpone / we postpone / that they postpone / they postpone / that we should postpone] |
 | I recommend ___ a lawyer before signing. (consult) | [consulting] |
 | He suggested that we ___ earlier. (leave) | [leave / should leave] |
 | They recommended that the tenant ___ the lease. (renew) | [renew / should renew] |
@@ -765,7 +792,7 @@ suggest לא תמיד פירושו ״מציע״. לפעמים פירושו ״מ�
 
 - **א׳.** נכון. ההמלצה מתארת מה צריך לקרות, ולכן הפועל כמו שהוא.
 - **ב׳.** במשפט רגיל זה היה נכון. אבל בהמלצה עם that לא מוסיפים s.
-- **ג׳.** accepts נשמע לפעמים בדיבור בבריטניה. בכתיבה רשמית כותבים את הפועל כמו שהוא, או should לפניו.
+- **ג׳.** accepts מקובל לפעמים באנגלית בריטית. בכתיבה משפטית עדיף לכתוב את הפועל כמו שהוא, או should לפניו.
 
 העיקרון: בהמלצה או בדרישה עם that, הפועל בא כמו שהוא, בלי s.
 
@@ -781,7 +808,7 @@ suggest לא תמיד פירושו ״מציע״. לפעמים פירושו ״מ�
 | --- | --- |
 | I advised him ___ the agreement. (sign) | [to sign] |
 | She asked us ___ until Monday. (wait) | [to wait] |
-| We suggest ___ the deadline by a week. (extend) | [extending / that we extend / we extend / that you extend / you extend] |
+| We suggest ___ the deadline by a week. (extend) | [extending / that we extend / we extend / that you extend / you extend / that we should extend / that you should extend] |
 | The bank requires that the borrower ___ a guarantee. (provide) | [provide / should provide] |
 
 <details>
@@ -805,7 +832,7 @@ suggest לא תמיד פירושו ״מציע״. לפעמים פירושו ״מ�
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| The client suggested ___ the closing. (delay) | [delaying] |
+| The client suggested ___ the closing. (delay) | [delaying / that we delay / we delay / that they delay / they delay / that we should delay] |
 | We suggest that the buyer ___ a lawyer. (hire) | [hire / should hire] |
 | We recommend that the seller ___ the defect before closing. (repair) | [repair / should repair] |
 
@@ -985,11 +1012,13 @@ We suggest the client to accept the offer.
 
 ״כשהגענו, הסרט כבר התחיל.״
 
-המילה ״כבר״ וההקשר מספיקים, ומבינים שהסרט התחיל קודם. לכן דובר עברית כותב באנגלית already, ומרגיש שהמשפט שלם. אבל באנגלית already לא מחליף את had. צריך לסמן את הסדר בפועל עצמו:
+המילה ״כבר״ וההקשר מספיקים, ומבינים שהסרט התחיל קודם. לכן דובר עברית כותב באנגלית already, ומרגיש שהמשפט שלם. אבל בכתיבה מקצועית באנגלית, את הסדר מסמנים בפועל עצמו, בעזרת had:
 
 > When we arrived, the film already started. ✗
 
 > When we arrived, the film had already started. ✓
+
+הערה: באנגלית אמריקאית, בעיקר בדיבור, כותבים לפעמים already עם עבר רגיל, כשההקשר כבר מבהיר מה קרה קודם. בכתב טענות, בחוזה או בחוות דעת כותבים had, כי הוא מציג את הפעולה כגמורה ברגע ההוא בעבר, ולא משאיר את הסדר לניחוש.
 
 ### איך יודעים אם צריך had
 
@@ -1046,7 +1075,7 @@ We suggest the client to accept the offer.
 
 - had ואחריו הצורה השלישית: had signed, had left.
 - had מסמן מה קרה קודם, כשמספרים על שני אירועים בעבר.
-- already לבד לא מחליף את had.
+- בכתיבה מקצועית, already לבד לא מחליף את had.
 - כשמספרים לפי הסדר, או כש-before ו-after כבר מראים את הסדר, אין צורך ב-had.
 
 ### דוגמה מודרכת
@@ -1142,7 +1171,7 @@ When the police arrived, the thief had escaped.
 
 - א׳. I opened the email, read it and called the client.
 - ב׳. By the time we signed, the price had gone up.
-- ג׳. She found out that her partner had lied to her.
+- ג׳. When we arrived at the hearing, the judge had left.
 
 <details>
 <summary>פתח משוב</summary>
@@ -1151,7 +1180,7 @@ When the police arrived, the thief had escaped.
 
 - **א׳.** נכון. האירועים מסופרים בסדר שבו קרו, ולכן אין צורך ב-had.
 - **ב׳.** כאן had מסמן שהמחיר עלה לפני החתימה. בלעדיו הסדר לא ברור.
-- **ג׳.** השקר קרה לפני שהיא גילתה. אחרי found out, had הוא הצורה הרגילה.
+- **ג׳.** בלי had, הקורא יבין שהשופט יצא כשהגענו. had מבהיר שהוא כבר לא היה שם.
 
 העיקרון: had נחוץ כשיש שני אירועים בעבר, והסדר ביניהם לא ברור בלעדיו.
 
@@ -1620,14 +1649,14 @@ The report will finish by Friday.
 | משפט | הצורה הנכונה |
 | --- | --- |
 | By the end of March, we ___ the due diligence. (complete) | [will have completed / will complete] |
-| We ___ the draft to the bank tomorrow. (send) | [will send] |
+| We ___ the draft to the bank tomorrow. (send) | [will send / are sending / will be sending / are going to send] |
 
 <details>
 <summary>פתח משוב</summary>
 
 בשורה הראשונה יש מועד בעתיד, ומה שיהיה גמור עד אליו: will have. גם will רגיל נכון כאן.
 
-בשורה השנייה זו פעולה פשוטה בעתיד: will send.
+בשורה השנייה זו פעולה פשוטה בעתיד: will send. גם are sending ו-are going to send נכונים, כמו בתרגול.
 
 </details>
 
@@ -1889,7 +1918,7 @@ The company is thought ___ millions last year.
 
 **תשובה נכונה - ב׳**
 
-- **א׳.** to lose מתאר משהו כללי או קבוע, ולא מעשה אחד בעבר. ההפסד קרה בשנה שעברה.
+- **א׳.** to lose מתאר משהו שקורה עכשיו, או בדרך כלל, ולא מעשה אחד בעבר. ההפסד קרה בשנה שעברה.
 - **ב׳.** נכון. ההפסד קרה לפני האמירה, ולכן to have.
 - **ג׳.** אחרי is thought בא to, ולא ing.
 
@@ -1938,7 +1967,7 @@ The company is thought ___ millions last year.
 
 **תשובה נכונה - ב׳**
 
-- **א׳.** to breach מתאר משהו כללי או קבוע, ולא מעשה אחד בעבר. ההפרה הנטענת הייתה בשנה שעברה.
+- **א׳.** to breach מתאר משהו שקורה עכשיו, או בדרך כלל, ולא מעשה אחד בעבר. ההפרה הנטענת הייתה בשנה שעברה.
 - **ב׳.** נכון. הטענה עכשיו, וההפרה קודם. לכן to have.
 - **ג׳.** אחרי is alleged בא to.
 
@@ -2169,11 +2198,11 @@ The supplier is alleged to have delivered defective goods in March. It is said t
 
 **מיומנות** · suggest: מה בא אחריו
 
-תקן את הפועל בשורות 4, 6, 7 ו-8. השלם את החסר.
+תקן את הפועל בשורות 4, 6, 7 ו-8. השלם את החסר. בשורה 6, המשפט צריך להבהיר שההעברה כבר הייתה גמורה לפני הבדיקה ברשם.
 
 | שורה | הצורה הנכונה |
 | --- | --- |
-| 4. We suggest ___ the notice by Monday. (send) | [sending / that you send / you send] |
+| 4. We suggest ___ the notice by Monday. (send) | [sending / that you send / you send / that you should send] |
 | 6. When we checked the register, the seller ___ the shares. (already / transfer) | [had already transferred / had transferred already] |
 | 7. By the closing date, the mortgage ___. (discharge) | [will have been discharged / will be discharged] |
 | 8. The seller's CEO is believed ___ the country last month. (leave) | [to have left] |
@@ -2225,7 +2254,7 @@ The supplier is alleged to have delivered defective goods in March. It is said t
 
 שורה 4: לא כתוב מי ישלח, ולכן ing. אפשר גם that you send, או you send בלי that. במייל ללקוח זה טוב עוד יותר, כי ברור מי צריך לשלוח.
 
-שורה 6: העברת המניות הייתה גמורה לפני הבדיקה ברשם, ולכן had.
+שורה 6: had מציג את העברת המניות כפעולה שכבר הייתה גמורה ברגע שבו בדקנו ברשם.
 
 שורה 7: המשכנתה לא מסלקת את עצמה, ולכן been. גם will be discharged נכון.
 
