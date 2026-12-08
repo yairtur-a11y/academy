@@ -41,7 +41,7 @@ I'm looking forward to seeing you.
 
 > I look forward to the meeting.
 
-אחרי ה־to השנייה חייב לבוא דבר, ולא פעולה. ומה אם רוצים לכתוב שם פעולה, כמו ״לראות״? הופכים אותה לדבר.
+אחרי ה־to השנייה חייב לבוא דבר, ולא פעולה. ומה אם רוצים לומר משהו כמו ״לראות״? הופכים את הפעולה לדבר.
 
 בעברית עושים את זה כל הזמן: ״לחתום״ הופך ל״החתימה״, ו״לשלם״ הופך ל״התשלום״. באנגלית עושים את זה בעזרת ing:
 
@@ -73,7 +73,7 @@ I'm looking forward to seeing you.
 
 ### הביטויים ששווה לזכור
 
-ברוב המקרים, אחרי to בא הפועל כמו שהוא. ה־to של הדבר מופיעה בעיקר בכמה ביטויים קבועים, ואחרי כולם בא ing:
+ברוב המקרים, אחרי to בא הפועל כמו שהוא. ה־to של הדבר מופיעה בעיקר בכמה ביטויים קבועים. אחריהם יכול לבוא דבר, כמו the meeting. וכשבא אחריהם פועל, הוא מקבל ing:
 
 | ביטוי | משמעות | דוגמה |
 | --- | --- | --- |
@@ -197,10 +197,10 @@ agree עובר את הבדיקה, ובכל זאת אחריו בא הפועל כ�
 **תשובה נכונה — ב׳**
 
 - **א׳.** אחרי look forward to בא דבר, ולכן צריך ing.
-- **ב׳.** נכון. hearing הוא הפעולה שהפכה לדבר.
+- **ב׳.** נכון. אפשר לשים כאן דבר, כמו your reply, ולכן hearing.
 - **ג׳.** חסרה המילה to. הביטוי לא שלם בלעדיה.
 
-העיקרון: אחרי look forward to תמיד בא ing.
+העיקרון: כשאחרי look forward to בא פועל, הוא מקבל ing.
 
 </details>
 
@@ -245,7 +245,13 @@ I used to work in Haifa.
 <details>
 <summary>פתח משוב</summary>
 
-בשורות 1 ו־3 אפשר לשים דבר במקום הפועל: ״objected to the fee״, ״committed to the deadline״. לכן ing.
+בשורות 1 ו־3 אפשר לשים דבר במקום הפועל:
+
+> objected to the fee
+
+> committed to the deadline
+
+לכן ing.
 
 בשורות 2 ו־4 זה לא עובד. אחרי right ואחרי decided בא הפועל כמו שהוא.
 
@@ -267,7 +273,7 @@ I used to work in Haifa.
 **תשובה נכונה — ב׳**
 
 - **א׳.** אחרי decided בא הפועל כמו שהוא: extend.
-- **ב׳.** נכון. ״committed to the deadline״ תקין, ולכן meeting.
+- **ב׳.** נכון. אפשר לשים כאן the deadline במקום הפועל, ולכן meeting.
 - **ג׳.** אחרי need בא הפועל כמו שהוא: check.
 
 העיקרון: ing בא רק כשאפשר לשים דבר במקום הפועל.
@@ -319,7 +325,7 @@ I used to work in Haifa.
 **תשובה נכונה — ג׳**
 
 - **א׳.** אחרי obligation בא הפועל כמו שהוא, בדיוק כמו אחרי right.
-- **ב׳.** ״committed to the payment״ תקין, ולכן צריך paying.
+- **ב׳.** אחרי committed to אפשר לשים דבר, כמו the payment. לכן צריך paying.
 - **ג׳.** נכון. אחרי obligation בא הפועל כמו שהוא.
 
 העיקרון: אחרי committed to בא ing. אחרי obligation ו־right בא הפועל כמו שהוא.
@@ -366,11 +372,11 @@ When it comes to ___ contracts, she is very careful.
 
 **תשובה נכונה — ג׳**
 
-- **א׳.** ״When it comes to the contracts״ תקין, ולכן צריך ing.
+- **א׳.** אפשר לשים כאן דבר, כמו the contracts. לכן צריך ing.
 - **ב׳.** to כבר כתובה במשפט. לא כותבים אותה פעמיים.
 - **ג׳.** נכון. אחרי when it comes to בא ing.
 
-העיקרון: when it comes to הוא אחד הביטויים שאחריהם תמיד ing.
+העיקרון: כשאחרי when it comes to בא פועל, הוא מקבל ing.
 
 </details>
 
@@ -400,8 +406,8 @@ In addition to reviewing the draft, we have prepared a short summary of the main
 
 - יש שני סוגים של to: לפני פעולה, ואז הפועל כמו שהוא, ולפני דבר, ואז ing.
 - ing הופך פעולה לדבר, כמו ש״לחתום״ הופך ל״החתימה״.
-- הבדיקה: שים the meeting במקום הפועל. אם זה תקין, ing.
-- ברוב המקרים בא הפועל כמו שהוא. ing בא בעיקר אחרי הביטויים שבטבלה.
+- הבדיקה: שים the meeting במקום הפועל. אם זה תקין, ing. הבדיקה עוזרת ברוב המקרים, אבל לא תמיד. כשיש ספק, הביטוי עצמו קובע, כמו agree.
+- ברוב המקרים בא הפועל כמו שהוא. ing בא בעיקר כשפועל בא אחרי הביטויים שבטבלה.
 - used to לבד פירושו ״פעם״. am used to פירושו ״רגיל ל־״, ואחריו ing.
 
 ## שיעור 2 — suggest ו־recommend
@@ -1886,7 +1892,9 @@ It seems that he forgot the meeting.
 
 הרווחיות היא עכשיו, ולכן to be.
 
-הכספים הועברו קודם, ומישהו אחר העביר אותם. לכן to have been transferred.
+הכספים הועברו קודם, ומישהו אחר העביר אותם. לכן:
+
+> to have been transferred
 
 </details>
 
