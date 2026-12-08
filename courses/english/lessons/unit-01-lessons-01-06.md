@@ -4,11 +4,11 @@
 
 ## שיעור 1 — to ואחריה ing
 
-**משך משוער** · 17 דקות
+**משך משוער** · 16 דקות
 
 **רמת קושי** · בסיסי
 
-**מטרת השיעור** · לזהות מתי to היא מילת יחס, ולכתוב אחריה פועל בצורת ing.
+**מטרת השיעור** · לדעת מתי אחרי to בא הפועל כמו שהוא, ומתי הפועל עם ing, ולבדוק את זה בעצמך במייל.
 
 ### פתיחה
 
@@ -23,77 +23,141 @@ I'm looking forward to see you.
 
 I'm looking forward to seeing you.
 
-זו אחת הטעויות הנפוצות ביותר באנגלית, גם אצל מי שכותב היטב, והיא מופיעה בדיוק במקום הכי גלוי: המשפט האחרון של מייל.
+זו אחת הטעויות הנפוצות ביותר באנגלית, גם אצל מי שכותב היטב. והיא מופיעה בדיוק במקום הכי גלוי: המשפט האחרון של מייל.
 
 </details>
 
-בשיעור הזה נבין למה זה ככה, ונלמד בדיקה פשוטה שמונעת את הטעות.
+בשיעור הזה נבין למה כותבים כאן ing, ונלמד בדיקה פשוטה שמונעת את הטעות.
 
-### שני תפקידים למילה to
+### שני סוגים של to
 
-למילה to יש באנגלית שני תפקידים שונים לגמרי, והם נראים אותו דבר:
+את ה־to הראשונה אתה מכיר. היא באה לפני פעולה, כמו ״ל־״ בעברית במילים ״לראות״ או ״לחתום״:
 
-- **חלק משם הפועל.** ״to see״ הוא ״לראות״, ו־״to sign״ הוא ״לחתום״. כאן אחרי to בא פועל בצורת הבסיס.
-- **מילת יחס,** כמו ״אל״ או ״ל־״ בעברית: ״I went to the office״, ״a reply to your letter״. אחרי מילת יחס חייב לבוא שם עצם. כשרוצים לשים שם פועל, הופכים אותו לשם עצם בעזרת ing. הצורה הזאת נקראת gerund.
+> I want to see you.
 
-| to | מה בא אחריה | דוגמה |
-| --- | --- | --- |
-| חלק משם הפועל | פועל בסיסי | I want to meet you. |
-| מילת יחס | שם עצם או ing | I look forward to meeting you. |
+אבל יש גם to אחרת. היא באה לפני דבר, כמו ״ל־״ במילים ״למשרד״ או ״לפגישה״:
 
-הבעיה היא שאין דרך לדעת מהמראה באיזה to מדובר. צריך בדיקה.
+> I went to the office.
 
-### הבדיקה: להחליף בשם עצם
+> I look forward to the meeting.
 
-נסה לשים שם עצם רגיל במקום הפועל. אם המשפט נשאר תקין, to היא מילת יחס, ובא אחריה ing.
+אחרי ה־to השנייה חייב לבוא דבר, ולא פעולה. ומה אם רוצים לכתוב שם פעולה, כמו ״לראות״? הופכים אותה לדבר.
 
-- ״I look forward to the meeting״ תקין. לכן: ״I look forward to meeting you״.
-- ״I want to the meeting״ לא תקין. לכן: ״I want to meet you״.
-- ״She objected to the fee״ תקין. לכן: ״She objected to paying the fee״.
-- ״She agreed to the fee״ גם תקין, אבל כאן to היא חלק מ־״agree to do״, ולכן ״She agreed to pay״.
+בעברית עושים את זה כל הזמן: ״לחתום״ הופך ל״החתימה״, ו״לשלם״ הופך ל״התשלום״. באנגלית עושים את זה בעזרת ing:
 
-המקרה האחרון מראה שהבדיקה לא מושלמת: יש פעלים, כמו agree, שמקבלים גם מילת יחס וגם שם פועל. כשהבדיקה לא מכריעה, הביטוי עצמו קובע, ולכן כדאי להכיר את הביטויים הנפוצים.
+| פעולה | דבר |
+| --- | --- |
+| see | seeing |
+| sign | signing |
+| pay | paying |
 
-### הביטויים שכדאי להכיר
+ולכן:
 
-כל אלה מסתיימים במילת היחס to, ולכן אחריהם בא ing:
+> I look forward to seeing you.
+
+### איך יודעים איזו to זו
+
+שים במקום הפועל דבר רגיל, למשל the meeting.
+
+אם המשפט עדיין נשמע תקין, זו ה־to של הדבר. אחריה בא ing:
+
+> I look forward to the meeting. ✓
+
+> I look forward to seeing you.
+
+אם המשפט נשבר, זו ה־to של הפעולה. אחריה בא הפועל כמו שהוא:
+
+> I want to the meeting. ✗
+
+> I want to see you.
+
+### הביטויים ששווה לזכור
+
+ברוב המקרים, אחרי to בא הפועל כמו שהוא. ה־to של הדבר מופיעה בעיקר בכמה ביטויים קבועים, ואחרי כולם בא ing:
 
 | ביטוי | משמעות | דוגמה |
 | --- | --- | --- |
 | look forward to | מצפה ל־ | We look forward to hearing from you. |
-| be used to / get used to | רגיל ל־ / מתרגל ל־ | I'm used to working late. |
+| be used to | רגיל ל־ | I'm used to working late. |
 | object to | מתנגד ל־ | The client objected to paying the fee. |
-| when it comes to | כשמדובר ב־ | When it comes to drafting, she is the best. |
 | in addition to | בנוסף ל־ | In addition to negotiating the deal, he handled the tax issues. |
 | be committed to | מחויב ל־ | We are committed to meeting the deadline. |
-| with a view to | במטרה ל־ (רשמי) | with a view to settling the dispute |
-| admit to | מודה ב־ | He admitted to signing the letter. |
+| when it comes to | כשמדובר ב־ | When it comes to drafting, she is the best. |
 
-זהירות, אחרי הרבה שמות עצם המצב הפוך. ב־the right to terminate, the decision to sell, the obligation to pay ו־an attempt to settle, ה־to היא חלק משם הפועל, ולכן בא אחריה פועל בסיסי. זה נפוץ מאוד בחוזים: ״The buyer has the right to terminate the agreement״, ולא ״to terminating״.
+### ואחרי כל השאר
 
-אבל לא אחרי כל שם עצם. יש שמות עצם שבאה אחריהם מילת היחס to, ואז ing: an objection to paying, a commitment to reducing costs, the key to winning. לכן לומדים את הצירוף השלם, ומבחן ההחלפה מכריע גם כאן: ״an objection to the fee״ תקין, ולכן to היא מילת יחס. ״the right to the termination״ לא אומר את מה שרצית, ולכן to terminate.
+אחרי רוב המילים בא הפועל כמו שהוא. למשל אחרי want, decide, agree ו־need, וגם אחרי right ו־decision:
 
-### מלכודת: used to מול be used to
+> We decided to accept the offer.
 
-שני ביטויים שנראים כמעט זהים, עם משמעות שונה ומבנה שונה:
+> The buyer has the right to terminate the agreement.
 
-| ביטוי | משמעות | מה בא אחריו | דוגמה |
-| --- | --- | --- | --- |
-| used to | פעם (הרגל בעבר, שהסתיים) | פועל בסיסי | I used to live in London. |
-| be used to | רגיל ל־ (זה כבר לא זר לי) | ing | I'm used to living in London. |
-| be used to | שימש ל־ (סביל של use) | פועל בסיסי | The funds were used to pay the debt. |
+כשאתה לא בטוח, עשה את הבדיקה: שים the meeting במקום הפועל.
 
-השורה השלישית נפוצה מאוד במסמכים משפטיים, והיא נראית בדיוק כמו השנייה. הדרך להבחין: נסה להחליף את used ב־accustomed. אם המשפט עדיין הגיוני (״I'm accustomed to living in London״), זה ״רגיל ל־״, ובא אחריו ing. אם לא (״The funds were accustomed to…״), זה ״שימש ל־״, ובא אחריו פועל בסיסי.
+<details>
+<summary>להעמקה: כשהבדיקה לא מכריעה</summary>
+
+agree עובר את הבדיקה, ובכל זאת אחריו בא הפועל כמו שהוא:
+
+> She agreed to the fee.
+
+> She agreed to pay.
+
+ויש כמה מילים שאחריהן בא ing, אף שהן לא בטבלה. למשל objection ו־key:
+
+> The client raised an objection to paying the fee.
+
+> Preparation is the key to winning.
+
+במקרים כאלה הביטוי עצמו קובע, ולכן כדאי להכיר את הנפוצים.
+
+</details>
+
+### מלכודת: used to
+
+שלושה משפטים שנראים כמעט אותו דבר, עם שלוש משמעויות:
+
+> I used to live in London.
+
+״פעם גרתי בלונדון, והיום כבר לא״. בלי am או was לפני used, בא הפועל כמו שהוא.
+
+> I'm used to living in London.
+
+״אני רגיל לגור בלונדון״. זו ה־to של הדבר, ולכן ing.
+
+> The funds were used to pay the debt.
+
+״הכסף שימש כדי לשלם את החוב״. זו ה־to של הפעולה, ולכן הפועל כמו שהוא.
+
+איך מבדילים בין השניים האחרונים? תרגם לעברית. אם יוצא ״רגיל ל־״, כותבים ing. אם יוצא ״שימש כדי״, כותבים את הפועל כמו שהוא. המשמעות השלישית נפוצה מאוד במסמכים משפטיים.
 
 ### דוגמה מודרכת
 
-> סוף של מייל ללקוח, בטיוטה: ״Thank you for your patience. In addition to review the draft, we have checked the tax issues. We look forward to receive your comments.״
+טיוטה של סוף מייל ללקוח:
 
-1. ״In addition to review״: בודקים בהחלפה. ״In addition to the review״ תקין, ולכן to היא מילת יחס. מתקנים ל־״In addition to reviewing the draft״.
-2. ״look forward to receive״: ״look forward to your comments״ תקין, ולכן מתקנים ל־״look forward to receiving your comments״.
-3. המשפט הראשון לא כולל to, ואין בו מה לתקן.
+> Thank you for your patience. In addition to review the draft, we have checked the tax issues. We look forward to receive your comments.
 
-הנוסח המתוקן: ״Thank you for your patience. In addition to reviewing the draft, we have checked the tax issues. We look forward to receiving your comments.״
+יש כאן שתי טעויות. בודקים כל to שאחריה פועל.
+
+**הראשונה.** שמים דבר במקום הפועל:
+
+> In addition to the review ✓
+
+זה תקין, ולכן ing:
+
+> In addition to reviewing the draft
+
+**השנייה.** שוב שמים דבר במקום הפועל:
+
+> We look forward to your comments. ✓
+
+זה תקין, ולכן ing:
+
+> We look forward to receiving your comments.
+
+הנוסח המתוקן:
+
+> Thank you for your patience. In addition to reviewing the draft, we have checked the tax issues. We look forward to receiving your comments.
 
 #### נסה בעצמך — איזו שורה שגויה?
 
@@ -112,14 +176,14 @@ I'm looking forward to seeing you.
 
 תשובה: א׳
 
-הסבר: ״look forward to the agreement״ תקין, ולכן to היא מילת יחס ובא אחריה ing. בתיקון ב׳ נמחקה מילת היחס, והביטוי look forward תמיד בא עם to. בתיקון ג׳ השתנה רק הזמן, והטעות נשארה. השורה השנייה תקינה: ״is used to working״ פירושו ״רגיל לעבוד״.
+הסבר: אם שמים כאן the agreement במקום הפועל, המשפט תקין. לכן ing. בתיקון ב׳ נמחקה המילה to, והביטוי לא שלם בלעדיה. בתיקון ג׳ השתנה רק הזמן, והטעות נשארה. השורה השנייה תקינה: היא אומרת שהלקוח רגיל לעבוד בלחץ זמנים.
 ```
 
 ### תרגול
 
 #### שאלה 1
 
-**מיומנות** · to: מילת יחס או שם פועל
+**מיומנות** · to: לפני פעולה או לפני דבר
 
 איזה משפט כתוב נכון?
 
@@ -132,9 +196,9 @@ I'm looking forward to seeing you.
 
 **תשובה נכונה — ב׳**
 
-- **א׳.** to בביטוי look forward to היא מילת יחס, ולכן לא בא אחריה פועל בסיסי.
-- **ב׳.** נכון. אחרי מילת היחס to בא פועל בצורת ing.
-- **ג׳.** הביטוי הוא look forward to. בלי to הוא לא שלם.
+- **א׳.** אחרי look forward to בא דבר, ולכן צריך ing.
+- **ב׳.** נכון. hearing הוא הפעולה שהפכה לדבר.
+- **ג׳.** חסרה המילה to. הביטוי לא שלם בלעדיה.
 
 העיקרון: אחרי look forward to תמיד בא ing.
 
@@ -144,7 +208,9 @@ I'm looking forward to seeing you.
 
 **מיומנות** · used to מול be used to
 
-מה המשמעות של ״I used to work in Haifa״?
+מה המשמעות של המשפט הזה?
+
+I used to work in Haifa.
 
 - א׳. אני רגיל לעבוד בחיפה.
 - ב׳. אני עובד בחיפה בדרך כלל.
@@ -155,17 +221,17 @@ I'm looking forward to seeing you.
 
 **תשובה נכונה — ג׳**
 
-- **א׳.** זו המשמעות של ״I'm used to working in Haifa״, עם be ועם ing.
-- **ב׳.** הרגל בהווה מבטאים בזמן הווה: ״I usually work in Haifa״.
-- **ג׳.** נכון. used to בלי be מתאר הרגל בעבר שהסתיים, ובא אחריו פועל בסיסי.
+- **א׳.** את ״אני רגיל לעבוד״ כותבים עם am לפני used, ועם working.
+- **ב׳.** הרגל של היום כותבים בהווה, עם usually.
+- **ג׳.** נכון. used to בלי am או was פירושו ״פעם״, ואחריו בא הפועל כמו שהוא.
 
-העיקרון: used to + פועל בסיסי = פעם. be used to + ing = רגיל ל־.
+העיקרון: used to לבד פירושו ״פעם״. am used to פירושו ״רגיל ל־״, ואחריו ing.
 
 </details>
 
 #### שאלה 3
 
-**מיומנות** · to: מילת יחס או שם פועל
+**מיומנות** · to: לפני פעולה או לפני דבר
 
 השלם כל משפט בצורה הנכונה של הפועל שבסוגריים.
 
@@ -179,38 +245,40 @@ I'm looking forward to seeing you.
 <details>
 <summary>פתח משוב</summary>
 
-״objected to the fee״ ו־״committed to the deadline״ תקינים, ולכן שם to היא מילת יחס, ובא אחריה ing. ״the right to terminate״ ו־״decided to reject״ הם שם פועל: אחרי שם העצם right ואחרי הפועל decide בא פועל בסיסי.
+בשורות 1 ו־3 אפשר לשים דבר במקום הפועל: ״objected to the fee״, ״committed to the deadline״. לכן ing.
+
+בשורות 2 ו־4 זה לא עובד. אחרי right ואחרי decided בא הפועל כמו שהוא.
 
 </details>
 
 #### שאלה 4
 
-**מיומנות** · ביטויים עם to: agree מול admit
+**מיומנות** · to: לפני פעולה או לפני דבר
 
-באיזה משפט to היא **חלק משם הפועל**, ולכן הפועל שאחריה נשאר בצורת הבסיס?
+באיזה משפט צריך להוסיף ing לפועל שבסוגריים?
 
-- א׳. She agreed to sign the contract.
-- ב׳. She admitted to signing the contract.
-- ג׳. She is committed to signing the contract.
+- א׳. We decided to ___ the deadline. (extend)
+- ב׳. We are committed to ___ the deadline. (meet)
+- ג׳. We need to ___ the deadline. (check)
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה — א׳**
+**תשובה נכונה — ב׳**
 
-- **א׳.** נכון. agree to do הוא מבנה של פועל ושם פועל: ״הסכימה לחתום״. לכן sign, בלי ing.
-- **ב׳.** admit to היא מילת יחס: ״admitted to the mistake״ תקין. לכן signing.
-- **ג׳.** committed to היא מילת יחס: ״committed to the project״ תקין. לכן signing.
+- **א׳.** אחרי decided בא הפועל כמו שהוא: extend.
+- **ב׳.** נכון. ״committed to the deadline״ תקין, ולכן meeting.
+- **ג׳.** אחרי need בא הפועל כמו שהוא: check.
 
-העיקרון: כשבדיקת ההחלפה לא מכריעה, הביטוי קובע. agree to ו־want to מקבלים פועל בסיסי, ו־admit to ו־committed to מקבלים ing.
+העיקרון: ing בא רק כשאפשר לשים דבר במקום הפועל.
 
 </details>
 
 #### שאלה 5
 
-**מיומנות** · to: מילת יחס או שם פועל
+**מיומנות** · to: לפני פעולה או לפני דבר
 
-כאן הצורה משתנה ממשפט למשפט: לפעמים פועל בסיסי ולפעמים ing. השלם.
+הצורה משתנה ממשפט למשפט. השלם.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
@@ -223,7 +291,13 @@ I'm looking forward to seeing you.
 <details>
 <summary>פתח משוב</summary>
 
-״want to״ ו־״used to״ (פעם) מקבלים פועל בסיסי. ״look forward to״ ו־״in addition to״ מסתיימים במילת יחס, ולכן מקבלים ing. בדיקת ההחלפה מבדילה ביניהם: ״I want to the meeting״ לא תקין, אבל ״I look forward to the meeting״ תקין. בשורה האחרונה ״were used to״ פירושו ״שימשו ל־״ (אי אפשר לומר ״were accustomed to״), ולכן פועל בסיסי.
+שורה 1: אחרי want בא הפועל כמו שהוא.
+
+שורות 2 ו־4: אפשר לשים דבר במקום הפועל, ולכן ing.
+
+שורה 3: used to בלי am או was פירושו ״פעם״, ולכן הפועל כמו שהוא.
+
+שורה 5: הכסף ״שימש כדי״ להחזיר את ההלוואה, ולכן הפועל כמו שהוא.
 
 </details>
 
@@ -231,7 +305,7 @@ I'm looking forward to seeing you.
 
 #### שאלה 1
 
-**מיומנות** · to: מילת יחס או שם פועל
+**מיומנות** · to: לפני פעולה או לפני דבר
 
 איזה משפט כתוב נכון?
 
@@ -244,11 +318,11 @@ I'm looking forward to seeing you.
 
 **תשובה נכונה — ג׳**
 
-- **א׳.** אחרי שם עצם כמו obligation, ה־to היא חלק משם הפועל, ולכן פועל בסיסי.
-- **ב׳.** ״committed to the payment״ תקין, ולכן to היא מילת יחס, וצריך paying.
-- **ג׳.** נכון. the obligation to pay: אחרי שם העצם בא פועל בסיסי.
+- **א׳.** אחרי obligation בא הפועל כמו שהוא, בדיוק כמו אחרי right.
+- **ב׳.** ״committed to the payment״ תקין, ולכן צריך paying.
+- **ג׳.** נכון. אחרי obligation בא הפועל כמו שהוא.
 
-העיקרון: אחרי צירוף קבוע כמו committed to בא ing. אחרי שם עצם כמו obligation או right בא פועל בסיסי.
+העיקרון: אחרי committed to בא ing. אחרי obligation ו־right בא הפועל כמו שהוא.
 
 </details>
 
@@ -267,38 +341,44 @@ I'm looking forward to seeing you.
 <details>
 <summary>פתח משוב</summary>
 
-בשורה הראשונה ״was used to״ פירושו ״שימש ל־״ (אי אפשר לומר ״was accustomed to״), ולכן פועל בסיסי. בשורה השנייה ״is used to״ פירושו ״רגיל ל־״, ולכן ing. בשורה השלישית used to בלי be הוא ״פעם״, ולכן פועל בסיסי.
+שורה 1: הפיקדון ״שימש כדי״ לכסות את התיקונים, ולכן הפועל כמו שהוא.
+
+שורה 2: הצוות ״רגיל ל־״ לעבוד בלחץ, ולכן ing.
+
+שורה 3: used to בלי is או was פירושו ״פעם״, ולכן הפועל כמו שהוא.
 
 </details>
 
 #### שאלה 3
 
-**מיומנות** · ביטויים עם to: agree מול admit
+**מיומנות** · to: לפני פעולה או לפני דבר
 
-השלם: ״The witness admitted to ___ the documents.״
+השלם את המשפט:
 
-- א׳. signing
-- ב׳. sign
-- ג׳. be signing
+When it comes to ___ contracts, she is very careful.
+
+- א׳. draft
+- ב׳. to draft
+- ג׳. drafting
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה — א׳**
+**תשובה נכונה — ג׳**
 
-- **א׳.** נכון. ״admitted to the mistake״ תקין, ולכן to היא מילת יחס, ובא אחריה ing.
-- **ב׳.** כך כותבים אחרי agree to. אחרי admit to בא ing.
-- **ג׳.** אחרי מילת יחס לא בא be ופועל. צריך ing.
+- **א׳.** ״When it comes to the contracts״ תקין, ולכן צריך ing.
+- **ב׳.** to כבר כתובה במשפט. לא כותבים אותה פעמיים.
+- **ג׳.** נכון. אחרי when it comes to בא ing.
 
-העיקרון: agree to + פועל בסיסי. admit to + ing.
+העיקרון: when it comes to הוא אחד הביטויים שאחריהם תמיד ing.
 
 </details>
 
 ### משימת יישום
 
-כתוב שניים או שלושה משפטים שמסיימים מייל ללקוח, אחרי שליחת טיוטת הסכם. השתמש בלפחות שניים מהביטויים: look forward to, in addition to, be committed to.
+כתוב שניים או שלושה משפטים שמסיימים מייל ללקוח, אחרי שליחת טיוטת הסכם. השתמש לפחות בשני ביטויים מהטבלה.
 
-אחר כך פתח מייל אמיתי שכתבת באנגלית השבוע. מצא בו כל to שאחריה פועל, ועשה לכל אחת את בדיקת ההחלפה.
+אחר כך פתח מייל אמיתי שכתבת באנגלית השבוע. מצא בו כל to שאחריה פועל, ועשה לכל אחת את הבדיקה.
 
 <details>
 <summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
@@ -307,22 +387,22 @@ In addition to reviewing the draft, we have prepared a short summary of the main
 
 **בדיקה עצמית**
 
-- אחרי כל אחד מהביטויים בא פועל בצורת ing, או שם עצם.
-- אם השתמשת ב־want to, agree to או need to, בא אחריהם פועל בסיסי.
-- עשית את בדיקת ההחלפה לכל to שכתבת.
+- אחרי כל ביטוי מהטבלה בא ing.
+- אחרי want, agree או need בא הפועל כמו שהוא.
+- עשית את הבדיקה לכל to שכתבת.
 - במייל האמיתי בדקת כל to שאחריה פועל, ותיקנת אם צריך.
 
 </details>
 
 ### סיכום
 
-נסה לכתוב במשפט אחד איך יודעים אם to היא מילת יחס, ותן שתי דוגמאות.
+נסה להסביר במשפט אחד איך יודעים אם אחרי to בא ing, ותן שתי דוגמאות.
 
-- למילה to שני תפקידים: חלק משם הפועל (פועל בסיסי אחריה) או מילת יחס (ing אחריה).
-- הבדיקה: אם אפשר לשים אחריה שם עצם רגיל, היא מילת יחס.
-- הביטויים הנפוצים: look forward to, be used to, object to, when it comes to, in addition to, committed to.
-- אחרי שם עצם כמו right, decision או obligation בא פועל בסיסי: the right to terminate.
-- used to + פועל בסיסי = פעם. be used to + ing = רגיל ל־. were used to + פועל בסיסי = שימשו ל־.
+- יש שני סוגים של to: לפני פעולה, ואז הפועל כמו שהוא, ולפני דבר, ואז ing.
+- ing הופך פעולה לדבר, כמו ש״לחתום״ הופך ל״החתימה״.
+- הבדיקה: שים the meeting במקום הפועל. אם זה תקין, ing.
+- ברוב המקרים בא הפועל כמו שהוא. ing בא בעיקר אחרי הביטויים שבטבלה.
+- used to לבד פירושו ״פעם״. am used to פירושו ״רגיל ל־״, ואחריו ing.
 
 ## שיעור 2 — suggest ו־recommend
 
@@ -1600,7 +1680,7 @@ The supplier is alleged to have delivered defective goods in March. It is said t
 
 #### שאלה 1
 
-**מיומנות** · to: מילת יחס או שם פועל
+**מיומנות** · to: לפני פעולה או לפני דבר
 
 באיזו מהשורות 2, 3 ו־9 יש טעות?
 

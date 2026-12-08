@@ -919,7 +919,7 @@ discuss, contact ו־attend באים ישר לפני המושא, אף שבעבר
 
 #### שאלה 4
 
-**מיומנות** · to: מילת יחס או שם פועל
+**מיומנות** · to: לפני פעולה או לפני דבר
 
 השלם: ״The new procedure will contribute to ___ costs.״
 
