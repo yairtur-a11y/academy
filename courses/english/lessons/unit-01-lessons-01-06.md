@@ -4,15 +4,15 @@
 
 ## שיעור 1 - אחרי to: הפועל כמו שהוא, או ing
 
-**משך משוער** · 20 דקות
+**משך משוער** · 21 דקות
 
 **רמת קושי** · בסיסי
 
-**מטרת השיעור** · לדעת מתי אחרי to בא הפועל כמו שהוא, ומתי הפועל עם ing, ולבדוק את זה בעצמך במייל.
+**מטרת השיעור** · לדעת אחרי אילו מילים בא to והפועל כמו שהוא, ואחרי אילו בא ing, ובמיוחד לכתוב נכון look forward to ו-be used to.
 
 ### פתיחה
 
-השיעור עוסק במילה to כשבא אחריה פועל. היא מופיעה כמעט בכל מייל מקצועי, ובמיוחד בשורת הסיום שלו. לפעמים בא אחריה הפועל כמו שהוא, ולפעמים הפועל עם ing. טעות כאן בולטת מיד לקורא דובר אנגלית.
+השיעור עוסק במילה to כשבא אחריה פועל. היא מופיעה כמעט בכל מייל, ובמיוחד בשורת הסיום שלו. לפעמים בא אחריה הפועל כמו שהוא, ולפעמים הפועל עם ing. טעות כאן בולטת מיד לקורא דובר אנגלית.
 
 במבחן הרמה כתבת:
 
@@ -29,67 +29,126 @@
 
 </details>
 
-בשיעור הזה נלמד מה קובע את הצורה של הפועל אחרי to: התפקיד ש-to ממלאת במשפט. אחר כך נלמד בדיקה פשוטה, ואת המקרים שבהם היא לא מספיקה.
+בשיעור הזה נכיר את שני הסוגים של to, ונלמד לזהות אחרי אילו מילים בא כל אחד מהם.
 
-### ל-to יש שני תפקידים
+### מה לומדים כאן: איך מילים מתנהגות עם to
 
-באנגלית המילה to ממלאת שני תפקידים שונים. בעברית שניהם נראים אותו דבר, ״ל-״, ולכן קל לבלבל ביניהם.
+באנגלית המילה to ממלאת שני תפקידים. בעברית שניהם נראים אותו דבר, ״ל-״, ולכן העברית לא עוזרת לבחור.
 
-הצורה של הפועל שבא אחרי to תלויה רק בשאלה איזה תפקיד היא ממלאת. שני הקטעים הבאים מציגים כל תפקיד בנפרד.
+מה שקובע הוא המילה שלפני to. כמעט כל מילה באה תמיד עם אותו סוג של to: אחרי want בא תמיד הפועל כמו שהוא, ואחרי look forward to בא תמיד ing.
 
-### התפקיד הראשון: to כחלק מהפועל
+לכן לומדים את זה כמו שלומדים מילה חדשה: מכירים את שני הדפוסים, רואים אותם בהרבה משפטים, ומתרגלים עד ש-look forward to seeing נשמע טבעי, ו-look forward to see נשמע צורם. יש גם שאלה אחת שעוזרת לבחור כשלא בטוחים.
 
-כאן to היא חלק מהפועל עצמו. to והפועל שאחריה הם יחידה אחת, כמו ״לראות״ או ״לחתום״ בעברית. בשם המקצועי, היחידה הזאת נקראת שם הפועל.
+### שני הדפוסים אחרי to, וביטוי אחד לזכור
 
-בתוך שם הפועל, הפועל בא כמו שהוא, בלי שום תוספת. בשם המקצועי, הפועל בלי תוספת נקרא צורת הבסיס:
+#### 1. כשה-to היא חלק מהפועל: הפועל כמו שהוא
+
+כאן to והפועל שאחריה הם יחידה אחת, כמו ״לראות״ או ״לחתום״ בעברית. בשם המקצועי, היחידה הזאת נקראת שם הפועל. הפועל בא בה כמו שהוא, בלי שום תוספת. לצורה הזאת קוראים צורת הבסיס:
 
 > I want to see you. ✓
 
-> We decided to accept the offer. ✓
+> We decided to sell the car. ✓
 
-> The buyer has the right to terminate the agreement. ✓
+> I need to call my mom tonight. ✓
 
-שם הפועל בא אחרי פעלים רבים, ואחרי מילים כמו ״זכות״ ו״חובה״. למשל:
+זה הדפוס הנפוץ. הוא בא אחרי פעלים כמו want, need, decide, plan ו-try. הוא בא גם אחרי agree, ואחרי המילים right (זכות) ו-obligation (חובה):
 
-> want · need · decide · agree · right · obligation
+> She agreed to help us. ✓
 
-### התפקיד השני: to לפני דבר
+> You have the right to cancel the order. ✓
 
-כאן to היא מילה נפרדת, שמצביעה על דבר. כמו ״ל-״ במילים ״למשרד״ או ״לפגישה״:
+> The tenant has the obligation to pay the rent. ✓
 
-> I went to the office. ✓
+#### 2. כשה-to באה לפני דבר: ing
 
-> I look forward to the meeting. ✓
+כאן to היא מילה נפרדת, שמצביעה על דבר. כמו ״ל-״ ב״למשרד״ או ״לפגישה״. בשם המקצועי, to כזו נקראת מילת יחס:
 
-בשם המקצועי, to כזו נקראת מילת יחס. גם for, with ו-on הן מילות יחס.
+> I look forward to the weekend. ✓
 
-אחרי מילת יחס בא דבר, ולא פעולה. אז מה עושים כשרוצים לכתוב אחריה פעולה, כמו ״לראות״? הופכים את הפעולה לדבר.
-
-בעברית עושים את זה כל הזמן: ״לחתום״ הופך ל״החתימה״, ו״לשלם״ הופך ל״התשלום״. באנגלית עושים את זה בעזרת ing. בשם המקצועי, פועל עם ing שמשמש כדבר נקרא gerund:
-
-| פעולה | דבר |
-| --- | --- |
-| see | seeing |
-| sign | signing |
-| pay | paying |
-
-ולכן:
-
-> I look forward to see you. ✗
+אחרי מילת יחס בא דבר, ולא פעולה. כשרוצים לכתוב אחריה פעולה, הופכים את הפעולה לדבר בעזרת ing. בעברית עושים את אותו הדבר: ״לחתום״ הופך ל״החתימה״, ו״לשלם״ הופך ל״התשלום״. בשם המקצועי, פועל עם ing שמשמש כדבר נקרא gerund:
 
 > I look forward to seeing you. ✓
 
-### מה קובע את התפקיד: המילה שלפני to
+> She objected to paying for the extra hours. ✓
 
-ברוב המילים, התפקיד קבוע, והמילה שלפני to קובעת אותו. אחרי המילים האלה, to היא חלק מהפועל:
+אלה הביטויים הנפוצים שבהם to היא מילת יחס. כדאי להכיר אותם בעל פה:
 
-> want · decide · need
+| ביטוי | משמעות | דוגמה |
+| --- | --- | --- |
+| look forward to | מצפה ל- | We look forward to hearing from you. ✓ |
+| object to | מתנגד ל- | He objected to working on Sundays. ✓ |
+| in addition to | בנוסף ל- | In addition to teaching, she writes books. ✓ |
+| be committed to | מחויב ל- | We are committed to meeting the deadline. ✓ |
+| when it comes to | כשמדובר ב- | When it comes to cooking, he is the best. ✓ |
 
-ואחרי המילים האלה, היא מילת יחס:
+#### 3. ביטוי מהדפוס השני: be used to (״רגיל ל-״)
 
-> look forward · object · in addition
+be used to פירושו ״רגיל ל-״. לפני used באה צורה של ״להיות״: am, is, are, was או were.
 
-אחרי כמה מילים יש שני התפקידים. נגיע אליהן בקטע של הבדיקה.
+זה עוד ביטוי מהדפוס השני: ה-to בו היא מילת יחס. לכן אחריו בא דבר, או פועל עם ing:
+
+> I'm used to the noise. ✓
+
+> I'm used to working late. ✓
+
+> She isn't used to driving at night. ✓
+
+כדאי לזכור אותו בנפרד, כי בעברית ״רגיל לעבוד״ נשמע בדיוק כמו ״רוצה לעבוד״.
+
+#### איך בוחרים: אפשר לשים כאן דבר?
+
+כשאתה לא בטוח, שים במקום הפועל דבר שמתאים למשמעות, למשל the meeting.
+
+אם המשפט נשבר, זה הדפוס הראשון, והפועל בא כמו שהוא:
+
+> I want to the meeting. ✗
+
+> I want to see you. ✓
+
+אם המשפט עדיין תקין, זה הדפוס השני, ולכן ing:
+
+> I look forward to the meeting. ✓
+
+> I look forward to seeing you. ✓
+
+שלוש מילים לא מצייתות לשאלה: agree, right ו-obligation. אפשר לשים אחריהן דבר, ובכל זאת פועל בא אחריהן כמו שהוא, כמו שראית בכרטיס 1:
+
+> She agreed to the price. ✓
+
+> She agreed to pay. ✓
+
+<details>
+<summary>להעמקה: למה agree ו-right שונות, ומתי השאלה מטעה</summary>
+
+אחרי agree, right ו-obligation יכולים לבוא שני הסוגים של to. לפני דבר, ה-to היא מילת יחס. לפני פועל, היא חלק מהפועל. לכן השאלה עונה ״כן״, ובכל זאת אין ing:
+
+> The buyer has the right to compensation. ✓
+
+> The buyer has the right to terminate the agreement. ✓
+
+עוד דבר: השאלה עובדת רק כשבוחרים דבר שמתאים למשמעות. ״the key to the meeting״ נשמע מוזר, אבל לא בגלל המבנה. עם דבר מתאים הצירוף תקין, ולכן גם ing:
+
+> The key to success is preparation. ✓
+
+> The key to winning is preparation. ✓
+
+הרשימה שבטבלה לא סגורה. גם אחרי objection ו-key, ה-to היא מילת יחס:
+
+> The client raised an objection to paying the fee. ✓
+
+</details>
+
+### הטעות מהעברית: ״מצפה לקבל״ ו״רגיל לעבוד״
+
+בעברית אומרים ״מצפים לקבל״ בדיוק כמו ״רוצים לקבל״, ו״רגיל לעבוד״ בדיוק כמו ״רוצה לעבוד״. לכן קל לכתוב גם באנגלית את הפועל כמו שהוא:
+
+> We look forward to receive your comments. ✗
+
+> We look forward to receiving your comments. ✓
+
+> I'm used to work late. ✗
+
+> I'm used to working late. ✓
 
 שני משפטים שנבדלים רק במילה שלפני to:
 
@@ -97,15 +156,15 @@
 
 > We look forward to receiving your comments. ✓
 
-כאן נמצאת המלכודת של העברית. בעברית אומרים ״מצפים לקבל״, בדיוק כמו ״רוצים לקבל״. לכן קל לכתוב גם באנגלית את הפועל כמו שהוא. אבל אחרי look forward, ה-to היא מילת יחס, וה-״ל-״ העברית לא אומרת לך את זה.
+ה-״ל-״ העברית זהה בשניהם. רק המילה שלפני to אומרת לך איזה דפוס זה.
 
-הערה על שכיחות: התפקיד הראשון נפוץ הרבה יותר. אבל השכיחות לא קובעת את הצורה. התפקיד קובע.
-
-**נסה עכשיו.** השלם את sign בשני המשפטים, ורק אז פתח את התשובה:
+**נסה עכשיו.** השלם את sign בשלושת המשפטים, ורק אז פתח את התשובה:
 
 > We decided to ___ the agreement.
 
 > We look forward to ___ the agreement.
+
+> He is used to ___ documents in English.
 
 <details>
 <summary>הצג תשובה</summary>
@@ -114,108 +173,50 @@
 
 > We look forward to signing the agreement. ✓
 
-אחרי decide, ה-to היא חלק מהפועל, ולכן הפועל כמו שהוא. אחרי look forward, ה-to היא מילת יחס, ולכן ing.
+> He is used to signing documents in English. ✓
+
+אחרי decide, ה-to היא חלק מהפועל, ולכן הפועל כמו שהוא. אחרי look forward to ו-be used to, ה-to היא מילת יחס, ולכן ing.
 
 </details>
 
-### הבדיקה: שים דבר במקום הפועל, ומתי היא לא מכריעה
+### לא לבלבל: used to בלי am או is
 
-כשאתה לא בטוח איזו to זו, שים במקום הפועל דבר שמתאים למשמעות של המשפט, למשל the meeting.
+יש ביטוי שנראה כמעט כמו be used to, אבל המשמעות שלו אחרת. used to בלי צורה של ״להיות״ לפניו פירושו ״פעם, והיום כבר לא״. כאן to היא חלק מהפועל, ולכן הפועל בא כמו שהוא:
 
-אם המשפט נשבר, to היא חלק מהפועל, והפועל בא כמו שהוא:
+> I used to live in Haifa. ✓
 
-> I want to the meeting. ✗
+״פעם גרתי בחיפה״.
 
-> I want to see you. ✓
+> I'm used to living in Haifa. ✓
 
-אם המשפט עדיין תקין, to היא כנראה מילת יחס, ואז ing:
+״אני רגיל לגור בחיפה״.
 
-> I look forward to the meeting. ✓
+סימן ההיכר: יש לפני used צורה של ״להיות״ (am, is, are, was, were)? אם כן, זה ״רגיל ל-״, ואחריו ing. אם לא, זה ״פעם״, ואחריו הפועל כמו שהוא.
 
-> I look forward to seeing you. ✓
+<details>
+<summary>להעמקה: get used to, ו-was used to במובן ״שימש״</summary>
 
-**איפה הבדיקה לא מכריעה.** הבדיקה היא כלי עזר, והצירוף עצמו הוא שקובע. היא עובדת רק כשהמשפט נשבר בגלל המבנה, ולא כי הדבר שבחרת לא מתאים למשמעות. למשל, זה נשמע מוזר:
+גם get used to (״מתרגל ל-״) מתנהג כך:
 
-> the key to the meeting
+> I'm getting used to working late. ✓
 
-אבל עם דבר שמתאים למשמעות, הצירוף תקין, ולכן גם ing:
+יש עוד משפט שנראה דומה, אבל הוא לא קשור לשני הביטויים. כאן used הוא פשוט הפועל use, ״להשתמש״, בעבר:
 
-> The key to success is preparation. ✓
+> The money was used to pay the debt. ✓
 
-> The key to winning is preparation. ✓
+״הכסף שימש כדי לשלם את החוב״. ה-to פירושה כאן ״כדי״, והיא חלק מהפועל, ולכן הפועל בא כמו שהוא. שים לב: גם כאן יש was לפני used, כמו ב״רגיל ל-״.
 
-וגם כשהמשפט תקין, זה רק סימן. יש מילים שאחריהן באות שתי האפשרויות: דבר, ואחריו גם פועל כמו שהוא. שלוש החשובות הן agree, right ו-obligation:
+איך מבדילים? תרגם לעברית. אם יוצא ״רגיל ל-״, כותבים ing. אם יוצא ״שימש כדי״, כותבים את הפועל כמו שהוא.
 
-> She agreed to the fee. ✓
+</details>
 
-> She agreed to pay. ✓
+### לזכור
 
-> The buyer has the right to compensation. ✓
-
-> The buyer has the right to terminate the agreement. ✓
-
-> The tenant has the obligation to pay the rent. ✓
-
-אחרי המילים האלה, to לפני דבר היא מילת יחס, ו-to לפני פועל היא חלק מהפועל. לכן הבדיקה מצליחה, ובכל זאת אין ing. את שלוש המילים האלה כדאי לזכור.
-
-### ביטויים נפוצים שבהם to היא מילת יחס
-
-בביטויים האלה to היא תמיד מילת יחס. אחריהם יכול לבוא דבר, כמו the meeting. וכשבא אחריהם פועל, הוא מקבל ing. כדאי להכיר אותם בעל פה:
-
-| ביטוי | משמעות | דוגמה |
-| --- | --- | --- |
-| look forward to | מצפה ל- | We look forward to hearing from you. ✓ |
-| be used to | רגיל ל- | I'm used to working late. ✓ |
-| object to | מתנגד ל- | The client objected to paying the fee. ✓ |
-| in addition to | בנוסף ל- | In addition to negotiating the deal, he handled the tax issues. ✓ |
-| be committed to | מחויב ל- | We are committed to meeting the deadline. ✓ |
-| when it comes to | כשמדובר ב- | When it comes to drafting, she is the best. ✓ |
-
-הרשימה לא סגורה. גם אחרי objection ו-key, to היא מילת יחס, והבדיקה מגלה את זה:
-
-> The client raised an objection to paying the fee. ✓
-
-> Preparation is the key to winning. ✓
-
-### מלכודת: used to מול be used to
-
-שני ביטויים שנראים כמעט אותו דבר, אבל המשמעות שלהם שונה, וגם התפקיד של to בהם.
-
-הראשון, used to בלי am, is או was לפניו, פירושו ״פעם, ועכשיו כבר לא״. כאן to היא חלק מהפועל, ולכן הפועל בא כמו שהוא:
-
-> I used to live in London. ✓
-
-״פעם גרתי בלונדון״.
-
-השני, be used to, פירושו ״רגיל ל-״. לפני used באה צורה של ״להיות״, כמו am או was. זה אחד הביטויים שבטבלה: to היא מילת יחס, ולכן ing:
-
-> I'm used to living in London. ✓
-
-״אני רגיל לגור בלונדון״.
-
-ערבוב בין השניים הוא טעות נפוצה:
-
-> I used to living in London. ✗
-
-> I'm used to live in London. ✗
-
-הנוסח הנכון: ״פעם גרתי״ בלי ing, ו״אני רגיל לגור״ עם ing:
-
-> I used to live in London. ✓
-
-> I'm used to living in London. ✓
-
-### לא קשור: was או were used to במובן ״שימש״
-
-יש עוד משפט שנראה דומה, אבל הוא לא קשור לשני הביטויים האלה. כאן used הוא פשוט הפועל use, ״להשתמש״, בעבר:
-
-> The funds were used to pay the debt. ✓
-
-״הכסף שימש כדי לשלם את החוב״. ה-to כאן פירושה ״כדי״, והיא חלק מהפועל, ולכן הפועל בא כמו שהוא. המבנה הזה נפוץ מאוד במסמכים משפטיים.
-
-שים לב: גם כאן יש were לפני used, בדיוק כמו ב״רגיל ל-״. הצורה זהה, והמשמעות קובעת.
-
-איך מבדילים בינו לבין ״רגיל ל-״? תרגם לעברית. אם יוצא ״רגיל ל-״, כותבים ing. אם יוצא ״שימש כדי״, כותבים את הפועל כמו שהוא.
+- ל-to יש שני דפוסים, והמילה שלפניה קובעת איזה.
+- to שהיא חלק מהפועל: הפועל כמו שהוא. want to see, decided to sell, וגם agree, right ו-obligation.
+- to לפני דבר: ing. look forward to seeing, object to paying, in addition to teaching.
+- be used to (״רגיל ל-״) שייך לדפוס השני: I'm used to working late.
+- לא בטוח? שים דבר במקום הפועל. נשבר: הפועל כמו שהוא. תקין: ing.
 
 ### דוגמה מודרכת
 
@@ -225,7 +226,7 @@
 
 יש כאן שתי טעויות. בודקים כל to שאחריה פועל.
 
-**הראשונה.** שמים דבר במקום הפועל:
+**הראשונה.** in addition to הוא ביטוי מהטבלה. ליתר ביטחון, שמים דבר במקום הפועל:
 
 > In addition to the review ✓
 
@@ -233,7 +234,7 @@
 
 > In addition to reviewing the draft ✓
 
-**השנייה.** שוב שמים דבר במקום הפועל:
+**השנייה.** look forward to, גם הוא מהטבלה. שוב שמים דבר במקום הפועל:
 
 > We look forward to your comments. ✓
 
@@ -262,7 +263,7 @@
 
 תשובה: א׳
 
-הסבר: אם שמים כאן the agreement במקום הפועל, המשפט תקין. לכן ing. בתיקון ב׳ נמחקה המילה to, והביטוי לא שלם בלעדיה. בתיקון ג׳ השתנה רק הזמן, והטעות נשארה. השורה השנייה תקינה: היא אומרת שהלקוח רגיל לעבוד בלחץ זמנים.
+הסבר: אם שמים כאן the agreement במקום הפועל, המשפט תקין. לכן ing. בתיקון ב׳ נמחקה המילה to, והביטוי לא שלם בלעדיה. בתיקון ג׳ השתנה רק הזמן, והטעות נשארה. השורה השנייה תקינה: היא אומרת שהלקוח רגיל לעבוד בלחץ זמנים, ואחרי be used to בא ing.
 ```
 
 ### תרגול
@@ -341,7 +342,7 @@ I used to work in Haifa.
 
 בשורה 4 זה לא עובד: ״decided to the offer״ נשבר. לכן הפועל כמו שהוא.
 
-בשורה 2 אפשר לשים דבר, כמו compensation. אבל right היא אחת משלוש המילים שראית ליד הבדיקה: לפני פועל, ה-to שאחריה היא חלק מהפועל. לכן הפועל בא כמו שהוא.
+בשורה 2 אפשר לשים דבר, כמו compensation. אבל right היא אחת משלוש המילים שראית בכרטיס 1: לפני פועל, ה-to שאחריה היא חלק מהפועל. לכן הפועל בא כמו שהוא.
 
 </details>
 
@@ -364,7 +365,7 @@ I used to work in Haifa.
 - **ב׳.** נכון. אפשר לשים כאן the deadline במקום הפועל, ולכן meeting.
 - **ג׳.** אחרי need בא הפועל כמו שהוא: check.
 
-העיקרון: אם אי אפשר לשים דבר במקום הפועל, to היא חלק מהפועל, ואין ing. אם אפשר, בדרך כלל ing, חוץ מ-agree, right ו-obligation.
+העיקרון: אם אי אפשר לשים דבר במקום הפועל, to היא חלק מהפועל, ואין ing. אם אפשר, ing, חוץ מ-agree, right ו-obligation.
 
 </details>
 
@@ -378,9 +379,9 @@ I used to work in Haifa.
 | --- | --- |
 | I want to ___ you before the hearing. (meet) | [{meet / meeting / met}] |
 | I look forward to ___ you before the hearing. (meet) | [{meeting / meet / met}] |
-| I used to ___ in London, but I moved. (live) | [{live / living / lived}] |
+| I used to ___ in Boston, but I moved. (live) | [{live / living / lived}] |
 | In addition to ___ the deal, he handled the tax issues. (negotiate) | [{negotiating / negotiate / negotiated}] |
-| The funds were used to ___ the loan. (repay) | [{repay / repaying / repaid}] |
+| She agreed to ___ the meeting to Monday. (move) | [{move / moving / moved}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -391,7 +392,126 @@ I used to work in Haifa.
 
 שורה 3: used to בלי am או was פירושו ״פעם״, ולכן הפועל כמו שהוא.
 
-שורה 5: הכסף ״שימש כדי״ להחזיר את ההלוואה, ולכן הפועל כמו שהוא.
+שורה 5: agree היא אחת משלוש המילים שאחריהן פועל בא כמו שהוא.
+
+</details>
+
+#### שאלה 6
+
+**מיומנות** · to: לפני פעולה או לפני דבר
+
+בחר את הצורה המתאימה של הפועל שבסוגריים.
+
+| משפט | הצורה הנכונה |
+| --- | --- |
+| I need to ___ the dentist tomorrow. (call) | [{call / calling / called}] |
+| She is committed to ___ her Spanish this year. (improve) | [{improving / improve / improved}] |
+| He agreed to ___ us at the airport. (meet) | [{meet / meeting / met}] |
+| Thanks again. I look forward to ___ you next week. (see) | [{seeing / see / saw}] |
+
+<details>
+<summary>פתח משוב</summary>
+
+שורה 1: אחרי need, ה-to היא חלק מהפועל. ״need to the meeting״ נשבר. לכן call.
+
+שורה 2: be committed to הוא ביטוי מהטבלה. אפשר לשים אחריו דבר, כמו the project, ולכן improving.
+
+שורה 3: אחרי agree פועל בא כמו שהוא, גם כשאפשר לשים אחריו דבר.
+
+שורה 4: אחרי look forward to בא ing.
+
+</details>
+
+#### שאלה 7
+
+**מיומנות** · used to מול be used to
+
+איזה משפט אומר ״אני כבר רגיל לנהוג בעיר הזאת״?
+
+- א׳. I'm used to drive in this city.
+- ב׳. I used to drive in this city.
+- ג׳. I'm used to driving in this city.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ג׳**
+
+- **א׳.** be used to הוא ״רגיל ל-״, וה-to בו היא מילת יחס. לכן צריך ing: driving.
+- **ב׳.** בלי am לפני used, המשפט אומר ״פעם נהגתי בעיר הזאת, והיום כבר לא״.
+- **ג׳.** נכון. am לפני used, ואחריו ing.
+
+העיקרון: ״רגיל ל-״ הוא am, is או was, ואחריהם used to ו-ing.
+
+</details>
+
+#### שאלה 8
+
+**מיומנות** · to: לפני פעולה או לפני דבר
+
+באיזה משפט יש טעות?
+
+- א׳. When it comes to cooking, my brother is the best.
+- ב׳. We object to pay for the extra hours.
+- ג׳. I want to finish early today.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ב׳**
+
+- **א׳.** תקין. when it comes to הוא ביטוי מהטבלה, ואחריו ing.
+- **ב׳.** כאן הטעות. אפשר לשים אחרי object to דבר, כמו the extra hours. לכן צריך paying.
+- **ג׳.** תקין. אחרי want בא הפועל כמו שהוא.
+
+העיקרון: אחרי object to, כמו אחרי look forward to, פועל מקבל ing.
+
+</details>
+
+#### שאלה 9
+
+**מיומנות** · used to מול be used to
+
+בחר את הצורה המתאימה. בכל משפט בדוק: יש לפני used צורה של ״להיות״?
+
+| משפט | הצורה הנכונה |
+| --- | --- |
+| When I was a kid, I used to ___ to school. (walk) | [{walk / walking / walked}] |
+| After ten years, she is used to ___ in New York. (live) | [{living / live / lived}] |
+| My grandfather used to ___ us stories every night. (tell) | [{tell / telling / told}] |
+| Are you used to ___ such long hours? (work) | [{working / work / worked}] |
+
+<details>
+<summary>פתח משוב</summary>
+
+בשורות 1 ו-3 אין לפני used צורה של ״להיות״. זה ״פעם״, ולכן הפועל כמו שהוא.
+
+בשורות 2 ו-4 יש is ו-are. זה ״רגיל ל-״, ולכן ing. גם בשאלה, כשה-are עובר לתחילת המשפט, זה אותו ביטוי.
+
+</details>
+
+#### שאלה 10
+
+**מיומנות** · to: לפני פעולה או לפני דבר
+
+השלם את המשפט:
+
+In addition to ___ the kids to school, she runs her own business.
+
+- א׳. driving
+- ב׳. drive
+- ג׳. to drive
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - א׳**
+
+- **א׳.** נכון. in addition to הוא ביטוי מהטבלה. אפשר לשים אחריו דבר, כמו her job, ולכן ing.
+- **ב׳.** בעברית ״בנוסף להסיע״ נשמע טבעי, אבל ה-to כאן היא מילת יחס.
+- **ג׳.** to כבר כתובה במשפט. לא כותבים אותה פעמיים.
+
+העיקרון: כשאחרי in addition to בא פועל, הוא מקבל ing.
 
 </details>
 
@@ -428,16 +548,14 @@ I used to work in Haifa.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| The deposit was used to ___ the repairs. (cover) | [{cover / covering / covered}] |
+| I'm still not used to ___ up so early. (get) | [{getting / get / got}] |
 | Our team is used to ___ under pressure. (work) | [{working / work / worked}] |
 | She used to ___ for a large firm. (work) | [{work / working / worked}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-שורה 1: הפיקדון ״שימש כדי״ לכסות את התיקונים, ולכן הפועל כמו שהוא.
-
-שורה 2: הצוות ״רגיל ל-״ לעבוד בלחץ, ולכן ing.
+שורות 1 ו-2: יש am או is לפני used. זה ״רגיל ל-״, ולכן ing.
 
 שורה 3: used to בלי is או was פירושו ״פעם״, ולכן הפועל כמו שהוא.
 
@@ -468,42 +586,20 @@ When it comes to ___ contracts, she is very careful.
 
 </details>
 
-### משימת יישום
-
-כתוב שניים או שלושה משפטים שמסיימים מייל ללקוח, אחרי שליחת טיוטת הסכם. השתמש לפחות בשני ביטויים מהטבלה.
-
-אחר כך פתח מייל אמיתי שכתבת באנגלית השבוע. מצא בו כל to שאחריה פועל, ועשה לכל אחת את הבדיקה.
-
-<details>
-<summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
-
-In addition to reviewing the draft, we have prepared a short summary of the main open issues. We are committed to closing the deal by the end of the month, and we look forward to receiving your comments.
-
-**בדיקה עצמית**
-
-- אחרי כל ביטוי מהטבלה בא ing.
-- אחרי want, agree או need בא הפועל כמו שהוא.
-- עשית את הבדיקה לכל to שכתבת.
-- במייל האמיתי בדקת כל to שאחריה פועל, ותיקנת אם צריך.
-
-</details>
-
 ### סיכום
 
 נסה להסביר במשפט אחד איך יודעים אם אחרי to בא ing, ותן שתי דוגמאות.
 
-- ל-to יש שני תפקידים, והתפקיד קובע את הצורה של הפועל שאחריה.
-- כש-to היא חלק מהפועל (שם הפועל), הפועל בא כמו שהוא: want to see, decided to accept.
-- כש-to היא מילת יחס, אחריה בא דבר. פועל במקום הזה מקבל ing, כמו look forward to seeing.
-- ברוב המילים, המילה שלפני to קובעת את התפקיד. ה-״ל-״ העברית לא מבדילה ביניהם.
-- הבדיקה: שים the meeting במקום הפועל. אם המשפט נשבר, הפועל כמו שהוא. אם הוא תקין, בדרך כלל ing, חוץ מ-agree, right ו-obligation.
-- used to לבד פירושו ״פעם״, ואחריו הפועל כמו שהוא.
-- be used to פירושו ״רגיל ל-״, ואחריו ing.
-- ״שימש כדי״ נכתב באותה צורה, אבל הוא ביטוי אחר, ואחריו הפועל כמו שהוא.
+- ל-to יש שני דפוסים, והמילה שלפניה קובעת איזה. ה-״ל-״ העברית לא מבדילה ביניהם.
+- כש-to היא חלק מהפועל (שם הפועל), הפועל בא כמו שהוא: want to see, decided to sell. כך גם אחרי agree, right ו-obligation.
+- כש-to היא מילת יחס, אחריה בא דבר, ופועל במקום הזה מקבל ing: look forward to seeing, object to paying.
+- be used to (״רגיל ל-״) שייך לדפוס השני: I'm used to working late.
+- used to בלי am או is פירושו ״פעם״, ואחריו הפועל כמו שהוא.
+- לא בטוח? שים the meeting במקום הפועל. נשבר: הפועל כמו שהוא. תקין: ing.
 
 ## שיעור 2 - suggest ו-recommend
 
-**משך משוער** · 18 דקות
+**משך משוער** · 19 דקות
 
 **רמת קושי** · בסיסי
 
@@ -549,7 +645,7 @@ In addition to reviewing the draft, we have prepared a short summary of the main
 
 ### מה לומדים כאן: איך שתי מילים מתנהגות
 
-בשיעור הקודם היה כלל שאפשר לבדוק. כאן אין כלל כזה. זו התנהגות של שתי מילים: מה מותר לבוא אחריהן, ומה לא.
+בשיעור הקודם הייתה בדיקה שעוזרת לבחור: לשים דבר במקום הפועל. כאן אין בדיקה כזאת. יש רק התנהגות של שתי מילים: מה מותר לבוא אחריהן, ומה לא.
 
 לומדים את זה כמו שלומדים מילה חדשה. מכירים את הדפוסים, רואים אותם בהרבה משפטים, ומתרגלים עד שהנוסח הנכון נשמע טבעי, והנוסח העברי נשמע צורם.
 
@@ -868,6 +964,129 @@ suggest לא תמיד פירושו ״מציע״. לפעמים פירושו ״מ�
 
 </details>
 
+#### שאלה 6
+
+**מיומנות** · suggest: מה בא אחריו
+
+השלם את המשפט:
+
+My doctor recommended ___ less coffee.
+
+- א׳. to drink
+- ב׳. me to drink
+- ג׳. drinking
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ג׳**
+
+- **א׳.** אחרי recommend לא בא to ופועל.
+- **ב׳.** גם עם אדם לפני to, זה לא אחד הדפוסים של recommend.
+- **ג׳.** נכון. לא כתוב מי ישתה, ולכן ing.
+
+העיקרון: recommend מתנהג כמו suggest: ing, או that ואחריו מי שיעשה. אף פעם לא to ופועל.
+
+</details>
+
+#### שאלה 7
+
+**מיומנות** · מה בא אחרי הפועל: to, ing או that
+
+בחר את הצורה המתאימה. שתי שורות חוזרות לשיעור 1.
+
+| משפט | הצורה הנכונה |
+| --- | --- |
+| She suggested ___ a movie tonight. (watch) | [{watching / to watch / watch}] |
+| We look forward to ___ your ideas. (hear) | [{hearing / hear / heard}] |
+| I recommend that she ___ a warm jacket. (bring) | [{bring / brings / to bring}] |
+| They decided to ___ my offer. (accept) | [{accept / accepting / accepted}] |
+
+<details>
+<summary>פתח משוב</summary>
+
+שורה 1: לא כתוב מי יצפה, ולכן ing.
+
+שורה 2, משיעור 1: אחרי look forward to בא ing, כי ה-to שם היא מילת יחס. זו סיבה אחרת מזו שבשורה 1: אחרי suggest אין to בכלל.
+
+שורה 3: יש that, ואחריו מי שיעשה. לכן הפועל כמו שהוא, בלי s.
+
+שורה 4, משיעור 1: אחרי decide, ה-to היא חלק מהפועל, ולכן הפועל כמו שהוא.
+
+</details>
+
+#### שאלה 8
+
+**מיומנות** · הפועל אחרי suggest that ו-recommend that
+
+השלם את המשפט:
+
+My manager suggested that I ___ a day off.
+
+- א׳. to take
+- ב׳. take
+- ג׳. taking
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ב׳**
+
+- **א׳.** אחרי that בא מי שיעשה, ואחריו הפועל עצמו, בלי to.
+- **ב׳.** נכון. אחרי that ומי שיעשה, הפועל בא כמו שהוא, גם כשההצעה הייתה בעבר.
+- **ג׳.** ing בא ישר אחרי suggest, כשלא כתוב מי יעשה. כאן כתוב: I.
+
+העיקרון: suggest that ואחריו מי שיעשה: הפועל כמו שהוא, בלי to ובלי ing.
+
+</details>
+
+#### שאלה 9
+
+**מיומנות** · פעלים שבאים עם אדם ואחריו to
+
+באיזה משפט צריך לתקן את המבנה?
+
+- א׳. She encouraged me to apply for the job.
+- ב׳. I'm used to getting advice from him.
+- ג׳. He recommended me to see a specialist.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ג׳**
+
+- **א׳.** תקין. encourage בא עם אדם ואחריו to.
+- **ב׳.** תקין. זה be used to משיעור 1: ״רגיל ל-״, ואחריו ing.
+- **ג׳.** כאן צריך לתקן. recommend לא בא עם אדם ואחריו to. צריך that, ואחריו מי שיעשה.
+
+העיקרון: encourage, advise ו-ask באים עם אדם ואחריו to. recommend ו-suggest לא.
+
+</details>
+
+#### שאלה 10
+
+**מיומנות** · מה בא אחרי הפועל: to, ing או that
+
+בחר את המילה או המילים המתאימות.
+
+| משפט | השלמה |
+| --- | --- |
+| The teacher told us ___ quiet. (be) | [{to be / being / be}] |
+| I'd suggest ___ a table in advance. (book) | [{booking / to book / you to book}] |
+| They urged him ___ the offer. (accept) | [{to accept / accepting / accept}] |
+| The school requires that every student ___ a uniform. (wear) | [{wear / wears / to wear}] |
+
+<details>
+<summary>פתח משוב</summary>
+
+שורות 1 ו-3: tell ו-urge באים עם אדם, ואחריו to.
+
+שורה 2: לא כתוב מי יזמין, ולכן ing. אחרי suggest לא בא to ופועל, גם לא עם אדם לפניו.
+
+שורה 4: require היא מילה של דרישה. אחרי that ומי שיעשה, הפועל בא כמו שהוא, בלי s, גם אחרי every student.
+
+</details>
+
 ### שאלות חזרה
 
 #### שאלה 1
@@ -936,31 +1155,6 @@ The documents suggest that the seller ___ about the defect.
 - **ג׳.** נכון. suggest כאן פירושו ״מעיד״, ולכן הפועל רגיל, בעבר.
 
 העיקרון: suggest במובן ״מציע״: הפועל כמו שהוא. suggest במובן ״מעיד״: פועל רגיל, בזמן שמתאים.
-
-</details>
-
-### משימת יישום
-
-כתוב שלושה משפטים על משהו שהצעת או המלצת לאחרונה, לחבר, לבן משפחה או ללקוח:
-
-1. משפט עם suggest ו-ing.
-2. משפט עם recommend that.
-3. משפט עם advise.
-
-אחר כך פתח מייל אמיתי שכתבת באנגלית השבוע. מצא בו כל suggest ו-recommend, ובדוק מה בא אחריהם.
-
-<details>
-<summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
-
-I suggested going to the beach on Saturday. I recommend that my brother book the hotel early. I also advised him to check the weather first.
-
-**בדיקה עצמית**
-
-- אחרי suggest בא ing, כי לא חשוב מי ילך.
-- אחרי recommend that בא מי שיעשה, והפועל כמו שהוא: book, בלי s.
-- אחרי advise בא אדם, ואחריו to.
-- אין to ופועל אחרי suggest או recommend.
-- במייל האמיתי בדקת כל suggest ו-recommend.
 
 </details>
 
@@ -1068,7 +1262,11 @@ We suggest the client to accept the offer.
 
 > When we arrived, the film had already started. ✓
 
-הערה: באנגלית אמריקאית, בעיקר בדיבור, כותבים לפעמים already עם עבר רגיל, כשההקשר כבר מבהיר מה קרה קודם. בכתב טענות, בחוזה או בחוות דעת כותבים had, כי הוא מציג את הפעולה כגמורה ברגע ההוא בעבר, ולא משאיר את הסדר לניחוש.
+הערה: already עם עבר רגיל תקין כשאין רגע אחר בעבר:
+
+> I already sent the email. ✓
+
+אבל כשיש רגע כזה, כמו when we arrived או by the time we signed, מה שקרה לפניו מקבל had.
 
 ### איך יודעים אם צריך had
 
@@ -1097,7 +1295,7 @@ We suggest the client to accept the offer.
 | --- | --- |
 | by the time | By the time we signed, the price had gone up. ✓ |
 | already | By then, the seller had already sold the property. ✓ |
-| realised | She realised she had left her phone at home. ✓ |
+| realized | She realized she had left her phone at home. ✓ |
 | found out | We found out that the seller had hidden the defect. ✓ |
 
 ### כשמספרים מה מישהו אמר
@@ -1147,7 +1345,7 @@ We suggest the client to accept the offer.
 ```fix
 פסקה מתוך תיאור עובדות.
 
-- [ ] On 3 March the buyer sent a notice of termination.
+- [ ] On March 3, the buyer sent a notice of termination.
 - [x] By then, the seller already sold the property to another company.
 - [ ] The buyer learned about the sale only two weeks later.
 - [ ] He immediately contacted his lawyer.
@@ -1198,7 +1396,7 @@ When the police arrived, the thief had escaped.
 | משפט | הצורה הנכונה |
 | --- | --- |
 | By the time I arrived, the meeting ___. (already / end) | [{had already ended / already ended / has already ended}] |
-| She realised she ___ her phone at home. (leave) | [{had left / had leaved / has left}] |
+| She realized she ___ her phone at home. (leave) | [{had left / had leaved / has left}] |
 | On Monday the buyer ___ the notice, and on Tuesday he called us. (send) | [{sent / has sent / sended}] |
 | We discovered that the seller ___ the defect. (hide) | [{had hidden / had hid / has hidden}] |
 
@@ -1284,6 +1482,131 @@ I signed the contract.
 
 </details>
 
+#### שאלה 6
+
+**מיומנות** · past perfect: מה קרה קודם
+
+איזה משפט מבהיר שהאורחים כבר הלכו כשהיא הגיעה?
+
+- א׳. When she arrived, the guests left.
+- ב׳. When she arrived, the guests have left.
+- ג׳. When she arrived, the guests had left.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ג׳**
+
+- **א׳.** בלי had, הקורא מבין שהאורחים הלכו כשהיא הגיעה, אולי בגללה.
+- **ב׳.** have left שייך להווה, ולא לרגע בעבר.
+- **ג׳.** נכון. had מסמן שהאורחים כבר הלכו לפני שהיא הגיעה.
+
+העיקרון: had מסמן מה כבר היה גמור ברגע מסוים בעבר.
+
+</details>
+
+#### שאלה 7
+
+**מיומנות** · past perfect: מה קרה קודם
+
+בחר את הצורה המתאימה. שורה אחת חוזרת לשיעור 1.
+
+| משפט | הצורה הנכונה |
+| --- | --- |
+| I wasn't hungry at the party because I ___ before. (eat) | [{had eaten / have eaten / had ate}] |
+| She told me she ___ the email the day before. (send) | [{had sent / has sent / sends}] |
+| We look forward to ___ the final numbers. (get) | [{getting / get / got}] |
+| He woke up, ___ a shower and left. (take) | [{took / had took / has taken}] |
+
+<details>
+<summary>פתח משוב</summary>
+
+שורה 1: האכילה הייתה לפני המסיבה, ולכן had והצורה השלישית. הצורה השלישית של eat היא eaten.
+
+שורה 2: השליחה קרתה לפני שהיא סיפרה, ולכן had sent.
+
+שורה 3, משיעור 1: אחרי look forward to בא ing.
+
+שורה 4: האירועים מסופרים בסדר שבו קרו, ולכן עבר פשוט. אין צורך ב-had.
+
+</details>
+
+#### שאלה 8
+
+**מיומנות** · past perfect: מה קרה קודם
+
+השלם כך שיהיה ברור שהחלון נשבר לפני שהגעתי:
+
+When I got home, I saw that someone ___ the window.
+
+- א׳. broke
+- ב׳. had broken
+- ג׳. has broken
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ב׳**
+
+- **א׳.** עבר פשוט לא מבהיר את הסדר. המשפט לא אומר אם החלון נשבר לפני שהגעתי.
+- **ב׳.** נכון. had broken מסמן שהשבירה הייתה גמורה לפני שהגעתי.
+- **ג׳.** has broken שייך להווה, ולא לרגע שבו הגעתי הביתה.
+
+העיקרון: כשרוצים להבהיר שמשהו קרה לפני אירוע אחר בעבר, מוסיפים had.
+
+</details>
+
+#### שאלה 9
+
+**מיומנות** · לספר מה מישהו אמר
+
+הלקוח אמר:
+
+I didn't receive the invoice.
+
+איך מספרים על זה במכתב?
+
+- א׳. The client told us he had not received the invoice.
+- ב׳. The client told us he has not received the invoice.
+- ג׳. The client told us he does not receive the invoice.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - א׳**
+
+- **א׳.** נכון. הלקוח דיבר על משהו שקרה לפני שהוא אמר את זה, ולכן had not received.
+- **ב׳.** has not received אפשרי רק כשמדווחים על משהו שעדיין נכון עכשיו. כאן מדובר בחשבונית מסוימת בעבר.
+- **ג׳.** does not receive הוא הווה, ומתאר הרגל. זה לא מה שהלקוח אמר.
+
+העיקרון: כשמספרים מה מישהו אמר על העבר, בדרך כלל מוסיפים had.
+
+</details>
+
+#### שאלה 10
+
+**מיומנות** · מתי אין צורך ב-had
+
+לא כל משפט צריך had. בחר את הצורה המתאימה. השורה הראשונה חוזרת לשיעור 2.
+
+| משפט | הצורה הנכונה |
+| --- | --- |
+| She suggested ___ a break, and we all agreed. (take) | [{taking / to take / take}] |
+| I finished the report, ___ it to my boss and went home. (send) | [{sent / have sent / send}] |
+| When we got to the restaurant, it ___. We went somewhere else. (close) | [{had closed / has closed / closes}] |
+| They signed the lease and ___ in the next day. (move) | [{moved / have moved / move}] |
+
+<details>
+<summary>פתח משוב</summary>
+
+שורה 1, משיעור 2: לא כתוב מי ייקח את ההפסקה, ולכן ing אחרי suggest.
+
+שורות 2 ו-4: האירועים מסופרים בסדר שבו קרו, ולכן עבר פשוט, בלי had.
+
+שורה 3: המסעדה נסגרה לפני שהגענו, ובגלל זה הלכנו למקום אחר. לכן had closed.
+
+</details>
+
 ### שאלות חזרה
 
 #### שאלה 1
@@ -1355,26 +1678,6 @@ I saw the defendant at the office.
 - **ג׳.** sees הוא הווה, והראייה כבר הייתה.
 
 העיקרון: כשמספרים מה מישהו אמר על העבר, בדרך כלל מוסיפים had.
-
-</details>
-
-### משימת יישום
-
-כתוב שלושה משפטים שמתארים עובדות של סכסוך: הודעה שנשלחה, ומשהו שהצד השני כבר עשה לפני כן. השתמש ב-had במקום אחד בלבד, איפה שהוא באמת נחוץ.
-
-אחר כך פתח מסמך אמיתי שכתבת באנגלית, שמתאר אירועים בעבר: מייל, מכתב או תיאור עובדות. מצא בו מקום אחד שבו הסדר בין שני אירועים לא ברור בלי had.
-
-<details>
-<summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
-
-On 10 May the tenant sent a letter terminating the lease. By that date, the landlord had already signed a new lease with another tenant. The tenant learned about it a week later.
-
-**בדיקה עצמית**
-
-- had מופיע רק במשפט שמתאר משהו שקרה לפני אירוע אחר בעבר.
-- שאר המשפטים בעבר רגיל, לפי הסדר.
-- אחרי had באה הצורה השלישית: signed.
-- במסמך האמיתי בדקת את המקומות שבהם מופיעים already, by then או when.
 
 </details>
 
@@ -1478,8 +1781,6 @@ In addition to review the draft, we checked the tax issues.
 will have מדגיש את המצב ביום ההוא: מה כבר יהיה גמור. הוא נחוץ כשהמועד הוא אירוע, כמו by the time you land או by the time the court rules, וגם עם already:
 
 > By the time you land, the meeting will already have ended. ✓
-
-עם by ותאריך, גם will רגיל נכון.
 
 <details>
 <summary>להעמקה: משך זמן עד מועד בעתיד</summary>
@@ -1686,6 +1987,125 @@ The report will finish by Friday.
 
 </details>
 
+#### שאלה 6
+
+**מיומנות** · עתיד מושלם: מי עושה את הפעולה
+
+השלם את המשפט:
+
+By the time you get here, the house ___.
+
+- א׳. will have been cleaned
+- ב׳. will have cleaned
+- ג׳. had been cleaned
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - א׳**
+
+- **א׳.** נכון. הבית לא מנקה את עצמו, ויש מועד בעתיד. לכן will have been.
+- **ב׳.** כאן הבית הוא שמנקה משהו. חסר been.
+- **ג׳.** had שייך לעבר. כאן המועד בעתיד: כשתגיע.
+
+העיקרון: מועד בעתיד, ודבר שמישהו אחר עושה לו את הפעולה: will have been והצורה השלישית.
+
+</details>
+
+#### שאלה 7
+
+**מיומנות** · עתיד מושלם: מה יהיה גמור
+
+בחר את הצורה המתאימה. שורה אחת חוזרת לשיעור 3.
+
+| משפט | הצורה הנכונה |
+| --- | --- |
+| By next summer, I ___ from college. (graduate) | [{will have graduated / had graduated / have graduated}] |
+| When I called her last night, she ___ to bed. (already / go) | [{had already gone / will have already gone / has already went}] |
+| By the end of the week, all the windows ___. (replace) | [{will have been replaced / will have replaced / will replace}] |
+
+<details>
+<summary>פתח משוב</summary>
+
+שורה 1: יש מועד בעתיד, ומה שיהיה גמור עד אליו: will have.
+
+שורה 2, משיעור 3: זה רגע בעבר, אתמול בלילה. השינה התחילה עוד לפני כן, ולכן had already gone.
+
+שורה 3: החלונות לא מחליפים את עצמם. מישהו מחליף אותם, ולכן will have been.
+
+</details>
+
+#### שאלה 8
+
+**מיומנות** · עתיד מושלם: מי עושה את הפעולה
+
+באיזה משפט יש טעות?
+
+- א׳. The meeting will finish at five.
+- ב׳. By Friday, we will have sent the documents.
+- ג׳. The documents will send by Friday.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ג׳**
+
+- **א׳.** תקין. פגישה באמת נגמרת מעצמה.
+- **ב׳.** תקין. אנחנו אלה ששולחים, ולכן will have sent, בלי been.
+- **ג׳.** כאן הטעות. מסמכים לא שולחים את עצמם. צריך be: will be sent.
+
+העיקרון: לפני שבוחרים צורה, שואלים: האם הדבר הזה עושה את הפעולה בעצמו?
+
+</details>
+
+#### שאלה 9
+
+**מיומנות** · עתיד מושלם: מי עושה את הפעולה
+
+השלם את שני החלקים. החלק הראשון חוזר לשיעור 2.
+
+My accountant suggested that I ___ the forms early, so that by April they ___.
+
+- א׳. to file ... will have been processed
+- ב׳. file ... will have been processed
+- ג׳. file ... will have processed
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ב׳**
+
+- **א׳.** משיעור 2: אחרי suggest that ומי שיעשה בא הפועל כמו שהוא, בלי to.
+- **ב׳.** נכון. file כמו שהוא אחרי suggested that I. הטפסים לא מעבדים את עצמם, ולכן will have been processed.
+- **ג׳.** החלק הראשון נכון, אבל בשני הטפסים הם שמעבדים משהו. חסר been.
+
+העיקרון: הטפסים לא עושים את הפעולה, ולכן been. ואחרי suggest that, הפועל כמו שהוא.
+
+</details>
+
+#### שאלה 10
+
+**מיומנות** · עתיד מושלם: מה יהיה גמור
+
+בחר את הצורה המתאימה של הפועל שבסוגריים.
+
+| משפט | הצורה הנכונה |
+| --- | --- |
+| I ___ you tomorrow after work. (call) | [{will call / have called / called}] |
+| By the time the movie starts, we ___ dinner. (finish) | [{will have finished / have finished / had finished}] |
+| By Monday, the new rules ___ to all employees. (explain) | [{will have been explained / will have explained / will explain}] |
+
+<details>
+<summary>פתח משוב</summary>
+
+שורה 1: פעולה פשוטה בעתיד, ולכן will call.
+
+שורה 2: המועד הוא אירוע בעתיד, תחילת הסרט. מה שיהיה גמור עד אליו: will have finished.
+
+שורה 3: הכללים לא מסבירים את עצמם. מישהו מסביר אותם, ולכן will have been.
+
+</details>
+
 ### שאלות חזרה
 
 #### שאלה 1
@@ -1730,26 +2150,6 @@ By the closing date, all the shares ___ to the buyer.
 - **ג׳.** גם כאן המניות מעבירות משהו: חסר be.
 
 העיקרון: שאל ״האם הדבר הזה עושה את הפעולה בעצמו?״ אם לא, צריך been.
-
-</details>
-
-### משימת יישום
-
-כתוב לוח זמנים קצר ללקוח, בשלושה משפטים, לקראת חתימה על הסכם: מה יהיה גמור עד שלושה מועדים. במשפט אחד לפחות, מי שמדברים עליו עושה את הפעולה. במשפט אחר, מישהו אחר עושה אותה.
-
-אחר כך פתח מייל אמיתי שכתבת באנגלית, עם לוח זמנים או מועד. מצא בו כל by ומועד, ובדוק: מי עושה את הפעולה?
-
-<details>
-<summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
-
-By Tuesday, we will have sent you the revised draft. By Thursday, the other side's comments will have been reviewed and discussed with you. By the end of next week, both parties will have signed the agreement.
-
-**בדיקה עצמית**
-
-- כל משפט נפתח במועד בעתיד, עם by.
-- כשמי שמדברים עליו עושה את הפעולה: will have, והצורה השלישית.
-- כשמישהו אחר עושה אותה: will have been, והצורה השלישית.
-- במייל האמיתי בדקת כל by ומועד.
 
 </details>
 
@@ -2073,6 +2473,130 @@ It seems that he forgot the meeting.
 
 </details>
 
+#### שאלה 6
+
+**מיומנות** · is said to: קרה קודם או עכשיו
+
+הכוונה: היום המסעדה מגישה את הפיצה הטובה ביותר בעיר. השלם את המשפט:
+
+The restaurant is said ___ the best pizza in town.
+
+- א׳. to serve
+- ב׳. serving
+- ג׳. to have served
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - א׳**
+
+- **א׳.** נכון. זה קורה עכשיו, ובאופן קבוע. לכן to והפועל כמו שהוא.
+- **ב׳.** אחרי is said בא to, ולא ing.
+- **ג׳.** to have מתאר משהו שקרה לפני האמירה. כאן מדובר במה שקורה היום.
+
+העיקרון: קורה עכשיו או בדרך כלל: to והפועל כמו שהוא. קרה קודם: to have.
+
+</details>
+
+#### שאלה 7
+
+**מיומנות** · is said to: ארבע הצורות
+
+בחר את מה שחסר. השורה האחרונה חוזרת לשיעור 4.
+
+| משפט | השלמה |
+| --- | --- |
+| It seems that she has forgotten my name. → She seems ___ my name. | [{to have forgotten / to forget / to forgotten}] |
+| It is reported that the museum was robbed last night. → The museum is reported ___ last night. | [{to have been robbed / to have robbed / to be robbed}] |
+| It is believed that he is hiding abroad right now. → He is believed ___ abroad. | [{to be hiding / to have hidden / to hide}] |
+| By next week, the bridge ___. (repair) | [{will have been repaired / will have repaired / will repair}] |
+
+<details>
+<summary>פתח משוב</summary>
+
+שורה 1: השכחה קרתה קודם, ולכן to have forgotten.
+
+שורה 2: המוזיאון נשדד קודם, ומישהו שדד אותו. לכן to have been.
+
+שורה 3: זה נמשך ממש עכשיו, ולכן to be ו-ing.
+
+שורה 4, משיעור 4: יש מועד בעתיד, והגשר לא מתקן את עצמו. לכן will have been.
+
+</details>
+
+#### שאלה 8
+
+**מיומנות** · seem ו-appear: מה בא אחריהם
+
+הכוונה: נראה שהוא ירד הרבה במשקל. השלם את המשפט:
+
+He appears ___ a lot of weight.
+
+- א׳. to lose
+- ב׳. losing
+- ג׳. to have lost
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ג׳**
+
+- **א׳.** to lose מתאר הרגל, או משהו שקורה עכשיו. הירידה במשקל כבר קרתה.
+- **ב׳.** אחרי appear בא to, ולא ing.
+- **ג׳.** נכון. הירידה במשקל קרתה קודם, ולכן to have.
+
+העיקרון: seem ו-appear עובדים כמו is said. לדבר שקרה קודם: to have.
+
+</details>
+
+#### שאלה 9
+
+**מיומנות** · is said to: ארבע הצורות
+
+באיזה משפט יש טעות?
+
+- א׳. The suspect is thought to be hiding abroad.
+- ב׳. The victim is said to have know the attacker.
+- ג׳. The painting is believed to have been stolen in 1990.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ב׳**
+
+- **א׳.** תקין. ההסתתרות נמשכת עכשיו, ולכן to be ו-ing.
+- **ב׳.** כאן הטעות. אחרי to have באה הצורה השלישית: known.
+- **ג׳.** תקין. הציור נגנב קודם, ומישהו גנב אותו. לכן to have been.
+
+העיקרון: אחרי to have, כמו אחרי had ו-will have, באה הצורה השלישית.
+
+</details>
+
+#### שאלה 10
+
+**מיומנות** · is said to: קרה קודם או עכשיו
+
+השלם את המשפט:
+
+The company is expected ___ its new store next month.
+
+- א׳. to opening
+- ב׳. to open
+- ג׳. to have opened
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ב׳**
+
+- **א׳.** כמו בשיעור 1: ה-to כאן היא חלק מהפועל, כמו אחרי decide. לכן אין ing.
+- **ב׳.** נכון. אחרי expected, to והפועל כמו שהוא מתארים משהו שיקרה בעתיד.
+- **ג׳.** to have מתאר משהו שקרה לפני האמירה. הפתיחה תהיה רק בחודש הבא.
+
+העיקרון: אחרי expected, to והפועל כמו שהוא, לדבר שיקרה בעתיד.
+
+</details>
+
 ### שאלות חזרה
 
 #### שאלה 1
@@ -2148,30 +2672,6 @@ It appears that the buyer missed the deadline.
 
 </details>
 
-### משימת יישום
-
-כתוב שלושה משפטים מתוך תיאור הטענות של הצד שכנגד, במבנה הקצר שלמדנו:
-
-- פעולה אחת שקרתה בעבר.
-- מצב אחד שקיים עכשיו.
-- פעולה אחת שמישהו אחר עשה קודם.
-
-אחר כך פתח כתב טענות או מכתב באנגלית שכתבת או קראת לאחרונה. מצא בו כל alleged, said או believed, ובדוק את הצורה שאחרי to.
-
-<details>
-<summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
-
-The supplier is alleged to have delivered defective goods in March. It is said to be in serious financial difficulty. Several invoices are believed to have been issued twice.
-
-**בדיקה עצמית**
-
-- לפעולה שקרתה קודם: to have, והצורה השלישית.
-- למצב שקיים עכשיו: to, והפועל כמו שהוא.
-- לפעולה שמישהו אחר עשה קודם: to have been, והצורה השלישית.
-- במסמך האמיתי בדקת כל alleged, said ו-believed.
-
-</details>
-
 ### סיכום
 
 כתוב את ארבע הצורות שיכולות לבוא אחרי ״is said״, ומתי משתמשים בכל אחת.
@@ -2184,7 +2684,7 @@ The supplier is alleged to have delivered defective goods in March. It is said t
 
 ## שיעור 6 - מבדק היחידה - מייל אחד, חמישה דפוסים
 
-**משך משוער** · 14 דקות
+**משך משוער** · 22 דקות
 
 **רמת קושי** · מאתגר
 
@@ -2203,12 +2703,16 @@ The supplier is alleged to have delivered defective goods in March. It is said t
 > 1. Thank you for your patience while we completed the review.
 > 2. We look forward to receive the signed guarantee from the seller.
 > 3. Under clause 9, the buyer has the right to terminate the agreement.
-> 4. We suggest you to send the notice by Monday.
-> 5. The evidence suggests that the seller knew about the defect.
-> 6. When we checked the register, the seller already transferred the shares.
-> 7. By the closing date, the mortgage will discharge.
-> 8. The seller's CEO is believed to leave the country last month.
-> 9. The deposit was used to pay the seller's debts.
+> 4. Our team is used to work with tight deadlines, so the timetable is not a problem.
+> 5. We suggest you to send the notice by Monday.
+> 6. The evidence suggests that the seller knew about the defect.
+> 7. We also recommend that the company hire an outside accountant.
+> 8. When we checked the register, the seller already transferred the shares.
+> 9. The seller told us that he had paid all the taxes.
+> 10. By the closing date, the mortgage will discharge.
+> 11. By then, we will have received the bank's approval.
+> 12. The seller's CEO is believed to leave the country last month.
+> 13. He is thought to be living in Cyprus.
 
 ### שאלות המבדק
 
@@ -2216,54 +2720,103 @@ The supplier is alleged to have delivered defective goods in March. It is said t
 
 **מיומנות** · to: לפני פעולה או לפני דבר
 
-באיזו מהשורות 2, 3 ו-9 יש טעות?
+באיזו מהשורות 2, 3 ו-13 יש טעות?
 
 - א׳. שורה 3
-- ב׳. שורה 9
+- ב׳. שורה 13
 - ג׳. שורה 2
 
 #### שאלה 2
 
-**מיומנות** · הפועל אחרי suggest that ו-recommend that
+**מיומנות** · used to מול be used to
 
-מה נכון לגבי שורה 5?
+מה נכון לגבי שורה 4?
 
-- א׳. צריך know, כי זו הצורה שבאה אחרי suggest.
-- ב׳. השורה תקינה, כי suggest כאן פירושו ״מעיד״.
-- ג׳. צריך להוסיף should, כי זו הצורה הרשמית בהמלצה.
+- א׳. השורה תקינה. ״רגיל ל-״ נכתב עם הפועל כמו שהוא.
+- ב׳. צריך working, כי be used to פירושו ״רגיל ל-״, וה-to בו היא מילת יחס.
+- ג׳. צריך למחוק את is, כי used to תמיד בא בלי צורה של ״להיות״.
 
 #### שאלה 3
 
-**מיומנות** · used to מול be used to
+**מיומנות** · הפועל אחרי suggest that ו-recommend that
 
-מה נכון לגבי שורה 9?
+מה נכון לגבי שורה 6?
 
-- א׳. צריך ing, כי הכוונה היא ״רגיל ל-״.
-- ב׳. השורה שגויה, כי used to פירושו תמיד ״פעם״.
-- ג׳. השורה תקינה: הפיקדון ״שימש כדי״ לשלם, ולכן הפועל כמו שהוא.
+- א׳. צריך know, כי זו הצורה שבאה אחרי suggest that.
+- ב׳. צריך להוסיף should, כי זו הצורה הרשמית בהמלצה.
+- ג׳. השורה תקינה, כי suggest כאן פירושו ״מעיד״.
 
 #### שאלה 4
 
-**מיומנות** · suggest: מה בא אחריו
+**מיומנות** · הפועל אחרי suggest that ו-recommend that
 
-תקן את הפועל בשורות 4, 6, 7 ו-8: בחר את הצורה הנכונה. בשורה 6, המשפט צריך להבהיר שההעברה כבר הייתה גמורה לפני הבדיקה ברשם.
+איזו מילה בשורה 7 עלולה להיראות כמו טעות, אבל היא נכונה?
 
-| שורה | הצורה הנכונה |
-| --- | --- |
-| 4. We suggest ___ the notice by Monday. (send) | [{sending / you to send / to send}] |
-| 6. When we checked the register, the seller ___ the shares. (already / transfer) | [{had already transferred / already transferred / has already transferred}] |
-| 7. By the closing date, the mortgage ___. (discharge) | [{will have been discharged / will discharge / will have discharged}] |
-| 8. The seller's CEO is believed ___ the country last month. (leave) | [{to have left / to leave / to left}] |
+- א׳. recommend
+- ב׳. hire
+- ג׳. outside
 
 #### שאלה 5
+
+**מיומנות** · suggest: מה בא אחריו
+
+איך מתקנים את שורה 5?
+
+- א׳. We suggest that you send the notice by Monday.
+- ב׳. We suggest you sending the notice by Monday.
+- ג׳. We suggest to send the notice by Monday.
+
+#### שאלה 6
 
 **מיומנות** · מתי אין צורך ב-had
 
 מה נכון לגבי שורה 1?
 
 - א׳. צריך had completed, כי הבדיקה כבר הסתיימה.
-- ב׳. השורה תקינה: הסבלנות והבדיקה היו באותו זמן.
-- ג׳. צריך have completed, כי הבדיקה קשורה להווה.
+- ב׳. צריך have completed, כי הבדיקה קשורה להווה.
+- ג׳. השורה תקינה: הסבלנות והבדיקה היו באותו זמן.
+
+#### שאלה 7
+
+**מיומנות** · לספר מה מישהו אמר
+
+מה נכון לגבי שורה 9?
+
+- א׳. השורה תקינה: התשלום קרה לפני שהמוכר סיפר עליו.
+- ב׳. צריך pays, כי המוכר מדבר עכשיו.
+- ג׳. צריך has paid, כי התשלום קשור להווה.
+
+#### שאלה 8
+
+**מיומנות** · עתיד מושלם: מי עושה את הפעולה
+
+מה נכון לגבי שורה 11?
+
+- א׳. צריך had received, כי האישור כבר ניתן.
+- ב׳. צריך will have been received, כי האישור לא מקבל את עצמו.
+- ג׳. השורה תקינה: אנחנו אלה שמקבלים, ויש מועד בעתיד.
+
+#### שאלה 9
+
+**מיומנות** · is said to: ארבע הצורות
+
+מה נכון לגבי שורה 13?
+
+- א׳. צריך to have lived, כי מדובר בעבר.
+- ב׳. השורה תקינה: המגורים בקפריסין נמשכים עכשיו.
+- ג׳. צריך to living, כי אחרי to בא ing.
+
+#### שאלה 10
+
+**מיומנות** · past perfect: מה קרה קודם
+
+תקן את הפועל בשורות 8, 10 ו-12: בחר את הצורה הנכונה. בשורה 8, המשפט צריך להבהיר שההעברה כבר הייתה גמורה לפני הבדיקה ברשם.
+
+| שורה | הצורה הנכונה |
+| --- | --- |
+| 8. When we checked the register, the seller ___ the shares. (already / transfer) | [{had already transferred / already transferred / has already transferred}] |
+| 10. By the closing date, the mortgage ___. (discharge) | [{will have been discharged / will discharge / will have discharged}] |
+| 12. The seller's CEO is believed ___ the country last month. (leave) | [{to have left / to leave / to left}] |
 
 <details>
 <summary>פתח תשובות ומשוב אחרי שענית על כל השאלות</summary>
@@ -2273,94 +2826,105 @@ The supplier is alleged to have delivered defective goods in March. It is said t
 **תשובה נכונה - ג׳**
 
 - **א׳.** שורה 3 תקינה. אחרי right בא הפועל כמו שהוא, כמו בשיעור 1.
-- **ב׳.** שורה 9 תקינה. הפיקדון ״שימש כדי״ לשלם, ולכן הפועל כמו שהוא.
+- **ב׳.** שורה 13 תקינה. הוא גר בקפריסין עכשיו, ולכן to be ו-ing.
 - **ג׳.** נכון. אפשר לשים כאן the guarantee במקום הפועל, והמשפט תקין. לכן ing: receiving.
 
-שלוש השורות נראות דומות. רק הבדיקה מבדילה ביניהן.
+בשלוש השורות יש to ואחריה פועל. רק בדיקה של כל to מבדילה ביניהן.
 
 #### שאלה 2
 
 **תשובה נכונה - ב׳**
 
-- **א׳.** הפועל בא כמו שהוא רק כש-suggest פירושו ״מציע״. הראיות לא מציעות כלום.
-- **ב׳.** נכון. כש-suggest פירושו ״מעיד״, הפועל רגיל, בזמן שמתאים.
-- **ג׳.** should מתאים להצעה, וזו לא המשמעות כאן.
+- **א׳.** בעברית ״רגיל לעבוד״ נשמע כמו ״רוצה לעבוד״. אבל אחרי be used to בא ing.
+- **ב׳.** נכון. הצוות ״רגיל ל-״ לעבוד בלחץ, ולכן working.
+- **ג׳.** בלי is, המשפט היה אומר ״פעם הצוות עבד בלחץ״. זו משמעות אחרת.
 
-לפני שמתקנים אחרי suggest, שואלים: הצעה או עדות?
+סימן ההיכר משיעור 1: צורה של ״להיות״ לפני used פירושה ״רגיל ל-״, ואחריו ing.
 
 #### שאלה 3
 
 **תשובה נכונה - ג׳**
 
-- **א׳.** הפיקדון לא ״רגיל״ לשום דבר. לכן זה לא ״רגיל ל-״.
-- **ב׳.** used to פירושו ״פעם״ רק כשאין לפניו was. כאן was used פירושו ״שימש״.
-- **ג׳.** נכון. הפיקדון שימש כדי לשלם את החובות.
+- **א׳.** הפועל בא כמו שהוא רק כש-suggest פירושו ״מציע״. הראיות לא מציעות כלום.
+- **ב׳.** should מתאים להצעה, וזו לא המשמעות כאן.
+- **ג׳.** נכון. כש-suggest פירושו ״מעיד״, הפועל רגיל, בזמן שמתאים.
 
-הבדיקה משיעור 1: תרגם לעברית. ״רגיל ל-״: ing. ״שימש כדי״: הפועל כמו שהוא.
+לפני שמתקנים אחרי suggest, שואלים: הצעה או עדות?
 
 #### שאלה 4
 
-שורה 4: לא כתוב מי ישלח, ולכן ing. אחרי suggest לא בא to ופועל, גם לא עם אדם לפניו.
+**תשובה נכונה - ב׳**
 
-שורה 6: had מציג את העברת המניות כפעולה שכבר הייתה גמורה ברגע שבו בדקנו ברשם.
+- **א׳.** recommend לא נראה חשוד: אחריו בא that, ואחריו מי שיעשה. זה אחד הדפוסים שלו.
+- **ב׳.** נכון. במשפט רגיל היה כתוב hires, כי מדובר בחברה אחת. אבל בהמלצה עם that הפועל בא כמו שהוא, בלי s.
+- **ג׳.** outside היא פשוט מילת תיאור לפני accountant: רואה חשבון חיצוני. אין בה שום דבר חשוד.
 
-שורה 7: המשכנתה לא מסלקת את עצמה, ולכן been.
-
-שורה 8: העזיבה קרתה בחודש שעבר, לפני האמירה, ולכן to have left.
+שורות 6 ו-7 נראות דומות, אבל רק בשורה 7 יש המלצה.
 
 #### שאלה 5
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - א׳**
+
+- **א׳.** נכון. חשוב לומר מי ישלח, ולכן that, ואחריו מי שיעשה והפועל כמו שהוא.
+- **ב׳.** אדם ואחריו ing אינו אחד הדפוסים של suggest.
+- **ג׳.** אחרי suggest לא בא to ופועל.
+
+אפשר גם בלי אדם, עם ing: sending.
+
+#### שאלה 6
+
+**תשובה נכונה - ג׳**
 
 - **א׳.** had מסמן פעולה שהייתה גמורה לפני אירוע אחר. כאן while מחבר שני דברים שקרו יחד.
-- **ב׳.** נכון. while פירושו ״בזמן ש-״, ולכן אין צורך ב-had.
-- **ג׳.** הבדיקה כבר הסתיימה, ו-while מצמיד אותה לזמן הסבלנות. זה עבר, ולא הווה.
+- **ב׳.** הבדיקה כבר הסתיימה, ו-while מצמיד אותה לזמן הסבלנות. זה עבר, ולא הווה.
+- **ג׳.** נכון. while פירושו ״בזמן ש-״, ולכן אין צורך ב-had.
 
 לא כל עבר צריך had. שואלים: יש כאן שני אירועים, ואחד מהם היה גמור לפני השני?
 
-</details>
+#### שאלה 7
 
-### משימת יישום
+**תשובה נכונה - א׳**
 
-זו משימת הסיום של היחידה. כתוב מייל קצר ללקוח, בחמישה עד שבעה משפטים, על עיכוב בעסקה. השתמש בכל אחד מחמשת הדפוסים לפחות פעם אחת:
+- **א׳.** נכון. המוכר שילם לפני שהוא אמר את זה, ולכן had paid.
+- **ב׳.** pays הוא הווה, והתשלום כבר היה.
+- **ג׳.** has paid אפשרי אחרי told רק כשמדווחים על משהו שעדיין נכון עכשיו. כאן מדובר בתשלום מסוים בעבר.
 
-- to ואחריה ing, אחרי אחד הביטויים מהטבלה.
-- המלצה עם suggest או recommend.
-- had, למה שקרה קודם.
-- will have, למה שיהיה גמור עד מועד.
-- המבנה הקצר עם believed או alleged.
+שורה 9 נראית ״כבדה״, אבל had כאן במקומו.
 
-אחר כך בנה לעצמך רשימת הגהה אישית: שורה אחת לכל דפוס, עם השאלה שתשאל את עצמך לפני ששולחים. שמור אותה, ותוסיף לה שורות ביחידות הבאות.
+#### שאלה 8
 
-לבסוף, פתח מייל אמיתי באנגלית ששלחת החודש, ועבור עליו לפי הרשימה. רשום כמה ממצאים מצאת בכל שורה של הרשימה.
+**תשובה נכונה - ג׳**
 
-<details>
-<summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
+- **א׳.** had שייך לעבר. כאן המועד בעתיד: מועד ההשלמה.
+- **ב׳.** אנחנו אלה שמקבלים את האישור, ולכן בלי been.
+- **ג׳.** נכון. יש מועד בעתיד, ומה שיהיה גמור עד אליו: will have received.
 
-We regret to inform you that the closing will be delayed. When we received the bank's letter, the seller had already missed the deadline for the guarantee. The seller's CEO is believed to have left the country, and we are committed to finding another signatory. We recommend that the company extend the closing date by two weeks. By then, all the documents will have been signed, and we look forward to completing the deal.
+השווה לשורה 10: המשכנתה לא מסלקת את עצמה, ולכן שם צריך been.
 
-**רשימת הגהה לדוגמה**
+#### שאלה 9
 
-- to ואחריה פועל: אפשר לשים the meeting במקום הפועל? אם כן, ing. חוץ מ-agree, right ו-obligation.
-- suggest או recommend: יש אחריו that? אם כן, הפועל כמו שהוא. אם suggest פירושו ״מעיד״, פועל רגיל.
-- שני אירועים בעבר: הסדר ביניהם ברור בלי had?
-- by ומועד בעתיד: מה יהיה גמור עד אז? והאם הדבר עושה את הפעולה בעצמו?
-- alleged, said או believed: הדבר קרה לפני האמירה? אם כן, to have.
-- התאמה ואיות: s אחרי he או she בפועל רגיל, ובדיקת איות לפני ששולחים.
+**תשובה נכונה - ב׳**
 
-**בדיקה עצמית**
+- **א׳.** to have lived היה אומר שהוא גר שם פעם, לפני האמירה. השורה מדברת על עכשיו.
+- **ב׳.** נכון. זה נמשך ממש עכשיו, ולכן to be ו-ing.
+- **ג׳.** כאן ה-to היא חלק מהפועל, כמו אחרי decide בשיעור 1, ולכן לא בא אחריה ing. ing בא רק אחרי be: to be living.
 
-- כל אחד מחמשת הדפוסים מופיע במייל לפחות פעם אחת, בצורה הנכונה.
-- הרשימה האישית כוללת שאלה אחת לכל דפוס, בניסוח שלך.
-- עברת על המייל שכתבת לפי הרשימה, שורה אחרי שורה.
-- עברת לפי הרשימה גם על מייל אמיתי ששלחת, ורשמת כמה ממצאים יש בכל שורה. השורה עם הכי הרבה ממצאים היא הדפוס שכדאי לחזור עליו.
+שורות 12 ו-13 בנויות אותו דבר. ההבדל הוא רק בזמן: חודש שעבר מול עכשיו.
+
+#### שאלה 10
+
+שורה 8: had מציג את העברת המניות כפעולה שכבר הייתה גמורה ברגע שבו בדקנו ברשם.
+
+שורה 10: המשכנתה לא מסלקת את עצמה, ולכן been.
+
+שורה 12: העזיבה קרתה בחודש שעבר, לפני האמירה, ולכן to have left.
 
 </details>
 
 ### סיכום
 
-כתוב את רשימת ההגהה שלך מהזיכרון, בלי להסתכל.
+כתוב מהזיכרון שאלה אחת לכל דפוס, שתשאל את עצמך לפני ששולחים מייל.
 
 - בכתיבה אמיתית אין כותרת שאומרת איזה דפוס נבדק. בודקים כל שורה לפי רשימה.
-- שורה שנראית חשודה היא לא בהכרח שגויה. למשל שורות 3, 5 ו-9 במייל.
+- שורה שנראית חשודה היא לא בהכרח שגויה. למשל שורות 1, 3, 6, 7, 9, 11 ו-13 במייל.
 - have מסמן ״קרה קודם״: בעבר, בעתיד, ובמבנה is said.

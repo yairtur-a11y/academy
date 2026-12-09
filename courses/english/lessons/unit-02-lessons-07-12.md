@@ -52,19 +52,27 @@
 
 אותה שאלה יכולה להופיע בשלוש צורות.
 
-**שאלה ישירה.** שאלה שעומדת לבד, ומסתיימת בסימן שאלה. כך שואלים בפגישה, או בשורה נפרדת במייל:
+#### 1. שאלה ישירה
+
+שאלה שעומדת לבד, ומסתיימת בסימן שאלה. כך שואלים בפגישה, או בשורה נפרדת במייל:
 
 > Where is the file? ✓
 
-**שאלה עקיפה.** אותה שאלה, אבל בתוך משפט אחר. לפניה בא פתיח, כמו Could you tell me או Do you know. כך בנויות רוב הבקשות המנומסות במייל:
+#### 2. שאלה עקיפה
+
+אותה שאלה, אבל בתוך משפט אחר. לפניה בא פתיח, כמו Could you tell me או Do you know. כך בנויות רוב הבקשות המנומסות במייל:
 
 > Could you tell me where the file is? ✓
 
-**שאלה מדווחת.** כשמספרים שמישהו שאל שאלה. לפניה בא פתיח כמו She asked:
+#### 3. שאלה מדווחת
+
+כשמספרים שמישהו שאל שאלה. לפניה בא פתיח כמו She asked:
 
 > She asked me where the file was. ✓
 
-בשם המקצועי, הסוג השני נקרא שאלה עקיפה, והשלישי שאלה מדווחת. בשניהם השאלה כבר לא עומדת לבד. בשיעור נקרא לחלק שבא לפניה, כמו Could you tell me או She asked, ״הפתיחה״.
+#### מה משותף לשאלה עקיפה ולשאלה מדווחת
+
+בשתיהן השאלה כבר לא עומדת לבד. בשיעור נקרא לחלק שבא לפניה, כמו Could you tell me או She asked, ״הפתיחה״.
 
 השווה את שלוש הדוגמאות. בשאלה הישירה is בא לפני the file. בשתי האחרות the file בא קודם. זה כל הסיפור של השיעור.
 
@@ -392,6 +400,127 @@ Is the deposit refundable?
 
 </details>
 
+#### שאלה 6
+
+**מיומנות** · שאלה בתוך משפט: סדר המילים
+
+במייל כתוב:
+
+> Do you know who signed the contract?
+
+מה נכון לגבי המשפט?
+
+- א׳. צריך לתקן ל-who did sign the contract, כי בשאלה בתוך משפט מוסיפים did.
+- ב׳. הוא תקין. who הוא מי שחתם, ולכן אין מילה שקופצת ואין did, ואין מה להחזיר לסדר רגיל.
+- ג׳. צריך לתקן ל-who the contract signed, כי בתוך משפט מי שמדובר בו בא לפני הפועל.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ב׳**
+
+- **א׳.** בשאלה בתוך משפט did דווקא נעלם. וגם בשאלה הישירה Who signed the contract? אין did.
+- **ב׳.** נכון. כשמילת השאלה היא מי שעשה את הפעולה, הסדר זהה בשאלה ישירה ובתוך משפט.
+- **ג׳.** כך יוצא שהחוזה חתם על מישהו. who הוא מי שחתם, ולכן הוא נשאר לפני signed.
+
+העיקרון: כש-who או what הם מי שעשה את הפעולה, אין מה להפוך, והסדר נשאר אותו דבר גם בתוך משפט.
+
+</details>
+
+#### שאלה 7
+
+**מיומנות** · דיווח על שאלה: צורת הפועל
+
+בחר את ההשלמה המתאימה, לפי המילים שבסוגריים.
+
+| משפט | השלמה |
+| --- | --- |
+| Could you tell me what time ___? (the meeting / start) | [{the meeting starts / does the meeting start / does the meeting starts}] |
+| I'm not sure whether ___ my email. (she / receive) | [{she received / did she receive / did she received}] |
+| He asked me where ___ before I joined the firm. (I / work) | [{I had worked / had I worked / did I work}] |
+| She asked if we ___ the report by Friday. (finish) | [{would finish / will we finish / would we finish}] |
+
+<details>
+<summary>פתח משוב</summary>
+
+בשורות 1 ו-2 הפתיחה בהווה, ולכן לא מזיזים את הפועל. רק מחזירים לסדר רגיל: does ו-did נעלמים, וה-s או העבר עוברים לפועל עצמו: starts, received.
+
+בשורה 3 הפתיחה בעבר, והעבודה הייתה עוד לפני שהוא שאל. לכן had worked, כמו ה-past perfect משיעור 3. had I worked הוא סדר של שאלה.
+
+בשורה 4 הפתיחה בעבר, ולכן will הופך ל-would, ובא אחרי we.
+
+</details>
+
+#### שאלה 8
+
+**מיומנות** · שאלה בתוך משפט: סדר המילים
+
+אתה רוצה לשאול את הלקוח מה הוא מציע לעשות. איזה משפט כתוב נכון?
+
+- א׳. Could you let me know what do you suggest doing?
+- ב׳. Could you let me know what you suggest to do?
+- ג׳. Could you let me know what you suggest doing?
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ג׳**
+
+- **א׳.** הפועל אחרי suggest נכון, אבל do שייך לשאלה שעומדת לבד. בתוך משפט הוא נעלם.
+- **ב׳.** הסדר נכון, אבל אחרי suggest לא בא to ופועל. זה הכלל משיעור 2: suggest ואחריו ing.
+- **ג׳.** נכון. סדר רגיל, קודם you ואחריו suggest, ואחרי suggest בא ing.
+
+העיקרון: בשאלה בתוך משפט בודקים גם את הסדר וגם את מה שבא אחרי כל פועל. שתי הטעויות יכולות להופיע באותו משפט.
+
+</details>
+
+#### שאלה 9
+
+**מיומנות** · שאלת כן או לא בתוך משפט
+
+בחר את ההשלמה המתאימה.
+
+| משפט | השלמה |
+| --- | --- |
+| Is the office open on Sunday? → Do you know ___ open on Sunday? | [{if the office is / is the office / if is the office}] |
+| Has the buyer paid? → She asked ___ paid. | [{whether the buyer had / had the buyer / whether had the buyer}] |
+| Where is the nearest station? → Could you tell me ___? | [{where the nearest station is / where is the nearest station / where the nearest station it is}] |
+| The client is deciding ___ to appeal. | [{whether / if / that}] |
+
+<details>
+<summary>פתח משוב</summary>
+
+בשורות 1 ו-2 אין מילת שאלה, ולכן מוסיפים if או whether, ואחריהן סדר רגיל. בשורה 2 הפתיחה בעבר, ולכן has הופך ל-had.
+
+בשורה 3 יש מילת שאלה, where, ואחריה סדר רגיל: קודם the nearest station, ואחריו is. אין צורך להוסיף it.
+
+בשורה 4 אחרי המקום הריק בא to ופועל. במקום כזה רק whether אפשרית, כמו בקטע ״להעמקה: מתי רק whether״.
+
+</details>
+
+#### שאלה 10
+
+**מיומנות** · שאלה בתוך משפט: סדר המילים
+
+משפט הסיום של מייל לצד השני. איזה משפט כתוב נכון?
+
+- א׳. We look forward to hearing when your client will sign.
+- ב׳. We look forward to hear when your client will sign.
+- ג׳. We look forward to hearing when will your client sign.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - א׳**
+
+- **א׳.** נכון. אחרי look forward to בא ing, ואחרי when סדר רגיל: קודם your client, ואחריו will sign.
+- **ב׳.** הסדר נכון, אבל ב-look forward to המילה to היא מילת יחס, ולכן אחריה ing. זה הכלל משיעור 1.
+- **ג׳.** ה-ing נכון, אבל will your client הוא סדר של שאלה.
+
+העיקרון: will נשאר בשאלה בתוך משפט, אבל זז אל אחרי מי שמדובר בו.
+
+</details>
+
 ### שאלות חזרה
 
 #### שאלה 1
@@ -494,26 +623,6 @@ Did you read the contract?
 
 </details>
 
-### משימת יישום
-
-כתוב מייל קצר, בשניים או שלושה משפטים, לעורך הדין של הצד השני. בקש בו שני פרטי מידע: אחד עם when, where או why, ואחד עם whether. השתמש בפתיחה אחת שהיא שאלה, ובפתיחה אחת שהיא משפט רגיל.
-
-אחר כך פתח מייל אמיתי שכתבת באנגלית השבוע. מצא בו כל בקשה שמתחילה ב-Could you, וכל asked. בדוק את סדר המילים ואת סימן הפיסוק.
-
-<details>
-<summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
-
-Could you let us know when your client will return the signed agreement? We would also like to know whether the bank has approved the guarantee.
-
-**בדיקה עצמית**
-
-- אחרי when ואחרי whether בא קודם מי שמדובר בו, ואחריו הפועל.
-- אין do, does או did בחלק שאחרי הפתיחה.
-- סימן שאלה רק אחרי פתיחה שהיא שאלה. אחרי פתיחה שהיא משפט רגיל יש נקודה.
-- במייל האמיתי בדקת כל שאלה שנכנסה לתוך משפט.
-
-</details>
-
 ### סיכום
 
 כתוב במשפט אחד מה משתנה בשאלה כשהיא נכנסת לתוך משפט, ותן דוגמה ממייל.
@@ -606,6 +715,7 @@ Could you let us know when your client will return the signed agreement? We woul
 | until | עד ש- |
 | before / after | לפני ש- / אחרי ש- |
 | unless | אלא אם |
+| by the time | עד ש- |
 | provided that | ובלבד ש- |
 
 > As soon as the bank approves the loan, we will sign. ✓
@@ -678,18 +788,29 @@ won't אחרי if פירושו לרוב ״מסרב״:
 
 עד עכשיו התנאי היה אפשרי. לפעמים if מדבר על משהו שלא קורה עכשיו, או שלא קרה בעבר. בעברית אומרים ״אילו״ ו״היינו״. באנגלית יש לזה שתי צורות:
 
-| על מה מדובר | המשפט |
-| --- | --- |
-| עכשיו: אין לנו זמן | If we had more time, we would check every clause. ✓ |
-| בעבר: לא קראנו את הדוח | If we had read the report, we would have warned you. ✓ |
+#### 1. משהו שלא קורה עכשיו
 
-על משהו שלא קורה עכשיו, הפועל אחרי if בעבר: had. כאן had הוא הפועל have בעבר, ״היה לנו״.
+אין לנו זמן, ואילו היה לנו, היינו בודקים הכול:
 
-על משהו שלא קרה בעבר, בא had ואחריו הצורה השלישית של הפועל: had read. כאן had הוא המילה הקטנה שלפני הפועל, והפועל עצמו הוא read.
+> If we had more time, we would check every clause. ✓
 
-בתוצאה בא would. ועל העבר, would have.
+> If I lived closer to the office, I would walk to work. ✓
 
-מה שקובע כאן את הצורה הוא החלק: would בא רק בתוצאה, ולא בחלק של if. בדיבור, בעיקר באמריקה, שומעים would גם בחלק של if, אבל בכתיבה זו טעות:
+הפועל אחרי if בעבר: had, lived. כאן had הוא הפועל have בעבר, ״היה לנו״. ומדובר בעכשיו, לא בעבר. בתוצאה בא would.
+
+#### 2. משהו שלא קרה בעבר
+
+לא קראנו את הדוח, ולכן לא הזהרנו:
+
+> If we had read the report, we would have warned you. ✓
+
+> If you had called me, I would have come. ✓
+
+אחרי if בא had, ואחריו הצורה השלישית של הפועל: had read, had called. כאן had הוא המילה הקטנה שלפני הפועל, והפועל עצמו הוא read. בתוצאה בא would have.
+
+#### מה קובע את הצורה: באיזה חלק
+
+would בא רק בתוצאה, ולא בחלק של if. בדיבור שומעים לפעמים would גם בחלק של if, אבל בכתיבה זו טעות:
 
 > If we would have known about the lien, we would have objected. ✗
 
@@ -920,6 +1041,127 @@ Unless the tenant ___ the rent, the landlord may terminate the lease.
 
 </details>
 
+#### שאלה 6
+
+**מיומנות** · הפועל אחרי if ו-as soon as
+
+אתה רוצה לדעת אם הלקוח יגיע לפגישה. איזה משפט כתוב נכון?
+
+- א׳. Please let me know if will the client attend the meeting.
+- ב׳. Please let me know if the client will attend the meeting.
+- ג׳. Please let me know whether does the client attend the meeting.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ב׳**
+
+- **א׳.** will נכון כאן, אבל הוא בא לפני the client, וזה סדר של שאלה. בשאלה בתוך משפט, כמו בשיעור 7, קודם מי שמדובר בו.
+- **ב׳.** נכון. אפשר לשים whether במקום if, ולכן זו שאלה ולא תנאי, ו-will נשאר. הסדר רגיל.
+- **ג׳.** does שייך לשאלה שעומדת לבד. בתוך משפט הוא נעלם. וגם השאלה היא על העתיד, ולכן will.
+
+העיקרון: כש-if פירושו ״האם״, will נשאר, ובא אחרי מי שמדובר בו.
+
+</details>
+
+#### שאלה 7
+
+**מיומנות** · if על משהו שלא קרה: איזו צורה
+
+הצורה משתנה ממשפט למשפט. בחר את הצורה המתאימה.
+
+| משפט | הצורה הנכונה |
+| --- | --- |
+| If I ___ the answer, I would tell you. (know) | [{knew / know / would know}] |
+| If she ___ the train, she would have arrived on time. (catch) | [{had caught / caught / would have caught}] |
+| If it ___ tomorrow, the party will move indoors. (rain) | [{rains / will rain / rained}] |
+| We'll wait here until the taxi ___. (arrive) | [{arrives / will arrive / would arrive}] |
+
+<details>
+<summary>פתח משוב</summary>
+
+בשורה 1 התוצאה היא would, ומדובר בעכשיו: אני לא יודע. לכן עבר: knew.
+
+בשורה 2 התוצאה היא would have, כלומר משהו שלא קרה בעבר, ולכן had caught.
+
+בשורות 3 ו-4 מדובר בעתיד אפשרי, אחרי if ו-until. לכן הווה, בלי will.
+
+</details>
+
+#### שאלה 8
+
+**מיומנות** · המשמעות של unless
+
+הכוונה: אם הוא לא יתקשר, נצא בלעדיו. איזה משפט אומר את זה?
+
+- א׳. Unless he doesn't call, we'll leave without him.
+- ב׳. If he calls, we'll leave without him.
+- ג׳. Unless he calls, we'll leave without him.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ג׳**
+
+- **א׳.** unless כבר כולל ״לא״. עם doesn't יוצא שנצא בלעדיו דווקא אם הוא יתקשר.
+- **ב׳.** כאן נצא בלעדיו אם הוא כן יתקשר. זה ההפך מהכוונה.
+- **ג׳.** נכון. unless פירושו ״אם לא״, ואחריו הווה.
+
+העיקרון: unless אומר ״אם לא״. לכן אחריו המשפט חיובי.
+
+</details>
+
+#### שאלה 9
+
+**מיומנות** · if על משהו שלא קרה: איזו צורה
+
+פספסנו את הטיסה, כי לא יצאנו מוקדם. השלם את המשפט:
+
+If we ___ earlier, we would have caught the flight.
+
+- א׳. left
+- ב׳. had left
+- ג׳. would leave
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ב׳**
+
+- **א׳.** left אחרי if מדבר על עכשיו, כמו If we had more time. כאן מדובר במשהו שלא קרה בעבר.
+- **ב׳.** נכון. had ואחריו הצורה השלישית. זו אותה צורה כמו ה-past perfect משיעור 3, אבל כאן היא אומרת ״אילו״.
+- **ג׳.** would בא רק בתוצאה, ולא בחלק של if.
+
+העיקרון: כשהתוצאה היא would have, אחרי if בא had ופועל.
+
+</details>
+
+#### שאלה 10
+
+**מיומנות** · הפועל אחרי if ו-as soon as
+
+בחר את הצורה המתאימה של הפועל שבסוגריים.
+
+| משפט | הצורה הנכונה |
+| --- | --- |
+| By the time you ___, we will have finished the meeting. (arrive) | [{arrive / will arrive / would arrive}] |
+| When the contract ___ ready, I'll send you a copy. (be) | [{is / will be / would be}] |
+| Do you know when the contract ___ ready? (be) | [{will be / would be / is being}] |
+| If we had more staff, we ___ faster. (work) | [{would work / will work / had worked}] |
+
+<details>
+<summary>פתח משוב</summary>
+
+בשורה 1 by the time פותח זמן בעתיד, ולכן הווה: arrive. בתוצאה בא will have finished, כמו בשיעור 4.
+
+בשורה 2 when פירושו ״כאשר״, ולכן הווה: is.
+
+בשורה 3 when פירושו ״מתי״. זו שאלה בתוך משפט, ולכן will נשאר.
+
+בשורה 4 מדובר במשהו שלא קורה עכשיו: אין לנו מספיק אנשים. בתוצאה בא would.
+
+</details>
+
 ### שאלות חזרה
 
 #### שאלה 1
@@ -995,27 +1237,6 @@ Unless the court ___ otherwise, the hearing will take place on Monday.
 
 </details>
 
-### משימת יישום
-
-כתוב שלושה משפטים במייל ללקוח לפני חתימה: תנאי אחד על מה שיקרה אם הבנק יאשר, בקשה אחת עם if שפירושו ״האם״, ומשפט אחד על מה שהיינו עושים אילו ידענו משהו.
-
-אחר כך פתח מייל או חוזה אמיתי שכתבת באנגלית. מצא בו כל if, when, unless ו-as soon as, ובדוק: האם בא אחריהם will? אם כן, האם if שם פירושו ״האם״?
-
-<details>
-<summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
-
-If the bank approves the loan by Thursday, we will sign the agreement on Monday. Please let us know if the seller will attend the signing. If we had known about the lien in March, we would have raised it with the seller then.
-
-**בדיקה עצמית**
-
-- בתנאי על העתיד: הווה אחרי if, ו-will בתוצאה.
-- בבקשה: אפשר לשים whether במקום if, ולכן will נשאר.
-- במשפט על מה שלא קרה: had אחרי if, ו-would have בתוצאה.
-- אין would בחלק של if, ואין not אחרי unless.
-- במסמך האמיתי בדקת כל if, when, unless ו-as soon as.
-
-</details>
-
 ### סיכום
 
 כתוב במשפט אחד מתי לא כותבים will אחרי if, ומתי כן.
@@ -1084,7 +1305,7 @@ would בא רק בתוצאה. על משהו שלא קרה בעבר, אחרי if 
 
 > When we checked the register, the seller had already transferred the shares. ✓
 
-ההעברה הייתה גמורה לפני הבדיקה, ולכן had transferred. גם already transferred, בלי had, נשמע, בעיקר באנגלית אמריקאית. במסמך כתוב had ברור יותר.
+ההעברה הייתה גמורה לפני הבדיקה, ולכן had transferred. גם already transferred, בלי had, נשמע לפעמים, בעיקר בדיבור. במסמך כתוב had ברור יותר.
 
 היום נראה עבר שמשמעותו אחרת: לא ״קודם״, אלא ״לא באמת״.
 
@@ -1114,24 +1335,39 @@ had מדבר על עכשיו, ואומר שאין לנו זמן. זה אותו �
 
 ### wish: ״הלוואי״
 
-wish אומר ״הלוואי״. הוא מדבר על משהו שאינו המצב, או על משהו שקרה וחבל שקרה:
+wish אומר ״הלוואי״. הוא מדבר על משהו שאינו המצב, או על משהו שקרה וחבל שקרה. יחד עם hope, יש כאן שלוש אפשרויות:
 
-| מה רוצים לומר | דוגמה |
-| --- | --- |
-| הלוואי שהמצב עכשיו היה אחר | I wish we had a bigger team. ✓ |
-| הלוואי שלא היינו עושים את זה | I wish we hadn't signed that lease. ✓ |
+#### 1. משאלה על עכשיו: wish ועבר
 
-על עכשיו, הפועל אחרי wish בעבר: had, knew, agreed. על משהו שכבר קרה, בא had ואחריו הצורה השלישית: hadn't signed.
+הלוואי שהמצב עכשיו היה אחר. הפועל אחרי wish בעבר: had, knew, agreed.
 
-ומה אם הדבר עוד אפשרי? אז לא wish, אלא hope, עם פועל רגיל:
+> I wish we had a bigger team. ✓
+
+> I wish I knew the answer. ✓
+
+#### 2. חרטה על משהו שקרה: wish ו-had
+
+הלוואי שלא היינו עושים את זה. בא had, ואחריו הצורה השלישית של הפועל.
+
+> I wish we hadn't signed that lease. ✓
+
+> I wish I had called her yesterday. ✓
+
+#### 3. משהו שעוד אפשרי: hope
+
+כשהדבר עוד יכול לקרות, לא כותבים wish, אלא hope, עם פועל רגיל:
 
 > I hope the bank agrees. ✓
 
-כלומר, אולי הוא יסכים.
+כלומר, אולי הוא יסכים. השווה:
 
 > I wish the bank agreed. ✓
 
 כלומר, הוא לא מסכים, והלוואי שהיה מסכים.
+
+#### עוד שימושים של wish
+
+ל-wish יש עוד כמה שימושים, פחות נפוצים. אין צורך לזכור אותם עכשיו.
 
 <details>
 <summary>להעמקה: wish עם would ו-could, ו-wish של ברכה</summary>
@@ -1192,11 +1428,11 @@ it's time פירושו ״הגיע הזמן״. would rather, ובקיצור I'd r
 
 > I'd rather you hadn't told him. ✓
 
-באנגלית אמריקאית שומעים גם צורה בלי didn't:
+יש גם צורה בלי didn't, עם not ישר לפני הפועל:
 
 > I'd rather you not forward it. ✓
 
-זו צורה תקינה, בעיקר באמריקה. הצורה הבטוחה בכל מקום היא didn't.
+זו צורה תקינה, אבל didn't נפוצה יותר, והיא הצורה שהשיעור מתרגל.
 
 </details>
 
@@ -1400,6 +1636,131 @@ It's high time the parties ___ the dispute.
 
 </details>
 
+#### שאלה 6
+
+**מיומנות** · it's time ו-would rather: איזו צורה
+
+השלם את המשפט:
+
+It's time for the team ___ a break.
+
+- א׳. took
+- ב׳. to take
+- ג׳. take
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ב׳**
+
+- **א׳.** עבר בא רק כשמי שעושה את הפעולה בא מיד אחרי it's time. כאן לפניו יש for.
+- **ב׳.** נכון. כשמי שעושה את הפעולה בא עם for, כותבים to ופועל.
+- **ג׳.** אחרי for the team צריך to לפני הפועל.
+
+העיקרון: It's time we took a break, אבל It's time for the team to take a break. ה-for משנה את המבנה.
+
+</details>
+
+#### שאלה 7
+
+**מיומנות** · it's time ו-would rather: איזו צורה
+
+הצורה משתנה ממשפט למשפט. בחר את הצורה המתאימה.
+
+| משפט | הצורה הנכונה |
+| --- | --- |
+| I wish I ___ Spanish. It would help with this client. (speak) | [{spoke / speak / will speak}] |
+| It's late. It's time the kids ___ to bed. (go) | [{went / will go / to go}] |
+| I'd rather we ___ by train. It's cheaper. (travel) | [{traveled / will travel / are traveling}] |
+| I hope it ___ sunny on Saturday. (be) | [{is / were / would be}] |
+
+<details>
+<summary>פתח משוב</summary>
+
+בשורה 1 משאלה על עכשיו: אני לא מדבר ספרדית. לכן עבר: spoke.
+
+בשורות 2 ו-3 בא מי שעושה את הפעולה מיד אחרי it's time ו-would rather, ולכן עבר: went, traveled. בשורה 2 to go היה מתאים רק עם for לפני מי שעושה את הפעולה: It's time for the kids to go to bed.
+
+בשורה 4 מזג האוויר עוד יכול להיות נעים, ולכן hope ופועל רגיל: is.
+
+</details>
+
+#### שאלה 8
+
+**מיומנות** · it's time ו-would rather: איזו צורה
+
+ארבעה ביטויים שמדברים על מה שצריך לקרות. בחר את הצורה המתאימה של check.
+
+| משפט | הצורה הנכונה |
+| --- | --- |
+| I suggest that he ___ the contract first. (check) | [{check / checked / checks}] |
+| I'd rather he ___ the contract first. (check) | [{checked / checks / will check}] |
+| It's time he ___ the contract. (check) | [{checked / check / checks}] |
+| I recommend ___ the contract first. (check) | [{checking / to check / checked}] |
+
+<details>
+<summary>פתח משוב</summary>
+
+כל המשפטים מדברים על משהו שצריך לקרות, אבל כל ביטוי בא עם צורה משלו.
+
+בשורה 1 זה הכלל משיעור 2: אחרי suggest that ומי שיעשה, הפועל בא כמו שהוא, בלי s: check.
+
+בשורות 2 ו-3, אחרי would rather ו-it's time ומי שעושה את הפעולה, הפועל בעבר: checked.
+
+בשורה 4, גם משיעור 2: אחרי recommend, כשלא כתוב מי יעשה, בא ing.
+
+</details>
+
+#### שאלה 9
+
+**מיומנות** · בקשה מנומסת: איזו צורה
+
+השלם את הבקשה:
+
+I was wondering whether ___ free for a call on Thursday.
+
+- א׳. were you
+- ב׳. are you
+- ג׳. you were
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ג׳**
+
+- **א׳.** were you הוא סדר של שאלה. אחרי whether בא סדר רגיל, כמו בשיעור 7.
+- **ב׳.** are you הוא סדר של שאלה. אחרי whether בא סדר רגיל.
+- **ג׳.** נכון. סדר רגיל, והעבר רק מנמס. מדובר ביום חמישי הקרוב, ולא בעבר.
+
+העיקרון: was wondering ועבר אחריו הם נימוס. אחרי whether או if בא סדר רגיל.
+
+</details>
+
+#### שאלה 10
+
+**מיומנות** · wish: איזו צורה
+
+התוצאות של המבחן יפורסמו מחר. השלם את המשפט:
+
+___ I passed the exam.
+
+- א׳. I hope
+- ב׳. I wish
+- ג׳. I'd rather
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - א׳**
+
+- **א׳.** נכון. עוד לא ידוע אם עברתי, ולכן hope. כאן passed הוא עבר רגיל: המבחן כבר היה, ורק התוצאה עוד לא ידועה.
+- **ב׳.** wish ועבר אומר ״זה לא המצב״, כאילו ברור שלא עברתי.
+- **ג׳.** would rather הוא העדפה בין אפשרויות, ולא תקווה לגבי תוצאה.
+
+העיקרון: כשהתוצאה עוד לא ידועה, כותבים hope. wish רק על מה שאינו המצב, או על מה שכבר קרה.
+
+</details>
+
 ### שאלות חזרה
 
 #### שאלה 1
@@ -1473,27 +1834,6 @@ The client would rather we ___ the settlement offer to the press.
 
 </details>
 
-### משימת יישום
-
-כתוב שלושה משפטים במייל לעמית בצוות, אחרי שהלקוח החליט לא לחתום: חרטה אחת עם wish, משפט אחד עם it's time או would rather, ובקשה מנומסת אחת עם could.
-
-אחר כך פתח מייל אמיתי שכתבת באנגלית השבוע. מצא בו כל wish, hope ו-would rather, וכל בקשה שמתחילה ב-can, ובדוק את צורת הפועל.
-
-<details>
-<summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
-
-I wish we had raised the tax issue earlier in the negotiations. It's time we told the client what the alternatives are. Could you send me the draft memo by tomorrow morning?
-
-**בדיקה עצמית**
-
-- אחרי wish, על משהו שכבר קרה: had ופועל.
-- אחרי it's time או would rather, כשבא אחריהם מי שעושה את הפעולה: עבר.
-- בבקשה כתבת could, שרכה יותר מ-can. גם can תקין, אבל פחות מנומס.
-- על משהו שעוד אפשרי כתבת hope, ולא wish.
-- במייל האמיתי בדקת כל wish, hope ו-would rather.
-
-</details>
-
 ### סיכום
 
 כתוב במשפט אחד למה אחרי it's time בא לפעמים עבר, אף שמדובר בעכשיו.
@@ -1506,7 +1846,7 @@ I wish we had raised the tax issue earlier in the negotiations. It's time we tol
 
 ## שיעור 10 - which, that ו-who
 
-**משך משוער** · 19 דקות
+**משך משוער** · 20 דקות
 
 **רמת קושי** · מאתגר
 
@@ -1575,19 +1915,27 @@ I wish we had raised the tax issue earlier in the negotiations. It's time we tol
 
 ### תיאור שבוחר ותיאור שמוסיף
 
-**תיאור שבוחר.** הוא אומר על איזה מהם מדובר. בלי פסיקים:
+#### 1. תיאור שבוחר: בלי פסיקים
+
+הוא אומר על איזה מהם מדובר:
 
 > The clause that caused the dispute is clause 9. ✓
 
-בחוזה יש הרבה סעיפים, והתיאור בוחר אחד מהם. בלעדיו לא ברור על איזה סעיף מדובר.
+> The phone that I bought last week has stopped working. ✓
 
-**תיאור שמוסיף.** כבר ברור על מה מדובר, והתיאור רק מוסיף מידע. בין פסיקים, כמו בסוגריים:
+בחוזה יש הרבה סעיפים, והתיאור בוחר אחד מהם. בלעדיו לא ברור על איזה סעיף מדובר. וכך גם הטלפון: מדובר בזה שקניתי בשבוע שעבר.
+
+#### 2. תיאור שמוסיף: בין פסיקים
+
+כבר ברור על מה מדובר, והתיאור רק מוסיף מידע. הפסיקים עובדים כמו סוגריים:
 
 > Our main office, which is in Tel Aviv, employs 40 lawyers. ✓
 
-יש לנו משרד ראשי אחד. גם בלי ״שנמצא בתל אביב״ ברור על איזה משרד מדובר.
+> My mother, who lives in Haifa, calls me every day. ✓
 
-בשם המקצועי, הראשון נקרא תיאור שבוחר, והשני תיאור שמוסיף.
+יש לנו משרד ראשי אחד, ויש לי אמא אחת. גם בלי התיאור ברור על מי מדובר.
+
+#### איזו מילה מתאימה לכל סוג
 
 | למה מתייחסים | תיאור שבוחר: בלי פסיקים | תיאור שמוסיף: בין פסיקים |
 | --- | --- | --- |
@@ -1633,10 +1981,16 @@ whose מציין שייכות. הוא מתאים גם לאנשים וגם לדב
 
 > a company whose shares are listed ✓
 
+שים לב: who's, עם גרש, הוא קיצור של who is, ולא שייכות:
+
+> the supplier who's prices are the lowest ✗
+
+> the supplier whose prices are the lowest ✓
+
 <details>
 <summary>להעמקה: that או which בלי פסיקים</summary>
 
-בתיאור שבוחר גם that וגם which נכונות. באנגלית אמריקאית, ובהרבה מדריכי ניסוח משפטי, מעדיפים that, כדי שיהיה ברור שהתיאור בוחר. באנגלית בריטית which בלי פסיקים נפוצה מאוד, והיא אינה טעות.
+בתיאור שבוחר גם that וגם which נכונות. בהרבה מדריכי כתיבה, ובניסוח משפטי בפרט, מעדיפים that, כדי שיהיה ברור שהתיאור בוחר. which בלי פסיקים אינה טעות.
 
 לאנשים כותבים who. גם that מקובל לאנשים, כשאין פסיקים, אבל בכתיבה רשמית who עדיף:
 
@@ -1649,7 +2003,7 @@ whose מציין שייכות. הוא מתאים גם לאנשים וגם לדב
 
 whom בא בכתיבה רשמית, כשהאדם הוא מי שהפעולה נעשתה עליו. הבדיקה: אם בתיאור היית אומר him, כתוב whom. אם he, כתוב who:
 
-> Mr Cohen, whom you met last week, will join the call. ✓
+> Mr. Cohen, whom you met last week, will join the call. ✓
 
 כאן היית אומר him, ולכן whom. בדיבור גם who מקובל.
 
@@ -1708,18 +2062,18 @@ which יכולה לתאר את כל מה שנאמר לפניה, ולא רק מי
 סעיפים מתוך הסכם הלוואה.
 
 - [ ] The Lender, which is incorporated in Cyprus, has appointed an agent.
-- [x] All payments shall be made to Mr Levy, that acts as the Lender's agent.
-- [ ] Mr Cohen, who signed on behalf of the Borrower, is a director of the company.
+- [x] All payments shall be made to Mr. Levy, that acts as the Lender's agent.
+- [ ] Mr. Cohen, who signed on behalf of the Borrower, is a director of the company.
 - [ ] Any notice that is sent by email shall be deemed received on the next Business Day.
 
 תיקונים:
-- א׳. All payments shall be made to Mr Levy who acts as the Lender's agent.
-- ב׳. All payments shall be made to Mr Levy, which acts as the Lender's agent.
-- ג׳. All payments shall be made to Mr Levy, who acts as the Lender's agent.
+- א׳. All payments shall be made to Mr. Levy who acts as the Lender's agent.
+- ב׳. All payments shall be made to Mr. Levy, which acts as the Lender's agent.
+- ג׳. All payments shall be made to Mr. Levy, who acts as the Lender's agent.
 
 תשובה: ג׳
 
-הסבר: Mr Levy כבר ברור, ולכן התיאור מוסיף. צריך פסיק, ואחרי פסיק לא בא that. הוא אדם, ולכן who. בתיקון א׳ הפסיק נמחק, וזה כאילו יש כמה אנשים בשם הזה. בתיקון ב׳ which, שמתאימה לדברים ולא לאדם. השורה הראשונה תקינה: the Lender הוא מונח מוגדר, ולכן פסיקים ו-which. גם השלישית תקינה: Mr Cohen כבר ברור, והוא אדם, ולכן פסיקים ו-who. גם הרביעית: רק הודעה שנשלחה במייל, ולכן בלי פסיקים.
+הסבר: Mr. Levy כבר ברור, ולכן התיאור מוסיף. צריך פסיק, ואחרי פסיק לא בא that. הוא אדם, ולכן who. בתיקון א׳ הפסיק נמחק, וזה כאילו יש כמה אנשים בשם הזה. בתיקון ב׳ which, שמתאימה לדברים ולא לאדם. השורה הראשונה תקינה: the Lender הוא מונח מוגדר, ולכן פסיקים ו-which. גם השלישית תקינה: Mr. Cohen כבר ברור, והוא אדם, ולכן פסיקים ו-who. גם הרביעית: רק הודעה שנשלחה במייל, ולכן בלי פסיקים.
 ```
 
 ### תרגול
@@ -1760,7 +2114,7 @@ Our main office, ___ is in Tel Aviv, employs 40 lawyers.
 | The contract, ___ was signed yesterday, is now binding. | [{which / that / what}] |
 | This is the clause ___ caused the dispute. | [{that / what / who}] |
 | The lawyer ___ drafted the agreement has left the firm. | [{who / which / what}] |
-| Mr Cohen, ___ joined the firm last year, will lead the team. | [{who / that / which}] |
+| Mr. Cohen, ___ joined the firm last year, will lead the team. | [{who / that / which}] |
 | The documents ___ we received yesterday are incomplete. | [{that / what / who}] |
 
 <details>
@@ -1830,7 +2184,7 @@ The Seller shall compensate the Buyer for the defects, which were found during t
 באיזה משפט חסרים פסיקים סביב התיאור?
 
 - א׳. The lawyer who represents the buyer has resigned.
-- ב׳. Ms Katz who represents the buyer has resigned.
+- ב׳. Ms. Katz who represents the buyer has resigned.
 - ג׳. Any claim that is made after Closing is excluded.
 
 <details>
@@ -1839,10 +2193,133 @@ The Seller shall compensate the Buyer for the defects, which were found during t
 **תשובה נכונה - ב׳**
 
 - **א׳.** תקין. יש הרבה עורכי דין, והתיאור בוחר את זה שמייצג את הקונה.
-- **ב׳.** נכון, כאן חסרים פסיקים. Ms Katz כבר ברורה, והתיאור רק מוסיף עליה מידע.
+- **ב׳.** נכון, כאן חסרים פסיקים. Ms. Katz כבר ברורה, והתיאור רק מוסיף עליה מידע.
 - **ג׳.** תקין. התיאור מגביל: רק תביעות שהוגשו אחרי ההשלמה.
 
 העיקרון: אחרי שם של אדם או מונח מוגדר, התיאור בדרך כלל מוסיף, ולכן בא בין פסיקים.
+
+</details>
+
+#### שאלה 6
+
+**מיומנות** · that, which או who: איזו מילה
+
+השלם את המשפט:
+
+My sister, ___ lives in Boston, is a nurse.
+
+- א׳. that
+- ב׳. which
+- ג׳. who
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ג׳**
+
+- **א׳.** אחרי פסיק לא בא that.
+- **ב׳.** which מתאימה לדברים, ואחות היא אדם.
+- **ג׳.** נכון. התיאור מוסיף מידע, ולכן פסיקים. מדובר באדם, ולכן who.
+
+העיקרון: בין פסיקים כותבים who לאנשים ו-which לדברים.
+
+</details>
+
+#### שאלה 7
+
+**מיומנות** · who, which או whose
+
+בחר את המילה המחברת המתאימה.
+
+| משפט | השלמה |
+| --- | --- |
+| The laptop ___ I bought last month is already broken. | [{that / what / who}] |
+| Chicago, ___ is my favorite city, is very cold in winter. | [{which / that / what}] |
+| The man ___ car was stolen called the police. | [{whose / who / which}] |
+| Our neighbors, ___ moved here last year, are very friendly. | [{who / that / which}] |
+
+<details>
+<summary>פתח משוב</summary>
+
+בשורה 1 התיאור בוחר: המחשב שקניתי בחודש שעבר. לכן בלי פסיקים, ו-that.
+
+בשורה 2 יש רק שיקגו אחת, והתיאור מוסיף. לכן פסיקים ו-which.
+
+בשורה 3 שייכות, המכונית של האיש, ולכן whose.
+
+בשורה 4 יש פסיקים, ומדובר באנשים, ולכן who.
+
+</details>
+
+#### שאלה 8
+
+**מיומנות** · פסיקים סביב התיאור
+
+יש לי שלושה אחים, ורק אחד מהם גר בדנבר. איזה משפט מתאים?
+
+- א׳. My brother, who lives in Denver, is a doctor.
+- ב׳. My brother who lives in Denver is a doctor.
+- ג׳. My brother, that lives in Denver, is a doctor.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ב׳**
+
+- **א׳.** עם פסיקים התיאור רק מוסיף מידע, כאילו יש לי אח אחד. אבל יש לי שלושה.
+- **ב׳.** נכון. התיאור בוחר את האח שגר בדנבר, ולכן בלי פסיקים.
+- **ג׳.** אחרי פסיק לא בא that.
+
+העיקרון: כשהתיאור אומר על מי מבין כמה מדובר, הוא בא בלי פסיקים.
+
+</details>
+
+#### שאלה 9
+
+**מיומנות** · that, which או who: איזו מילה
+
+בחר את ההשלמה המתאימה. בחלק מהשורות בודקים נושא משיעור קודם.
+
+| משפט | השלמה |
+| --- | --- |
+| If the client ___ called yesterday calls again, please take a message. | [{who / which / what}] |
+| If the client who called yesterday ___ again, please take a message. (call) | [{calls / will call / would call}] |
+| I wish the hotel ___ we booked were closer to the beach. | [{that / what / who}] |
+| I wish the hotel that we booked ___ closer to the beach. (be) | [{were / is / will be}] |
+
+<details>
+<summary>פתח משוב</summary>
+
+בשורה 1 התיאור בוחר את הלקוח שהתקשר אתמול, והוא אדם. לכן who, בלי פסיקים.
+
+בשורה 2 זה תנאי על העתיד, כמו בשיעור 8, ולכן הווה: calls.
+
+בשורה 3 התיאור בוחר את המלון שהזמנו. מלון הוא דבר, ולכן that.
+
+בשורה 4 זו משאלה על עכשיו, כמו בשיעור 9, ולכן עבר: were.
+
+</details>
+
+#### שאלה 10
+
+**מיומנות** · who, which או whose
+
+איזה משפט כתוב נכון?
+
+- א׳. I suggest using the supplier whose prices are the lowest.
+- ב׳. I suggest to use the supplier whose prices are the lowest.
+- ג׳. I suggest using the supplier who's prices are the lowest.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - א׳**
+
+- **א׳.** נכון. אחרי suggest בא ing, ו-whose מציין שייכות: המחירים של הספק.
+- **ב׳.** whose נכון, אבל אחרי suggest לא בא to ופועל. זה הכלל משיעור 2.
+- **ג׳.** who's הוא קיצור של who is, ולא שייכות. המשפט היה אומר ״הספק שהוא המחירים״.
+
+העיקרון: whose פירושו ״ששלו״. who's פירושו ״שהוא״.
 
 </details>
 
@@ -1919,26 +2396,6 @@ The Property, ___ is located in Haifa, is subject to a mortgage.
 
 </details>
 
-### משימת יישום
-
-כתוב שני סעיפים קצרים בהסכם שירותים: אחד עם תיאור שבוחר ומגביל את ההתחייבות, ואחד עם תיאור שמוסיף מידע על אחד הצדדים.
-
-אחר כך פתח חוזה או מייל אמיתי שכתבת באנגלית. מצא בו כל that, which ו-who שבאים אחרי שם של אדם או דבר, ובדוק: האם יש פסיק לפניהם, והאם התיאור צריך לצמצם?
-
-<details>
-<summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
-
-The Supplier shall correct any error that is reported within 14 days after delivery. The Customer, which is a subsidiary of Alpha Holdings Ltd, may assign this Agreement to its parent company.
-
-**בדיקה עצמית**
-
-- התיאור שמגביל כתוב בלי פסיקים, עם that או which.
-- התיאור שמוסיף כתוב בין פסיקים, עם which לחברה או who לאדם.
-- אין that אחרי פסיק.
-- במסמך האמיתי בדקת כל תיאור: האם הפסיקים מתאימים למה שהתכוונת?
-
-</details>
-
 ### סיכום
 
 כתוב במשפט אחד איך פסיק אחד יכול לשנות את ההיקף של סעיף בחוזה.
@@ -1976,7 +2433,7 @@ hardly פירושה ״כמעט לא״. המשפט כבר שלילי, ולכן ה
 
 </details>
 
-השיעור הזה קצר, כי ״נכון?״ כזה שייך בעיקר לשיחה: בפגישה, בטלפון עם לקוח, או במייל לא רשמי לעמית.
+ההסבר בשיעור הזה קצר, כי ״נכון?״ כזה שייך בעיקר לשיחה: בפגישה, בטלפון עם לקוח, או במייל לא רשמי לעמית.
 
 ### שחזור קצר
 
@@ -2060,11 +2517,29 @@ unless כבר כולל ״לא״, ואחריו הווה.
 
 את אלה פשוט זוכרים:
 
-| משפט שמתחיל ב- | ה״נכון?״ | דוגמה |
-| --- | --- | --- |
-| I am | aren't I | I'm on the call at three, aren't I? ✓ |
-| Let's | shall we | Let's start, shall we? ✓ |
-| There is | isn't there | There's a problem, isn't there? ✓ |
+#### 1. אחרי I'm בא aren't I
+
+המילה הקטנה כאן היא am, אבל ב״נכון?״ כותבים aren't I, ולא isn't I:
+
+> I'm on the call at three, aren't I? ✓
+
+> I'm next, aren't I? ✓
+
+#### 2. אחרי Let's בא shall we
+
+Let's היא הצעה לעשות משהו יחד, וה״נכון?״ שלה קבוע:
+
+> Let's start, shall we? ✓
+
+> Let's take a short break, shall we? ✓
+
+#### 3. אחרי There is בא isn't there
+
+there נשאר גם ב״נכון?״, ולא הופך ל-it:
+
+> There's a problem, isn't there? ✓
+
+> There's a meeting on Monday, isn't there? ✓
 
 ### במייל רשמי: בקשה ישירה לאישור
 
@@ -2236,6 +2711,131 @@ You received our letter, didn't you?
 
 </details>
 
+#### שאלה 6
+
+**מיומנות** · ״נכון?״ בסוף משפט: חיובי או שלילי
+
+השלם את המשפט:
+
+It's a beautiful day, ___?
+
+- א׳. doesn't it
+- ב׳. is it
+- ג׳. isn't it
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ג׳**
+
+- **א׳.** המילה הקטנה במשפט היא is, ולכן לא משתמשים ב-do.
+- **ב׳.** המשפט חיובי, ולכן ה״נכון?״ צריך להיות שלילי.
+- **ג׳.** נכון. is הופך ל-isn't, ו-it נשאר it.
+
+העיקרון: כשיש במשפט is, are או was, הן משמשות ב״נכון?״. משפט חיובי מקבל ״נכון?״ שלילי.
+
+</details>
+
+#### שאלה 7
+
+**מיומנות** · ״נכון?״ בסוף משפט: חיובי או שלילי
+
+בחר את ה״נכון?״ המתאים.
+
+| משפט | ״נכון?״ |
+| --- | --- |
+| You can drive, ___? | [{can't you / don't you / aren't you}] |
+| Your brother lives in New York, ___? | [{doesn't he / isn't he / don't he}] |
+| We'll finish by six, ___? | [{won't we / will we / don't we}] |
+| Nothing has changed, ___? | [{has it / hasn't it / have they}] |
+
+<details>
+<summary>פתח משוב</summary>
+
+בשורה 1 המילה הקטנה היא can, ולכן can't you.
+
+בשורה 2 אין מילה קטנה לפני lives, ולכן does. ה-s של lives אומרת שזה he, ולכן doesn't he, ולא don't.
+
+בשורה 3 we'll הוא we will. will בשלילה הוא won't.
+
+בשורה 4 nothing הופך את המשפט לשלילי, ולכן ה״נכון?״ חיובי, ואחרי nothing בא it.
+
+</details>
+
+#### שאלה 8
+
+**מיומנות** · ״נכון?״ בסוף משפט: חיובי או שלילי
+
+איזה משפט כתוב נכון כולו?
+
+- א׳. You're used to working late, aren't you?
+- ב׳. You're used to work late, aren't you?
+- ג׳. You're used to working late, don't you?
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - א׳**
+
+- **א׳.** נכון. ב-be used to המילה to היא מילת יחס, ולכן working, כמו בשיעור 1. המילה הקטנה היא are, ולכן aren't you.
+- **ב׳.** ה״נכון?״ תקין, אבל אחרי be used to בא ing. זה הכלל משיעור 1.
+- **ג׳.** working נכון, אבל המילה הקטנה כאן היא are, ולא do.
+
+העיקרון: ה״נכון?״ חוזר על המילה הקטנה שבמשפט. you're פירושו you are, ולכן aren't you.
+
+</details>
+
+#### שאלה 9
+
+**מיומנות** · ״נכון?״ בסוף משפט: חיובי או שלילי
+
+בחר את ה״נכון?״ המתאים. בחלק מהשורות יש צורות מיחידה 1.
+
+| משפט | ״נכון?״ |
+| --- | --- |
+| You had already left when she called, ___? | [{hadn't you / didn't you / weren't you}] |
+| By Friday, they'll have finished, ___? | [{won't they / haven't they / will they}] |
+| Little was said about the price, ___? | [{was it / wasn't it / was there}] |
+| There weren't any problems, ___? | [{were there / weren't there / were they}] |
+
+<details>
+<summary>פתח משוב</summary>
+
+בשורה 1 המילה הקטנה היא had, של ה-past perfect משיעור 3. לכן hadn't you, ולא didn't.
+
+בשורה 2 they'll have finished הוא העתיד המושלם משיעור 4. המילה הקטנה הראשונה היא will, ולכן won't they.
+
+בשורה 3 little פירושה ״מעט״, וזו שלילה. לכן ה״נכון?״ חיובי, ואחרי little, כמו אחרי nothing, בא it.
+
+בשורה 4 המשפט שלילי, ולכן ה״נכון?״ חיובי, ו-there נשאר there.
+
+</details>
+
+#### שאלה 10
+
+**מיומנות** · ״נכון?״ אחרי ביטויים קבועים
+
+השלם את המשפט:
+
+I'm not late, ___?
+
+- א׳. aren't I
+- ב׳. am I
+- ג׳. do I
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ב׳**
+
+- **א׳.** aren't I בא אחרי I'm חיובי. כאן המשפט שלילי, ולכן ה״נכון?״ חיובי.
+- **ב׳.** נכון. המשפט שלילי, ולכן ה״נכון?״ חיובי, וחוזר על am.
+- **ג׳.** המילה הקטנה כאן היא am, ולא do.
+
+העיקרון: aren't I רק אחרי I'm חיובי. אחרי I'm not בא am I.
+
+</details>
+
 ### שאלות חזרה
 
 #### שאלה 1
@@ -2305,30 +2905,6 @@ Few clients complained about the new fees, ___?
 
 </details>
 
-### משימת יישום
-
-כתוב שלוש שאלות לאימות שתשאל לקוח בתחילת שיחת טלפון: אחת אחרי משפט חיובי, אחת אחרי משפט עם nobody או never, ואחת עם Let's. אחר כך נסח אחת מהן מחדש כבקשה למייל רשמי.
-
-אחר כך פתח מייל אמיתי שכתבת באנגלית השבוע. בדוק אם יש בו ״נכון?״ או right בסוף משפט, והאם במייל רשמי עדיף לנסח בקשה ישירה.
-
-<details>
-<summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
-
-You've received the revised draft, haven't you? Nobody from the bank has called you yet, have they? Let's start with the open issues, shall we?
-
-במייל רשמי:
-
-Could you please confirm that you have received the revised draft?
-
-**בדיקה עצמית**
-
-- אחרי משפט חיובי בא ״נכון?״ שלילי, ואחרי משפט עם nobody או never בא ״נכון?״ חיובי.
-- אחרי nobody בא they, ואחרי Let's בא shall we.
-- במייל הרשמי ביקשת אישור ישירות, בסדר רגיל, במקום ״נכון?״.
-- במייל האמיתי בדקת כל right או ״נכון?״ בסוף משפט.
-
-</details>
-
 ### סיכום
 
 כתוב את שלושת הצעדים לבניית ״נכון?״ בסוף משפט, ותן דוגמה עם never.
@@ -2341,7 +2917,7 @@ Could you please confirm that you have received the revised draft?
 
 ## שיעור 12 - מבדק היחידה - מכתב אחד, חמישה דפוסים
 
-**משך משוער** · 15 דקות
+**משך משוער** · 23 דקות
 
 **רמת קושי** · מאתגר
 
@@ -2370,6 +2946,12 @@ Could you please confirm that you have received the revised draft?
 > 9. The Escrow Agent, which holds the deposit, will release it on closing.
 > 10. We would rather your client does not contact the tenants directly.
 > 11. Nobody on your side has raised this issue before, haven't they?
+> 12. Your client also asked us whether had the seller paid the property tax for last year.
+> 13. Could you tell us who signed the lease on behalf of the tenant?
+> 14. Mr. Levy, who inspected the property last week, has sent us his report.
+> 15. The tenant whose lease ends in June has asked to stay until December.
+> 16. We wish your client told us about the tenants before the letter of intent was signed.
+> 17. As soon as the bank will confirm the guarantee, we will send you the signed deed.
 
 ### שאלות המבדק
 
@@ -2405,7 +2987,7 @@ Could you please confirm that you have received the revised draft?
 
 #### שאלה 4
 
-**מיומנות** · it's time ו-would rather: איזו צורה
+**מיומנות** · עבר שמשמעותו ״לא באמת״ ו״נכון?״ בסוף משפט
 
 תקן את שורות 6, 10 ו-11. בחר את ההשלמה המתאימה.
 
@@ -2424,6 +3006,56 @@ Could you please confirm that you have received the revised draft?
 - א׳. שתיהן תקינות. would מותר בשני החלקים.
 - ב׳. שורה 1 תקינה, ובשורה 7 חסר if.
 - ג׳. שורה 7 תקינה. בשורה 1 צריך had received, כי would בא רק בתוצאה.
+
+#### שאלה 6
+
+**מיומנות** · שאלה בתוך משפט: סדר המילים
+
+מה נכון לגבי שורות 12 ו-13?
+
+- א׳. שתיהן תקינות.
+- ב׳. רק בשורה 12 יש טעות: צריך whether the seller had paid.
+- ג׳. רק בשורה 13 יש טעות: צריך who did sign the lease.
+
+#### שאלה 7
+
+**מיומנות** · הפועל אחרי if ו-as soon as
+
+מה צריך לכתוב בשורה 17 במקום will confirm?
+
+- א׳. confirms
+- ב׳. would confirm
+- ג׳. כלום. will confirm נכון כאן.
+
+#### שאלה 8
+
+**מיומנות** · פסיקים סביב התיאור
+
+בשורה 14 יש פסיקים סביב התיאור, ובשורה 15 אין. מה נכון?
+
+- א׳. בשורה 15 צריך להוסיף פסיקים סביב whose lease ends in June.
+- ב׳. בשורה 14 צריך that במקום who, ובלי פסיקים.
+- ג׳. שתי השורות תקינות.
+
+#### שאלה 9
+
+**מיומנות** · wish: איזו צורה
+
+מה צריך לכתוב בשורה 16 במקום told?
+
+- א׳. tells
+- ב׳. had told
+- ג׳. would tell
+
+#### שאלה 10
+
+**מיומנות** · ״נכון?״ או בקשה במייל רשמי
+
+איך כדאי לנסח את שורה 11 במכתב רשמי לצד השני?
+
+- א׳. Could you confirm that nobody on your side has raised this issue before?
+- ב׳. Nobody on your side has raised this issue before, has he?
+- ג׳. Could you confirm whether has anyone on your side raised this issue before?
 
 <details>
 <summary>פתח תשובות ומשוב אחרי שענית על כל השאלות</summary>
@@ -2464,9 +3096,7 @@ Could you please confirm that you have received the revised draft?
 
 שורה 10: אחרי would rather יש אדם אחר, your client, ולכן עבר: did not contact.
 
-שורה 11: nobody הופך את המשפט לשלילי, ולכן ה״נכון?״ חיובי, ואחרי nobody בא they. ובמכתב רשמי עדיף בלי ״נכון?״ בכלל:
-
-As far as we are aware, nobody on your side has raised this issue before.
+שורה 11: nobody הופך את המשפט לשלילי, ולכן ה״נכון?״ חיובי, ואחרי nobody בא they. ובמכתב רשמי עדיף בלי ״נכון?״ בכלל. על זה שאלה 10.
 
 #### שאלה 5
 
@@ -2478,59 +3108,66 @@ As far as we are aware, nobody on your side has raised this issue before.
 
 שורה 7 היא בדיוק מה שהיה צריך להיות בשורה 1, רק בסגנון רשמי יותר.
 
-</details>
+#### שאלה 6
 
-### משימת יישום
+**תשובה נכונה - ב׳**
 
-זו משימת הסיום של היחידה. כתוב מייל רשמי קצר, בארבעה עד שישה משפטים, לעורך הדין של הצד השני. כלול בו בקשה מנומסת אחת עם could, ושאלה אחת לפחות בתוך משפט, עם when, whether או if.
+- **א׳.** שורה 13 אכן תקינה, אבל בשורה 12 נשאר סדר של שאלה: had לפני the seller.
+- **ב׳.** נכון. השאלה בשורה 12 מדווחת, ולכן סדר רגיל: קודם the seller, ואחריו had paid.
+- **ג׳.** שורה 13 תקינה. who הוא מי שחתם, ולכן אין did ואין מה להפוך, גם בתוך משפט.
 
-אחר כך תקן את הסעיף הזה מתוך טיוטת הסכם:
+שורה 13 נראית חשודה, כי מה שבא אחרי הפתיחה נשמע כמו שאלה. אבל כש-who הוא מי שעשה את הפעולה, זה הסדר הנכון.
 
-```clause
-The Seller shall deliver to the Buyer all documents, that relate to the Property, within 7 days after the Buyer will pay the first instalment.
-```
+#### שאלה 7
 
-הוסף לרשימת ההגהה האישית שהתחלת בשיעור 6 שורה לכל דפוס של היחידה, עם השאלה שתשאל את עצמך לפני שליחה.
+**תשובה נכונה - א׳**
 
-לבסוף, פתח מכתב או טיוטת חוזה אמיתיים ששלחת באנגלית, ועבור עליהם לפי כל הרשימה, כולל השורות מיחידה 1.
+- **א׳.** נכון. as soon as פירושו ״ברגע ש-״, ואחריו מדברים על העתיד בהווה. גם has confirmed נכון.
+- **ב׳.** would שייך למשהו שלא קורה או שלא קרה. כאן האישור אפשרי לגמרי.
+- **ג׳.** will נשאר רק בשאלה בתוך משפט, למשל כש-when פירושו ״מתי״. as soon as פותח זמן, ולא שאלה.
 
-<details>
-<summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
+אותו כלל חל על if, when, until ו-unless: מדברים על העתיד בהווה.
 
-Thank you for the revised draft. Could you let us know when your client expects to sign the agreement? We would be grateful if you could also confirm whether the bank has approved the guarantee. Should you have any questions about our comments, please do not hesitate to contact me.
+#### שאלה 8
 
-הסעיף המתוקן:
+**תשובה נכונה - ג׳**
 
-The Seller shall deliver to the Buyer all documents that relate to the Property within 7 days after the Buyer pays the first instalment.
+- **א׳.** יש כמה דיירים בנכס, כמו שכתוב בשורה 10. התיאור בוחר את הדייר שהחוזה שלו מסתיים ביוני, ולכן בלי פסיקים.
+- **ב׳.** Mr. Levy כבר ברור, ולכן התיאור רק מוסיף מידע. אחרי פסיק לא בא that, ולאדם כותבים who.
+- **ג׳.** נכון. שורה 14 מוסיפה מידע על אדם מסוים: פסיקים ו-who. שורה 15 בוחרת דייר אחד מכמה: בלי פסיקים.
 
-התיאור מגביל: רק מסמכים שנוגעים לנכס. לכן בלי פסיקים. אחרי after מדברים על העתיד בהווה: pays, או has paid.
+הבדיקה: מחק את התיאור. בלי ״שבדק את הנכס״ ברור מי זה Mr. Levy. בלי ״שהחוזה שלו מסתיים ביוני״ לא ברור על איזה דייר מדובר.
 
-**שורות חדשות לרשימת ההגהה**
+#### שאלה 9
 
-- שאלה בתוך משפט, אחרי בקשה או asked: סדר של משפט רגיל, בלי do? סימן שאלה רק אם הפתיחה היא שאלה?
-- תנאי וזמן, עם if, when או unless: הפועל בהווה? will נשאר רק בשאלה בתוך משפט, כש-if פירושו ״האם״ או כש-when פירושו ״מתי״.
-- משהו שלא קרה: would רק בתוצאה, ולא בחלק של if?
-- wish, it's time, would rather ואחריהם מי שעושה את הפעולה: הפועל בעבר? בבקשה רשמית: could, שרכה יותר מ-can?
-- which, that או who בחוזה: התיאור בוחר? בלי פסיקים. מוסיף? פסיקים, ו-which או who, לא that.
-- ״נכון?״ בסוף משפט: הפוך מהמשפט? never ו-nobody נחשבות שלילה. ובמייל רשמי: ביקשתי אישור במקום?
+**תשובה נכונה - ב׳**
 
-**בדיקה עצמית**
+- **א׳.** tells הוא הווה רגיל. אחרי wish לא בא הווה, כי wish מדבר על משהו שאינו המצב.
+- **ב׳.** נכון. מכתב הכוונות כבר נחתם, וזו חרטה על משהו שכבר קרה: wish, ואחריו had ופועל.
+- **ג׳.** wish ו-would הם תלונה על מה שמישהו עושה או לא עושה עכשיו. כאן מדובר במשהו שכבר קרה.
 
-- במייל יש בקשה עם could, ושאלה בתוך משפט בסדר רגיל.
-- סימן שאלה רק אחרי פתיחה שהיא שאלה.
-- בסעיף המתוקן אין פסיקים סביב התיאור שמגביל, ואין will אחרי after.
-- הוספת לרשימה האישית שורה לכל דפוס, בניסוח שלך, ועברת לפיה על המייל שכתבת.
-- עברת לפי כל הרשימה, כולל יחידה 1, על מכתב או חוזה אמיתי ששלחת, ותיקנת מה שמצאת.
+wish ועבר רגיל, כמו told, מדבר על עכשיו. על העבר צריך had told.
+
+#### שאלה 10
+
+**תשובה נכונה - א׳**
+
+- **א׳.** נכון. במכתב רשמי מחליפים את ה״נכון?״ בבקשה לאישור. אחרי confirm that בא סדר רגיל.
+- **ב׳.** אחרי nobody בא they, ולא he. וגם ״נכון?״ תקין לא מתאים למכתב רשמי.
+- **ג׳.** בקשה לאישור מתאימה למכתב רשמי, אבל אחרי whether צריך סדר רגיל: whether anyone on your side has raised.
+
+במכתב רשמי מחליפים את ה״נכון?״ בבקשה לאישור, עם confirm that או confirm whether, בסדר רגיל.
 
 </details>
 
 ### סיכום
 
-כתוב מהזיכרון את השורות שהוספת לרשימת ההגהה ביחידה הזאת.
+כתוב מהזיכרון, לכל אחד מחמשת הדפוסים של היחידה, את השאלה שתשאל את עצמך לפני ששולחים מכתב.
 
 - שאלה בתוך משפט בנויה כמו משפט רגיל: קודם מי שמדובר בו, אחריו הפועל, ובלי do.
 - will אחרי if הוא טעות רק בתנאי. כש-if פירושו ״האם״, הוא נכון.
 - על משהו שלא קרה, would בא רק בתוצאה. אחרי if בא had.
 - עבר יכול לומר ״זה לא המצב״, ולא רק ״זה קרה פעם״: אחרי it's time, would rather ו-wish.
 - בחוזה, פסיק לפני which או that משנה את ההיקף.
-- שורה שנראית חשודה אינה בהכרח שגויה. במכתב היו ארבע כאלה: שורות 3, 5, 7 ו-9.
+- ״נכון?״ בסוף משפט הפוך מהמשפט, ו-nobody נחשב שלילה. במכתב רשמי מחליפים אותו בבקשה לאישור.
+- שורה שנראית חשודה אינה בהכרח שגויה. במכתב היו שבע כאלה: שורות 3, 5, 7, 9, 13, 14 ו-15.

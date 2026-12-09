@@ -79,7 +79,7 @@ export type Lesson = {
   caseText: Block[]
   practiceIntro: Block[]
   questions: Question[]
-  transfer: { prompt: Block[]; solution: Block[]; criteria: string[] }
+  transfer?: { prompt: Block[]; solution: Block[]; criteria: string[] } | null
   summary: string[]
   enrichments: { title: string; blocks: Block[] }[]
   /** Prompt for the summary written from memory; empty means the default prompt. */
@@ -258,6 +258,6 @@ export function lessonSteps(l: Lesson): StepKind[] {
   if (l.example) s.push('example')
   if (l.caseText.length) s.push('case')
   if (l.questions.length) s.push('practice')
-  s.push('transfer')
+  if (l.transfer) s.push('transfer')
   return s
 }

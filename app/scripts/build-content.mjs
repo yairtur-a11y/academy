@@ -782,7 +782,7 @@ function parseLesson(title, blocks, unitNo, file) {
   if (lesson.mode === 'practice' && !lesson.explain.length) fail(where, 'missing explanation sections')
   if (lesson.mode === 'check' && !lesson.caseText.length) fail(where, 'quiz missing case (המקרה)')
   if (!lesson.questions.length) fail(where, 'no questions')
-  if (!lesson.transfer) fail(where, 'missing transfer task (משימת יישום)')
+  // The transfer task (משימת יישום) is optional: a course may leave it out.
   for (const q of [...lesson.questions, ...lesson.reviewQuestions]) {
     if (q.type !== 'choice') {
       if (!q.principle) fail(q.id, 'table question has no explanation')

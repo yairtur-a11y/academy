@@ -61,7 +61,8 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
     const q = lesson.questions[screen.q]
     if (!practiceState(p.tries[q.id] ?? [], q.answerId).done) blockNext = 'בחר תשובה כדי להמשיך'
   }
-  if (screen?.kind === 'submit' && quizLocked) blockNext = 'משימת היישום נפתחת אחרי הגשת המבדק'
+  if (screen?.kind === 'submit' && quizLocked)
+    blockNext = lesson.transfer ? 'משימת היישום נפתחת אחרי הגשת המבדק' : 'הגש את המבדק כדי לסיים'
 
   const finish = () => {
     completeLesson(lesson.id)
@@ -512,13 +513,15 @@ function QuizSubmit({ lesson, screens, goTo }: { lesson: Lesson; screens: Screen
     <section aria-label="תוצאות המבדק">
       <h2 className="step-title">תוצאות המבדק</h2>
       {result && (
-        <div className={`card score ${score >= 4 ? 'good' : 'warn'}`} role="status">
+        <div className={`card score ${score >= Math.ceil(total * 0.8) ? 'good' : 'warn'}`} role="status">
           <p className="score-num">
             {score}/{total}
           </p>
           <p>
-            {score >= 4 || score === total
-              ? 'מוכן להמשיך. עבור על המשוב ואז לשלב היישום.'
+            {score >= Math.ceil(total * 0.8)
+              ? lesson.transfer
+                ? 'מוכן להמשיך. עבור על המשוב ואז לשלב היישום.'
+                : 'מוכן להמשיך. עבור על המשוב לפני שממשיכים.'
               : 'מומלץ לעבור על המשוב ולחזור לשיעורים הרלוונטיים לפני שממשיכים. אפשר להתקדם בכל מקרה.'}
           </p>
           {result.attempts > 1 && (
@@ -619,6 +622,7 @@ function Transfer({ lesson }: { lesson: Lesson }) {
   const text = p.writing[lesson.id] ?? ''
   const ticks = p.criteria[lesson.id] ?? []
   const t = lesson.transfer
+  if (!t) return null
   return (
     <section aria-label="משימת יישום">
       <h2 className="step-title">משימת יישום</h2>
