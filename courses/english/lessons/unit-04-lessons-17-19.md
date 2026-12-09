@@ -264,13 +264,13 @@ the board, the committee, the company, the firm: אלה קבוצות של אנש
 
 אבל הפועל הראשון במשפט מקבל s כרגיל. בשורה השנייה, requires מקבל s, כי מי שדורש הוא הבנק. רק provide, שבא אחרי that, נשאר בלי s.
 
-**השני: אחרי shall, may, must, will ו-can.** אחרי המילים האלה הפועל תמיד כמו שהוא:
-
-> The Seller shall deliver the goods. ✓
+**השני: אחרי shall, may, must, will ו-can.** אחרי המילים האלה הפועל תמיד כמו שהוא. הטעות הזאת מופיעה לפעמים בטיוטות של חוזים:
 
 > The Seller shall delivers the goods. ✗
 
-הטעות השנייה מופיעה לפעמים בטיוטות של חוזים.
+הנוסח הנכון:
+
+> The Seller shall deliver the goods. ✓
 
 <details>
 <summary>להעמקה: suggest ו-insist</summary>

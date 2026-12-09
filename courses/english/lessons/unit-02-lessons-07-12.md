@@ -123,6 +123,10 @@
 
 > when did the bank approve the loan ✗
 
+התיקון: did נעלם, והפועל חוזר לעבר:
+
+> when the bank approved the loan ✓
+
 שים לב: will, can ו-have לא נעלמים בתוך משפט. הם רק זזים אל אחרי מי שמדובר בו. רק do, does ו-did נעלמים:
 
 > Could you let me know when the documents will be ready? ✓
@@ -582,11 +586,13 @@ Could you let us know when your client will return the signed agreement? We woul
 
 ### תנאי אפשרי על העתיד: הווה אחרי if
 
-בעברית שני החלקים בעתיד: ״אם בית המשפט יאשר את ההסדר, נסגור את התיק״. באנגלית רק התוצאה בעתיד. החלק של if בהווה:
-
-> If the court approves the settlement, we will close the file. ✓
+בעברית שני החלקים בעתיד: ״אם בית המשפט יאשר את ההסדר, נסגור את התיק״. באנגלית רק התוצאה בעתיד, והחלק של if בהווה. לכן לא כותבים:
 
 > If the court will approve the settlement, we will close the file. ✗
+
+אלא:
+
+> If the court approves the settlement, we will close the file. ✓
 
 אפשר לחשוב על זה כך: החלק של if מניח מצב, כמו ״בהנחה שבית המשפט מאשר״. גם בעברית של חוזים כותבים כך: ״במקרה שהקונה אינו משלם״.
 
@@ -712,11 +718,11 @@ won't אחרי if פירושו לרוב ״מסרב״:
 
 unless פירושו ״אם לא״. השלילה כבר בתוכו, ולכן כשרוצים לומר ״אם המוכר לא יחתום״, לא מוסיפים אחריו not:
 
-> Unless the seller signs by Monday, the deal will fall through. ✓
-
 > Unless the seller doesn't sign by Monday, the deal will fall through. ✗
 
-המשפט השני תקין דקדוקית, אבל יש בו שתי שלילות, והוא אומר את ההפך מהכוונה: שהעסקה תיפול אם המוכר כן יחתום. לכן הוא מסומן ✗. הוא לא אומר את מה שרצית.
+המשפט הזה תקין דקדוקית, אבל יש בו שתי שלילות, והוא אומר את ההפך מהכוונה: שהעסקה תיפול אם המוכר כן יחתום. לכן הוא מסומן ✗. הוא לא אומר את מה שרצית. הנוסח הנכון:
+
+> Unless the seller signs by Monday, the deal will fall through. ✓
 
 וכמו אחרי if, גם אחרי unless לא בא will.
 

@@ -199,6 +199,12 @@
 
 > I'm used to live in London. ✗
 
+הנוסח הנכון: ״פעם גרתי״ בלי ing, ו״אני רגיל לגור״ עם ing:
+
+> I used to live in London. ✓
+
+> I'm used to living in London. ✓
+
 ### לא קשור: was או were used to במובן ״שימש״
 
 יש עוד משפט שנראה דומה, אבל הוא לא קשור לשני הביטויים האלה. כאן used הוא פשוט הפועל use, ״להשתמש״, בעבר:
@@ -497,7 +503,7 @@ In addition to reviewing the draft, we have prepared a short summary of the main
 
 ## שיעור 2 - suggest ו-recommend
 
-**משך משוער** · 17 דקות
+**משך משוער** · 18 דקות
 
 **רמת קושי** · בסיסי
 
@@ -616,7 +622,13 @@ suggest ו-recommend הם פעלים שאחריהם בא מה שמציעים. י
 
 > She suggested to take a taxi. ✗
 
-אחרי suggest אף פעם לא בא to ופועל. משתמשים באחת משלוש הדרכים שלמעלה.
+אחרי suggest אף פעם לא בא to ופועל. משתמשים באחת משלוש הדרכים שלמעלה:
+
+> I suggest that you call him. ✓
+
+> I suggest calling him. ✓
+
+> She suggested taking a taxi. ✓
 
 עם recommend המצב אחר. כשיש אדם לפני to, המבנה נכון, אבל הוא רשמי ובעיקר בריטי:
 

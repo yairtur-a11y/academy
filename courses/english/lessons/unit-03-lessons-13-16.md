@@ -68,6 +68,8 @@ put הוא ניחוש של פועל כללי. דווקא העברית עוזרת
 
 > The board did a decision. ✗
 
+> The board made a decision. ✓
+
 ### מה קובע את הפועל: המילה שאחריו
 
 המילה שאחרי הפועל בוחרת את הפועל. לכן מתחילים ממנה. לא שואלים ״איך אומרים עשה באנגלית״, אלא ״מה עושים באנגלית עם decision״.
@@ -464,7 +466,7 @@ At yesterday's meeting, the buyer raised an objection to the warranty period. We
 
 ## שיעור 14 - מילים שמחברות רעיונות, ו-shall
 
-**משך משוער** · 23 דקות
+**משך משוער** · 24 דקות
 
 **רמת קושי** · בינוני
 
@@ -600,6 +602,8 @@ Despite היא מילת יחס, כמו for או with. בשם המקצועי, מ�
 
 > Despite of the delay, we closed on time. ✗
 
+> Despite the delay, we closed on time. ✓
+
 <details>
 <summary>להעמקה: However, ועוד כמה פרטים</summary>
 
@@ -653,15 +657,13 @@ shall ו-should באות לפני פועל ועוזרות לו, כמו will או
 
 > The Tenant shall pay the rent on the first day of each month. ✓
 
-כשאתה ממליץ, או אומר מה דעתך, כותבים should. זה כמו ״כדאי ש...״ או ״צריך ש...״ בעברית:
-
-> In my view, employees should work from the office. ✓
-
-עם shall, אותו משפט נשמע כמו סעיף בתקנון, ולא כמו דעה:
+כשאתה ממליץ, או אומר מה דעתך, לא כותבים shall:
 
 > In my view, employees shall work from the office. ✗
 
-המשפט תקין דקדוקית, אבל shall מביע כאן חובה, ולא את ההמלצה שרצית לתת.
+המשפט תקין דקדוקית, אבל shall מביע חובה, והמשפט נשמע כמו סעיף בתקנון, ולא כמו דעה. כותבים should, כמו ״כדאי ש...״ או ״צריך ש...״ בעברית:
+
+> In my view, employees should work from the office. ✓
 
 **הבדיקה:** לפני כל shall שאל: זה סעיף שמטיל חובה? אם לא, כתוב should.
 
@@ -729,6 +731,10 @@ shall ו-should באות לפני פועל ועוזרות לו, כמו will או
 שתי הדרכים נכונות. הטעות היא לערבב: to לפני both, ושוב to אחרי and.
 
 > The clause applies to both the buyer and to the seller. ✗
+
+התיקון: מוחקים את אחת משתי ה-to:
+
+> The clause applies to both the buyer and the seller. ✓
 
 <details>
 <summary>להעמקה: משפט שנפתח ב-Not only</summary>
@@ -1157,11 +1163,13 @@ subjected to תקין, אבל במשמעות אחרת: ״הועמד ל-״.
 
 ### פעלים שבאים בלי מילה קטנה
 
-כאן הטעות הפוכה. בעברית יש מילה קטנה, ובאנגלית אין. הפועל בא ישר לפני הדבר:
-
-> We discussed the issue. ✓
+כאן הטעות הפוכה. בעברית יש מילה קטנה, ״דן ב-״, ובאנגלית אין:
 
 > We discussed about the issue. ✗
+
+הפועל בא ישר לפני הדבר:
+
+> We discussed the issue. ✓
 
 | בעברית | נכון | טעות נפוצה |
 | --- | --- | --- |
@@ -1196,13 +1204,13 @@ subjected to תקין, אבל במשמעות אחרת: ״הועמד ל-״.
 
 > The seller is responsible for the delivery. ✓
 
+> The seller is responsible for deliver the goods. ✗
+
 > The seller is responsible for delivering the goods. ✓
 
 > Before approving the budget, the board asked for a report. ✓
 
 > The tenant paid without waiting for an invoice. ✓
-
-> The seller is responsible for deliver the goods. ✗
 
 המילה to היא המקרה המיוחד. בשיעור 1 ראית שיש לה שני תפקידים: to כחלק מהפועל, ו-to לפני דבר.
 
