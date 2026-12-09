@@ -314,7 +314,6 @@ td.num { font-variant-numeric: tabular-nums; }
 .option.wrong .opt-label { background: var(--wrong); color: var(--surface); }
 .option.wrong .opt-mark { color: var(--wrong); }
 .option.other .option-btn { opacity: 0.85; }
-.opt-feedback { margin: 6px 4px 2px; padding-inline-start: 38px; font-size: 0.88rem; color: var(--ink-2); }
 
 .verdict { border-radius: 12px; padding: 12px 14px; margin-block-start: 8px; }
 .verdict.right { background: var(--right-soft); }
@@ -322,6 +321,7 @@ td.num { font-variant-numeric: tabular-nums; }
 .verdict-line { margin: 0 0 4px; font-weight: 700; }
 .verdict.right .verdict-line { color: var(--right); }
 .verdict.wrong .verdict-line { color: var(--wrong); }
+.verdict-why { margin: 0 0 6px; }
 .principle { margin: 0; }
 
 .score { text-align: center; }

@@ -27,7 +27,7 @@ import {
   tryAnswer,
   useProgress,
 } from './progress'
-import { Blocks, Inline, ltr, markTerms } from './Text'
+import { Blocks, Inline, OptionWhy, ltr, markTerms } from './Text'
 import { PracticeTable, QuizTable, tableCorrect } from './TruthTable'
 import { HomeButton, IconButton, LevelBadge, SettingsButton, SyllabusButton, go } from './ui'
 
@@ -356,6 +356,9 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
   const tries = p.tries[q.id] ?? []
   const { solved, failed, done } = practiceState(tries, q.answerId)
   const wrongs = tries.filter((t) => t !== q.answerId)
+  // Explanations for the given option ids, in the order the options appear.
+  const why = (ids: string[]) =>
+    q.options.filter((o) => ids.includes(o.id)).map((o) => ({ label: o.label, text: q.feedback[o.id] ?? '' }))
   const verdictRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -375,9 +378,6 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
           const isAnswer = o.id === q.answerId
           const wasWrong = wrongs.includes(o.id)
           const state = done && isAnswer ? 'right' : wasWrong ? 'wrong' : done ? 'other' : ''
-          // Explain each wrong pick right away; once settled, explain the correct one too.
-          // After a second miss every option is explained.
-          const showFeedback = wasWrong || (done && isAnswer) || failed
           return (
             <div key={o.id} className={`option ${state}`}>
               <button
@@ -394,14 +394,9 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
                 <span className="opt-text" {...ltr(o.text)}>
                   <Inline text={o.text} />
                 </span>
-                {state === 'right' && <span className="opt-mark">{solved ? 'נכון' : 'התשובה הנכונה'}</span>}
-                {state === 'wrong' && <span className="opt-mark">לא נכון</span>}
+                {state === 'right' && <span className="sr-only">{solved ? 'נכון' : 'התשובה הנכונה'}</span>}
+                {state === 'wrong' && <span className="sr-only">לא נכון</span>}
               </button>
-              {showFeedback && (
-                <p className="opt-feedback">
-                  <Inline text={q.feedback[o.id]} />
-                </p>
-              )}
             </div>
           )
         })}
@@ -411,12 +406,14 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
         {tries.length > 0 && !done && (
           <div className="verdict wrong">
             <p className="verdict-line">לא מדויק. נסה שוב.</p>
+            <OptionWhy items={why(wrongs)} />
             <p className="meta">נשאר לך עוד ניסיון אחד.</p>
           </div>
         )}
         {solved && (
           <div className="verdict right">
             <p className="verdict-line">{tries.length === 1 ? 'נכון!' : 'נכון, בניסיון השני.'}</p>
+            <OptionWhy items={why(tries)} />
             {q.principle && (
               <p className="principle">
                 <Inline text={q.principle} />
@@ -427,6 +424,7 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
         {failed && (
           <div className="verdict wrong">
             <p className="verdict-line">התשובה הנכונה מסומנת בירוק.</p>
+            <OptionWhy items={why(q.options.map((o) => o.id))} />
             {q.principle && (
               <p className="principle">
                 <Inline text={q.principle} />
@@ -585,17 +583,9 @@ function QuestionCard({ q, n, total, mode }: { q: Question; n: number; total: nu
                 <span className="opt-text" {...ltr(o.text)}>
                   <Inline text={o.text} />
                 </span>
-                {revealed && (isAnswer || isChosen) && (
-                  <span className="opt-mark">
-                    {isAnswer && isChosen ? 'הבחירה שלך · נכון' : isAnswer ? 'התשובה הנכונה' : 'הבחירה שלך'}
-                  </span>
-                )}
+                {revealed && isChosen && <span className="opt-mark">הבחירה שלך</span>}
+                {revealed && isAnswer && <span className="sr-only">התשובה הנכונה</span>}
               </button>
-              {revealed && (
-                <p className="opt-feedback">
-                  <Inline text={q.feedback[o.id]} />
-                </p>
-              )}
             </div>
           )
         })}
@@ -603,6 +593,7 @@ function QuestionCard({ q, n, total, mode }: { q: Question; n: number; total: nu
       {revealed && (
         <div className={`verdict ${correct ? 'right' : 'wrong'}`}>
           <p className="verdict-line">{correct ? 'נכון.' : 'לא מדויק.'}</p>
+          <OptionWhy items={q.options.map((o) => ({ label: o.label, text: q.feedback[o.id] ?? '' }))} />
           {q.principle && (
             <p className="principle">
               <Inline text={q.principle} />

@@ -12,7 +12,7 @@ import {
   type Question,
 } from './content'
 import { dueQuestionIds, nextReviewDate, reviewAnswer, setNote, setSummary, toggleSaved, useProgress } from './progress'
-import { Blocks, Inline, ltr } from './Text'
+import { Blocks, Inline, OptionWhy, ltr } from './Text'
 import { ReviewTable } from './TruthTable'
 import { BackBar, Sheet, go, href, openTerm, useOpenTerm } from './ui'
 
@@ -562,21 +562,21 @@ function ReviewChoice({ q, chosen, onPick }: { q: Question; chosen: string | und
                 <span className="opt-text" {...ltr(o.text)}>
                   <Inline text={o.text} />
                 </span>
-                {state === 'right' && <span className="opt-mark">{chosen === o.id ? 'נכון' : 'התשובה הנכונה'}</span>}
-                {state === 'wrong' && <span className="opt-mark">לא נכון</span>}
+                {state === 'right' && <span className="sr-only">{chosen === o.id ? 'נכון' : 'התשובה הנכונה'}</span>}
+                {state === 'wrong' && <span className="sr-only">לא נכון</span>}
               </button>
-              {answered && (isAnswer || chosen === o.id) && (
-                <p className="opt-feedback">
-                  <Inline text={q.feedback[o.id]} />
-                </p>
-              )}
             </div>
           )
         })}
       </div>
       {answered && (
         <div className={`verdict ${correct ? 'right' : 'wrong'}`} aria-live="polite">
-          <p className="verdict-line">{correct ? 'נכון! השאלה תחזור בעוד כמה ימים.' : 'השאלה תחזור מחר.'}</p>
+          <p className="verdict-line">{correct ? 'נכון! השאלה תחזור בעוד כמה ימים.' : 'לא מדויק. השאלה תחזור מחר.'}</p>
+          <OptionWhy
+            items={q.options
+              .filter((o) => o.id === q.answerId || o.id === chosen)
+              .map((o) => ({ label: o.label, text: q.feedback[o.id] ?? '' }))}
+          />
           {q.principle && (
             <p className="principle">
               <Inline text={q.principle} />

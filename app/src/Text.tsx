@@ -176,6 +176,29 @@ export function Inline({ text }: { text: string }) {
   )
 }
 
+/**
+ * Why each picked option is right or wrong, shown inside the verdict box under the
+ * question (never under the option itself). A lone explanation goes without its label,
+ * and a leading "נכון." is dropped because the verdict line already says it.
+ */
+export function OptionWhy({ items }: { items: { label: string; text: string }[] }) {
+  const one = items.length === 1
+  return (
+    <>
+      {items.map((it) => {
+        const text = it.text.replace(/^\s*נכון[.!:,]\s*/, '')
+        if (!text) return null
+        return (
+          <p className="verdict-why" key={it.label}>
+            {!one && <strong>{it.label}. </strong>}
+            <Inline text={text} />
+          </p>
+        )
+      })}
+    </>
+  )
+}
+
 export function Blocks({ blocks }: { blocks: Block[] }) {
   return (
     <>
