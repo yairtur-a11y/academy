@@ -1,6 +1,9 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import type { Block, Option, ToolKind } from './content'
 import { setToolState, useProgress } from './progress'
+import { logTool } from './log'
+
+const plain = (t: string) => t.replace(/\*\*/g, '')
 import { Blocks, Inline, ltr } from './Text'
 import { SimulateTool, type Simulate } from './Simulator'
 
@@ -260,7 +263,10 @@ function FixTool({ id, d }: { id: string; d: Fix }) {
               <button
                 className={`pick${mark ? ` ${mark}` : ''}`}
                 disabled={located || tried}
-                onClick={() => set({ ...s, tries: [...s.tries, i] })}
+                onClick={() => {
+                  logTool(id, 'fix-line', plain(it.text), it.wrong, plain(d.items.find((x) => x.wrong)?.text ?? ''))
+                  set({ ...s, tries: [...s.tries, i] })
+                }}
               >
                 <span className="pick-text">
                   <Inline text={it.text} />
@@ -289,7 +295,11 @@ function FixTool({ id, d }: { id: string; d: Fix }) {
                       aria-checked={picked}
                       className="option-btn"
                       disabled={!!s.fix}
-                      onClick={() => set({ ...s, fix: o.id, shown: true })}
+                      onClick={() => {
+                        const right = d.options!.find((x) => x.id === d.answerId)
+                        logTool(id, 'fix-option', `${o.label} ${plain(o.text)}`, o.id === d.answerId, right ? `${right.label} ${plain(right.text)}` : undefined)
+                        set({ ...s, fix: o.id, shown: true })
+                      }}
                     >
                       <span className="opt-label" aria-hidden="true">
                         {o.label}

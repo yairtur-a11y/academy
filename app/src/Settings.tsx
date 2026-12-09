@@ -8,6 +8,7 @@ import {
   type Settings,
 } from './progress'
 import { courseMeta } from './content'
+import { exportLog, logCount } from './log'
 import { BackBar } from './ui'
 
 /** A row of mutually exclusive choices, shown as a segmented control. */
@@ -177,6 +178,19 @@ export function SettingsPage() {
             {msg}
           </p>
         )}
+      </section>
+
+      <section aria-labelledby="s-log">
+        <h2 id="s-log" className="settings-h">יומן למידה</h2>
+        <p className="meta">
+          כל תשובה שאתה נותן, בכל הקורסים, נרשמת ביומן במכשיר: מה ענית, אם צדקת, באיזה שיעור ובאיזו מיומנות. שמור את
+          הקובץ בתיקייה שמסתנכרנת למחשב, ושאל את Claude איפה אתה טועה. עד עכשיו נרשמו {logCount()} תשובות.
+        </p>
+        <div className="backup-actions">
+          <button className="btn" onClick={() => exportLog()}>
+            ייצוא יומן למידה
+          </button>
+        </div>
       </section>
 
       <section aria-labelledby="s-reset">

@@ -14,6 +14,7 @@ import {
 import { dueQuestionIds, nextReviewDate, reviewAnswer, setNote, setSummary, toggleSaved, useProgress } from './progress'
 import { Blocks, Inline, OptionWhy, ltr } from './Text'
 import { ReviewTable } from './TruthTable'
+import { logChoice } from './log'
 import { BackBar, Sheet, go, href, openTerm, useOpenTerm } from './ui'
 
 const formatDate = (iso: string) => {
@@ -447,6 +448,7 @@ export function ReviewPage() {
             chosen={picked[item.key]}
             onPick={(id) => {
               setPicked((x) => ({ ...x, [item.key]: id }))
+              logChoice(q, 'review', id)
               record(id === q.answerId)
             }}
           />

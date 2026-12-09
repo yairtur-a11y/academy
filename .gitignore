@@ -7,3 +7,6 @@ app/src/content/
 
 # source materials for courses (books, PDFs, slides) stay local, never published
 sources/
+
+# the learner's answer log, exported from the app (personal, never published)
+learning-log/

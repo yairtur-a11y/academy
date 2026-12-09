@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { acceptedValues, normalizeCell, type Question } from './content'
 import { choose, practiceState, tryAnswer, useProgress } from './progress'
 import { Blocks, Inline, englishOnly } from './Text'
+import { logTable, type LogKind } from './log'
 
 // Tables to fill, in two kinds:
 // - Truth table: the learner taps each empty cell to set it to א (true) or ש (false).
@@ -39,6 +40,14 @@ const complete = (q: Question, v: string[]) => v.every((x) => !isEmpty(q, x))
 export const tableCorrect = (q: Question, stored: string | undefined) => {
   const v = decode(q, stored)
   return complete(q, v) && v.every((_, i) => cellOk(q, v, i))
+}
+
+/** Logs a table answer: the value of each cell, and the expected values (truth tables as א/ש). */
+export function logTableAnswer(q: Question, kind: LogKind, answer: string | string[] | undefined, attempt?: number) {
+  const v = Array.isArray(answer) ? answer : decode(q, answer)
+  const show = (x: string) => (isFill(q) ? x : SHOW[x as keyof typeof SHOW] || '?')
+  const correct = complete(q, v) && v.every((_, i) => cellOk(q, v, i))
+  logTable(q, kind, v.map(show), expected(q).map(show), correct, attempt)
 }
 
 const nextValue = (v: string) => (v === 'T' ? 'F' : 'T')
@@ -190,7 +199,10 @@ export function PracticeTable({ q }: { q: Question }) {
         <button
           className="btn primary"
           disabled={!full || same}
-          onClick={() => tryAnswer(q.id, practiceTry(q, draft), q.answerId)}
+          onClick={() => {
+            logTableAnswer(q, 'practice', draft, tries.length + 1)
+            tryAnswer(q.id, practiceTry(q, draft), q.answerId)
+          }}
         >
           {!full ? 'מלא את כל התאים' : same ? 'שנה תא כדי לבדוק שוב' : 'בדיקה'}
         </button>
@@ -281,6 +293,7 @@ export function ReviewTable({ q, onAnswer }: { q: Question; onAnswer: (correct: 
           disabled={!full}
           onClick={() => {
             setChecked(true)
+            logTableAnswer(q, 'review', draft)
             onAnswer(correct)
           }}
         >

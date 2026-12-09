@@ -28,7 +28,8 @@ import {
   useProgress,
 } from './progress'
 import { Blocks, Inline, OptionWhy, ltr, markTerms } from './Text'
-import { PracticeTable, QuizTable, tableCorrect } from './TruthTable'
+import { PracticeTable, QuizTable, logTableAnswer, tableCorrect } from './TruthTable'
+import { logChoice } from './log'
 import { HomeButton, IconButton, LevelBadge, SettingsButton, SyllabusButton, go } from './ui'
 
 export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'done' }) {
@@ -386,7 +387,10 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
                 aria-label={`${o.label} ${o.text.replace(/\*\*/g, '')}`}
                 disabled={done || wasWrong}
                 className="option-btn"
-                onClick={() => tryAnswer(q.id, o.id, q.answerId)}
+                onClick={() => {
+                  logChoice(q, 'practice', o.id, tries.length + 1)
+                  tryAnswer(q.id, o.id, q.answerId)
+                }}
               >
                 <span className="opt-label" aria-hidden="true">
                   {o.label}
@@ -485,14 +489,18 @@ function QuizSubmit({ lesson, screens, goTo }: { lesson: Lesson; screens: Screen
         <button
           className="btn primary block"
           disabled={answered < total}
-          onClick={() =>
+          onClick={() => {
+            for (const q of lesson.questions) {
+              if (q.type === 'choice') logChoice(q, 'quiz', p.choices[q.id])
+              else logTableAnswer(q, 'quiz', p.choices[q.id])
+            }
             submitQuiz(
               lesson.id,
               score,
               total,
               Object.fromEntries(lesson.questions.map((q) => [q.id, right(q)])),
             )
-          }
+          }}
         >
           {answered < total ? `נענו ${answered} מתוך ${total}` : 'הגשה'}
         </button>

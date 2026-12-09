@@ -188,6 +188,9 @@ export function openCourseProgress(id: string) {
 }
 
 export const lastCourseId = () => stored.lastCourse
+export const currentCourseId = () => current
+/** The lesson open in the current course, if any. */
+export const activeLessonId = () => view.active?.lessonId ?? null
 
 /** Saved progress in any course, open or not. Read it during render under useProgress, which re-renders on changes. */
 export const progressIn = (id: string): CourseProgress => ({ ...emptyCourse(), ...stored.courses[id] })
@@ -350,10 +353,14 @@ export async function exportProgress() {
   const file = new File([JSON.stringify(stored, null, 1)], `academy-backup-${date}.json`, {
     type: 'application/json',
   })
-  // On iPhone the share sheet offers "Save to Files"; elsewhere fall back to a download.
+  await shareFile(file, 'גיבוי התקדמות')
+}
+
+/** On iPhone the share sheet offers "Save to Files"; elsewhere the file is downloaded. */
+export async function shareFile(file: File, title: string) {
   if (navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: 'גיבוי התקדמות' })
+      await navigator.share({ files: [file], title })
       return
     } catch (e) {
       if ((e as Error).name === 'AbortError') return
