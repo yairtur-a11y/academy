@@ -54,6 +54,19 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
   const isLast = step !== 'done' && step === screens.length - 1
   const goTo = (i: number) => go(`lesson/${lesson.id}/${i}`)
 
+  // Entering the questions (from the screen before them, or the stepper chip) resumes at the first
+  // question not yet answered, so a learner who went back to re-read the case doesn't start over.
+  const firstQuestion = screens.findIndex((x) => x.kind === 'practice')
+  const resumeAt = () => {
+    const open = lesson.questions.findIndex((q) =>
+      lesson.mode === 'check' ? !isAnswered(q, p.choices[q.id]) : !practiceState(p.tries[q.id] ?? [], q.answerId).done,
+    )
+    if (open >= 0) return screens.findIndex((x) => x.kind === 'practice' && x.q === open)
+    const submit = screens.findIndex((x) => x.kind === 'submit')
+    return submit >= 0 ? submit : firstQuestion
+  }
+  const goNext = () => goTo(step !== 'done' && step + 1 === firstQuestion ? resumeAt() : (step as number) + 1)
+
   // Practice: move on only after the question is settled (right, or missed twice).
   // Quiz: the application task opens after the quiz is submitted.
   let blockNext: string | null = null
@@ -106,7 +119,7 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
                     className={`step-chip${i === current ? ' current' : ''}${i < current ? ' past' : ''}`}
                     aria-current={i === current ? 'step' : undefined}
                     disabled={locked}
-                    onClick={() => goTo(first)}
+                    onClick={() => goTo(s === 'practice' && steps[current] !== 'practice' ? resumeAt() : first)}
                   >
                     {STEP_LABEL[s]}
                   </button>
@@ -164,7 +177,7 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
             <button
               className="btn primary"
               disabled={!!blockNext}
-              onClick={() => goTo((step as number) + 1)}
+              onClick={goNext}
               aria-describedby={blockNext ? 'next-hint' : undefined}
             >
               הבא <span aria-hidden="true">←</span>

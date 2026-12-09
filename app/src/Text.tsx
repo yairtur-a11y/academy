@@ -302,7 +302,10 @@ function CalculationCard({ title, expression }: { title: string; expression: str
  * A paragraph, list item or table cell of two English words or more, with no Hebrew, is a line of English:
  * it runs left to right. A lone term ("Pre-Money", "$10M") keeps the cell's direction.
  */
-export const englishOnly = (s: string) => /[A-Za-z]+[^A-Za-z֐-׿]+[A-Za-z]+/.test(s) && !/[֐-׿]/.test(s)
+/** English with no Hebrew: two or more English words, or a single English word on its own (an option like "losing"). */
+export const englishOnly = (s: string) =>
+  !/[֐-׿]/.test(s) &&
+  (/[A-Za-z]+[^A-Za-z֐-׿]+[A-Za-z]+/.test(s) || /^[^A-Za-z]*[A-Za-z]{2,}(?:['’-][A-Za-z]+)*[^A-Za-z]*$/.test(s))
 export const ltr = (s: string) => (englishOnly(s) ? ({ dir: 'ltr', lang: 'en' } as const) : {})
 
 function BlockView({ b }: { b: Block }) {
@@ -350,7 +353,8 @@ function BlockView({ b }: { b: Block }) {
     case 'table': {
       // A table whose first column is English (a phrase and its meaning) reads left to right:
       // the English on the left, the Hebrew on the right. Hebrew cells keep their own direction.
-      const leftToRight = b.rows.length > 0 && b.rows.every((r) => englishOnly(r[0]))
+      // A formula in code marks (`P`) is not English: such tables keep the right-to-left order.
+      const leftToRight = b.rows.length > 0 && b.rows.every((r) => englishOnly(r[0]) && !/^`[^`]*`$/.test(r[0].trim()))
       const dirOf = (c: string) => (englishOnly(c) ? ltr(c) : leftToRight ? ({ dir: 'rtl' } as const) : {})
       return (
         <div className="table-wrap" role="region" aria-label="טבלה" tabIndex={0}>
