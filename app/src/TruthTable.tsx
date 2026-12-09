@@ -20,6 +20,11 @@ const isFill = (q: Question) => q.type === 'fillTable'
 const expected = (q: Question): string[] =>
   isFill(q) ? q.table!.rows.flatMap((r) => r.filter((c) => c.blank).map((c) => c.v ?? '')) : [...q.answerId]
 const blankCount = (q: Question) => expected(q).length
+/** What the verdict says once the right values are shown. */
+const revealLine = (q: Question) =>
+  allChoices(q) ? 'התשובות הנכונות מסומנות בירוק.' : 'הערכים הנכונים מסומנים במסגרת אדומה.'
+/** Every blank is answered by tapping an option, none by typing. */
+const allChoices = (q: Question) => q.table!.rows.every((r) => r.every((c) => !c.blank || !!c.choices))
 
 const decode = (q: Question, s: string | undefined): string[] => {
   const n = blankCount(q)
@@ -96,6 +101,35 @@ function Grid({
                 const i = k
                 const mark = marks[i]
                 const where = `שורה ${r + 1}, עמודה ${t.head[j].replace(/[`*]/g, '')}`
+                if (fill && c.choices) {
+                  const same = (a: string, b: string) => normalizeCell(a) === normalizeCell(b)
+                  return (
+                    <td key={j}>
+                      <div className="cell-choices" role="radiogroup" aria-label={where}>
+                        {c.choices.map((opt) => {
+                          const picked = same(values[i], opt)
+                          const isRight = same(opt, right[i])
+                          // 'reveal': the right option in green, a wrong pick crossed out in red.
+                          const st =
+                            mark === 'reveal' ? (isRight ? 'right' : picked ? 'wrong' : '') : picked ? (mark ?? 'chosen') : ''
+                          return (
+                            <button
+                              key={opt}
+                              role="radio"
+                              aria-checked={picked}
+                              className={`cell-choice${st ? ` ${st}` : ''}`}
+                              disabled={locked}
+                              dir="auto"
+                              onClick={() => onChange?.(i, opt)}
+                            >
+                              {opt}
+                            </button>
+                          )
+                        })}
+                      </div>
+                    </td>
+                  )
+                }
                 if (fill) {
                   const numeric = /^-?[\d,.]+%?$/.test(right[i].trim())
                   return (
@@ -146,7 +180,9 @@ function Grid({
 
 const Legend = ({ q }: { q: Question }) => (
   <p className="meta tt-legend">
-    {isFill(q) ? (
+    {isFill(q) && allChoices(q) ? (
+      'בכל שורה, הקש על האפשרות הנכונה.'
+    ) : isFill(q) ? (
       'מלא את התאים הריקים. במספרים אפשר לכתוב עם פסיקים או בלעדיהם.'
     ) : (
       <>
@@ -226,7 +262,7 @@ export function PracticeTable({ q }: { q: Question }) {
         )}
         {failed && (
           <div className="verdict wrong">
-            <p className="verdict-line">הערכים הנכונים מסומנים במסגרת אדומה.</p>
+            <p className="verdict-line">{revealLine(q)}</p>
             <p className="principle">
               <Inline text={q.principle} />
             </p>
@@ -263,7 +299,7 @@ export function QuizTable({ q, reveal }: { q: Question; reveal?: boolean }) {
       )}
       {reveal && (
         <div className={`verdict ${correct ? 'right' : 'wrong'}`}>
-          <p className="verdict-line">{correct ? 'נכון.' : 'הערכים הנכונים מסומנים במסגרת אדומה.'}</p>
+          <p className="verdict-line">{correct ? 'נכון.' : revealLine(q)}</p>
           <p className="principle">
             <Inline text={q.principle} />
           </p>

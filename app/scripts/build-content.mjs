@@ -166,6 +166,21 @@ function parseFeedback(blocks, where) {
 // Tables to fill: cells the learner fills are written in square brackets with the right value.
 // All blanks א or ש → a truth table (tap to toggle). Anything else → a fill table (type a value).
 const BLANK = /^\[([^\]]+)\]$/
+const CHOICE = /^\{(.+)\}$/
+
+/** A fixed shuffle, so the right option isn't always first and the order is the same on every build. */
+function shuffle(list, seed) {
+  let h = 2166136261
+  for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0
+  const out = [...list]
+  for (let i = out.length - 1; i > 0; i--) {
+    h = Math.imul(h ^ (h >>> 13), 1103515245) >>> 0
+    const j = h % (i + 1)
+    ;[out[i], out[j]] = [out[j], out[i]]
+  }
+  return out
+}
+
 const isFillTable = (b) => b.t === 'table' && b.rows.some((r) => r.some((c) => BLANK.test(c)))
 
 /** Same rule as normalizeCell in app/src/content.ts: numbers compare by value, text ignores case and spacing. */
@@ -185,16 +200,25 @@ function parseTableQuestion(blocks, where) {
   const t = blocks[idx]
   const values = t.rows.flatMap((r) => r.map((c) => c.match(BLANK)?.[1].trim()).filter((v) => v !== undefined))
   const truth = values.every((v) => v === 'א' || v === 'ש')
+  let n = 0
   const rows = t.rows.map((r) =>
     r.map((c) => {
       const m = c.match(BLANK)
       if (!m) return { text: c, blank: false }
       const v = m[1].trim()
-      return truth ? { text: '', blank: true, v: v === 'א' ? 'T' : 'F' } : { text: '', blank: true, v }
+      if (truth) return { text: '', blank: true, v: v === 'א' ? 'T' : 'F' }
+      // A choice cell: [{right / wrong / wrong}]. The first option is the right one; the app shows them shuffled.
+      const ch = v.match(CHOICE)
+      if (!ch) return { text: '', blank: true, v }
+      const opts = ch[1].split(' / ').map((o) => o.trim())
+      if (opts.length < 2) fail(where, `a choice cell needs at least two options: ${v}`)
+      if (new Set(opts.map(normalizeCell)).size !== opts.length) fail(where, `a choice cell repeats an option: ${v}`)
+      return { text: '', blank: true, v: opts[0], choices: shuffle(opts, `${where}:${n++}`) }
     }),
   )
-  if (!truth && values.some((v) => v.includes('|'))) fail(where, 'a value to fill cannot contain "|"')
-  const answerId = truth ? values.map((v) => (v === 'א' ? 'T' : 'F')).join('') : values.map(normalizeCell).join('|')
+  const right = rows.flatMap((r) => r.filter((c) => c.blank).map((c) => c.v))
+  if (!truth && right.some((v) => v.includes('|'))) fail(where, 'a value to fill cannot contain "|"')
+  const answerId = truth ? values.map((v) => (v === 'א' ? 'T' : 'F')).join('') : right.map(normalizeCell).join('|')
   return {
     type: truth ? 'truthTable' : 'fillTable',
     prompt: blocks.slice(0, idx),

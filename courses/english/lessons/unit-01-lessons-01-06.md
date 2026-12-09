@@ -319,14 +319,14 @@ I used to work in Haifa.
 
 **מיומנות** · to: לפני פעולה או לפני דבר
 
-השלם כל משפט בצורה הנכונה של הפועל שבסוגריים.
+בחר לכל משפט את הצורה הנכונה של הפועל שבסוגריים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| The client objected to ___ the extra fee. (pay) | [paying] |
-| The buyer has the right to ___ the agreement. (terminate) | [terminate] |
-| We are committed to ___ the deadline. (meet) | [meeting] |
-| The board decided to ___ the offer. (reject) | [reject] |
+| The client objected to ___ the extra fee. (pay) | [{paying / to pay / pay}] |
+| The buyer has the right to ___ the agreement. (terminate) | [{terminate / terminating / to terminate}] |
+| We are committed to ___ the deadline. (meet) | [{meeting / meet / to meet}] |
+| The board decided to ___ the offer. (reject) | [{reject / rejecting / rejected}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -372,15 +372,15 @@ I used to work in Haifa.
 
 **מיומנות** · to: לפני פעולה או לפני דבר
 
-הצורה משתנה ממשפט למשפט. השלם.
+הצורה משתנה ממשפט למשפט. בחר את הצורה המתאימה.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| I want to ___ you before the hearing. (meet) | [meet] |
-| I look forward to ___ you before the hearing. (meet) | [meeting] |
-| I used to ___ in London, but I moved. (live) | [live] |
-| In addition to ___ the deal, he handled the tax issues. (negotiate) | [negotiating] |
-| The funds were used to ___ the loan. (repay) | [repay] |
+| I want to ___ you before the hearing. (meet) | [{meet / meeting / met}] |
+| I look forward to ___ you before the hearing. (meet) | [{meeting / meet / met}] |
+| I used to ___ in London, but I moved. (live) | [{live / living / lived}] |
+| In addition to ___ the deal, he handled the tax issues. (negotiate) | [{negotiating / negotiate / negotiated}] |
+| The funds were used to ___ the loan. (repay) | [{repay / repaying / repaid}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -424,13 +424,13 @@ I used to work in Haifa.
 
 **מיומנות** · used to מול be used to
 
-השלם את הפועל שבסוגריים בצורה המתאימה.
+בחר את הצורה המתאימה של הפועל שבסוגריים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| The deposit was used to ___ the repairs. (cover) | [cover] |
-| Our team is used to ___ under pressure. (work) | [working] |
-| She used to ___ for a large firm. (work) | [work] |
+| The deposit was used to ___ the repairs. (cover) | [{cover / covering / covered}] |
+| Our team is used to ___ under pressure. (work) | [{working / work / worked}] |
+| She used to ___ for a large firm. (work) | [{work / working / worked}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -742,21 +742,21 @@ suggest לא תמיד פירושו ״מציע״. לפעמים פירושו ״מ�
 
 **מיומנות** · suggest: מה בא אחריו
 
-השלם את הפועל שבסוגריים בצורה המתאימה.
+בחר את הצורה המתאימה של הפועל שבסוגריים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| She suggested ___ the meeting. (postpone) | [postponing / that we postpone / we postpone / that they postpone / they postpone / that we should postpone] |
-| I recommend ___ a lawyer before signing. (consult) | [consulting] |
-| He suggested that we ___ earlier. (leave) | [leave / should leave] |
-| They recommended that the tenant ___ the lease. (renew) | [renew / should renew] |
+| She suggested ___ the meeting. (postpone) | [{postponing / to postpone / postpone}] |
+| I recommend ___ a lawyer before signing. (consult) | [{consulting / to consult / consult}] |
+| He suggested that we ___ earlier. (leave) | [{leave / to leave / leaving}] |
+| They recommended that the tenant ___ the lease. (renew) | [{renew / to renew / renewing}] |
 
 <details>
 <summary>פתח משוב</summary>
 
 בשתי השורות הראשונות לא כתוב מי יעשה, ולכן ing.
 
-בשתי האחרונות יש that, ואחריו מי שיעשה. לכן הפועל כמו שהוא, בלי s, גם כשמדובר בשוכר אחד. גם should לפני הפועל מקובל.
+בשתי האחרונות יש that, ואחריו מי שיעשה. לכן הפועל כמו שהוא, בלי s, גם כשמדובר בשוכר אחד.
 
 </details>
 
@@ -814,21 +814,21 @@ suggest לא תמיד פירושו ״מציע״. לפעמים פירושו ״מ�
 
 **מיומנות** · פעלים שבאים עם אדם ואחריו to
 
-השלם את המילה או המילים החסרות.
+בחר את המילה או המילים המתאימות.
 
 | משפט | השלמה |
 | --- | --- |
-| I advised him ___ the agreement. (sign) | [to sign] |
-| She asked us ___ until Monday. (wait) | [to wait] |
-| We suggest ___ the deadline by a week. (extend) | [extending / that we extend / we extend / that you extend / you extend / that we should extend / that you should extend] |
-| The bank requires that the borrower ___ a guarantee. (provide) | [provide / should provide] |
+| I advised him ___ the agreement. (sign) | [{to sign / signing / sign}] |
+| She asked us ___ until Monday. (wait) | [{to wait / waiting / wait}] |
+| We suggest ___ the deadline by a week. (extend) | [{extending / to extend / you to extend}] |
+| The bank requires that the borrower ___ a guarantee. (provide) | [{provide / to provide / providing}] |
 
 <details>
 <summary>פתח משוב</summary>
 
 בשורות 1 ו-2 הפועל בא עם אדם, ואחריו to.
 
-בשורה 3 לא כתוב מי יעשה, ולכן ing. אפשר גם that ואחריו מי שיעשה, למשל that we extend.
+בשורה 3 לא כתוב מי יעשה, ולכן ing. אחרי suggest לא בא to ופועל, גם לא עם אדם לפניו.
 
 בשורה 4 יש that, ואחריו מי שיעשה. לכן הפועל כמו שהוא, בלי s.
 
@@ -840,13 +840,13 @@ suggest לא תמיד פירושו ״מציע״. לפעמים פירושו ״מ�
 
 **מיומנות** · suggest: מה בא אחריו
 
-השלם את הפועל שבסוגריים בצורה המתאימה.
+בחר את הצורה המתאימה של הפועל שבסוגריים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| The client suggested ___ the closing. (delay) | [delaying / that we delay / we delay / that they delay / they delay / that we should delay] |
-| We suggest that the buyer ___ a lawyer. (hire) | [hire / should hire] |
-| We recommend that the seller ___ the defect before closing. (repair) | [repair / should repair] |
+| The client suggested ___ the closing. (delay) | [{delaying / to delay / delay}] |
+| We suggest that the buyer ___ a lawyer. (hire) | [{hire / to hire / hiring}] |
+| We recommend that the seller ___ the defect before closing. (repair) | [{repair / to repair / repairing}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -1155,21 +1155,19 @@ When the police arrived, the thief had escaped.
 
 **מיומנות** · past perfect: מה קרה קודם
 
-השלם את הפועל שבסוגריים בצורה המתאימה.
+בחר את הצורה המתאימה של הפועל שבסוגריים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| By the time I arrived, the meeting ___. (already / end) | [had already ended / had ended already] |
-| She realised she ___ her phone at home. (leave) | [had left / left] |
-| On Monday the buyer ___ the notice, and on Tuesday he called us. (send) | [sent] |
-| We discovered that the seller ___ the defect. (hide) | [had hidden / hid] |
+| By the time I arrived, the meeting ___. (already / end) | [{had already ended / already ended / has already ended}] |
+| She realised she ___ her phone at home. (leave) | [{had left / had leaved / has left}] |
+| On Monday the buyer ___ the notice, and on Tuesday he called us. (send) | [{sent / has sent / sended}] |
+| We discovered that the seller ___ the defect. (hide) | [{had hidden / had hid / has hidden}] |
 
 <details>
 <summary>פתח משוב</summary>
 
 בשורות 1, 2 ו-4 יש אירוע בעבר, ופעולה שהייתה גמורה לפניו. לכן had והצורה השלישית. שים לב לצורות של leave ו-hide: left ו-hidden.
-
-בשורות 2 ו-4 גם העבר בלי had מקובל, כי realised ו-discovered כבר מבהירים מה קרה קודם. בכתיבה מקצועית had ברור יותר.
 
 בשורה 3 האירועים מסופרים לפי הסדר, ולכן אין צורך ב-had.
 
@@ -1229,13 +1227,13 @@ I signed the contract.
 
 **מיומנות** · מתי אין צורך ב-had
 
-כאן לא כל משפט צריך had. השלם את הפועל בצורה המתאימה.
+כאן לא כל משפט צריך had. בחר את הצורה המתאימה של הפועל.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| When I got to the station, the train ___. I had to take a taxi. (leave) | [had left / had already left] |
-| I ___ the door, turned off the lights and went to bed. (lock) | [locked] |
-| We ___ the contract before the price changed. (sign) | [had signed / signed] |
+| When I got to the station, the train ___. I had to take a taxi. (leave) | [{had left / has left / had leaved}] |
+| I ___ the door, turned off the lights and went to bed. (lock) | [{locked / have locked / lock}] |
+| We ___ the contract before the price changed. (sign) | [{signed / have signed / sign}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -1244,7 +1242,7 @@ I signed the contract.
 
 במשפט השני האירועים מסופרים בסדר שבו קרו, ולכן אין צורך ב-had.
 
-במשפט השלישי המילה before כבר אומרת מה קרה קודם. לכן שתי הצורות נכונות.
+במשפט השלישי המילה before כבר אומרת מה קרה קודם, ולכן אין צורך ב-had.
 
 </details>
 
@@ -1279,12 +1277,12 @@ When the auditors arrived, the CFO had deleted the files.
 
 **מיומנות** · מתי אין צורך ב-had
 
-השלם את הפועל שבסוגריים בצורה המתאימה.
+בחר את הצורה המתאימה של הפועל שבסוגריים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| The court ___ the claim, and the plaintiff appealed. (dismiss) | [dismissed] |
-| When the plaintiff appealed, the deadline ___. (already / pass) | [had already passed / had passed already] |
+| The court ___ the claim, and the plaintiff appealed. (dismiss) | [{dismissed / has dismissed / dismisses}] |
+| When the plaintiff appealed, the deadline ___. (already / pass) | [{had already passed / already passed / has already passed}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -1586,23 +1584,23 @@ The report will finish by Friday.
 
 **מיומנות** · עתיד מושלם: מה יהיה גמור
 
-השלם את הפועל שבסוגריים בצורה המתאימה.
+בחר את הצורה המתאימה של הפועל שבסוגריים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| By Friday, we ___ the draft. (finish) | [will have finished / will finish] |
-| The payment ___ by the time you read this. (transfer) | [will have been transferred] |
-| We ___ you the signed copy tomorrow morning. (send) | [will send / are sending / will be sending / are going to send] |
-| By 2030, the firm ___ two new offices. (open) | [will have opened / will open] |
+| By Friday, we ___ the draft. (finish) | [{will have finished / have finished / had finished}] |
+| The payment ___ by the time you read this. (transfer) | [{will have been transferred / will have transferred / will transfer}] |
+| We ___ you the signed copy tomorrow morning. (send) | [{will send / have sent / sent}] |
+| By 2030, the firm ___ two new offices. (open) | [{will have opened / has opened / had opened}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורות 1 ו-4 יש מועד בעתיד, ומה שיהיה גמור עד אליו: will have. גם will רגיל נכון כאן, ונפוץ במיילים.
+בשורות 1 ו-4 יש מועד בעתיד, ומה שיהיה גמור עד אליו: will have.
 
 בשורה 2 התשלום לא מעביר את עצמו, ולכן been.
 
-בשורה 3 זו פעולה פשוטה בעתיד, בלי מועד שעד אליו משהו יהיה גמור. לכן will send. גם are sending ו-are going to send נכונים כאן.
+בשורה 3 זו פעולה פשוטה בעתיד, בלי מועד שעד אליו משהו יהיה גמור. לכן will send.
 
 </details>
 
@@ -1633,20 +1631,20 @@ The report will finish by Friday.
 
 **מיומנות** · עתיד מושלם: מי עושה את הפעולה
 
-השלם. בכל משפט שאל: מי עושה את הפעולה?
+בחר את הצורה המתאימה. בכל משפט שאל: מי עושה את הפעולה?
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| By Monday, the contract ___ by both parties. (sign) | [will have been signed / will be signed] |
-| By Monday, both parties ___ the contract. (sign) | [will have signed / will sign] |
-| By the closing date, the mortgage ___. (discharge) | [will have been discharged / will be discharged] |
+| By Monday, the contract ___ by both parties. (sign) | [{will have been signed / will have signed / will sign}] |
+| By Monday, both parties ___ the contract. (sign) | [{will have signed / will have been signed / have signed}] |
+| By the closing date, the mortgage ___. (discharge) | [{will have been discharged / will have discharged / will discharge}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-החוזה והמשכנתה לא עושים את הפעולה, ולכן be או been. עם by ומועד, גם will be וגם will have been נכונים. העיקר הוא להוסיף be או been.
+החוזה והמשכנתה לא עושים את הפעולה, ולכן been.
 
-כשמדובר בשני הצדדים, הם אלה שחותמים. לכן בלי be ובלי been, ונכון גם will sign וגם will have signed.
+כשמדובר בשני הצדדים, הם אלה שחותמים. לכן בלי been: will have signed.
 
 </details>
 
@@ -1656,19 +1654,19 @@ The report will finish by Friday.
 
 **מיומנות** · עתיד מושלם: מה יהיה גמור
 
-השלם את הפועל שבסוגריים בצורה המתאימה.
+בחר את הצורה המתאימה של הפועל שבסוגריים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| By the end of March, we ___ the due diligence. (complete) | [will have completed / will complete] |
-| We ___ the draft to the bank tomorrow. (send) | [will send / are sending / will be sending / are going to send] |
+| By the end of March, we ___ the due diligence. (complete) | [{will have completed / have completed / had completed}] |
+| We ___ the draft to the bank tomorrow. (send) | [{will send / have sent / sent}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה הראשונה יש מועד בעתיד, ומה שיהיה גמור עד אליו: will have. גם will רגיל נכון כאן.
+בשורה הראשונה יש מועד בעתיד, ומה שיהיה גמור עד אליו: will have.
 
-בשורה השנייה זו פעולה פשוטה בעתיד: will send. גם are sending ו-are going to send נכונים, כמו בתרגול.
+בשורה השנייה זו פעולה פשוטה בעתיד: will send.
 
 </details>
 
@@ -1942,14 +1940,14 @@ The company is thought ___ millions last year.
 
 **מיומנות** · is said to: ארבע הצורות
 
-השלם את הצורה אחרי to, לפי הזמן.
+בחר את הצורה אחרי to, לפי הזמן.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| She is said ___ the best tax lawyer in town. (be) | [to be] |
-| He is believed ___ the country yesterday. (leave) | [to have left] |
-| They are thought ___ right now. (negotiate) | [to be negotiating] |
-| The documents are reported ___ before the police arrived. (destroy) | [to have been destroyed] |
+| She is said ___ the best tax lawyer in town. (be) | [{to be / being / be}] |
+| He is believed ___ the country yesterday. (leave) | [{to have left / to leave / to left}] |
+| They are thought ___ right now. (negotiate) | [{to be negotiating / to have negotiated / to negotiate}] |
+| The documents are reported ___ before the police arrived. (destroy) | [{to have been destroyed / to have destroyed / to be destroyed}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -2016,13 +2014,13 @@ It seems that he forgot the meeting.
 
 **מיומנות** · is said to: ארבע הצורות
 
-שכתב כל משפט למבנה הקצר. השלם את מה שחסר.
+שכתב כל משפט למבנה הקצר. בחר את מה שחסר.
 
 | משפט מלא | המבנה הקצר |
 | --- | --- |
-| It is believed that the CEO resigned. → The CEO is believed ___. | [to have resigned] |
-| It is said that the firm is very profitable. → The firm is said ___ very profitable. | [to be] |
-| It is alleged that the funds were transferred abroad. → The funds are alleged ___ abroad. | [to have been transferred] |
+| It is believed that the CEO resigned. → The CEO is believed ___. | [{to have resigned / to resign / to resigned}] |
+| It is said that the firm is very profitable. → The firm is said ___ very profitable. | [{to be / being / be}] |
+| It is alleged that the funds were transferred abroad. → The funds are alleged ___ abroad. | [{to have been transferred / to have transferred / to be transferred}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -2068,13 +2066,13 @@ The accountant is alleged ___ the figures in 2024.
 
 **מיומנות** · is said to: ארבע הצורות
 
-השלם את הצורה אחרי to, לפי הזמן.
+בחר את הצורה אחרי to, לפי הזמן.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| The company is said ___ in serious difficulty now. (be) | [to be] |
-| The contract is believed ___ before the merger. (sign) | [to have been signed] |
-| The parties are reported ___ a settlement right now. (discuss) | [to be discussing] |
+| The company is said ___ in serious difficulty now. (be) | [{to be / to have been / being}] |
+| The contract is believed ___ before the merger. (sign) | [{to have been signed / to have signed / to be signed}] |
+| The parties are reported ___ a settlement right now. (discuss) | [{to be discussing / to have discussed / to discuss}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -2210,14 +2208,14 @@ The supplier is alleged to have delivered defective goods in March. It is said t
 
 **מיומנות** · suggest: מה בא אחריו
 
-תקן את הפועל בשורות 4, 6, 7 ו-8. השלם את החסר. בשורה 6, המשפט צריך להבהיר שההעברה כבר הייתה גמורה לפני הבדיקה ברשם.
+תקן את הפועל בשורות 4, 6, 7 ו-8: בחר את הצורה הנכונה. בשורה 6, המשפט צריך להבהיר שההעברה כבר הייתה גמורה לפני הבדיקה ברשם.
 
 | שורה | הצורה הנכונה |
 | --- | --- |
-| 4. We suggest ___ the notice by Monday. (send) | [sending / that you send / you send / that you should send] |
-| 6. When we checked the register, the seller ___ the shares. (already / transfer) | [had already transferred / had transferred already] |
-| 7. By the closing date, the mortgage ___. (discharge) | [will have been discharged / will be discharged] |
-| 8. The seller's CEO is believed ___ the country last month. (leave) | [to have left] |
+| 4. We suggest ___ the notice by Monday. (send) | [{sending / you to send / to send}] |
+| 6. When we checked the register, the seller ___ the shares. (already / transfer) | [{had already transferred / already transferred / has already transferred}] |
+| 7. By the closing date, the mortgage ___. (discharge) | [{will have been discharged / will discharge / will have discharged}] |
+| 8. The seller's CEO is believed ___ the country last month. (leave) | [{to have left / to leave / to left}] |
 
 #### שאלה 5
 
@@ -2264,11 +2262,11 @@ The supplier is alleged to have delivered defective goods in March. It is said t
 
 #### שאלה 4
 
-שורה 4: לא כתוב מי ישלח, ולכן ing. אפשר גם that you send, או you send בלי that. במייל ללקוח זה טוב עוד יותר, כי ברור מי צריך לשלוח.
+שורה 4: לא כתוב מי ישלח, ולכן ing. אחרי suggest לא בא to ופועל, גם לא עם אדם לפניו.
 
 שורה 6: had מציג את העברת המניות כפעולה שכבר הייתה גמורה ברגע שבו בדקנו ברשם.
 
-שורה 7: המשכנתה לא מסלקת את עצמה, ולכן been. גם will be discharged נכון.
+שורה 7: המשכנתה לא מסלקת את עצמה, ולכן been.
 
 שורה 8: העזיבה קרתה בחודש שעבר, לפני האמירה, ולכן to have left.
 

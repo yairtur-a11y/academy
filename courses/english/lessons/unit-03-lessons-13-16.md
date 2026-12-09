@@ -264,21 +264,19 @@ Our client wants to ___ business with suppliers in Germany.
 
 **מיומנות** · make או do
 
-השלם בצורה הנכונה של make או do.
+בחר את הצורה הנכונה של make או do.
 
 | משפט | השלמה |
 | --- | --- |
-| The buyer ___ the final payment on 1 July. | [made] |
-| Our trainee ___ some research on the new regulations yesterday. | [did] |
-| The client must ___ a decision about the offer by Friday. | [make / take] |
-| Before the merger, the bank ___ extensive due diligence on both companies. | [did] |
+| The buyer ___ the final payment on 1 July. | [{made / did / make}] |
+| Our trainee ___ some research on the new regulations yesterday. | [{did / made / do}] |
+| The client must ___ a decision about the offer by Friday. | [{make / do / have}] |
+| Before the merger, the bank ___ extensive due diligence on both companies. | [{did / made / done}] |
 
 <details>
 <summary>פתח משוב</summary>
 
 payment ו-decision באים עם make. research ו-due diligence הם עבודה, ולכן do.
-
-בשורה השלישית מתקבל גם take, שמקובל באנגלית בריטית.
 
 </details>
 
@@ -336,15 +334,15 @@ The CFO must ___ responsibility for the reporting error.
 
 **מיומנות** · ביטויים משפטיים: איזה פועל
 
-השלם בצורה הנכונה של אחד הפעלים: reach, meet, raise, draw, enter, do, put. לא כל הפעלים נחוצים.
+בחר את הפועל המתאים, בצורה הנכונה.
 
 | משפט | השלמה |
 | --- | --- |
-| The contractor failed to ___ the deadline for the second stage. | [meet] |
-| Our client ___ an objection to the expert's appointment yesterday. | [raised] |
-| The two companies ___ into a joint venture agreement last year. | [entered] |
-| We should not ___ any conclusions until we see the bank statements. | [draw / reach] |
-| Both sides hope to ___ an agreement before the hearing. | [reach] |
+| The contractor failed to ___ the deadline for the second stage. | [{meet / stand / do}] |
+| Our client ___ an objection to the expert's appointment yesterday. | [{raised / rose / did}] |
+| The two companies ___ into a joint venture agreement last year. | [{entered / came / reached}] |
+| We should not ___ any conclusions until we see the bank statements. | [{draw / take / put}] |
+| Both sides hope to ___ an agreement before the hearing. | [{reach / arrive / take}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -355,7 +353,7 @@ The CFO must ___ responsibility for the reporting error.
 
 שורה 3: בהסכם ״מתקשרים״ עם enter into.
 
-שורה 4: מסקנות ״מסיקים״ עם draw. מתקבל גם reach.
+שורה 4: מסקנות ״מסיקים״ עם draw.
 
 שורה 5: להסכם ״מגיעים״ עם reach.
 
@@ -392,18 +390,18 @@ do ו-put לא מתאימים לאף שורה. הם ניחוש של פועל כ�
 
 **מיומנות** · take או have
 
-השלם בצורה הנכונה של take או have.
+בחר את הצורה הנכונה של take או have.
 
 | משפט | השלמה |
 | --- | --- |
-| We will ___ a short meeting with the bank on Monday. | [have / hold] |
-| The company must ___ steps to recover the funds. | [take] |
-| The final hearing will ___ place in Jerusalem. | [take] |
+| We will ___ a short meeting with the bank on Monday. | [{have / make / had}] |
+| The company must ___ steps to recover the funds. | [{take / make / do}] |
+| The final hearing will ___ place in Jerusalem. | [{take / have / make}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-פגישה באה עם have, ובמכתב רשמי גם עם hold.
+פגישה באה עם have.
 
 צעדים ואירוע שמתקיים באים עם take.
 
@@ -824,14 +822,14 @@ The new office is close to the court. ___, the rent is very high.
 
 **מיומנות** · ניגוד: איזו מילה מתאימה
 
-השלם באחת המילים: Although, Despite, However, On the contrary, Because, In addition. לא כל המילים נחוצות.
+בחר את המילה המתאימה.
 
 | משפט | השלמה |
 | --- | --- |
-| ___ missing the first deadline, the contractor finished the project on time. | [Despite / In spite of] |
-| ___ the witness was nervous, her testimony was consistent. | [Although / Though / Even though] |
-| A settlement is expensive. ___, a trial would cost even more. | [However / On the other hand] |
-| "Did the defendant admit liability?" "___, he denied every allegation." | [On the contrary] |
+| ___ missing the first deadline, the contractor finished the project on time. | [{Despite / Although / Despite of}] |
+| ___ the witness was nervous, her testimony was consistent. | [{Although / Despite / On the contrary}] |
+| A settlement is expensive. ___, a trial would cost even more. | [{However / On the contrary / Although}] |
+| "Did the defendant admit liability?" "___, he denied every allegation." | [{On the contrary / On the other hand / In addition}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -844,7 +842,7 @@ The new office is close to the court. ___, the rent is very high.
 
 שורה 4: הנתבע עשה את ההפך ממה שנשאל, ולכן On the contrary.
 
-Because ו-In addition לא מתאימים, כי בכל השורות יש ניגוד.
+In addition לא מתאים, כי בכל השורות יש ניגוד.
 
 </details>
 
@@ -900,14 +898,14 @@ We believe the company ___ appoint an independent auditor.
 
 **מיומנות** · not only ו-both: שני החצאים
 
-השלם מילה אחת, כך שהחצי השני ייפתח בדיוק כמו הראשון.
+בחר את המילה, כך שהחצי השני ייפתח בדיוק כמו הראשון.
 
 | משפט | השלמה |
 | --- | --- |
-| The ruling matters not only to our client but also ___ its competitors. | [to] |
-| The clause is important both for the buyer and ___ the bank. | [for] |
-| The tenant must not only pay the arrears but also ___ the damage. (repair) | [repair] |
-| The buyer is entitled both to a refund and ___ compensation. | [to] |
+| The ruling matters not only to our client but also ___ its competitors. | [{to / with / of}] |
+| The clause is important both for the buyer and ___ the bank. | [{for / of / with}] |
+| The tenant must not only pay the arrears but also ___ the damage. (repair) | [{repair / repairing / to repair}] |
+| The buyer is entitled both to a refund and ___ compensation. | [{to / for / of}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -1311,22 +1309,22 @@ Under clause 8, the employee is ___ three months' notice.
 
 **מיומנות** · פועל עם מילה קטנה או בלעדיה
 
-השלם את הפועל שבסוגריים, ואחריו מילה קטנה רק אם צריך.
+בחר את הנוסח הנכון: הפועל שבסוגריים, ואחריו מילה קטנה רק אם צריך.
 
 | משפט | השלמה |
 | --- | --- |
-| We need to ___ the draft with the client tomorrow. (discuss) | [discuss] |
-| The supplier must ___ the new safety rules. (comply) | [comply with] |
-| Please ___ our office if you have any questions. (contact) | [contact] |
-| The amount of the bonus will ___ the annual results. (depend) | [depend on / depend upon] |
-| All three directors will ___ the hearing. (attend) | [attend] |
+| We need to ___ the draft with the client tomorrow. (discuss) | [{discuss / discuss about / discuss on}] |
+| The supplier must ___ the new safety rules. (comply) | [{comply with / comply to / comply}] |
+| Please ___ our office if you have any questions. (contact) | [{contact / contact to / contact with}] |
+| The amount of the bonus will ___ the annual results. (depend) | [{depend on / depend of / depend}] |
+| All three directors will ___ the hearing. (attend) | [{attend / attend in / attend to}] |
 
 <details>
 <summary>פתח משוב</summary>
 
 discuss, contact ו-attend באים ישר לפני הדבר, אף שבעברית אומרים ״דן ב-״, ״פנה אל״ ו״השתתף ב-״.
 
-comply ו-depend חייבים מילה קטנה: with ו-on. במסמך רשמי אחרי depend מתקבל גם upon.
+comply ו-depend חייבים מילה קטנה: with ו-on.
 
 </details>
 
@@ -1384,15 +1382,15 @@ The new procedure will contribute to ___ costs.
 
 **מיומנות** · פועל אחרי מילה קטנה
 
-כאן הצורה משתנה ממשפט למשפט. השלם את הפועל שבסוגריים.
+כאן הצורה משתנה ממשפט למשפט. בחר את הצורה הנכונה של הפועל שבסוגריים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| Prior to ___ the claim, we must obtain the client's approval. (submit) | [submitting] |
-| The bank is interested in ___ the loan portfolio. (acquire) | [acquiring] |
-| The key to ___ this case is the email from March. (win) | [winning] |
-| The board refused to ___ the merger. (approve) | [approve] |
-| Instead of ___ the contract, the parties amended it. (terminate) | [terminating] |
+| Prior to ___ the claim, we must obtain the client's approval. (submit) | [{submitting / submit / submitted}] |
+| The bank is interested in ___ the loan portfolio. (acquire) | [{acquiring / acquire / acquired}] |
+| The key to ___ this case is the email from March. (win) | [{winning / win / won}] |
+| The board refused to ___ the merger. (approve) | [{approve / approving / approved}] |
+| Instead of ___ the contract, the parties amended it. (terminate) | [{terminating / terminate / terminated}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -1457,18 +1455,18 @@ The decision is ___ appeal within 30 days.
 
 **מיומנות** · פועל אחרי מילה קטנה
 
-השלם את הפועל שבסוגריים.
+בחר את הצורה הנכונה של הפועל שבסוגריים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| The bank insisted on ___ a personal guarantee. (receive) | [receiving] |
-| After ___ the documents, we will send our comments. (review) | [reviewing / having reviewed] |
-| The tenant has no right to ___ the premises. (sublet) | [sublet] |
+| The bank insisted on ___ a personal guarantee. (receive) | [{receiving / receive / received}] |
+| After ___ the documents, we will send our comments. (review) | [{reviewing / review / reviewed}] |
+| The tenant has no right to ___ the premises. (sublet) | [{sublet / subletting / sublets}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-שורות 1 ו-2: אחרי on ואחרי after בא דבר, ולכן ing. אחרי after מתקבל גם having reviewed.
+שורות 1 ו-2: אחרי on ואחרי after בא דבר, ולכן ing.
 
 שורה 3: אחרי right בא הפועל כמו שהוא, בדיוק כמו בשיעור 1.
 
@@ -1576,14 +1574,14 @@ Under the agreement, the contractor is responsible for obtaining all building pe
 
 **מיומנות** · המילה הקטנה שאחרי המילה
 
-לכל שורה, כתוב את המילה הקטנה שצריכה לבוא במקום החסר. אם השורה תקינה, כתוב את המילה שכבר מופיעה בה.
+לכל שורה, בחר את המילה הקטנה המתאימה ביותר במקום החסר.
 
 | שורה | השלמה |
 | --- | --- |
-| 3. The landlord is responsible ___ repairing the roof. | [for] |
-| 6. The tenant must also comply ___ the building rules. | [with] |
-| 7. The parties entered ___ the lease in March 2023. | [into] |
-| 9. The option is important not only for the tenant but also ___ its lenders. | [for / to] |
+| 3. The landlord is responsible ___ repairing the roof. | [{for / on / of}] |
+| 6. The tenant must also comply ___ the building rules. | [{with / to / for}] |
+| 7. The parties entered ___ the lease in March 2023. | [{into / to / in}] |
+| 9. The option is important not only for the tenant but also ___ its lenders. | [{for / with / of}] |
 
 #### שאלה 5
 

@@ -16,7 +16,8 @@ export type ToolKind = 'evidence' | 'roles' | 'fix' | 'order' | 'compare' | 'cas
 export type Option = { id: string; label: string; text: string }
 
 /** A table cell. Blank cells hold the right value: 'T'/'F' in a truth table, the text to type in a fill table. */
-export type TableCell = { text: string; blank: boolean; v?: string }
+/** `choices`: a blank answered by tapping one of these options instead of typing (the right one is `v`). */
+export type TableCell = { text: string; blank: boolean; v?: string; choices?: string[] }
 
 /**
  * Same rule as normalizeCell in the build script: numbers compare by value, text ignores case and spacing,

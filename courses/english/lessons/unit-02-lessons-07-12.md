@@ -300,14 +300,14 @@
 
 **מיומנות** · שאלה בתוך משפט: סדר המילים
 
-השלם את החסר, לפי המילים שבסוגריים. המבנה משתנה ממשפט למשפט.
+בחר את ההשלמה המתאימה, לפי המילים שבסוגריים. המבנה משתנה ממשפט למשפט.
 
 | משפט | השלמה |
 | --- | --- |
-| Do you know where ___? (the file / be) | [the file is] |
-| Where ___? I can't find it. (the file / be) | [is the file] |
-| Could you tell me why ___ the offer yesterday? (the client / reject) | [the client rejected] |
-| Why ___ the offer yesterday? (the client / reject) | [did the client reject] |
+| Do you know where ___? (the file / be) | [{the file is / is the file}] |
+| Where ___? I can't find it. (the file / be) | [{is the file / the file is}] |
+| Could you tell me why ___ the offer yesterday? (the client / reject) | [{the client rejected / did the client reject / did the client rejected}] |
+| Why ___ the offer yesterday? (the client / reject) | [{did the client reject / the client rejected / did the client rejected}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -349,21 +349,21 @@ Is the deposit refundable?
 
 **מיומנות** · דיווח על שאלה: צורת הפועל
 
-הצורה משתנה ממשפט למשפט. השלם.
+הצורה משתנה ממשפט למשפט. בחר את הצורה המתאימה.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| Will you sign today? → Yesterday she asked whether I ___ that day. (sign) | [would sign / was going to sign / was signing] |
-| Will you sign today? → She is asking whether you ___ today. (sign) | [will sign / are going to sign / are signing] |
-| Did the bank approve the loan? → He asked whether the bank ___ the loan. (approve) | [had approved / approved] |
-| Did the bank approve the loan? → Do you know whether the bank ___ the loan? (approve) | [approved / has approved] |
+| Will you sign today? → Yesterday she asked whether I ___ that day. (sign) | [{would sign / would I sign / will sign}] |
+| Will you sign today? → She is asking whether you ___ today. (sign) | [{will sign / will you sign / would you sign}] |
+| Did the bank approve the loan? → He asked whether the bank ___ the loan. (approve) | [{had approved / did approved / would approve}] |
+| Did the bank approve the loan? → Do you know whether the bank ___ the loan? (approve) | [{approved / did approved / approve}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורות 1 ו-3 הפתיחה בעבר, ולכן הפועל זז צעד אחורה: will הופך ל-would, ו-approved הופך בדרך כלל ל-had approved. גם approved מקובל.
+בשורות 1 ו-3 הפתיחה בעבר, ולכן הפועל זז צעד אחורה: will הופך ל-would, ו-approved הופך ל-had approved.
 
-בשורות 2 ו-4 הפתיחה בהווה, ולכן הפועל נשאר כמו בשאלה עצמה. בשורה 4 גם has approved מתאים, אם האישור חשוב עכשיו.
+בשורות 2 ו-4 הפתיחה בהווה, ולכן הפועל נשאר כמו בשאלה עצמה.
 
 בכל השורות did נעלם. ההבדל בין השורות הוא רק הפתיחה: בעבר או בהווה.
 
@@ -826,14 +826,14 @@ We will send the draft as soon as the client ___ its comments.
 
 **מיומנות** · הפועל אחרי if ו-as soon as
 
-הצורה משתנה ממשפט למשפט. השלם.
+הצורה משתנה ממשפט למשפט. בחר את הצורה המתאימה.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| If the client ___, we will start on Monday. (agree) | [agrees / has agreed] |
-| We don't know yet if the bank ___ the loan next week. (approve) | [will approve / is going to approve] |
-| Unless the buyer ___ by Friday, the offer will lapse. (respond) | [responds / has responded] |
-| Once the contract ___, the deposit will be released. (sign) | [is signed / has been signed] |
+| If the client ___, we will start on Monday. (agree) | [{agrees / will agree / would agree}] |
+| We don't know yet if the bank ___ the loan next week. (approve) | [{will approve / approves / approved}] |
+| Unless the buyer ___ by Friday, the offer will lapse. (respond) | [{responds / will respond / doesn't respond}] |
+| Once the contract ___, the deposit will be released. (sign) | [{is signed / will be signed / signs}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -871,27 +871,27 @@ We will send the draft as soon as the client ___ its comments.
 
 **מיומנות** · if על משהו שלא קרה: איזו צורה
 
-הצורה משתנה ממשפט למשפט. השלם.
+הצורה משתנה ממשפט למשפט. בחר את הצורה המתאימה.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| If I ___ you, I would accept the offer. (be) | [were / was] |
-| If the seller ___ the defect, the buyer would not have signed. (disclose) | [had disclosed] |
-| If the client ___ more time now, we would prepare a full opinion. (have) | [had] |
-| If the client ___ us more time, we will prepare a full opinion. (give) | [gives / has given] |
+| If I ___ you, I would accept the offer. (be) | [{were / will be / would be}] |
+| If the seller ___ the defect, the buyer would not have signed. (disclose) | [{had disclosed / would have disclosed / disclosed}] |
+| If the client ___ more time now, we would prepare a full opinion. (have) | [{had / has / would have}] |
+| If the client ___ us more time, we will prepare a full opinion. (give) | [{gives / will give / would give}] |
 
 <details>
 <summary>פתח משוב</summary>
 
 בכל שורה התוצאה מכריעה: would, would have או will.
 
-בשורה 1 זה הביטוי הקבוע ״במקומך״. בכתיבה רשמית were, ו-was מקובל בכתיבה פחות רשמית.
+בשורה 1 זה הביטוי הקבוע ״במקומך״. בכתיבה כותבים were, גם אחרי I.
 
 בשורה 2 התוצאה היא would have, כלומר משהו שלא קרה בעבר, ולכן had disclosed.
 
 בשורה 3 התוצאה היא would, ומדובר בעכשיו, ולכן עבר: had.
 
-בשורה 4 התוצאה היא will, כלומר משהו אפשרי, ולכן הווה: gives. גם has given נכון.
+בשורה 4 התוצאה היא will, כלומר משהו אפשרי, ולכן הווה: gives.
 
 </details>
 
@@ -951,13 +951,13 @@ We will not sign until the bank ___ the guarantee.
 
 **מיומנות** · if על משהו שלא קרה: איזו צורה
 
-השלם את הפועל בצורה המתאימה.
+בחר את הצורה המתאימה של הפועל שבסוגריים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| If we ___ the email earlier, we would have answered on time. (see) | [had seen] |
-| If the firm ___ more lawyers, it would not miss deadlines. (have) | [had] |
-| If the court ___ the appeal, we will file a new claim. (reject) | [rejects / has rejected] |
+| If we ___ the email earlier, we would have answered on time. (see) | [{had seen / would have seen / saw}] |
+| If the firm ___ more lawyers, it would not miss deadlines. (have) | [{had / has / would have}] |
+| If the court ___ the appeal, we will file a new claim. (reject) | [{rejects / will reject / would reject}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -1306,14 +1306,14 @@ It's high time the parties ___ the dispute.
 
 **מיומנות** · wish: איזו צורה
 
-הצורה משתנה ממשפט למשפט. השלם.
+הצורה משתנה ממשפט למשפט. בחר את הצורה המתאימה.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| I wish I ___ more time to review the draft, but I don't. (have) | [had] |
-| I wish we ___ that email yesterday. It caused a lot of damage. (not / send) | [hadn't sent / had not sent] |
-| I hope the client ___ the offer tomorrow. (accept) | [accepts / will accept / is going to accept] |
-| I wish the deadline ___ later. It's tomorrow. (be) | [were / was] |
+| I wish I ___ more time to review the draft, but I don't. (have) | [{had / have / would have}] |
+| I wish we ___ that email yesterday. It caused a lot of damage. (not / send) | [{hadn't sent / didn't send / wouldn't send}] |
+| I hope the client ___ the offer tomorrow. (accept) | [{accepts / accepted / would accept}] |
+| I wish the deadline ___ later. It's tomorrow. (be) | [{were / is / will be}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -1324,7 +1324,7 @@ It's high time the parties ___ the dispute.
 
 בשורה 3 ההסכמה עוד אפשרית, ולכן hope, ואחריו פועל רגיל.
 
-בשורה 4 משאלה על עכשיו. בכתיבה רשמית were, ו-was מקובל בכתיבה פחות רשמית.
+בשורה 4 משאלה על עכשיו, ולכן עבר: were.
 
 </details>
 
@@ -1355,14 +1355,14 @@ It's high time the parties ___ the dispute.
 
 **מיומנות** · it's time ו-would rather: איזו צורה
 
-הצורה משתנה ממשפט למשפט. השלם.
+הצורה משתנה ממשפט למשפט. בחר את הצורה המתאימה.
 
 | משפט | השלמה |
 | --- | --- |
-| It's time we ___ a decision on the appeal. (make) | [made] |
-| It's time ___ a decision on the appeal. (make) | [to make] |
-| I'd rather ___ the client myself. (call) | [call] |
-| I'd rather you ___ the client yet. (not / call) | [didn't call / did not call / not call] |
+| It's time we ___ a decision on the appeal. (make) | [{made / will make / to make}] |
+| It's time ___ a decision on the appeal. (make) | [{to make / made / making}] |
+| I'd rather ___ the client myself. (call) | [{call / to call / called}] |
+| I'd rather you ___ the client yet. (not / call) | [{didn't call / won't call / not to call}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -1431,13 +1431,13 @@ The client would rather we ___ the settlement offer to the press.
 
 **מיומנות** · wish: איזו צורה
 
-השלם את הפועל בצורה המתאימה.
+בחר את הצורה המתאימה של הפועל שבסוגריים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| We lost the case. I wish we ___ more evidence. (submit) | [had submitted] |
-| I wish I ___ the answer, but I don't. (know) | [knew] |
-| It's Friday afternoon. I hope you ___ a good weekend. (have) | [have / will have / are going to have] |
+| We lost the case. I wish we ___ more evidence. (submit) | [{had submitted / submitted / would submit}] |
+| I wish I ___ the answer, but I don't. (know) | [{knew / know / would know}] |
+| It's Friday afternoon. I hope you ___ a good weekend. (have) | [{have / had / would have}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -1753,15 +1753,15 @@ Our main office, ___ is in Tel Aviv, employs 40 lawyers.
 
 **מיומנות** · that, which או who: איזו מילה
 
-השלם את המילה המחברת. אם יש יותר מתשובה נכונה אחת, כתוב אחת מהן.
+בחר את המילה המחברת המתאימה.
 
 | משפט | השלמה |
 | --- | --- |
-| The contract, ___ was signed yesterday, is now binding. | [which] |
-| This is the clause ___ caused the dispute. | [that / which] |
-| The lawyer ___ drafted the agreement has left the firm. | [who / that] |
-| Mr Cohen, ___ joined the firm last year, will lead the team. | [who] |
-| The documents ___ we received yesterday are incomplete. | [that / which] |
+| The contract, ___ was signed yesterday, is now binding. | [{which / that / what}] |
+| This is the clause ___ caused the dispute. | [{that / what / who}] |
+| The lawyer ___ drafted the agreement has left the firm. | [{who / which / what}] |
+| Mr Cohen, ___ joined the firm last year, will lead the team. | [{who / that / which}] |
+| The documents ___ we received yesterday are incomplete. | [{that / what / who}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -1803,14 +1803,14 @@ The Seller shall compensate the Buyer for the defects, which were found during t
 
 **מיומנות** · who, which או whose
 
-השלם את המילה המחברת.
+בחר את המילה המחברת המתאימה.
 
 | משפט | השלמה |
 | --- | --- |
-| The witness ___ testimony was rejected has appealed. | [whose] |
-| The partner ___ signed the letter is on leave. | [who / that] |
-| The Tenant, ___ is a limited company, has paid the deposit. | [which] |
-| A company ___ shares are listed must publish its reports. | [whose] |
+| The witness ___ testimony was rejected has appealed. | [{whose / who / which}] |
+| The partner ___ signed the letter is on leave. | [{who / which / whose}] |
+| The Tenant, ___ is a limited company, has paid the deposit. | [{which / that / what}] |
+| A company ___ shares are listed must publish its reports. | [{whose / which / that}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -1900,13 +1900,13 @@ The Property, ___ is located in Haifa, is subject to a mortgage.
 
 **מיומנות** · who, which או whose
 
-השלם את המילה המחברת.
+בחר את המילה המחברת המתאימה.
 
 | משפט | השלמה |
 | --- | --- |
-| The bank ___ issued the guarantee has closed the account. | [which / that] |
-| The judge ___ heard the case has retired. | [who / that] |
-| The client ___ company was sold has called. | [whose] |
+| The bank ___ issued the guarantee has closed the account. | [{which / what / whose}] |
+| The judge ___ heard the case has retired. | [{who / which / whose}] |
+| The client ___ company was sold has called. | [{whose / who / which}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -2141,19 +2141,19 @@ The client never pays on time, ___?
 
 **מיומנות** · ״נכון?״ בסוף משפט: חיובי או שלילי
 
-השלם את ה״נכון?״.
+בחר את ה״נכון?״ המתאים.
 
 | משפט | ״נכון?״ |
 | --- | --- |
-| You've signed the NDA, ___? | [haven't you / have you not] |
-| She doesn't know about the hearing, ___? | [does she] |
-| They left early, ___? | [didn't they / did they not] |
-| Hardly anyone objected, ___? | [did they] |
+| You've signed the NDA, ___? | [{haven't you / didn't you / aren't you}] |
+| She doesn't know about the hearing, ___? | [{does she / doesn't she / is she}] |
+| They left early, ___? | [{didn't they / haven't they / weren't they}] |
+| Hardly anyone objected, ___? | [{did they / didn't they / did it}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורות 1 ו-3 המשפט חיובי, ולכן ה״נכון?״ שלילי: haven't או didn't. הצורה המלאה, עם not בסוף, רשמית מאוד.
+בשורות 1 ו-3 המשפט חיובי, ולכן ה״נכון?״ שלילי: haven't או didn't.
 
 בשורה 2 המשפט שלילי, ולכן ה״נכון?״ חיובי.
 
@@ -2190,13 +2190,13 @@ I'm the lawyer on this file, ___?
 
 **מיומנות** · ״נכון?״ אחרי ביטויים קבועים
 
-השלם את ה״נכון?״.
+בחר את ה״נכון?״ המתאים.
 
 | משפט | ״נכון?״ |
 | --- | --- |
-| Let's review the draft together, ___? | [shall we] |
-| There's a deadline on Friday, ___? | [isn't there / is there not] |
-| The bank has approved the loan, ___? | [hasn't it / has it not] |
+| Let's review the draft together, ___? | [{shall we / don't we / do we}] |
+| There's a deadline on Friday, ___? | [{isn't there / isn't it / is it}] |
+| The bank has approved the loan, ___? | [{hasn't it / hasn't he / didn't it}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -2267,18 +2267,18 @@ Few clients complained about the new fees, ___?
 
 **מיומנות** · ״נכון?״ אחרי ביטויים קבועים
 
-השלם את ה״נכון?״.
+בחר את ה״נכון?״ המתאים.
 
 | משפט | ״נכון?״ |
 | --- | --- |
-| Let's sign today, ___? | [shall we] |
-| There's a hearing on Monday, ___? | [isn't there / is there not] |
-| I'm late for the meeting, ___? | [aren't I / am I not] |
+| Let's sign today, ___? | [{shall we / don't we / do we}] |
+| There's a hearing on Monday, ___? | [{isn't there / isn't it / wasn't there}] |
+| I'm late for the meeting, ___? | [{aren't I / isn't I / don't I}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-אחרי Let's בא shall we. אחרי there's בא isn't there. אחרי I'm בא aren't I, או am I not בסגנון רשמי מאוד.
+אחרי Let's בא shall we. אחרי there's בא isn't there. אחרי I'm בא aren't I.
 
 </details>
 
@@ -2407,13 +2407,13 @@ Could you please confirm that you have received the revised draft?
 
 **מיומנות** · it's time ו-would rather: איזו צורה
 
-תקן את שורות 6, 10 ו-11. השלם את החסר.
+תקן את שורות 6, 10 ו-11. בחר את ההשלמה המתאימה.
 
 | שורה | התיקון |
 | --- | --- |
-| 6. It's time the parties ___ on a final closing date. (agree) | [agreed] |
-| 10. We would rather your client ___ the tenants directly. (not / contact) | [did not contact / didn't contact / not contact] |
-| 11. Nobody on your side has raised this issue before, ___? | [have they] |
+| 6. It's time the parties ___ on a final closing date. (agree) | [{agreed / will agree / to agree}] |
+| 10. We would rather your client ___ the tenants directly. (not / contact) | [{did not contact / will not contact / not to contact}] |
+| 11. Nobody on your side has raised this issue before, ___? | [{have they / haven't they / has it}] |
 
 #### שאלה 5
 
@@ -2462,7 +2462,7 @@ Could you please confirm that you have received the revised draft?
 
 שורה 6: אחרי it's time יש כאן מי שעושה את הפעולה, the parties, ולכן עבר: agreed.
 
-שורה 10: אחרי would rather יש אדם אחר, your client, ולכן עבר: did not contact. באנגלית אמריקאית גם not contact מקובל.
+שורה 10: אחרי would rather יש אדם אחר, your client, ולכן עבר: did not contact.
 
 שורה 11: nobody הופך את המשפט לשלילי, ולכן ה״נכון?״ חיובי, ואחרי nobody בא they. ובמכתב רשמי עדיף בלי ״נכון?״ בכלל:
 

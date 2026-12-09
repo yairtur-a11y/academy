@@ -364,23 +364,23 @@ the board, the committee, the company, the firm: אלה קבוצות של אנש
 
 **מיומנות** · recommend that מול משפט רגיל
 
-השלם את הפועל שבסוגריים בצורה המתאימה.
+בחר את הצורה המתאימה של הפועל שבסוגריים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| We recommend that the client ___ the offer before Friday. (accept) | [accept / should accept] |
-| The client currently ___ two competing offers. (have) | [has] |
-| The bank requires that each borrower ___ a personal guarantee. (provide) | [provide / should provide] |
-| The bank currently ___ two guarantees from each borrower. (require) | [requires] |
-| Under clause 4, the seller shall ___ the goods by 1 May. (deliver) | [deliver] |
-| At present, each of the borrowers ___ a separate account. (hold) | [holds] |
+| We recommend that the client ___ the offer before Friday. (accept) | [{accept / accepts / to accept}] |
+| The client currently ___ two competing offers. (have) | [{has / have / is having}] |
+| The bank requires that each borrower ___ a personal guarantee. (provide) | [{provide / provides / to provide}] |
+| The bank currently ___ two guarantees from each borrower. (require) | [{requires / require / required}] |
+| Under clause 4, the seller shall ___ the goods by 1 May. (deliver) | [{deliver / delivers / to deliver}] |
+| At present, each of the borrowers ___ a separate account. (hold) | [{holds / holding / are holding}] |
 
 <details>
 <summary>פתח משוב</summary>
 
 בשורות 2, 4 ו-6 זה משפט רגיל בהווה, ומדובר באחד: הלקוח, הבנק, כל אחד מהלווים. לכן has, requires ו-holds.
 
-בשורות 1 ו-3 הפועל בא אחרי recommend that ו-requires that. לכן הוא נשאר כמו שהוא, גם כשמדובר באחד. גם should מקובל שם.
+בשורות 1 ו-3 הפועל בא אחרי recommend that ו-requires that. לכן הוא נשאר כמו שהוא, גם כשמדובר באחד.
 
 בשורה 5 הפועל בא אחרי shall, ולכן הוא נשאר כמו שהוא.
 
@@ -415,21 +415,19 @@ A number of clients ___ complained about the new fees, and the number of complai
 
 **מיומנות** · קבוצה כמו the board או the company
 
-השלם את המילה החסרה.
+בחר את המילה המתאימה.
 
 | משפט | השלמה |
 | --- | --- |
-| The company has changed ___ policy on remote work. | [its] |
-| The firm ___ offices in London and Paris. (have) | [has / have] |
-| The board ___ now considering the offer. (be) | [is / are] |
-| The committee has asked us to review ___ budget. | [its] |
+| The company has changed ___ policy on remote work. | [{its / it's / her}] |
+| The firm ___ offices in London and Paris. (have) | [{has / is having / are having}] |
+| The board ___ now considering the offer. (be) | [{is / be / being}] |
+| The committee has asked us to review ___ budget. | [{its / it's / her}] |
 
 <details>
 <summary>פתח משוב</summary>
 
 חברה, משרד, דירקטוריון וועדה הם קבוצות, ובאנגלית מתייחסים אליהן כאל אחד. לכן has ו-is, ו״שלה״ הוא its, ולא their.
-
-בשורות 2 ו-3 גם have ו-are מתקבלים, כי באנגלית בריטית זה מקובל. במסמך עצמו בוחרים צורה אחת ולא מערבבים.
 
 </details>
 
@@ -462,14 +460,14 @@ A number of clients ___ complained about the new fees, and the number of complai
 
 **מיומנות** · משפט ארוך: מי הנושא
 
-השלם את הפועל שבסוגריים בצורה המתאימה.
+בחר את הצורה המתאימה של הפועל שבסוגריים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| The tenant has not paid rent since May, which ___ why the landlord is now threatening to sue. (explain) | [explains] |
-| The cost of the repairs that the tenants carried out ___ currently disputed. (be) | [is] |
-| The CEO, together with two directors, ___ signed the letter, so we can send it today. (have) | [has] |
-| The terms of the new lease that we received yesterday ___ still unclear. (be) | [are] |
+| The tenant has not paid rent since May, which ___ why the landlord is now threatening to sue. (explain) | [{explains / explain / explaining}] |
+| The cost of the repairs that the tenants carried out ___ currently disputed. (be) | [{is / are / be}] |
+| The CEO, together with two directors, ___ signed the letter, so we can send it today. (have) | [{has / have / is}] |
+| The terms of the new lease that we received yesterday ___ still unclear. (be) | [{are / is / be}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -488,14 +486,14 @@ A number of clients ___ complained about the new fees, and the number of complai
 
 **מיומנות** · מילים כמו each ו-neither
 
-השלם את הפועל שבסוגריים בצורה המתאימה.
+בחר את הצורה המתאימה של הפועל שבסוגריים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| Each of the directors ___ already signed the resolution, so we can file it today. (have) | [has] |
-| Under the agreement, neither party ___ the right to assign it. (have) | [has] |
-| Under the partnership deed, every partner ___ one vote. (have) | [has] |
-| A number of tenants ___ already complained, so we must act now. (have) | [have] |
+| Each of the directors ___ already signed the resolution, so we can file it today. (have) | [{has / having / is having}] |
+| Under the agreement, neither party ___ the right to assign it. (have) | [{has / have / is having}] |
+| Under the partnership deed, every partner ___ one vote. (have) | [{has / have / is having}] |
+| A number of tenants ___ already complained, so we must act now. (have) | [{have / has / is}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -889,16 +887,16 @@ able ו-ible הן סיומות שהופכות פועל או מילה לתיאו�
 
 **מיומנות** · איות: מילים דומות
 
-בחר את המילה הנכונה מבין השתיים שבסוגריים, והקלד אותה.
+בחר את המילה הנכונה. בסוגריים מופיע הזוג שמתבלבלים ביניהם.
 
 | משפט | המילה הנכונה |
 | --- | --- |
-| The company and ___ subsidiaries are bound by the agreement. (its / it's) | [its] |
-| We accept the proposal in ___, but not the amount. (principal / principle) | [principle] |
-| The ___ amount of the loan is $2M. (principal / principle) | [principal] |
-| If the deadline passes, the buyer will ___ the deposit. (lose / loose) | [lose] |
-| The new rule will not ___ existing leases. (affect / effect) | [affect] |
-| The ___ of the new rule is still unclear. (affect / effect) | [effect] |
+| The company and ___ subsidiaries are bound by the agreement. (its / it's) | [{its / it's / its'}] |
+| We accept the proposal in ___, but not the amount. (principal / principle) | [{principle / principal / principel}] |
+| The ___ amount of the loan is $2M. (principal / principle) | [{principal / principle / principel}] |
+| If the deadline passes, the buyer will ___ the deposit. (lose / loose) | [{lose / loose / loss}] |
+| The new rule will not ___ existing leases. (affect / effect) | [{affect / effect / afect}] |
+| The ___ of the new rule is still unclear. (affect / effect) | [{effect / affect / efect}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -917,16 +915,16 @@ able ו-ible הן סיומות שהופכות פועל או מילה לתיאו�
 
 **מיומנות** · איות: מתי כותבים אות כפולה
 
-כתוב את המילה שבסוגריים בצורה שמתאימה למשפט.
+בחר את הצורה של המילה שבסוגריים שמתאימה למשפט.
 
 | משפט | המילה |
 | --- | --- |
-| The matter was ___ to arbitration last month. (refer) | [referred] |
-| Last week the seller ___ a discount, but the buyer refused. (offer) | [offered] |
-| We are ___ the review this week. (begin) | [beginning] |
-| The hearing was ___ because the judge was ill. (cancel) | [cancelled / canceled] |
-| Last year the director ___ a breach of duty. (commit) | [committed] |
-| Our ___ to the deadline is firm. (commit, במשמעות ״המחויבות״) | [commitment] |
+| The matter was ___ to arbitration last month. (refer) | [{referred / refered / reffered}] |
+| Last week the seller ___ a discount, but the buyer refused. (offer) | [{offered / offerred / ofered}] |
+| We are ___ the review this week. (begin) | [{beginning / begining / beggining}] |
+| The hearing was ___ because the judge was ill. (cancel) | [{cancelled / cancled / canselled}] |
+| Last year the director ___ a breach of duty. (commit) | [{committed / commited / comitted}] |
+| Our ___ to the deadline is firm. (commit, במשמעות ״המחויבות״) | [{commitment / committment / comitment}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -937,7 +935,7 @@ able ו-ible הן סיומות שהופכות פועל או מילה לתיאו�
 
 לפני ment לא מכפילים: commitment.
 
-cancelled הוא האיות הבריטי, ו-canceled האמריקאי. שניהם נכונים.
+ב-cancelled הדגש בהתחלה, ובכל זאת ll, כי בבריטית l בסוף מוכפלת גם בלי דגש.
 
 </details>
 
@@ -968,16 +966,16 @@ cancelled הוא האיות הבריטי, ו-canceled האמריקאי. שניה
 
 **מיומנות** · איות: סיומות ומילים מהחיבור
 
-כתוב את המילה שבעמודה השנייה באיות הנכון. אם היא כבר נכונה, העתק אותה.
+בחר את האיות הנכון של המילה שבעמודה השנייה. ייתכן שהיא כבר נכונה.
 
 | משפט | המילה | האיות הנכון |
 | --- | --- | --- |
-| The terms of the offer are acceptible. | acceptible | [acceptable] |
-| The court held that the evidence was admissable. | admissable | [admissible] |
-| In our view, the delay was avoidible. | avoidible | [avoidable] |
-| Timing is crutial in this transaction. | crutial | [crucial] |
-| The current approval process is inefficiant. | inefficiant | [inefficient] |
-| The deposit is payable on signing. | payable | [payable] |
+| The terms of the offer are acceptible. | acceptible | [{acceptable / acceptible / aceptable}] |
+| The court held that the evidence was admissable. | admissable | [{admissible / admissable / admisible}] |
+| In our view, the delay was avoidible. | avoidible | [{avoidable / avoidible / avoidabel}] |
+| Timing is crutial in this transaction. | crutial | [{crucial / crutial / crushial}] |
+| The current approval process is inefficiant. | inefficiant | [{inefficient / inefficiant / ineficient}] |
+| The deposit is payable on signing. | payable | [{payable / payible / paiable}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -1021,13 +1019,13 @@ payable תקין: pay היא מילה, ולכן able.
 
 **מיומנות** · איות: מתי כותבים אות כפולה
 
-כתוב את המילה שבסוגריים בצורה שמתאימה למשפט.
+בחר את הצורה של המילה שבסוגריים שמתאימה למשפט.
 
 | משפט | המילה |
 | --- | --- |
-| The claim was ___ to the insurer in May. (transfer) | [transferred] |
-| The goods were ___ on time. (deliver) | [delivered] |
-| Last week the partners ___ to Paris for the closing. (travel) | [travelled / traveled] |
+| The claim was ___ to the insurer in May. (transfer) | [{transferred / transfered / transferd}] |
+| The goods were ___ on time. (deliver) | [{delivered / deliverred / deliverd}] |
+| Last week the partners ___ to Paris for the closing. (travel) | [{travelled / traveld / travled}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -1036,7 +1034,7 @@ transfer: הדגש על fer, בסוף, ולכן transferred.
 
 deliver: הדגש על liv, באמצע, ולכן r אחת.
 
-travel: הדגש בהתחלה, ולכן באמריקאית traveled. בבריטית travelled, כי שם l בסוף מוכפלת גם בלי דגש.
+travel: הדגש בהתחלה, ובכל זאת travelled, כי בבריטית l בסוף מוכפלת גם בלי דגש.
 
 </details>
 
@@ -1044,14 +1042,14 @@ travel: הדגש בהתחלה, ולכן באמריקאית traveled. בבריט�
 
 **מיומנות** · איות: ie או ei
 
-כתוב את המילה שבעמודה השנייה באיות הנכון. אם היא כבר נכונה, העתק אותה.
+בחר את האיות הנכון של המילה שבעמודה השנייה. ייתכן שהיא כבר נכונה.
 
 | משפט | המילה | האיות הנכון |
 | --- | --- | --- |
-| We still beleive that the claim is strong. | beleive | [believe] |
-| Please send us a reciept for the payment. | reciept | [receipt] |
-| We have received the signed lease. | received | [received] |
-| The new system will improve efficiancy. | efficiancy | [efficiency] |
+| We still beleive that the claim is strong. | beleive | [{believe / beleive / beleave}] |
+| Please send us a reciept for the payment. | reciept | [{receipt / reciept / receit}] |
+| We have received the signed lease. | received | [{received / recieved / receeved}] |
+| The new system will improve efficiancy. | efficiancy | [{efficiency / efficiancy / effeciency}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -1068,15 +1066,15 @@ efficiency היא המילה מהחיבור שלך: ה-c נשמעת ״ש״, ול
 
 **מיומנות** · איות: סיומות ומילים מהחיבור
 
-כתוב את המילה שבעמודה השנייה באיות הנכון. אם היא כבר נכונה, העתק אותה.
+בחר את האיות הנכון של המילה שבעמודה השנייה. ייתכן שהיא כבר נכונה.
 
 | משפט | המילה | האיות הנכון |
 | --- | --- | --- |
-| Only eligable employees may join the plan. | eligable | [eligible] |
-| The legal costs are recoverible from the seller. | recoverible | [recoverable] |
-| The dispute amont the partners is getting worse. | amont | [among] |
-| Please sign a seperate copy for each party. | seperate | [separate] |
-| The landlord's demand is reasonable. | reasonable | [reasonable] |
+| Only eligable employees may join the plan. | eligable | [{eligible / eligable / elegible}] |
+| The legal costs are recoverible from the seller. | recoverible | [{recoverable / recoverible / recovrable}] |
+| The dispute amont the partners is getting worse. | amont | [{among / amont / amoung}] |
+| Please sign a seperate copy for each party. | seperate | [{separate / seperate / separete}] |
+| The landlord's demand is reasonable. | reasonable | [{reasonable / reasonible / resonable}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -1185,29 +1183,29 @@ We have received the borrower's letter. The delay occurred because its bank chan
 
 **מיומנות** · איות: מילים דומות
 
-כתוב כל מילה מהעמודה השנייה באיות הנכון למקום שלה. אם היא כבר נכונה, העתק אותה.
+בחר לכל מילה מהעמודה השנייה את האיות הנכון למקום שלה. ייתכן שהיא כבר נכונה.
 
 | שורה | המילה | האיות הנכון |
 | --- | --- | --- |
-| 1. …which we recieved this morning. | recieved | [received] |
-| 7. In principle, the new interest rate… | principle | [principle] |
-| 7. …will not affect the repayment schedule. | affect | [affect] |
-| 8. However, the principle amount is now payable… | principle | [principal] |
-| 10. …it will loose the right to draw the second tranche. | loose | [lose] |
-| 11. The default that occured last year… | occured | [occurred] |
-| 12. …since the terms are acceptible. | acceptible | [acceptable] |
+| 1. …which we recieved this morning. | recieved | [{received / recieved / receeved}] |
+| 7. In principle, the new interest rate… | principle | [{principle / principal / principel}] |
+| 7. …will not affect the repayment schedule. | affect | [{affect / effect / afect}] |
+| 8. However, the principle amount is now payable… | principle | [{principal / principle / principel}] |
+| 10. …it will loose the right to draw the second tranche. | loose | [{lose / loose / loss}] |
+| 11. The default that occured last year… | occured | [{occurred / occured / ocurred}] |
+| 12. …since the terms are acceptible. | acceptible | [{acceptable / acceptible / aceptable}] |
 
 #### שאלה 4
 
 **מיומנות** · משפט ארוך: מי הנושא
 
-תקן את הפועל בשורות 2 ו-9, בלי לשנות את הזמן. בשורה 12 השלם את הפועל כמו שהוא צריך להיות.
+בחר את הצורה הנכונה של הפועל בשורות 2, 9 ו-12, בלי לשנות את הזמן.
 
 | שורה | הצורה הנכונה |
 | --- | --- |
-| 2. The list of conditions… ___ longer than usual. (be) | [is] |
-| 9. One of the covenants ___ dividends until the loan is repaid. (restrict) | [restricts] |
-| 12. We recommend that the company ___ the offer. (accept) | [accept / should accept] |
+| 2. The list of conditions… ___ longer than usual. (be) | [{is / are / be}] |
+| 9. One of the covenants ___ dividends until the loan is repaid. (restrict) | [{restricts / restrict / restricting}] |
+| 12. We recommend that the company ___ the offer. (accept) | [{accept / accepts / to accept}] |
 
 #### שאלה 5
 
@@ -1264,7 +1262,7 @@ We have received the borrower's letter. The delay occurred because its bank chan
 
 שורה 9: מה שמגביל הוא one, תנאי אחד, ולכן restricts.
 
-שורה 12: השורה תקינה כמו שהיא. אחרי recommend that הפועל בלי s: accept. גם should accept מקובל.
+שורה 12: השורה תקינה כמו שהיא. אחרי recommend that הפועל בלי s: accept.
 
 #### שאלה 5
 
