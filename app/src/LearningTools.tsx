@@ -252,7 +252,13 @@ function FixTool({ id, d }: { id: string; d: Fix }) {
     <>
       <Prompt blocks={d.prompt} />
       <p className="meta">
-        {located ? 'המקום הבעייתי מסומן.' : 'שלב 1: הקש על השורה שבה נמצאת הטעות.'}
+        {located ? (
+          'המקום הבעייתי מסומן.'
+        ) : (
+          <>
+            שלב 1: הקש על השורה שבה נמצאת <strong className="mark-bad">הטעות</strong>.
+          </>
+        )}
       </p>
       <ul className="pick-list">
         {d.items.map((it, i) => {
@@ -282,7 +288,16 @@ function FixTool({ id, d }: { id: string; d: Fix }) {
 
       {located && (
         <div className="fix-step">
-          <p className="meta">שלב 2: {d.options ? 'בחר את התיקון הנכון.' : 'כתוב תיקון במילים שלך.'}</p>
+          <p className="meta">
+            שלב 2:{' '}
+            {d.options ? (
+              <>
+                בחר את התיקון <strong className="mark-ok">הנכון</strong>.
+              </>
+            ) : (
+              'כתוב תיקון במילים שלך.'
+            )}
+          </p>
           {d.options ? (
             <div className="options" role="radiogroup" aria-label="תיקונים">
               {d.options.map((o) => {
