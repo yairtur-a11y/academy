@@ -789,6 +789,12 @@ span.fill-cell.reveal { inline-size: auto; min-inline-size: 6.5em; max-inline-si
   font: inherit; font-size: 0.92rem; color: inherit; white-space: normal; text-align: center; cursor: pointer;
 }
 .cell-choice:disabled { cursor: default; }
+/* A table of options only: each row is the sentence, with its options in a line under it. */
+.choice-rows { list-style: none; margin: 0 0 1em; padding: 0; border: 1px solid var(--line); border-radius: 12px; }
+.choice-row { padding: 10px 12px; }
+.choice-row + .choice-row { border-block-start: 1px solid var(--line); }
+.choice-text { margin: 0 0 8px; }
+.choice-row .cell-choices { flex-direction: row; flex-wrap: wrap; min-inline-size: 0; max-inline-size: none; }
 .cell-choice.chosen { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
 .cell-choice.right { border-color: var(--right); background: var(--right-soft); color: var(--right); font-weight: 700; }
 .cell-choice.wrong { border-color: var(--wrong); background: var(--wrong-soft); color: var(--wrong); text-decoration: line-through; }

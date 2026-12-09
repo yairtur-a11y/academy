@@ -57,6 +57,49 @@ export function logTableAnswer(q: Question, kind: LogKind, answer: string | stri
 
 const nextValue = (v: string) => (v === 'T' ? 'F' : 'T')
 
+const same = (a: string, b: string) => normalizeCell(a) === normalizeCell(b)
+
+/** The options of one blank. With 'reveal' the right option is green and a wrong pick crossed out in red. */
+function ChoiceButtons({
+  opts,
+  value,
+  right,
+  mark,
+  locked,
+  label,
+  onPick,
+}: {
+  opts: string[]
+  value: string
+  right: string
+  mark: Mark
+  locked?: boolean
+  label: string
+  onPick: (v: string) => void
+}) {
+  return (
+    <div className="cell-choices" role="radiogroup" aria-label={label}>
+      {opts.map((opt) => {
+        const picked = same(value, opt)
+        const st = mark === 'reveal' ? (same(opt, right) ? 'right' : picked ? 'wrong' : '') : picked ? (mark ?? 'chosen') : ''
+        return (
+          <button
+            key={opt}
+            role="radio"
+            aria-checked={picked}
+            className={`cell-choice${st ? ` ${st}` : ''}`}
+            disabled={locked}
+            dir="auto"
+            onClick={() => onPick(opt)}
+          >
+            {opt}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
 /** The table itself. `marks[i]` colours blank cell i; with 'reveal' it shows the right value. */
 function Grid({
   q,
@@ -75,6 +118,41 @@ function Grid({
   const right = expected(q)
   const fill = isFill(q)
   let k = -1
+  // Only options to tap: each row is the sentence, with its options under it, using the full width.
+  if (fill && allChoices(q))
+    return (
+      <ol className="choice-rows">
+        {t.rows.map((row, r) => {
+          const text = row.filter((c) => !c.blank).map((c) => c.text).join(' ')
+          return (
+            <li key={r} className="choice-row" {...(englishOnly(text) ? { dir: 'ltr', lang: 'en' } : {})}>
+              {row.map((c, j) => {
+                if (!c.blank)
+                  return c.text.trim() ? (
+                    <p key={j} className="choice-text">
+                      <Inline text={c.text} />
+                    </p>
+                  ) : null
+                k++
+                const i = k
+                return (
+                  <ChoiceButtons
+                    key={j}
+                    opts={c.choices!}
+                    value={values[i]}
+                    right={right[i]}
+                    mark={marks[i]}
+                    locked={locked}
+                    label={`שורה ${r + 1}`}
+                    onPick={(v) => onChange?.(i, v)}
+                  />
+                )
+              })}
+            </li>
+          )
+        })}
+      </ol>
+    )
   return (
     <div className="table-wrap tt-wrap">
       <table className={fill ? 'truth-table fill-table' : 'truth-table'}>
@@ -101,35 +179,12 @@ function Grid({
                 const i = k
                 const mark = marks[i]
                 const where = `שורה ${r + 1}, עמודה ${t.head[j].replace(/[`*]/g, '')}`
-                if (fill && c.choices) {
-                  const same = (a: string, b: string) => normalizeCell(a) === normalizeCell(b)
+                if (fill && c.choices)
                   return (
                     <td key={j}>
-                      <div className="cell-choices" role="radiogroup" aria-label={where}>
-                        {c.choices.map((opt) => {
-                          const picked = same(values[i], opt)
-                          const isRight = same(opt, right[i])
-                          // 'reveal': the right option in green, a wrong pick crossed out in red.
-                          const st =
-                            mark === 'reveal' ? (isRight ? 'right' : picked ? 'wrong' : '') : picked ? (mark ?? 'chosen') : ''
-                          return (
-                            <button
-                              key={opt}
-                              role="radio"
-                              aria-checked={picked}
-                              className={`cell-choice${st ? ` ${st}` : ''}`}
-                              disabled={locked}
-                              dir="auto"
-                              onClick={() => onChange?.(i, opt)}
-                            >
-                              {opt}
-                            </button>
-                          )
-                        })}
-                      </div>
+                      <ChoiceButtons opts={c.choices} value={values[i]} right={right[i]} mark={mark} locked={locked} label={where} onPick={(v) => onChange?.(i, v)} />
                     </td>
                   )
-                }
                 if (fill) {
                   const numeric = /^-?[\d,.]+%?$/.test(right[i].trim())
                   return (
