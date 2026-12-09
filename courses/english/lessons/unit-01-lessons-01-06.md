@@ -507,11 +507,13 @@ In addition to reviewing the draft, we have prepared a short summary of the main
 
 **רמת קושי** · בסיסי
 
-**מטרת השיעור** · לכתוב המלצה באנגלית בלי המבנה העברי ״הציע לו לעשות״.
+**מטרת השיעור** · לדעת מה בא אחרי suggest ו-recommend, ולהפסיק לכתוב אחריהם to.
 
 ### פתיחה
 
-השיעור עוסק בשני פעלים שעורך דין כותב כל יום: suggest (מציע) ו-recommend (ממליץ). ״אנחנו ממליצים ש...״ הוא אחד המשפטים הנפוצים בחוות דעת ובמייל ללקוח. המבנה שבא אחריהם באנגלית שונה מהעברית, ולכן התרגום המילולי יוצא שגוי.
+השיעור עוסק בשני פעלים נפוצים מאוד: suggest (מציע) ו-recommend (ממליץ). משתמשים בהם כל הזמן: כשמציעים לחבר מסעדה, כשרופא ממליץ על טיפול, וכשממליצים ללקוח מה לעשות.
+
+הקושי איתם הוא לא המשמעות, אלא מה שבא אחריהם. בעברית אומרים ״הציע לי ללכת״, וקל לתרגם את זה מילה במילה. באנגלית זה לא עובד.
 
 במבחן הרמה בחרת:
 
@@ -545,153 +547,177 @@ In addition to reviewing the draft, we have prepared a short summary of the main
 
 </details>
 
-### מה בא אחרי suggest ו-recommend
+### מה לומדים כאן: איך שתי מילים מתנהגות
 
-suggest ו-recommend הם פעלים שאחריהם בא מה שמציעים. יש שלוש דרכים לכתוב את זה.
+בשיעור הקודם היה כלל שאפשר לבדוק. כאן אין כלל כזה. זו התנהגות של שתי מילים: מה מותר לבוא אחריהן, ומה לא.
 
-**הראשונה: דבר.** כשההצעה היא דבר, כותבים אותו ישר אחרי הפועל:
+לומדים את זה כמו שלומדים מילה חדשה. מכירים את הדפוסים, רואים אותם בהרבה משפטים, ומתרגלים עד שהנוסח הנכון נשמע טבעי, והנוסח העברי נשמע צורם.
 
-> I suggested a different approach. ✓
+הבשורה הטובה: יש רק שלושה דפוסים, והם אותם דפוסים בשתי המילים.
 
-> We recommend a short extension. ✓
+### שלוש הדרכים להמשיך אחרי suggest
 
-**השנייה: פעולה עם ing.** כשההצעה היא פעולה, ולא חשוב מי יעשה אותה, מוסיפים לפועל ing:
+**הראשונה: דבר.** כשמה שמציעים הוא דבר, כותבים אותו ישר אחרי suggest:
+
+> Can you suggest a good restaurant? ✓
+
+> I suggested a different plan. ✓
+
+**השנייה: פעולה עם ing.** כשמה שמציעים הוא פעולה, ולא חשוב מי יעשה אותה, מוסיפים לפועל ing:
 
 > She suggested taking a taxi. ✓
 
-> We recommend consulting a tax adviser. ✓
+> He suggested meeting on Monday. ✓
 
-זה ה-gerund מהשיעור הקודם, אבל הסיבה שונה. שם ה-ing בא כי לפניו עמדה to שהיא מילת יחס. כאן אין to בכלל. הפועל suggest עצמו דורש שהפעולה שאחריו תבוא כדבר, עם ing. כך גם אחרי פעלים כמו avoid (נמנע מ-) ו-consider (שוקל):
-
-> We avoided signing the guarantee. ✓
-
-**השלישית: that, ואחריו מי שיעשה.** כשרוצים לומר מי יעשה, כותבים that, ואחריו את מי שיעשה ואת הפועל:
+**השלישית: that, ואחריו מי שיעשה.** כשחשוב לומר מי יעשה את הפעולה, כותבים that, ואחריו את מי שיעשה ואת הפועל:
 
 > I suggest that you call him. ✓
 
-> We recommend that the client accept the offer. ✓
-
-אפשר גם בלי that. זה נכון, ונפוץ במיילים:
+אפשר גם בלי that. זה נכון, ונפוץ מאוד בשיחה ובמייל:
 
 > I suggest you call him. ✓
 
-### אחרי that: הפועל כמו שהוא
+**איך בוחרים בין השנייה לשלישית?** שאל את עצמך: חשוב לי לומר מי יעשה את זה? אם לא, ing. אם כן, that ואחריו מי שיעשה.
 
-כשממליצים עם that, הפועל בא כמו שהוא. בלי s, גם כשמדובר בלקוח אחד:
+### מה אף פעם לא בא אחרי suggest: to ופועל
 
-> We recommend that the client accept the offer. ✓
-
-לא accepts, אלא accept. זה נשמע מוזר בהתחלה, אבל זו הצורה הרשמית.
-
-ההיגיון דומה לעברית. אומרים ״אנחנו ממליצים שהלקוח יקבל״, ולא ״שהלקוח מקבל״. ההמלצה לא מתארת מה קורה. היא מתארת מה צריך לקרות.
-
-אפשר גם להוסיף should לפני הפועל:
-
-> We recommend that the client should accept the offer. ✓
-
-כך גם אחרי דרישה, למשל עם require:
-
-> The bank requires that the borrower provide a guarantee. ✓
-
-<details>
-<summary>להעמקה: עוד מילים שעובדות כך</summary>
-
-אותו דבר קורה אחרי המילים האלה, כשבא אחריהן that:
-
-| מילה | משמעות |
-| --- | --- |
-| propose | מציע |
-| demand | דורש |
-| insist | עומד על כך |
-
-שים לב ל-insist: הפועל כמו שהוא בא אחריו רק כשמדובר בדרישה. כשמדובר בטענה, ״עומד על כך ש-״ משהו נכון, הפועל רגיל, בזמן שמתאים:
-
-> He insisted that he was innocent. ✓
-
-באנגלית בריטית תפגוש לפעמים גם accepts אחרי that. בכתיבה משפטית עדיף accept, או should לפניו.
-
-</details>
-
-### הטעות שהעברית גורמת: אדם ואחריו to
-
-בעברית אומרים ״הציע לו לבוא״ או ״המליץ לה לחתום״. קודם האדם, ואחריו ״ל-״ ופעולה.
-
-אחרי suggest המבנה הזה שגוי. גם to ופועל בלי אדם שגוי:
-
-> I suggest you to call him. ✗
+בעברית אומרים ״הציע לקחת״ ו״הציע לו לבוא״, וה-״ל-״ מזמינה to. אבל אחרי suggest לא בא to ופועל, גם לא כשיש אדם לפניו:
 
 > She suggested to take a taxi. ✗
 
-אחרי suggest אף פעם לא בא to ופועל. משתמשים באחת משלוש הדרכים שלמעלה:
+> She suggested taking a taxi. ✓
+
+> I suggest you to call him. ✗
 
 > I suggest that you call him. ✓
 
-> I suggest calling him. ✓
+שים לב: ה-ing כאן לא בא בגלל to, כמו ב-look forward to מהשיעור הקודם. כאן אין to בכלל. פשוט כך suggest מתנהג: פעולה שבאה ישר אחריו, בלי אדם לפניה, מקבלת ing. כך מתנהגים גם avoid (נמנע מ-) ו-consider (שוקל):
 
-> She suggested taking a taxi. ✓
+> We should avoid making the same mistake. ✓
 
-עם recommend המצב אחר. כשיש אדם לפני to, המבנה נכון, אבל הוא רשמי ובעיקר בריטי:
+> We are considering hiring another lawyer. ✓
 
-> We recommend the client to seek tax advice. ✓
+**נסה עכשיו.** השלם את שני המשפטים, ורק אז פתח את התשובה:
 
-הוא טבעי במסמך שנכתב לקורא בריטי. בכתיבה מקצועית לקורא בינלאומי או אמריקאי עדיף that:
+> He suggested ___ a short break. (take)
 
-> We recommend that the client seek tax advice. ✓
+> I suggest that you ___ your manager. (ask)
 
-אבל to ופועל בלי אדם לפניו שגוי גם אחרי recommend:
+<details>
+<summary>הצג תשובה</summary>
 
-> We recommend to sign the agreement. ✗
+> He suggested taking a short break. ✓
 
-> We recommend signing the agreement. ✓
+> I suggest that you ask your manager. ✓
 
-### מלכודת: כש-suggest פירושו ״מעיד״
+בראשון לא כתוב מי ייקח את ההפסקה, ולכן ing. בשני כתוב מי ישאל, you, ולכן that ואחריו הפועל.
 
-suggest לא תמיד פירושו ״מציע״. לפעמים פירושו ״מעיד״ או ״מראה ש-״:
+</details>
 
-> The evidence suggests that the defendant knew about the defect. ✓
+### recommend מתנהג בדיוק כמו suggest
 
-הראיות לא מציעות כלום. הן מעידות על עובדה. לכן הפועל כאן רגיל, בזמן שמתאים: knew.
+אותם שלושה דפוסים, באותו סדר:
 
-איך מבדילים? תרגם לעברית. אם יוצא ״מציע ש-״, הפועל כמו שהוא. אם יוצא ״מעיד ש-״, הפועל רגיל. זה נפוץ מאוד בכתבי טענות.
+> Can you recommend a good dentist? ✓
 
-### ומה אם רוצים אדם ואחריו to
+> I recommend booking early. ✓
 
-לפעמים רוצים בדיוק את המבנה העברי: ״יעץ לו לחתום״. אז בוחרים פועל אחר. אחרי הפעלים האלה כן בא אדם, ואחריו to:
+> The doctor recommended that I rest for a few days. ✓
+
+וגם כאן לא בא to ופועל:
+
+> I recommend to book early. ✗
+
+> I recommend booking early. ✓
+
+### אחרי that: הפועל בלי s
+
+כשאחרי that בא מי שיעשה, הפועל בא כמו שהוא. בלי s, גם כשמדובר ב-he או she:
+
+> I suggest that he take the train. ✓
+
+לא takes, אלא take. זה נשמע מוזר בהתחלה. ההסבר הוא שהמשפט לא מתאר מה קורה, אלא מה צריך לקרות. גם בעברית אומרים ״אני מציע שהוא ייקח את הרכבת״, ולא ״שהוא לוקח״.
+
+הפועל נשאר כמו שהוא גם כשההצעה הייתה בעבר:
+
+> She suggested that he take the train. ✓
+
+> The doctor recommended that she rest. ✓
+
+זו הצורה הרגילה, לא רק בכתיבה רשמית.
+
+אותו דבר קורה אחרי מילים של דרישה, כמו require (דורש), insist (מתעקש) ו-demand (דורש בתוקף):
+
+> The bank requires that every borrower provide a guarantee. ✓
+
+<details>
+<summary>להעמקה: should, ו-insist במשמעות אחרת</summary>
+
+אפשר להוסיף should לפני הפועל:
+
+> I suggest that he should take the train. ✓
+
+זה תקין, אבל פחות נפוץ. הצורה בלי should טבעית יותר.
+
+insist פירושו גם ״טוען בתוקף ש-״ משהו נכון. אז זו לא דרישה, והפועל רגיל, בזמן שמתאים:
+
+> He insisted that he was innocent. ✓
+
+</details>
+
+### כשרוצים ״אדם ואחריו to״: advise, ask, tell
+
+לפעמים רוצים בדיוק את המבנה העברי: ״יעץ לו ללכת לרופא״. אז בוחרים פועל אחר. אחרי הפעלים האלה כן בא אדם, ואחריו to:
 
 | פועל | משמעות | דוגמה |
 | --- | --- | --- |
-| advise | מייעץ | I advised him to sign. ✓ |
+| advise | מייעץ | I advised him to see a doctor. ✓ |
 | ask | מבקש | She asked us to wait. ✓ |
-| urge | מפציר | We urge the board to approve the deal. ✓ |
+| tell | אומר ל- | I told him to call me. ✓ |
 | encourage | מעודד | They encouraged her to apply. ✓ |
-| tell | אומר ל- | I told him to call the bank. ✓ |
+| urge | מפציר | We urge you to reply quickly. ✓ |
+
+suggest ו-recommend לא נמצאים ברשימה הזאת. גם demand לא: אחריו בא that.
+
+### suggest במשמעות אחרת: ״מעיד״
+
+suggest לא תמיד פירושו ״מציע״. לפעמים פירושו ״מעיד״ או ״מראה ש-״:
+
+> Her tone suggested that she was angry. ✓
+
+> The evidence suggests that he knew about the problem. ✓
+
+הטון לא הציע כלום. הוא העיד על עובדה. לכן הפועל כאן רגיל, בזמן שמתאים: was, knew.
+
+איך מבדילים? תרגם לעברית. אם יוצא ״מציע ש-״, הפועל כמו שהוא. אם יוצא ״מעיד ש-״, הפועל רגיל.
 
 ### לזכור
 
-- אחרי suggest ו-recommend בא דבר, פעולה עם ing, או that ואחריו מי שיעשה.
-- אחרי that הפועל בא כמו שהוא, בלי s.
-- אחרי suggest אף פעם לא בא to ופועל. recommend ואחריו אדם ו-to נכון, אבל בריטי. עדיף that.
-- כשרוצים אדם ואחריו to, בוחרים פועל אחר, כמו advise.
+- אחרי suggest ו-recommend באים שלושה דפוסים: דבר, פעולה עם ing, או that ואחריו מי שיעשה.
+- חשוב מי יעשה? that ואחריו מי שיעשה. לא חשוב? ing.
+- אחרי that הפועל בא כמו שהוא, בלי s, גם בעבר.
+- אחרי suggest ו-recommend אף פעם לא בא to ופועל.
+- כשרוצים אדם ואחריו to, בוחרים פועל אחר: advise, ask, tell.
 
 ### דוגמה מודרכת
 
-המלצה בטיוטה של חוות דעת:
+הודעה לחבר:
 
-> We suggest the company to obtain a tax ruling before signing. ✗
+> My friend suggested me to apply for the job. ✗
 
-**מה הבעיה?** אחרי suggest בא כאן אדם, ואחריו to. זה המבנה העברי, והוא שגוי אחרי suggest.
+**מה בא אחרי suggest?** אדם, me, ואחריו to. זה המבנה העברי ״הציע לי להגיש״, והוא לא קיים אחרי suggest.
 
-**רוצים לומר מי יעשה,** ולכן כותבים that, ואחריו את מי שיעשה ואת הפועל.
+**חשוב מי יעשה?** כן, אני זה שיגיש. לכן that, ואחריו מי שיעשה, I.
 
-**בודקים את הפועל.** אחרי that הוא בא כמו שהוא: obtain, בלי s.
+**בודקים את הפועל.** אחרי that הוא בא כמו שהוא: apply. לא applied, גם כשההצעה הייתה בעבר.
 
 הנוסח המתוקן:
 
-> We suggest that the company obtain a tax ruling before signing. ✓
+> My friend suggested that I apply for the job. ✓
 
 אפשר גם לבחור פועל שכן בא עם אדם ואחריו to:
 
-> We advise the company to obtain a tax ruling. ✓
+> My friend encouraged me to apply for the job. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
@@ -710,7 +736,7 @@ suggest לא תמיד פירושו ״מציע״. לפעמים פירושו ״מ�
 
 תשובה: ב׳
 
-הסבר: אחרי suggest לא בא אדם ואחריו to. הנכון: that, ואחריו מי שיעשה והפועל כמו שהוא. בתיקון א׳ נוצר צירוף שגוי אחר. בתיקון ג׳ נשאר to אחרי suggest, בדיוק כמו הטעות מהמבחן. השורה השלישית תקינה, כי advise כן בא עם אדם ואחריו to.
+הסבר: אחרי suggest לא בא אדם ואחריו to. הנכון: that, ואחריו מי שיעשה והפועל כמו שהוא. בתיקון א׳ יש אדם ואחריו ing, וזה לא אחד משלושת הדפוסים: או ing בלי אדם, או that ואחריו אדם והפועל כמו שהוא. בתיקון ג׳ נשאר to אחרי suggest, בדיוק כמו הטעות מהמבחן. השורה השלישית תקינה, כי advise כן בא עם אדם ואחריו to.
 ```
 
 ### תרגול
@@ -747,16 +773,16 @@ suggest לא תמיד פירושו ״מציע״. לפעמים פירושו ״מ�
 | משפט | הצורה הנכונה |
 | --- | --- |
 | She suggested ___ the meeting. (postpone) | [{postponing / to postpone / postpone}] |
-| I recommend ___ a lawyer before signing. (consult) | [{consulting / to consult / consult}] |
+| I recommend ___ a doctor about it. (see) | [{seeing / to see / see}] |
 | He suggested that we ___ earlier. (leave) | [{leave / to leave / leaving}] |
-| They recommended that the tenant ___ the lease. (renew) | [{renew / to renew / renewing}] |
+| They recommended that he ___ the contract. (renew) | [{renew / to renew / renewing}] |
 
 <details>
 <summary>פתח משוב</summary>
 
 בשתי השורות הראשונות לא כתוב מי יעשה, ולכן ing.
 
-בשתי האחרונות יש that, ואחריו מי שיעשה. לכן הפועל כמו שהוא, בלי s, גם כשמדובר בשוכר אחד.
+בשתי האחרונות יש that, ואחריו מי שיעשה. לכן הפועל כמו שהוא, בלי s, גם אחרי he.
 
 </details>
 
@@ -787,7 +813,7 @@ suggest לא תמיד פירושו ״מציע״. לפעמים פירושו ״מ�
 
 **מיומנות** · הפועל אחרי suggest that ו-recommend that
 
-בחוות דעת כתוב:
+במייל כתוב:
 
 > We recommend that the client accept the offer.
 
@@ -795,7 +821,7 @@ suggest לא תמיד פירושו ״מציע״. לפעמים פירושו ״מ�
 
 - א׳. היא נכונה. בהמלצה עם that הפועל בא כמו שהוא.
 - ב׳. צריך accepts, כי מדובר בלקוח אחד.
-- ג׳. גם accepts נכון בכתיבה משפטית. זה עניין של סגנון.
+- ג׳. צריך to accept, כי זו פעולה שהלקוח צריך לעשות.
 
 <details>
 <summary>פתח משוב</summary>
@@ -804,21 +830,21 @@ suggest לא תמיד פירושו ״מציע״. לפעמים פירושו ״מ�
 
 - **א׳.** נכון. ההמלצה מתארת מה צריך לקרות, ולכן הפועל כמו שהוא.
 - **ב׳.** במשפט רגיל זה היה נכון. אבל בהמלצה עם that לא מוסיפים s.
-- **ג׳.** accepts מקובל לפעמים באנגלית בריטית. בכתיבה משפטית עדיף לכתוב את הפועל כמו שהוא, או should לפניו.
+- **ג׳.** אחרי that בא מי שיעשה, ואחריו הפועל עצמו, בלי to.
 
-העיקרון: בהמלצה או בדרישה עם that, הפועל בא כמו שהוא, בלי s.
+העיקרון: בהמלצה או בדרישה עם that, הפועל בא כמו שהוא, בלי s ובלי to.
 
 </details>
 
 #### שאלה 5
 
-**מיומנות** · פעלים שבאים עם אדם ואחריו to
+**מיומנות** · מה בא אחרי הפועל: to, ing או that
 
 בחר את המילה או המילים המתאימות.
 
 | משפט | השלמה |
 | --- | --- |
-| I advised him ___ the agreement. (sign) | [{to sign / signing / sign}] |
+| I advised him ___ a lawyer. (call) | [{to call / calling / call}] |
 | She asked us ___ until Monday. (wait) | [{to wait / waiting / wait}] |
 | We suggest ___ the deadline by a week. (extend) | [{extending / to extend / you to extend}] |
 | The bank requires that the borrower ___ a guarantee. (provide) | [{provide / to provide / providing}] |
@@ -844,9 +870,9 @@ suggest לא תמיד פירושו ״מציע״. לפעמים פירושו ״מ�
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| The client suggested ___ the closing. (delay) | [{delaying / to delay / delay}] |
+| My friend suggested ___ a different route. (try) | [{trying / to try / try}] |
 | We suggest that the buyer ___ a lawyer. (hire) | [{hire / to hire / hiring}] |
-| We recommend that the seller ___ the defect before closing. (repair) | [{repair / to repair / repairing}] |
+| The mechanic recommended that she ___ the brakes. (replace) | [{replace / to replace / replacing}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -889,7 +915,7 @@ suggest לא תמיד פירושו ״מציע״. לפעמים פירושו ״מ�
 The documents suggest that the seller ___ about the defect.
 
 - א׳. know
-- ב׳. should know
+- ב׳. to know
 - ג׳. knew
 
 <details>
@@ -898,7 +924,7 @@ The documents suggest that the seller ___ about the defect.
 **תשובה נכונה - ג׳**
 
 - **א׳.** הפועל בא כמו שהוא רק כש-suggest פירושו ״מציע״. המסמכים לא מציעים כלום. הם מעידים.
-- **ב׳.** should מתאים להצעה, וזו לא המשמעות כאן.
+- **ב׳.** אחרי that בא מי שעושה, ואחריו הפועל, בלי to.
 - **ג׳.** נכון. suggest כאן פירושו ״מעיד״, ולכן הפועל רגיל, בעבר.
 
 העיקרון: suggest במובן ״מציע״: הפועל כמו שהוא. suggest במובן ״מעיד״: פועל רגיל, בזמן שמתאים.
@@ -907,35 +933,39 @@ The documents suggest that the seller ___ about the defect.
 
 ### משימת יישום
 
-כתוב שני משפטים מחוות דעת קצרה ללקוח, שמתלבט אם לחתום על הסכם שכירות. משפט אחד עם recommend that, ומשפט אחד עם advise.
+כתוב שלושה משפטים על משהו שהצעת או המלצת לאחרונה, לחבר, לבן משפחה או ללקוח:
 
-אחר כך פתח מייל או מסמך אמיתי שכתבת באנגלית השבוע. מצא בו כל suggest ו-recommend, ובדוק מה בא אחריהם.
+1. משפט עם suggest ו-ing.
+2. משפט עם recommend that.
+3. משפט עם advise.
+
+אחר כך פתח מייל אמיתי שכתבת באנגלית השבוע. מצא בו כל suggest ו-recommend, ובדוק מה בא אחריהם.
 
 <details>
 <summary>פתח פתרון לדוגמה ובדיקה עצמית</summary>
 
-We recommend that the company sign the lease only after the landlord approves the changes to clause 8. We also advise you to ask for a bank guarantee instead of a cash deposit.
+I suggested going to the beach on Saturday. I recommend that my brother book the hotel early. I also advised him to check the weather first.
 
 **בדיקה עצמית**
 
-- אחרי recommend that בא מי שיעשה, והפועל כמו שהוא: sign, בלי s.
+- אחרי suggest בא ing, כי לא חשוב מי ילך.
+- אחרי recommend that בא מי שיעשה, והפועל כמו שהוא: book, בלי s.
 - אחרי advise בא אדם, ואחריו to.
-- אחרי suggest אין to ופועל.
-- במסמך האמיתי בדקת כל suggest ו-recommend.
+- אין to ופועל אחרי suggest או recommend.
+- במייל האמיתי בדקת כל suggest ו-recommend.
 
 </details>
 
 ### סיכום
 
-כתוב את שתי הדרכים להמליץ על פעולה עם suggest: עם ing, ועם that. תן דוגמה לכל אחת.
+כתוב את שתי הדרכים להציע פעולה עם suggest: עם ing, ועם that. תן דוגמה לכל אחת.
 
-- אחרי suggest ו-recommend בא מה שמציעים: דבר, פעולה עם ing, או that ואחריו מי שיעשה.
-- ה-ing כאן בא בגלל הפועל suggest עצמו, ולא בגלל to כמו בשיעור 1.
-- אחרי suggest לא בא אדם ואחריו to. אחרי recommend זה נכון, אבל רשמי ובריטי. עדיף that.
-- כשלא חשוב מי יעשה: ing.
-- כשחשוב מי יעשה: that, ואחריו מי שיעשה והפועל כמו שהוא, בלי s.
+- אחרי suggest ו-recommend באים שלושה דפוסים: דבר, פעולה עם ing, או that ואחריו מי שיעשה.
+- חשוב מי יעשה? that ואחריו מי שיעשה. לא חשוב? ing.
+- אחרי that הפועל בא כמו שהוא, בלי s, גם כשההצעה הייתה בעבר.
+- אחרי suggest ו-recommend אף פעם לא בא to ופועל.
+- כשרוצים אדם ואחריו to, בוחרים פועל אחר: advise, ask, tell.
 - כש-suggest פירושו ״מעיד״, הפועל רגיל, בזמן שמתאים.
-- כשרוצים אדם ואחריו to, בוחרים פועל אחר, כמו advise או ask.
 
 ## שיעור 3 - Past perfect: העבר של העבר
 
