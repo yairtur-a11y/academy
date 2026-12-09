@@ -316,14 +316,23 @@ function BlockView({ b }: { b: Block }) {
         </Tag>
       )
     }
-    case 'table':
+    case 'table': {
+      // A table whose first column is English (a phrase and its meaning) reads left to right:
+      // the English on the left, the Hebrew on the right. Hebrew cells keep their own direction.
+      const leftToRight = b.rows.length > 0 && b.rows.every((r) => englishOnly(r[0]))
+      const dirOf = (c: string) => (englishOnly(c) ? ltr(c) : leftToRight ? ({ dir: 'rtl' } as const) : {})
       return (
         <div className="table-wrap" role="region" aria-label="טבלה" tabIndex={0}>
-          <table>
+          <table {...(leftToRight ? { dir: 'ltr' } : {})}>
             <thead>
               <tr>
                 {b.head.map((h, i) => (
-                  <th key={i} scope="col">
+                  <th
+                    key={i}
+                    scope="col"
+                    {...dirOf(h)}
+                    style={leftToRight && englishOnly(b.rows[0][i] ?? '') ? { textAlign: 'left' } : undefined}
+                  >
                     <Inline text={h} />
                   </th>
                 ))}
@@ -334,11 +343,11 @@ function BlockView({ b }: { b: Block }) {
                 <tr key={i} className={r[0].startsWith('סך הכול') ? 'total' : undefined}>
                   {r.map((c, j) =>
                     j === 0 ? (
-                      <th key={j} scope="row" {...ltr(c)}>
+                      <th key={j} scope="row" {...dirOf(c)}>
                         <Inline text={c} />
                       </th>
                     ) : (
-                      <td key={j} className={b.align[j] ? 'num' : undefined} {...ltr(c)}>
+                      <td key={j} className={b.align[j] ? 'num' : undefined} {...dirOf(c)}>
                         <Inline text={c} />
                       </td>
                     ),
@@ -349,6 +358,7 @@ function BlockView({ b }: { b: Block }) {
           </table>
         </div>
       )
+    }
     case 'tool':
       return <ToolBlock kind={b.kind} id={b.id} data={b.data} />
     case 'details':
