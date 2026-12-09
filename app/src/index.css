@@ -328,6 +328,8 @@ td.num { font-variant-numeric: tabular-nums; }
 .verdict-why { margin: 0 0 6px; }
 .principle { margin: 0; }
 .principle + .principle { margin-block-start: 0.4em; }
+.principle-list { padding-inline-start: 1.2em; }
+.principle-list li + li { margin-block-start: 0.2em; }
 
 .score { text-align: center; }
 .score.good { background: var(--right-soft); border-color: transparent; }

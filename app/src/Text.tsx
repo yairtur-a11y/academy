@@ -199,20 +199,35 @@ export function OptionWhy({ items }: { items: { label: string; text: string }[] 
   )
 }
 
-/** Question feedback: each paragraph (split on blank lines) on its own line, English lines left to right. */
+/**
+ * Question feedback: each paragraph (split on blank lines) on its own line, English lines left to
+ * right. Paragraphs that start with "- " are list items, grouped into one bulleted list.
+ */
 export function Principle({ text }: { text: string }) {
-  return (
-    <>
-      {text
-        .split(/\n{2,}/)
-        .filter((t) => t.trim())
-        .map((t, i) => (
-          <p key={i} className="principle" {...ltr(t)}>
-            <Inline text={t} />
-          </p>
-        ))}
-    </>
-  )
+  const parts = text.split(/\n{2,}/).filter((t) => t.trim())
+  const out: ReactNode[] = []
+  for (let i = 0; i < parts.length; i++) {
+    if (parts[i].startsWith('- ')) {
+      const items: string[] = []
+      while (i < parts.length && parts[i].startsWith('- ')) items.push(parts[i++].slice(2))
+      i--
+      out.push(
+        <ul key={i} className="principle principle-list">
+          {items.map((t, j) => (
+            <li key={j} {...ltr(t)}>
+              <Inline text={t} />
+            </li>
+          ))}
+        </ul>,
+      )
+    } else
+      out.push(
+        <p key={i} className="principle" {...ltr(parts[i])}>
+          <Inline text={parts[i]} />
+        </p>,
+      )
+  }
+  return <>{out}</>
 }
 
 const STEP = /^(\d+)\.\s+(.+)$/

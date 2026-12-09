@@ -151,7 +151,15 @@ function parseFeedback(blocks, where) {
       if (m) answerId = LETTERS[m[1]]
       else if (/^\*\*שאלה \d+\*\*$/.test(b.text)) continue
       else principle.push(b.text)
+    } else if (b.t === 'quote') {
+      // Example lines ("> sentence") after the option list belong to the principle text.
+      for (const x of b.blocks) if (x.t === 'p') principle.push(x.text)
     } else if (b.t === 'ul') {
+      // A list after the principle line ("העיקרון:") is part of the principle: one case per item.
+      if (principle.length && !b.items.some((item) => /^\*\*[א-ה][׳']\.\*\*/.test(item))) {
+        for (const item of b.items) principle.push(`- ${item.trim()}`)
+        continue
+      }
       for (const item of b.items) {
         const m = item.match(/^\*\*([א-ה])[׳']\.\*\*\s*([\s\S]*)$/)
         if (m) feedback[LETTERS[m[1]]] = m[2].trim()
@@ -233,7 +241,9 @@ function parseTableQuestion(blocks, where) {
 const tableFeedback = (blocks) => ({
   feedback: {},
   principle: blocks
-    .flatMap((b) => (b.t === 'quote' ? b.blocks : [b]))
+    .flatMap((b) =>
+      b.t === 'quote' ? b.blocks : b.t === 'ul' ? b.items.map((item) => ({ t: 'p', text: `- ${item.trim()}` })) : [b],
+    )
     .filter((b) => b.t === 'p' && !/^\*\*שאלה \d+\*\*$/.test(b.text))
     .map((b) => b.text)
     .join('\n\n'),
