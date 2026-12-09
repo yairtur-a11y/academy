@@ -557,19 +557,25 @@ In addition to reviewing the draft, we have prepared a short summary of the main
 
 ### שלוש הדרכים להמשיך אחרי suggest
 
-**הראשונה: דבר.** כשמה שמציעים הוא דבר, כותבים אותו ישר אחרי suggest:
+#### 1. דבר
+
+כשמה שמציעים הוא דבר, כותבים אותו ישר אחרי suggest:
 
 > Can you suggest a good restaurant? ✓
 
 > I suggested a different plan. ✓
 
-**השנייה: פעולה עם ing.** כשמה שמציעים הוא פעולה, ולא חשוב מי יעשה אותה, מוסיפים לפועל ing:
+#### 2. פעולה עם ing
+
+כשמה שמציעים הוא פעולה, ולא חשוב מי יעשה אותה, מוסיפים לפועל ing:
 
 > She suggested taking a taxi. ✓
 
 > He suggested meeting on Monday. ✓
 
-**השלישית: that, ואחריו מי שיעשה.** כשחשוב לומר מי יעשה את הפעולה, כותבים that, ואחריו את מי שיעשה ואת הפועל:
+#### 3. עם that ואחריו מי שיעשה
+
+כשחשוב לומר מי יעשה את הפעולה, כותבים that, ואחריו את מי שיעשה ואת הפועל:
 
 > I suggest that you call him. ✓
 
@@ -577,7 +583,9 @@ In addition to reviewing the draft, we have prepared a short summary of the main
 
 > I suggest you call him. ✓
 
-**איך בוחרים בין השנייה לשלישית?** שאל את עצמך: חשוב לי לומר מי יעשה את זה? אם לא, ing. אם כן, that ואחריו מי שיעשה.
+#### איך בוחרים בין 2 ל-3?
+
+שאל את עצמך: חשוב לי לומר מי יעשה את זה? אם לא, ing. אם כן, that ואחריו מי שיעשה.
 
 ### מה אף פעם לא בא אחרי suggest: to ופועל
 

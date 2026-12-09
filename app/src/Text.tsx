@@ -199,14 +199,39 @@ export function OptionWhy({ items }: { items: { label: string; text: string }[] 
   )
 }
 
+const STEP = /^(\d+)\.\s+(.+)$/
+
+/**
+ * A heading that starts with a number ("#### 1. דבר") opens a numbered card: the number in a
+ * circle, the title, and every block up to the next heading. Other blocks render as they are.
+ */
 export function Blocks({ blocks }: { blocks: Block[] }) {
-  return (
-    <>
-      {blocks.map((b, i) => (
-        <BlockView key={i} b={b} />
-      ))}
-    </>
-  )
+  const out: ReactNode[] = []
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i]
+    const m = b.t === 'h' ? b.text.match(STEP) : null
+    if (!m) {
+      out.push(<BlockView key={i} b={b} />)
+      continue
+    }
+    const body: Block[] = []
+    while (i + 1 < blocks.length && blocks[i + 1].t !== 'h') body.push(blocks[++i])
+    out.push(
+      <section key={i} className="step-card">
+        <h4 className="step-title">
+          <span className="step-num" aria-hidden="true">
+            {m[1]}
+          </span>
+          <span className="sr-only">{m[1]}. </span>
+          <Inline text={m[2]} />
+        </h4>
+        {body.map((x, j) => (
+          <BlockView key={j} b={x} />
+        ))}
+      </section>,
+    )
+  }
+  return <>{out}</>
 }
 
 function CalculationCard({ title, expression }: { title: string; expression: string }) {
