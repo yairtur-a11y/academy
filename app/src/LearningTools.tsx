@@ -130,7 +130,7 @@ function EvidenceTool({ id, d }: { id: string; d: Evidence }) {
                 disabled={s.checked}
                 onClick={() => set({ ...s, sel: on ? s.sel.filter((x) => x !== i) : [...s.sel, i] })}
               >
-                <span className="pick-text">
+                <span className="pick-text" {...ltr(it.text)}>
                   <Inline text={it.text} />
                 </span>
                 {mark === 'right' && <span className="pick-mark">תומך ✓</span>}
@@ -189,7 +189,7 @@ function RolesTool({ id, d }: { id: string; d: Roles }) {
                 disabled={s.checked}
                 onClick={() => setOpen(open === i ? null : i)}
               >
-                <span className="pick-text">
+                <span className="pick-text" {...ltr(it.text)}>
                   <Inline text={it.text} />
                 </span>
                 {mine && !s.checked && <span className="role-chip">{mine}</span>}
@@ -268,7 +268,7 @@ function FixTool({ id, d }: { id: string; d: Fix }) {
                   set({ ...s, tries: [...s.tries, i] })
                 }}
               >
-                <span className="pick-text">
+                <span className="pick-text" {...ltr(it.text)}>
                   <Inline text={it.text} />
                 </span>
                 {mark === 'right' && <span className="pick-mark">{foundIt ? 'כאן הטעות ✓' : 'כאן הטעות'}</span>}
@@ -415,7 +415,7 @@ function OrderTool({ id, d }: { id: string; d: Order }) {
                   <span className="order-n" aria-hidden="true">
                     {i + 1}
                   </span>
-                  <span className="pick-text">
+                  <span className="pick-text" {...ltr(d.items[card])}>
                     <Inline text={d.items[card]} />
                   </span>
                   {mark === 'right' && <span className="pick-mark">✓</span>}
@@ -431,7 +431,7 @@ function OrderTool({ id, d }: { id: string; d: Order }) {
           {left.map((card) => (
             <li key={card}>
               <button className="pick" onClick={() => set({ ...s, seq: [...s.seq, card] })}>
-                <span className="pick-text">
+                <span className="pick-text" {...ltr(d.items[card])}>
                   <Inline text={d.items[card]} />
                 </span>
               </button>
@@ -458,7 +458,7 @@ function OrderTool({ id, d }: { id: string; d: Order }) {
               <p className="eyebrow">הסדר הנכון</p>
               <ol className="order-answer">
                 {d.items.map((t, i) => (
-                  <li key={i}>
+                  <li key={i} {...ltr(t)}>
                     <Inline text={t} />
                   </li>
                 ))}
