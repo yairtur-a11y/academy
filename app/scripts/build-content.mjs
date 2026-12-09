@@ -229,10 +229,11 @@ function parseTableQuestion(blocks, where) {
   }
 }
 
-/** Feedback for a table question: every paragraph is explanation. */
+/** Feedback for a table question: every paragraph is explanation, and so is each example line of a quote. */
 const tableFeedback = (blocks) => ({
   feedback: {},
   principle: blocks
+    .flatMap((b) => (b.t === 'quote' ? b.blocks : [b]))
     .filter((b) => b.t === 'p' && !/^\*\*שאלה \d+\*\*$/.test(b.text))
     .map((b) => b.text)
     .join('\n\n'),

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { acceptedValues, normalizeCell, type Question } from './content'
 import { choose, practiceState, tryAnswer, useProgress } from './progress'
-import { Blocks, Inline, englishOnly } from './Text'
+import { Blocks, Inline, Principle, englishOnly } from './Text'
 import { logTable, type LogKind } from './log'
 
 // Tables to fill, in two kinds:
@@ -310,17 +310,13 @@ export function PracticeTable({ q }: { q: Question }) {
         {solved && (
           <div className="verdict right">
             <p className="verdict-line">{tries.length === 1 ? 'נכון!' : 'נכון, בניסיון השני.'}</p>
-            <p className="principle">
-              <Inline text={q.principle} />
-            </p>
+            <Principle text={q.principle} />
           </div>
         )}
         {failed && (
           <div className="verdict wrong">
             <p className="verdict-line">{revealLine(q)}</p>
-            <p className="principle">
-              <Inline text={q.principle} />
-            </p>
+            <Principle text={q.principle} />
           </div>
         )}
       </div>
@@ -355,9 +351,7 @@ export function QuizTable({ q, reveal }: { q: Question; reveal?: boolean }) {
       {reveal && (
         <div className={`verdict ${correct ? 'right' : 'wrong'}`}>
           <p className="verdict-line">{correct ? 'נכון.' : revealLine(q)}</p>
-          <p className="principle">
-            <Inline text={q.principle} />
-          </p>
+          <Principle text={q.principle} />
         </div>
       )}
     </>
@@ -393,9 +387,7 @@ export function ReviewTable({ q, onAnswer }: { q: Question; onAnswer: (correct: 
       ) : (
         <div className={`verdict ${correct ? 'right' : 'wrong'}`} aria-live="polite">
           <p className="verdict-line">{correct ? 'נכון! השאלה תחזור בעוד כמה ימים.' : 'השאלה תחזור מחר.'}</p>
-          <p className="principle">
-            <Inline text={q.principle} />
-          </p>
+          <Principle text={q.principle} />
         </div>
       )}
     </div>

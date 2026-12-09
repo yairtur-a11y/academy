@@ -12,7 +12,7 @@ import {
   type Question,
 } from './content'
 import { dueQuestionIds, nextReviewDate, reviewAnswer, setNote, setSummary, toggleSaved, useProgress } from './progress'
-import { Blocks, Inline, OptionWhy, ltr } from './Text'
+import { Blocks, Inline, OptionWhy, Principle, ltr } from './Text'
 import { ReviewTable } from './TruthTable'
 import { logChoice } from './log'
 import { BackBar, Sheet, go, href, openTerm, useOpenTerm } from './ui'
@@ -580,9 +580,7 @@ function ReviewChoice({ q, chosen, onPick }: { q: Question; chosen: string | und
               .map((o) => ({ label: o.label, text: q.feedback[o.id] ?? '' }))}
           />
           {q.principle && (
-            <p className="principle">
-              <Inline text={q.principle} />
-            </p>
+            <Principle text={q.principle} />
           )}
         </div>
       )}

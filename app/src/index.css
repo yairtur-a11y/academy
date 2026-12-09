@@ -327,6 +327,7 @@ td.num { font-variant-numeric: tabular-nums; }
 .verdict.wrong .verdict-line { color: var(--wrong); }
 .verdict-why { margin: 0 0 6px; }
 .principle { margin: 0; }
+.principle + .principle { margin-block-start: 0.4em; }
 
 .score { text-align: center; }
 .score.good { background: var(--right-soft); border-color: transparent; }

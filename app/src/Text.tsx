@@ -199,6 +199,22 @@ export function OptionWhy({ items }: { items: { label: string; text: string }[] 
   )
 }
 
+/** Question feedback: each paragraph (split on blank lines) on its own line, English lines left to right. */
+export function Principle({ text }: { text: string }) {
+  return (
+    <>
+      {text
+        .split(/\n{2,}/)
+        .filter((t) => t.trim())
+        .map((t, i) => (
+          <p key={i} className="principle" {...ltr(t)}>
+            <Inline text={t} />
+          </p>
+        ))}
+    </>
+  )
+}
+
 const STEP = /^(\d+)\.\s+(.+)$/
 
 /**

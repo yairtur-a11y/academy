@@ -27,7 +27,7 @@ import {
   tryAnswer,
   useProgress,
 } from './progress'
-import { Blocks, Inline, OptionWhy, ltr, markTerms } from './Text'
+import { Blocks, Inline, OptionWhy, Principle, ltr, markTerms } from './Text'
 import { PracticeTable, QuizTable, logTableAnswer, tableCorrect } from './TruthTable'
 import { logChoice } from './log'
 import { HomeButton, IconButton, LevelBadge, SettingsButton, SyllabusButton, go } from './ui'
@@ -420,9 +420,7 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
             <p className="verdict-line">{tries.length === 1 ? 'נכון!' : 'נכון, בניסיון השני.'}</p>
             <OptionWhy items={why(tries)} />
             {q.principle && (
-              <p className="principle">
-                <Inline text={q.principle} />
-              </p>
+              <Principle text={q.principle} />
             )}
           </div>
         )}
@@ -431,9 +429,7 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
             <p className="verdict-line">התשובה הנכונה מסומנת בירוק.</p>
             <OptionWhy items={why(q.options.map((o) => o.id))} />
             {q.principle && (
-              <p className="principle">
-                <Inline text={q.principle} />
-              </p>
+              <Principle text={q.principle} />
             )}
           </div>
         )}
@@ -606,9 +602,7 @@ function QuestionCard({ q, n, total, mode }: { q: Question; n: number; total: nu
           <p className="verdict-line">{correct ? 'נכון.' : 'לא מדויק.'}</p>
           <OptionWhy items={q.options.map((o) => ({ label: o.label, text: q.feedback[o.id] ?? '' }))} />
           {q.principle && (
-            <p className="principle">
-              <Inline text={q.principle} />
-            </p>
+            <Principle text={q.principle} />
           )}
         </div>
       )}

@@ -1947,9 +1947,9 @@ The report will finish by Friday.
 
 **מיומנות** · עתיד מושלם: מה יהיה גמור
 
-באיזה משפט **מספיק** will רגיל, בלי have?
+באיזה משפט will רגיל **הוא הנכון**, כי אין מועד בעתיד שעד אליו משהו כבר יהיה גמור?
 
-- א׳. By the time the court rules, the company ___ out of money. (run)
+- א׳. By the time you get home, I ___ dinner. (already / cook)
 - ב׳. We ___ you the draft tomorrow morning. (send)
 - ג׳. By the time you land, the meeting ___. (already / end)
 
@@ -1958,8 +1958,8 @@ The report will finish by Friday.
 
 **תשובה נכונה - ב׳**
 
-- **א׳.** יש כאן מועד בעתיד: פסק הדין. מה שיקרה עד אליו: will have run.
-- **ב׳.** נכון. זו פעולה פשוטה בעתיד, בלי מועד שעד אליו משהו יהיה גמור.
+- **א׳.** יש כאן מועד בעתיד: כשתגיע הביתה. והמילה already אומרת שעד אז הארוחה כבר תהיה מוכנה: will already have cooked.
+- **ב׳.** נכון. זו פעולה פשוטה בעתיד, בלי מועד שעד אליו משהו כבר יהיה גמור. לכן will send.
 - **ג׳.** יש כאן מועד בעתיד: הנחיתה. הפגישה כבר תיגמר עד אז: will already have ended.
 
 העיקרון: will have נחוץ כשאומרים מה כבר יהיה גמור במועד בעתיד. לפעולה פשוטה בעתיד מספיק will.
