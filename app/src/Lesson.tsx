@@ -666,6 +666,52 @@ function Transfer({ lesson }: { lesson: Lesson }) {
   )
 }
 
+/**
+ * The practice score on the lesson's last screen: a question right on the first try is a point.
+ * Also how many were right on the second try or missed, and the skills worth going over again.
+ */
+function PracticeScore({ lesson }: { lesson: Lesson }) {
+  const p = useProgress()
+  const total = lesson.questions.length
+  if (!total) return null
+  let first = 0
+  let second = 0
+  let missed = 0
+  const weak: string[] = []
+  for (const q of lesson.questions) {
+    const tries = p.tries[q.id] ?? []
+    const s = practiceState(tries, q.answerId)
+    if (!s.done) continue
+    if (s.solved && tries.length === 1) first++
+    else {
+      if (s.solved) second++
+      else missed++
+      if (q.skill && !weak.includes(q.skill)) weak.push(q.skill)
+    }
+  }
+  const open = total - first - second - missed
+  const good = first >= Math.ceil(total * 0.8)
+  return (
+    <div className={`card score ${good ? 'good' : 'warn'}`} role="status">
+      <p className="eyebrow">ציון התרגול</p>
+      <p className="score-num">
+        {first}/{total}
+      </p>
+      <p className="meta">
+        נכון בניסיון הראשון: {first}
+        {second ? ` · בניסיון השני: ${second}` : ''}
+        {missed ? ` · לא נפתרו: ${missed}` : ''}
+        {open ? ` · לא נענו: ${open}` : ''}
+      </p>
+      {weak.length > 0 && (
+        <p>
+          <strong>כדאי לחזור על:</strong> <Inline text={weak.join(' · ')} />
+        </p>
+      )}
+    </div>
+  )
+}
+
 function Done({ lesson }: { lesson: Lesson }) {
   const p = useProgress()
   const nextId = nextLessonId(lesson.id)
@@ -688,6 +734,7 @@ function Done({ lesson }: { lesson: Lesson }) {
           {q.attempts > 1 ? ` · מיטבי ${q.best}/${q.total}` : ''}
         </p>
       )}
+      {lesson.mode === 'practice' && <PracticeScore lesson={lesson} />}
       <RecallSummary lesson={lesson} />
       {unitEnd && (
         <div className="card unit-summary">
