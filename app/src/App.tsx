@@ -307,7 +307,7 @@ function CourseRow({ c }: { c: CourseMeta }) {
       <a className="course-row-main" href={`#/${c.id}`}>
         <span className="course-row-title">
           {c.title}
-          {c.status === 'draft' && <span className="draft-tag">טיוטה</span>}
+          {c.status !== 'published' && <span className="draft-tag">{c.status === 'draft' ? 'טיוטה' : 'ארכיון'}</span>}
         </span>
         <span className="course-row-where">{where}</span>
         <span className="bar" role="progressbar" aria-label="התקדמות" aria-valuenow={done} aria-valuemin={0} aria-valuemax={c.lessons}>

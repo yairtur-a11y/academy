@@ -854,7 +854,8 @@ function readGlossary(md) {
 // "# Title" followed by "**key** · value" lines, like the lesson header.
 
 const META_KEYS = { 'שם קצר': 'short', 'סוג': 'kind', 'תיאור': 'description', 'מצב': 'status' }
-const STATUS = { 'פורסם': 'published', 'טיוטה': 'draft' }
+// archived: an older edition, hidden from the home screen; its saved progress stays on the device
+const STATUS = { 'פורסם': 'published', 'טיוטה': 'draft', 'ארכיון': 'archived' }
 
 function readMeta(md) {
   const blocks = blocksFrom(md)
@@ -979,7 +980,7 @@ for (const { id, meta, units, lessons, glossary } of built) {
   const index = lessons.map((l) => ({ id: l.id, number: l.number, title: l.title, minutes: l.minutes, level: l.level, mode: l.mode }))
   catalog.push({ id, ...meta, lessons: lessons.length, units: units.length, index })
   console.log(
-    `${id}: ${lessons.length} lessons, ${q} questions, ${units.length} units, ${glossary.length} glossary terms${meta.status === 'draft' ? ' (draft)' : ''}`,
+    `${id}: ${lessons.length} lessons, ${q} questions, ${units.length} units, ${glossary.length} glossary terms${meta.status === 'published' ? '' : ` (${meta.status})`}`,
   )
 }
 writeFileSync(join(OUT_DIR, 'catalog.json'), JSON.stringify(catalog, null, 1))

@@ -123,7 +123,7 @@ export type CourseMeta = {
   short: string
   kind: string
   description: string
-  status: 'published' | 'draft'
+  status: 'published' | 'draft' | 'archived'
   /** The cover colour on the academy home, like #2f5d50. White text sits on it. */
   lessons: number
   units: number
@@ -144,7 +144,7 @@ export function continuePoint(
   return next ? { lesson: next, step: 0, inProgress: false } : null
 }
 
-/** Draft courses show only in development. */
+/** Draft and archived courses show only in development. Archived progress stays in storage. */
 export const catalog = (catalogRaw as CourseMeta[]).filter((c) => c.status === 'published' || import.meta.env.DEV)
 export const findCourse = (id: string | undefined) => catalog.find((c) => c.id === id)
 
