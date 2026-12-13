@@ -175,8 +175,39 @@ function withMarks(text: string, key: string): ReactNode[] {
   )
 }
 
+// ---------- English inside Hebrew ----------
+// Each English run inside a line is wrapped in Unicode isolate marks (LRI … PDI). Without
+// them the browser lets punctuation drift: two English words with only punctuation between
+// them merge into one run, and an English sentence that ends a Hebrew line shows its period
+// before its first word (".carefully"). A whole English sentence (a capital letter, three
+// words or more) keeps its final period inside the run; a word or phrase leaves it to the
+// Hebrew sentence, as Hebrew text does. The marks are invisible and pass through **bold**
+// and ==highlight==. Glossary links ([[term|text]]) and code (`…`) are left as they are.
+const LRI = '\u2066'
+const PDI = '\u2069'
+const MARK = String.raw`(?:\*\*|==)`
+const ENGLISH_RUN = new RegExp(
+  String.raw`[A-Za-z](?:[A-Za-z0-9'’_\-/]|${MARK}|…|\.\.\.|[ ,]+(?=${MARK}*[A-Za-z0-9_])|[.?!:;]+ +(?=${MARK}*[A-Za-z]))*` +
+    String.raw`(?:${MARK}*[.?!]+(?=${MARK}*(?:$|\s|[)״"”'’])))?`,
+  'g',
+)
+function isolateRun(run: string): string {
+  // Markup that closes after the English (bold, highlight) stays outside the isolate.
+  const [, body, marks, stop] = run.match(/^([\s\S]*?)((?:\*\*|==)*)([.?!]*)$/) as RegExpMatchArray
+  const sentence = /^[A-Z]/.test(body) && (body.match(/ /g) ?? []).length >= 2
+  return sentence && !marks ? LRI + body + stop + PDI : LRI + body + PDI + marks + stop
+}
+export function isolateEnglish(text: string): string {
+  if (!/[A-Za-z]/.test(text)) return text
+  return text
+    .split(/(\[\[[^\]]*\]\]|`[^`]*`)/)
+    .map((part, i) => (i % 2 === 1 ? part : part.replace(ENGLISH_RUN, isolateRun)))
+    .join('')
+}
+
 /** Renders inline text: **bold**, ==highlight== and LTR isolation. */
-export function Inline({ text }: { text: string }) {
+export function Inline({ text: raw }: { text: string }) {
+  const text = isolateEnglish(raw)
   const parts = text.split(/\*\*/)
   return (
     <>

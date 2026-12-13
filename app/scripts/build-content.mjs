@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { fromMarkdown } from 'mdast-util-from-markdown'
 import { gfmTable } from 'micromark-extension-gfm-table'
 import { gfmTableFromMarkdown } from 'mdast-util-gfm-table'
+import { proofValue } from './proof.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 // courses/<id>/course.md (title, status), syllabus.md (unit titles), glossary.md, lessons/*.md
@@ -983,3 +984,14 @@ for (const { id, meta, units, lessons, glossary } of built) {
 }
 writeFileSync(join(OUT_DIR, 'catalog.json'), JSON.stringify(catalog, null, 1))
 console.log(`-> src/content/ (${catalog.length} courses)`)
+
+// Proofreading: English words that merge across punctuation in a Hebrew sentence (see proof.mjs).
+const proof = []
+for (const { id, lessons, glossary } of built) {
+  const report = (path, ex) => proof.push(`${id} ${path}: …${ex}…`)
+  for (const l of lessons) proofValue(l, l.id, report)
+  proofValue(glossary, 'glossary', report)
+}
+if (proof.length) {
+  console.warn(`\nProofreading (${proof.length}): two English words with only punctuation between them read as one run:\n- ` + proof.join('\n- '))
+}

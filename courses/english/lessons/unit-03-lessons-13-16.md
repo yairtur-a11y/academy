@@ -421,7 +421,7 @@ The manager must ___ responsibility for the reporting error.
 
 בשורה 5 שני הצדדים מקווים להגיע להסכם, ולהסכם ״מגיעים״ עם reach.
 
-do ו-put לא מתאימים לאף שורה, כי הם רק ניחוש של פועל כללי.
+הפעלים do ו-put לא מתאימים לאף שורה, כי הם רק ניחוש של פועל כללי.
 
 </details>
 
@@ -515,7 +515,7 @@ My colleague suggested ___ a short break before the call.
 
 - **א׳.** המשפט הזה תקין. מבקשים לשים לב לתאריכים בחשבונית, ותשומת לב ״משלמים״ באנגלית, עם pay attention.
 - **ב׳.** המשפט הזה תקין. הסקנו מסקנה שגויה מהמספרים, ומסקנה ״מסיקים״ עם draw.
-- **ג׳.** נכון, כאן צריך לתקן. הדוח מטיל ספק בגרסה שלו, וספק ״מטילים״ באנגלית עם cast: The report casts doubt on his version of events.
+- **ג׳.** נכון, כאן צריך לתקן. הדוח מטיל ספק בגרסה שלו, וספק ״מטילים״ באנגלית עם cast, כמו במשפט: The report casts doubt on his version of events.
 
 העיקרון: pay attention, draw a conclusion ו-cast doubt הם צירופים קבועים, ו-put במקומם הוא רק ניחוש של פועל כללי.
 
@@ -637,7 +637,7 @@ The bank statements ___ doubt on the director's testimony.
 
 1. לבחור מילה שמחברת בין שני רעיונות, כמו However או Although, לפי הקשר שרצית להראות.
 2. מה צריך לבוא אחרי כל מילה כזו.
-3. לכתוב נכון זוגות כמו not only... but also.
+3. לכתוב נכון זוגות כמו not only ו-but also.
 4. מתי כותבים shall, ומתי לא.
 
 ### פתיחה
@@ -875,7 +875,13 @@ However יכול גם לבוא בתוך משפט אחד, בין פסיקים. ז
 
 > The new system saves not only money but also time. ✓
 
-הכלל בכל הזוגות האלה: שני החצאים נפתחים באותה צורה, כלומר במילה מאותו סוג. אם אחרי המילה הראשונה בא דבר, גם אחרי המילה השנייה בא דבר. אם בא פועל, גם בחצי השני בא פועל. ואם באה מילה קטנה, גם בחצי השני באה מילה קטנה. בשם המקצועי זה נקרא הקבלה.
+הכלל בכל הזוגות האלה: שני החצאים נפתחים באותה צורה, כלומר במילה מאותו סוג:
+
+- אם אחרי המילה הראשונה בא דבר, גם אחרי המילה השנייה בא דבר.
+- אם בא פועל, גם בחצי השני בא פועל.
+- אם באה מילה קטנה, גם בחצי השני באה מילה קטנה.
+
+בשם המקצועי זה נקרא הקבלה.
 
 בדוגמה הראשונה למטה, גם אחרי either וגם אחרי or בא at. בדוגמה השנייה, גם אחרי either וגם אחרי or בא פועל: pay ו-leave.
 
@@ -977,11 +983,11 @@ shall היא מילה שעוזרת לפועל, כמו will או can. אחריה 
 
 **הבדיקה:** לפני כל shall שאל: זה סעיף בחוזה, או שאלה שמתחילה ב-Shall I או Shall we? אם לא, כתוב should להמלצה, או will לעתיד.
 
-**נסה עכשיו.** איזו מילה מתאימה? רק אז פתח את התשובה.
+**נסה עכשיו.** איזו מילה מתאימה בכל משפט? המשפט השני לקוח מסעיף בחוזה. רק אחרי שתחליט, פתח את התשובה.
 
 > I think you ___ talk to your manager first. (shall / should)
 
-> The Buyer ___ pay the price within 30 days. (shall / should) - סעיף בחוזה
+> The Buyer ___ pay the price within 30 days. (shall / should)
 
 <details>
 <summary>הצג תשובה</summary>
@@ -1108,7 +1114,7 @@ The new office is close to the court. ___, the rent is very high.
 
 בשורה 4 שאלו אם הנתבע הודה באחריות, והוא עשה את ההפך והכחיש כל טענה. לכן כותבים On the contrary.
 
-In addition לא מתאים לאף שורה, כי בכל השורות יש ניגוד ולא תוספת באותו כיוון.
+הצירוף In addition לא מתאים לאף שורה, כי בכל השורות יש ניגוד ולא תוספת באותו כיוון.
 
 </details>
 
@@ -1203,8 +1209,8 @@ We believe the company ___ appoint an independent auditor.
 **תשובה נכונה - א׳**
 
 - **א׳.** נכון. הכותב מציע להזמין שולחן ליום חמישי, ושאלה שמתחילה ב-Shall I מציעה לעשות משהו, כמו ״שאזמין שולחן?״.
-- **ב׳.** כאן הכותב נותן עצה, ולעצה כותבים should: I think you should call the bank first.
-- **ג׳.** כאן הכותב מנבא מה יהיה מחר, ולתחזית לעתיד כותבים will: The weather will be nice tomorrow.
+- **ב׳.** כאן הכותב נותן עצה, ולעצה כותבים should, כמו במשפט: I think you should call the bank first.
+- **ג׳.** כאן הכותב מנבא מה יהיה מחר, ולתחזית לעתיד כותבים will, כמו במשפט: The weather will be nice tomorrow.
 
 העיקרון:
 
@@ -1230,11 +1236,11 @@ We believe the company ___ appoint an independent auditor.
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 הקונה חייב לשלם את המחיר תוך 30 יום, ובשורה 3 אסור לעובד לעבוד אצל מתחרה. בחוזה כותבים חובה עם shall ואיסור עם shall not. should בחוזה היה הופך את החובה להמלצה.
+בשורה 1 הקונה חייב לשלם את המחיר תוך 30 יום, ובשורה 3 אסור לעובד לעבוד אצל מתחרה. בחוזה כותבים חובה עם shall ואיסור עם shall not. המילה should בחוזה הייתה הופכת את החובה להמלצה.
 
-בשורה 2 אתה ממליץ לבקש חוות דעת נוספת, ולעצה כותבים should. shall היה הופך את העצה להוראה.
+בשורה 2 אתה ממליץ לבקש חוות דעת נוספת, ולעצה כותבים should. המילה shall הייתה הופכת את העצה להוראה.
 
-בשורה 4 אתה מציע לשלוח את המצגת לפני הפגישה, ולשאלה עם I שמציעה לעשות משהו כותבים Shall. Will I שואל מה יקרה בעתיד, ו-Would I לא מציע כלום.
+בשורה 4 אתה מציע לשלוח את המצגת לפני הפגישה, ולשאלה עם I שמציעה לעשות משהו כותבים Shall. השאלה עם Will I שואלת מה יקרה בעתיד, והשאלה עם Would I לא מציעה כלום.
 
 </details>
 
@@ -1310,7 +1316,7 @@ You can pay either by card ___ in cash.
 
 בשורה 3 היינו עייפים, ובכל זאת סיימנו את הדוח בזמן. המילה עומדת לבד בתחילת המשפט, עם פסיק אחריה, ומוסיפה צד אחר, ולכן כותבים However. אחרי Despite ואחרי Although חייב לבוא משהו, ולכן הם לא יכולים לעמוד כך לבד.
 
-בשורה 4 הלקוח כיסה את הוצאות הנסיעה בנוסף לתשלום שכר הטרחה. כמו בשיעור 1, אחרי In addition to אפשר לשים דבר, כמו the fee, ולכן to היא כאן מילת יחס, ואחריה כותבים ing: paying.
+בשורה 4 הלקוח כיסה את הוצאות הנסיעה בנוסף לתשלום שכר הטרחה. כמו בשיעור 1, אחרי In addition to אפשר לשים דבר, כמו the fee, ולכן to היא כאן מילת יחס, ואחריה כותבים פועל עם ing, כמו paying.
 
 </details>
 
@@ -1602,7 +1608,7 @@ subjected to תקין במשמעות אחרת, ״הועמד ל-״:
 
 > Thank you for ==calling== me. ✓
 
-worried בא עם about. contact בא בלי מילה קטנה, אף שבעברית ״פונים אל״. ואחרי for בא פועל עם ing.
+המילה worried באה עם about. המילה contact באה בלי מילה קטנה, אף שבעברית ״פונים אל״. ואחרי for בא פועל עם ing.
 
 </details>
 
@@ -1641,7 +1647,7 @@ worried בא עם about. contact בא בלי מילה קטנה, אף שבעבר�
 <details>
 <summary>להעמקה: זוגות דומים עם משמעות אחרת</summary>
 
-**according to מול in accordance with.** according to פירושו ״לפי״, כשמייחסים מידע למקור. in accordance with פירושו ״בהתאם ל-״, כשפעולה תואמת כלל או סעיף:
+**according to מול in accordance with.** הצירוף according to פירושו ״לפי״, כשמייחסים מידע למקור. in accordance with פירושו ״בהתאם ל-״, כשפעולה תואמת כלל או סעיף:
 
 > According to the bank, the loan was approved. ✓
 
@@ -1723,7 +1729,7 @@ worried בא עם about. contact בא בלי מילה קטנה, אף שבעבר�
 
 תשובה: ב׳
 
-הסבר: הזוג הוא depend on. of, from ו-in הם ניחוש, או תרגום של ״תלוי ב-״. השורות האחרות תקינות: entitled to ו-subject to הם הזוגות הנכונים, ו-contact בא בלי מילה קטנה.
+הסבר: הצירוף הנכון הוא depend on. המילים of, from ו-in הן ניחוש, או תרגום של ״תלוי ב-״. השורות האחרות תקינות: entitled to ו-subject to הם הזוגות הנכונים, ו-contact בא בלי מילה קטנה.
 ```
 
 ### תרגול
@@ -2182,9 +2188,9 @@ In our view, the tenant shall exercise the renewal option before May.
 
 The leak has damaged both the ceiling and to the carpets.
 
-- א׳. צריך למחוק את to: both the ceiling and the carpets.
+- א׳. צריך למחוק את to, וכך נקבל: both the ceiling and the carpets.
 - ב׳. השורה תקינה: to מבהירה שהנזק נגרם גם לשטיחים.
-- ג׳. צריך להוסיף to גם לפני both: to both the ceiling and to the carpets.
+- ג׳. צריך להוסיף to גם לפני both, וכך נקבל: to both the ceiling and to the carpets.
 
 #### שאלה 9
 
@@ -2238,7 +2244,7 @@ On the contrary מתאים רק כשאומרים ״להפך״, ובשורות 3 
 
 - **א׳.** שורה 1 תקינה. מודים ללקוח על המייל שלו, ואחרי Thank you בא for ואחריו דבר.
 - **ב׳.** שורה 12 תקינה. צעדים ״נוקטים״ עם take, ו-However מוסיף כאן צד אחר: החוזה מחייב את המשכיר לתקן, ובכל זאת הוא עדיין לא עשה דבר.
-- **ג׳.** נכון. בשבוע הבא תהיה לנו שיחה עם עורך הדין של המשכיר, ושיחה עם אנשים באה עם have ולא עם do. do הוא תרגום של ״לעשות שיחה״.
+- **ג׳.** נכון. בשבוע הבא תהיה לנו שיחה עם עורך הדין של המשכיר, ושיחה עם אנשים באה עם have ולא עם do. השימוש ב-do הוא תרגום של ״לעשות שיחה״.
 
 #### שאלה 4
 
@@ -2276,7 +2282,7 @@ On the contrary מתאים רק כשאומרים ״להפך״, ובשורות 3 
 
 - **א׳.** שורה 5 תקינה. אחרי Despite בא כאן דבר, the landlord's delays.
 - **ב׳.** שורה 12 תקינה. However עומד בתחילת המשפט, עם פסיק אחריו, ומוסיף צד אחר.
-- **ג׳.** נכון. הגג תוקן באפריל, ובכל זאת הוא עדיין דולף. אחרי ״למרות״ בא כאן משפט שלם, the roof was repaired, ולכן כותבים Although: Although the roof was repaired in April, it is still leaking.
+- **ג׳.** נכון. הגג תוקן באפריל, ובכל זאת הוא עדיין דולף. אחרי ״למרות״ בא כאן משפט שלם, the roof was repaired, ולכן כותבים Although, והמשפט הנכון הוא: Although the roof was repaired in April, it is still leaking.
 
 אחרי Despite בא דבר, ואחרי Although בא משפט שלם.
 

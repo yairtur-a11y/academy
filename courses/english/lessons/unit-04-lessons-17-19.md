@@ -167,7 +167,7 @@
 
 ### מילים כמו each ו-neither: אחד, גם כשאחריהן באים רבים
 
-יש מילים שמדברות על כל אחד לחוד, גם כשאחריהן באה מילה ברבים, כמו the parties. each of פירושו ״כל אחד מ-״. גם בעברית אומרים ״כל אחד מהם חתם״, ולא ״חתמו״. כך גם באנגלית: המשפט מדבר על ה״אחד״, ולכן הפועל בא בצורה של ״אחד״, למשל has ולא have:
+יש מילים שמדברות על כל אחד לחוד, גם כשאחריהן באה מילה ברבים, כמו the parties. הביטוי each of פירושו ״כל אחד מ-״. גם בעברית אומרים ״כל אחד מהם חתם״, ולא ״חתמו״. כך גם באנגלית: המשפט מדבר על ה״אחד״, ולכן הפועל בא בצורה של ״אחד״, למשל has ולא have:
 
 | המילה | דוגמה |
 | --- | --- |
@@ -733,7 +733,7 @@ A number of clients ___ complained about the new fees, and the number of complai
 
 כתוב במשפט אחד איך מוצאים מי הנושא במשפט ארוך, ובמשפט נוסף מתי פועל לא מקבל s, אף שמדובר באחד.
 
-- הנושא הוא מי שהמשפט מדבר עליו, והפועל מותאם אליו. בהווה, נושא אחד מקבל s: he signs, they sign.
+- הנושא הוא מי שהמשפט מדבר עליו, והפועל מותאם אליו. בהווה, נושא אחד מקבל s, כמו he signs לעומת they sign.
 - במשפט ארוך מכסים את מה שבאמצע, ומתאימים את הפועל למה שנשאר.
 - each, every, neither of, one of ו-the number of הם ״אחד״. a number of הוא ״כמה״, וכאן הכיסוי מטעה.
 - אחרי neither of כותבים בכתיבה מקצועית is או has. הצורה של ״כמה״, are או have, אינה טעות, אבל היא מתאימה לדיבור.
@@ -788,7 +788,7 @@ A number of clients ___ complained about the new fees, and the number of complai
 
 > One of the conditions in the loan agreements ==has== not been met. ✓
 
-מה שלא התקיים הוא תנאי אחד, one. conditions ו-agreements רק קרובות לפועל.
+מה שלא התקיים הוא תנאי אחד, one. המילים conditions ו-agreements רק קרובות לפועל.
 
 </details>
 
@@ -905,7 +905,7 @@ CAN-cel ו-TRAV-el: הדגש בהתחלה, ולכן l אחת. con-TROL ו-com-PE
 
 > efficient · sufficient · ancient ✓
 
-כשמילה נגמרת ב-cy, ברבים ה-y הופכת ל-ies, ולכן ie באה אחרי c: policy → policies. זה לא סותר את הכלל, כי ה-ie כאן היא רק ה-y שהשתנתה.
+כשמילה נגמרת ב-cy, ברבים ה-y הופכת ל-ies, ולכן ie באה אחרי c, כמו ב-policy → policies. זה לא סותר את הכלל, כי ה-ie כאן היא רק ה-y שהשתנתה.
 
 > policy → policies · agency → agencies ✓
 
@@ -921,7 +921,7 @@ able ו-ible הן סיומות שפירושן ״שאפשר ל-״. אין כלל 
 
 > acceptable · payable · reasonable ✓
 
-accept, pay ו-reason הן מילים. אם המילה המקורית נגמרת ב-e, כמו advise, בודקים אותה בלי ה-e: advise → advisable, use → usable. נשארת מילה, ולכן able.
+accept, pay ו-reason הן מילים. אם המילה המקורית נגמרת ב-e, כמו advise, בודקים אותה בלי ה-e, למשל advise → advisable, use → usable. נשארת מילה, ולכן able.
 
 אם לא נשארת מילה, כותבים בדרך כלל ible:
 
@@ -934,7 +934,7 @@ accept, pay ו-reason הן מילים. אם המילה המקורית נגמרת
 
 זו נטייה, ולא כלל קבוע. accessible, deductible ו-convertible נכתבות ible, אף ש-access, deduct ו-convert הן מילים. אותן זוכרים בעל פה. וגם בכיוון ההפוך: liable, capable, probable, applicable ו-inevitable נכתבות able, אף שלא נשארת מילה.
 
-כשה-c נשמעת ״ס״, או כשה-g נשמעת ״ג׳״, ה-e נשארת לפני able: noticeable, manageable, enforceable. בלי ה-e, ה-c הייתה נקראת ״ק״.
+כשה-c נשמעת ״ס״, או כשה-g נשמעת ״ג׳״, ה-e נשארת לפני able, כמו ב-noticeable, manageable, enforceable. בלי ה-e, ה-c הייתה נקראת ״ק״.
 
 </details>
 
@@ -985,11 +985,11 @@ advise היא הפעולה, ״לייעץ״. advice, עם c, היא הדבר, ״�
 
 - accommodate: שתי c ושתי m
 - committee: שתי m, שתי t ושתי e
-- necessary: c אחת ושתי s
-- recommend: c אחת ושתי m
-- guarantee: u שקטה אחרי g
+- necessary: אות c אחת ושתי אותיות s
+- recommend: אות c אחת ושתי אותיות m
+- guarantee: אות u שקטה אחרי g
 - judgment: אין e אחרי ה-g
-- installment ו-fulfill: ll באמצע או בסוף
+- installment ו-fulfill: האותיות ll באמצע או בסוף
 
 </details>
 
@@ -1093,8 +1093,8 @@ advise היא הפעולה, ״לייעץ״. advice, עם c, היא הדבר, ״�
 - באנגלית לא כותבים לפי הצליל. לומדים את הדפוסים, ושואלים את השאלה של כל דפוס.
 - סוף מילה שנשמע ״שֶל״ נכתב cial או tial, ובודקים במילון איזו מהן. סוף שנשמע ״שֶנט״ נכתב cient. ויש מילים שבסופן e שלא שומעים. דוגמאות: crucial, essential, efficient, dedicate.
 - אות כפולה לפני ed ו-ing רק כשהדגש בסוף: referred, admitted, controlled. כשהדגש בהתחלה, אות אחת: offered, canceled, traveling.
-- אחרי c שנשמעת ״ס״ כותבים ei: receive. כשמורידים את הסיומת ונשארת מילה שלמה, כותבים able: acceptable.
-- סיומות קבועות: organize, analyze, color, center, defense. license ו-practice נכתבות באותו איות, גם כשהן דבר וגם כשהן פעולה.
+- אחרי c שנשמעת ״ס״ כותבים ei, כמו ב-receive. כשמורידים את הסיומת ונשארת מילה שלמה, כותבים able, כמו ב-acceptable.
+- סיומות קבועות: organize, analyze, color, center, defense. המילים license ו-practice נכתבות באותו איות, גם כשהן דבר וגם כשהן פעולה.
 - בודק איות לא יתפוס מילה אמיתית במקום הלא נכון. את הזוגות מחפשים בעצמך.
 
 ### דוגמה מודרכת
@@ -1220,7 +1220,7 @@ advise היא הפעולה, ״לייעץ״. advice, עם c, היא הדבר, ״�
 | We are ___ the review this week. (begin) | [{beginning / begining / beggining}] |
 | The hearing was ___ because the judge was sick. (cancel) | [{canceled / canceld / canseled}] |
 | Last year the director ___ a breach of duty. (commit) | [{committed / commited / comitted}] |
-| Our ___ to the deadline is firm. (commit, במשמעות ״המחויבות״) | [{commitment / committment / comitment}] |
+| Our ___ to the deadline is firm. (במשמעות ״המחויבות״, מהפועל commit) | [{commitment / committment / comitment}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -1371,9 +1371,9 @@ advise היא הפעולה, ״לייעץ״. advice, עם c, היא הדבר, ״�
 
 בשורה 1 צריך ״לאבד״ את המפתחות, ולכן lose. בשורה 2 המכנסיים רחבים מדי, ״רופפים״, ולכן loose.
 
-בשורה 3 מבקשים להמשיך לשלב הבא, ו״להמשיך״ הוא proceed. precede פירושו ״לבוא לפני״.
+בשורה 3 מבקשים להמשיך לשלב הבא, ו״להמשיך״ הוא proceed. המילה precede פירושה ״לבוא לפני״.
 
-בשורה 4 אפשר לקרוא כאן it has, ולכן It's:
+בשורה 4 אפשר לקרוא כאן it has, ולכן כותבים It's, כמו במשפט הזה:
 
 > It has been a long week.
 
@@ -1536,9 +1536,9 @@ advise היא הפעולה, ״לייעץ״. advice, עם c, היא הדבר, ״�
 כתוב מהזיכרון את חמשת הדפוסים של האיות ואת השאלה של כל אחד, ושלושה זוגות של מילים שבודק איות לא יתפוס.
 
 - באנגלית לא כותבים לפי הצליל. לומדים כמה דפוסים, ושואלים את השאלה של כל דפוס.
-- אות כפולה לפני ed ו-ing רק כשהדגש בסוף: referred, admitted, controlled. כשהדגש לא בסוף, אות אחת: offered, canceled, traveled. ולא לפני ment: commitment.
+- אות כפולה לפני ed ו-ing רק כשהדגש בסוף: referred, admitted, controlled. כשהדגש לא בסוף, אות אחת: offered, canceled, traveled. ואין אות כפולה לפני הסיומת ment, למשל commitment.
 - אחרי c שנשמעת ״ס״ כותבים ei (receive). כשמורידים את הסיומת ונשארת מילה שלמה, כותבים able. כשלא, ible.
-- סיומות קבועות: organize, analyze, color, center, defense. license ו-practice נכתבות באותו איות, גם כשהן דבר וגם כשהן פעולה.
+- סיומות קבועות: organize, analyze, color, center, defense. המילים license ו-practice נכתבות באותו איות, גם כשהן דבר וגם כשהן פעולה.
 - בודק איות, מוגדר ל-English (United States), תופס מילה שלא קיימת. הוא לא תופס מילה קיימת במקום הלא נכון, כמו waist, its או principle. וגם את התיקונים שהוא מציע בודקים.
 - זוגות לזכור: affect/effect, principal/principle, its/it's, lose/loose, counsel/council, statute/statue.
 - שגרת ההגהה: מגדירים את שפת הבדיקה, מריצים בודק איות, מחפשים את המילים הדומות, קוראים פעם אחת בשביל הפעלים, ובסוף קוראים לאט את כל המסמך.
@@ -1733,7 +1733,7 @@ advise היא הפעולה, ״לייעץ״. advice, עם c, היא הדבר, ״�
 
 בשורה 10 מדובר בקרן ההלוואה, ולכן principal. אותה מילה, principle, נכונה בשורה 9 ושגויה כאן.
 
-בשורה 12 החברה תאבד את הזכות, ו״לאבד״ הוא lose. loose פירושו ״רופף״.
+בשורה 12 החברה תאבד את הזכות, ו״לאבד״ הוא lose. המילה loose פירושה ״רופף״.
 
 בודק איות לא היה מסמן אף אחת מהמילים האלה, כי כולן מילים אמיתיות. לכן מחפשים את המילים הדומות בעצמך.
 
