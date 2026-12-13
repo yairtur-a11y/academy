@@ -846,3 +846,21 @@ mark.hl { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 2p
 .send-key { margin-block-start: 0.75rem; }
 .send-key summary { cursor: pointer; color: var(--accent); }
 .send-key input { width: 100%; box-sizing: border-box; margin-block: 0.5rem; padding: 0.5rem; font: inherit; border: 1px solid var(--line, #ccc); border-radius: 8px; background: var(--surface); color: inherit; }
+
+/* Difficulty gauge: three arcs (easy, medium, hard); the current one is full colour, the needle points at it. */
+.level-gauge { display: block; overflow: visible; }
+.level-gauge .arc { fill: none; stroke-width: 3; stroke-linecap: butt; opacity: 0.3; }
+.level-gauge .arc.on { opacity: 1; }
+.level-gauge .arc-1 { stroke: var(--right); }
+.level-gauge .arc-2 { stroke: #c99a2e; }
+.level-gauge .arc-3 { stroke: var(--wrong); }
+.level-gauge .needle { stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+.level-gauge .hub { fill: var(--ink); }
+
+/* Top bar buttons: icon only on a phone; on a computer larger, with their name. */
+.icon-text { display: none; }
+@media (min-width: 900px) and (hover: hover) {
+  .icon-btn { display: inline-flex; align-items: center; gap: 8px; min-block-size: 52px; padding-inline: 16px; font: inherit; font-weight: 600; }
+  .icon-btn svg { inline-size: 24px; block-size: 24px; }
+  .icon-text { display: inline; }
+}

@@ -19,11 +19,26 @@ export const goApp = (path: string) => {
 /** Link target inside the open course. */
 export const href = (path: string) => '#/' + coursePath(path)
 
-/** Square icon button used in the top bars. */
-export function IconButton({ label, onClick, children, active }: { label: string; onClick: () => void; children: ReactNode; active?: boolean }) {
+/** Icon button used in the top bars. On a wide screen it is larger and shows its name (`text`, or the label). */
+export function IconButton({
+  label,
+  text,
+  onClick,
+  children,
+  active,
+}: {
+  label: string
+  text?: string
+  onClick: () => void
+  children: ReactNode
+  active?: boolean
+}) {
   return (
     <button className={`icon-btn${active ? ' active' : ''}`} onClick={onClick} aria-label={label} title={label}>
       <span aria-hidden="true">{children}</span>
+      <span className="icon-text" aria-hidden="true">
+        {text ?? label}
+      </span>
     </button>
   )
 }
@@ -128,15 +143,22 @@ export function Sheet({
 
 const LEVELS = { 1: 'בסיסי', 2: 'בינוני', 3: 'מאתגר' } as const
 
-/** Difficulty as three small bars plus a word, e.g. ▮▮▯ בינוני. */
+// Gauge geometry: a half circle from easy (bottom left) to hard (bottom right), centre (12,12), radius 9.
+const GAUGE_ARCS = ['M3 12A9 9 0 0 1 7.5 4.2', 'M7.5 4.2A9 9 0 0 1 16.5 4.2', 'M16.5 4.2A9 9 0 0 1 21 12']
+const GAUGE_NEEDLE = { 1: '6 8.5', 2: '12 5', 3: '18 8.5' } as const
+
+/** Difficulty as a small gauge plus a word: the needle points left for basic, up for medium, right for hard. */
 export function LevelBadge({ level }: { level: 1 | 2 | 3 }) {
+  const [x, y] = GAUGE_NEEDLE[level].split(' ')
   return (
     <span className={`level level-${level}`}>
-      <span className="level-bars" aria-hidden="true">
-        {[1, 2, 3].map((i) => (
-          <i key={i} className={i <= level ? 'on' : ''} />
+      <svg className="level-gauge" viewBox="0 0 24 14" width="34" height="20" aria-hidden="true">
+        {GAUGE_ARCS.map((d, i) => (
+          <path key={i} d={d} className={`arc arc-${i + 1}${i + 1 === level ? ' on' : ''}`} />
         ))}
-      </span>
+        <line x1="12" y1="12" x2={x} y2={y} className="needle" />
+        <circle cx="12" cy="12" r="1.6" className="hub" />
+      </svg>
       <span>
         <span className="sr-only">רמת קושי: </span>
         {LEVELS[level]}

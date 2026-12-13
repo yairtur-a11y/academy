@@ -41,7 +41,6 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
   const closeNote = useCallback(() => setNoteOpen(false), [])
   const hasNote = !!p.notes[lesson.id]?.trim()
   const unit = getUnit(lesson.unitId)
-  const completed = p.completed.includes(lesson.id)
 
   useEffect(() => {
     if (step !== 'done') setActive(lesson.id, step)
@@ -98,7 +97,7 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
           <span className="top-name">{lesson.title}</span>
         </div>
         <div className="top-actions">
-          <IconButton label={hasNote ? 'ההערה שלך לשיעור' : 'הוספת הערה לשיעור'} onClick={() => setNoteOpen(true)} active={hasNote}>
+          <IconButton label={hasNote ? 'ההערה שלך לשיעור' : 'הוספת הערה לשיעור'} text="הערה" onClick={() => setNoteOpen(true)} active={hasNote}>
             ✎
           </IconButton>
           <SettingsButton />
@@ -143,17 +142,6 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
                   <span>{unit?.number ? `יחידה ${unit.number}: ${unit.title}` : 'מבוא'}</span>
                   <LevelBadge level={lesson.level} />
                 </p>
-                <button
-                  className={`done-toggle${completed ? ' on' : ''}`}
-                  role="checkbox"
-                  aria-checked={completed}
-                  onClick={() => setCompleted(lesson.id, !completed)}
-                >
-                  <span className="box" aria-hidden="true">
-                    {completed ? '✓' : ''}
-                  </span>
-                  {completed ? 'השיעור מסומן כנלמד' : 'סמן את השיעור כנלמד'}
-                </button>
                 <p className="objective">
                   <strong>מטרת השיעור</strong> · <Inline text={lesson.objective} />
                 </p>

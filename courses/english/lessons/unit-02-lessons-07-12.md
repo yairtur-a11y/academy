@@ -16,7 +16,7 @@
 
 במבחן בחרת:
 
-> Yesterday she asked me where ==had I== been the night before. ✗
+> Yesterday she asked me where had I been the night before. ✗
 
 בעברית ״היא שאלה אותי איפה הייתי״ נשמע תקין לגמרי. באנגלית יש כאן טעות אחת. נסה לתקן אותה בעצמך, ורק אז פתח את התשובה.
 
@@ -670,7 +670,7 @@ Did you read the contract?
 
 במבחן בחרת:
 
-> If it ==will rain== tomorrow, we'll cancel the trip. ✗
+> If it will rain tomorrow, we'll cancel the trip. ✗
 
 המשפט הוא תרגום מדויק של ״אם ירד גשם מחר, נבטל את הטיול״. באנגלית יש כאן טעות אחת. נסה לתקן אותה בעצמך, ורק אז פתח את התשובה.
 
@@ -1287,9 +1287,9 @@ Unless the court ___ otherwise, the hearing will take place on Monday.
 
 במבחן בחרת:
 
-> It's high time we ==go== home. ✗
+> It's high time we go home. ✗
 
-> I'd rather you ==don't tell== anyone about this yet. ✗
+> I'd rather you don't tell anyone about this yet. ✗
 
 בעברית ״הגיע הזמן שנלך״ ו״אני מעדיף שלא תספר״ הם בעתיד. באנגלית בשני המשפטים צריך צורה אחרת. נסה לתקן את שניהם, ורק אז פתח את התשובה.
 
@@ -1903,7 +1903,7 @@ The client would rather we ___ the settlement offer to the press.
 
 במבחן בחרת:
 
-> The proposal, ==that== was rejected, had taken months to prepare. ✗
+> The proposal, that was rejected, had taken months to prepare. ✗
 
 יש כאן טעות אחת. נסה לתקן אותה בעצמך, ורק אז פתח את התשובה.
 
@@ -2474,7 +2474,7 @@ The Property, ___ is located in Haifa, is subject to a mortgage.
 
 במבחן בחרת:
 
-> Hardly anyone came to the launch, ==didn't== they? ✗
+> Hardly anyone came to the launch, didn't they? ✗
 
 בעברית ה״נכון?״ שבסוף המשפט תמיד אותו דבר. באנגלית הוא משתנה לפי המשפט שלפניו. כאן הוא שגוי. נסה לתקן אותו בעצמך, ורק אז פתח את התשובה.
 

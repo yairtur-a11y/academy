@@ -16,7 +16,7 @@
 
 במבחן הרמה כתבת:
 
-> I'm looking forward to ==see== you. ✗
+> I'm looking forward to see you. ✗
 
 לפני שתמשיך: יש כאן טעות אחת. נסה לתקן את המשפט בעצמך, בראש או על דף, ורק אז פתח את התשובה.
 
@@ -627,7 +627,7 @@ When it comes to ___ contracts, she is very careful.
 
 במבחן הרמה בחרת:
 
-> She suggested ==to take== a taxi. ✗
+> She suggested to take a taxi. ✗
 
 המשפט נשמע טבעי, כי הוא תרגום מדויק של ״היא הציעה לקחת מונית״. נסה לתקן אותו בעצמך, ורק אז פתח את התשובה.
 
@@ -1214,7 +1214,7 @@ The documents suggest that the seller ___ about the defect.
 
 במבחן כתבת:
 
-> By the time we arrived, the film already ==started==. ✗
+> By the time we arrived, the film already started. ✗
 
 בעברית המשפט ״עד שהגענו, הסרט כבר התחיל״ ברור לגמרי. באנגלית חסרה כאן מילה אחת. נסה לתקן בעצמך, ורק אז פתח את התשובה.
 
@@ -1760,7 +1760,7 @@ I saw the defendant at the office.
 
 במבחן בחרת:
 
-> The report will ==finish== by the end of the week. ✗
+> The report will finish by the end of the week. ✗
 
 יש כאן טעות. לפני שתמשיך, שאל את עצמך: האם הדוח הוא זה שמסיים משהו? נסה לתקן, ורק אז פתח את התשובה.
 
