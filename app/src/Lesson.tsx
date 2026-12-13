@@ -29,7 +29,7 @@ import {
 } from './progress'
 import { Blocks, Inline, OptionWhy, Principle, ltr, markTerms } from './Text'
 import { PracticeTable, QuizTable, logTableAnswer, tableCorrect } from './TruthTable'
-import { logChoice } from './log'
+import { autoSendLog, logChoice } from './log'
 import { HomeButton, IconButton, LevelBadge, SettingsButton, SyllabusButton, go } from './ui'
 
 export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'done' }) {
@@ -711,6 +711,21 @@ function PracticeScore({ lesson }: { lesson: Lesson }) {
   )
 }
 
+/** At the end of a lesson the answer log goes to Claude by itself (when a send key is saved). */
+function AutoSend() {
+  const [state, setState] = useState<'sent' | 'failed' | 'skipped' | null>(null)
+  useEffect(() => {
+    let live = true
+    autoSendLog().then((r) => live && setState(r))
+    return () => {
+      live = false
+    }
+  }, [])
+  if (state === 'sent') return <p className="meta">היומן נשלח ל-Claude.</p>
+  if (state === 'failed') return <p className="meta">היומן לא נשלח הפעם. הוא יישלח בסוף השיעור הבא.</p>
+  return null
+}
+
 function Done({ lesson }: { lesson: Lesson }) {
   const p = useProgress()
   const nextId = nextLessonId(lesson.id)
@@ -734,6 +749,7 @@ function Done({ lesson }: { lesson: Lesson }) {
         </p>
       )}
       {lesson.mode === 'practice' && <PracticeScore lesson={lesson} />}
+      <AutoSend />
       <RecallSummary lesson={lesson} />
       {unitEnd && (
         <div className="card unit-summary">

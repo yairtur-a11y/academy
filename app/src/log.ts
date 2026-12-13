@@ -155,3 +155,28 @@ export async function sendLog(): Promise<{ ok: boolean; message: string }> {
     return { ok: false, message: 'אין חיבור לאינטרנט. נסה שוב כשיש חיבור.' }
   }
 }
+
+const SENT_KEY = 'academy:log-sent'
+
+/**
+ * Sends the log at the end of a lesson, if a key is saved and there are answers not sent yet
+ * (so reopening the end screen doesn't create another file). Never throws; resolves to
+ * 'sent', 'failed', or 'skipped'.
+ */
+let inFlight: Promise<'sent' | 'failed' | 'skipped'> | null = null
+export function autoSendLog(): Promise<'sent' | 'failed' | 'skipped'> {
+  // One send at a time: the end screen may mount twice (development) or be reopened quickly.
+  inFlight ??= doAutoSend().finally(() => (inFlight = null))
+  return inFlight
+}
+
+async function doAutoSend(): Promise<'sent' | 'failed' | 'skipped'> {
+  if (!sendKey()) return 'skipped'
+  const all = read()
+  const last = all.length ? all[all.length - 1].t : ''
+  if (!last || localStorage.getItem(SENT_KEY) === last) return 'skipped'
+  const r = await sendLog()
+  if (!r.ok) return 'failed'
+  localStorage.setItem(SENT_KEY, last)
+  return 'sent'
+}
