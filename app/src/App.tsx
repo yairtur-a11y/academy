@@ -123,7 +123,7 @@ export default function App() {
 
 /**
  * On a computer: one bar fixed at the top of every screen, with the same buttons in the same places
- * (home and lesson list on the right, note and settings on the left). The screens' own top buttons are
+ * (home, lesson list and settings on the right; the lesson note alone on the left). The screens' own top buttons are
  * hidden there by the CSS; on a phone this bar is hidden and the screens keep their buttons.
  */
 function DeskBar({ isAcademy, lessonId }: { isAcademy: boolean; lessonId: string | null }) {
@@ -133,10 +133,10 @@ function DeskBar({ isAcademy, lessonId }: { isAcademy: boolean; lessonId: string
       <div className="top-actions">
         <HomeButton onClick={isAcademy ? () => goApp('') : undefined} />
         {!isAcademy && <SyllabusButton />}
+        <SettingsButton />
       </div>
       <div className="top-actions">
         {lessonId && <NoteButton hasNote={!!p.notes[lessonId]?.trim()} onClick={() => dispatchEvent(new Event(OPEN_NOTE))} />}
-        <SettingsButton />
       </div>
     </nav>
   )

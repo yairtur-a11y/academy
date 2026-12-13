@@ -879,7 +879,7 @@ mark.hl { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 2p
     display: flex; align-items: center; justify-content: space-between;
     position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 20; block-size: var(--desk-h);
     padding-inline: 24px; box-sizing: border-box;
-    background: var(--bg); border-block-end: 1px solid var(--line);
+    background: var(--accent-soft); border-block-end: 1px solid var(--line);
   }
   .desk-bar .top-actions { display: flex; gap: 10px; }
   body { padding-block-start: var(--desk-h); }
@@ -887,4 +887,7 @@ mark.hl { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 2p
   header .icon-btn, header .icon-spacer, .lesson-top .top-actions { display: none; }
   .topbar { inset-block-start: var(--desk-h); }
   .stepper { inset-block-start: calc(var(--desk-h) + 60px); }
+  /* Previous and next sit together in the middle, as wide as the text column. */
+  .step-nav { justify-content: center; }
+  .step-nav .btn { flex: 0 1 calc(var(--measure) / 2 - 5px); }
 }
