@@ -890,4 +890,9 @@ mark.hl { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 2p
   /* Previous and next sit together in the middle, as wide as the text column. */
   .step-nav { justify-content: center; }
   .step-nav .btn { flex: 0 1 calc(var(--measure) / 2 - 5px); }
+  /* The lesson name under the bar, large enough to read at a glance. */
+  .lesson-top { padding-block: 14px 10px; }
+  .top-kicker { font-size: 0.95rem; }
+  .top-name { font-size: 1.45rem; }
+  .stepper { inset-block-start: calc(var(--desk-h) + 78px); }
 }
