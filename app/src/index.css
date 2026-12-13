@@ -901,9 +901,12 @@ mark.hl { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 2p
   .step-side:nth-child(3) { justify-self: end; }
   .step-side .btn { min-block-size: 38px; padding-inline: 18px; }
   .step-side-hint { display: block; grid-column: 1 / -1; margin-block-end: 6px; }
-  /* The lesson name under the bar, large enough to read at a glance. */
-  .lesson-top { padding-block: 14px 10px; }
-  .top-kicker { font-size: 0.95rem; }
-  .top-name { font-size: 1.45rem; }
-  .stepper { inset-block-start: calc(var(--desk-h) + 78px); }
+  /* The lesson name moves into the fixed bar, in its middle; the lesson's own title bar hides. */
+  .desk-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 16px; }
+  .desk-bar .top-actions:last-child { justify-self: end; }
+  .desk-title { display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.2; max-inline-size: 46vw; }
+  .desk-title .top-kicker { font-size: 0.9rem; }
+  .desk-title .top-name { font-size: 1.35rem; }
+  .lesson-top { display: none; }
+  .stepper { inset-block-start: var(--desk-h); }
 }

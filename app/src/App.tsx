@@ -7,6 +7,7 @@ import {
   courseMeta,
   findCourse,
   getLesson,
+  getUnit,
   lessons,
   lessonScreens,
   loadCourse,
@@ -112,7 +113,8 @@ export default function App() {
       )}
       <DeskBar
         isAcademy={isAcademy}
-        lessonId={!isAcademy && !isSettings && rest[0] === 'lesson' && rest[2] !== 'done' && getLesson(rest[1]) ? rest[1] : null}
+        lessonId={!isAcademy && !isSettings && rest[0] === 'lesson' && getLesson(rest[1]) ? rest[1] : null}
+        noteHere={rest[2] !== 'done'}
       />
       {view}
       <TermSheet />
@@ -126,8 +128,10 @@ export default function App() {
  * (home, lesson list and settings on the right; the lesson note alone on the left). The screens' own top buttons are
  * hidden there by the CSS; on a phone this bar is hidden and the screens keep their buttons.
  */
-function DeskBar({ isAcademy, lessonId }: { isAcademy: boolean; lessonId: string | null }) {
+function DeskBar({ isAcademy, lessonId, noteHere }: { isAcademy: boolean; lessonId: string | null; noteHere: boolean }) {
   const p = useProgress()
+  const lesson = lessonId ? getLesson(lessonId) : null
+  const unit = lesson ? getUnit(lesson.unitId) : null
   return (
     <nav className="desk-bar" aria-label="ניווט ראשי">
       <div className="top-actions">
@@ -135,8 +139,23 @@ function DeskBar({ isAcademy, lessonId }: { isAcademy: boolean; lessonId: string
         {!isAcademy && <SyllabusButton />}
         <SettingsButton />
       </div>
+      {/* In a lesson the bar also carries its name, so a computer shows one top bar instead of two. */}
+      {!lesson ? (
+        <span aria-hidden="true" />
+      ) : (
+        <div className="top-title desk-title" title={lesson.title}>
+          <span className="top-kicker">
+            שיעור {lesson.number}
+            {unit?.number ? ` · יחידה ${unit.number}` : ''}
+            {lesson.mode === 'check' ? ' · מבדק' : ''}
+          </span>
+          <span className="top-name">{lesson.title}</span>
+        </div>
+      )}
       <div className="top-actions">
-        {lessonId && <NoteButton hasNote={!!p.notes[lessonId]?.trim()} onClick={() => dispatchEvent(new Event(OPEN_NOTE))} />}
+        {lesson && noteHere && (
+          <NoteButton hasNote={!!p.notes[lesson.id]?.trim()} onClick={() => dispatchEvent(new Event(OPEN_NOTE))} />
+        )}
       </div>
     </nav>
   )
