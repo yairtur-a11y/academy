@@ -365,6 +365,7 @@ td.num { font-variant-numeric: tabular-nums; }
   border-block-start: 1px solid var(--line);
 }
 .step-nav .btn { flex: 1; max-inline-size: calc(var(--measure) / 2); }
+.step-side, .step-side-hint { display: none; }
 .nav-hint { flex-basis: 100%; margin: 0; text-align: center; font-size: 0.78rem; color: var(--ink-2); }
 
 /* done */
@@ -887,9 +888,19 @@ mark.hl { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 2p
   header .icon-btn, header .icon-spacer, .lesson-top .top-actions { display: none; }
   .topbar { inset-block-start: var(--desk-h); }
   .stepper { inset-block-start: calc(var(--desk-h) + 60px); }
-  /* Previous and next sit together in the middle, as wide as the text column. */
-  .step-nav { justify-content: center; }
-  .step-nav .btn { flex: 0 1 calc(var(--measure) / 2 - 5px); }
+  /* Previous and next move up into the tabs bar: previous on the right, the tabs in the middle,
+     next on the left, lined up with the text column. The bottom bar is not needed. */
+  .step-nav { display: none; }
+  .stepper {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 12px;
+    padding-inline: max(16px, calc((100% - var(--measure)) / 2)); overflow: visible;
+  }
+  .stepper ol { margin: 0; padding-inline: 0; }
+  .step-side { display: block; }
+  .step-side:first-child { justify-self: start; }
+  .step-side:nth-child(3) { justify-self: end; }
+  .step-side .btn { min-block-size: 38px; padding-inline: 18px; }
+  .step-side-hint { display: block; grid-column: 1 / -1; margin-block-end: 6px; }
   /* The lesson name under the bar, large enough to read at a glance. */
   .lesson-top { padding-block: 14px 10px; }
   .top-kicker { font-size: 0.95rem; }

@@ -86,6 +86,22 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
     go(`lesson/${lesson.id}/done`)
   }
 
+  // Previous and next: at the bottom on a phone; on a computer in the tabs bar, beside the tabs.
+  const prevButton = (
+    <button className="btn" disabled={step === 0} onClick={() => goTo((step as number) - 1)}>
+      <span aria-hidden="true">→</span> הקודם
+    </button>
+  )
+  const nextButton = isLast ? (
+    <button className="btn primary" onClick={finish}>
+      סיום השיעור <span aria-hidden="true">✓</span>
+    </button>
+  ) : (
+    <button className="btn primary" disabled={!!blockNext} onClick={goNext} aria-describedby={blockNext ? 'next-hint' : undefined}>
+      הבא <span aria-hidden="true">←</span>
+    </button>
+  )
+
   return (
     <div className="lesson-shell">
       <header className="topbar lesson-top">
@@ -110,6 +126,7 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
 
       {screen && (
         <nav className="stepper" aria-label="שלבי השיעור">
+          <div className="step-side">{prevButton}</div>
           <ol>
             {steps.map((s, i) => {
               const current = steps.indexOf(screenStep(screen))
@@ -129,6 +146,8 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
               )
             })}
           </ol>
+          <div className="step-side">{nextButton}</div>
+          {blockNext && <p className="nav-hint step-side-hint">{blockNext}</p>}
         </nav>
       )}
 
@@ -168,23 +187,8 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
 
       {screen && (
         <footer className="step-nav">
-          <button className="btn" disabled={step === 0} onClick={() => goTo((step as number) - 1)}>
-            <span aria-hidden="true">→</span> הקודם
-          </button>
-          {isLast ? (
-            <button className="btn primary" onClick={finish}>
-              סיום השיעור <span aria-hidden="true">✓</span>
-            </button>
-          ) : (
-            <button
-              className="btn primary"
-              disabled={!!blockNext}
-              onClick={goNext}
-              aria-describedby={blockNext ? 'next-hint' : undefined}
-            >
-              הבא <span aria-hidden="true">←</span>
-            </button>
-          )}
+          {prevButton}
+          {nextButton}
           {blockNext && (
             <p id="next-hint" className="nav-hint">
               {blockNext}
