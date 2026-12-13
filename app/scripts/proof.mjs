@@ -10,7 +10,18 @@
 const HEBREW = /[א-ת]/
 // Abbreviations whose period is part of the word, not the end of a sentence.
 const ABBR = /\b(?:Mr|Mrs|Ms|Dr|Inc|Ltd|Co|Corp|No|vs|v|Ch|Del|etc|e\.g|i\.e|U\.S|a\.m|p\.m)\.$/i
-const JOIN = /([A-Za-z0-9'’"”)\]]+)([.:;?!]+)(\s+)(?=[A-Za-z“"']|\([A-Za-z])/g
+// The word before the punctuation must end in a Latin letter (a closing bracket may follow).
+// A number before it ("2025. PCT", "ל-6. B") does not join: the bidi rules read it as Hebrew.
+const JOIN = /([A-Za-z][)\]]*)([.:;?!]+)(\s+)(?=[A-Za-z“"']|\([A-Za-z])/g
+// An English quotation in Hebrew quote marks (״…״) is one English run on purpose.
+// A ״ between two Hebrew letters is an abbreviation mark (סמנכ״ל), not a quote.
+const inEnglishQuote = (s, i) => {
+  const quotes = [...s.matchAll(/״/g)].map((m) => m.index).filter((q) => !(HEBREW.test(s[q - 1] ?? '') && HEBREW.test(s[q + 1] ?? '')))
+  for (let k = 0; k + 1 < quotes.length; k += 2) {
+    if (quotes[k] < i && i < quotes[k + 1]) return !HEBREW.test(s.slice(quotes[k] + 1, quotes[k + 1]))
+  }
+  return false
+}
 
 /** Returns the problem spots in one string, as short excerpts. */
 export function englishCollisions(text) {
@@ -20,6 +31,7 @@ export function englishCollisions(text) {
   for (const m of plain.matchAll(JOIN)) {
     const before = plain.slice(0, m.index + m[1].length + m[2].length)
     if (m[2] === '.' && ABBR.test(before)) continue
+    if (inEnglishQuote(plain, m.index)) continue
     const start = Math.max(0, m.index - 25)
     out.push(plain.slice(start, m.index + m[0].length + 20).replace(/\s+/g, ' '))
   }

@@ -992,6 +992,8 @@ for (const { id, lessons, glossary } of built) {
   for (const l of lessons) proofValue(l, l.id, report)
   proofValue(glossary, 'glossary', report)
 }
+// A failed check stops the build, so text like this never reaches the app.
 if (proof.length) {
-  console.warn(`\nProofreading (${proof.length}): two English words with only punctuation between them read as one run:\n- ` + proof.join('\n- '))
+  console.error(`\nProofreading (${proof.length}): two English words with only punctuation between them read as one run.\nSeparate them with a Hebrew word (docs/authoring-guide.md):\n- ` + proof.join('\n- '))
+  process.exit(1)
 }
