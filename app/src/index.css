@@ -238,6 +238,11 @@ h2 { font-size: 1.2rem; line-height: 1.4; }
   background: var(--accent-soft); border-radius: 12px; padding: 12px 14px;
   font-size: 0.92rem; margin-block: 12px 4px;
 }
+.objective p { margin: 0; }
+.objective ol { margin-block: 6px 0; padding-inline-start: 1.4em; }
+.objective li { margin-block-end: 4px; }
+.objective li:last-child { margin-block-end: 0; }
+.objective li::marker { color: var(--accent); font-weight: 700; }
 .step-title { margin-block: 20px 8px; }
 
 /* reading */

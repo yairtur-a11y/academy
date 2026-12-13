@@ -145,9 +145,20 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
                   <span>{unit?.number ? `יחידה ${unit.number}: ${unit.title}` : 'מבוא'}</span>
                   <LevelBadge level={lesson.level} />
                 </p>
-                <p className="objective">
-                  <strong>מטרת השיעור</strong> · <Inline text={lesson.objective} />
-                </p>
+                <div className="objective">
+                  <p>
+                    <strong>מטרת השיעור</strong> · <Inline text={lesson.objective} />
+                  </p>
+                  {lesson.objectiveList?.length ? (
+                    <ol>
+                      {lesson.objectiveList.map((it, i) => (
+                        <li key={i}>
+                          <Inline text={it} />
+                        </li>
+                      ))}
+                    </ol>
+                  ) : null}
+                </div>
               </header>
             )}
             <ScreenBody lesson={lesson} screen={screen} goTo={goTo} screens={screens} />

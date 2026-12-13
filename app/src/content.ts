@@ -71,6 +71,8 @@ export type Lesson = {
   /** 1 = בסיסי, 2 = בינוני, 3 = מאתגר */
   level: 1 | 2 | 3
   objective: string
+  /** Optional items that follow the objective sentence, one per line. */
+  objectiveList?: string[]
   mode: 'practice' | 'check'
   opening: Block[]
   recall: { prompt: Block[]; answer: Block[] } | null

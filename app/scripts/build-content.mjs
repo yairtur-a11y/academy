@@ -688,6 +688,8 @@ function parseLesson(title, blocks, unitNo, file) {
     /** 1 = בסיסי, 2 = בינוני, 3 = מאתגר */
     level: null,
     objective: '',
+    /** Items of a list written right after the objective line, each shown on its own line. */
+    objectiveList: [],
     mode: 'practice',
     opening: [],
     recall: null,
@@ -707,7 +709,7 @@ function parseLesson(title, blocks, unitNo, file) {
     reviewQuestions: [],
   }
 
-  for (const b of pre) {
+  for (const [bi, b] of pre.entries()) {
     if (b.t !== 'p') continue
     const t = stripBold(b.text)
     const dur = t.match(/^משך משוער\s*·\s*(\d+)/)
@@ -719,7 +721,11 @@ function parseLesson(title, blocks, unitNo, file) {
       else lesson.level = i + 1
     }
     const obj = t.match(/^מטרת השיעור\s*·\s*([\s\S]+)$/)
-    if (obj) lesson.objective = obj[1].trim()
+    if (obj) {
+      lesson.objective = obj[1].trim()
+      const next = pre[bi + 1]
+      if (next && (next.t === 'ol' || next.t === 'ul')) lesson.objectiveList = next.items
+    }
   }
 
   for (const s of sections) {
