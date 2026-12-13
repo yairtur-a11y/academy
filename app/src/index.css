@@ -847,6 +847,10 @@ span.fill-cell.reveal { inline-size: auto; min-inline-size: 6.5em; max-inline-si
 mark.hl { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 2px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) mark.hl { background: #6b5310; } }
 :root[data-theme='dark'] mark.hl { background: #6b5310; }
+/* In a wrong example (✗) the changed word is marked light red, still easy to read. */
+mark.hl.bad { background: #f6c8c2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) mark.hl.bad { background: #6e2b25; } }
+:root[data-theme='dark'] mark.hl.bad { background: #6e2b25; }
 
 /* Log send key: input and button on one row. */
 .send-key { margin-block-start: 0.75rem; }
@@ -866,7 +870,7 @@ mark.hl { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 2p
 /* Top bar buttons: icon only on a phone; on a computer larger, with their name. */
 .icon-text { display: none; }
 @media (min-width: 900px) and (hover: hover) {
-  .icon-btn { display: inline-flex; align-items: center; gap: 8px; min-block-size: 52px; padding-inline: 16px; font: inherit; font-weight: 600; }
+  .icon-btn { display: inline-flex; align-items: center; gap: 8px; min-block-size: 52px; padding-inline: 16px; font: inherit; font-weight: 600; white-space: nowrap; }
   .icon-btn svg { inline-size: 24px; block-size: 24px; }
   .icon-text { display: inline; }
 }
@@ -893,7 +897,7 @@ mark.hl { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 2p
   .step-nav { display: none; }
   .stepper {
     display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 12px;
-    padding-inline: max(16px, calc((100% - var(--measure)) / 2)); overflow: visible;
+    padding-inline: 24px; overflow: visible; /* previous at the right edge, next at the left, like the bar above */
   }
   .stepper ol { margin: 0; padding-inline: 0; }
   .step-side { display: block; }

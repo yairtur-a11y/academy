@@ -160,14 +160,17 @@ function checkMarks(text: string, key: string): ReactNode[] {
   )
 }
 
-/** ==word== is highlighted: the word that changes between two forms, like Are → was. */
-function withMarks(text: string, key: string): ReactNode[] {
+/**
+ * ==word== is highlighted: the word that changes between two forms, like Are → was.
+ * In a wrong example (its text has ✗) the highlight is red instead of yellow.
+ */
+function withMarks(text: string, key: string, bad = false): ReactNode[] {
   const parts = text.split(/==([^=]+)==/)
   if (parts.length === 1) return withTerms(text, key)
   return parts.flatMap((part, i): ReactNode[] =>
     i % 2 === 1
       ? [
-          <mark key={`${key}-m${i}`} className="hl">
+          <mark key={`${key}-m${i}`} className={bad ? 'hl bad' : 'hl'}>
             {withTerms(part, `${key}-m${i}`)}
           </mark>,
         ]
@@ -209,13 +212,14 @@ export function isolateEnglish(text: string): string {
 export function Inline({ text: raw }: { text: string }) {
   const text = isolateEnglish(raw)
   const parts = text.split(/\*\*/)
+  const bad = raw.includes('✗')
   return (
     <>
       {parts.map((part, i) =>
         i % 2 === 1 ? (
-          <strong key={i}>{withMarks(part, `b${i}`)}</strong>
+          <strong key={i}>{withMarks(part, `b${i}`, bad)}</strong>
         ) : (
-          <Fragment key={i}>{withMarks(part, `t${i}`)}</Fragment>
+          <Fragment key={i}>{withMarks(part, `t${i}`, bad)}</Fragment>
         ),
       )}
     </>
