@@ -43,8 +43,8 @@ export function IconButton({
   )
 }
 
-export const HomeButton = () => (
-  <IconButton label="בית" onClick={() => go('')}>
+export const HomeButton = ({ onClick }: { onClick?: () => void }) => (
+  <IconButton label="בית" onClick={onClick ?? (() => go(''))}>
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M3 11 12 4l9 7" />
       <path d="M5 10v10h5v-6h4v6h5V10" />
@@ -62,7 +62,7 @@ export const SettingsButton = () => (
 )
 
 export const SyllabusButton = () => (
-  <IconButton label="סילבוס" onClick={() => go('syllabus')}>
+  <IconButton label="רשימת שיעורים" onClick={() => go('syllabus')}>
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
       <path d="M9 6h11M9 12h11M9 18h11" />
       <circle cx="4.5" cy="6" r="1" fill="currentColor" />
@@ -71,6 +71,14 @@ export const SyllabusButton = () => (
     </svg>
   </IconButton>
 )
+
+/** The lesson note button. On a computer it lives in the fixed bar, which asks the lesson to open its note. */
+export const NoteButton = ({ hasNote, onClick }: { hasNote: boolean; onClick: () => void }) => (
+  <IconButton label={hasNote ? 'ההערה שלך לשיעור' : 'הוספת הערה לשיעור'} text="הערה" onClick={onClick} active={hasNote}>
+    ✎
+  </IconButton>
+)
+export const OPEN_NOTE = 'academy:open-note'
 
 // ---------- which glossary term is open (one sheet for the whole app) ----------
 

@@ -864,3 +864,22 @@ mark.hl { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 2p
   .icon-btn svg { inline-size: 24px; block-size: 24px; }
   .icon-text { display: inline; }
 }
+
+/* Computer: one fixed bar on every screen (see DeskBar in App.tsx). The screens' own top buttons hide,
+   and their sticky headers sit under the bar. On a phone the bar is hidden. */
+.desk-bar { display: none; }
+@media (min-width: 900px) and (hover: hover) {
+  :root { --desk-h: 72px; }
+  .desk-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 20; block-size: var(--desk-h);
+    padding-inline: 24px; box-sizing: border-box;
+    background: var(--bg); border-block-end: 1px solid var(--line);
+  }
+  .desk-bar .top-actions { display: flex; gap: 10px; }
+  body { padding-block-start: var(--desk-h); }
+  html { scroll-padding-block-start: calc(var(--desk-h) + 120px); scrollbar-gutter: stable; }
+  header .icon-btn, header .icon-spacer, .lesson-top .top-actions { display: none; }
+  .topbar { inset-block-start: var(--desk-h); }
+  .stepper { inset-block-start: calc(var(--desk-h) + 60px); }
+}

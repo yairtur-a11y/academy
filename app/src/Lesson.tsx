@@ -30,7 +30,7 @@ import {
 import { Blocks, Inline, OptionWhy, Principle, ltr, markTerms } from './Text'
 import { PracticeTable, QuizTable, logTableAnswer, tableCorrect } from './TruthTable'
 import { autoSendLog, logChoice } from './log'
-import { HomeButton, IconButton, LevelBadge, SettingsButton, SyllabusButton, go } from './ui'
+import { HomeButton, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go } from './ui'
 
 export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'done' }) {
   const p = useProgress()
@@ -39,6 +39,11 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
   const mainRef = useRef<HTMLElement>(null)
   const [noteOpen, setNoteOpen] = useState(false)
   const closeNote = useCallback(() => setNoteOpen(false), [])
+  useEffect(() => {
+    const open = () => setNoteOpen(true)
+    addEventListener(OPEN_NOTE, open)
+    return () => removeEventListener(OPEN_NOTE, open)
+  }, [])
   const hasNote = !!p.notes[lesson.id]?.trim()
   const unit = getUnit(lesson.unitId)
 
@@ -97,9 +102,7 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
           <span className="top-name">{lesson.title}</span>
         </div>
         <div className="top-actions">
-          <IconButton label={hasNote ? 'ההערה שלך לשיעור' : 'הוספת הערה לשיעור'} text="הערה" onClick={() => setNoteOpen(true)} active={hasNote}>
-            ✎
-          </IconButton>
+          <NoteButton hasNote={hasNote} onClick={() => setNoteOpen(true)} />
           <SettingsButton />
         </div>
       </header>
@@ -769,7 +772,7 @@ function Done({ lesson }: { lesson: Lesson }) {
           </button>
         )}
         <button className="btn block" onClick={() => go('syllabus')}>
-          לסילבוס
+          לרשימת השיעורים
         </button>
         {p.completed.includes(lesson.id) ? (
           <button className="link center" onClick={() => setCompleted(lesson.id, false)}>

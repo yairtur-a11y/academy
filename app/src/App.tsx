@@ -28,7 +28,7 @@ import {
 import { LessonView } from './Lesson'
 import { SettingsPage } from './Settings'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
-import { HomeButton, LevelBadge, SettingsButton, go, goApp, href } from './ui'
+import { HomeButton, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go, goApp, href } from './ui'
 
 // Hash routes: #/ (academy home) · #/settings, and inside a course (#/<course>/…):
 //   #/<course> · /syllabus · /glossary · /summaries · /notes · /review
@@ -110,10 +110,35 @@ export default function App() {
           </button>
         </div>
       )}
+      <DeskBar
+        isAcademy={isAcademy}
+        lessonId={!isAcademy && !isSettings && rest[0] === 'lesson' && rest[2] !== 'done' && getLesson(rest[1]) ? rest[1] : null}
+      />
       {view}
       <TermSheet />
       <UpdatePrompt />
     </>
+  )
+}
+
+/**
+ * On a computer: one bar fixed at the top of every screen, with the same buttons in the same places
+ * (home and lesson list on the right, note and settings on the left). The screens' own top buttons are
+ * hidden there by the CSS; on a phone this bar is hidden and the screens keep their buttons.
+ */
+function DeskBar({ isAcademy, lessonId }: { isAcademy: boolean; lessonId: string | null }) {
+  const p = useProgress()
+  return (
+    <nav className="desk-bar" aria-label="ניווט ראשי">
+      <div className="top-actions">
+        <HomeButton onClick={isAcademy ? () => goApp('') : undefined} />
+        {!isAcademy && <SyllabusButton />}
+      </div>
+      <div className="top-actions">
+        {lessonId && <NoteButton hasNote={!!p.notes[lessonId]?.trim()} onClick={() => dispatchEvent(new Event(OPEN_NOTE))} />}
+        <SettingsButton />
+      </div>
+    </nav>
   )
 }
 
@@ -197,7 +222,7 @@ function ContinueCard({ courseId, index, courseTitle }: { courseId: string; inde
     return (
       <section className="card continue" aria-labelledby="cont-h">
         <h2 id="cont-h">סיימת את כל השיעורים{courseTitle ? ` בקורס ״${courseTitle}״` : ''}</h2>
-        <p className="meta">אפשר לחזור לכל שיעור מהסילבוס.</p>
+        <p className="meta">אפשר לחזור לכל שיעור מרשימת השיעורים.</p>
       </section>
     )
   }
@@ -372,7 +397,7 @@ function Syllabus() {
     <main className="page syllabus">
       <header className="topbar">
         <HomeButton />
-        <h1>סילבוס</h1>
+        <h1>רשימת שיעורים</h1>
         <SettingsButton />
       </header>
 
