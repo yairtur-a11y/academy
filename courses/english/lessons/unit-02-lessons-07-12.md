@@ -16,14 +16,14 @@
 
 במבחן בחרת:
 
-> Yesterday she asked me where had I been the night before. ✗
+> Yesterday she asked me where ==had I== been the night before. ✗
 
 בעברית ״היא שאלה אותי איפה הייתי״ נשמע תקין לגמרי. באנגלית יש כאן טעות אחת. נסה לתקן אותה בעצמך, ורק אז פתח את התשובה.
 
 <details>
 <summary>הצג את הנוסח הנכון</summary>
 
-> Yesterday she asked me where I had been the night before. ✓
+> Yesterday she asked me where ==I had== been the night before. ✓
 
 השאלה כבר לא עומדת לבד. היא חלק ממשפט, ולכן המילים חוזרות לסדר של משפט רגיל: קודם I, ואחריו had been.
 
@@ -35,16 +35,16 @@
 
 משיעור 3. הלקוח אמר:
 
-> I sent the payment. ✓
+> I ==sent== the payment. ✓
 
 איך מדווחים על זה במכתב?
 
 <details>
 <summary>פתח תשובה</summary>
 
-> The client said that he had sent the payment. ✓
+> The client said that he ==had sent== the payment. ✓
 
-כשמספרים בעבר מה מישהו אמר, הפועל זז בדרך כלל צעד אחד אחורה: sent הופך ל-had sent. גם sent לבד מקובל. היום נראה שאותו דבר קורה כשמספרים מה מישהו שאל.
+כשמספרים בעבר מה מישהו אמר, הפועל עובר בדרך כלל לזמן אחד מוקדם יותר: sent הופך ל-had sent. גם sent לבד מקובל. היום נראה שאותו דבר קורה כשמספרים מה מישהו שאל.
 
 </details>
 
@@ -56,19 +56,19 @@
 
 שאלה שעומדת לבד, ומסתיימת בסימן שאלה. כך שואלים בפגישה, או בשורה נפרדת במייל:
 
-> Where is the file? ✓
+> Where ==is== the file? ✓
 
 #### 2. שאלה עקיפה
 
 אותה שאלה, אבל בתוך משפט אחר. לפניה בא פתיח, כמו Could you tell me או Do you know. כך בנויות רוב הבקשות המנומסות במייל:
 
-> Could you tell me where the file is? ✓
+> Could you tell me where the file ==is==? ✓
 
 #### 3. שאלה מדווחת
 
 כשמספרים שמישהו שאל שאלה. לפניה בא פתיח כמו She asked:
 
-> She asked me where the file was. ✓
+> She asked me where the file ==was==. ✓
 
 #### מה משותף לשאלה עקיפה ולשאלה מדווחת
 
@@ -94,9 +94,9 @@
 
 ואם במשפט אין מילה קטנה כזאת? אז השאלה מוסיפה do, does או did, והפועל עצמו חוזר לצורה שבמילון:
 
-> The bank approved the loan. ✓
+> The bank ==approved== the loan. ✓
 
-> When did the bank approve the loan? ✓
+> When ==did== the bank ==approve== the loan? ✓
 
 כלומר, שאלה ישירה שונה ממשפט רגיל בשני דברים: המילה הקטנה קופצת קדימה, ולפעמים מתווסף do, does או did.
 
@@ -106,16 +106,16 @@
 
 | שאלה ישירה | בתוך משפט |
 | --- | --- |
-| Where is the file? ✓ | Do you know where the file is? ✓ |
-| When did the bank approve the loan? ✓ | Could you tell me when the bank approved the loan? ✓ |
+| Where ==is== the file? ✓ | Do you know where the file ==is==? ✓ |
+| When ==did== the bank ==approve== the loan? ✓ | Could you tell me when the bank ==approved== the loan? ✓ |
 
 בשורה השנייה did נעלם, ו-approve הפך ל-approved. העבר עבר אל הפועל עצמו, כמו במשפט רגיל.
 
 כאן העברית מכשילה. בעברית שאלה נראית אותו דבר, לבד או בתוך משפט: ״איפה הקובץ?״ ו״אתה יודע איפה הקובץ?״. אותן מילים, באותו סדר. לכן קל להעתיק את סדר השאלה הישירה גם לתוך המשפט:
 
-> Do you know where is the file? ✗
+> Do you know where ==is== the file? ✗
 
-> Do you know where the file is? ✓
+> Do you know where the file ==is==? ✓
 
 הכלל זהה בשאלה עקיפה ובשאלה מדווחת. מה שקובע את הסדר הוא שהשאלה נמצאת בתוך משפט, ולא סוג הפתיחה.
 
@@ -129,11 +129,11 @@
 
 אם הוא נשמע כמו שאלה, צריך לתקן:
 
-> when did the bank approve the loan ✗
+> when ==did== the bank ==approve== the loan ✗
 
 התיקון: did נעלם, והפועל חוזר לעבר:
 
-> when the bank approved the loan ✓
+> when the bank ==approved== the loan ✓
 
 שים לב: will, can ו-have לא נעלמים בתוך משפט. הם רק זזים אל אחרי מי שמדובר בו. רק do, does ו-did נעלמים:
 
@@ -149,9 +149,9 @@
 
 לעומת זאת, כאן who הוא מי שפגשו, ו-you עשה את הפעולה. לכן בשאלה ישירה יש did, ובתוך משפט הוא נעלם:
 
-> Who did you meet? ✓
+> Who ==did== you ==meet==? ✓
 
-> She asked who I had met. ✓
+> She asked who I ==had met==. ✓
 
 ועוד דבר: הבדיקה אומרת רק מה סדר המילים. היא לא אומרת באיזה זמן לכתוב את הפועל. על זה בקטע ״כשמספרים מה מישהו שאל״.
 
@@ -161,8 +161,8 @@
 
 | שאלה ישירה | בתוך משפט |
 | --- | --- |
-| Have you signed it? ✓ | He asked whether I had signed it. ✓ |
-| Is the fee negotiable? ✓ | Could you confirm if the fee is negotiable? ✓ |
+| ==Have== you ==signed== it? ✓ | He asked whether I ==had signed== it. ✓ |
+| ==Is== the fee negotiable? ✓ | Could you confirm if the fee ==is== negotiable? ✓ |
 
 ברוב המקרים שתיהן נכונות. whether רשמית מעט יותר.
 
@@ -203,29 +203,45 @@
 
 > I would like to know whether the guarantee has been signed. ✓
 
-### כשמספרים מה מישהו שאל: הפועל זז אחורה
+### כשמספרים מה מישהו שאל: הפועל עובר לזמן מוקדם יותר
 
-כשהפתיחה בעבר, כמו asked, הפועל בשאלה זז בדרך כלל צעד אחד אחורה בזמן. זה אותו מנגנון כמו אחרי said בשיעור 3: מספרים בעבר על דברים שנאמרו, ולכן גם הם זזים אחורה.
+כשמספרים בעבר מה מישהו שאל, למשל אחרי הפתיחה asked, הפועל עובר בדרך כלל לזמן אחד מוקדם יותר. השאלה נשאלה בעבר, ולכן מה שהיה ״עכשיו״ בשביל מי ששאל הוא כבר ״אז״ בשבילנו. זה אותו דבר כמו אחרי said בשיעור 3.
+
+| בשאלה | כשמספרים עליה |
+| --- | --- |
+| am, is, are | was, were |
+| did pay | had paid |
+| have, has | had |
+| will | would |
+| can | could |
+
+would היא צורת העבר של will, ו-could היא צורת העבר של can.
+
+וכך זה נראה במשפטים שלמים:
 
 | השאלה עצמה | כשמספרים עליה |
 | --- | --- |
-| Are you ready? ✓ | He asked if I was ready. ✓ |
-| Did the tenant pay the rent? ✓ | He asked whether the tenant had paid the rent. ✓ |
-| When will the deal close? ✓ | He asked when the deal would close. ✓ |
-| Can you help? ✓ | He asked if I could help. ✓ |
+| ==Are== you ready? ✓ | He asked if I ==was== ready. ✓ |
+| ==Did== the tenant ==pay== the rent? ✓ | He asked whether the tenant ==had paid== the rent. ✓ |
+| When ==will== the deal close? ✓ | He asked when the deal ==would== close. ✓ |
+| ==Can== you help? ✓ | He asked if I ==could== help. ✓ |
 
-כשהפתיחה בהווה, כמו Do you know או I wonder, לא מזיזים כלום:
+כשהפתיחה בהווה, כמו Do you know או I wonder, הפועל נשאר בזמן שלו:
 
-> I wonder why they left. ✓
+> Why ==did== they ==leave==? ✓
+
+> I wonder why they ==left==. ✓
+
+did נעלם, כי השאלה נמצאת בתוך משפט, אבל הזמן לא השתנה: עבר נשאר עבר.
 
 <details>
-<summary>להעמקה: מתי מותר לא להזיז</summary>
+<summary>להעמקה: מתי מותר להשאיר את הפועל בזמן שלו</summary>
 
-ההזזה היא הבחירה הבטוחה, אבל היא לא חובה. כשהמידע עדיין נכון ברגע שמספרים עליו, מותר להשאיר את הפועל כמו שהוא:
+המעבר לזמן מוקדם יותר הוא הבחירה הבטוחה, אבל הוא לא חובה. כשהמידע עדיין נכון ברגע שמספרים עליו, מותר להשאיר את הפועל בזמן שלו:
 
 > The client asked where our office is. ✓
 
-בכתב טענות, שמתאר אירועים שהסתיימו, מזיזים.
+בכתב טענות, שמתאר אירועים שהסתיימו, מעבירים את הפועל לזמן מוקדם יותר.
 
 </details>
 
@@ -233,31 +249,31 @@
 
 מייל לעורך הדין של הצד השני:
 
-> Could you let us know when will your client sign the amended agreement? Our client also asked us if had the bank approved the guarantee? ✗
+> Could you let us know when ==will== your client sign the amended agreement? Our client also asked us if ==had== the bank approved the guarantee==?== ✗
 
 יש כאן שלוש טעויות. מכסים כל פתיחה, ובודקים מה נשאר.
 
 **הראשונה.** מכסים את הפתיחה הראשונה. נשאר:
 
-> when will your client sign ✗
+> when ==will== your client sign ✗
 
 זה נשמע כמו שאלה. מחזירים לסדר רגיל. will נשאר, כי מדובר בעתיד:
 
-> when your client will sign ✓
+> when your client ==will== sign ✓
 
 **השנייה.** מכסים את הפתיחה השנייה. נשאר:
 
-> if had the bank approved ✗
+> if ==had== the bank approved ✗
 
 שוב סדר של שאלה. מתקנים:
 
-> if the bank had approved ✓
+> if the bank ==had== approved ✓
 
 **השלישית.** הפתיחה Could you היא שאלה, ולכן המשפט הראשון מסתיים בסימן שאלה. הפתיחה השנייה היא משפט רגיל, ולכן המשפט השני מסתיים בנקודה.
 
 הנוסח המתוקן:
 
-> Could you let us know when your client will sign the amended agreement? Our client also asked us if the bank had approved the guarantee. ✓
+> Could you let us know when your client ==will== sign the amended agreement? Our client also asked us if the bank ==had== approved the guarantee==.== ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
@@ -276,7 +292,7 @@
 
 תשובה: ג׳
 
-הסבר: כשמכסים את הפתיחה, נשאר חלק שנשמע כמו שאלה. צריך סדר רגיל: קודם the bank, ואחריו had rejected. בתיקון א׳ did נשאר. בתיקון ב׳ הפועל זז אחורה, אבל הסדר עדיין של שאלה. השורה הראשונה תקינה: הפתיחה היא שאלה, ולכן סימן שאלה. גם השנייה תקינה: הפתיחה היא משפט רגיל, ולכן נקודה, ו-will בא אחרי the hearing.
+הסבר: כשמכסים את הפתיחה, נשאר חלק שנשמע כמו שאלה. צריך סדר רגיל: קודם the bank, ואחריו had rejected. בתיקון א׳ did נשאר. בתיקון ב׳ הפועל כבר עבר לזמן מוקדם יותר, אבל הסדר עדיין של שאלה. השורה הראשונה תקינה: הפתיחה היא שאלה, ולכן סימן שאלה. גם השנייה תקינה: הפתיחה היא משפט רגיל, ולכן נקודה, ו-will בא אחרי the hearing.
 ```
 
 ### תרגול
@@ -369,7 +385,7 @@ Is the deposit refundable?
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 ובשורה 3 הפתיחה בעבר, כי מספרים על שאלה שנשאלה קודם. לכן הפועל זז צעד אחורה: will הופך ל-would, ו-approved הופך ל-had approved.
+בשורה 1 ובשורה 3 הפתיחה בעבר, כי מספרים על שאלה שנשאלה קודם. לכן הפועל עובר לזמן אחד מוקדם יותר: will הופך ל-would, ו-approved הופך ל-had approved.
 
 בשורה 2 ובשורה 4 הפתיחה בהווה, is asking ו-Do you know, ולכן הפועל נשאר כמו בשאלה עצמה: will sign ו-approved.
 
@@ -447,7 +463,7 @@ Is the deposit refundable?
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 ובשורה 2 הפתיחה בהווה, Could you tell me ו-I'm not sure, ולכן לא מזיזים את הפועל. רק מחזירים את השאלה לסדר רגיל: does ו-did נעלמים, וה-s או העבר עוברים אל הפועל עצמו, starts ו-received.
+בשורה 1 ובשורה 2 הפתיחה בהווה, Could you tell me ו-I'm not sure, ולכן הפועל נשאר בזמן שלו. רק מחזירים את השאלה לסדר רגיל: does ו-did נעלמים, וה-s או העבר עוברים אל הפועל עצמו, starts ו-received.
 
 בשורה 3 הפתיחה בעבר, והעבודה הייתה עוד לפני שהוא שאל, ולכן כותבים had worked, כמו ה-past perfect משיעור 3. האפשרות had I worked שגויה, כי זה סדר של שאלה.
 
@@ -596,11 +612,11 @@ Did you read the contract?
 
 **תשובה נכונה - א׳**
 
-- **א׳.** נכון. מספרים בעבר על שאלה שהשופטת שאלה ב-2024, והקריאה של החוזה קרתה עוד לפני השאלה. לכן did נעלם, והפועל זז אחורה ל-had read.
-- **ב׳.** has read מחבר את הקריאה להווה, אבל כאן מספרים על שאלה שנשאלה ב-2024, ולכן הפועל צריך לזוז אחורה ל-had read.
+- **א׳.** נכון. מספרים בעבר על שאלה שהשופטת שאלה ב-2024, והקריאה של החוזה קרתה עוד לפני השאלה. לכן did נעלם, והפועל עובר לזמן מוקדם יותר, had read.
+- **ב׳.** has read מחבר את הקריאה להווה, אבל כאן מספרים על שאלה שנשאלה ב-2024, ולכן הפועל צריך לעבור לזמן מוקדם יותר, had read.
 - **ג׳.** did נשאר כאן אחרי whether, וזה סדר של שאלה. בתוך משפט did נעלם.
 
-העיקרון: כשמספרים בעבר מה מישהו שאל, did נעלם, והפועל זז בדרך כלל צעד אחורה, כמו read שהופך ל-had read.
+העיקרון: כשמספרים בעבר מה מישהו שאל, did נעלם, והפועל עובר בדרך כלל לזמן אחד מוקדם יותר, כמו read שהופך ל-had read.
 
 </details>
 
@@ -638,7 +654,7 @@ Did you read the contract?
 - הבדיקה: כסה את הפתיחה. מה שנשאר צריך להישמע כמו משפט רגיל.
 - בשאלת כן או לא מוסיפים if או whether, שפירושן ״האם״.
 - סימן הפיסוק נקבע לפי הפתיחה: פתיחה שהיא שאלה מקבלת סימן שאלה, ופתיחה שהיא משפט רגיל מקבלת נקודה.
-- כשמספרים בעבר מה מישהו שאל, הפועל זז בדרך כלל צעד אחורה. אחרי פתיחה בהווה לא מזיזים.
+- כשמספרים בעבר מה מישהו שאל, הפועל עובר בדרך כלל לזמן אחד מוקדם יותר, למשל will הופך ל-would. אחרי פתיחה בהווה הפועל נשאר בזמן שלו.
 
 ## שיעור 8 - משפטי תנאי
 
@@ -654,14 +670,14 @@ Did you read the contract?
 
 במבחן בחרת:
 
-> If it will rain tomorrow, we'll cancel the trip. ✗
+> If it ==will rain== tomorrow, we'll cancel the trip. ✗
 
 המשפט הוא תרגום מדויק של ״אם ירד גשם מחר, נבטל את הטיול״. באנגלית יש כאן טעות אחת. נסה לתקן אותה בעצמך, ורק אז פתח את התשובה.
 
 <details>
 <summary>הצג את הנוסח הנכון</summary>
 
-> If it rains tomorrow, we'll cancel the trip. ✓
+> If it ==rains== tomorrow, we'll cancel the trip. ✓
 
 אחרי if מדברים על העתיד בהווה: rains, ולא will rain. will בא רק בחלק השני, של התוצאה.
 
@@ -675,12 +691,12 @@ Did you read the contract?
 
 תקן:
 
-> Could you tell me when will the documents be ready? ✗
+> Could you tell me when ==will== the documents be ready? ✗
 
 <details>
 <summary>פתח תשובה</summary>
 
-> Could you tell me when the documents will be ready? ✓
+> Could you tell me when the documents ==will== be ready? ✓
 
 השאלה בתוך משפט, ולכן סדר רגיל. will נשאר, כי מדובר בעתיד. היום נראה מקום שבו will דווקא לא בא.
 
@@ -704,11 +720,11 @@ Did you read the contract?
 
 בעברית שני החלקים בעתיד: ״אם בית המשפט יאשר את ההסדר, נסגור את התיק״. באנגלית רק התוצאה בעתיד, והחלק של if בהווה. לכן לא כותבים:
 
-> If the court will approve the settlement, we will close the file. ✗
+> If the court ==will approve== the settlement, we will close the file. ✗
 
 אלא:
 
-> If the court approves the settlement, we will close the file. ✓
+> If the court ==approves== the settlement, we will close the file. ✓
 
 אפשר לחשוב על זה כך: החלק של if מניח מצב, כמו ״בהנחה שבית המשפט מאשר״. גם בעברית של חוזים כותבים כך: ״במקרה שהקונה אינו משלם״.
 
@@ -744,11 +760,11 @@ Did you read the contract?
 
 בנוסחים ישנים של חוזים מופיע לפעמים shall אחרי if:
 
-> If the Buyer shall fail to pay the price, the Seller may terminate this Agreement. ✓
+> If the Buyer ==shall fail== to pay the price, the Seller may terminate this Agreement. ✓
 
 זה סגנון ניסוח ישן, ולא שגיאה. במסמך קיים אין צורך לתקן אותו. כשאתה מנסח מסמך חדש, כתוב בהווה:
 
-> If the Buyer fails to pay the price, the Seller may terminate this Agreement. ✓
+> If the Buyer ==fails== to pay the price, the Seller may terminate this Agreement. ✓
 
 </details>
 
@@ -756,7 +772,7 @@ Did you read the contract?
 
 יש גם if שאינו תנאי. פירושו ״האם״, כמו בשאלת כן או לא בשיעור 7. הוא בא אחרי בקשה או שאלה, למשל אחרי let me know או don't know. זו שאלה בתוך משפט, ולכן will נשאר, כמו בכל שאלה על העתיד:
 
-> Please let me know if the client will attend the meeting. ✓
+> Please let me know ==if== the client will attend the meeting. ✓
 
 > We don't know yet if the court will accept the appeal. ✓
 
@@ -764,13 +780,13 @@ Did you read the contract?
 
 אם המשפט עדיין תקין, if פירושו ״האם״, ו-will נשאר:
 
-> Please let me know whether the client will attend. ✓
+> Please let me know ==whether== the client will attend. ✓
 
 אם המשפט נשבר, זה תנאי, ואחריו בא הווה:
 
-> Whether it rains tomorrow, we'll cancel the trip. ✗
+> ==Whether== it rains tomorrow, we'll cancel the trip. ✗
 
-> If it rains tomorrow, we'll cancel the trip. ✓
+> ==If== it rains tomorrow, we'll cancel the trip. ✓
 
 **מה הבדיקה לא תופסת.** יש כמה מקרים נדירים שבהם will בא גם אחרי if של תנאי, כשל-will יש משמעות משלו: ״מסכים״ או ״מסרב״. הבדיקה עם whether לא מזהה אותם. אין צורך לכתוב אותם, רק לא לתקן אותם כשרואים.
 
@@ -813,15 +829,15 @@ won't אחרי if פירושו לרוב ״מסרב״:
 
 > If you had called me, I would have come. ✓
 
-אחרי if בא had, ואחריו הצורה השלישית של הפועל: had read, had called. כאן had הוא המילה הקטנה שלפני הפועל, והפועל עצמו הוא read. בתוצאה בא would have.
+אחרי if בא had, ואחריו הצורה השלישית של הפועל, כלומר הצורה שבאה אחרי have, כמו ב-I have read: had read, had called. כאן had הוא המילה הקטנה שלפני הפועל, והפועל עצמו הוא read. בתוצאה בא would have.
 
 #### מה קובע את הצורה: באיזה חלק
 
 would בא רק בתוצאה, ולא בחלק של if. בדיבור שומעים לפעמים would גם בחלק של if, אבל בכתיבה זו טעות:
 
-> If we would have known about the lien, we would have objected. ✗
+> If we ==would have known== about the lien, we would have objected. ✗
 
-> If we had known about the lien, we would have objected. ✓
+> If we ==had known== about the lien, we would have objected. ✓
 
 ביטוי קבוע ששווה לזכור:
 
@@ -846,11 +862,11 @@ would בא רק בתוצאה, ולא בחלק של if. בדיבור שומעים
 
 unless פירושו ״אם לא״. השלילה כבר בתוכו, ולכן כשרוצים לומר ״אם המוכר לא יחתום״, לא מוסיפים אחריו not:
 
-> Unless the seller doesn't sign by Monday, the deal will fall through. ✗
+> Unless the seller ==doesn't sign== by Monday, the deal will fall through. ✗
 
 המשפט הזה תקין דקדוקית, אבל יש בו שתי שלילות, והוא אומר את ההפך מהכוונה: שהעסקה תיפול אם המוכר כן יחתום. לכן הוא מסומן ✗. הוא לא אומר את מה שרצית. הנוסח הנכון:
 
-> Unless the seller signs by Monday, the deal will fall through. ✓
+> Unless the seller ==signs== by Monday, the deal will fall through. ✓
 
 וכמו אחרי if, גם אחרי unless לא בא will.
 
@@ -859,11 +875,11 @@ unless פירושו ״אם לא״. השלילה כבר בתוכו, ולכן כש
 
 בכתיבה רשמית אפשר להשמיט את if ולפתוח ב-Should. זה משפט סיום קלאסי למייל רשמי:
 
-> Should you need any further information, please contact me. ✓
+> ==Should== you need any further information, please contact me. ✓
 
 פירושו:
 
-> If you need any further information, please contact me. ✓
+> ==If== you need any further information, please contact me. ✓
 
 באותה דרך אפשר לפתוח ב-Had או ב-Were:
 
@@ -879,29 +895,29 @@ unless פירושו ״אם לא״. השלילה כבר בתוכו, ולכן כש
 
 מייל ללקוח:
 
-> If the bank will approve the loan by Friday, we will sign on Monday. Unless the seller won't object, the closing will take place next week. If we would have seen the report earlier, we would have advised you differently. ✗
+> If the bank ==will approve== the loan by Friday, we will sign on Monday. Unless the seller ==won't object==, the closing will take place next week. If we ==would have seen== the report earlier, we would have advised you differently. ✗
 
 יש כאן שלוש טעויות.
 
 **הראשונה.** האם זה תנאי, או ״האם״? שמים whether:
 
-> Whether the bank will approve the loan by Friday, we will sign on Monday. ✗
+> ==Whether== the bank will approve the loan by Friday, we will sign on Monday. ✗
 
 המשפט נשבר, ולכן זה תנאי. אחרי if בא הווה:
 
-> If the bank approves the loan by Friday ✓
+> If the bank ==approves== the loan by Friday ✓
 
 **השנייה.** unless כבר כולל ״לא״, ואחריו לא בא will. התכוונו ל״אם המוכר לא יתנגד״:
 
-> Unless the seller objects ✓
+> Unless the seller ==objects== ✓
 
 **השלישית.** לא ראינו את הדוח בזמן. זה משהו שלא קרה בעבר, ולכן אחרי if בא had, ו-would רק בתוצאה:
 
-> If we had seen the report earlier ✓
+> If we ==had seen== the report earlier ✓
 
 הנוסח המתוקן:
 
-> If the bank approves the loan by Friday, we will sign on Monday. Unless the seller objects, the closing will take place next week. If we had seen the report earlier, we would have advised you differently. ✓
+> If the bank ==approves== the loan by Friday, we will sign on Monday. Unless the seller ==objects==, the closing will take place next week. If we ==had seen== the report earlier, we would have advised you differently. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
@@ -1271,18 +1287,18 @@ Unless the court ___ otherwise, the hearing will take place on Monday.
 
 במבחן בחרת:
 
-> It's high time we go home. ✗
+> It's high time we ==go== home. ✗
 
-> I'd rather you don't tell anyone about this yet. ✗
+> I'd rather you ==don't tell== anyone about this yet. ✗
 
 בעברית ״הגיע הזמן שנלך״ ו״אני מעדיף שלא תספר״ הם בעתיד. באנגלית בשני המשפטים צריך צורה אחרת. נסה לתקן את שניהם, ורק אז פתח את התשובה.
 
 <details>
 <summary>הצג את הנוסח הנכון</summary>
 
-> It's high time we went home. ✓
+> It's high time we ==went== home. ✓
 
-> I'd rather you didn't tell anyone about this yet. ✓
+> I'd rather you ==didn't tell== anyone about this yet. ✓
 
 שני המשפטים מדברים על עכשיו, ובכל זאת הפועל בעבר: went, didn't tell.
 
@@ -1294,12 +1310,12 @@ Unless the court ___ otherwise, the hearing will take place on Monday.
 
 תקן:
 
-> If we would have known about the lien, we would have warned you. ✗
+> If we ==would have known== about the lien, we would have warned you. ✗
 
 <details>
 <summary>פתח תשובה</summary>
 
-> If we had known about the lien, we would have warned you. ✓
+> If we ==had known== about the lien, we would have warned you. ✓
 
 would בא רק בתוצאה. על משהו שלא קרה בעבר, אחרי if בא had ופועל.
 
@@ -1307,12 +1323,12 @@ would בא רק בתוצאה. על משהו שלא קרה בעבר, אחרי if 
 
 ועוד אחת, משיעור 3. תקן:
 
-> When we checked the register, the seller has already transferred the shares. ✗
+> When we checked the register, the seller ==has== already transferred the shares. ✗
 
 <details>
 <summary>פתח תשובה</summary>
 
-> When we checked the register, the seller had already transferred the shares. ✓
+> When we checked the register, the seller ==had== already transferred the shares. ✓
 
 ההעברה הייתה גמורה לפני הבדיקה, ולכן had transferred. גם already transferred, בלי had, נשמע לפעמים, בעיקר בדיבור. במסמך כתוב had ברור יותר.
 
@@ -1364,13 +1380,13 @@ wish אומר ״הלוואי״. הוא מדבר על משהו שאינו המצ�
 
 #### 3. משהו שעוד אפשרי: hope
 
-כשהדבר עוד יכול לקרות, לא כותבים wish, אלא hope, עם פועל רגיל:
+כשהדבר עוד יכול לקרות, לא כותבים wish, אלא hope, עם פועל רגיל, כלומר בזמן שמתאים למשמעות, כמו בכל משפט, ובלי להעביר אותו לעבר:
 
-> I hope the bank agrees. ✓
+> I ==hope== the bank ==agrees==. ✓
 
 כלומר, אולי הוא יסכים. השווה:
 
-> I wish the bank agreed. ✓
+> I ==wish== the bank ==agreed==. ✓
 
 כלומר, הוא לא מסכים, והלוואי שהיה מסכים.
 
@@ -1415,8 +1431,8 @@ it's time פירושו ״הגיע הזמן״. would rather, ובקיצור I'd r
 
 | מי שעושה את הפעולה בא אחרי הביטוי: עבר | אף אחד לא בא אחרי הביטוי: פועל רגיל |
 | --- | --- |
-| It's time we told the client. ✓ | It's time to tell the client. ✓ |
-| I'd rather you reviewed the draft. ✓ | I'd rather review the draft myself. ✓ |
+| It's time ==we told== the client. ✓ | It's time ==to tell== the client. ✓ |
+| I'd rather ==you reviewed== the draft. ✓ | I'd rather ==review== the draft myself. ✓ |
 
 הבדיקה: האם מיד אחרי הביטוי בא מי שעושה את הפעולה? למשל:
 
@@ -1478,27 +1494,27 @@ it's time פירושו ״הגיע הזמן״. would rather, ובקיצור I'd r
 
 מייל לעמית במשרד:
 
-> It's time we send the final draft to the client. I'd rather the client doesn't see our internal comments, so please delete them. I wish we have more staff on this file, but the deadline is tomorrow. ✗
+> It's time we ==send== the final draft to the client. I'd rather the client ==doesn't see== our internal comments, so please delete them. I wish we ==have== more staff on this file, but the deadline is tomorrow. ✗
 
 יש כאן שלוש טעויות. בכל אחת שואלים: האם זה המצב בפועל?
 
 **הראשונה.** אחרי it's time יש אדם, we. הטיוטה עוד לא נשלחה, ולכן עבר:
 
-> It's time we sent ✓
+> It's time we ==sent== ✓
 
 **השנייה.** אחרי would rather יש אדם אחר, the client. ולכן עבר:
 
-> I'd rather the client didn't see ✓
+> I'd rather the client ==didn't see== ✓
 
 **השלישית.** אין לנו מספיק אנשים בתיק. זו משאלה על עכשיו, ולכן עבר:
 
-> I wish we had more staff ✓
+> I wish we ==had== more staff ✓
 
 הבקשה למחוק את ההערות תקינה, ואין בה מה לתקן.
 
 הנוסח המתוקן:
 
-> It's time we sent the final draft to the client. I'd rather the client didn't see our internal comments, so please delete them. I wish we had more staff on this file, but the deadline is tomorrow. ✓
+> It's time we ==sent== the final draft to the client. I'd rather the client ==didn't see== our internal comments, so please delete them. I wish we ==had== more staff on this file, but the deadline is tomorrow. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
@@ -1887,14 +1903,14 @@ The client would rather we ___ the settlement offer to the press.
 
 במבחן בחרת:
 
-> The proposal, that was rejected, had taken months to prepare. ✗
+> The proposal, ==that== was rejected, had taken months to prepare. ✗
 
 יש כאן טעות אחת. נסה לתקן אותה בעצמך, ורק אז פתח את התשובה.
 
 <details>
 <summary>הצג את הנוסח הנכון</summary>
 
-> The proposal, which was rejected, had taken months to prepare. ✓
+> The proposal, ==which== was rejected, had taken months to prepare. ✓
 
 אחרי פסיק לא בא that. הפסיקים אומרים שזה רק מידע נוסף, ובמקרה כזה כותבים which לדברים או who לאנשים.
 
@@ -1917,12 +1933,12 @@ The client would rather we ___ the settlement offer to the press.
 
 ועוד אחת, משיעור 7. תקן:
 
-> Could you tell me where is the original agreement? ✗
+> Could you tell me where ==is== the original agreement? ✗
 
 <details>
 <summary>פתח תשובה</summary>
 
-> Could you tell me where the original agreement is? ✓
+> Could you tell me where the original agreement ==is==? ✓
 
 שאלה בתוך משפט בנויה כמו משפט רגיל: קודם מה שמדובר בו, ואחריו is.
 
@@ -1934,11 +1950,11 @@ The client would rather we ___ the settlement offer to the press.
 
 באנגלית יש לזה שלוש מילים, והבחירה הראשונה נקבעת לפי מה שמתארים. who לאנשים, which לדברים, ו-that לשניהם:
 
-> the lawyer who drafted the agreement ✓
+> the lawyer ==who== drafted the agreement ✓
 
-> the clause which caused the dispute ✓
+> the clause ==which== caused the dispute ✓
 
-> the clause that caused the dispute ✓
+> the clause ==that== caused the dispute ✓
 
 אבל יש עוד שאלה, שקובעת גם את הפסיק וגם אם מותר that: האם התיאור בוחר, או רק מוסיף?
 
@@ -1995,8 +2011,8 @@ The client would rather we ___ the settlement offer to the press.
 
 | ניסוח | המשמעות |
 | --- | --- |
-| The Seller shall repair all defects that are notified within 30 days. ✓ | רק הליקויים שהודיעו עליהם בתוך 30 יום. |
-| The Seller shall repair all defects, which are notified within 30 days. ✓ | כל הליקויים. התיאור רק מספר עליהם, כאילו על כולם מודיעים בתוך 30 יום. |
+| The Seller shall repair all defects ==that== are notified within 30 days. ✓ | רק הליקויים שהודיעו עליהם בתוך 30 יום. |
+| The Seller shall repair all defects==, which== are notified within 30 days. ✓ | כל הליקויים. התיאור רק מספר עליהם, כאילו על כולם מודיעים בתוך 30 יום. |
 
 בניסוח הראשון התיאור הוא מגבלה. בשני הוא רק מידע, והמגבלה נעלמת. אם התכוונת למגבלה, הנוסח השני הוא טעות של ניסוח, אף שהוא תקין דקדוקית.
 
@@ -2012,9 +2028,9 @@ whose מציין שייכות. הוא מתאים גם לאנשים וגם לדב
 
 שים לב: who's, עם גרש, הוא קיצור של who is, ולא שייכות:
 
-> the supplier who's prices are the lowest ✗
+> the supplier ==who's== prices are the lowest ✗
 
-> the supplier whose prices are the lowest ✓
+> the supplier ==whose== prices are the lowest ✓
 
 <details>
 <summary>להעמקה: that או which בלי פסיקים</summary>
@@ -2069,13 +2085,13 @@ which יכולה לתאר את כל מה שנאמר לפניה, ולא רק מי
 
 טיוטת סעיף בהסכם רכישה:
 
-> The Buyer shall pay the Purchase Price to the Escrow Agent, that will hold it until Closing. Any amount which is not paid by the Due Date shall bear interest. ✗
+> The Buyer shall pay the Purchase Price to the Escrow Agent, ==that== will hold it until Closing. Any amount ==which== is not paid by the Due Date shall bear interest. ✗
 
 בודקים כל תיאור: מוחקים אותו, ושואלים מה השתנה.
 
 **הראשון.** מוחקים את התיאור שאחרי the Escrow Agent. עדיין ברור מי זה: the Escrow Agent הוא מונח מוגדר, חברה אחת. לכן התיאור מוסיף, ואחרי פסיק לא בא that. זו חברה ולא אדם, ולכן which:
 
-> the Escrow Agent, which will hold it until Closing ✓
+> the Escrow Agent, ==which== will hold it until Closing ✓
 
 **השני.** מוחקים את התיאור שאחרי Any amount. עכשיו כל סכום צובר ריבית, והמשמעות השתנתה. לכן התיאור בוחר, ובלי פסיקים. זה כבר כתוב נכון. which אפשרית כאן, ובנוסח המתוקן החלפנו אותה ב-that, כי בניסוח משפטי רבים מעדיפים that בתיאור שבוחר. זו העדפה, לא תיקון של טעות.
 
@@ -2083,7 +2099,7 @@ which יכולה לתאר את כל מה שנאמר לפניה, ולא רק מי
 
 הנוסח המתוקן:
 
-> The Buyer shall pay the Purchase Price to the Escrow Agent, which will hold it until Closing. Any amount that is not paid by the Due Date shall bear interest. ✓
+> The Buyer shall pay the Purchase Price to the Escrow Agent, ==which== will hold it until Closing. Any amount ==that== is not paid by the Due Date shall bear interest. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
@@ -2458,14 +2474,14 @@ The Property, ___ is located in Haifa, is subject to a mortgage.
 
 במבחן בחרת:
 
-> Hardly anyone came to the launch, didn't they? ✗
+> Hardly anyone came to the launch, ==didn't== they? ✗
 
 בעברית ה״נכון?״ שבסוף המשפט תמיד אותו דבר. באנגלית הוא משתנה לפי המשפט שלפניו. כאן הוא שגוי. נסה לתקן אותו בעצמך, ורק אז פתח את התשובה.
 
 <details>
 <summary>הצג את הנוסח הנכון</summary>
 
-> Hardly anyone came to the launch, did they? ✓
+> Hardly anyone came to the launch, ==did== they? ✓
 
 hardly פירושה ״כמעט לא״. המשפט כבר שלילי, ולכן ה״נכון?״ חיובי: did they.
 
@@ -2477,12 +2493,12 @@ hardly פירושה ״כמעט לא״. המשפט כבר שלילי, ולכן ה
 
 תקן:
 
-> The Guarantor, that is a subsidiary of the Buyer, shall pay all amounts due. ✗
+> The Guarantor, ==that== is a subsidiary of the Buyer, shall pay all amounts due. ✗
 
 <details>
 <summary>פתח תשובה</summary>
 
-> The Guarantor, which is a subsidiary of the Buyer, shall pay all amounts due. ✓
+> The Guarantor, ==which== is a subsidiary of the Buyer, shall pay all amounts due. ✓
 
 אחרי פסיק לא בא that.
 
@@ -2490,12 +2506,12 @@ hardly פירושה ״כמעט לא״. המשפט כבר שלילי, ולכן ה
 
 ועוד אחת, משיעור 8. הכוונה: אם הקונה לא ישלם עד יום שישי, ההצעה תפקע. תקן:
 
-> Unless the buyer doesn't pay by Friday, the offer will lapse. ✗
+> Unless the buyer ==doesn't pay== by Friday, the offer will lapse. ✗
 
 <details>
 <summary>פתח תשובה</summary>
 
-> Unless the buyer pays by Friday, the offer will lapse. ✓
+> Unless the buyer ==pays== by Friday, the offer will lapse. ✓
 
 unless כבר כולל ״לא״, ואחריו הווה.
 
@@ -2601,7 +2617,7 @@ there נשאר גם ב״נכון?״, ולא הופך ל-it:
 
 **הצעד השלישי.** the parties הם they.
 
-> The parties signed the NDA, didn't they? ✓
+> The parties signed the NDA, ==didn't they==? ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 

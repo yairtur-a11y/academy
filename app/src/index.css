@@ -836,3 +836,8 @@ span.fill-cell.reveal { inline-size: auto; min-inline-size: 6.5em; max-inline-si
 .recall-body { margin-block: 10px; padding: 10px 12px; border-radius: 10px; background: var(--quote); }
 .recall-grade { display: flex; gap: 8px; }
 .recall-grade .btn { flex: 1; }
+
+/* ==word== in lessons: the word that changes between two forms. */
+mark.hl { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 2px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) mark.hl { background: #6b5310; } }
+:root[data-theme='dark'] mark.hl { background: #6b5310; }

@@ -23,7 +23,7 @@
 <details>
 <summary>הצג את הנוסח הנכון</summary>
 
-> The new findings cast doubt on the earlier study. ✓
+> The new findings ==cast== doubt on the earlier study. ✓
 
 put הוא ניחוש של פועל כללי. דווקא העברית עוזרת כאן: ״מטילים״ ספק פירושו ״זורקים״ ספק, וזה cast. במבחן היו עוד שתי שאלות כאלה:
 
@@ -44,7 +44,7 @@ put הוא ניחוש של פועל כללי. דווקא העברית עוזרת
 <details>
 <summary>פתח תשובה</summary>
 
-> If the client agrees, we will sign next week. ✓
+> If the client ==agrees==, we will sign next week. ✓
 
 אחרי if בא הווה, גם כשמדברים על העתיד. will נשאר רק בחלק השני, של התוצאה.
 
@@ -135,19 +135,19 @@ have בא עם פגישה, שיחה, ארוחה וחוויה. בעברית ״ע�
 
 בעברית ״עושים״ כמעט הכול: טעות, פגישה, טובה. מי שמתרגם ״עשה״ תמיד ל-do, טועה בחצי מהמקרים:
 
-> I did a mistake in the invoice. ✗
+> I ==did== a mistake in the invoice. ✗
 
-> I made a mistake in the invoice. ✓
+> I ==made== a mistake in the invoice. ✓
 
-> Let's do a meeting on Monday. ✗
+> Let's ==do== a meeting on Monday. ✗
 
-> Let's have a meeting on Monday. ✓
+> Let's ==have== a meeting on Monday. ✓
 
 וגם ״קיבלנו החלטה״ לא תמיד מתורגם ל-receive. receive פירושו שמישהו אחר שלח לך משהו. מקבלים החלטה של בית משפט, אבל החלטה שאתה מחליט היא make:
 
-> We received a decision to appeal. ✗
+> We ==received== a decision to appeal. ✗
 
-> We made a decision to appeal. ✓
+> We ==made== a decision to appeal. ✓
 
 **הבדיקה:** בכל פעם שאתה כותב make, do, take או have לפני מילה, עצור. שאל את עצמך: בחרתי בפועל הזה כי כך אומרים באנגלית, או כי תרגמתי מעברית?
 
@@ -162,11 +162,11 @@ have בא עם פגישה, שיחה, ארוחה וחוויה. בעברית ״ע�
 <details>
 <summary>הצג תשובה</summary>
 
-> I need to make a phone call before the meeting. ✓
+> I need to ==make== a phone call before the meeting. ✓
 
-> She did a lot of work this weekend. ✓
+> She ==did== a lot of work this weekend. ✓
 
-> We had dinner with friends last night. ✓
+> We ==had== dinner with friends last night. ✓
 
 שיחת טלפון ״יוצרים״ עם make. עבודה מבצעים עם do. וארוחה עם אנשים באה עם have.
 
@@ -176,17 +176,17 @@ have בא עם פגישה, שיחה, ארוחה וחוויה. בעברית ״ע�
 
 לא כל צירוף בנוי על פועל כללי. יש צירופים עם פועל מדויק יותר, ושם העברית מובילה לפועל הלא נכון:
 
-> Please put attention to the dates. ✗
+> Please ==put== attention to the dates. ✗
 
-> Please pay attention to the dates. ✓
+> Please ==pay== attention to the dates. ✓
 
-> We took the wrong conclusion. ✗
+> We ==took== the wrong conclusion. ✗
 
-> We drew the wrong conclusion. ✓
+> We ==drew== the wrong conclusion. ✓
 
-> His email put doubt on the whole story. ✗
+> His email ==put== doubt on the whole story. ✗
 
-> His email cast doubt on the whole story. ✓
+> His email ==cast== doubt on the whole story. ✓
 
 אלה הצירופים שכדאי להכיר. הם נפוצים גם בחיים וגם בעבודה:
 
@@ -242,23 +242,23 @@ have בא עם פגישה, שיחה, ארוחה וחוויה. בעברית ״ע�
 
 טיוטה של מייל ללקוח:
 
-> Our team made due diligence on the target last month. The seller did a mistake in the financial statements, and the parties have not yet reached an agreement on the price. ✗
+> Our team ==made== due diligence on the target last month. The seller ==did== a mistake in the financial statements, and the parties have not yet reached an agreement on the price. ✗
 
 **מה הדבר שאחרי כל פועל?** due diligence, mistake ו-agreement. מתחילים מהם.
 
 **הראשון.** בדיקת נאותות היא עבודה שמבצעים, ולכן do ולא make:
 
-> Our team did due diligence on the target. ✓
+> Our team ==did== due diligence on the target. ✓
 
 **השני.** טעות ״עושים״ בעברית, אבל טעות היא משהו שנוצר, ולכן make:
 
-> The seller made a mistake. ✓
+> The seller ==made== a mistake. ✓
 
 **ומה שתקין.** reached עם agreement הוא בדיוק הצירוף מהטבלה. לא נוגעים בו.
 
 הנוסח המתוקן:
 
-> Our team did due diligence on the target last month. The seller made a mistake in the financial statements, and the parties have not yet reached an agreement on the price. ✓
+> Our team ==did== due diligence on the target last month. The seller ==made== a mistake in the financial statements, and the parties have not yet reached an agreement on the price. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
@@ -645,9 +645,9 @@ The bank statements ___ doubt on the director's testimony.
 <details>
 <summary>הצג את הנוסח הנכון</summary>
 
-> On the other hand, I do understand that commuting... ✓
+> ==On the other hand==, I do understand that commuting... ✓
 
-> ...employees should work from the office. ✓
+> ...employees ==should== work from the office. ✓
 
 בשורה הראשונה On the contrary אומר ״להפך״, וזו טעות: המילה אומרת את ההפך ממה שהתכוונת. השורה השנייה תקינה דקדוקית, אבל shall הופך את הדעה להוראה, כמו סעיף בתקנון.
 
@@ -662,7 +662,7 @@ The bank statements ___ doubt on the director's testimony.
 <details>
 <summary>פתח תשובה</summary>
 
-> The seller made a mistake in the invoice. ✓
+> The seller ==made== a mistake in the invoice. ✓
 
 טעות היא משהו שנוצר, ולכן make, ולא do.
 
@@ -675,7 +675,7 @@ The bank statements ___ doubt on the director's testimony.
 <details>
 <summary>פתח תשובה</summary>
 
-> When we called the bank, the seller had already signed the guarantee. ✓
+> When we called the bank, the seller ==had== already ==signed== the guarantee. ✓
 
 החתימה כבר הייתה גמורה לפני השיחה, ולכן had signed.
 
@@ -725,9 +725,9 @@ In addition פירושו ״בנוסף״, ו-However פירושו ״עם זאת״
 
 כאן העברית מטעה דווקא כי היא ברורה: ״מצד שני״ ו״להפך״ שונים לגמרי, אבל באנגלית שני הביטויים נפתחים ב-On the, וקל להחליף ביניהם:
 
-> Working from home saves time. On the contrary, it can be lonely. ✗
+> Working from home saves time. ==On the contrary==, it can be lonely. ✗
 
-> Working from home saves time. On the other hand, it can be lonely. ✓
+> Working from home saves time. ==On the other hand==, it can be lonely. ✓
 
 ### ״למרות״: Although או Despite
 
@@ -761,13 +761,13 @@ Despite היא מילת יחס, כמו for או with. מילת יחס היא מ�
 
 הטעות הנפוצה היא לכתוב אחרי Despite משפט שלם, כמו בעברית, שבה אחרי ״למרות״ יכול לבוא הכול:
 
-> Despite it was raining, we went for a walk. ✗
+> ==Despite== it was raining, we went for a walk. ✗
 
-> Although it was raining, we went for a walk. ✓
+> ==Although== it was raining, we went for a walk. ✓
 
 ועוד דבר קטן: אחרי despite לא כותבים of.
 
-> Despite of the delay, we closed on time. ✗
+> Despite ==of== the delay, we closed on time. ✗
 
 > Despite the delay, we closed on time. ✓
 
@@ -782,11 +782,11 @@ Despite היא מילת יחס, כמו for או with. מילת יחס היא מ�
 <details>
 <summary>הצג תשובה</summary>
 
-> Despite the traffic, we arrived on time. ✓
+> ==Despite== the traffic, we arrived on time. ✓
 
-> Although we left early, we missed the train. ✓
+> ==Although== we left early, we missed the train. ✓
 
-> The office is small. However, it has a great view. ✓
+> The office is small. ==However==, it has a great view. ✓
 
 בראשון בא אחרי ״למרות״ דבר, the traffic. בשני בא משפט שלם, we left early. בשלישי שני הצדדים נכונים: המשרד קטן, ויש לו נוף יפה. זה צד אחר, לא ״להפך״.
 
@@ -803,9 +803,9 @@ Despite היא מילת יחס, כמו for או with. מילת יחס היא מ�
 
 הרבה כותבים However אחרי פסיק בין שני משפטים שלמים. בכתיבה תקנית זו טעות:
 
-> The fee is high, however, the service is excellent. ✗
+> The fee is high==, however,== the service is excellent. ✗
 
-> The fee is high. However, the service is excellent. ✓
+> The fee is high==. However,== the service is excellent. ✓
 
 However יכול גם לבוא בתוך משפט אחד, בין פסיקים. זה תקין, כי כאן הוא לא מחבר בין שני משפטים:
 
@@ -859,19 +859,19 @@ However יכול גם לבוא בתוך משפט אחד, בין פסיקים. ז
 
 הטעות הנפוצה היא מילה שיש בחצי אחד וחסרה בשני:
 
-> The audit found errors not only in the invoices but also the contracts. ✗
+> The audit found errors not only ==in== the invoices but also the contracts. ✗
 
-> The audit found errors not only in the invoices but also in the contracts. ✓
+> The audit found errors not only in the invoices but also ==in== the contracts. ✓
 
 **הבדיקה:** קרא רק את המילה שמיד אחרי not only, ואת המילה שמיד אחרי but also. הן צריכות להיות מאותו סוג. אותו דבר אחרי both ואחרי and, ואחרי either ואחרי or.
 
 בחיבור במבחן כתבת:
 
-> crucial not only for efficiency, but also to the well-being... ✓
+> crucial not only ==for== efficiency, but also ==to== the well-being... ✓
 
 זו לא טעות. בשני החצאים יש מילה קטנה ואחריה דבר, ו-crucial בא גם עם for וגם עם to. אבל כשחצי אחד נפתח ב-for והשני ב-to, הקורא נעצר לרגע. לכן בכתיבה מקצועית פותחים את שני החצאים באותה מילה:
 
-> crucial not only for efficiency, but also for the well-being... ✓
+> crucial not only ==for== efficiency, but also ==for== the well-being... ✓
 
 ועוד דבר: מילה שבאה לפני both חלה על שני החצאים, ולא כותבים אותה שוב אחרי and. אפשר לכתוב אותה פעם אחת לפני both, או פעמיים, אחרי both ואחרי and:
 
@@ -881,20 +881,20 @@ However יכול גם לבוא בתוך משפט אחד, בין פסיקים. ז
 
 הטעות היא לערבב: to לפני both, ושוב to אחרי and.
 
-> The rule applies to both the buyer and to the seller. ✗
+> The rule applies ==to== both the buyer and ==to== the seller. ✗
 
-> The rule applies to both the buyer and the seller. ✓
+> The rule applies ==to== both the buyer and the seller. ✓
 
 <details>
 <summary>להעמקה: משפט שנפתח ב-Not only</summary>
 
-כשהמשפט נפתח ב-Not only, הסדר מתהפך, כמו בשאלה:
+כשהמשפט נפתח ב-Not only, הסדר מתהפך, כמו בשאלה: did בא לפני the seller, והפועל miss בא כמו שהוא, בלי ed. בדיוק כמו בשאלה Did the seller miss the deadline?
 
-> Not only did the seller miss the deadline, but he also ignored our letters. ✓
+> Not only ==did== the seller ==miss== the deadline, but he also ignored our letters. ✓
 
 זה מבנה רשמי ומודגש. אפשר תמיד לוותר עליו:
 
-> The seller not only missed the deadline but also ignored our letters. ✓
+> The seller not only ==missed== the deadline but also ignored our letters. ✓
 
 </details>
 
@@ -916,25 +916,25 @@ shall היא מילה שעוזרת לפועל, כמו will או can. אחריה 
 
 בשאלה שמתחילה ב-Shall I או Shall we, מציעים לעשות משהו:
 
-> Shall we start? ✓
+> ==Shall we== start? ✓
 
-> Shall I send you the draft? ✓
+> ==Shall== I send you the draft? ✓
 
 זה מנומס וקצת רשמי. בשיחה יומיומית אומרים את אותו הדבר גם כך:
 
-> Should I send you the draft? ✓
+> ==Should== I send you the draft? ✓
 
-> Let's start. ✓
+> ==Let's== start. ✓
 
 #### בכל מקום אחר: should או will
 
 כשאתה ממליץ, או אומר מה דעתך, כותבים should, כמו ״כדאי ש...״ או ״צריך ש...״ בעברית. עם shall יוצא משפט כזה:
 
-> In my view, employees shall work from the office. ✓
+> In my view, employees ==shall== work from the office. ✓
 
 המשפט תקין, אבל נשמע כמו סעיף בתקנון ולא כמו דעה. כשאתה ממליץ, כתוב should:
 
-> In my view, employees should work from the office. ✓
+> In my view, employees ==should== work from the office. ✓
 
 וכשמדברים על העתיד, כותבים will:
 
@@ -951,9 +951,9 @@ shall היא מילה שעוזרת לפועל, כמו will או can. אחריה 
 <details>
 <summary>הצג תשובה</summary>
 
-> I think you should talk to your manager first. ✓
+> I think you ==should== talk to your manager first. ✓
 
-> The Buyer shall pay the price within 30 days. ✓
+> The Buyer ==shall== pay the price within 30 days. ✓
 
 הראשון הוא עצה, ולכן should. השני הוא סעיף בחוזה שמטיל חובה, ולכן shall.
 
@@ -964,7 +964,7 @@ shall היא מילה שעוזרת לפועל, כמו will או can. אחריה 
 
 בחוזים חדשים יש מי שכותבים must במקום shall, כדי שיהיה ברור שזו חובה:
 
-> The Tenant must pay the rent on the first day of each month. ✓
+> The Tenant ==must== pay the rent on the first day of each month. ✓
 
 שתי הדרכים מקובלות. החשוב הוא לא לערבב: אם החוזה כתוב עם shall, ממשיכים איתו לאורך כל החוזה.
 
@@ -981,23 +981,23 @@ shall היא מילה שעוזרת לפועל, כמו will או can. אחריה 
 
 טיוטה של מייל לצד השני:
 
-> We got the bank's approval yesterday. On the contrary, they still want a guarantee. Despite we objected, they didn't change their position. ✗
+> We ==got== the bank's approval yesterday. ==On the contrary==, they still want a guarantee. ==Despite== we objected, they ==didn't== change their position. ✗
 
 **מה הקשר בין המשפט הראשון לשני?** הבנק אישר, ובכל זאת עדיין רוצה ערבות. זה צד אחר, לא ״להפך״. לכן However:
 
-> However, they still want a guarantee. ✓
+> ==However==, they still want a guarantee. ✓
 
 **מה בא אחרי ״למרות״?** משפט שלם: we objected. לכן Although, או דבר אחרי Despite:
 
-> Although we objected, ... ✓
+> ==Although== we objected, ... ✓
 
-> Despite our objection, ... ✓
+> ==Despite our objection==, ... ✓
 
 **ועוד הערה.** got ו-didn't אינם טעות. אבל במכתב רשמי עדיף received ו-did not.
 
 הנוסח המתוקן:
 
-> We received the bank's approval yesterday. However, they still want a guarantee. Despite our objection, they did not change their position. ✓
+> We ==received== the bank's approval yesterday. ==However==, they still want a guarantee. ==Despite our objection==, they ==did not== change their position. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
@@ -1388,7 +1388,7 @@ Despite ___ the deadline, the court accepted the appeal.
 <details>
 <summary>הצג את הנוסח הנכון</summary>
 
-> ...don't relate to the company. ✓
+> ...don't relate ==to== the company. ✓
 
 כשמדובר בתחושה של קשר, relate בא עם to. אפשר גם לנסח אחרת:
 
@@ -1409,7 +1409,7 @@ Despite ___ the deadline, the court accepted the appeal.
 <details>
 <summary>פתח תשובה</summary>
 
-> The office is cheap. On the other hand, it is far from the court. ✓
+> The office is cheap. ==On the other hand==, it is far from the court. ✓
 
 המשפט השני לא אומר שהראשון לא נכון. הוא מוסיף צד. גם However מתאים.
 
@@ -1422,7 +1422,7 @@ Despite ___ the deadline, the court accepted the appeal.
 <details>
 <summary>פתח תשובה</summary>
 
-> We look forward to hearing from you. ✓
+> We look forward to ==hearing== from you. ✓
 
 אפשר לשים אחרי to דבר, כמו your reply. לכן ing. נחזור לזה בהמשך השיעור.
 
@@ -1448,7 +1448,7 @@ Despite ___ the deadline, the court accepted the appeal.
 
 #### 1. מילה שבאה עם מילה קטנה משלה
 
-אחרי הרבה פעלים ותארים באה מילה קטנה קבועה. לומדים אותן יחד:
+אחרי הרבה פעלים, ואחרי הרבה תארים (מילים שמתארות מישהו או משהו, כמו interested או responsible), באה מילה קטנה קבועה. לומדים אותן יחד:
 
 > It depends on the weather. ✓
 
@@ -1460,19 +1460,19 @@ Despite ___ the deadline, the court accepted the appeal.
 
 | נכון | בעברית | טעות נפוצה |
 | --- | --- | --- |
-| depend on ✓ | תלוי ב- | depend in ✗ |
-| interested in ✓ | מתעניין ב- | interested on ✗ |
-| worried about ✓ | מודאג מ- | worried from ✗ |
-| responsible for ✓ | אחראי על | responsible on ✗ |
-| comply with ✓ | מציית ל-, עומד ב- | comply to ✗ |
-| in accordance with ✓ | בהתאם ל- | in accordance to ✗ |
-| entitled to ✓ | זכאי ל- | entitled for ✗ |
+| depend ==on== ✓ | תלוי ב- | depend ==in== ✗ |
+| interested ==in== ✓ | מתעניין ב- | interested ==on== ✗ |
+| worried ==about== ✓ | מודאג מ- | worried ==from== ✗ |
+| responsible ==for== ✓ | אחראי על | responsible ==on== ✗ |
+| comply ==with== ✓ | מציית ל-, עומד ב- | comply ==to== ✗ |
+| in accordance ==with== ✓ | בהתאם ל- | in accordance ==to== ✗ |
+| entitled ==to== ✓ | זכאי ל- | entitled ==for== ✗ |
 
 שים לב ל-subject to (בכפוף ל-). כאן הטעות היא לא במילה הקטנה, אלא ב-ed שנוספה:
 
-> The sale is subjected to the board's approval. ✗
+> The sale is ==subjected== to the board's approval. ✗
 
-> The sale is subject to the board's approval. ✓
+> The sale is ==subject== to the board's approval. ✓
 
 subjected to תקין במשמעות אחרת, ״הועמד ל-״:
 
@@ -1490,14 +1490,14 @@ subjected to תקין במשמעות אחרת, ״הועמד ל-״:
 
 | בעברית | נכון | טעות נפוצה |
 | --- | --- | --- |
-| דן בעניין | discuss the issue ✓ | discuss about the issue ✗ |
-| פנה לבנק | contact the bank ✓ | contact to the bank ✗ |
-| ענה למייל | answer the email ✓ | answer to the email ✗ |
-| נכנס לחדר | enter the room ✓ | enter to the room ✗ |
-| התחתנה עם עורך דין | married a lawyer ✓ | married with a lawyer ✗ |
-| השתתף בדיון | attend the hearing ✓ | attend to the hearing ✗ |
-| ביקש פגישה | request a meeting ✓ | request for a meeting ✗ |
-| הדגיש את הנקודה | emphasize the point ✓ | emphasize on the point ✗ |
+| דן בעניין | discuss the issue ✓ | discuss ==about== the issue ✗ |
+| פנה לבנק | contact the bank ✓ | contact ==to== the bank ✗ |
+| ענה למייל | answer the email ✓ | answer ==to== the email ✗ |
+| נכנס לחדר | enter the room ✓ | enter ==to== the room ✗ |
+| התחתנה עם עורך דין | married a lawyer ✓ | married ==with== a lawyer ✗ |
+| השתתף בדיון | attend the hearing ✓ | attend ==to== the hearing ✗ |
+| ביקש פגישה | request a meeting ✓ | request ==for== a meeting ✗ |
+| הדגיש את הנקודה | emphasize the point ✓ | emphasize ==on== the point ✗ |
 
 שים לב: עם הסכם כן כותבים enter into, כמו בשיעור 13.
 
@@ -1511,9 +1511,9 @@ subjected to תקין במשמעות אחרת, ״הועמד ל-״:
 
 > Read the contract before signing it. ✓
 
-> The seller is responsible for deliver the goods. ✗
+> The seller is responsible for ==deliver== the goods. ✗
 
-> The seller is responsible for delivering the goods. ✓
+> The seller is responsible for ==delivering== the goods. ✓
 
 את זה כבר ראית בשיעור 1, ב-look forward to seeing. זה אותו מנגנון בדיוק, והוא חל על כל המילים הקטנות: for, on, in, of, about, before, after, without.
 
@@ -1528,19 +1528,19 @@ subjected to תקין במשמעות אחרת, ״הועמד ל-״:
 
 מי שמתרגם את המילה הקטנה מעברית, מקבל זוג שלא קיים באנגלית:
 
-> The seller is responsible on the delivery. ✗
+> The seller is responsible ==on== the delivery. ✗
 
-> The seller is responsible for the delivery. ✓
+> The seller is responsible ==for== the delivery. ✓
 
-> We discussed about the price. ✗
+> We discussed ==about== the price. ✗
 
 > We discussed the price. ✓
 
-> She is married with a lawyer. ✗
+> She is married ==with== a lawyer. ✗
 
-> She is married to a lawyer. ✓
+> She is married ==to== a lawyer. ✓
 
-שים לב לזוג האחרון: הפועל married בא בלי מילה קטנה (She married a lawyer), אבל התואר is married בא עם to. גם זה חלק מהזוג שלומדים.
+שים לב לזוג האחרון: הפועל married בא בלי מילה קטנה (She married a lawyer), אבל is married, שמתאר מצב (״נשואה״), בא עם to. גם זה חלק מהזוג שלומדים.
 
 **נסה עכשיו.** השלם כל משפט במילה קטנה, או בלי מילה בכלל, ורק אז פתח את התשובה:
 
@@ -1553,11 +1553,11 @@ subjected to תקין במשמעות אחרת, ״הועמד ל-״:
 <details>
 <summary>הצג תשובה</summary>
 
-> I'm worried about the deadline. ✓
+> I'm worried ==about== the deadline. ✓
 
 > Please contact the office before Friday. ✓
 
-> Thank you for calling me. ✓
+> Thank you for ==calling== me. ✓
 
 worried בא עם about. contact בא בלי מילה קטנה, אף שבעברית ״פונים אל״. ואחרי for בא פועל עם ing.
 
@@ -1575,17 +1575,17 @@ worried בא עם about. contact בא בלי מילה קטנה, אף שבעבר�
 
 > The client objected to the fee. ✓
 
-> The client objected to paying the fee. ✓
+> The client objected to ==paying== the fee. ✓
 
 > We decided to the offer. ✗
 
-> We decided to accept the offer. ✓
+> We decided to ==accept== the offer. ✓
 
 כמו שראית בשיעור 1, לבדיקה הזאת יש כמה חריגים. אחרי right ו-agree אפשר לשים דבר, ובכל זאת כשבא אחריהם פועל, הוא בא כמו שהוא:
 
-> The buyer has the right to compensation. ✓
+> The buyer has the right to ==compensation==. ✓
 
-> The buyer has the right to terminate the agreement. ✓
+> The buyer has the right to ==terminate== the agreement. ✓
 
 <details>
 <summary>להעמקה: זוגות דומים עם משמעות אחרת</summary>
@@ -1613,9 +1613,9 @@ worried בא עם about. contact בא בלי מילה קטנה, אף שבעבר�
 
 | פועל | דבר |
 | --- | --- |
-| discuss the issue | a discussion about the issue |
-| request information | a request for information |
-| emphasize the risk | emphasis on the risk |
+| discuss the issue | a discussion ==about== the issue |
+| request information | a request ==for== information |
+| emphasize the risk | emphasis ==on== the risk |
 
 </details>
 
@@ -1631,21 +1631,21 @@ worried בא עם about. contact בא בלי מילה קטנה, אף שבעבר�
 
 טיוטה של מייל ללקוח:
 
-> The supplier is responsible on the delivery and must comply to the safety rules. Any penalty will be paid in accordance to clause 5. We would like to discuss about it at the meeting. ✗
+> The supplier is responsible ==on== the delivery and must comply ==to== the safety rules. Any penalty will be paid in accordance ==to== clause 5. We would like to discuss ==about== it at the meeting. ✗
 
 **איפה יש מילה קטנה אחרי מילה?** responsible on, comply to, in accordance to ו-discuss about. בודקים כל אחת. יש כאן ארבע טעויות.
 
 **הראשונה.** אחראי ״על״, אבל באנגלית הזוג הוא responsible for:
 
-> The supplier is responsible for the delivery. ✓
+> The supplier is responsible ==for== the delivery. ✓
 
 **השנייה.** הזוג הוא comply with:
 
-> The supplier must comply with the safety rules. ✓
+> The supplier must comply ==with== the safety rules. ✓
 
 **השלישית.** הזוג הוא in accordance with:
 
-> Any penalty will be paid in accordance with clause 5. ✓
+> Any penalty will be paid in accordance ==with== clause 5. ✓
 
 **הרביעית.** discuss בא בלי מילה קטנה:
 
@@ -1653,7 +1653,7 @@ worried בא עם about. contact בא בלי מילה קטנה, אף שבעבר�
 
 הנוסח המתוקן:
 
-> The supplier is responsible for the delivery and must comply with the safety rules. Any penalty will be paid in accordance with clause 5. We would like to discuss it at the meeting. ✓
+> The supplier is responsible ==for== the delivery and must comply ==with== the safety rules. Any penalty will be paid in accordance ==with== clause 5. We would like to discuss it at the meeting. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 

@@ -160,16 +160,31 @@ function checkMarks(text: string, key: string): ReactNode[] {
   )
 }
 
-/** Renders inline text: **bold** plus LTR isolation. */
+/** ==word== is highlighted: the word that changes between two forms, like Are → was. */
+function withMarks(text: string, key: string): ReactNode[] {
+  const parts = text.split(/==([^=]+)==/)
+  if (parts.length === 1) return withTerms(text, key)
+  return parts.flatMap((part, i): ReactNode[] =>
+    i % 2 === 1
+      ? [
+          <mark key={`${key}-m${i}`} className="hl">
+            {withTerms(part, `${key}-m${i}`)}
+          </mark>,
+        ]
+      : withTerms(part, `${key}-${i}`),
+  )
+}
+
+/** Renders inline text: **bold**, ==highlight== and LTR isolation. */
 export function Inline({ text }: { text: string }) {
   const parts = text.split(/\*\*/)
   return (
     <>
       {parts.map((part, i) =>
         i % 2 === 1 ? (
-          <strong key={i}>{withTerms(part, `b${i}`)}</strong>
+          <strong key={i}>{withMarks(part, `b${i}`)}</strong>
         ) : (
-          <Fragment key={i}>{withTerms(part, `t${i}`)}</Fragment>
+          <Fragment key={i}>{withMarks(part, `t${i}`)}</Fragment>
         ),
       )}
     </>

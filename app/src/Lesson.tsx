@@ -268,11 +268,9 @@ function ScreenBody({
       return (
         <section aria-label={`שאלה ${n} מתוך ${total}`}>
           <QuestionProgress lesson={lesson} current={screen.q} />
-          {/* The Markdown practice intros describe the old "open feedback" flow, so practice shows its own line. */}
+          {/* Practice needs no instructions (the Markdown intros describe the old "open feedback" flow); a quiz shows its intro. */}
           {screen.q === 0 &&
-            (lesson.mode === 'practice' ? (
-              <p className="meta">בחר תשובה. אם טעית, יש לך עוד ניסיון אחד.</p>
-            ) : (
+            (lesson.mode === 'practice' ? null : (
               lesson.practiceIntro.length > 0 && (
                 <div className="prose muted">
                   <Blocks blocks={lesson.practiceIntro} />

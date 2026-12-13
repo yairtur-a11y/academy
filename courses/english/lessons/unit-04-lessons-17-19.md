@@ -23,7 +23,7 @@
 <details>
 <summary>הצג את הנוסח הנכון</summary>
 
-> ...spend hours in traffic, which harms both their well-being... ✓
+> ...spend hours in traffic, which ==harms== both their well-being... ✓
 
 המילה which מדברת כאן על כל המצב: לבזבז שעות בפקקים. מצב הוא דבר אחד, ולכן הפועל מקבל s.
 
@@ -47,7 +47,7 @@
 <details>
 <summary>פתח תשובה</summary>
 
-> We would like to discuss the delay, and the supplier must comply with the safety rules. ✓
+> We would like to ==discuss== the delay, and the supplier must comply ==with== the safety rules. ✓
 
 אחרי discuss לא כותבים about, ואחרי comply בא with. המילה הקטנה הולכת עם המילה שלפניה, ולכן לומדים אותן יחד, כזוג.
 
@@ -86,9 +86,9 @@
 
 | נושא אחד | כמה |
 | --- | --- |
-| he signs | they sign |
-| the client pays | the clients pay |
-| the agreement provides | the agreements provide |
+| ==he signs== | ==they sign== |
+| the ==client pays== | the ==clients pay== |
+| the ==agreement provides== | the ==agreements provide== |
 
 ״אחד״ הוא he, she או it, או כל דבר אחד: הלקוח, הבנק, ההסכם. עם I ו-you אין s, גם כשמדובר באחד:
 
@@ -114,11 +114,11 @@
 
 במשפט ארוך יש לפעמים כמה מילים בין הנושא לבין הפועל. היד נוטה להתאים את הפועל למילה הקרובה אליו, וזו הטעות:
 
-> The list of documents that you sent us are attached. ✗
+> The list of documents that you sent us ==are== attached. ✗
 
 מה מצורף? לא המסמכים, אלא הרשימה. רשימה אחת, ולכן is:
 
-> The list of documents that you sent us is attached. ✓
+> The list of documents that you sent us ==is== attached. ✓
 
 **הבדיקה:** כסה בראש את כל מה שבאמצע, וקרא מה שנשאר.
 
@@ -135,9 +135,9 @@
 - כשהמשפט מתחיל במילים כמו a number of. שם המשמעות קובעת, ולא המילה הראשונה. נראה את זה בהמשך השיעור, בקטע על a number of.
 - כשהפועל בא אחרי who או which. אז שואלים: על מי הן מדברות?
 
-> the lawyer who works on the file ✓
+> the ==lawyer== who ==works== on the file ✓
 
-> the lawyers who work on the file ✓
+> the ==lawyers== who ==work== on the file ✓
 
 וכש-which מדברת על מצב שלם, כמו בחיבור שלך, המצב הוא דבר אחד, והפועל מקבל s.
 
@@ -200,11 +200,11 @@
 
 אחרי neither of, הצורה המקובלת בכתיבה היא ״אחד״:
 
-> Neither of them is ready. ✓
+> Neither of them ==is== ready. ✓
 
 בדיבור, ובכתיבה לא רשמית, שומעים הרבה גם את הצורה הזאת:
 
-> Neither of them are ready. ✓
+> Neither of them ==are== ready. ✓
 
 זו לא טעות. לפי מילון Cambridge ולפי Swan, הצורה של ״כמה״ מקובלת בשפה לא רשמית. אבל במייל מקצועי, בחוות דעת ובחוזה, עדיף is או has. אותו דבר אחרי either of.
 
@@ -243,9 +243,9 @@ the board, the committee, the company, the firm: אלה קבוצות של אנש
 
 המילה data היא במקור ״כמה״, והיום מקובלת גם כ״אחד״. שתי הצורות תקינות:
 
-> The data are attached. ✓
+> The data ==are== attached. ✓
 
-> The data is attached. ✓
+> The data ==is== attached. ✓
 
 המילה criteria היא תמיד ״כמה״. ה״אחד״ הוא criterion:
 
@@ -265,8 +265,8 @@ the board, the committee, the company, the firm: אלה קבוצות של אנש
 
 | משפט רגיל: עם s | אחרי recommend that: בלי s |
 | --- | --- |
-| The client accepts the offer. ✓ | We recommend that the client accept the offer. ✓ |
-| The borrower provides a guarantee. ✓ | The bank requires that the borrower provide a guarantee. ✓ |
+| The client ==accepts== the offer. ✓ | We recommend that the client ==accept== the offer. ✓ |
+| The borrower ==provides== a guarantee. ✓ | The bank requires that the borrower ==provide== a guarantee. ✓ |
 
 אבל הפועל הראשון במשפט מקבל s כרגיל. בשורה השנייה, requires מקבל s, כי מי שדורש הוא הבנק. רק provide, שבא אחרי that, נשאר בלי s.
 
@@ -274,11 +274,11 @@ the board, the committee, the company, the firm: אלה קבוצות של אנש
 
 אחרי shall, may, must, will ו-can הפועל תמיד כמו שהוא. הטעות הזאת מופיעה לפעמים בטיוטות של חוזים:
 
-> The Seller shall delivers the goods. ✗
+> The Seller shall ==delivers== the goods. ✗
 
 הנוסח הנכון:
 
-> The Seller shall deliver the goods. ✓
+> The Seller shall ==deliver== the goods. ✓
 
 #### בשני המקרים: המילה שלפני הפועל קובעת
 
@@ -299,33 +299,33 @@ the board, the committee, the company, the firm: אלה קבוצות של אנש
 
 פסקה מטיוטה של מייל ללקוח:
 
-> The list of documents that the bank requested are attached. Each of the guarantors have signed the guarantee. The board has approved the loan, and we recommend that the company signs the agreement before Friday. ✗
+> The list of documents that the bank requested ==are== attached. Each of the guarantors ==have== signed the guarantee. The board has approved the loan, and we recommend that the company ==signs== the agreement before Friday. ✗
 
 בודקים כל פועל בהווה, ושואלים: מי הנושא?
 
 **הראשון.** מכסים את מה שבאמצע:
 
-> The list are attached. ✗
+> The list ==are== attached. ✗
 
 רשימה אחת, ולכן is:
 
-> The list of documents that the bank requested is attached. ✓
+> The list of documents that the bank requested ==is== attached. ✓
 
 **השני.** מי חתם? כל אחד מהערבים. כמו ״כל אחד חתם״ בעברית:
 
-> Each of the guarantors has signed the guarantee. ✓
+> Each of the guarantors ==has== signed the guarantee. ✓
 
 **השלישי.** the board היא קבוצה, ולכן has. זה תקין.
 
 **הרביעי.** הפועל בא אחרי recommend that, ולכן בלי s:
 
-> we recommend that the company sign the agreement before Friday. ✓
+> we recommend that the company ==sign== the agreement before Friday. ✓
 
 זו הטעות שקורית כשזוכרים את ה-s, ושוכחים את החריג.
 
 הנוסח המתוקן:
 
-> The list of documents that the bank requested is attached. Each of the guarantors has signed the guarantee. The board has approved the loan, and we recommend that the company sign the agreement before Friday. ✓
+> The list of documents that the bank requested ==is== attached. Each of the guarantors ==has== signed the guarantee. The board has approved the loan, and we recommend that the company ==sign== the agreement before Friday. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
@@ -756,7 +756,7 @@ A number of clients ___ complained about the new fees, and the number of complai
 <details>
 <summary>הצג את הנוסח הנכון</summary>
 
-> inefficient · waste · among · crucial · efficiency · dedicate ✓
+> ==inefficient== · ==waste== · ==among== · ==crucial== · ==efficiency== · ==dedicate== ✓
 
 חמש מתוך השש בודק איות היה מסמן, כי הן לא קיימות באנגלית. waist היא מילה אמיתית (מותניים), ולכן שום בודק איות לא יתפוס אותה.
 
@@ -773,7 +773,7 @@ A number of clients ___ complained about the new fees, and the number of complai
 <details>
 <summary>פתח תשובה</summary>
 
-> One of the conditions in the loan agreements has not been met. ✓
+> One of the conditions in the loan agreements ==has== not been met. ✓
 
 מה שלא התקיים הוא תנאי אחד, one. conditions ו-agreements רק קרובות לפועל.
 
@@ -786,7 +786,7 @@ A number of clients ___ complained about the new fees, and the number of complai
 <details>
 <summary>פתח תשובה</summary>
 
-> By Friday, the contract will have been signed by both parties. ✓
+> By Friday, the contract will have ==been== signed by both parties. ✓
 
 החוזה לא חותם בעצמו. חותמים עליו, ולכן been.
 
@@ -826,19 +826,19 @@ A number of clients ___ complained about the new fees, and the number of complai
 
 > refer → referred · admit → admitted · begin → beginning · occur → occurred ✓
 
-re-FER, ad-MIT, be-GIN, oc-CUR: הדגש בסוף, ולכן אות כפולה. במילה של הברה אחת הדגש תמיד בסוף, ולכן גם בה מכפילים:
+re-FER, ad-MIT, be-GIN, oc-CUR: הדגש בסוף, ולכן אות כפולה. הברה היא חלק של מילה שאומרים בבת אחת: ב-re-FER יש שתי הברות, re ו-FER. במילה של הברה אחת, כמו stop, הדגש תמיד בסוף, ולכן גם בה מכפילים:
 
 > stop → stopped · plan → planned ✓
 
-אבל יש תנאי נוסף, בכל מילה: מכפילים רק כשהמילה נגמרת בתנועה אחת ואחריה עיצור אחד, כמו op ב-stop או fer ב-refer. כשיש בסוף שני עיצורים, או שתי תנועות לפני העיצור, לא מכפילים:
+אבל יש תנאי נוסף, בכל מילה: מכפילים רק כשהמילה נגמרת בתנועה אחת ואחריה עיצור אחד, כמו op ב-stop או fer ב-refer. תנועה היא אחת האותיות a, e, i, o ו-u, שנותנות למילה את הצליל ״אַ״, ״אֶ״, ״אִי״, ״אוֹ״ או ״אוּ״. עיצור הוא כל אות אחרת, כמו p, r או t. כשיש בסוף שני עיצורים, או שתי תנועות לפני העיצור, לא מכפילים:
 
-> jump → jumpped ✗
+> jump → ==jumpped== ✗
 
-> jump → jumped ✓
+> jump → ==jumped== ✓
 
-> look → lookked ✗
+> look → ==lookked== ✗
 
-> look → looked ✓
+> look → ==looked== ✓
 
 ב-jump יש בסוף שני עיצורים, mp. ב-look יש שתי תנועות, oo. לכן אין אות כפולה.
 
@@ -987,17 +987,17 @@ advise היא הפעולה, ״לייעץ״. advice, עם c, היא הדבר, ״�
 
 בעברית, מי שיודע איך מילה נשמעת, בדרך כלל קרוב לאיות שלה. באנגלית לא. כשכותבים לפי האוזן, יוצאות בדיוק הטעויות מהחיבור שלך:
 
-> Timing is crutical in this deal. ✗
+> Timing is ==crutical== in this deal. ✗
 
-> Timing is crucial in this deal. ✓
+> Timing is ==crucial== in this deal. ✓
 
-> We waist hours in traffic every day. ✗
+> We ==waist== hours in traffic every day. ✗
 
-> We waste hours in traffic every day. ✓
+> We ==waste== hours in traffic every day. ✓
 
-> There is a dispute amont the partners. ✗
+> There is a dispute ==amont== the partners. ✗
 
-> There is a dispute among the partners. ✓
+> There is a dispute ==among== the partners. ✓
 
 לכן, כשמילה נשמעת לך בסדר אבל אתה לא בטוח, אל תסמוך על האוזן. שאל את השאלה של הדפוס, ואם אין דפוס, בדוק במילון.
 
@@ -1012,11 +1012,11 @@ advise היא הפעולה, ״לייעץ״. advice, עם c, היא הדבר, ״�
 <details>
 <summary>הצג תשובה</summary>
 
-> The court referred the case to mediation. ✓
+> The court ==referred== the case to mediation. ✓
 
-> We have received your payment. ✓
+> We have ==received== your payment. ✓
 
-> The client wants to analyze the offer. ✓
+> The client wants to ==analyze== the offer. ✓
 
 ב-refer הדגש בסוף, re-FER, ולכן rr. ב-received יש c שנשמעת ״ס״ לפני, ולכן ei. ו-analyze נכתבת yze, כמו paralyze.
 
@@ -1081,23 +1081,23 @@ advise היא הפעולה, ״לייעץ״. advice, עם c, היא הדבר, ״�
 
 טיוטה של מייל ללקוח:
 
-> We have recieved the bank's comments and analized them. The new clause will not effect the price, but it's main purpose is to protect the principle amount. The default occured on March 3. ✗
+> We have ==recieved== the bank's comments and ==analized== them. The new clause will not ==effect== the price, but ==it's== main purpose is to protect the ==principle== amount. The default ==occured== on March 3. ✗
 
 **בודק האיות.** הוא מסמן שלוש מילים, כי הן לא קיימות. מתקנים אותן לפי הדפוסים:
 
-- recieved → received. אחרי c שנשמעת ״ס״ כותבים ei.
-- analized → analyzed. הסיומת היא yze.
-- occured → occurred. הדגש על cur, בסוף, ולכן rr.
+- ==recieved== → ==received==. אחרי c שנשמעת ״ס״ כותבים ei.
+- ==analized== → ==analyzed==. הסיומת היא yze.
+- ==occured== → ==occurred==. הדגש על cur, בסוף, ולכן rr.
 
 **המילים הדומות.** על שאר המילים בודק האיות שותק, כי הן מילים אמיתיות. בודק דקדוק, כמו Editor ב-Word או Grammarly, תופס חלק מהן, אבל לא את כולן. לכן מחפשים אותן:
 
-- effect: כאן צריך פעולה, ״להשפיע״. לכן affect.
-- it's: קוראים במקומה it is, וזה לא הגיוני. זו שייכות, ״המטרה שלו״, ולכן its.
-- principle: הכוונה לקרן, הסכום העיקרי. לכן principal.
+- ==effect==: כאן צריך פעולה, ״להשפיע״. לכן ==affect==.
+- ==it's==: קוראים במקומה it is, וזה לא הגיוני. זו שייכות, ״המטרה שלו״, ולכן ==its==.
+- ==principle==: הכוונה לקרן, הסכום העיקרי. לכן ==principal==.
 
 הנוסח המתוקן:
 
-> We have received the bank's comments and analyzed them. The new clause will not affect the price, but its main purpose is to protect the principal amount. The default occurred on March 3. ✓
+> We have ==received== the bank's comments and ==analyzed== them. The new clause will not ==affect== the price, but ==its== main purpose is to protect the ==principal== amount. The default ==occurred== on March 3. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
