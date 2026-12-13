@@ -989,7 +989,7 @@ The manager must ___ responsibility for the reporting error.
 
 ## שיעור 33 - איות: הכפלת אות, ie או ei
 
-**משך משוער** · 16 דקות
+**משך משוער** · 17 דקות
 
 **רמת קושי** · בסיסי
 
@@ -1033,6 +1033,17 @@ The manager must ___ responsibility for the reporting error.
 - כשאין דפוס, או כשאתה לא בטוח, בודקים את המילה במילון. אחר כך כותבים אותה כמה פעמים, עד שהאיות הנכון נראה לך טבעי והשגוי נראה מוזר.
 
 בשיעור הזה לומדים שני דפוסים: מתי מכפילים אות, ומתי כותבים ie או ei. בשיעור 34 לומדים סופי מילים, ומילים שבודק האיות לא יתפוס.
+
+<details>
+<summary>איך מגדירים את בודק האיות לאנגלית של ארצות הברית</summary>
+
+הקורס מלמד איות אמריקאי. לכן הגדר את בודק האיות לאנגלית של ארצות הברית, בכל מקום שבו אתה כותב באנגלית. כך עושים את זה:
+
+- ב-Word: מסמנים את כל הטקסט (Ctrl+A), ואז סקירה ← שפה ← הגדר שפת הגהה ← ״אנגלית (ארצות הברית)״. כדי שגם מסמכים חדשים ייבדקו כך, לוחצים באותו חלון על ״הגדר כברירת מחדל״.
+- ב-Outlook הקלאסי: עושים את אותו הדבר מתוך חלון של הודעה חדשה.
+- באייפון: הגדרות ← כללי ← מקלדת ← מקלדות ← הוסף מקלדת חדשה ← אנגלית (ארה״ב). כשכותבים באנגלית, עוברים למקלדת הזאת בלחיצה על מקש הגלובוס.
+
+</details>
 
 ### שני דפוסים שחוזרים באיות
 
@@ -1521,6 +1532,7 @@ I wish I ___ more time to review the draft.
 
 1. לכתוב נכון סופי מילים שחוזרים בהרבה מילים, באיות האמריקאי.
 2. לזהות מילים שבודק האיות לא יתפוס, כי הן מילים אמיתיות שנשמעות דומה למילה שהתכוונת אליה.
+3. לעבור על מייל לפני שליחה לפי שגרת הגהה קבועה.
 
 ### פתיחה
 
@@ -1585,8 +1597,6 @@ I wish I ___ more time to review the draft.
 
 > ==dedicate== ✓
 
-גם המילה separate, ״להפריד״, היא פועל שנגמר בצליל ׳אֵייט׳, ולכן היא נכתבת ate. כשהיא מתארת משהו, במשמעות ״נפרד״, הסוף שלה נשמע ׳רֶט׳, אבל האיות לא משתנה.
-
 **איך מחליטים:** איך נשמע סוף המילה?
 
 - אם הסוף נשמע ׳שֶׁל׳, כותבים cial או tial, ובודקים במילון איזו מהן.
@@ -1650,12 +1660,6 @@ I wish I ___ more time to review the draft.
 > liable · probable ✓
 
 > applicable · inevitable ✓
-
-לפעמים ה-e של המילה המקורית לא נופלת. כשהאות c נשמעת ׳ס׳, או כשהאות g נשמעת כמו בסוף המילה manage, ה-e נשארת לפני able:
-
-> noticeable · manageable · enforceable ✓
-
-בלי ה-e, ה-c הייתה נקראת ׳ק׳, כמו במילה cat, וה-g הייתה נקראת כמו במילה go.
 
 </details>
 
@@ -1722,8 +1726,6 @@ I wish I ___ more time to review the draft.
 | statute | חוק | statue: פסל |
 | precede | לבוא לפני | proceed: להמשיך |
 
-בשני הזוגות הראשונים קל במיוחד לטעות, ולכן יש להם בדיקה משלהם.
-
 #### פעולה או דבר: affect או effect
 
 המילה affect היא פעולה, ״להשפיע״. המילה effect היא דבר, ״השפעה״. כדי לדעת מה צריך, מסתכלים על המילה שבאה לפני:
@@ -1734,8 +1736,6 @@ I wish I ___ more time to review the draft.
 > The delay will ==affect== the price. ✓
 
 > The delay will have an ==effect== on the price. ✓
-
-במשפט הראשון המילה affect באה אחרי will, ולכן היא פועל. במשפט השני המילה effect באה אחרי an, ולכן היא דבר.
 
 לפעמים effect פירושה ״תוקף״. גם במשמעות הזאת היא דבר:
 
@@ -1753,9 +1753,16 @@ I wish I ___ more time to review the draft.
 
 במשפט הזה, אם מחליפים את its ב-it is, המשפט לא הגיוני. לכן its, ״שלה״: החברות הבנות של החברה.
 
-שים לב: המילה its, ״שלו״, נכתבת בלי גרש. אבל ״של החברה״ נכתב עם גרש, ולכן קל להתבלבל:
+### שגרת הגהה לפני שליחה
 
-> The company's subsidiaries signed the agreement. ✓
+לפני ששולחים, עוברים על הטקסט לפי שגרה של שישה שלבים. בשיעור 35 תפעיל אותה על מייל שלם.
+
+- שלב 1: בודקים שהשפה של בודק האיות היא אנגלית של ארצות הברית. איך מגדירים אותה, ראית בשיעור 33.
+- שלב 2: מריצים בודק איות, ובודקים כל מילה שהוא מסמן. לא מקבלים בלי לחשוב את התיקון הראשון שהוא מציע. למשל, הוא עלול להציע critical במקום crutical, אבל התכוונת ל-crucial.
+- שלב 3: מחפשים (Ctrl+F) את המילים מהטבלה של המילים הדומות, ובודקים כל אחת מהן.
+- שלב 4: קוראים פעם נוספת רק בשביל הפעלים. לכל פועל בהווה שואלים מי הנושא, ובודקים אם הפועל צריך s.
+- שלב 5: בכל צירוף של פועל ושם עצם, מתחילים מהשם ושואלים איזה פועל בא איתו.
+- שלב 6: קוראים לאט, משפט אחרי משפט. שמות, סכומים ותאריכים בודקים מול המקור.
 
 ### דוגמה מודרכת
 
@@ -1763,9 +1770,9 @@ I wish I ___ more time to review the draft.
 
 > We have received the bank's comments and ==analized== them. The new clause will not ==effect== the price, but ==it's== main purpose is to protect the ==principle== amount. ✗
 
-**בודק האיות.** בודק האיות מסמן רק מילה אחת, כי היא לא קיימת באנגלית: ==analized== צריכה להיות ==analyzed==. הסוף של המילה הזאת נכתב yze.
+**שלב 2: בודק האיות.** בודק האיות מסמן רק מילה אחת, כי היא לא קיימת באנגלית: ==analized== צריכה להיות ==analyzed==. הסוף של המילה הזאת נכתב yze.
 
-**המילים הדומות.** על שאר המילים בודק האיות שותק, כי הן מילים אמיתיות. לכן מחפשים אותן בעצמך:
+**שלב 3: המילים הדומות.** על שאר המילים בודק האיות שותק, כי הן מילים אמיתיות. לכן מחפשים אותן בעצמך:
 
 - המילה ==effect== באה בטיוטה אחרי will not, ושם צריך פועל, ״להשפיע״. לכן ==affect==.
 - המילה ==it's==: אם מחליפים אותה ב-it is, המשפט לא הגיוני. מדובר במטרה של הסעיף, ״המטרה שלו״. לכן ==its==.
@@ -1795,8 +1802,6 @@ I wish I ___ more time to review the draft.
 הסבר: בשורה 2 כתוב loose, שפירושה ״רופף״. הערבות לא נעשית רופפת. היא מאבדת משהו, ו״לאבד״ הוא lose. המילה effect בשורה הזאת פירושה ״תוקף״: אם ההלוואה תיפרע מוקדם, הערבות תאבד את התוקף שלה.
 
 בתיקון א׳ נוספה טעות. התוקף שייך לערבות, ״התוקף שלה״, ולכן its, בלי גרש. אם מחליפים את המילה ב-it is, המשפט לא הגיוני. בתיקון ג׳ המילה affect היא פעולה, אבל אחרי its בא דבר, ולכן effect.
-
-שאר השורות תקינות, ובשלוש מהן יש מילים מהדפוסים של שיעור 33: received, committee ו-committed.
 ```
 
 ### תרגול
@@ -2139,7 +2144,7 @@ If the deadline passes, the buyer will ___ the deposit.
 
 ## שיעור 35 - מבדק מסכם: הגהה של מייל חדש עם נושאי כל הקורס
 
-**משך משוער** · 19 דקות
+**משך משוער** · 21 דקות
 
 **רמת קושי** · מאתגר
 
@@ -2152,25 +2157,7 @@ If the deadline passes, the buyer will ___ the deposit.
 
 זה המבדק האחרון בקורס. כך זה גם בעבודה: לפני ששולחים מייל ללקוח, הטעויות לא מסודרות לפי נושא. הן מעורבבות, ומחפשים את כולן באותה קריאה.
 
-שגרת ההגהה לפני שליחה היא הכלי שנשאר איתך אחרי הקורס. אלה ששת השלבים שלה:
-
-- שלב 1: בודקים שהשפה של בודק האיות היא אנגלית של ארצות הברית.
-- שלב 2: מריצים בודק איות, ובודקים כל מילה שהוא מסמן. לא מקבלים בלי לחשוב את התיקון הראשון שהוא מציע. למשל, הוא עלול להציע critical במקום crutical, אבל התכוונת ל-crucial.
-- שלב 3: מחפשים (Ctrl+F) את המילים מהטבלה של המילים הדומות בשיעור 34, ובודקים כל אחת מהן.
-- שלב 4: קוראים פעם נוספת רק בשביל הפעלים. לכל פועל בהווה שואלים מי הנושא, ובודקים אם הפועל צריך s.
-- שלב 5: בכל צירוף של פועל ושם עצם, מתחילים מהשם ושואלים איזה פועל בא איתו.
-- שלב 6: קוראים לאט, משפט אחרי משפט. שמות, סכומים ותאריכים בודקים מול המקור.
-
-<details>
-<summary>איך מגדירים את בודק האיות לאנגלית של ארצות הברית</summary>
-
-הקורס מלמד איות אמריקאי. לכן הגדר את בודק האיות לאנגלית של ארצות הברית, בכל מקום שבו אתה כותב באנגלית. כך עושים את שלב 1:
-
-- ב-Word: מסמנים את כל הטקסט (Ctrl+A), ואז סקירה ← שפה ← הגדר שפת הגהה ← ״אנגלית (ארצות הברית)״. כדי שגם מסמכים חדשים ייבדקו כך, לוחצים באותו חלון על ״הגדר כברירת מחדל״.
-- ב-Outlook הקלאסי: עושים את אותו הדבר מתוך חלון של הודעה חדשה.
-- באייפון: הגדרות ← כללי ← מקלדת ← מקלדות ← הוסף מקלדת חדשה ← אנגלית (ארה״ב). כשכותבים באנגלית, עוברים למקלדת הזאת בלחיצה על מקש הגלובוס.
-
-</details>
+במבדק הזה תפעיל את שגרת ההגהה משיעור 34: קודם בודק האיות, אחר כך המילים הדומות, הפעלים והצירופים, ולבסוף קריאה איטית.
 
 קרא טיוטה של מייל ללקוח. בחלק מהשורות יש טעות. בשורות אחרות אין טעות, אבל יש בהן מילה שנראית חשודה. במקום שבו היא כתובה היא נכונה, ולכן משאירים אותה כמו שהיא.
 
@@ -2183,18 +2170,19 @@ If the deadline passes, the buyer will ___ the deposit.
 > 1. Thank you for your comments on the draft loan agreement, which we recieved this morning.
 > 2. Over the past week, we made some research on the bank's recent loans to the company.
 > 3. The list of conditions that the bank attached to its offer are longer than usual.
-> 4. Each of the shareholders has already agreed to sign a guarantee.
+> 4. Each of the shareholders, who were informed last week, has already agreed to sign a guarantee.
 > 5. We recommend that the company accept the offer, since the terms are acceptible.
 > 6. The agreement will sign as soon as the bank sends its final draft.
 > 7. If the company breaches this covenant, it will loose the right to draw the second tranche.
-> 8. The default that occured last year has been fully cured.
+> 8. The default that occurred last year had been cured before the bank sent its notice.
 > 9. The new interest rate will not effect the repayment schedule.
 > 10. However, the principle amount is now payable in four installments.
 > 11. Despite the bank's delays, we have met every deadline so far.
-> 12. The bank has not yet taken any steps to correct the payment schedule.
+> 12. If the bank took steps to correct the schedule, we would sign this week.
 > 13. We will do a conversation with the bank's lawyer next week.
 > 14. We wish she will agree to a lower fee.
-> 15. We look forward to receiving your comments.
+> 15. We look forward to receive your comments.
+> 16. Could you tell us when will the bank release the funds?
 
 ### שאלות המבדק
 
@@ -2212,21 +2200,20 @@ If the deadline passes, the buyer will ___ the deposit.
 
 **מיומנות** · משפט ארוך: מי הנושא
 
-באיזו מהשורות 3, 4 ו-15 יש טעות?
+באיזו מהשורות 3, 4 ו-8 יש טעות?
 
 - א׳. שורה 4
 - ב׳. שורה 3
-- ג׳. שורה 15
+- ג׳. שורה 8
 
 #### שאלה 3
 
 **מיומנות** · איות: מילים דומות
 
-בחר לכל מילה מהעמודה השנייה את האיות הנכון למקום שלה. ייתכן שהיא כבר נכונה.
+בחר לכל מילה מהעמודה השנייה את האיות הנכון למקום שלה.
 
 | שורה | המילה | האיות הנכון |
 | --- | --- | --- |
-| 6. …as soon as the bank sends its final draft. | its | [{its / it's / its'}] |
 | 7. …it will loose the right to draw the second tranche. | loose | [{lose / loose / loss}] |
 | 9. The new interest rate will not effect… | effect | [{affect / effect / afect}] |
 | 10. However, the principle amount… | principle | [{principal / principle / principel}] |
@@ -2235,13 +2222,12 @@ If the deadline passes, the buyer will ___ the deposit.
 
 **מיומנות** · איות: חזרה מעורבת
 
-הקלד מילה אחת: המילה שבסוגריים באיות הנכון. ייתכן שהיא כבר נכונה.
+הקלד מילה אחת: המילה שבסוגריים באיות הנכון.
 
 | שורה | המילה באיות הנכון |
 | --- | --- |
 | 1. …which we ___ this morning. (recieved) | [received] |
 | 5. …since the terms are ___. (acceptible) | [acceptable] |
-| 8. The default that ___ last year… (occured) | [occurred] |
 
 #### שאלה 5
 
@@ -2315,6 +2301,30 @@ We wish she will agree to a lower fee.
 - ב׳. צריך agrees במקום will agree.
 - ג׳. צריך hope במקום wish.
 
+#### שאלה 11
+
+**מיומנות** · to: לפני פעולה או לפני דבר
+
+מה צריך לתקן בשורה 15?
+
+We look forward to receive your comments.
+
+- א׳. צריך receiving במקום receive.
+- ב׳. צריך למחוק את to.
+- ג׳. כלום. השורה תקינה.
+
+#### שאלה 12
+
+**מיומנות** · שאלה בתוך משפט: סדר המילים
+
+מה צריך לתקן בשורה 16?
+
+Could you tell us when will the bank release the funds?
+
+- א׳. כלום. השורה תקינה.
+- ב׳. צריך when the bank will release the funds.
+- ג׳. צריך when does the bank release the funds.
+
 <details>
 <summary>פתח תשובות ומשוב אחרי שענית על כל השאלות</summary>
 
@@ -2323,7 +2333,7 @@ We wish she will agree to a lower fee.
 **תשובה נכונה - ג׳**
 
 - **א׳.** שורה 11 תקינה. במועד ״עומדים״ באנגלית עם meet, ואחרי have כותבים את הצורה השלישית, met.
-- **ב׳.** שורה 12 תקינה. צעדים ״נוקטים״ עם take, ואחרי has כותבים taken.
+- **ב׳.** שורה 12 תקינה. צעדים ״נוקטים״ עם take. גם מבנה התנאי נכון: על מצב דמיוני עכשיו כותבים בחלק שמתחיל ב-if עבר, took, ובחלק של התוצאה would.
 - **ג׳.** נכון. במהלך השבוע עשינו מחקר על ההלוואות של הבנק. מחקר הוא עבודה שמבצעים, ולכן כותבים did ולא made.
 
 > Over the past week, we ==did== some research on the bank's recent loans to the company. ✓
@@ -2334,15 +2344,13 @@ We wish she will agree to a lower fee.
 
 **תשובה נכונה - ב׳**
 
-- **א׳.** שורה 4 תקינה. הנושא הוא each, ״כל אחד״, כלומר נושא ביחיד, ולכן has. המילה shareholders באה מיד לפני הפועל, אבל היא לא הנושא.
+- **א׳.** שורה 4 תקינה. הנושא הוא each, ״כל אחד״, כלומר נושא ביחיד, ולכן has. התיאור who were informed last week רק מוסיף מידע על בעלי המניות, ולכן הוא בין פסיקים. הפועל were שבתוכו מתאים ל-shareholders, ברבים.
 - **ב׳.** נכון. מה שארוך מהרגיל הוא הרשימה. אם מכסים בדמיון את המילים שבין הנושא לבין הפועל, נשאר The list are, ורשימה אחת היא נושא ביחיד. לכן צריך is.
-- **ג׳.** שורה 15 תקינה. בצירוף look forward to, המילה to היא מילה קטנה, ולא חלק מהפועל. לכן הפועל שאחריה מקבל ing, ולכן כותבים receiving.
+- **ג׳.** שורה 8 תקינה. הכשל תוקן לפני שהבנק שלח את ההודעה, כלומר לפני אירוע אחר בעבר, ולכן had been cured, כמו בשיעור 11.
 
 > The list of conditions that the bank attached to its offer ==is== longer than usual. ✓
 
 #### שאלה 3
-
-בשורה 6 המילה its תקינה. אם מחליפים אותה ב-it is, המשפט לא הגיוני. מדובר בטיוטה של הבנק, כלומר בשייכות, ולכן its, בלי גרש.
 
 בשורה 7 החברה תאבד את הזכות, ו״לאבד״ הוא lose. המילה loose פירושה ״רופף״.
 
@@ -2358,11 +2366,6 @@ We wish she will agree to a lower fee.
 
 בשורה 5, כשמורידים את הסיומת נשארת accept, מילה שלמה, ולכן acceptable.
 
-בשורה 8 המילה occur נגמרת בתנועה אחת ועיצור אחד, וההברה האחרונה נשמעת חזק:
-
-> oc-CUR → occurred ✓
-
-לכן מכפילים את ה-r.
 
 #### שאלה 5
 
@@ -2426,13 +2429,33 @@ We wish she will agree to a lower fee.
 
 > We ==hope== she will agree to a lower fee. ✓
 
+#### שאלה 11
+
+**תשובה נכונה - א׳**
+
+- **א׳.** נכון. בצירוף look forward to, המילה to היא מילה קטנה, ולא חלק מהפועל. אפשר לשים אחריה דבר, כמו your comments, ולכן הפועל שבא אחריה מקבל ing, וכותבים receiving.
+- **ב׳.** הצירוף הוא look forward to, והמילה to היא חלק ממנו. בלי to הצירוף לא שלם.
+- **ג׳.** השורה לא תקינה. אחרי to של מילה קטנה לא בא הפועל כמו שהוא.
+
+> We look forward to ==receiving== your comments. ✓
+
+#### שאלה 12
+
+**תשובה נכונה - ב׳**
+
+- **א׳.** השורה לא תקינה. השאלה האמיתית היא Could you tell us. החלק שאחרי when הוא שאלה בתוך משפט, ובו סדר המילים כמו במשפט רגיל: קודם הנושא, ואחריו הפועל.
+- **ב׳.** נכון. מבקשים מהלקוח לומר מתי הבנק ישחרר את הכספים. בשאלה בתוך משפט כותבים קודם את הנושא, the bank, ואחריו את הפועל, will release. סימן השאלה בסוף נשאר, כי כל המשפט הוא שאלה.
+- **ג׳.** גם does יוצר סדר של שאלה, ולא סדר של משפט רגיל. וחוץ מזה, הבנק ישחרר את הכספים בעתיד, ולכן צריך will.
+
+> Could you tell us when ==the bank will== release the funds? ✓
+
 </details>
 
 ### סיכום
 
 אמור לעצמך את ששת השלבים של שגרת ההגהה, ואז חזור לפתיחת השיעור ובדוק מה פספסת.
 
-- שורה שנראית חשודה לא תמיד שגויה. למשל, המילה its בשורה 6 והפועל breaches בשורה 7 כתובים נכון.
+- שורה שנראית חשודה לא תמיד שגויה. למשל, הפסיקים בשורה 4, הפועל breaches בשורה 7 ו-had been cured בשורה 8 כתובים נכון.
 - בודק איות לא יתפוס מילה אמיתית במקום הלא נכון, כמו loose במקום lose. את המילים האלה מחפשים בעצמך, לפי הטבלה של המילים הדומות.
 - הפועל בצירוף נבחר לפי המילה שבאה אחריו, ולא לפי התרגום לעברית: do research, have a conversation, take steps.
 - לפני שמוסיפים או מוחקים s, שואלים מי הנושא, ומה בא לפני הפועל: אחרי that של המלצה הפועל בא בצורה הבסיסית.
