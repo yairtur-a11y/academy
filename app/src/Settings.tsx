@@ -8,7 +8,7 @@ import {
   type Settings,
 } from './progress'
 import { courseMeta } from './content'
-import { exportLog, logCount } from './log'
+import { exportLog, logCount, sendKey, sendLog, setSendKey } from './log'
 import { BackBar } from './ui'
 
 /** A row of mutually exclusive choices, shown as a segmented control. */
@@ -47,6 +47,10 @@ function Choice<K extends keyof Settings>({
 export function SettingsPage() {
   const p = useProgress()
   const [msg, setMsg] = useState<string | null>(null)
+  const [logMsg, setLogMsg] = useState<string | null>(null)
+  const [sending, setSending] = useState(false)
+  const [hasKey, setHasKey] = useState(() => !!sendKey())
+  const [keyInput, setKeyInput] = useState('')
 
   return (
     <main className="page tool settings">
@@ -183,14 +187,54 @@ export function SettingsPage() {
       <section aria-labelledby="s-log">
         <h2 id="s-log" className="settings-h">יומן למידה</h2>
         <p className="meta">
-          כל תשובה שאתה נותן, בכל הקורסים, נרשמת ביומן במכשיר: מה ענית, אם צדקת, באיזה שיעור ובאיזו מיומנות. שמור את
-          הקובץ בתיקייה שמסתנכרנת למחשב, ושאל את Claude איפה אתה טועה. עד עכשיו נרשמו {logCount()} תשובות.
+          כל תשובה שאתה נותן, בכל הקורסים, נרשמת ביומן במכשיר: מה ענית, אם צדקת, באיזה שיעור ובאיזו מיומנות. שלח אותו ל-Claude,
+          ושאל איפה אתה טועה. עד עכשיו נרשמו {logCount()} תשובות.
         </p>
         <div className="backup-actions">
+          <button
+            className="btn primary"
+            disabled={!hasKey || sending}
+            onClick={async () => {
+              setSending(true)
+              const r = await sendLog()
+              setSending(false)
+              setLogMsg(r.message)
+            }}
+          >
+            {sending ? 'שולח…' : 'שליחת היומן ל-Claude'}
+          </button>
           <button className="btn" onClick={() => exportLog()}>
-            ייצוא יומן למידה
+            ייצוא לקובץ
           </button>
         </div>
+        {logMsg && (
+          <p className="meta" role="status">
+            {logMsg}
+          </p>
+        )}
+        <details className="send-key">
+          <summary>{hasKey ? 'מפתח השליחה שמור. החלפה או מחיקה' : 'מפתח שליחה: הדבק פעם אחת'}</summary>
+          <p className="meta">המפתח נשמר רק במכשיר הזה, ולא נכלל בגיבוי. השאר ריק ושמור כדי למחוק אותו.</p>
+          <input
+            type="password"
+            dir="ltr"
+            autoComplete="off"
+            aria-label="מפתח שליחה"
+            value={keyInput}
+            onChange={(e) => setKeyInput(e.target.value)}
+          />
+          <button
+            className="btn"
+            onClick={() => {
+              setSendKey(keyInput)
+              setHasKey(!!sendKey())
+              setKeyInput('')
+              setLogMsg(sendKey() ? 'המפתח נשמר.' : 'המפתח נמחק.')
+            }}
+          >
+            שמירה
+          </button>
+        </details>
       </section>
 
       <section aria-labelledby="s-reset">

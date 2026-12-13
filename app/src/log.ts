@@ -117,3 +117,41 @@ export async function exportLog() {
   const file = new File([JSON.stringify(body, null, 1)], `academy-log-${date}.json`, { type: 'application/json' })
   await shareFile(file, 'יומן למידה')
 }
+
+// Sending the log: the learner's own private GitHub repository receives each export as a file,
+// so Claude can fetch it from there. The key is a fine-grained token the learner creates for that
+// repository only (Contents: read and write). It stays on this device, under its own storage key,
+// outside progress and backups.
+const SEND_REPO = 'yairtur-a11y/academy-logs'
+const SEND_KEY = 'academy:log-send-key'
+
+export const sendKey = () => localStorage.getItem(SEND_KEY) ?? ''
+export function setSendKey(key: string) {
+  if (key.trim()) localStorage.setItem(SEND_KEY, key.trim())
+  else localStorage.removeItem(SEND_KEY)
+}
+
+/** Uploads the whole log as logs/academy-log-<time>.json. Resolves to a message for the learner. */
+export async function sendLog(): Promise<{ ok: boolean; message: string }> {
+  const key = sendKey()
+  if (!key) return { ok: false, message: 'קודם צריך להדביק את מפתח השליחה.' }
+  const now = new Date().toISOString()
+  const body = JSON.stringify({ exported: now, entries: read() }, null, 1)
+  const bytes = new TextEncoder().encode(body)
+  let bin = ''
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
+  const path = `logs/academy-log-${now.replace(/[:.]/g, '-')}.json`
+  try {
+    const res = await fetch(`https://api.github.com/repos/${SEND_REPO}/contents/${path}`, {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${key}`, Accept: 'application/vnd.github+json' },
+      body: JSON.stringify({ message: `Log ${now}`, content: btoa(bin) }),
+    })
+    if (res.ok) return { ok: true, message: `היומן נשלח (${read().length} תשובות). אפשר לבקש מ-Claude לבדוק אותו.` }
+    if (res.status === 401 || res.status === 403 || res.status === 404)
+      return { ok: false, message: 'השליחה נדחתה: המפתח לא תקין, פג תוקפו, או שאין לו הרשאה למאגר היומנים.' }
+    return { ok: false, message: `השליחה נכשלה (קוד ${res.status}). נסה שוב מאוחר יותר.` }
+  } catch {
+    return { ok: false, message: 'אין חיבור לאינטרנט. נסה שוב כשיש חיבור.' }
+  }
+}

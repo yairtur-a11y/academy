@@ -841,3 +841,8 @@ span.fill-cell.reveal { inline-size: auto; min-inline-size: 6.5em; max-inline-si
 mark.hl { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 2px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) mark.hl { background: #6b5310; } }
 :root[data-theme='dark'] mark.hl { background: #6b5310; }
+
+/* Log send key: input and button on one row. */
+.send-key { margin-block-start: 0.75rem; }
+.send-key summary { cursor: pointer; color: var(--accent); }
+.send-key input { width: 100%; box-sizing: border-box; margin-block: 0.5rem; padding: 0.5rem; font: inherit; border: 1px solid var(--line, #ccc); border-radius: 8px; background: var(--surface); color: inherit; }
