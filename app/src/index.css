@@ -1000,3 +1000,4 @@ h2 { font-weight: 700; }
 
 .owl.owl-start { justify-content: flex-start; margin-block: 12px 4px; }
 .tool > .owl, .syllabus > .owl { margin-block: 14px 4px; }
+.owl-en .owl-bubble { border-radius: 18px 18px 18px 4px; } /* the tail points at the owl, now on the left */

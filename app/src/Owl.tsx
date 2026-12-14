@@ -18,7 +18,8 @@ export type Mood = keyof typeof art
 export function Owl({ mood, line, size = 84, start }: { mood: Mood; line?: string; size?: number; start?: boolean }) {
   const en = !!line && !/[\u0590-\u05FF]/.test(line)
   return (
-    <div className={`owl${start ? ' owl-start' : ''}`} style={{ '--owl': `${size}px` } as CSSProperties}>
+    // An English line reads left to right, so the owl stands on the left with the bubble after it.
+    <div className={`owl${start ? ' owl-start' : ''}${en ? ' owl-en' : ''}`} dir={en ? 'ltr' : undefined} style={{ '--owl': `${size}px` } as CSSProperties}>
       <img src={art[mood]} alt="" width={size} height={size} />
       {line && (
         <p className="owl-bubble" lang={en ? 'en' : 'he'} dir={en ? 'ltr' : 'rtl'}>
