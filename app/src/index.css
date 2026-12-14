@@ -973,8 +973,9 @@ h2 { font-weight: 700; }
 .academy-band .owl { margin-block-end: 8px; }
 .academy-band .owl-bubble { background: #fff6e2; color: #173b35; }
 .done .owl { flex-direction: column; margin-block-end: 4px; }
-.verdict.has-owl { display: flow-root; }
-.verdict-owl { float: inline-end; inline-size: 44px; block-size: 44px; margin-inline-start: 10px; }
+.verdict.has-owl { position: relative; }
+.verdict.has-owl .verdict-line { padding-inline-end: 46px; min-block-size: 36px; }
+.verdict-owl { position: absolute; inset-block-start: 8px; inset-inline-end: 10px; inline-size: 40px; block-size: 40px; }
 @media (prefers-reduced-motion: no-preference) {
   .owl img, .verdict-owl { animation: owl-arrive 0.2s ease-out; }
   @keyframes owl-arrive { from { transform: translateY(4px); opacity: 0.6; } }
@@ -983,3 +984,12 @@ h2 { font-weight: 700; }
 /* reading progress: a thin bar along the bottom edge of the lesson tabs, filling from the right */
 .read-progress { position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 4px; background: var(--accent-soft); }
 .read-progress span { display: block; block-size: 100%; background: var(--accent); border-start-end-radius: 3px; border-end-end-radius: 3px; transition: inline-size 0.08s linear; }
+
+/* body text is justified (titles, buttons, tables and centred screens are not) */
+.prose p, .prose li, .verdict p, .verdict li, .principle, .objective p, .objective li,
+.lede, .summary li, .summary-list li, .tool-explain p, .g-entry dd p, .card > p {
+  text-align: justify;
+}
+.done > p, .done > .lede, .empty p, .score p { text-align: center; }
+/* English sentences and question prompts keep normal alignment, so their words never spread apart */
+[dir='ltr'], [dir='ltr'] p, [dir='ltr'] li, blockquote p, .q-prompt, .q-prompt p, .verdict-line { text-align: start; }
