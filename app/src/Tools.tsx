@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react'
 import {
+  courseMeta,
   findQuestion,
   findSection,
   getLesson,
@@ -13,6 +14,7 @@ import {
 } from './content'
 import { dueQuestionIds, nextReviewDate, reviewAnswer, setNote, setSummary, toggleSaved, useProgress } from './progress'
 import { Blocks, Inline, OptionWhy, Principle, ltr } from './Text'
+import { Owl, owlLine } from './Owl'
 import { ReviewTable } from './TruthTable'
 import { logChoice } from './log'
 import { BackBar, Sheet, go, href, openTerm, useOpenTerm } from './ui'
@@ -393,9 +395,7 @@ export function ReviewPage() {
       <main className="page tool">
         <BackBar title="חזרה מרווחת" />
         <div className="done">
-          <p className="done-mark" aria-hidden="true">
-            ✓
-          </p>
+          <Owl mood="review" size={112} line={owlLine(courseMeta.id, 'Nice work!', 'עבודה יפה!')} />
           <h1>סיימת את החזרה להיום</h1>
           <p className="lede">
             {right} מתוך {queue.length} נכונות

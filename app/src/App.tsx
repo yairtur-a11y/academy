@@ -27,6 +27,7 @@ import {
   useProgress,
 } from './progress'
 import { LessonView } from './Lesson'
+import { Owl, owlLine } from './Owl'
 import { SettingsPage } from './Settings'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
 import { HomeButton, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go, goApp, href } from './ui'
@@ -273,11 +274,13 @@ function AcademyHome() {
   useProgress() // re-render when progress changes
   const lastId = lastCourseId()
   const courses = [...catalog].sort((a, b) => Number(b.id === lastId) - Number(a.id === lastId))
+  const started = catalog.some((c) => progressIn(c.id).completed.length > 0 || !!continuePoint(c.index, progressIn(c.id))?.inProgress)
   const total = catalog.reduce((n, c) => n + progressIn(c.id).completed.filter((id) => c.index.some((l) => l.id === id)).length, 0)
   return (
     <main className="page home academy">
       <header className="academy-band">
         <SettingsButton />
+        <Owl mood="welcome" line={started ? 'Welcome back!' : 'Ready to learn?'} size={80} />
         <h1>{APP_NAME}</h1>
         {total > 0 && <p>{total === 1 ? 'שיעור אחד הושלם' : `${total} שיעורים הושלמו`}</p>}
       </header>
@@ -341,6 +344,11 @@ function Home() {
           <span aria-hidden="true">›</span> כל הקורסים
         </a>
         <SettingsButton />
+        <Owl
+          mood="curious"
+          size={72}
+          line={done || continuePoint(lessons, p)?.inProgress ? owlLine(courseMeta.id, "Let's keep going.", 'ממשיכים?') : owlLine(courseMeta.id, 'Ready to learn?', 'מוכנים להתחיל?')}
+        />
         {courseMeta.kind && <p className="band-kind">{courseMeta.kind}</p>}
         <h1>{courseMeta.title}</h1>
       </header>

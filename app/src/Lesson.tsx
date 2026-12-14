@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { NoteSheet, RecallSummary, SaveForReview } from './Tools'
+import { Owl, VerdictOwl, owlLine } from './Owl'
 import {
   STEP_LABEL,
+  courseMeta,
   getUnit,
   isLastInUnit,
   lessonScreens,
@@ -426,14 +428,16 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
 
       <div ref={verdictRef} aria-live="polite">
         {tries.length > 0 && !done && (
-          <div className="verdict wrong">
+          <div className="verdict wrong has-owl">
+            <VerdictOwl right={false} />
             <p className="verdict-line">לא מדויק. נסה שוב.</p>
             <OptionWhy items={why(wrongs)} />
             <p className="meta">נשאר לך עוד ניסיון אחד.</p>
           </div>
         )}
         {solved && (
-          <div className="verdict right">
+          <div className="verdict right has-owl">
+            <VerdictOwl right />
             <p className="verdict-line">{tries.length === 1 ? 'נכון!' : 'נכון, בניסיון השני.'}</p>
             <OptionWhy items={why(tries)} />
             {q.principle && (
@@ -442,7 +446,8 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
           </div>
         )}
         {failed && (
-          <div className="verdict wrong">
+          <div className="verdict wrong has-owl">
+            <VerdictOwl right={false} />
             <p className="verdict-line">התשובה הנכונה מסומנת בירוק.</p>
             <OptionWhy items={why(q.options.map((o) => o.id))} />
             {q.principle && (
@@ -755,9 +760,13 @@ function Done({ lesson }: { lesson: Lesson }) {
 
   return (
     <section className="done" aria-live="polite">
-      <p className="done-mark" aria-hidden="true">
-        ✓
-      </p>
+      {unitEnd ? (
+        <Owl mood="graduate" size={112} line={owlLine(courseMeta.id, 'Unit complete!', 'היחידה הושלמה!')} />
+      ) : q && q.last / q.total < 0.8 ? (
+        <Owl mood="encourage" size={112} line={owlLine(courseMeta.id, 'Almost there!', 'כמעט!')} />
+      ) : (
+        <Owl mood="celebrate" size={112} line={owlLine(courseMeta.id, 'Well done!', 'כל הכבוד!')} />
+      )}
       <h1>{unitEnd ? `סיימת את יחידה ${unit!.number}` : 'השיעור הושלם'}</h1>
       <p className="lede">{lesson.title}</p>
       {q && (

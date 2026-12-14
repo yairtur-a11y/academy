@@ -1,0 +1,37 @@
+import type { CSSProperties } from 'react'
+import celebrate from './assets/owl/celebrate.svg'
+import correct from './assets/owl/correct.svg'
+import curious from './assets/owl/curious.svg'
+import encourage from './assets/owl/encourage.svg'
+import graduate from './assets/owl/graduate.svg'
+import review from './assets/owl/review.svg'
+import welcome from './assets/owl/welcome.svg'
+
+const art = { welcome, curious, celebrate, graduate, correct, encourage, review }
+export type Mood = keyof typeof art
+
+/** The academy owl: decorative (empty alt), with an optional short line in a bubble.
+ *  English lines get lang="en" and dir="ltr"; Hebrew lines keep the page direction. */
+export function Owl({ mood, line, size = 84 }: { mood: Mood; line?: string; size?: number }) {
+  const en = !!line && !/[\u0590-\u05FF]/.test(line)
+  return (
+    <div className="owl" style={{ '--owl': `${size}px` } as CSSProperties}>
+      <img src={art[mood]} alt="" width={size} height={size} />
+      {line && (
+        <p className="owl-bubble" lang={en ? 'en' : 'he'} dir={en ? 'ltr' : 'rtl'}>
+          {line}
+        </p>
+      )}
+    </div>
+  )
+}
+
+/** A small owl beside a verdict: no words, the verdict already says it. */
+export function VerdictOwl({ right }: { right: boolean }) {
+  return <img className="verdict-owl" src={right ? art.correct : art.encourage} alt="" width={44} height={44} />
+}
+
+/** The owl speaks English in the English courses and Hebrew elsewhere. */
+export function owlLine(courseId: string, en: string, he: string) {
+  return courseId.startsWith('english') ? en : he
+}
