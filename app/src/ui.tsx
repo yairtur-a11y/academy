@@ -1,4 +1,5 @@
 import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
+import homeOwl from './assets/owl/welcome.svg'
 import { loadedCourseId } from './content'
 
 // Routes inside a course start with its id: #/logic/syllabus. App-wide pages don't: #/settings.
@@ -45,10 +46,8 @@ export function IconButton({
 
 export const HomeButton = ({ onClick }: { onClick?: () => void }) => (
   <IconButton label="בית" onClick={onClick ?? (() => go(''))}>
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 11 12 4l9 7" />
-      <path d="M5 10v10h5v-6h4v6h5V10" />
-    </svg>
+    {/* The home button is the academy's owl. */}
+    <img className="home-owl" src={homeOwl} alt="" width={32} height={32} />
   </IconButton>
 )
 
