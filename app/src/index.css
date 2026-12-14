@@ -908,6 +908,7 @@ mark.hl.bad { background: #f6c8c2; }
   .stepper {
     display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 12px;
     padding-inline: 24px; overflow: visible; /* previous at the right edge, next at the left, like the bar above */
+    padding-block: 10px 16px; /* room under the buttons for the reading progress bar */
   }
   .stepper ol { margin: 0; padding-inline: 0; }
   .step-side { display: block; }
