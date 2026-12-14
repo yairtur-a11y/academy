@@ -126,7 +126,7 @@ export default function App() {
 
 /**
  * On a computer: one bar fixed at the top of every screen, with the same buttons in the same places
- * (home, lesson list and settings on the right; the lesson note alone on the left). The screens' own top buttons are
+ * (home, lesson list and settings on the right; in a lesson, settings moves to the left beside the note). The screens' own top buttons are
  * hidden there by the CSS; on a phone this bar is hidden and the screens keep their buttons.
  */
 function DeskBar({ isAcademy, lessonId, noteHere }: { isAcademy: boolean; lessonId: string | null; noteHere: boolean }) {
@@ -134,11 +134,11 @@ function DeskBar({ isAcademy, lessonId, noteHere }: { isAcademy: boolean; lesson
   const lesson = lessonId ? getLesson(lessonId) : null
   const unit = lesson ? getUnit(lesson.unitId) : null
   return (
-    <nav className="desk-bar" aria-label="ניווט ראשי">
+    <nav className={`desk-bar${lesson ? ' in-lesson' : ''}`} aria-label="ניווט ראשי">
       <div className="top-actions">
         <HomeButton onClick={isAcademy ? () => goApp('') : undefined} />
         {!isAcademy && <SyllabusButton />}
-        <SettingsButton />
+        {!lesson && <SettingsButton />}
       </div>
       {/* In a lesson the bar also carries its name, so a computer shows one top bar instead of two. */}
       {!lesson ? (
@@ -157,6 +157,8 @@ function DeskBar({ isAcademy, lessonId, noteHere }: { isAcademy: boolean; lesson
         {lesson && noteHere && (
           <NoteButton hasNote={!!p.notes[lesson.id]?.trim()} onClick={() => dispatchEvent(new Event(OPEN_NOTE))} />
         )}
+        {/* In a lesson: home and lesson list on the right, note and settings on the left. */}
+        {lesson && <SettingsButton />}
       </div>
     </nav>
   )

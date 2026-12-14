@@ -1003,3 +1003,43 @@ h2 { font-weight: 700; }
 .tool > .owl, .syllabus > .owl { margin-block: 14px 4px; }
 .owl-en .owl-bubble { border-radius: 18px 18px 18px 4px; } /* the tail points at the owl, now on the left */
 .icon-btn .home-owl { display: block; inline-size: 32px; block-size: 32px; }
+
+/* ---------- lesson bars (14.12.2026): a steel blue top bar and a floating white steps card ---------- */
+
+/* Top bar: steel blue across the whole width, white text and icons, buttons without frames. */
+.lesson-top, .desk-bar.in-lesson { background: var(--band); color: #fff; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.lesson-top .top-kicker, .desk-bar.in-lesson .top-kicker { color: rgb(255 255 255 / 0.78); font-weight: 500; }
+.lesson-top .top-name, .desk-bar.in-lesson .top-name { color: #fff; font-weight: 700; }
+.lesson-top .icon-btn, .desk-bar.in-lesson .icon-btn { background: transparent; border: 0; color: #fff; box-shadow: none; }
+.lesson-top .icon-btn:hover, .desk-bar.in-lesson .icon-btn:hover { background: rgb(255 255 255 / 0.14); }
+.lesson-top .icon-btn.has-note, .desk-bar.in-lesson .icon-btn.has-note { background: rgb(255 255 255 / 0.2); color: #fff; }
+.lesson-top .icon-btn:focus-visible, .desk-bar.in-lesson .icon-btn:focus-visible { outline-color: #fff; }
+
+/* Steps: a white card floating over the page, as wide as the reading column. */
+.lesson-shell .stepper {
+  margin: 10px auto 6px; inline-size: calc(100% - 24px); max-inline-size: calc(var(--measure) + 32px); box-sizing: border-box;
+  inset-block-start: calc(60px + env(safe-area-inset-top) + 8px);
+  background: var(--surface); border: 0; border-radius: 18px;
+  box-shadow: 0 1px 2px rgb(29 52 71 / 0.06), 0 8px 24px rgb(29 52 71 / 0.10);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  overflow: visible; /* the tabs scroll inside the list instead */
+}
+/* While scrolling, the gap above the card is page colour, so text never shows between the bars. */
+.lesson-shell .stepper::before {
+  content: ''; position: absolute; z-index: -1; inset-inline: -12px; /* the card's side margin on a phone, so the page never scrolls sideways */ inset-block-end: 100%; block-size: 16px; background: var(--bg);
+}
+.lesson-shell .stepper ol { padding: 8px 10px 12px; justify-content: center; overflow-x: auto; scrollbar-width: none; }
+.lesson-shell .step-chip { border: 0; background: transparent; text-decoration: none; padding-inline: 14px; }
+.lesson-shell .step-chip.current { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.lesson-shell .read-progress { inset-inline: 18px; border-radius: 3px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .lesson-shell .stepper { box-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35); } }
+:root[data-theme='dark'] .lesson-shell .stepper { box-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35); }
+
+@media (min-width: 900px) and (hover: hover) {
+  .lesson-shell .stepper { inset-block-start: calc(var(--desk-h) + 14px); margin-block: 14px 8px; padding: 10px 12px 16px; column-gap: 8px; inline-size: auto; }
+  .lesson-shell .stepper ol { padding: 0; }
+  .lesson-shell .stepper::before { inset-inline: -24px; }
+  .lesson-shell .step-side .btn { padding-inline: 16px; }
+  .lesson-shell .step-side:first-child .btn { border: 0; background: transparent; }
+  .lesson-shell .step-side:first-child .btn:not(:disabled):hover { background: var(--accent-soft); }
+}
