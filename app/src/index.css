@@ -979,3 +979,7 @@ h2 { font-weight: 700; }
   .owl img, .verdict-owl { animation: owl-arrive 0.2s ease-out; }
   @keyframes owl-arrive { from { transform: translateY(4px); opacity: 0.6; } }
 }
+
+/* reading progress: a thin bar along the bottom edge of the lesson tabs, filling from the right */
+.read-progress { position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 4px; background: var(--accent-soft); }
+.read-progress span { display: block; block-size: 100%; background: var(--accent); border-start-end-radius: 3px; border-end-end-radius: 3px; transition: inline-size 0.08s linear; }

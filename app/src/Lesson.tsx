@@ -150,6 +150,7 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
           </ol>
           <div className="step-side">{nextButton}</div>
           {blockNext && <p className="nav-hint step-side-hint">{blockNext}</p>}
+          {screen.kind !== 'practice' && screen.kind !== 'submit' && <ReadProgress key={screen.kind} />}
         </nav>
       )}
 
@@ -198,6 +199,33 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
           )}
         </footer>
       )}
+    </div>
+  )
+}
+
+/** A thin bar under the lesson tabs that fills as you scroll down a reading screen. Hidden when the screen fits. */
+function ReadProgress() {
+  const [pct, setPct] = useState<number | null>(null)
+  useEffect(() => {
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      setPct(max > 40 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : null)
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    const ro = new ResizeObserver(update) // opening an enrichment block changes the length
+    ro.observe(document.body)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      ro.disconnect()
+    }
+  }, [])
+  if (pct === null) return null
+  return (
+    <div className="read-progress" aria-hidden="true">
+      <span style={{ inlineSize: `${pct}%` }} />
     </div>
   )
 }
