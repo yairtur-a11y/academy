@@ -20,7 +20,7 @@
   --brown: #935229;
   --shadow: 0 1px 2px rgb(23 59 53 / 0.05), 0 6px 20px rgb(23 59 53 / 0.06);
   --radius: 18px;
-  --title: 'Frank Ruhl Libre', Georgia, 'Times New Roman', serif;
+  --title: var(--font); /* one font everywhere: titles follow the font chosen in the settings */
   --base: 18px;
   --measure: 36rem;
   --font: -apple-system, BlinkMacSystemFont, 'SF Hebrew', 'Segoe UI', 'Arial Hebrew', Arial, sans-serif;
