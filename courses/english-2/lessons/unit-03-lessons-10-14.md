@@ -2,9 +2,9 @@
 
 היחידה השלישית: מי פעל, ומה הושלם עד מתי. ביחידה הזאת נלמד לסמן באנגלית שני דברים שהעברית מסמנת בדרך אחרת: מי עושה את הפעולה, ומה כבר היה גמור, או יהיה גמור, עד רגע מסוים. כל השיעורים ביחידה נשענים על צורה אחת של הפועל, הצורה השלישית, ועל המילה have, שמסמנת ״קרה קודם״. היחידה מסתיימת במבדק: עדכון ללקוח על עיכוב בעסקה.
 
-## שיעור 10 - פעיל וסביל: מי עושה את הפעולה
+## שיעור 10 - פעיל וסביל, לפי מי שעושה את הפעולה
 
-**משך משוער** · 15 דקות
+**משך משוער** · 18 דקות
 
 **רמת קושי** · בינוני
 
@@ -12,44 +12,81 @@
 
 1. להבחין בין משפט שבו הנושא עושה את הפעולה, לבין משפט שבו מישהו אחר עושה אותה.
 2. לבנות את המשפט השני מצורה של be ומצורה מיוחדת של הפועל, שנקראת הצורה השלישית (למשל signed או written).
-3. לזהות את הצורה השלישית של פעלים נפוצים.
+3. לזהות את הצורה השלישית של פעלים נפוצים, ומתי דבר קורה מעצמו ולא צריך be.
 
 ### פתיחה
 
-השיעור פותח יחידה חדשה, על השאלה מי עשה את הפעולה ומה כבר הושלם. במיילים על עסקה מדברים הרבה על מה שנעשה למסמכים ולכספים: החוזה נחתם, התשלום הועבר, הדוח יוגש. בעברית ההבדל בין ״חתם״ לבין ״נחתם״ נמצא בתוך הפועל עצמו. באנגלית מוסיפים לפועל מילה, וכשהיא חסרה, המשפט אומר משהו אחר.
+שני המשפטים האלה מדברים על אותו חוזה:
 
-במבחן בחרת:
+> The client ==signed== the contract. ✓
+
+> The contract ==was signed== yesterday. ✓
+
+במשפט הראשון הלקוח הוא זה שחתם. במשפט השני החוזה נחתם, ולא כתוב מי חתם עליו. בעברית ההבדל בין ״חתם״ לבין ״נחתם״ נמצא בתוך הפועל עצמו. באנגלית מוסיפים לפני הפועל מילה, כאן was, ומשנים את הצורה שלו.
+
+במיילים על עסקה כותבים כל הזמן מה נעשה למסמכים ולכספים. כשהמילה הזאת חסרה, המשפט אומר שהמסמך עשה משהו בעצמו.
+
+במבחן הרמה רצית לומר שהדוח יהיה מוכן עד סוף השבוע, ובחרת:
 
 > The report will finish by the end of the week. ✗
 
-יש כאן טעות. לפני שתמשיך, שאל את עצמך: האם הדוח הוא זה שמסיים משהו? נסה לתקן, ורק אז פתח את התשובה.
+נסה לתקן את המשפט בעצמך, ורק אז פתח את התשובה.
 
 <details>
 <summary>הצג את הנוסח הנכון</summary>
 
 > The report will ==be finished== by the end of the week. ✓
 
-דוח לא מסיים כלום בעצמו. מישהו אחר מסיים אותו, ולכן מוסיפים be, ואחריו את הצורה finished. בשיעור הזה נלמד את המבנה הזה מהיסוד.
+הנוסח שבחרת תקין דקדוקית, אבל הוא אומר שהדוח ייגמר מעצמו, כמו פגישה שנגמרת. דוח לא נגמר מעצמו: מישהו מסיים לכתוב אותו. לכן מוסיפים be אחרי will, ואחריו בא הפועל בצורה finished.
 
 </details>
 
-### לכל פועל יש שלוש צורות
+### הנושא עושה את הפעולה בעצמו, או שמישהו עושה לו אותה
 
-לכל פועל באנגלית יש שלוש צורות שצריך להכיר:
+בשיעור 1 ראית שהנושא הוא מי שהמשפט מדבר עליו, ושהוא לא תמיד מי שעושה את הפעולה. ההבדל הזה קובע איך כותבים את הפועל.
 
-- צורת הבסיס, כלומר הפועל כמו שהוא מופיע במילון, וכמו שהוא בא אחרי will, למשל sign.
+> The bank ==transferred== the payment. ✓
+
+המשפט הזה מדבר על הבנק, והבנק הוא זה שהעביר את התשלום. משפט שבו הנושא עושה את הפעולה בעצמו נקרא בדקדוק משפט פעיל (active).
+
+> The payment ==was transferred== on Monday. ✓
+
+המשפט הזה מדבר על התשלום. התשלום לא העביר כלום. מישהו העביר אותו, ולא כתוב מי. משפט שבו מישהו עושה לנושא את הפעולה נקרא משפט סביל (passive).
+
+כשרוצים לומר בכל זאת מי עשה את הפעולה, מוסיפים בסוף את המילה by, ״על ידי״, ואחריה את מי שעשה:
+
+> The payment was transferred by the bank. ✓
+
+לכן השאלה שקובעת את הצורה היא לא ״מה קרה?״, אלא ״האם הנושא עשה את הפעולה בעצמו, או שמישהו עשה לו אותה?״.
+
+**נסה עכשיו.** בכל משפט, האם הנושא עשה את הפעולה בעצמו? רק אחרי שתחליט, פתח את התשובה.
+
+> The lawyer sent the letter on Friday. ✓
+
+> The letter was sent on Friday. ✓
+
+<details>
+<summary>הצג תשובה</summary>
+
+במשפט הראשון עורך הדין שלח את המכתב, ולכן זה משפט פעיל. במשפט השני מישהו שלח את המכתב, ולכן זה משפט סביל.
+
+</details>
+
+### משפט סביל בנוי משני חלקים: צורה של be, והצורה השלישית של הפועל
+
+במשפט הסביל שראית יש שני חלקים:
+
+> The payment ==was transferred==. ✓
+
+החלק הראשון, was, הוא צורה של be. החלק השני, transferred, הוא צורה מיוחדת של הפועל, שנקראת הצורה השלישית (past participle).
+
+היא נקראת ״שלישית״ כי לכל פועל יש שלוש צורות שצריך להכיר:
+
+- צורת הבסיס, כלומר הפועל כמו שהוא במילון, וכמו שהוא בא אחרי will בשיעור 3, למשל sign.
 - צורת העבר, למשל signed.
-- הצורה השלישית (past participle), למשל signed.
+- הצורה השלישית, למשל signed.
 
-בשיעורים של היחידה הזאת, הצורה השלישית באה תמיד אחרי מילה אחרת. למשל, אחרי have, has או had:
-
-> I have signed the contract. ✓
-
-והיא באה גם אחרי צורה של be, כמו is, was או been. על זה השיעור הזה:
-
-> The contract was signed yesterday. ✓
-
-בפעלים רגילים העבר מסתיים ב-ed, והצורה השלישית זהה לו, כמו בפועל sign. בהרבה פעלים נפוצים יש לה צורה משלה, ולומדים אותה בעל פה. הטבלה הזאת תלווה אותך בכל היחידה:
+בפעלים רגילים העבר מסתיים ב-ed, והצורה השלישית זהה לו. לכן במילים signed ו-transferred לא רואים הבדל. אבל בהרבה פעלים נפוצים לצורה השלישית יש צורה משלה, ואותה לומדים בעל פה:
 
 | צורת הבסיס | עבר | הצורה השלישית |
 | --- | --- | --- |
@@ -78,50 +115,46 @@
 
 </details>
 
-שים לב לשורות שבהן העבר והצורה השלישית שונים, כמו wrote ו-written. אחרי have ואחרי be כותבים רק את הצורה השלישית:
+במשפט סביל, אחרי צורה של be באה הצורה השלישית, ולא צורת העבר. כשהן שונות זו מזו, כמו written ו-wrote, הטעות בולטת:
 
 > The letter was ==wrote== by the CEO. ✗
 
 > The letter was ==written== by the CEO. ✓
 
-**נסה עכשיו.** השלם כל משפט בצורה השלישית של הפועל שבסוגריים, ורק אז פתח את התשובה:
+ואם חסר אחד משני החלקים, המשפט משתבש. בלי be, המשפט אומר שהנושא עושה את הפעולה בעצמו, כאילו המסמכים ישלחו משהו:
 
-> I have ___ the email to the client. (send)
+> The documents will ==send== tomorrow. ✗
+
+> The documents will ==be sent== tomorrow. ✓
+
+ובלי הצורה השלישית, המשפט שבור:
+
+> The contract will be ==sign== tomorrow. ✗
+
+> The contract will be ==signed== tomorrow. ✓
+
+**נסה עכשיו.** השלם כל משפט בצורה השלישית של הפועל שבסוגריים. רק אחרי שתחליט, פתח את התשובה.
+
+> The email was ___ to the client this morning. (send)
 
 > The contract was ___ by both parties. (sign)
 
-> Someone has ___ my laptop. (steal)
+> My laptop was ___ from the car last night. (steal)
 
 <details>
 <summary>הצג תשובה</summary>
 
-> I have ==sent== the email to the client. ✓
+> The email was ==sent== to the client this morning. ✓
 
 > The contract was ==signed== by both parties. ✓
 
-> Someone has ==stolen== my laptop. ✓
+> My laptop was ==stolen== from the car last night. ✓
+
+בשלושת המשפטים מישהו עשה את הפעולה לנושא, ולכן אחרי was באה הצורה השלישית. בפועל steal היא stolen, ולא צורת העבר stole.
 
 </details>
 
-### פעיל וסביל: מי עושה את הפעולה
-
-כזכור משיעור 1, הנושא הוא מי שהמשפט מדבר עליו. ברוב המשפטים הנושא הוא גם מי שעושה את הפעולה. אבל לא תמיד:
-
-> The client signed the contract. ✓
-
-> The contract was signed yesterday. ✓
-
-המשפט הראשון מדבר על הלקוח, והלקוח הוא זה שחתם. משפט כזה נקרא פעיל (active).
-
-המשפט השני מדבר על החוזה, אבל החוזה לא חתם על כלום. מישהו אחר חתם עליו, ולא כתוב בכלל מי. משפט כזה נקרא סביל (passive). כמו בעברית: ״הלקוח חתם על החוזה״, מול ״החוזה נחתם״.
-
-משפט סביל בנוי משני חלקים: צורה של be, ואחריה הצורה השלישית של הפועל. בדוגמה הזאת כתוב was, ואחריו signed.
-
-כשרוצים לומר מי עשה את הפעולה, מוסיפים בסוף את המילה by, ואחריה את מי שעשה:
-
-> The contract was signed by both parties. ✓
-
-### הצורה של be מראה את הזמן
+### הצורה של be מראה את הזמן, והצורה השלישית לא משתנה
 
 במשפט סביל, הצורה של be משתנה לפי הזמן, והצורה השלישית נשארת אותו דבר. השווה בין שתי העמודות:
 
@@ -139,17 +172,49 @@
 - אחרי will כותבים be, כי אחרי will הפועל בא כמו שהוא, כמו בשיעור 3.
 - אחרי has כותבים been.
 
-המילה been היא הצורה השלישית של be. שלוש הצורות שלו הן be, was ו-been. לכן אחרי has או have כותבים been, כמו שאחריהם כותבים כל צורה שלישית.
+המילה been היא הצורה השלישית של be. בפועל be, צורת הבסיס היא be, צורת העבר היא was או were, והצורה השלישית היא been. אחרי has או have באה הצורה השלישית, כמו בצירוף has signed משיעור 1, ולכן אחריהם כותבים been.
 
-כמו כל פועל, גם be מתאים לנושא. לנושא אחד כותבים is או was, ולכמה כותבים are או were:
+כמו כל פועל, גם be מתאים לנושא. לנושא ביחיד כותבים is או was, ולנושא ברבים כותבים are או were:
 
-> The documents were sent on Monday. ✓
+> The documents ==were== sent on Monday. ✓
 
-### הבדיקה: האם הנושא עושה את הפעולה בעצמו?
+**נסה עכשיו.** השלם את הצורה של be. רק אחרי שתחליט, פתח את התשובה.
 
-לפני שבוחרים צורה, שאל: האם הנושא עושה את הפעולה בעצמו? דוח לא מסיים, תשלום לא מעביר, חוזה לא חותם. אם התשובה היא לא, צריך צורה של be, ואחריה את הצורה השלישית.
+> The invoices ___ paid last week.
 
-הבדיקה היא על המשמעות, ולא על הפועל. אותו פועל יכול לבוא בלי be או עם be, לפי מה שהנושא עושה. פגישה באמת נגמרת מעצמה, ולכן אין צורך ב-be:
+> The contract will ___ signed tomorrow.
+
+> The payment has ___ transferred.
+
+<details>
+<summary>הצג תשובה</summary>
+
+> The invoices ==were== paid last week. ✓
+
+> The contract will ==be== signed tomorrow. ✓
+
+> The payment has ==been== transferred. ✓
+
+החשבוניות הן כמה, והן שולמו בעבר, ולכן were. אחרי will בא be, ואחרי has בא been.
+
+</details>
+
+### לפני שבוחרים צורה, שואלים אם מישהו עושה את הפעולה לנושא
+
+לפני שבוחרים צורה, שאל על הנושא: האם הוא עושה את הפעולה בעצמו, או שמישהו עושה לו אותה? דרך מהירה לבדוק היא לנסות לומר בעברית ״מישהו ___ אותו״, עם הפועל שבמשפט:
+
+| המשפט | האם מישהו עושה את זה לנושא? | ולכן |
+| --- | --- | --- |
+| The report will ___ by Friday. (finish) | כן, מישהו מסיים את הדוח | The report will ==be finished== by Friday. ✓ |
+| The buyer ___ the agreement on Monday. (sign) | לא, הקונה חתם בעצמו | The buyer ==signed== the agreement on Monday. ✓ |
+
+אם מישהו עושה את הפעולה לנושא, כותבים צורה של be, ואחריה את הצורה השלישית. אם הנושא עושה אותה בעצמו, לא כותבים be.
+
+### הבדיקה לא מספיקה כשהדבר קורה מעצמו, ואז לא כותבים be
+
+יש שני מקרים שבהם הנושא הוא דבר ולא אדם, ובכל זאת לא כותבים be.
+
+המקרה הראשון הוא פעלים כמו finish ו-start, שיכולים לתאר גם דבר שקורה מעצמו. פגישה באמת נגמרת מעצמה, ולכן אין כאן be:
 
 > The meeting will finish at five. ✓
 
@@ -159,27 +224,23 @@
 
 > The report will ==be finished== by Friday. ✓
 
-זו הייתה הטעות במבחן. בלי be, המשפט אומר שהדוח עצמו ״נגמר״, כמו פגישה.
+לכן עם פעלים כאלה שואלים לפי המשמעות: האם הדבר קורה מעצמו, או שמישהו עושה אותו?
 
-**שתי טעויות נפוצות.** משפט סביל צריך את שני החלקים. בלי be, המשפט אומר שהנושא עושה את הפעולה בעצמו:
+המקרה השני הוא פעלים כמו arrive, ״מגיע״, ו-happen, ״קורה״, שאי אפשר לעשות אותם לאף אחד. אי אפשר לומר ״מישהו הגיע את החבילה״, ולכן לפעלים האלה אין בכלל צורה עם be:
 
-> The documents will ==send== tomorrow. ✗
+> Your package will ==be arrived== tomorrow. ✗
 
-> The documents will ==be sent== tomorrow. ✓
+> Your package will ==arrive== tomorrow. ✓
 
-ובלי הצורה השלישית, המשפט שבור:
+במקרה הזה הבדיקה דווקא עובדת. אבל דוברי עברית כותבים לפעמים בטעות is arrived, ולכן כדאי להכיר את המקרה.
 
-> The contract will be ==sign== tomorrow. ✗
-
-> The contract will be ==signed== tomorrow. ✓
-
-**נסה עכשיו.** השלם כל משפט, ורק אז פתח את התשובה:
+**נסה עכשיו.** בחר את הצורה המתאימה. רק אחרי שתחליט, פתח את התשובה.
 
 > The buyer ___ the agreement on Monday. (signed / was signed)
 
-> The shares ___ to the buyer last week. (transferred / were transferred)
+> The documents ___ to the buyer last week. (sent / were sent)
 
-> The invoices ___ at the end of every month. (pay / are paid)
+> The hearing ___ at noon. (ended / was ended)
 
 <details>
 <summary>הצג תשובה</summary>
@@ -188,13 +249,13 @@
 
 הקונה הוא זה שחתם, ולכן אין צורך ב-be.
 
-> The shares ==were transferred== to the buyer last week. ✓
+> The documents ==were sent== to the buyer last week. ✓
 
-המניות לא העבירו את עצמן. מישהו העביר אותן.
+המסמכים לא שלחו את עצמם. מישהו שלח אותם.
 
-> The invoices ==are paid== at the end of every month. ✓
+> The hearing ==ended== at noon. ✓
 
-החשבוניות לא משלמות את עצמן. משלמים אותן.
+הדיון נגמר מעצמו בצהריים, כמו פגישה, ולכן אין צורך ב-be. אפשר לכתוב גם was ended, אבל אז המשפט אומר שמישהו, למשל השופט, הפסיק את הדיון באמצע.
 
 </details>
 
@@ -202,19 +263,23 @@
 
 מייל ללקוח, אחרי החתימה:
 
-> The agreement ==signed== on Monday, and the first payment will ==transfer== next week. ✗
+> The agreement ==signed== on Monday. The signed copies will ==send== next week, and the closing meeting will start at ten. ✗
 
-**החלק הראשון.** הנושא הוא the agreement. ההסכם לא חתם על כלום: הצדדים חתמו עליו. החתימה הייתה ביום שני, כלומר בעבר, ולכן כותבים was, ואחריו את הצורה השלישית:
+בודקים כל פועל, ושואלים: האם הנושא עושה את הפעולה בעצמו?
 
-> The agreement ==was signed== on Monday ✓
+**הפועל הראשון.** הנושא הוא the agreement. ההסכם לא חתם על כלום: הצדדים חתמו עליו. החתימה הייתה ביום שני, כלומר בעבר, ולכן כותבים was, ואחריו את הצורה השלישית:
 
-**החלק השני.** הנושא הוא the first payment. התשלום לא מעביר את עצמו: מישהו מעביר אותו. ההעברה תהיה בשבוע הבא, ולכן אחרי will כותבים be, ואחריו את הצורה השלישית:
+> The agreement ==was signed== on Monday. ✓
 
-> the first payment will ==be transferred== next week ✓
+**הפועל השני.** הנושא הוא the signed copies. העותקים החתומים לא שולחים את עצמם: מישהו שולח אותם. השליחה תהיה בשבוע הבא, ולכן אחרי will כותבים be, ואחריו את הצורה השלישית:
+
+> The signed copies will ==be sent== next week. ✓
+
+**הפועל השלישי.** הנושא הוא the closing meeting. פגישה מתחילה מעצמה, ולכן will start כתוב נכון, ולא משנים אותו.
 
 הנוסח המתוקן:
 
-> The agreement ==was signed== on Monday, and the first payment will ==be transferred== next week. ✓
+> The agreement ==was signed== on Monday. The signed copies will ==be sent== next week, and the closing meeting will start at ten. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
@@ -223,17 +288,17 @@
 
 - [ ] The buyer signed the agreement on Monday.
 - [ ] The deposit was paid the same day.
-- [x] The shares will transfer to the buyer next week.
+- [x] The share certificates will send to the buyer next week.
 - [ ] The closing meeting will start at ten.
 
 תיקונים:
-- א׳. The shares will be transfer to the buyer next week.
-- ב׳. The shares will be transferred to the buyer next week.
-- ג׳. The shares will transferred to the buyer next week.
+- א׳. The share certificates will be send to the buyer next week.
+- ב׳. The share certificates will be sent to the buyer next week.
+- ג׳. The share certificates will sent to the buyer next week.
 
 תשובה: ב׳
 
-הסבר: המניות לא מעבירות את עצמן. מישהו מעביר אותן, ולכן צריך be, ואחריו את הצורה השלישית, transferred. בתיקון א׳ חסרה הצורה השלישית, ובתיקון ג׳ חסר be. בשורה הראשונה הקונה הוא זה שחתם, ולכן אין בה be. בשורה האחרונה הפגישה מתחילה מעצמה, ולכן גם בה אין be.
+הסבר: תעודות המניות לא שולחות את עצמן. מישהו שולח אותן, ולכן צריך be, ואחריו את הצורה השלישית, sent. בתיקון א׳ חסרה הצורה השלישית, ובתיקון ג׳ חסר be. בשורה הראשונה הקונה הוא זה שחתם, ולכן אין בה be. בשורה האחרונה הפגישה מתחילה מעצמה, ולכן גם בה אין be.
 ```
 
 ### תרגול
@@ -380,7 +445,7 @@ We recommend that the client ___ the agreement before Friday.
 
 - **א׳.** במשפט רגיל על לקוח אחד היה כתוב signs. אבל כאן אנחנו ממליצים שהלקוח יחתום, ובהמלצה עם that הפועל בא כמו שהוא, בלי s.
 - **ב׳.** נכון. אנחנו ממליצים שהלקוח יחתום על ההסכם, ולכן אחרי recommend that והנושא the client, הפועל בא כמו שהוא: sign.
-- **ג׳.** אחרי recommend that והנושא לא בא to.
+- **ג׳.** אנחנו ממליצים שהלקוח יחתום, ואחרי that כבר כתוב מי יחתום, the client. אחרי הנושא הזה בא הפועל עצמו, ולא to.
 
 העיקרון: בהמלצה עם that, הפועל שבא אחרי הנושא בא כמו שהוא, בלי s ובלי to.
 
@@ -403,11 +468,14 @@ We look forward to ___ from you.
 
 **תשובה נכונה - ג׳**
 
-- **א׳.** אפשר לשים the meeting במקום הפועל, ולכתוב look forward to the meeting. לכן ה-to כאן מצביעה על דבר, ולא בא אחריה הפועל כמו שהוא.
-- **ב׳.** הצורה heard היא עבר. אחרי to שמצביעה על דבר, הפועל מקבל ing.
-- **ג׳.** נכון. אחרי look forward to אפשר לשים דבר, כמו the meeting, ולכן ה-to מצביעה על דבר, והפועל מקבל ing, וכותבים hearing.
+- **א׳.** אנחנו מצפים לשמוע ממך, ואפשר לשים כאן דבר במקום הפועל: look forward to your reply. לכן ה-to באה לפני דבר, והפועל שאחריה לא בא כמו שהוא.
+- **ב׳.** הצורה heard היא עבר, ולא מתאימה אחרי to. ה-to כאן באה לפני דבר, ולכן הפועל מקבל ing.
+- **ג׳.** נכון. אנחנו מצפים לשמוע ממך, ואחרי look forward to אפשר לשים דבר, כמו your reply. לכן ה-to באה לפני דבר, והפועל מקבל ing, וכותבים hearing.
 
-העיקרון: כשאפשר לשים דבר במקום הפועל שאחרי to, הפועל מקבל ing.
+העיקרון: כשאפשר לשים דבר במקום הפועל שאחרי to, הפועל מקבל ing. יש שני מקרים שבהם הפועל בא כמו שהוא, אף שאפשר לשים שם דבר:
+
+- אחרי ארבע המילים של הסכמה, זכות וחובה משיעור 5, שהן agree, right, obligation ו-be entitled to.
+- כשהמילה to פירושה ״כדי״, ואז היא אומרת למה עושים את הפעולה.
 
 </details>
 
@@ -415,14 +483,14 @@ We look forward to ___ from you.
 
 כתוב במשפט אחד איך בודקים אם צריך be לפני הצורה השלישית.
 
-- לכל פועל יש שלוש צורות: צורת הבסיס, העבר והצורה השלישית, כמו write, wrote ו-written.
-- במשפט פעיל הנושא עושה את הפעולה. במשפט סביל מישהו אחר עושה אותה לנושא.
-- משפט סביל בנוי מצורה של be ומהצורה השלישית: is signed, was signed, will be signed, has been signed.
-- הבדיקה היא על המשמעות: פגישה נגמרת מעצמה, ודוח לא נגמר מעצמו.
+- במשפט פעיל הנושא עושה את הפעולה בעצמו. במשפט סביל מישהו עושה לו אותה, ולכן כותבים צורה של be, ואחריה את הצורה השלישית של הפועל.
+- הצורה של be מראה את הזמן, והצורה השלישית לא משתנה: is signed, was signed, will be signed, has been signed.
+- לפעמים הצורה השלישית שונה מצורת העבר, כמו written ולא wrote. במשפט סביל רק הצורה השלישית באה אחרי be.
+- הבדיקה היא לפי המשמעות: האם מישהו עושה את הפעולה לנושא? פגישה נגמרת מעצמה, ודוח לא. ופועל כמו arrive לא בא אף פעם עם be.
 
-## שיעור 11 - העבר של העבר: מתי צריך had
+## שיעור 11 - מתי צריך had כדי לספר מה קרה עוד קודם
 
-**משך משוער** · 13 דקות
+**משך משוער** · 16 דקות
 
 **רמת קושי** · בינוני
 
@@ -434,47 +502,63 @@ We look forward to ___ from you.
 
 ### פתיחה
 
-השיעור עוסק במצב שחוזר בכל תיאור עובדות: מספרים על שני אירועים בעבר, ואחד מהם קרה לפני השני. זה קורה במכתב התראה, בכתב טענות ובכל מייל שמספר מה קרה. באנגלית מסמנים את הסדר הזה בפועל עצמו, כלומר בצורה שבה כותבים אותו. כשהסימון חסר, הקורא עלול להבין שהאירועים קרו באותו זמן. ולפעמים זו בדיוק השאלה שבמחלוקת.
+שני המשפטים האלה נבדלים במילה אחת:
 
-במבחן כתבת:
+> When I arrived, the movie ==started==. ✓
+
+> When I arrived, the movie ==had started==. ✓
+
+במשפט הראשון הסרט התחיל בדיוק כשהגעתי. במשפט השני הוא התחיל עוד לפני שהגעתי, ופספסתי את ההתחלה. המילה had היא שאומרת מה קרה קודם.
+
+בתיאור עובדות, במכתב התראה או במייל שמספר מה קרה, הסדר בין שני אירועים הוא לפעמים בדיוק השאלה שבמחלוקת. כשהמילה had חסרה, הקורא עלול להבין שהאירועים קרו באותו זמן.
+
+במבחן הרמה רצית לומר שהסרט התחיל לפני שהגעתם, וכתבת:
 
 > By the time we arrived, the film already started. ✗
 
-בעברית המשפט ״עד שהגענו, הסרט כבר התחיל״ ברור לגמרי. באנגלית חסרה כאן מילה אחת. נסה לתקן בעצמך, ורק אז פתח את התשובה.
+בעברית המשפט ״עד שהגענו, הסרט כבר התחיל״ ברור לגמרי. נסה לתקן את המשפט באנגלית, ורק אז פתח את התשובה.
 
 <details>
 <summary>הצג את הנוסח הנכון</summary>
 
 > By the time we arrived, the film ==had== already ==started==. ✓
 
-באנגלית, המילה had היא שמסמנת מה קרה קודם. כאן היא מסמנת שהסרט התחיל לפני שהגענו.
+יש במשפט רגע בעבר שמשווים אליו: הרגע שבו הגעתם. הסרט התחיל לפני הרגע הזה, ולכן הפועל started מקבל לפניו had. בעברית המילה ״כבר״ מספיקה כדי לומר את זה. באנגלית already לבד לא מספיק, ואת הסדר מסמנים בפועל עצמו.
 
 </details>
 
-### העבר שלפני העבר (past perfect)
+### כשמשהו קרה לפני רגע אחר בעבר, כותבים had ואחריו את הצורה השלישית
 
-כשמספרים על משהו שקרה, משתמשים בעבר הרגיל: signed, left, sent. בשם המקצועי זה נקרא עבר פשוט (past simple):
+כשמספרים על משהו שקרה, כותבים את הפועל בעבר הרגיל, כמו sent או left. בדקדוק העבר הזה נקרא עבר פשוט (past simple):
 
-> The buyer sent the notice. ✓
+> The buyer sent the notice on Monday. ✓
 
-לפעמים צריך להצביע על משהו שקרה עוד לפני אירוע אחר בעבר. לשם כך יש צורה מיוחדת: had, ואחריו הצורה השלישית של הפועל, כמו בטבלה משיעור 10: had signed, had left, had gone. לזה קוראים past perfect:
+לפעמים יש שני אירועים בעבר, ורוצים לומר שאחד מהם כבר היה גמור כשהשני קרה. את מה שקרה קודם כותבים עם had, ואחריו הצורה השלישית משיעור 10, כמו had sold או had left:
 
-> When the buyer sent the notice, the seller had sold the shares. ✓
+> When the buyer sent the notice, the seller ==had sold== the shares. ✓
 
-כלומר: כשהקונה שלח את ההודעה, המכירה כבר הייתה גמורה. המילה had עושה כאן את העבודה של ״כבר, עוד לפני כן״.
+המשפט אומר שכשהקונה שלח את ההודעה, המכירה כבר הייתה גמורה. בלי had, המשפט אומר משהו אחר:
 
-### ההבדל ש-had עושה
+> When the buyer sent the notice, the seller ==sold== the shares. ✓
 
-שני משפטים שנבדלים רק במילה had:
+עכשיו המשמעות היא שהמוכר מכר את המניות כשההודעה נשלחה, או מיד אחריה, אולי בתגובה אליה. שני המשפטים נכונים, אבל הם מתארים סדר אחר של אירועים. המילה had היא עצמה המידע על מה קרה קודם.
 
-| משפט | משמעות |
-| --- | --- |
-| When I arrived, the film ==started==. ✓ | הסרט התחיל בדיוק כשהגעתי. |
-| When I arrived, the film ==had started==. ✓ | הסרט התחיל עוד לפני שהגעתי. פספסתי את ההתחלה. |
+בדקדוק, הצירוף had ואחריו הצורה השלישית נקרא past perfect, כלומר ״העבר שלפני העבר״.
 
-שני המשפטים נכונים, אבל הם אומרים דברים שונים. המילה had לא נוספת רק בשביל הסגנון. היא עצמה המידע על מה קרה קודם.
+**נסה עכשיו.** אף אחד לא ענה לטלפון, כי המשרד כבר היה ריק. איזו צורה מתאימה, went או had gone? רק אחרי שתחליט, פתח את התשובה.
 
-### למה העברית לא מזהירה אותך
+> When I called the office, everyone ___ home.
+
+<details>
+<summary>הצג תשובה</summary>
+
+> When I called the office, everyone ==had gone== home. ✓
+
+כולם הלכו הביתה עוד לפני שהתקשרתי, ולכן אף אחד לא ענה. מה שהיה גמור לפני הרגע שבו התקשרתי מקבל had. עם went, המשפט היה אומר שכולם הלכו הביתה בדיוק כשהתקשרתי.
+
+</details>
+
+### בעברית ״כבר״ מספיק, אבל באנגלית, כשיש רגע בעבר שמשווים אליו, צריך גם had
 
 בעברית אומרים:
 
@@ -482,45 +566,74 @@ We look forward to ___ from you.
 
 המילה ״כבר״ וההקשר מספיקים, ומבינים שהסרט התחיל קודם. לכן דובר עברית כותב באנגלית already, ומרגיש שהמשפט שלם. אבל באנגלית כתובה, כשיש במשפט רגע בעבר שמשווים אליו, את הסדר מסמנים בפועל עצמו, בעזרת had:
 
-> When we arrived, the film already ==started==. ✗
+> When we arrived, the movie already ==started==. ✗
 
-> When we arrived, the film ==had== already ==started==. ✓
+> When we arrived, the movie ==had== already ==started==. ✓
 
-הערה: already עם עבר רגיל, בלי had, תקין כשאין במשפט רגע אחר בעבר שמשווים אליו:
+המילה already עם עבר רגיל, בלי had, תקינה כשאין במשפט רגע אחר בעבר שמשווים אליו:
 
 > I already sent the email. ✓
 
-אבל כשיש רגע כזה, כמו when we arrived או by the time we signed, מה שקרה לפניו מקבל had.
+אבל כשיש רגע כזה, למשל ״כשהגענו״ או ״עד שחתמנו״, מה שקרה לפניו מקבל had, גם כשכתוב already.
 
-### איך יודעים אם צריך had
+### כדי לבדוק, מוצאים את הרגע בעבר, ושואלים מה היה גמור לפניו
 
-שאל שתי שאלות:
+כשאתה כותב על שני אירועים בעבר, עשה שני צעדים:
 
-1. יש כאן שני אירועים בעבר, ואחד מהם קרה קודם?
-2. בלי had, הקורא עלול לחשוב שהם קרו יחד, או בסדר אחר?
+- מצא במשפט רגע בעבר שמשווים אליו, למשל ״כשהגענו״ או ״עד שבית המשפט פסק״.
+- שאל אם הפעולה האחרת כבר הייתה גמורה ברגע הזה. אם כן, היא מקבלת had.
 
-אם התשובה לשתיהן כן, האירוע שקרה קודם מקבל had:
+> By the time the court ruled, the company ==had gone== bankrupt. ✓
 
-> By the time the court ruled, the company had gone bankrupt. ✓
+הרגע בעבר הוא הרגע שבו בית המשפט פסק. החברה פשטה רגל לפני כן, ולכן had gone.
 
-**מתי אין צורך ב-had.** כשמספרים אירועים בסדר שבו הם קרו, הסדר ברור, ועבר פשוט מספיק:
+### כשהסדר כבר ברור מהמשפט, אין צורך ב-had
+
+יש שלושה מקרים שבהם יש שני אירועים בעבר, ובכל זאת עבר פשוט מספיק.
+
+כשמספרים את האירועים בסדר שבו הם קרו, הסדר ברור מעצמו:
 
 > I opened the email, read it and called the client. ✓
 
-וגם כשמילה כמו before או after כבר אומרת מה קרה קודם, שתי הצורות נכונות, עם had ובלי had:
+כשמילה כמו before או after כבר אומרת מה קרה קודם, שתי הצורות נכונות, עם had ובלי had:
 
 > I left after I ==finished==. ✓
 
 > I left after I ==had finished==. ✓
 
-גם כשמילה כמו while מראה ששני הדברים קרו באותו זמן, אין צורך ב-had:
+וכשמילה כמו while, ״בזמן ש-״, אומרת ששני הדברים קרו באותו זמן, אין מה לסמן:
 
 > The client waited while we completed the review. ✓
 
-<details>
-<summary>להעמקה: מילים שמזמינות had</summary>
+שים לב שהצירוף by the time לא שייך למקרה הזה, אף שגם הוא אומר מה קרה קודם. פירושו ״עד הרגע ש-״, והוא מתאר מה כבר היה גמור ברגע מסוים. לכן מה שהיה גמור ברגע הזה מקבל had:
 
-המילים האלה באות הרבה פעמים עם had. הן מצביעות על רגע בעבר, ועל משהו שקרה לפניו:
+> By the time we signed, the price ==went== up. ✗
+
+> By the time we signed, the price ==had gone== up. ✓
+
+**נסה עכשיו.** השלם כל משפט בצורה המתאימה של הפועל שבסוגריים. רק אחרי שתחליט, פתח את התשובה.
+
+> I ___ the email, read it and called the client. (open)
+
+> When the bank finally replied, we ___ another lender. (already / find)
+
+<details>
+<summary>הצג תשובה</summary>
+
+> I ==opened== the email, read it and called the client. ✓
+
+האירועים מסופרים בסדר שבו קרו, ולכן מספיק עבר פשוט.
+
+> When the bank finally replied, we ==had already found== another lender. ✓
+
+הרגע בעבר הוא התשובה של הבנק. מצאנו מלווה אחר עוד לפני כן, ולכן had already found. הצורה השלישית של find היא found.
+
+</details>
+
+<details>
+<summary>להעמקה: מילים שבאות הרבה פעמים עם had</summary>
+
+המילים האלה מצביעות על רגע בעבר, ועל משהו שקרה לפניו:
 
 | מילה | דוגמה |
 | --- | --- |
@@ -531,23 +644,42 @@ We look forward to ___ from you.
 
 </details>
 
-### כשמספרים מה מישהו אמר על העבר
+### כשמספרים מה מישהו אמר על משהו שכבר קרה, כותבים had
 
-מישהו אמר לך משפט, ואחר כך אתה מספר עליו: ״הוא אמר ש...״. אם הוא סיפר על משהו שכבר קרה, יש כאן שני אירועים בעבר: מה שהוא סיפר עליו, והרגע שבו הוא אמר את זה. מה שהוא סיפר עליו קרה קודם, ולכן העבר הפשוט הופך ל-had, ואחריו הצורה השלישית:
+הלקוח אמר לך:
+
+> I sent the invoice. ✓
+
+כשאתה מספר על זה אחר כך, יש שני אירועים בעבר: הרגע שבו הלקוח אמר את זה, ומה שהוא סיפר עליו. השליחה קרתה לפני שהוא דיבר, ולכן בכתיבה מקצועית היא מקבלת had, ואחריו הצורה השלישית:
+
+> He said he ==had sent== the invoice. ✓
 
 | מה הוא אמר | איך מספרים על זה אחר כך |
 | --- | --- |
 | I ==sent== it. ✓ | He said he ==had sent== it. ✓ |
 | I ==didn't receive== the invoice. ✓ | He said he ==hadn't received== the invoice. ✓ |
 
-<details>
-<summary>להעמקה: גם בלי had, ושינויים אחרים בפועל</summary>
-
-גם המשפט הזה מקובל:
+גם בלי had המשפט מקובל, בעיקר בדיבור:
 
 > He said he ==sent== it. ✓
 
-בכתיבה מקצועית had ברור יותר, ולכן בטוח יותר.
+כאן, בניגוד למשפט עם when, הסדר ברור מעצמו: מה שהוא סיפר קרה לפני שהוא דיבר. לכן המילה had לא חובה. אבל היא ברורה יותר, ולכן במכתב או במייל מקצועי בטוח יותר לכתוב אותה.
+
+**נסה עכשיו.** הלקוח אמר: ״שילמתי את החשבונית״. השלם את המשפט בצורה של pay. רק אחרי שתחליט, פתח את התשובה.
+
+> The client said he ___ the invoice.
+
+<details>
+<summary>הצג תשובה</summary>
+
+> The client said he ==had paid== the invoice. ✓
+
+התשלום קרה לפני שהלקוח אמר את זה, ולכן had, ואחריו הצורה השלישית של pay, כלומר paid.
+
+</details>
+
+<details>
+<summary>להעמקה: שינויים אחרים בפועל כשמספרים מה מישהו אמר</summary>
 
 כשמספרים מה מישהו אמר, גם פעלים אחרים עוברים בדרך כלל לזמן אחד מוקדם יותר. כשהוא דיבר, מה שהוא תיאר היה ״עכשיו״ בשבילו. כשאתה מספר על זה, הרגע ההוא כבר ״אז״ בשבילך:
 
@@ -565,15 +697,19 @@ We look forward to ___ from you.
 
 מתוך תיאור עובדות בכתב טענות:
 
-> When the buyer sent the notice, the seller already ==transferred== the shares to a third party. ✗
+> The buyer sent a notice of termination on March 3. When the notice arrived, the seller already ==transferred== the shares to a third party. ✗
 
-**שני אירועים בעבר:** שליחת ההודעה, והעברת המניות.
+בודקים כל פועל בעבר, ושואלים: יש רגע בעבר שמשווים אליו, ומה כבר היה גמור לפניו?
 
-**מה קרה קודם?** העברת המניות. היא כבר הייתה גמורה כשההודעה נשלחה.
+**הפועל הראשון, sent.** במשפט הראשון יש אירוע אחד ותאריך, ואין רגע אחר שמשווים אליו. לכן עבר פשוט מספיק, והמשפט תקין.
 
-**בלי had,** הקורא עלול להבין שהשתיים קרו באותו זמן. וזו בדיוק השאלה שבמחלוקת. לכן העברת המניות מקבלת had:
+**הפועל השני, transferred.** כאן יש רגע בעבר: when the notice arrived. העברת המניות כבר הייתה גמורה באותו רגע. בלי had, הקורא עלול להבין שהמניות הועברו כשההודעה הגיעה, וזו בדיוק השאלה שבמחלוקת. לכן העברת המניות מקבלת had:
 
-> When the buyer sent the notice, the seller ==had== already ==transferred== the shares to a third party. ✓
+> When the notice arrived, the seller ==had== already ==transferred== the shares to a third party. ✓
+
+הנוסח המתוקן:
+
+> The buyer sent a notice of termination on March 3. When the notice arrived, the seller ==had== already ==transferred== the shares to a third party. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
@@ -592,7 +728,7 @@ We look forward to ___ from you.
 
 תשובה: ג׳
 
-הסבר: ״By then״ פירושו ״עד אז״, כלומר עד 3 במרץ. המכירה הייתה גמורה לפני כן, ולכן had sold. תיקון א׳ מחבר את המכירה להווה, ולא לאירוע בעבר. בתיקון ב׳ אחרי had באה צורת הבסיס, sell, ולא הצורה השלישית, sold. בשורות 3 ו-4 האירועים מסופרים לפי הסדר, ולכן אין צורך ב-had.
+הסבר: הצירוף By then פירושו ״עד אז״, כלומר עד 3 במרץ. המכירה הייתה גמורה לפני כן, ולכן had sold. תיקון א׳ מחבר את המכירה להווה, ולא לאירוע בעבר. בתיקון ב׳ אחרי had באה צורת הבסיס, sell, ולא הצורה השלישית, sold. בשורות 3 ו-4 האירועים מסופרים לפי הסדר, ולכן אין צורך ב-had.
 ```
 
 ### תרגול
@@ -608,7 +744,7 @@ We look forward to ___ from you.
 | By the time I arrived, the meeting ___. (already / end) | [{had already ended / already ended / has already ended}] |
 | On Monday the buyer ___ the notice, and on Tuesday he called us. (send) | [{sent / has sent / had send}] |
 | We discovered that the seller ___ the defect. (hide) | [{had hidden / had hid / has hidden}] |
-| When we got to the cinema, the film ___, so we missed the beginning. (already / start) | [{had already started / has already started / already starts}] |
+| When we got to the movie theater, the movie ___, so we missed the beginning. (already / start) | [{had already started / has already started / already starts}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -672,22 +808,22 @@ We look forward to ___ from you.
 
 **מיומנות** · past perfect: מה קרה קודם
 
-הכוונה: ההעברה כבר הייתה גמורה כשבדקנו ברשם. איך מתקנים את המשפט?
+הכוונה: ההעברה כבר הייתה גמורה כשבדקנו ברישומי החברה. איך מתקנים את המשפט?
 
-When we checked the register, the seller already transferred the shares.
+When we checked the company records, the seller already transferred the shares.
 
-- א׳. When we checked the register, the seller has already transferred the shares.
-- ב׳. When we checked the register, the seller had already transfer the shares.
-- ג׳. When we checked the register, the seller had already transferred the shares.
+- א׳. When we checked the company records, the seller has already transferred the shares.
+- ב׳. When we checked the company records, the seller had already transfer the shares.
+- ג׳. When we checked the company records, the seller had already transferred the shares.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - ג׳**
 
-- **א׳.** הצירוף has transferred מחבר את ההעברה להווה, ולא לרגע בעבר שבו בדקנו ברשם.
+- **א׳.** הצירוף has transferred מחבר את ההעברה להווה, ולא לרגע בעבר שבו בדקנו ברישומי החברה.
 - **ב׳.** יש כאן had, אבל אחריו באה צורת הבסיס, transfer. אחרי had באה הצורה השלישית, transferred.
-- **ג׳.** נכון. המוכר העביר את המניות עוד לפני שבדקנו ברשם, ולכן ההעברה מקבלת had, וכותבים had already transferred.
+- **ג׳.** נכון. המוכר העביר את המניות עוד לפני שבדקנו ברישומי החברה, ולכן ההעברה מקבלת had, וכותבים had already transferred.
 
 העיקרון: מה שהיה גמור לפני רגע בעבר מקבל had, ואחריו את הצורה השלישית.
 
@@ -716,7 +852,7 @@ I signed the contract.
 - **ב׳.** הצורה signs היא הווה, כאילו הוא חותם עכשיו או באופן קבוע, אבל החתימה כבר הייתה.
 - **ג׳.** הצירוף will sign מתאר חתימה שעוד תהיה, אבל הוא אמר שהוא כבר חתם.
 
-העיקרון: כשמספרים מה מישהו אמר על העבר, בדרך כלל מוסיפים had.
+העיקרון: כשמספרים מה מישהו אמר על משהו שכבר קרה, בכתיבה מקצועית כותבים had ואחריו את הצורה השלישית.
 
 </details>
 
@@ -728,13 +864,13 @@ I signed the contract.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| The shares ___ to the buyer last week. (transfer) | [{were transferred / transferred / were transfer}] |
+| The share certificates ___ to the buyer last week. (send) | [{were sent / sent / were send}] |
 | The documents ___ to the bank tomorrow. (send) | [{will be sent / will send / will be send}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 המניות לא העבירו את עצמן: מישהו העביר אותן בשבוע שעבר. לכן כותבים were, ואחריו את הצורה השלישית, transferred.
+בשורה 1 תעודות המניות לא שלחו את עצמן: מישהו שלח אותן בשבוע שעבר. לכן כותבים were, ואחריו את הצורה השלישית, sent.
 
 בשורה 2 המסמכים לא שולחים את עצמם, ומישהו ישלח אותם מחר. לכן אחרי will כותבים be, ואחריו את הצורה השלישית, sent.
 
@@ -783,10 +919,10 @@ My lawyer suggested ___ the contract again before signing it.
 **תשובה נכונה - א׳**
 
 - **א׳.** נכון. פתחתי את המייל, קראתי אותו ואז התקשרתי ללקוח, כלומר האירועים מסופרים בסדר שבו קרו, ולכן אין צורך ב-had.
-- **ב׳.** כאן had מסמן שהמחיר עלה עוד לפני החתימה, ובלעדיו הסדר בין שני האירועים לא ברור.
+- **ב׳.** כאן had נחוץ. הצירוף by the time פירושו ״עד הרגע ש-״, והמשפט מתאר מה כבר היה גמור ברגע החתימה: המחיר כבר עלה. לכן had gone.
 - **ג׳.** בלי had, הקורא יבין שהשופט יצא בדיוק כשהגענו. המילה had מבהירה שהוא כבר לא היה שם כשהגענו.
 
-העיקרון: had נחוץ כשיש שני אירועים בעבר, והסדר ביניהם לא ברור בלעדיו.
+העיקרון: המילה had נחוצה כשיש במשפט רגע בעבר, ומה שקרה לפניו כבר היה גמור ברגע הזה. כשמספרים לפי הסדר, אין בה צורך.
 
 </details>
 
@@ -813,7 +949,7 @@ I didn't receive the invoice.
 - **ב׳.** יש כאן had, אבל אחריו באה צורת הבסיס, receive. אחרי had באה הצורה השלישית, received.
 - **ג׳.** הצירוף does not receive הוא הווה שמתאר הרגל, כאילו הלקוח אף פעם לא מקבל חשבוניות, וזה לא מה שהוא אמר.
 
-העיקרון: כשמספרים מה מישהו אמר על העבר, בדרך כלל מוסיפים had.
+העיקרון: כשמספרים מה מישהו אמר על משהו שכבר קרה, בכתיבה מקצועית כותבים had ואחריו את הצורה השלישית.
 
 </details>
 
@@ -891,15 +1027,14 @@ When the police arrived, the thief had escaped.
 
 כתוב במשפט אחד מתי צריך had, ומתי אין בו צורך.
 
-- הצורה past perfect היא had, ואחריו הצורה השלישית: had signed, had left.
-- הוא מסמן מה קרה קודם, כשמספרים על שני אירועים בעבר, והוא משנה את המשמעות: עם had, הסרט התחיל עוד לפני שהגעתי.
-- כשיש במשפט רגע בעבר, already לבד לא מחליף את had.
-- כשמספרים לפי הסדר, או כש-before ו-after כבר מראים את הסדר, אין צורך ב-had.
-- כשמספרים מה מישהו אמר על משהו שכבר קרה, בדרך כלל כותבים had.
+- המילה had, ואחריה הצורה השלישית, מסמנת מה כבר היה גמור לפני רגע אחר בעבר. היא משנה את המשמעות: עם had, הסרט התחיל עוד לפני שהגעתי.
+- הבדיקה: מוצאים רגע בעבר שמשווים אליו, ושואלים מה כבר היה גמור לפניו. כשיש רגע כזה, already לבד לא מחליף את had.
+- כשמספרים את האירועים לפי הסדר, או כשהמילים before, after או while כבר מראות את הסדר, אין צורך ב-had. במשפט עם by the time, ״עד הרגע ש-״, כן כותבים had.
+- כשמספרים מה מישהו אמר על משהו שכבר קרה, בכתיבה מקצועית כותבים had.
 
-## שיעור 12 - מה יושלם עד מועד בעתיד: will have done
+## שיעור 12 - איך אומרים מה כבר יושלם עד מועד בעתיד
 
-**משך משוער** · 12 דקות
+**משך משוער** · 15 דקות
 
 **רמת קושי** · בינוני
 
@@ -911,36 +1046,40 @@ When the police arrived, the thief had escaped.
 
 ### פתיחה
 
-השיעור עוסק בלוחות זמנים: מה כבר יהיה גמור עד מועד בעתיד. למשל: ״עד יום שישי הטיוטה תהיה מוכנה״, או ״עד מועד ההשלמה המשכנתה תסולק״. משפטים כאלה מופיעים בכל מייל לקראת סגירת עסקה.
+שני המשפטים האלה מדברים על אותה טיוטה:
 
-בשיעור 10 תיקנו את המשפט מהמבחן:
+> We ==will finish== the draft by Friday. ✓
 
-> The report will be finished by the end of the week. ✓
+> By Friday, we ==will have finished== the draft. ✓
 
-המשפט אומר שמישהו יסיים את הדוח עד סוף השבוע. לפעמים רוצים להדגיש משהו אחר: שבסוף השבוע הדוח כבר יהיה גמור. איך היית כותב את זה? נסה, ורק אז פתח את התשובה.
+המשפט הראשון אומר מה נעשה: נסיים את הטיוטה, מתישהו עד יום שישי. המשפט השני מתאר את המצב ביום שישי: הטיוטה כבר תהיה גמורה. בלוח זמנים לקראת סגירת עסקה כותבים בדיוק כך: מה כבר יהיה מוכן עד כל מועד.
+
+בשיעור 11 ראית ש-had, ואחריו הצורה השלישית, מסמן מה כבר היה גמור לפני רגע בעבר. הצירוף will have עושה את אותה עבודה בעתיד: הוא מסמן מה כבר יהיה גמור לפני מועד בעתיד.
+
+**נסה עכשיו.** הטיסה שלך נוחתת בשש, והפגישה נגמרת בחמש. השלם את המשפט בצורה של end, ורק אז פתח את התשובה.
+
+> By the time you land, the meeting ___.
 
 <details>
 <summary>הצג את התשובה</summary>
 
-> The report will ==have been finished== by the end of the week. ✓
+> By the time you land, the meeting ==will have ended==. ✓
 
-בשיעור הזה נלמד את הצורה הזאת, צעד אחרי צעד.
+הרגע בעתיד הוא הנחיתה שלך. הפגישה תיגמר לפני כן, ולכן ברגע הזה היא כבר תהיה גמורה. כמו had בעבר, כותבים will have ואחריו את הצורה השלישית, ended.
 
 </details>
 
-### מה יהיה גמור עד מועד בעתיד: will have
+### כדי לומר מה כבר יהיה גמור עד מועד בעתיד, כותבים will have ואחריו את הצורה השלישית
 
-כשמדברים על העתיד, בדרך כלל מספיק will:
+כשמדברים על פעולה בעתיד, בדרך כלל מספיק will:
 
 > We will send you the draft tomorrow. ✓
 
-לפעמים רוצים לומר משהו אחר: לבחור מועד בעתיד, ולומר מה כבר יהיה גמור עד אליו. לשם כך יש צורה מיוחדת: will have, ואחריו הצורה השלישית של הפועל. לזה קוראים future perfect, עתיד מושלם:
+המשפט הזה מתאר פעולה אחת שנעשה מחר. לפעמים רוצים לבחור מועד בעתיד, ולתאר מה כבר יהיה גמור עד אליו. אז כותבים will have, ואחריו את הצורה השלישית של הפועל:
 
-> By Friday, we will have finished the draft. ✓
+> By Friday, we will have sent you the draft. ✓
 
-כלומר: ״עד יום שישי, הטיוטה כבר תהיה גמורה״.
-
-זה אותו רעיון כמו had בשיעור 11. המילה had מסמנת מה היה גמור לפני רגע בעבר. הצירוף will have מסמן מה יהיה גמור לפני רגע בעתיד.
+ביום שישי הטיוטה כבר תהיה אצלך. המועד מסומן בדרך כלל במילה by, במובן ״עד״.
 
 | משפט | משמעות |
 | --- | --- |
@@ -948,27 +1087,68 @@ When the police arrived, the thief had escaped.
 | By the time you read this, I will have left. ✓ | כשתקרא את זה, אני כבר לא אהיה כאן. |
 | By 2030, the firm will have opened two new offices. ✓ | עד 2030 יהיו לפירמה שני משרדים חדשים. |
 
-המילה הנפוצה ביותר כאן היא by, במובן ״עד״.
+זה אותו רעיון כמו בשיעור 11, רק בכיוון אחר:
 
-### מתי גם will רגיל מספיק
+| צורה | מה כבר גמור |
+| --- | --- |
+| had finished | לפני רגע בעבר |
+| will have finished | לפני מועד בעתיד |
+
+בדקדוק, הצירוף will have ואחריו הצורה השלישית נקרא future perfect, ״עתיד מושלם״.
+
+**נסה עכשיו.** עד סוף החודש כל המסמכים כבר יהיו בדוקים. השלם את המשפט בצורה של review, ורק אז פתח את התשובה.
+
+> By the end of the month, we ___ all the documents.
+
+<details>
+<summary>הצג תשובה</summary>
+
+> By the end of the month, we ==will have reviewed== all the documents. ✓
+
+סוף החודש הוא מועד בעתיד, ועד אליו הבדיקה כבר תהיה גמורה. לכן will have, ואחריו הצורה השלישית, reviewed.
+
+</details>
+
+### מתי will רגיל מספיק, ומתי עדיף will have
 
 גם עם by ותאריך, will רגיל נכון, ונפוץ במיילים:
 
 > We will finish the draft by Friday. ✓
 
-ההבדל: will have מדגיש את המצב ביום ההוא, כלומר מה כבר יהיה גמור כשהוא יגיע.
+ההבדל הוא במה שהמשפט מתאר. המשפט עם will מתאר את הפעולה שנעשה. המשפט עם will have מתאר את המצב ביום ההוא: מה כבר יהיה גמור כשהוא יגיע.
 
-כשכותבים already, צריך will have:
+יש שני מקרים שבהם will have הוא הבחירה הטבעית.
 
-> The draft will already have been sent. ✓
-
-וכשהמועד הוא אירוע ולא תאריך, למשל ״עד שתנחת״ או ״עד שבית המשפט יפסוק״, will have הוא הבחירה הטבעית, כי הוא מדגיש מה כבר יהיה גמור באותו רגע:
+המקרה הראשון הוא כשהמועד הוא אירוע ולא תאריך, כמו ״עד שתנחת״ או ״עד שבית המשפט יפסוק״. הצירוף by the time מסמן מועד כזה:
 
 > By the time the court rules, we will have filed the appeal. ✓
 
-בדוגמה הזאת יש את שניהם:
+המקרה השני הוא כשכותבים already, ״כבר״. המילה already אומרת שברגע ההוא הדבר כבר יהיה גמור, ובדיוק את זה will have מסמן:
+
+> By Monday, we will already have sent the draft. ✓
+
+ובמשפט הזה יש את שניהם, אירוע ו-already:
 
 > By the time you land, the meeting will already have ended. ✓
+
+**נסה עכשיו.** בחר את הצורה המתאימה. רק אחרי שתחליט, פתח את התשובה.
+
+> We ___ the bank on Monday. (will contact / will have contacted)
+
+> By the time you get back from vacation, we ___ the deal. (will already close / will already have closed)
+
+<details>
+<summary>הצג תשובה</summary>
+
+> We ==will contact== the bank on Monday. ✓
+
+נפנה לבנק ביום שני. זו פעולה פשוטה בעתיד, בלי מועד שעד אליו משהו כבר יהיה גמור, ולכן מספיק will.
+
+> By the time you get back from vacation, we ==will already have closed== the deal. ✓
+
+המועד הוא אירוע, החזרה שלך מהחופשה, וכתוב already. העסקה כבר תהיה סגורה ברגע הזה, ולכן will have.
+
+</details>
 
 <details>
 <summary>להעמקה: משך זמן עד מועד בעתיד</summary>
@@ -979,13 +1159,13 @@ When the police arrived, the thief had escaped.
 
 </details>
 
-### כשמישהו אחר עושה את הפעולה: will have been
+### כשמישהו אחר עושה את הפעולה, כותבים will have been ואחריו את הצורה השלישית
 
-בשיעור 10 ראינו שכשהנושא לא עושה את הפעולה בעצמו, מוסיפים צורה של be לפני הצורה השלישית. בעתיד רגיל כותבים will be:
+בשיעור 10 ראית שכשהנושא לא עושה את הפעולה בעצמו, כותבים צורה של be לפני הצורה השלישית. בעתיד רגיל כותבים will be:
 
 > The contract will ==be== signed. ✓
 
-אחרי have, הצורה של be היא been, כמו בצירוף has been signed. לכן, כשרוצים לומר שזה כבר יהיה גמור עד מועד בעתיד, כותבים will have been:
+אחרי have, הצורה של be היא been, כמו בצירוף has been signed. לכן, כשרוצים לומר שהחוזה כבר יהיה חתום עד מועד בעתיד, כותבים will have been:
 
 > By Friday, the contract will ==have been== signed. ✓
 
@@ -994,7 +1174,28 @@ When the police arrived, the thief had escaped.
 | We will ==have finished== the report. ✓ | The report will ==have been finished==. ✓ |
 | The bank will ==have transferred== the payment. ✓ | The payment will ==have been transferred==. ✓ |
 
-**הבדיקה** היא אותה בדיקה משיעור 10: האם הנושא עושה את הפעולה בעצמו? דוח לא מסיים, תשלום לא מעביר, חוזה לא חותם. אם לא, צריך been.
+הבדיקה היא אותה בדיקה משיעור 10: האם הנושא עושה את הפעולה בעצמו, או שמישהו עושה לו אותה? דוח לא מסיים, תשלום לא מעביר וחוזה לא חותם, ולכן been. וגם הגבול שלה זהה: דבר שקורה מעצמו, כמו פגישה שנגמרת, לא מקבל been:
+
+> By six, the meeting will have ended. ✓
+
+**נסה עכשיו.** השלם כל משפט בצורה המתאימה של הפועל שבסוגריים. רק אחרי שתחליט, פתח את התשובה.
+
+> By the closing date, the deposit ___ in full. (pay)
+
+> By then, our lawyers ___ the documents. (review)
+
+<details>
+<summary>הצג תשובה</summary>
+
+> By the closing date, the deposit ==will have been paid== in full. ✓
+
+הפיקדון לא משלם את עצמו. מישהו משלם אותו, ולכן been, ואחריו הצורה השלישית, paid.
+
+> By then, our lawyers ==will have reviewed== the documents. ✓
+
+עורכי הדין הם אלה שבודקים את המסמכים, ולכן בלי been.
+
+</details>
 
 ### דוגמה מודרכת
 
@@ -1002,13 +1203,17 @@ When the police arrived, the thief had escaped.
 
 > By the closing date, the seller will deliver all the documents, and the mortgage will ==discharge==. ✗
 
-**החלק הראשון** תקין. the closing date הוא תאריך, ולכן גם will רגיל נכון. אם רוצים להדגיש שביום ההוא המסירה כבר תהיה גמורה, אפשר לכתוב גם will have delivered.
+בודקים כל פועל, ושואלים שתי שאלות: האם הנושא עושה את הפעולה בעצמו? והאם רוצים לומר מה כבר יהיה גמור עד המועד?
 
-**החלק השני** שגוי. המשכנתה לא מסלקת את עצמה. מישהו מסלק אותה, ולכן חסר be. כדי להדגיש שביום ההוא הסילוק כבר יהיה גמור, כותבים will have been:
+**הפועל הראשון, deliver.** המוכר הוא זה שמוסר את המסמכים, ולכן אין צורך ב-be. מועד ההשלמה, the closing date, הוא תאריך, ולכן גם will רגיל נכון. החלק הזה תקין. אם רוצים להדגיש שביום ההוא המסירה כבר תהיה גמורה, אפשר לכתוב גם will have delivered.
+
+**הפועל השני, discharge.** המשכנתה לא מסלקת את עצמה. מישהו מסלק אותה, ולכן חסר be. כדי לומר שביום ההוא הסילוק כבר יהיה גמור, כותבים will have been:
 
 > the mortgage will ==have been discharged== ✓
 
-המילה discharge היא המונח המקצועי לסילוק משכנתה.
+המילה discharge היא המונח המקצועי לסילוק משכנתה. במייל פחות רשמי אפשר לכתוב גם כך:
+
+> the mortgage will have been paid off ✓
 
 הנוסח המתוקן:
 
@@ -1031,7 +1236,7 @@ When the police arrived, the thief had escaped.
 
 תשובה: א׳
 
-הסבר: הגרסה הסופית לא חותמת. חותמים עליה. לכן צריך been. גם סוף השורה מראה שמישהו אחר חותם: שני הצדדים. בתיקון ב׳ הגרסה עדיין ״חותמת״: חסר be. בתיקון ג׳ חסרה הצורה השלישית: signed. השורה השנייה תקינה, כי אנחנו אלה שמקבלים.
+הסבר: הגרסה הסופית לא חותמת על כלום. שני הצדדים חותמים עליה, וגם סוף השורה אומר את זה. לכן צריך been, ואחריו הצורה השלישית, signed. בתיקון ב׳ אין be, ולכן הגרסה עדיין ״חותמת״ בעצמה. בתיקון ג׳ חסר been, ובמקום הצורה השלישית כתובה צורת הבסיס, sign. השורה השנייה תקינה, כי אנחנו אלה שמקבלים את ההערות.
 ```
 
 ### תרגול
@@ -1138,7 +1343,7 @@ By next summer, I will have graduate from college.
 
 **מיומנות** · עתיד מושלם: מה יהיה גמור
 
-באיזה משפט will רגיל **הוא הנכון**, כי אין מועד בעתיד שעד אליו משהו כבר יהיה גמור?
+באיזה משפט מספיק will רגיל, כי אין בו מועד בעתיד שעד אליו משהו כבר יהיה גמור?
 
 - א׳. By the time you get home, I ___ dinner. (already / cook)
 - ב׳. We ___ you the draft tomorrow morning. (send)
@@ -1283,20 +1488,20 @@ By the time you get here, the house ___.
 
 השלם את המשפט:
 
-By the closing date, all the shares ___ to the buyer.
+By the closing date, all the documents ___ to the buyer.
 
-- א׳. will have transferred
-- ב׳. will have been transferred
-- ג׳. will transfer
+- א׳. will have sent
+- ב׳. will have been sent
+- ג׳. will send
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - ב׳**
 
-- **א׳.** הצירוף will have transferred היה אומר שהמניות עצמן יעבירו משהו, ולכן חסר been.
-- **ב׳.** נכון. עד מועד ההשלמה המניות כבר יועברו לקונה, והן לא מעבירות את עצמן: מישהו מעביר אותן. לכן כותבים will have been transferred.
-- **ג׳.** גם will transfer אומר שהמניות עצמן יעבירו משהו, ולכן חסר be.
+- **א׳.** הצירוף will have sent היה אומר שהמסמכים עצמם ישלחו משהו, ולכן חסר been.
+- **ב׳.** נכון. עד מועד ההשלמה המסמכים כבר יישלחו לקונה, והם לא שולחים את עצמם: מישהו שולח אותם. לכן כותבים will have been sent.
+- **ג׳.** גם will send אומר שהמסמכים עצמם ישלחו משהו, ולכן חסר be.
 
 העיקרון: לפני שבוחרים צורה, שואלים אם הדבר עושה את הפעולה בעצמו. אם לא, צריך been.
 
@@ -1329,14 +1534,14 @@ By the closing date, all the shares ___ to the buyer.
 
 כתוב במשפט אחד מתי משתמשים ב-will have, ומתי מוסיפים been.
 
-- הצירוף will have, ואחריו הצורה השלישית, אומר מה כבר יהיה גמור עד מועד בעתיד. המילה הנפוצה איתו היא by, במובן ״עד״.
-- כשכותבים already, צריך will have. כשהמועד הוא אירוע, will have הוא הבחירה הטבעית. עם by ותאריך, גם will רגיל נכון.
-- כשהנושא לא עושה את הפעולה בעצמו: will have been, ואחריו הצורה השלישית.
-- לפעולה פשוטה בעתיד, בלי מועד, מספיק will.
+- הצירוף will have, ואחריו הצורה השלישית, מתאר מה כבר יהיה גמור עד מועד בעתיד. זה אותו רעיון כמו had, רק בעתיד. המועד מסומן בדרך כלל במילה by, ״עד״.
+- עם by ותאריך גם will רגיל נכון. כשהמועד הוא אירוע, למשל ״עד שתנחת״, או כשכתוב already, הבחירה הטבעית היא will have.
+- כשהנושא לא עושה את הפעולה בעצמו, כותבים will have been, ואחריו הצורה השלישית. דבר שקורה מעצמו, כמו פגישה שנגמרת, לא מקבל been.
+- לפעולה פשוטה בעתיד, בלי מועד שעד אליו משהו יהיה גמור, מספיק will.
 
-## שיעור 13 - is said to ו-seems to: עכשיו, או משהו שכבר קרה
+## שיעור 13 - איך מוסרים מה אומרים על מישהו, עם is said to ו-seems to
 
-**משך משוער** · 14 דקות
+**משך משוער** · 16 דקות
 
 **רמת קושי** · מאתגר
 
@@ -1348,48 +1553,84 @@ By the closing date, all the shares ___ to the buyer.
 
 ### פתיחה
 
-השיעור עוסק בדרך הרשמית לכתוב ״נטען ש...״, ״מאמינים ש...״ ו״מדווח ש...״. זה מבנה נפוץ מאוד בעיתונות ובמסמכים משפטיים. בכתב אישום או בתביעה הוא מופיע כמעט בכל עמוד:
+שני המשפטים האלה אומרים בדיוק אותו דבר, ״אומרים שהיא עורכת דין המס הטובה בעיר״:
+
+> It is said ==that== she ==is== the best tax lawyer in town. ✓
+
+> She is said ==to be== the best tax lawyer in town. ✓
+
+המשפט השני קצר ורשמי יותר. כך כותבים בעיתונות ובמסמכים משפטיים ״נטען ש...״, ״מאמינים ש...״ או ״מדווח ש...״. בכתב אישום או בתביעה הוא נפוץ מאוד:
 
 > The defendant is alleged to have misappropriated funds. ✓
 
-הקושי הוא לבחור את הצורה שאחרי to. במבחן הופיע המשפט הזה, עם הפועל lose:
+הקושי הוא לבחור את הצורה שאחרי to. במבחן הרמה הופיע המשפט הזה, והכוונה בו היא שהחברה הפסידה מיליונים בשנה האחרונה. השלם אותו בצורה של lose, ורק אז פתח את התשובה.
 
-The company is thought ___ millions over the last year.
-
-איך היית משלים? חשוב על זה רגע, ורק אז פתח את התשובה.
+> The company is thought ___ millions over the last year.
 
 <details>
 <summary>הצג את התשובה</summary>
 
 > The company is thought ==to have lost== millions over the last year. ✓
 
+ההפסד כבר קרה, בשנה האחרונה, לפני שאומרים את המשפט. אחרי to אי אפשר לכתוב צורת עבר כמו lost, ולכן את העבר מסמנים בעזרת have: כותבים to have, ואחריו את הצורה השלישית, lost. בפועל lose צורת העבר והצורה השלישית זהות, ושתיהן lost. מה שמשנה הוא ה-have שלפניה.
+
 </details>
 
-### הדרך הרשמית: מי שמדברים עליו, is said, ו-to
+### במבנה הקצר, מי שמדברים עליו בא בתחילת המשפט, ואחרי is said באה המילה to
 
 בעברית אומרים ״אומרים שהיא עורכת הדין הטובה בעיר״. גם באנגלית אפשר לכתוב כך, עם it ו-that:
 
 > It is said ==that== she ==is== the best tax lawyer in town. ✓
 
-אבל יש דרך קצרה ורשמית יותר. מעבירים את האדם לתחילת המשפט, ואחרי is said כותבים to והפועל:
+במבנה הקצר מעבירים את מי שמדברים עליו, she, לתחילת המשפט. אחרי is said כותבים to, ואחריו את הפועל כמו שהוא:
 
 > She is said ==to be== the best tax lawyer in town. ✓
 
-שני המשפטים אומרים בדיוק אותו דבר. בהמשך השיעור נקרא לדרך השנייה ״המבנה הקצר״. בכתבי טענות ובעיתונות תפגוש בעיקר אותו. שים לב שהצירוף is said בנוי כמו משפט סביל משיעור 10: is, ואחריו הצורה השלישית של say. במקום said אפשר לכתוב גם believed, thought, alleged ועוד מילים, ותפגוש אותן בהמשך השיעור.
+הצירוף is said בנוי כמו משפט סביל משיעור 10: is, ואחריו הצורה השלישית של say. מי שאומר את זה לא מוזכר, בדיוק כמו בעברית ״אומרים ש...״.
 
-### כשהדבר כבר קרה: to have
+במקום said אפשר לכתוב מילים אחרות, וכולן בונות את אותו מבנה:
+
+| מילה | משמעות |
+| --- | --- |
+| said | אומרים ש- |
+| believed | מאמינים ש- |
+| thought | חושבים ש- |
+| known | ידוע ש- |
+| reported | מדווח ש- |
+| alleged | נטען ש- |
+
+המילה החשובה ביותר למשפטן היא alleged. היא שומרת על זהירות: הכותב מייחס את הטענה למישהו אחר, ולא קובע אותה בעצמו.
+
+> He is alleged to be the owner of the company. ✓
+
+**נסה עכשיו.** כתוב את המשפט הזה במבנה הקצר. רק אחרי שתחליט, פתח את התשובה.
+
+> It is believed that the company is in serious trouble. ✓
+
+> The company is believed ___ in serious trouble.
+
+<details>
+<summary>הצג תשובה</summary>
+
+> The company is believed ==to be== in serious trouble. ✓
+
+החברה, מי שמדברים עליה, עוברת לתחילת המשפט. הקשיים קיימים עכשיו, ולכן אחרי to בא הפועל כמו שהוא, be.
+
+</details>
+
+### כשהדבר כבר קרה, כותבים to have ואחריו את הצורה השלישית
 
 עכשיו משפט על משהו שקרה בעבר:
 
 > It is believed that he ==left== the country. ✓
 
-במשפט הזה העבר מופיע בפועל עצמו: left. כמו בעברית: ״עזב״.
+במשפט הזה העבר מופיע בפועל עצמו, left, כמו בעברית ״עזב״. אבל במבנה הקצר הפועל בא אחרי to, ואחרי to אי אפשר לכתוב צורת עבר. אין דבר כזה to left.
 
-במבנה הקצר הפועל בא אחרי to. ואחרי to אי אפשר לכתוב עבר. אין דבר כזה to left.
-
-לכן משתמשים ב-have כדי לסמן את העבר. כותבים to have, ואחריו את הצורה השלישית:
+לכן משתמשים ב-have כדי לסמן שהדבר כבר קרה. כותבים to have, ואחריו את הצורה השלישית:
 
 > He is believed ==to have left== the country. ✓
+
+גם כאן left היא גם צורת העבר וגם הצורה השלישית של leave. מה שמשנה הוא ה-have שלפניה.
 
 זה אותו have מהשיעורים הקודמים: had בשיעור 11, ו-will have בשיעור 12. בכל המקרים הוא מסמן ״קרה קודם״:
 
@@ -1399,25 +1640,53 @@ The company is thought ___ millions over the last year.
 | will have left | מועד בעתיד |
 | to have left | הרגע שבו אומרים את זה |
 
-### הבדיקה: קרה לפני שאומרים אותו?
+**נסה עכשיו.** כתוב את המשפט הזה במבנה הקצר, בצורה של resign. רק אחרי שתחליט, פתח את התשובה.
 
-שאל: האם הדבר קרה לפני הרגע שבו כותבים או אומרים את המשפט?
+> It is reported that the CEO resigned yesterday. ✓
 
-אם כן, to have והצורה השלישית:
+> The CEO is reported ___ yesterday.
 
-> The company is thought to have lost millions last year. ✓
+<details>
+<summary>הצג תשובה</summary>
 
-אם הוא מצב שנכון עכשיו, כמו be או know, או משהו שקורה באופן קבוע, to והפועל כמו שהוא:
+> The CEO is reported ==to have resigned== yesterday. ✓
 
-> She is said to be the best tax lawyer in town. ✓
+המנכ״ל התפטר אתמול, לפני שמדווחים על זה. לכן כותבים to have, ואחריו את הצורה השלישית של resign, כלומר resigned.
 
-**מקרה שהבדיקה לא מכסה: העתיד.** המילה expected פירושה ״צפוי״. אחריה כותבים to והפועל כמו שהוא, והמשמעות היא משהו שיקרה בעתיד:
+</details>
 
-> The investigation is expected to take a year. ✓
+### כדי לבחור, שואלים אם הדבר קרה לפני שאומרים את המשפט
 
-### עוד שתי צורות
+כדי לבחור בין to לבין to have, הסתכל על הפעולה שאחרי to, ושאל: האם היא קרתה לפני הרגע שבו כותבים או אומרים את המשפט?
 
-לפעמים רוצים לומר שפעולה מתרחשת ממש עכשיו, או שמישהו אחר עשה אותה. לשם כך יש עוד שתי צורות. הן בנויות מאותן מילים: to, have ו-be. בטבלה, שתי השורות הראשונות הן מה שכבר למדת, ושתי האחרונות חדשות:
+אם כן, כותבים to have והצורה השלישית:
+
+> The company is thought ==to have lost== millions last year. ✓
+
+אם זה מצב שנכון עכשיו, כמו be או know, או משהו שקורה באופן קבוע, כותבים to והפועל כמו שהוא:
+
+> She is said ==to be== the best tax lawyer in town. ✓
+
+**הבדיקה לא מספיקה אחרי המילה expected, ״צפוי״.** המילה הזאת מדברת על משהו שעוד לא קרה, ולכן השאלה אם הדבר קרה קודם לא עוזרת. אחריה כותבים to והפועל כמו שהוא, והמשמעות היא משהו שיקרה בעתיד:
+
+> The investigation is expected ==to take== a year. ✓
+
+**נסה עכשיו.** העסקה תיסגר רק בחודש הבא. השלם את המשפט בצורה של close, ורק אז פתח את התשובה.
+
+> The deal is expected ___ next month.
+
+<details>
+<summary>הצג תשובה</summary>
+
+> The deal is expected ==to close== next month. ✓
+
+הסגירה עוד לא קרתה, והיא צפויה בחודש הבא. אחרי expected כותבים to והפועל כמו שהוא.
+
+</details>
+
+### כשפעולה מתרחשת ממש עכשיו כותבים to be ואחריו ing, וכשמישהו אחר עשה אותה כותבים to have been
+
+עד עכשיו ראית שתי צורות אחרי to. יש עוד שתיים, שבנויות מאותן מילים, to, have ו-be:
 
 | מה רוצים לומר | צורה | דוגמה |
 | --- | --- | --- |
@@ -1433,13 +1702,13 @@ The company is thought ___ millions over the last year.
 
 למשל, בשורה האחרונה המסמכים לא השמידו את עצמם. מישהו השמיד אותם, ולכן been.
 
-ואיך מבדילים בין שתי השורות של ״עכשיו״? לפי סוג הפועל. עם פועל של מצב, כמו be, know או have, ״עכשיו״ נכתב to והפועל כמו שהוא. עם פועל של פעולה, כמו work או negotiate, פעולה שמתרחשת ממש עכשיו נכתבת to be ואחריו ing:
+ואיך מבדילים בין שתי השורות של ״עכשיו״? לפי סוג הפועל. פועל של מצב, כמו ״להיות״ או ״לדעת״, נכתב עם to והפועל כמו שהוא. פועל של פעולה, כמו ״לעבוד״ או ״לנהל משא ומתן״, נכתב עם to be ואחריו ing, כשהפעולה מתרחשת ממש עכשיו:
 
 > She is said ==to be== very busy these days. ✓
 
 > They are thought ==to be negotiating== right now. ✓
 
-**נסה עכשיו.** בחר את הצורה, ורק אז פתח את התשובה:
+**נסה עכשיו.** בחר את הצורה. רק אחרי שתחליט, פתח את התשובה.
 
 > The manager is thought ___ the files last week. (to delete / to have deleted)
 
@@ -1458,47 +1727,50 @@ The company is thought ___ millions over the last year.
 
 </details>
 
-### המילים שבונות את המבנה
+### גם seem ו-appear עובדים כך, בלי is לפניהן
 
-| מילה | משמעות |
-| --- | --- |
-| said | אומרים ש- |
-| believed | מאמינים ש- |
-| thought | חושבים ש- |
-| known | ידוע ש- |
-| reported | מדווח ש- |
-| expected | צפוי |
-| alleged | נטען ש- |
+המילים seem ו-appear פירושן ״נראה ש-״. כשבא אחריהן פועל, הן בונות את אותו מבנה, אבל בלי is לפניהן. כשמדובר במצב עכשיו, כותבים to והפועל כמו שהוא:
 
-החשובה ביותר למשפטן היא alleged:
+> He seems ==to know== the answer. ✓
 
-> The defendant is alleged to have breached the agreement. ✓
+כשהדבר כבר קרה, כותבים to have והצורה השלישית:
 
-ההפרה הנטענת קרתה לפני הטענה, ולכן to have. המבנה גם שומר על זהירות: הכותב מייחס את הטענה למישהו אחר, ולא קובע אותה בעצמו.
+> He seems ==to have forgotten== the meeting. ✓
 
-### גם seem ו-appear עובדים כך
+המשפט השני אומר ״נראה שהוא שכח את הפגישה״. השכחה קרתה לפני שאומרים את זה, ולכן to have.
 
-המילים seem ו-appear פירושן ״נראה ש-״. הן בונות את אותו מבנה, אבל בלי is לפניהן:
+**נסה עכשיו.** נראה שהלקוח שכח לחתום על הטופס. השלם את המשפט בצורה של forget. רק אחרי שתחליט, פתח את התשובה.
 
-> He seems to have forgotten the meeting. ✓
+> The client seems ___ to sign the form.
 
-פירושו: ״נראה שהוא שכח את הפגישה״. השכחה קרתה קודם, ולכן to have.
+<details>
+<summary>הצג תשובה</summary>
+
+> The client seems ==to have forgotten== to sign the form. ✓
+
+השכחה קרתה לפני שאומרים את זה, ולכן כותבים to have, ואחריו את הצורה השלישית של forget, כלומר forgotten.
+
+</details>
 
 ### דוגמה מודרכת
 
 טיוטה של פסקה בכתב הגנה:
 
-> It is alleged that the defendant signed the guarantee in 2023. ✓
+> It is alleged that the defendant signed the guarantee in 2023. The plaintiff is said ==to know== about the defect at the time. ✗
 
-> The plaintiff is said ==to know== about the defect at the time. ✗
+בודקים כל משפט, ושואלים: האם מה שמתואר בו קרה לפני שאומרים את המשפט?
 
-**המשפט הראשון** תקין, אבל אפשר לקצר אותו למבנה הקצר. החתימה קרתה לפני הטענה, ולכן to have:
+**המשפט הראשון** תקין. אפשר להשאיר אותו כך, או לכתוב אותו במבנה הקצר. החתימה קרתה ב-2023, לפני הטענה, ולכן במבנה הקצר כותבים to have:
 
 > The defendant is alleged ==to have signed== the guarantee in 2023. ✓
 
-**המשפט השני** מדבר על ידיעה ״באותו זמן״, כלומר בעבר, לפני האמירה. הצורה שכתובה בו, to know, מתארת ידיעה עכשיו. לכן צריך to have:
+**המשפט השני** מדבר על ידיעה ״באותו זמן״, כלומר בעבר, לפני האמירה. הצורה שכתובה בו, to know, מתארת ידיעה עכשיו. לכן צריך to have, ואחריו הצורה השלישית של know, כלומר known:
 
 > The plaintiff is said ==to have known== about the defect at the time. ✓
+
+הנוסח המתוקן:
+
+> It is alleged that the defendant signed the guarantee in 2023. The plaintiff is said ==to have known== about the defect at the time. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
@@ -1506,7 +1778,7 @@ The company is thought ___ millions over the last year.
 פסקה מתוך דיווח על חקירה.
 
 - [x] The former CEO is believed to leave the country last month.
-- [ ] He is thought to be living in Cyprus.
+- [ ] He is thought to be hiding in Cyprus.
 - [ ] Several documents are reported to have been destroyed.
 - [ ] The investigation is expected to take at least a year.
 
@@ -1517,7 +1789,7 @@ The company is thought ___ millions over the last year.
 
 תשובה: ב׳
 
-הסבר: העזיבה קרתה בחודש שעבר, לפני האמירה. לכן to have, והצורה השלישית: left. תיקונים א׳ ו-ג׳ אינם צורות תקינות אחרי to. השורה השנייה תקינה: הוא גר בקפריסין בתקופה הזאת, כמצב זמני, ולכן to be living. בשורה השלישית המסמכים הושמדו קודם, על ידי מישהו אחר, ולכן to have been.
+הסבר: המנכ״ל לשעבר עזב את הארץ בחודש שעבר, לפני שאומרים את זה. לכן כותבים to have, ואחריו את הצורה השלישית של leave, כלומר left. בתיקון א׳ בא אחרי to פועל עם ing, וזה לא אפשרי במבנה הזה. בתיקון ג׳ הצירוף to be left בנוי כמו משפט סביל, כאילו מישהו עשה משהו למנכ״ל, אבל הוא עזב בעצמו. השורה השנייה תקינה: הוא מסתתר בקפריסין ממש עכשיו, וזו פעולה שמתרחשת עכשיו, ולכן to be hiding. בשורה השלישית המסמכים הושמדו קודם, על ידי מישהו אחר, ולכן to have been.
 ```
 
 ### תרגול
@@ -1539,7 +1811,7 @@ The company is thought ___ millions over the last year.
 
 - **א׳.** הצירוף to breach מתאר משהו שקורה באופן קבוע, אבל ההפרה הנטענת הייתה בשנה שעברה.
 - **ב׳.** נכון. התובע טוען עכשיו שהנתבע הפר את ההסכם בשנה שעברה, ולכן כותבים to have ואחריו את הצורה השלישית, breached.
-- **ג׳.** אחרי is alleged תמיד בא to, ולכן אי אפשר לכתוב breaching בלי to.
+- **ג׳.** במבנה הזה, כשבא פועל אחרי is alleged, בא לפניו to. לכן אי אפשר לכתוב breaching בלי to.
 
 העיקרון: כשהמעשה הנטען קרה לפני הטענה, כותבים to have ואחריו את הצורה השלישית של הפועל.
 
@@ -1715,7 +1987,7 @@ It seems that he forgot the meeting.
 **תשובה נכונה - ג׳**
 
 - **א׳.** הצירוף to forget מתאר הרגל, כלומר שהוא נוטה לשכוח את הפגישה, ולא שהוא שכח אותה פעם אחת.
-- **ב׳.** אחרי seem תמיד בא to, ולכן אי אפשר לכתוב כאן forgetting.
+- **ב׳.** כשבא פועל אחרי seem, בא לפניו to. לכן אי אפשר לכתוב כאן forgetting.
 - **ג׳.** נכון. הוא שכח את הפגישה לפני שאומרים את זה, ולכן כותבים to have ואחריו את הצורה השלישית, forgotten.
 
 העיקרון: seem ו-appear עובדים כמו is said, ולכן כשהדבר כבר קרה כותבים אחריהם to have ואת הצורה השלישית.
@@ -1740,7 +2012,7 @@ The restaurant is said ___ the best pizza in town.
 **תשובה נכונה - א׳**
 
 - **א׳.** נכון. המסעדה מגישה את הפיצה הטובה בעיר עכשיו ובאופן קבוע, ולכן אחרי to בא הפועל כמו שהוא.
-- **ב׳.** אחרי is said תמיד בא to, ולכן אי אפשר לכתוב כאן serving.
+- **ב׳.** במבנה הזה, כשבא פועל אחרי is said, בא לפניו to. לכן אי אפשר לכתוב כאן serving.
 - **ג׳.** הצירוף to have served היה אומר שהמסעדה הגישה את הפיצה בעבר, לפני האמירה. כאן מדובר במה שהיא מגישה היום.
 
 העיקרון:
@@ -1804,12 +2076,12 @@ The accountant is alleged ___ the figures in 2024.
 
 כתוב את ארבע הצורות שיכולות לבוא אחרי is said, ומתי משתמשים בכל אחת.
 
-- המבנה הקצר מעביר את מי שמדברים עליו לתחילת המשפט, ואחרי is said בא to. הוא רשמי יותר.
-- קרה לפני שאומרים אותו: to have והצורה השלישית. מצב עכשיו, או משהו קבוע: to והפועל כמו שהוא.
-- פעולה שמתרחשת ממש עכשיו: to be ו-ing. מישהו אחר עשה את זה קודם: to have been.
-- המילה have מסמנת ״קרה קודם״, כמו ב-had left וב-will have left. אותו דבר אחרי seem ו-appear.
+- המבנה הקצר והרשמי מתחיל במי שמדברים עליו, ואחרי is said, is believed או is alleged בא to. אותו מבנה בא גם אחרי seem ו-appear, בלי is.
+- הבדיקה: אם הדבר קרה לפני שאומרים את המשפט, כותבים to have ואחריו את הצורה השלישית. אם זה מצב שנכון עכשיו, או משהו קבוע, כותבים to ואחריו את הפועל כמו שהוא.
+- אחרי expected, ״צפוי״, כותבים to והפועל כמו שהוא, כי מדובר במשהו שיקרה בעתיד.
+- פעולה שמתרחשת ממש עכשיו נכתבת to be ואחריו ing. כשמישהו אחר עשה את הפעולה קודם, כותבים to have been ואחריו את הצורה השלישית.
 
-## שיעור 14 - מבדק היחידה - עדכון ללקוח על עיכוב ועל לוח הזמנים
+## שיעור 14 - מבדק היחידה, על עדכון ללקוח על עיכוב ועל לוח הזמנים
 
 **משך משוער** · 17 דקות
 
@@ -1841,7 +2113,7 @@ The accountant is alleged ___ the figures in 2024.
 > 9. The seller's CFO seems to ignore the bank's earlier request last month.
 > 10. He is said to work on the problem right now.
 > 11. We recommend that the buyer signs the new guarantee only after we review it.
-> 12. Each of the parties have received a copy of the new timetable.
+> 12. Each of the parties have received a copy of the new schedule.
 > 13. We look forward to hearing from you.
 
 ### שאלות המבדק
@@ -1984,8 +2256,8 @@ The accountant is alleged ___ the figures in 2024.
 **תשובה נכונה - א׳**
 
 - **א׳.** נכון. עורכי הדין של הבנק מצאו את הטעות לפני שהבנק סיפר לנו על כך, ולכן כשמספרים על דבריו כותבים had found.
-- **ב׳.** כיוון שהטעות עדיין קיימת, גם has found אפשרי כאן. אבל הוא לא חובה: had found תקין, ולכן אין צורך לתקן את השורה.
-- **ג׳.** הפועל בא כמו שהוא אחרי that רק בהמלצה, כמו אחרי recommend that. כאן הבנק מספר על משהו שקרה, ולא ממליץ.
+- **ב׳.** כיוון שהטעות עדיין קיימת היום, אפשר לכתוב גם has found. אבל had found תקין, כי הממצא קדם לדברי הבנק, ולכן אין צורך לתקן את השורה.
+- **ג׳.** הפועל בא כמו שהוא אחרי that רק במשפט של המלצה, הצעה או דרישה, כמו אחרי recommend that. כאן הבנק מספר על משהו שקרה, ולא ממליץ.
 
 #### שאלה 5
 
@@ -2047,4 +2319,4 @@ The accountant is alleged ___ the figures in 2024.
 
 - אם הנושא לא עושה את הפעולה בעצמו, צריך be והצורה השלישית, גם אחרי have וגם אחרי to have.
 - המילה have מסמנת ״קרה קודם״: had בעבר, will have בעתיד, ו-to have אחרי is said ו-seem.
-- שורה שנראית ״כבדה״ היא לא בהכרח שגויה. למשל שורות 1, 2, 4, 5 ו-7 במייל.
+- שורה שנראית חשודה או ״כבדה״ היא לא בהכרח שגויה. שורות 1, 2, 4, 5, 7 ו-13 במייל תקינות.

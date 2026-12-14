@@ -23,6 +23,7 @@
   - שאלות מעורבות על מפגשים קודמים.
   - מבדק שאין לו מקבילה.
 - כל מפגש עומד ביעד של כרבע שעה: ההסבר כ-6 דקות, ו-12-15 תשובות בתרגול המרכזי. אם הנושא גדול מדי, העבר את מה שלא חיוני לבלוק ״להעמקה״, או למבדק.
+- עברית טבעית, מלאה ומסבירה, גם בכותרות, בהוראות ובמשובים. במקום ״to שבאה לפני דבר: פועל אחריה מקבל ing״ כותבים ״כאשר המילה to באה לפני דבר, הפועל שאחריה מקבל את הסיומת ing״.
 - עברית: Hebrew sentences never start with an English word. At most 1-2 English words inside a Hebrew sentence. English example sentences go on their own lines. Use only the short hyphen "-", never a long dash or a maqaf. American English only.
 - כתוב את הקובץ ב-UTF-8. אם אתה עורך עברית בסקריפט, השתמש ב-Python בלבד, ולא בפקודות PowerShell.
 

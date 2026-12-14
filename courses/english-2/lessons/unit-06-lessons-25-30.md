@@ -10,7 +10,7 @@
 
 בנושאים האלה הטעות בדרך כלל לא נשמעת כמו טעות. המשפט נראה תקין, אבל הוא אומר משהו אחר ממה שהתכוונת. היחידה נגמרת במבדק על מייל אחד.
 
-## שיעור 25 - ״ש-״ באנגלית: who, which, that ו-whose
+## שיעור 25 - איך כותבים באנגלית את ״ש-״ שמתארת, עם who, which ו-that
 
 **משך משוער** · 15 דקות
 
@@ -24,26 +24,32 @@
 
 ### פתיחה
 
-השיעור הזה והשיעור הבא עוסקים בתיאור: חלק משפט שבא מיד אחרי שם של אדם או של דבר, ומספר עליו משהו. בעברית תיאור מתחיל ב״ש-״, למשל ״עורך הדין שניסח את ההסכם״, או ״הסעיף שגרם למחלוקת״. באנגלית יש כמה מילים שמתרגמות את ״ש-״, וצריך לבחור ביניהן. בשיעור הזה נלמד לבחור את המילה. בשיעור 26 נוסיף את הפסיקים.
+בעברית, כדי לומר על איזה עורך דין מדובר, מוסיפים אחרי השם תיאור שמתחיל ב״ש-״: ״עורך הדין שניסח את ההסכם״. גם באנגלית יש תיאור כזה, והוא מתחיל במילה כמו who:
+
+> the lawyer ==who== drafted the agreement ✓
+
+כאן התיאור הוא כל מה שבא אחרי the lawyer. הוא מתחיל ב-who, בא מיד אחרי השם, ואומר איזה עורך דין.
+
+תיאורים כאלה יש כמעט בכל מייל ובכל חוזה. דובר עברית נוטה לתרגם כל ״ש-״ באותה מילה, ולכן כותב לפעמים who גם אחרי שם של חברה, או what אחרי שם של מסמך. הקורא מבין, אבל רואה מיד שהמשפט תורגם מעברית.
 
 נסה לפני שמתחילים. איזו מילה חסרה בכל צירוף?
 
-> the lawyer ___ drafted the agreement
+> the witness ___ saw the accident
 
 > the clause ___ caused the dispute
 
 <details>
 <summary>הצג תשובה</summary>
 
-> the lawyer ==who== drafted the agreement ✓
+> the witness ==who== saw the accident ✓
 
 > the clause ==that== caused the dispute ✓
 
-עורך הדין הוא אדם, ולכן כותבים who. הסעיף הוא דבר, ולכן כותבים that, או which. בהמשך נראה למה.
+העד הוא אדם, ולכן כותבים who. הסעיף הוא דבר, ולכן כותבים that, וגם which נכונה. את who לא כותבים אחרי סעיף, כי היא מתאימה רק לאנשים.
 
 </details>
 
-### ״ש-״ באנגלית: מילה לאנשים ומילה לדברים
+### באנגלית, המילה שמתרגמת ״ש-״ תלויה במה שמתארים, אדם או דבר
 
 בעברית כל תיאור מתחיל ב״ש-״: ״רואה החשבון שהכין את הדוח״, ״המייל שפתח את הוויכוח״. באנגלית המילה שפותחת את התיאור תלויה במה שמתארים.
 
@@ -66,13 +72,36 @@
 
 לאנשים כותבים בדרך כלל who. גם that מקובל לאנשים, אבל במייל רשמי עדיף who. לדברים גם that וגם which נכונות. בניסוח משפטי מעדיפים לרוב את that.
 
-למילה that יש הגבלה אחת: היא לא פותחת תיאור שבא אחרי פסיק. בשיעור 26 נראה מתי יש פסיק. בשיעור הזה כל התיאורים באים בלי פסיקים, ולכן אפשר לכתוב that לכל דבר, ולאדם בסגנון פחות רשמי.
+למילה that יש הגבלה אחת: היא לא פותחת תיאור שבא אחרי פסיק. אחרי פסיק כותבים which לדברים ו-who לאנשים:
+
+> Our main office, ==which== is in Tel Aviv, employs 40 lawyers. ✓
+
+בשיעור הזה כל התיאורים באים בלי פסיקים, ולכן אפשר לכתוב that לכל דבר, ולאדם בסגנון פחות רשמי.
 
 חברה, בנק או רשות הם לא אדם, אלא גוף. לכן כותבים עליהם which או that, ולא who:
 
-> the company which supplies our software ✓
+> the company ==who== supplies our software ✗
 
-### שתי טעויות מהעברית: what, ו״עליו״ בסוף התיאור
+> the company ==which== supplies our software ✓
+
+**נסה עכשיו.** השלם כל צירוף במילה אחת, ורק אז פתח את התשובה:
+
+> the bank ___ approved the loan
+
+> the paralegal ___ prepared the file
+
+<details>
+<summary>הצג תשובה</summary>
+
+> the bank ==that== approved the loan ✓
+
+> the paralegal ==who== prepared the file ✓
+
+הבנק הוא גוף ולא אדם, ולכן כותבים that, וגם which נכונה. העוזר המשפטי הוא אדם, ולכן כותבים who, ובסגנון פחות רשמי גם that.
+
+</details>
+
+### אחרי שם לא כותבים what, ולא חוזרים על השם בסוף התיאור
 
 **המילה what.** פירושה ״מה ש-״, והיא באה בלי שם לפניה:
 
@@ -92,11 +121,28 @@
 
 כך גם עם מילה קטנה כמו with, ב״הלקוח שדיברתי איתו״. גם באנגלית המילה with באה בסוף התיאור, אבל בלי him אחריה:
 
-> the client that I spoke with ==him== ✗
+> the client who I spoke with ==him== ✗
 
-> the client that I spoke with ✓
+> the client who I spoke with ✓
 
-### המילה whose: ״ששלו״
+**נסה עכשיו.** בכל צירוף יש טעות אחת. תקן אותה, ורק אז פתח את התשובה:
+
+> the invoice what we sent on Monday
+
+> the email that I replied to it
+
+<details>
+<summary>הצג תשובה</summary>
+
+> the invoice ==that== we sent on Monday ✓
+
+> the email that I replied to ✓
+
+בצירוף הראשון החשבונית היא שם של דבר, ואחרי שם לא כותבים what. לכן כותבים that, וגם which נכונה. בצירוף השני המילה that כבר מחליפה את המייל, ולכן לא כותבים אחרי to את it. המילה הקטנה to נשארת בסוף התיאור, ורק המילה it נמחקת.
+
+</details>
+
+### כדי לומר ״ששלו״ או ״ששלה״, כותבים whose
 
 המילה whose מציינת שייכות, ופירושה ״ששלו״ או ״ששלה״. היא מתאימה גם לאנשים וגם לדברים. אחריה בא מיד השם של מה ששייך.
 
@@ -114,7 +160,13 @@
 
 > the client ==whose== file was lost ✓
 
-שים לב לצורה שנשמעת בדיוק אותו דבר, עם גרש: who's. זה קיצור, ולא שייכות. הקיצור הזה מחליף את who is, ״מי שהוא״. לפעמים הוא מחליף גם את who has.
+שים לב לצורה שנשמעת בדיוק אותו דבר, עם גרש: who's. זה קיצור, ולא שייכות. הקיצור הזה מחליף את who is, ״מי שהוא״. לפעמים הוא מחליף גם את who has:
+
+> the partner ==who's== on leave ✓
+
+> the client ==who's== already paid ✓
+
+בשני המשפטים פירוש הקיצור הוא ״שהוא״ או ״שכבר״, ולא ״ששלו״. לכן כשמדברים על שייכות, who's היא טעות:
 
 > the supplier ==who's== delivery was late ✗
 
@@ -188,9 +240,9 @@
 
 ### דוגמה מודרכת
 
-טיוטה של מייל לעמית. יש בה שלושה תיאורים, ובכל אחד טעות:
+טיוטה של מייל לעמית. יש בה ארבעה תיאורים. בודקים כל אחד, ושואלים: מה מתארים, אדם, דבר או שייכות? ואיך נגמר התיאור?
 
-> The supplier ==what== we chose last year has raised its prices. The manager ==who's== team handles our account says that the contract that we signed ==it== in 2023 allows this. ✗
+> The supplier ==what== we chose last year has raised its prices. The manager ==who's== team handles our account believes the contract that we signed ==it== in 2023 allows this. The lawyer who reviewed the contract agrees. ✗
 
 **התיאור הראשון.** הספק הוא שם, והתיאור בא מיד אחריו. אחרי שם לא כותבים what. הספק הוא חברה, ולכן כותבים that או which:
 
@@ -204,9 +256,13 @@
 
 > the contract that we signed in 2023 ✓
 
+**התיאור הרביעי.** מתארים את עורך הדין שבדק את החוזה. הוא אדם, ולכן who מתאימה, והתיאור לא חוזר עליו בסוף. התיאור הזה כתוב נכון, ולא משנים בו דבר:
+
+> The lawyer who reviewed the contract agrees. ✓
+
 הנוסח המתוקן:
 
-> The supplier ==that== we chose last year has raised its prices. The manager ==whose== team handles our account says that the contract that we signed in 2023 allows this. ✓
+> The supplier ==that== we chose last year has raised its prices. The manager ==whose== team handles our account believes the contract that we signed in 2023 allows this. The lawyer who reviewed the contract agrees. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
@@ -270,7 +326,7 @@
 **תשובה נכונה - ב׳**
 
 - **א׳.** המשפט תקין. המילה with באה בסוף התיאור, כמו ב״שדיברתי איתו״, ואין אחריה him.
-- **ב׳.** נכון, כאן יש טעות. המילה that כבר מחליפה את החוזה, ולכן לא כותבים בסוף התיאור את it. הנוסח הנכון מופיע אחרי העיקרון.
+- **ב׳.** נכון, כאן יש טעות. המילה that כבר מחליפה את החוזה, ולכן לא כותבים בסוף התיאור את it.
 - **ג׳.** המשפט תקין. הדוח הוא דבר, ולכן which נכונה, וגם that.
 
 העיקרון: המילה שפותחת את התיאור כבר מחליפה את השם, ולכן לא חוזרים עליו בסוף התיאור.
@@ -462,7 +518,7 @@ The company ___ supplies our software has raised its prices.
 - המילה whose פירושה ״ששלו״. לא כותבים במקומה that ואחריה his, וגם לא את הקיצור who's.
 - אחרי שם לא כותבים what, ולא חוזרים על השם בסוף התיאור, כמו ״עליו״ ב״החוזה שחתמנו עליו״.
 
-## שיעור 26 - פסיקים סביב התיאור: תיאור שבוחר ותיאור שמוסיף
+## שיעור 26 - מתי שמים פסיקים סביב תיאור, לפי מה שהוא עושה במשפט
 
 **משך משוער** · 18 דקות
 
@@ -470,13 +526,21 @@ The company ___ supplies our software has raised its prices.
 
 **מטרת השיעור** · בסוף השיעור תדע:
 
-1. לדעת מתי שמים פסיקים סביב תיאור, ומתי לא.
-2. לדעת שאחרי פסיק, תיאור לא מתחיל במילה that.
-3. לראות איך פסיק אחד בסעיף בחוזה משנה על מה הסעיף חל.
+1. מתי שמים פסיקים סביב תיאור, ומתי לא.
+2. שאחרי פסיק, תיאור לא מתחיל במילה that.
+3. איך פסיק אחד בסעיף בחוזה משנה על מה הסעיף חל.
 
 ### פתיחה
 
-בשיעור 25 ראית איזו מילה פותחת תיאור: who לאנשים, which לדברים, ו-that לשניהם. בשיעור הזה נלמד מתי שמים פסיקים סביב התיאור. במייל, פסיק לא נכון נראה לא מקצועי. בחוזה הוא יכול לשנות את המשמעות: פסיק אחד קובע אם התחייבות חלה על כל הדברים, או רק על חלק מהם.
+בשיעור 25 ראית איזו מילה פותחת תיאור: who לאנשים, which לדברים, ו-that לשניהם. יש תיאורים שבאים בלי פסיקים, ויש תיאורים שבאים בין פסיקים:
+
+> The partner who signed the letter is on leave. ✓
+
+> Mr. Shapiro, who signed the letter, is on leave. ✓
+
+במשפט הראשון יש במשרד כמה שותפים, והתיאור אומר על איזה מהם מדובר: זה שחתם על המכתב. במשפט השני השם כבר אומר על מי מדובר, והתיאור רק מוסיף עליו מידע, ולכן הוא בא בין פסיקים.
+
+במייל, פסיק לא במקום נראה לא מקצועי. בחוזה הוא יכול לשנות את המשמעות: פסיק אחד קובע אם התחייבות חלה על כל הדברים, או רק על חלק מהם.
 
 במבחן בחרת:
 
@@ -493,14 +557,11 @@ The company ___ supplies our software has raised its prices.
 
 </details>
 
-### תיאור שבוחר ותיאור שמוסיף
+### יש תיאור שבוחר על מה מדובר, ויש תיאור שרק מוסיף מידע
 
-כל תיאור עושה אחד משני דברים: הוא בוחר על מה מדובר, או שהוא רק מוסיף מידע. ההבחנה הזאת קובעת שני דברים:
+כמו בשני המשפטים על השותף ועל מר שפירא, כל תיאור עושה אחד משני דברים: הוא בוחר על מה מדובר, או שהוא רק מוסיף מידע על משהו שכבר ברור. מה שהתיאור עושה קובע אם שמים סביבו פסיקים, וגם אם אפשר לפתוח אותו במילה that.
 
-- אם שמים פסיקים סביב התיאור.
-- אם מותר לכתוב את המילה that.
-
-#### 1. תיאור שבוחר: בלי פסיקים
+#### 1. תיאור שבוחר אחד מכמה בא בלי פסיקים
 
 תיאור שבוחר אומר על איזה אחד מדובר, מתוך כמה אפשרויות. בלעדיו הקורא לא יודע על איזה מהם מדברים.
 
@@ -508,11 +569,11 @@ The company ___ supplies our software has raised its prices.
 
 > The clause that limits our liability is clause 12. ✓
 
-המלצת לי על כמה מסעדות, והתיאור בוחר אחת מהן: זו שהמלצת עליה הפעם.
+בעיר יש הרבה מסעדות, והתיאור בוחר אחת מהן: זו שהמלצת עליה.
 
 > The restaurant that you recommended was excellent. ✓
 
-#### 2. תיאור שמוסיף: בין פסיקים
+#### 2. תיאור שרק מוסיף מידע בא בין פסיקים
 
 בתיאור שמוסיף, השם שלפני התיאור כבר אומר לבד על מה מדובר. התיאור רק מוסיף עליו מידע, והפסיקים עובדים כמו סוגריים.
 
@@ -524,7 +585,7 @@ The company ___ supplies our software has raised its prices.
 
 > My father, who retired last year, plays tennis every day. ✓
 
-#### איזו מילה מתאימה לכל סוג
+#### המילה that מתאימה רק לתיאור שבוחר, ולא לתיאור שבא אחרי פסיק
 
 | על מה מדובר | תיאור שבוחר: בלי פסיקים | תיאור שמוסיף: בין פסיקים |
 | --- | --- | --- |
@@ -536,7 +597,7 @@ The company ___ supplies our software has raised its prices.
 <details>
 <summary>להעמקה: that אחרי פסיק שאינה פותחת תיאור</summary>
 
-הכלל חל רק על תיאור, כלומר על that שבא אחרי שם ומספר עליו. המילה that יכולה לבוא גם אחרי פועל כמו held, ״קבע״, ואז היא פותחת את מה שנקבע. במקרה כזה פסיק לפניה תקין:
+הכלל חל רק על תיאור, כלומר על that שבאה אחרי שם ומספרת עליו. המילה that יכולה לבוא גם אחרי פועל כמו held, ״קבע״, ואז היא פותחת את מה שנקבע. במקרה כזה פסיק לפניה תקין:
 
 > The court held, however, that the clause was void. ✓
 
@@ -571,7 +632,7 @@ The company ___ supplies our software has raised its prices.
 
 </details>
 
-### איך יודעים אם התיאור בוחר או מוסיף: מוחקים אותו
+### כדי לדעת אם התיאור בוחר או מוסיף, מוחקים אותו ובודקים אם עדיין מדובר באותו דבר
 
 מחק את התיאור, ושאל את עצמך: האם אני עדיין מדבר על אותו דבר בדיוק?
 
@@ -621,7 +682,7 @@ The company ___ supplies our software has raised its prices.
 
 </details>
 
-### בחוזה: פסיק אחד משנה על מה הסעיף חל
+### בחוזה, פסיק אחד יכול לשנות על מה הסעיף חל
 
 בחוזה, לתיאור שבוחר יש עוד תפקיד: הוא מגביל את הסעיף לחלק מהדברים בלבד. תיאור שמוסיף לא מגביל כלום. לכן שני הנוסחים האלה תקינים, אבל הם אומרים דברים שונים:
 
@@ -631,6 +692,21 @@ The company ___ supplies our software has raised its prices.
 | The Seller shall repair the defects==, which== are listed in the inspection report. ✓ | המוכר יתקן את כל הליקויים. התיאור רק מוסיף מידע: כל הליקויים מופיעים בדוח. |
 
 כאן התשובה של בדיקת המחיקה תלויה במה שהתכוונת. אם הכוונה לכל הליקויים, וכולם מופיעים בדוח, המחיקה לא משנה על מה מדובר, והתיאור מוסיף. אם הכוונה רק לחלק מהם, המחיקה מרחיבה את הסעיף לכל הליקויים, והתיאור בוחר. לכן בחוזה מחליטים קודם על מה הסעיף צריך לחול, ורק אחר כך בוחרים אם לשים פסיקים.
+
+**נסה עכשיו.** הכוונה: השוכר ישלם רק את החשבונות שהמשכיר אישר מראש, ולא כל חשבון. איזה משני הנוסחים מתאים לכוונה? החלט, ורק אז פתח את התשובה.
+
+> The Tenant shall pay the invoices that the Landlord has approved in advance.
+
+> The Tenant shall pay the invoices, which the Landlord has approved in advance.
+
+<details>
+<summary>הצג תשובה</summary>
+
+> The Tenant shall pay the invoices that the Landlord has approved in advance. ✓
+
+השוכר צריך לשלם רק חלק מהחשבונות, אלה שהמשכיר אישר. התיאור בוחר אותם, ולכן הוא בא בלי פסיקים. הנוסח השני תקין דקדוקית, אבל בגלל הפסיק התיאור רק מוסיף מידע, והשוכר ישלם את כל החשבונות.
+
+</details>
 
 ### דוגמה מודרכת
 
@@ -822,7 +898,7 @@ The documents that the client sent last week ___ incomplete.
 
 **תשובה נכונה - ב׳**
 
-- **א׳.** הצורה is מתאימה לאחד. אבל המשפט מדבר על המסמכים, ולא על הלקוח שבא ממש לפני הפועל.
+- **א׳.** הצורה is מתאימה לאחד. היא נשמעת נכונה, כי קרוב לפועל בא הלקוח, ביחיד. אבל המשפט מדבר על המסמכים.
 - **ב׳.** נכון. מי שהמשפט מדבר עליו הוא the documents, ברבים. התיאור ״שהלקוח שלח בשבוע שעבר״ רק בא באמצע, ולכן הפועל מתאים למסמכים: are.
 - **ג׳.** הצורה be באה אחרי מילים כמו will או should, ולא לבד אחרי מי שהמשפט מדבר עליו.
 
@@ -848,7 +924,7 @@ I suggest ___ the supplier whose prices are the lowest.
 **תשובה נכונה - ג׳**
 
 - **א׳.** אחרי suggest לא כותבים to ופועל. זו טעות נפוצה, כי בעברית ״מציע להשתמש״.
-- **ב׳.** אחרי suggest לא בא הפועל כמו שהוא לבד. הוא יכול לבוא רק אחרי suggest that ומי שיעשה את הפעולה, כמו suggest that we use.
+- **ב׳.** אחרי suggest לא בא הפועל כמו שהוא לבד. הוא יכול לבוא רק אחרי that ומי שיעשה את הפעולה, כמו we.
 - **ג׳.** נכון. אחרי suggest בא פועל עם ing, ולכן using.
 
 העיקרון: אחרי suggest כותבים פועל עם ing, או that ואחריה משפט.
@@ -917,7 +993,7 @@ Our main office, ___ is in Tel Aviv, employs 40 lawyers.
 - אחרי פסיק, תיאור לא מתחיל ב-that. כותבים who לאנשים, ו-which לדברים.
 - בחוזה, תיאור בלי פסיקים מגביל את הסעיף לחלק מהדברים. עם פסיקים, הסעיף חל על כולם.
 
-## שיעור 27 - המילה הקטנה שאחרי המילה: for, with, on
+## שיעור 27 - איזו מילה קטנה באה אחרי פועל או תואר, כמו for, with או on
 
 **משך משוער** · 18 דקות
 
@@ -960,15 +1036,19 @@ Our main office, ___ is in Tel Aviv, employs 40 lawyers.
 
 </details>
 
-### מה לומדים כאן: מילה והמילה הקטנה שלה
+### המילה הקטנה באה לפני דבר, ומחברת אותו למשפט
 
-המילה הקטנה באה לפני דבר, ומחברת אותו לשאר המשפט. ״דבר״ פירושו כאן שם של משהו: אדם, מקום, מסמך או אירוע, כמו the drawer או my sister. מכאן והלאה ״דבר״ הוא כל שם, גם של אדם. המילה הקטנה אומרת איפה, למי, עם מי או על מה:
+בשיעור 5 פגשת את המילה to שבאה לפני דבר, כמו אחרי look forward:
+
+> I look forward to the weekend. ✓
+
+המילה ״דבר״ פירושה שם של אדם, של מקום, של מסמך או של אירוע. יש עוד מילים קטנות שבאות לפני דבר, ומחברות אותו לשאר המשפט:
 
 > The keys are in the drawer. ✓
 
 > I bought a gift for my sister. ✓
 
-בעברית יש מילים כאלה: ב-, ל-, על, עם. באנגלית הנפוצות הן:
+במשפט הראשון המילה in אומרת איפה המפתחות: בתוך המגירה. במשפט השני המילה for אומרת בשביל מי המתנה: בשביל אחותי. בעברית עושות את זה מילים כמו ב-, ל-, על ועם. באנגלית הנפוצות הן:
 
 - in
 - for
@@ -976,17 +1056,23 @@ Our main office, ___ is in Tel Aviv, employs 40 lawyers.
 - on
 - to
 
-בשם המקצועי, מילה כזו נקראת מילת יחס (preposition). פגשת אותה בשיעור 5, במילה to שבסוף הצירוף look forward to. בשיעור הזה נקרא לה פשוט ״המילה הקטנה״.
+בדקדוק, מילה כזו נקראת מילת יחס (preposition), כמו שראית בשיעור 5. בקורס נקרא לה פשוט ״המילה הקטנה״.
 
-לפעמים המילה הקטנה נבחרת לפי המשמעות. למשל, המילה in אומרת שהמפתחות ״בתוך״ המגירה. אבל אחרי הרבה פעלים ותארים, המילה הקטנה קבועה. תואר הוא מילה שמתארת מישהו או משהו, כמו ״אחראי״ או ״מודאג״. גם בעברית זה כך: אומרים ״תלוי ב-״ ו״אחראי על״, ו״אחראי ב-״ היה נשמע לך מוזר מיד.
+### אחרי הרבה פעלים ותארים, המילה הקטנה קבועה
 
-לפעמים העברית והאנגלית מתאימות, כמו ״מתעניין ב-״ ו-interested in. ולפעמים לא, כמו ״תלוי ב-״ ו-depend on. לכן לא סומכים על העברית. לומדים כל פועל או תואר יחד עם המילה הקטנה שלו, כזוג, כמו שלומדים מילה חדשה. יש שלושה דפוסים שכדאי להכיר.
+במשפט על המפתחות, המילה in נבחרה לפי המשמעות: המפתחות בתוך המגירה. אבל אחרי הרבה פעלים ותארים, המילה הקטנה לא נבחרת לפי המשמעות. היא נקבעת לפי המילה שלפניה. תואר הוא מילה שמתארת מישהו או משהו, כמו ״אחראי״ או ״מודאג״. גם בעברית זה כך: אומרים ״אחראי על״, ו״אחראי ב-״ היה נשמע לך מוזר מיד.
 
-### שלושה דפוסים: מילה קטנה קבועה, פועל בלעדיה, ופועל אחריה
+לפעמים המילה הקטנה באנגלית יוצאת כמו בעברית. ״מתעניין ב-״ הוא interested in:
 
-#### 1. מילה קטנה קבועה אחרי פועל או תואר
+> I'm interested in the job. ✓
 
-אחרי הרבה פעלים ותארים באה מילה קטנה קבועה. אלה זוגות נפוצים, בחיים ובעבודה. יש ביניהם גם צירוף של כמה מילים, ״בהתאם ל-״:
+ולפעמים לא. ״תלוי ב-״ הוא depend on, ולא depend in:
+
+> It depends ==in== the price. ✗
+
+> It depends ==on== the price. ✓
+
+לכן העברית לא עוזרת לבחור. כשאתה פוגש פועל או תואר כזה, זכור אותו יחד עם המילה הקטנה שלו, כצמד אחד, כמו depend on. אלה צמדים נפוצים, בחיים ובעבודה. יש ביניהם גם צירוף של כמה מילים, ״בהתאם ל-״:
 
 | נכון | בעברית | טעות נפוצה |
 | --- | --- | --- |
@@ -998,15 +1084,46 @@ Our main office, ___ is in Tel Aviv, employs 40 lawyers.
 | in accordance ==with== ✓ | בהתאם ל- | in accordance ==to== ✗ |
 | entitled ==to== ✓ | זכאי ל- | entitled ==for== ✗ |
 
-שים לב לצירוף subject to, ״בכפוף ל-״. כאן הטעות היא לא במילה הקטנה, אלא בסיומת ed שמוסיפים למילה subject:
+בטבלה בא דבר אחרי כל צירוף. כשבא פועל אחרי entitled to, הוא בא כמו שהוא, כמו שראית בשיעור 5:
+
+> The buyer is entitled to ==terminate== the agreement. ✓
+
+שים לב לצירוף subject to, ״בכפוף ל-״. הוא מתאר מצב, למשל מכירה שתלויה באישור. הצורה subjected to נראית דומה, אבל פירושה ״הועמד ל-״, כלומר משהו שעשו למישהו:
+
+> The company was subjected to an audit. ✓
+
+לכן כשרוצים לומר ״בכפוף ל-״, כותבים subject, בלי ed:
 
 > The sale is ==subjected== to the board's approval. ✗
 
 > The sale is ==subject== to the board's approval. ✓
 
-#### 2. פועל שבא בלי מילה קטנה
+**נסה עכשיו.** השלם כל משפט במילה קטנה, ורק אז פתח את התשובה:
 
-בדפוס הזה הטעות היא להוסיף מילה קטנה שלא צריך. בעברית יש אחרי הפועל מילה קטנה, כמו ״דן ב-״ או ״פנה אל״. באנגלית אין, והפועל בא ישר לפני הדבר:
+> I'm worried ___ the deadline.
+
+> The final price depends ___ the size of the order.
+
+<details>
+<summary>הצג תשובה</summary>
+
+> I'm worried ==about== the deadline. ✓
+
+> The final price depends ==on== the size of the order. ✓
+
+אני מודאג בגלל המועד, ובעברית ״מודאג מ-״, אבל באנגלית worried בא עם about. המחיר תלוי בגודל ההזמנה, ובעברית ״תלוי ב-״, אבל באנגלית depend בא עם on.
+
+</details>
+
+### יש פעלים שבאים בלי מילה קטנה, אף שבעברית יש
+
+בעברית ״דנים ב-״ משהו. באנגלית הפועל discuss בא ישר לפני הדבר, בלי מילה קטנה:
+
+> We need to discuss ==about== the budget. ✗
+
+> We need to discuss the budget. ✓
+
+כאן הטעות היא להוסיף מילה קטנה שלא צריך, כי בעברית יש אחרי הפועל ״ב-״, ״ל-״ או ״אל״. כך גם בפעלים האלה:
 
 | נכון | בעברית | טעות נפוצה |
 | --- | --- | --- |
@@ -1018,9 +1135,26 @@ Our main office, ___ is in Tel Aviv, employs 40 lawyers.
 | request a meeting ✓ | ביקש פגישה | request ==for== a meeting ✗ |
 | emphasize the point ✓ | הדגיש את הנקודה | emphasize ==on== the point ✗ |
 
-#### 3. פועל אחרי מילה קטנה: ing
+**נסה עכשיו.** השלם כל משפט במילה קטנה, או בלי מילה בכלל, ורק אז פתח את התשובה:
 
-אחרי מילה קטנה בא דבר. כשרוצים לכתוב אחריה פעולה, הופכים את הפעולה לדבר בעזרת הסיומת ing. גם בעברית עושים כך: ״לחתום״ הופך ל״החתימה״.
+> Please contact ___ the office before Friday.
+
+> Will you attend ___ the hearing tomorrow?
+
+<details>
+<summary>הצג תשובה</summary>
+
+> Please contact the office before Friday. ✓
+
+> Will you attend the hearing tomorrow? ✓
+
+בשני המשפטים לא כותבים מילה קטנה. בעברית ״פונים אל״ המשרד ו״משתתפים ב-״ דיון, אבל באנגלית הפעלים contact ו-attend באים ישר לפני הדבר.
+
+</details>
+
+### כשפועל בא אחרי מילה קטנה, הוא מקבל את הסיומת ing
+
+אחרי מילה קטנה בא דבר. כשרוצים לכתוב אחריה פעולה, הופכים את הפעולה לדבר בעזרת הסיומת ing, כמו שראית בשיעור 5 אחרי look forward to. גם בעברית עושים כך: ״לחתום״ הופך ל״החתימה״.
 
 > Thanks for helping me. ✓
 
@@ -1028,7 +1162,7 @@ Our main office, ___ is in Tel Aviv, employs 40 lawyers.
 
 > The seller is responsible for ==delivering== the goods. ✓
 
-זה נכון אחרי כל מילה קטנה, וגם אחרי שלוש מילים שאולי לא חשבת עליהן כמילים קטנות:
+זה נכון אחרי כל מילה קטנה, חוץ מכמה מקרים של to שמוסברים בקטע הבא. הכלל נכון גם אחרי המילים האלה, שאולי לא חשבת עליהן כמילים קטנות:
 
 - המילה without, ״בלי״
 - המילה before, ״לפני״
@@ -1042,9 +1176,9 @@ Our main office, ___ is in Tel Aviv, employs 40 lawyers.
 
 > Read the contract before you sign it. ✓
 
-#### המילה to: הבדיקה משיעור 5
+### המילה to היא לפעמים מילה קטנה שבאה לפני דבר, ולפעמים חלק מהפועל
 
-למילה to יש שני תפקידים, כמו שראית בשיעור 5. לפני דבר היא מילה קטנה, ואז פועל שבא אחריה מקבל ing. אחרי want, למשל, היא חלק מהפועל, והפועל בא אחריה כמו שהוא. כדי לדעת איזו to לפניך, שים אחריה דבר רגיל, כמו the fee:
+למילה to יש שני תפקידים, כמו שראית בשיעור 5. לפני דבר היא מילה קטנה, ואז פועל שבא אחריה מקבל ing. אחרי want, למשל, היא חלק מהפועל, והפועל בא אחריה כמו שהוא. כדי לדעת איזו to לפניך, מחק את הפועל ואת מה שבא אחריו, ושים במקומם דבר שמתאים למשמעות, כמו the fee:
 
 > The client objected to the fee. ✓
 
@@ -1052,26 +1186,49 @@ Our main office, ___ is in Tel Aviv, employs 40 lawyers.
 
 > We decided to ==accept== the offer. ✓
 
-אחרי objected to אפשר לשים דבר, ולכן כותבים paying. אחרי decided to אי אפשר, ולכן כותבים accept. גם החריגים משיעור 5 נשארים: אחרי agree to, right to ו-obligation to הפועל בא כמו שהוא.
+אחרי objected to אפשר לשים דבר, ולכן כותבים paying. אחרי decided to אי אפשר, ולכן כותבים accept.
 
-**נסה עכשיו.** השלם כל משפט במילה קטנה, או בלי מילה בכלל, ורק אז פתח את התשובה:
+בשיעור 5 ראית שני מקרים שבהם אפשר לשים דבר אחרי to, ובכל זאת פועל בא אחריה כמו שהוא.
 
-> I'm worried ___ the deadline.
+**המקרה הראשון הוא אחרי ארבע מילים של הסכמה, זכות וחובה.** אלה המילים:
 
-> Please contact ___ the office before Friday.
+- agree, ״מסכים״
+- right, ״זכות״
+- obligation, ״חובה״
+- be entitled to, ״זכאי ל-״
+
+אחרי מילים כאלה אפשר לכתוב דבר. אבל כשבא אחריהן פועל, הוא אומר מה הפעולה שמסכימים לה, או שיש זכות או חובה לעשות אותה. לכן הפועל בא כמו שהוא, בדיוק כמו אחרי want:
+
+> You have the right to a refund. ✓
+
+> You have the right to ==cancel== the order. ✓
+
+שים לב: be committed to, ״מחויב ל-״, נשמע כמו חובה, אבל אחריו פועל מקבל ing, כמו אחרי objected to:
+
+> The tenant has an obligation to ==pay== the rent. ✓
+
+> The tenant is committed to ==paying== the rent. ✓
+
+**המקרה השני הוא כשהמילה to פירושה ״כדי״.** אז היא אומרת למה עושים את הפעולה, והפועל שאחריה בא כמו שהוא:
+
+> I'm writing to the client. ✓
+
+> I'm writing to ==inform== you about the hearing. ✓
+
+**נסה עכשיו.** השלם כל משפט בצורה הנכונה של הפועל שבסוגריים, ורק אז פתח את התשובה:
 
 > Thank you for ___ me. (call)
+
+> She agreed to ___ the fee. (pay)
 
 <details>
 <summary>הצג תשובה</summary>
 
-> I'm worried ==about== the deadline. ✓
-
-> Please contact the office before Friday. ✓
-
 > Thank you for ==calling== me. ✓
 
-המילה worried באה עם about. המילה contact באה בלי מילה קטנה, אף שבעברית ״פונים אל״. ואחרי for בא פועל עם ing.
+> She agreed to ==pay== the fee. ✓
+
+במשפט הראשון מודים למישהו על כך שהתקשר. אחרי המילה הקטנה for בא דבר, ולכן הפועל מקבל ing. במשפט השני היא הסכימה לשלם את העמלה. אחרי agree אפשר לשים דבר, אבל היא אחת מארבע המילים של הסכמה, זכות וחובה, שאחריהן פועל בא כמו שהוא. לכן pay.
 
 </details>
 
@@ -1128,9 +1285,9 @@ Our main office, ___ is in Tel Aviv, employs 40 lawyers.
 
 טיוטה של מייל ללקוח:
 
-> The supplier is responsible ==on== the delivery and must comply ==to== the safety rules. Any penalty will be paid in accordance ==to== clause 5. We would like to discuss ==about== it at the meeting. ✗
+> The supplier is responsible ==on== the delivery and must comply ==to== the safety rules. Any penalty will be paid in accordance ==to== clause 5. Our client is worried about the costs, and we would like to discuss ==about== it at the meeting. ✗
 
-**איפה יש מילה קטנה אחרי מילה?** יש ארבע מילים קטנות כאלה. בודקים כל אחת, ומתברר שבכולן יש טעות.
+**איפה יש מילה קטנה אחרי מילה?** יש חמישה מקומות כאלה. בכל אחד שואלים: איזו מילה באה לפני המילה הקטנה, ואיזו מילה קטנה היא דורשת, אם בכלל?
 
 **הראשונה.** בעברית אחראי ״על״, אבל באנגלית הזוג הוא responsible for:
 
@@ -1144,13 +1301,17 @@ Our main office, ___ is in Tel Aviv, employs 40 lawyers.
 
 > Any penalty will be paid in accordance ==with== clause 5. ✓
 
-**הרביעית.** הפועל discuss בא בלי מילה קטנה:
+**הרביעית.** הלקוח מודאג מהעלויות, והזוג הוא worried about. כאן הכול נכון, ולא משנים דבר:
+
+> Our client is worried about the costs. ✓
+
+**החמישית.** הפועל discuss בא בלי מילה קטנה, אף שבעברית ״דנים ב-״:
 
 > We would like to discuss it at the meeting. ✓
 
 הנוסח המתוקן:
 
-> The supplier is responsible ==for== the delivery and must comply ==with== the safety rules. Any penalty will be paid in accordance ==with== clause 5. We would like to discuss it at the meeting. ✓
+> The supplier is responsible ==for== the delivery and must comply ==with== the safety rules. Any penalty will be paid in accordance ==with== clause 5. Our client is worried about the costs, and we would like to discuss it at the meeting. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
@@ -1169,7 +1330,7 @@ Our main office, ___ is in Tel Aviv, employs 40 lawyers.
 
 תשובה: ב׳
 
-הסבר: הצירוף הנכון הוא depend on. המילים of ו-from, וגם המילה in, הן ניחוש, או תרגום של ״תלוי ב-״. השורות האחרות תקינות: הצירופים entitled to ו-subject to נכונים, והפועל contact בא בלי מילה קטנה.
+הסבר: הצירוף הנכון הוא depend on. המילה in היא תרגום של ״תלוי ב-״, והמילים of ו-from הן ניחוש. השורות האחרות תקינות: הצירופים entitled to ו-subject to נכונים, והפועל contact בא בלי מילה קטנה.
 ```
 
 ### תרגול
@@ -1237,7 +1398,7 @@ Under clause 8, the employee is ___ three months' notice.
 **תשובה נכונה - ב׳**
 
 - **א׳.** המשפט תקין. הפועל depend חייב מילה קטנה, והיא on.
-- **ב׳.** נכון, כאן about מיותרת. דנו במחיר, והפועל discuss בא ישר לפני הדבר, אף שבעברית ״דנים ב-״. הנוסח הנכון מופיע אחרי העיקרון.
+- **ב׳.** נכון, כאן about מיותרת. דנו במחיר, והפועל discuss בא ישר לפני הדבר, אף שבעברית ״דנים ב-״.
 - **ג׳.** המשפט תקין. הפועל answer בא בלי מילה קטנה, אף שבעברית ״עונים ל-״.
 
 העיקרון: יש פעלים שבאים ישר לפני הדבר, כמו discuss ו-answer, ויש פעלים שחייבים מילה קטנה, כמו depend on.
@@ -1419,7 +1580,7 @@ The decision is ___ appeal within 30 days.
 
 בשורה 3 הנוהל החדש יתרום להפחתת העלויות. אחרי contribute to אפשר לשים דבר, כמו savings, ולכן to היא כאן מילה קטנה, ואחריה ing.
 
-בשורה 4 לשוכר אין זכות להשכיר את הדירה בשכירות משנה. אחרי right to בא הפועל כמו שהוא, אף שאפשר לשים שם גם דבר. זה אחד משלושת החריגים לבדיקה משיעור 5. האחרים הם agree to ו-obligation to.
+בשורה 4 לשוכר אין זכות להשכיר את הדירה בשכירות משנה. אחרי right to בא הפועל כמו שהוא, אף שאפשר לשים שם גם דבר. המילה right היא אחת מארבע המילים של הסכמה, זכות וחובה משיעור 5, שאחריהן הפועל בא כמו שהוא.
 
 </details>
 
@@ -1431,8 +1592,9 @@ The decision is ___ appeal within 30 days.
 - אחרי הרבה פעלים ותארים באה מילה קטנה קבועה, כמו ב-depend on.
 - יש פעלים שבאים בלי מילה קטנה, אף שבעברית יש, כמו discuss ו-contact.
 - אחרי מילה קטנה בא דבר. כשבא אחריה פועל, הוא מקבל ing. אחרי to עושים את הבדיקה משיעור 5.
+- אחרי ארבע המילים של הסכמה, זכות וחובה, ואחרי to שפירושה ״כדי״, הפועל בא כמו שהוא.
 
-## שיעור 28 - מילים שמחברות רעיונות: However, On the contrary, Although, Despite
+## שיעור 28 - מילים שמחברות בין רעיונות, כמו However ו-Although
 
 **משך משוער** · 18 דקות
 
@@ -1445,40 +1607,42 @@ The decision is ___ appeal within 30 days.
 
 ### פתיחה
 
-כשאתה כותב, אתה כל הזמן מחבר בין רעיונות, במילים כמו ״בנוסף״, ״מצד שני״ או ״למרות ש...״. זה קורה במייל לחבר, בחוות דעת ובמכתב לצד השני. אם תבחר במקומות האלה מילה לא נכונה, הקורא יבין משהו אחר ממה שהתכוונת.
+כשכותבים שני רעיונות זה אחרי זה, מילה בתחילת הרעיון השני אומרת לקורא מה היחס ביניהם:
+
+> The hotel is cheap. ==In addition==, it is ==close to== the beach. ✓
+
+> The hotel is cheap. ==However==, it is ==far from== the beach. ✓
+
+במשפט הראשון הצירוף In addition פירושו ״בנוסף״: המלון זול, וגם קרוב לים. במשפט השני המילה However פירושה ״עם זאת״: המלון זול, וזה טוב, אבל הוא רחוק מהים, וזה פחות טוב.
+
+מילים כאלה יש בכל מייל, בחוות דעת ובמכתב לצד השני. אם תבחר במקומות האלה מילה לא נכונה, הקורא יבין משהו אחר ממה שהתכוונת.
 
 בחיבור במבחן כתבת:
 
 > On the contrary, I do understand that commuting... ✗
 
-רצית לומר ״מצד שני, אני מבין ש...״. המבנה תקין, אבל יש מילה שאומרת משהו אחר ממה שהתכוונת. מצא אותה, ורק אז פתח את התשובה.
+רצית לומר ״מצד שני, אני מבין ש...״. המבנה תקין, אבל יש צירוף שאומר משהו אחר ממה שהתכוונת. מצא אותו, ורק אז פתח את התשובה.
 
 <details>
 <summary>הצג את הנוסח הנכון</summary>
 
 > ==On the other hand==, I do understand that commuting... ✓
 
-כתבת בעצם ״להפך״, כי זה הפירוש של הצירוף On the contrary. אבל אתה רצית לומר ״מצד שני״.
+כתבת בעצם ״להפך״, כי זה הפירוש של הצירוף On the contrary. אבל לפני כן לא דחית שום רעיון. רצית רק להציג צד אחר של העניין, ולכן כותבים ״מצד שני״, On the other hand.
 
 </details>
 
-### מילים שמחברות בין רעיונות: מה הן אומרות
+### המילה שמחברת בין שני רעיונות אומרת לקורא מה היחס ביניהם
 
-כשכותבים שני רעיונות זה אחרי זה, הקורא צריך לדעת מה היחס ביניהם. האם הרעיון השני מוסיף עוד משהו? האם הוא מראה צד אחר של העניין? או שהוא אומר ״להפך״? מילה שמחברת בין רעיונות עונה על השאלה הזאת. היא כמו שלט דרכים, שאומר לקורא לאן ממשיכים.
+במשפטים על המלון ראית שתי אפשרויות: הרעיון השני מוסיף עוד משהו באותו כיוון, או שהוא מראה צד אחר של העניין. ״צד אחר״ פירושו רעיון שמושך לכיוון אחר מהרעיון הראשון, בלי לבטל אותו. יש גם אפשרות שלישית, ״להפך״, והיא זו שהופיעה בחיבור שלך. לכל אחת מהן יש מילה משלה.
 
-> The hotel is cheap. ==In addition==, it is ==close to== the beach. ✓
-
-> The hotel is cheap. ==However==, it is ==far from== the beach. ✓
-
-במשפט הראשון הצירוף In addition פירושו ״בנוסף״: המלון זול, וגם קרוב לים. במשפט השני המילה However פירושה ״עם זאת״: המלון זול, וזה טוב, אבל הוא רחוק מהים, וזה פחות טוב. לזה השיעור קורא ״צד אחר״: רעיון שמושך לכיוון אחר מהרעיון הראשון, בלי לבטל אותו.
-
-#### 1. תוספת באותו כיוון: In addition
+#### 1. כשהרעיון השני מוסיף עוד משהו באותו כיוון, כותבים In addition
 
 הרעיון השני מוסיף עוד משהו באותו כיוון, כמו ״בנוסף״ בעברית:
 
 > The apartment is big. In addition, it has a balcony. ✓
 
-#### 2. צד אחר, בלי לדחות רעיון: However
+#### 2. כשהרעיון השני מראה צד אחר, בלי לדחות שום רעיון, כותבים However
 
 הרעיון השני מושך לכיוון אחר, אבל לא דוחה שום רעיון שנאמר לפניו. שני הרעיונות נכונים. כותבים However, שפירושו ״עם זאת״, או On the other hand, שפירושו ״מצד שני״:
 
@@ -1490,7 +1654,7 @@ The decision is ___ appeal within 30 days.
 
 > The flight was delayed. However, we made it to the meeting. ✓
 
-#### 3. ״להפך״: On the contrary
+#### 3. כשאחרי רעיון שנדחה בא ההפך שלו, כותבים On the contrary
 
 הצירוף On the contrary פירושו ״להפך״. לפניו בא משפט שדוחה רעיון, בדרך כלל עם not, או שאלה שהצירוף עצמו עונה עליה ״לא״. אחריו בא ההפך של הרעיון שנדחה, כדי לחזק את הדחייה:
 
@@ -1502,7 +1666,7 @@ The decision is ___ appeal within 30 days.
 
 > "Was the meeting short?" "On the contrary, it took four hours." ✓
 
-#### איך בוחרים
+#### כדי לבחור, שואלים אם לפני המילה נדחה רעיון
 
 השאלה שמכריעה: האם לפני המילה בא משפט שדוחה רעיון, או שאלה שהמילה עונה עליה ״לא״? אם כן, כותבים On the contrary. אם לא, כותבים However או On the other hand.
 
@@ -1539,25 +1703,29 @@ The decision is ___ appeal within 30 days.
 
 </details>
 
-### ״למרות״: Although או Despite
+### את ״למרות״ כותבים Although או Despite, לפי מה שבא אחריה
 
-שתי המילים אומרות ״למרות״. ההבדל ביניהן הוא במה שבא אחריהן. לשם כך צריך שני מונחים.
+שני המשפטים האלה מתחילים ב״למרות״:
 
-**משפט שלם** הוא קבוצת מילים שיש בה מישהו או משהו, ואחריו פועל, כלומר מה הוא עשה או מה היה. במשפט הבא המשהו הוא the delay, והפועל הוא was:
+> ==Although== the meeting was long, nobody left early. ✓
 
-> The delay was short. ✓
+> ==Despite== the long meeting, nobody left early. ✓
 
-**דבר**, או בשם המקצועי שם עצם, הוא מילה שקוראת בשם למשהו, בלי פועל, כמו the rain או the delay.
+ההבדל ביניהם הוא במה שבא אחרי ״למרות״. אחרי Although בא the meeting was long: הפגישה, ואחריה פועל, was. אחרי Despite בא רק the long meeting, ״הפגישה הארוכה״, בלי פועל. לשני הסוגים האלה יש שמות:
 
-#### 1. משפט שלם אחרי Although
+**משפט שלם** הוא קבוצת מילים שיש בה מישהו או משהו, ואחריו פועל, כלומר מה הוא עשה או מה היה. למשל the meeting was long.
+
+**דבר** הוא מילה שקוראת בשם למשהו, בלי פועל, כמו the rain או the delay. פגשת את המילה ״דבר״ במשמעות הזאת בשיעור 5, אחרי look forward to. בדקדוק, דבר כזה נקרא שם עצם.
+
+#### 1. אחרי Although בא משפט שלם
 
 המילה Although מחברת שני משפטים שלמים למשפט אחד ארוך. לכן אחריה בא משפט שלם: מישהו או משהו, ואחריו פועל.
 
 > Although it was raining, we went for a walk. ✓
 
-> Although the delay was short, the client complained. ✓
+> Although the fee is high, the client agreed to pay it. ✓
 
-#### 2. דבר אחרי Despite
+#### 2. אחרי Despite בא דבר, או פעולה עם ing
 
 המילה Despite היא מילה קטנה, כמו המילים שבשיעור 27, אף שהיא לא קצרה. לכן אחריה בא דבר, כמו the rain או the delay:
 
@@ -1569,7 +1737,13 @@ The decision is ___ appeal within 30 days.
 
 > Despite feeling tired, she finished the report. ✓
 
-#### 3. מילה שעומדת לבד עם פסיק: However, ולא Although
+**גם אחרי In addition to בא דבר, או פעולה עם ing.** הצירוף In addition to, ״בנוסף ל-״, נגמר במילה הקטנה to. לכן, כמו אחרי Despite, בא אחריו דבר, או פעולה עם ing. הצירוף In addition, עם פסיק אחריו, פותח משפט חדש. הצירוף In addition to בא לפני דבר, בתוך אותו משפט:
+
+> In addition to ==her job==, she runs a small business. ✓
+
+> In addition to ==teaching==, she runs a small business. ✓
+
+#### 3. בתחילת משפט, עם פסיק אחריה, כותבים However ולא Although
 
 המילה However יכולה לעמוד לבד בתחילת משפט, עם פסיק אחריה. היא מפנה את הקורא אל המשפט שלפניה. המילה Although פותחת חלק בתוך משפט, ומיד אחריה חייב לבוא משפט שלם. לכן היא לא יכולה לעמוד לבד עם פסיק:
 
@@ -1581,7 +1755,7 @@ The decision is ___ appeal within 30 days.
 
 גם אחרי המילה Despite חייב לבוא דבר, ולכן גם היא לא עומדת לבד עם פסיק.
 
-#### איך בוחרים
+#### כדי לבחור בין Although לבין Despite, בודקים מה בא אחרי ״למרות״
 
 שאל: מה בא אחרי ״למרות״? אם יש שם משפט שלם, עם מישהו ופועל, כתוב Although. אם יש שם רק דבר, בלי פועל, כתוב Despite.
 
@@ -1596,12 +1770,6 @@ The decision is ___ appeal within 30 days.
 > Despite ==of== the delay, we closed on time. ✗
 
 > Despite the delay, we closed on time. ✓
-
-**בנוסף ל-.** גם הצירוף In addition to, ״בנוסף ל-״, נגמר במילה קטנה, to. לכן, כמו אחרי Despite, בא אחריו דבר, או פעולה עם ing. הצירוף In addition, עם פסיק אחריו, פותח משפט חדש. הצירוף In addition to בא לפני דבר, בתוך אותו משפט:
-
-> In addition to ==her job==, she runs a small business. ✓
-
-> In addition to ==teaching==, she runs a small business. ✓
 
 **נסה עכשיו.** השלם כל משפט, ורק אז פתח את התשובה:
 
@@ -1651,11 +1819,17 @@ The decision is ___ appeal within 30 days.
 
 טיוטה של מייל לצד השני:
 
-> We got the bank's approval yesterday. ==On the contrary==, it still wants a guarantee. ==Despite== we objected, it didn't change its position. ✗
+> We got the bank's approval yesterday. ==On the contrary==, it still wants a guarantee. In addition, it wants our latest financial statements. ==Despite== we objected, it didn't change its position. ✗
+
+בודקים כל מילה מחברת, ושואלים: מה היחס בין הרעיון שאחריה לבין הרעיון שלפניה? ואם זה ״למרות״, מה בא אחריה?
 
 **מה היחס בין המשפט הראשון לשני?** הבנק אישר, ובכל זאת הוא עדיין רוצה ערבות. זה צד אחר, ואין כאן רעיון שנדחה. לכן כותבים However:
 
 > ==However==, it still wants a guarantee. ✓
+
+**מה היחס בין המשפט השני לשלישי?** הבנק רוצה ערבות, וגם את הדוחות הכספיים האחרונים. זו עוד דרישה באותו כיוון, ולכן In addition נכון, ולא משנים אותו:
+
+> In addition, it wants our latest financial statements. ✓
 
 **מה בא אחרי ״למרות״?** משפט שלם: we objected. לכן כותבים Although. ואם רוצים להשאיר את Despite, מחליפים את המשפט בדבר, our objection:
 
@@ -1665,7 +1839,7 @@ The decision is ___ appeal within 30 days.
 
 הנוסח המתוקן:
 
-> We got the bank's approval yesterday. ==However==, it still wants a guarantee. ==Despite our objection==, it didn't change its position. ✓
+> We got the bank's approval yesterday. ==However==, it still wants a guarantee. In addition, it wants our latest financial statements. ==Despite our objection==, it didn't change its position. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
@@ -1760,7 +1934,7 @@ The new office is close to the court. ___, the rent is very high.
 
 - **א׳.** המשפט תקין. אחרי Although בא משפט שלם, it was late.
 - **ב׳.** המשפט תקין. המילה However עומדת לבד בתחילת המשפט, עם פסיק אחריה, ומוסיפה צד אחר: היינו עייפים, ובכל זאת סיימנו בזמן.
-- **ג׳.** נכון, כאן יש טעות. אחרי Despite לא כותבים of. הנוסח הנכון מופיע אחרי העיקרון.
+- **ג׳.** נכון, כאן יש טעות. אחרי Despite לא כותבים of.
 
 העיקרון: אחרי Despite בא ישר דבר, בלי of.
 
@@ -1910,7 +2084,7 @@ If the bank ___ the guarantee by Friday, we will sign the agreement.
 - אחרי Although בא משפט שלם. אחרי Despite בא דבר, או פעולה עם ing, ובלי of.
 - המילה However יכולה לעמוד לבד בתחילת משפט, עם פסיק. המילים Although ו-Despite לא יכולות.
 
-## שיעור 29 - זוגות כמו both… and: שני חצאים באותה צורה
+## שיעור 29 - בזוגות כמו both ו-and, שני החצאים באים באותה צורה
 
 **משך משוער** · 15 דקות
 
@@ -1923,11 +2097,15 @@ If the bank ___ the guarantee by Friday, we will sign the agreement.
 
 ### פתיחה
 
-כשמחברים שני חלקים במשפט, משתמשים הרבה בזוגות של מילים, כמו ״גם... וגם״, ״או... או״ ו״לא רק... אלא גם״. בזוגות כאלה הקורא מצפה ששני החצאים ייראו אותו דבר. כשהם לא, המשפט נשמע עקום, ולפעמים הוא לא תקין.
+כשמחברים שני חלקים במשפט, משתמשים הרבה בזוגות של מילים, כמו ״גם... וגם״:
+
+> We need both your signature and your ID. ✓
+
+אחרי both בא דבר, your signature, ואחרי and בא דבר, your ID. שני החצאים נראים אותו דבר, והקורא עובר על המשפט בלי להיעצר. כששני החצאים לא נראים אותו דבר, המשפט נשמע עקום, ולפעמים הוא לא תקין.
 
 בחיבור במבחן כתבת:
 
-> crucial not only for efficiency, but also to the well-being...
+> crucial not only for efficiency, but also to the well-being... ✓
 
 המשפט הזה תקין, אבל אפשר לשפר אותו. נסה למצוא איך, ורק אז פתח את התשובה.
 
@@ -1936,11 +2114,11 @@ If the bank ___ the guarantee by Friday, we will sign the agreement.
 
 > crucial not only ==for== efficiency, but also ==for== the well-being... ✓
 
-גם for וגם to נכונות אחרי crucial, ולכן המשפט המקורי תקין. אבל בחצי הראשון כתבת for, ובחצי השני to. בכתיבה מקצועית חוזרים בשני החצאים על אותה מילה קטנה, והקורא לא נעצר.
+גם for וגם to נכונות אחרי crucial, ולכן המשפט המקורי תקין. אבל בחצי הראשון כתבת for, ובחצי השני to. שתי המילים באות כאן בגלל אותה מילה, crucial, ולכן בכתיבה מקצועית חוזרים בשני החצאים על אותה מילה קטנה, והקורא לא נעצר.
 
 </details>
 
-### ארבעה זוגות, ומה כל אחד אומר
+### ארבעה זוגות של מילים מחברים שני חלקים במשפט, ולכל זוג משמעות משלו
 
 יש באנגלית זוגות של מילים שמחברים שני חלקים במשפט. המילה הראשונה בזוג פותחת את החצי הראשון, והמילה השנייה פותחת את החצי השני:
 
@@ -1959,40 +2137,50 @@ If the bank ___ the guarantee by Friday, we will sign the agreement.
 
 > The new system saves not only money but also time. ✓
 
-לכל זוג יש חצי שני קבוע. המילה both באה עם and, ולא עם or. בזוג neither… nor המשפט כבר שלילי, ולכן לא מוסיפים בו not.
+לכל זוג יש חצי שני קבוע. המילה both באה עם and, ולא עם or. בזוג neither… nor המשפט כבר שלילי, ולכן לא מוסיפים בו not:
 
-### הכלל: שני החצאים נפתחים באותה צורה
+> The tenant ==didn't== neither pay the rent nor leave. ✗
 
-מה שבא מיד אחרי המילה הראשונה בזוג, ומה שבא מיד אחרי המילה השנייה, צריכים להיות מאותו סוג:
+> The tenant neither ==paid== the rent nor left. ✓
 
-- אם אחרי המילה הראשונה בא דבר, גם אחרי המילה השנייה בא דבר.
-- אם אחרי המילה הראשונה בא פועל, גם אחרי המילה השנייה בא פועל, באותה צורה בדיוק, כמו pay ו-leave.
-- אם אחרי המילה הראשונה באה מילה קטנה, כמו in או to, גם אחרי המילה השנייה באה מילה קטנה.
+### שני החצאים של הזוג צריכים להיפתח באותה צורה
 
-לכלל הזה קוראים בשם המקצועי הקבלה (parallelism).
-
-בדוגמה הראשונה למטה, שני החצאים נפתחים במילה קטנה, at. בדוגמה השנייה, שני החצאים נפתחים בפועל: pay ו-leave.
-
-> We can meet either at the office or at the café. ✓
-
-> The tenant must either pay the rent or leave the apartment. ✓
-
-הטעות הנפוצה היא מילה קטנה שיש בחצי אחד, וחסרה בשני:
+הטעות הנפוצה בזוגות היא מילה קטנה שיש בחצי אחד, וחסרה בשני:
 
 > The new rules apply not only ==to== employees but also contractors. ✗
 
 > The new rules apply not only to employees but also ==to== contractors. ✓
 
-**הבדיקה, בשתי רמות:**
+הכללים חלים על עובדים, וגם על קבלנים. אחרי not only באה המילה הקטנה to, ולכן גם אחרי but also צריכה לבוא to. כך שני החצאים נפתחים באותה צורה.
+
+זה הכלל בכל הזוגות: מה שבא מיד אחרי המילה הראשונה בזוג, ומה שבא מיד אחרי המילה השנייה, צריכים להיות מאותו סוג:
+
+- אם אחרי המילה הראשונה באה מילה קטנה, כמו in או to, גם אחרי המילה השנייה באה מילה קטנה.
+- אם אחרי המילה הראשונה בא פועל, גם אחרי המילה השנייה בא פועל, באותה צורה בדיוק.
+- אם אחרי המילה הראשונה בא דבר, גם אחרי המילה השנייה בא דבר.
+
+בדוגמה הראשונה למטה, שני החצאים נפתחים במילה קטנה, at. בדוגמה השנייה, שני החצאים נפתחים בפועל כמו שהוא: pay ו-leave.
+
+> We can meet either at the office or at the café. ✓
+
+> The tenant must either pay the rent or leave the apartment. ✓
+
+לכלל הזה קוראים בשם המקצועי ״הקבלה״ (parallelism), מלשון ״מקביל״, כי שני החצאים מקבילים זה לזה.
+
+**את הבדיקה עושים בשתי רמות:**
 
 - **כדי שהמשפט יהיה תקין.** קרא את מה שבא מיד אחרי המילה הראשונה בזוג, ואת מה שבא מיד אחרי המילה השנייה. שניהם צריכים להיות מאותו סוג: שתי מילים קטנות, שני פעלים, או שני דברים.
-- **בכתיבה מקצועית.** כשבשני החצאים יש מילה קטנה, כותבים בשניהם את אותה מילה קטנה בדיוק, כמו בחיבור שלך.
+- **בכתיבה מקצועית.** כשהמילה הקטנה באה בגלל מילה משותפת לשני החצאים, כמו crucial או apply, כותבים בשני החצאים את אותה מילה קטנה בדיוק, כמו בחיבור שלך.
+
+אבל כשהמילה הקטנה עצמה היא מה שמשווים, כמו ״לפני״ ו״אחרי״, היא שונה בשני החצאים, וזה תקין:
+
+> You can call me either before or after the hearing. ✓
 
 **מתי הבדיקה מטעה.** המילים the ו-a, וגם מילים כמו its ו-our, הן חלק מהדבר, ולא סוג נפרד. לכן במשפט הבא שני החצאים באותה צורה, אף שהמילים הראשונות שונות. אחרי both בא דבר, the tenant, ואחרי and בא דבר, his family:
 
 > The rule protects both the tenant and his family. ✓
 
-### מילה קטנה לפני both
+### מילה קטנה שבאה לפני both חלה על שני החצאים
 
 נניח שאתה כותב שהכלל חל על הקונה ועל המוכר. אחרי הפועל applies באה המילה הקטנה to. יש שתי דרכים נכונות למקם אותה:
 
@@ -2017,6 +2205,10 @@ If the bank ___ the guarantee by Friday, we will sign the agreement.
 
 > We sent the notice not only to the tenant but also ___ his lawyer.
 
+ובמשפט הבא יש מילה אחת מיותרת. מצא אותה:
+
+> We sent the notice to both the landlord and to the tenant.
+
 <details>
 <summary>הצג תשובה</summary>
 
@@ -2024,16 +2216,20 @@ If the bank ___ the guarantee by Friday, we will sign the agreement.
 
 > We sent the notice not only to the tenant but also ==to== his lawyer. ✓
 
+> We sent the notice to both the landlord and the tenant. ✓
+
 במשפט הראשון הזוג נפתח ב-neither, ולכן החצי השני נפתח ב-nor. המשפט כבר שלילי, ואין בו not. שני החצאים נפתחים בפועל: fixed ו-answered.
 
 במשפט השני אחרי not only באה המילה הקטנה to, ולכן גם אחרי but also כותבים to.
+
+במשפט השלישי שלחנו את ההודעה למשכיר ולשוכר. המילה to כבר כתובה לפני both, והיא חלה על שני החצאים. לכן לא כותבים אותה שוב אחרי and. אחרי both בא דבר, the landlord, ואחרי and בא דבר, the tenant.
 
 </details>
 
 <details>
 <summary>להעמקה: משפט שנפתח ב-Not only</summary>
 
-כשהמשפט נפתח ב-Not only, הוא בנוי כמו שאלה. בשאלה, פועל העזר, כלומר מילה כמו do, will או have שבאה לפני הפועל העיקרי, בא לפני מי שעושה את הפעולה. בעבר, כשאין במשפט פועל עזר אחר, פועל העזר הוא did. והפועל עצמו חוזר לצורה שלו במילון, בלי ed:
+כשהמשפט נפתח ב-Not only, הוא בנוי כמו שאלה. בשאלה, פועל העזר, כלומר מילה כמו do, will או have שבאה לפני הפועל העיקרי, בא לפני מי שעושה את הפעולה. בעבר, כשאין במשפט פועל עזר אחר, פועל העזר הוא did. והפועל עצמו בא כמו שהוא, בלי ed:
 
 > The seller ==missed== the deadline. ✓
 
@@ -2053,7 +2249,9 @@ If the bank ___ the guarantee by Friday, we will sign the agreement.
 
 טיוטה של הודעה לעובדים:
 
-> The new policy applies not only to employees but also contractors. Visitors must either sign in at the front desk or ==to call== the office in advance. ✗
+> The new policy applies not only to employees but also contractors. Visitors must either sign in at the front desk or ==to call== the office in advance. They need both an ID and a parking permit. ✗
+
+בכל זוג שואלים: מה בא מיד אחרי המילה הראשונה, ומה בא מיד אחרי המילה השנייה? האם זה אותו סוג?
 
 **המשפט הראשון.** אחרי not only באה המילה הקטנה to, ואחריה דבר, employees. אחרי but also בא ישר דבר, contractors, בלי מילה קטנה. לכן מוסיפים to גם בחצי השני:
 
@@ -2063,9 +2261,13 @@ If the bank ___ the guarantee by Friday, we will sign the agreement.
 
 > Visitors must either sign in at the front desk or ==call== the office in advance. ✓
 
+**המשפט השלישי.** אחרי both בא דבר, an ID, ואחרי and בא דבר, a parking permit. המילים an ו-a הן חלק מהדבר. שני החצאים נפתחים באותה צורה, והמשפט כתוב נכון:
+
+> They need both an ID and a parking permit. ✓
+
 הנוסח המתוקן:
 
-> The new policy applies not only to employees but also ==to== contractors. Visitors must either sign in at the front desk or ==call== the office in advance. ✓
+> The new policy applies not only to employees but also ==to== contractors. Visitors must either sign in at the front desk or ==call== the office in advance. They need both an ID and a parking permit. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
@@ -2257,8 +2459,8 @@ The deadline is tight. ___, the team is confident it will finish on time.
 **תשובה נכונה - ג׳**
 
 - **א׳.** המילה Although לא יכולה לעמוד לבד בתחילת משפט, עם פסיק אחריה. אחריה חייב לבוא משפט שלם.
-- **ב׳.** הצירוף On the contrary בא אחרי משפט שדוחה רעיון. המשפט הראשון לא דוחה שום רעיון, הוא רק אומר שהלוח צפוף.
-- **ג׳.** נכון. הלוח צפוף, ובכל זאת הצוות בטוח שיסיים בזמן. המשפט השני מוסיף צד אחר, והמילה However יכולה לעמוד לבד בתחילת משפט, עם פסיק.
+- **ב׳.** הצירוף On the contrary בא אחרי משפט שדוחה רעיון. המשפט הראשון לא דוחה שום רעיון, הוא רק אומר שלוח הזמנים צפוף.
+- **ג׳.** נכון. לוח הזמנים צפוף, ובכל זאת הצוות בטוח שיסיים בזמן. המשפט השני מוסיף צד אחר, והמילה However יכולה לעמוד לבד בתחילת משפט, עם פסיק.
 
 העיקרון: כשהרעיון השני מוסיף צד אחר, ואין לפניו רעיון שנדחה, כותבים However או On the other hand.
 
@@ -2295,12 +2497,12 @@ The rule applies to both the buyer and to the seller.
 
 לפני שתראה את עיקרי השיעור, כתוב מהזיכרון את ארבעת הזוגות, ואת הבדיקה ששני החצאים באותה צורה.
 
-- לכל זוג יש חצי שני קבוע: both עם and, either עם or, neither עם nor, ו-not only עם but also.
+- לכל זוג יש חצי שני קבוע. למשל, אחרי both באה and, ולא or.
 - שני החצאים נפתחים באותה צורה: שני דברים, שני פעלים, או שתי מילים קטנות. מילים כמו the או its הן חלק מהדבר.
-- בכתיבה מקצועית חוזרים בשני החצאים על אותה מילה קטנה.
+- בכתיבה מקצועית, כשהמילה הקטנה באה בגלל מילה משותפת, חוזרים עליה בשני החצאים.
 - מילה קטנה לפני both חלה על שני החצאים, ולא כותבים אותה שוב אחרי and.
 
-## שיעור 30 - מבדק היחידה - מייל אחד, שבו פרט קטן משנה את המשמעות
+## שיעור 30 - מבדק היחידה, על מייל שבו פרט קטן משנה את המשמעות
 
 **משך משוער** · 18 דקות
 
@@ -2315,7 +2517,7 @@ The rule applies to both the buyer and to the seller.
 
 המבדק הזה בודק את כל החומר של יחידה 6, בתוך מייל אחד. יש בו גם שורות שבודקות נושאים מיחידות קודמות.
 
-תקרא טיוטה של מייל ללקוח. בחלק מהשורות יש טעויות. בחלק אחר יש שורות תקינות שנראות כמו טעות. קרא את כל המייל לפני השאלות. המשוב מוצג רק אחרי שתענה על כל השאלות.
+לפניך טיוטה של מייל ללקוח. בחלק מהשורות יש טעויות. בחלק אחר יש שורות תקינות שנראות כמו טעות. קרא את כל המייל לפני השאלות. המשוב מוצג רק אחרי שתענה על כל השאלות.
 
 ### המקרה
 
@@ -2418,7 +2620,7 @@ The rule applies to both the buyer and to the seller.
 
 מה נכון לגבי שורה 10?
 
-- א׳. השורה תקינה: to מבהירה שהנזק נגרם גם לשטיחים.
+- א׳. השורה תקינה, כי המילה to מבהירה שהנזק נגרם גם לשטיחים.
 - ב׳. צריך למחוק את to, וכך נקבל: both the ceiling and the carpets.
 - ג׳. צריך להוסיף to גם לפני both, וכך נקבל: to both the ceiling and to the carpets.
 
@@ -2505,11 +2707,11 @@ The rule applies to both the buyer and to the seller.
 
 #### שאלה 6
 
-שורה 4: with. החברה צריכה לעמוד בכללי הבניין, והזוג הוא comply with. במייל כתוב comply to, ולכן השורה שגויה.
+בשורה 4 כותבים with. החברה צריכה לעמוד בכללי הבניין, ובאנגלית הצירוף הוא comply with. במייל כתוב comply to, ולכן השורה שגויה.
 
-שורה 13: to. אחרי not only באה המילה הקטנה to, ואחריה דבר, your company. לכן גם אחרי but also צריך לבוא to. במייל היא חסרה.
+בשורה 13 כותבים to. אחרי not only באה המילה הקטנה to, ואחריה דבר, your company. לכן גם אחרי but also צריכה לבוא to, ובמייל היא חסרה.
 
-שורה 16: receiving. אחרי look forward to אפשר לשים דבר, כמו your reply, ולכן to היא כאן מילה קטנה, ואחריה פועל עם ing. במייל כתוב receive, ולכן השורה שגויה.
+בשורה 16 כותבים receiving. אחרי look forward to אפשר לשים דבר, כמו your reply, ולכן to היא כאן מילה קטנה, והפועל שאחריה מקבל ing. במייל כתוב receive, ולכן השורה שגויה.
 
 #### שאלה 7
 
@@ -2563,7 +2765,7 @@ The rule applies to both the buyer and to the seller.
 
 - איזו מילה פותחת תיאור (שיעור 25): כותבים who לאנשים (ובסגנון פחות רשמי גם that), that או which לדברים, ו-whose לשייכות. לא חוזרים על השם בסוף התיאור.
 - פסיקים סביב תיאור (שיעור 26): מוחקים את התיאור. אם עדיין ברור לך על מה מדובר, ומה שהתכוונת לא השתנה, שמים פסיקים, ואחרי פסיק לא כותבים that. בחוזה, תיאור בלי פסיקים מגביל את הסעיף.
-- המילה הקטנה (שיעור 27): היא נקבעת לפי המילה שלפניה, ויש פעלים שבאים בלעדיה, כמו discuss. אחריה פועל מקבל ing. אחרי to עושים את הבדיקה משיעור 5.
+- המילה הקטנה (שיעור 27): היא נקבעת לפי המילה שלפניה, ויש פעלים שבאים בלעדיה, כמו discuss. אחריה פועל מקבל ing. אחרי to עושים את הבדיקה משיעור 5, וזוכרים שאחרי ארבע המילים של הסכמה, זכות וחובה, ואחרי to שפירושה ״כדי״, הפועל בא כמו שהוא.
 - מילים שמחברות רעיונות (שיעור 28): הצירוף On the contrary בא רק אחרי רעיון שנדחה. אחרי Although בא משפט שלם, ואחרי Despite בא דבר.
 - זוגות (שיעור 29): מה שבא אחרי המילה הראשונה ומה שבא אחרי המילה השנייה צריכים להיות מאותו סוג.
 - שורה שנראית חשודה אינה בהכרח שגויה. במייל היו חמש כאלה: שורות 1, 6, 7, 11 ו-14.
