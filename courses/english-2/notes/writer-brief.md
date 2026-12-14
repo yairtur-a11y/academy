@@ -10,7 +10,7 @@
 1. `courses/english-2/notes/edition-2-rules.md`. כאן נמצאים כללי המהדורה ומפת המפגשים, והם גוברים על רשימת הבדיקה בנושאים שבהם הם עוסקים.
 2. `courses/english/notes/writing-checklist.md`. רשימת הבדיקה חלה בכל השאר.
 3. `docs/authoring-guide.md`. זה הפורמט, והממיר נכשל על כל סטייה ממנו.
-4. `.claude/agents/english-teacher.md` ו-`.claude/agents/learner-reader.md`. כך ייבדק מה שתכתוב.
+4. `.claude/agents/english-teacher.md`, `.claude/agents/learner-reader.md` ו-`.claude/agents/hebrew-editor.md`. כך ייבדק מה שתכתוב. כתוב מראש עברית שעורך הלשון לא יצטרך לתקן: בהירות קודמת לתמציתיות, ומותר להאריך כשזה עוזר להבין.
 5. השיעורים במקור ב-`courses/english/lessons/`, כפי שהם מופיעים במפה. קרא אותם במלואם.
 6. כדי לדעת מה כבר נלמד: השורות של המפגשים הקודמים במפה. אם יש כבר קבצים של יחידות קודמות ב-`courses/english-2/lessons/`, עיין גם בהם.
 
