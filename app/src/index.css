@@ -1,24 +1,24 @@
 /* Logical properties throughout (inline-start = right in Hebrew), so the layout follows dir="rtl". */
 :root {
-  --bg: #faf7ef;
+  --bg: #f5f8fa;
   --surface: #fffefa;
-  --surface-2: #f2eee3;
-  --ink: #1b2e2a;
-  --ink-2: #5c6662;
-  --line: #e4e1d5;
-  --accent: #155e50;
+  --surface-2: #e9eff4;
+  --ink: #1d3447;
+  --ink-2: #566879;
+  --line: #dbe3ea;
+  --accent: #395b79;
   --accent-ink: #ffffff;
-  --accent-soft: #dceee4;
-  --band: #155e50;
+  --accent-soft: #e2eaf2;
+  --band: #486d8d;
   --right: #23784a;
   --right-soft: #e2f2e7;
   --wrong: #b4432f;
   --wrong-soft: #f9e9e4;
   --warn-soft: #f6ecd5;
-  --quote: #f4efe3;
+  --quote: #edf2f6;
   --gold: #f4e7cc;
   --brown: #935229;
-  --shadow: 0 1px 2px rgb(23 59 53 / 0.05), 0 6px 20px rgb(23 59 53 / 0.06);
+  --shadow: 0 1px 2px rgb(29 52 71 / 0.05), 0 6px 20px rgb(29 52 71 / 0.07);
   --radius: 18px;
   --title: var(--font); /* one font everywhere: titles follow the font chosen in the settings */
   --base: 18px;
@@ -30,22 +30,22 @@
 /* Dark theme: follows the device unless the settings force light or dark (html[data-theme]). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #131917;
-    --surface: #1b2320;
-    --surface-2: #24302b;
-    --ink: #e8ebe5;
-    --ink-2: #a1aba5;
-    --line: #2e3a35;
-    --accent: #7cc4aa;
-    --accent-ink: #0c1f19;
-    --accent-soft: #1b3a30;
-    --band: #17463b;
+    --bg: #11171e;
+    --surface: #19212b;
+    --surface-2: #222c38;
+    --ink: #e5ebf1;
+    --ink-2: #9dabb8;
+    --line: #2b3745;
+    --accent: #8fb3d4;
+    --accent-ink: #0d1824;
+    --accent-soft: #1e2e3f;
+    --band: #2a4560;
     --right: #7fcb9b;
     --right-soft: #1d3427;
     --wrong: #ee8f7c;
     --wrong-soft: #3a2522;
     --warn-soft: #362f20;
-    --quote: #212a26;
+    --quote: #1d2631;
     --gold: #3b3223;
     --brown: #dba375;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.35);
@@ -53,22 +53,22 @@
   }
 }
 :root[data-theme='dark'] {
-  --bg: #131917;
-  --surface: #1b2320;
-  --surface-2: #24302b;
-  --ink: #e8ebe5;
-  --ink-2: #a1aba5;
-  --line: #2e3a35;
-  --accent: #7cc4aa;
-  --accent-ink: #0c1f19;
-  --accent-soft: #1b3a30;
-  --band: #17463b;
+  --bg: #11171e;
+  --surface: #19212b;
+  --surface-2: #222c38;
+  --ink: #e5ebf1;
+  --ink-2: #9dabb8;
+  --line: #2b3745;
+  --accent: #8fb3d4;
+  --accent-ink: #0d1824;
+  --accent-soft: #1e2e3f;
+  --band: #2a4560;
   --right: #7fcb9b;
   --right-soft: #1d3427;
   --wrong: #ee8f7c;
   --wrong-soft: #3a2522;
   --warn-soft: #362f20;
-  --quote: #212a26;
+  --quote: #1d2631;
   --gold: #3b3223;
   --brown: #dba375;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.35);
@@ -971,7 +971,7 @@ h2 { font-weight: 700; }
   background: var(--gold); color: var(--ink); font-family: var(--title); font-weight: 700; font-size: 1.05rem; line-height: 1.3;
 }
 .academy-band .owl { margin-block-end: 8px; }
-.academy-band .owl-bubble { background: #fff6e2; color: #173b35; }
+.academy-band .owl-bubble { background: #fff6e2; color: #1d3447; }
 .done .owl { flex-direction: column; margin-block-end: 4px; }
 .verdict.has-owl { position: relative; }
 .verdict.has-owl .verdict-line { padding-inline-end: 46px; min-block-size: 36px; }
