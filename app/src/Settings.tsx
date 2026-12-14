@@ -9,6 +9,7 @@ import {
 } from './progress'
 import { courseMeta } from './content'
 import { exportLog, logCount, sendKey, sendLog, setSendKey } from './log'
+import { lastSync, syncProgress } from './sync'
 import { BackBar } from './ui'
 
 /** A row of mutually exclusive choices, shown as a segmented control. */
@@ -230,11 +231,13 @@ export function SettingsPage() {
               setHasKey(!!sendKey())
               setKeyInput('')
               setLogMsg(sendKey() ? 'המפתח נשמר.' : 'המפתח נמחק.')
+              if (sendKey()) void syncProgress() // a new key on this device pulls the progress at once
             }}
           >
             שמירה
           </button>
         </details>
+        <SyncRow hasKey={hasKey} />
       </section>
 
       <section aria-labelledby="s-reset">
@@ -255,5 +258,47 @@ export function SettingsPage() {
         </button>
       </section>
     </main>
+  )
+}
+
+/** Progress sync between devices: when it last ran, and a button to run it now. */
+function SyncRow({ hasKey }: { hasKey: boolean }) {
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState<string | null>(null)
+  const last = lastSync()
+  return (
+    <div className="sync-row">
+      <h3 className="setting-title">סנכרון בין המחשב לטלפון</h3>
+      <p className="meta">
+        {!hasKey
+          ? 'כדי שההתקדמות תעבור בין המכשירים, שמור את מפתח השליחה גם במכשיר הזה.'
+          : `ההתקדמות מסתנכרנת לבד כשפותחים את האפליקציה ובסוף כל שיעור.${last ? ` סנכרון אחרון: ${new Date(last).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' })}.` : ''}`}
+      </p>
+      {hasKey && (
+        <button
+          className="btn"
+          disabled={busy}
+          onClick={async () => {
+            setBusy(true)
+            const r = await syncProgress()
+            setBusy(false)
+            setMsg(
+              r === 'synced'
+                ? 'ההתקדמות מסונכרנת.'
+                : r === 'denied'
+                  ? 'הסנכרון נדחה: למפתח אין הרשאה למאגר, או שפג תוקפו.'
+                  : 'אין חיבור כרגע. הסנכרון יקרה בפעם הבאה שיהיה חיבור.',
+            )
+          }}
+        >
+          {busy ? 'מסנכרן…' : 'סנכרון עכשיו'}
+        </button>
+      )}
+      {msg && (
+        <p className="meta" role="status">
+          {msg}
+        </p>
+      )}
+    </div>
   )
 }

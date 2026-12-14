@@ -993,3 +993,6 @@ h2 { font-weight: 700; }
 .done > p, .done > .lede, .empty p, .score p { text-align: center; }
 /* English sentences and question prompts keep normal alignment, so their words never spread apart */
 [dir='ltr'], [dir='ltr'] p, [dir='ltr'] li, blockquote p, .q-prompt, .q-prompt p, .verdict-line { text-align: start; }
+
+.sync-row { margin-block-start: 18px; }
+.sync-row .setting-title { font-size: 1rem; margin: 0 0 4px; }

@@ -32,6 +32,7 @@ import {
 import { Blocks, Inline, OptionWhy, Principle, ltr, markTerms } from './Text'
 import { PracticeTable, QuizTable, logTableAnswer, tableCorrect } from './TruthTable'
 import { autoSendLog, logChoice } from './log'
+import { syncProgress } from './sync'
 import { HomeButton, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go } from './ui'
 
 export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'done' }) {
@@ -768,6 +769,7 @@ function AutoSend() {
   useEffect(() => {
     let live = true
     autoSendLog().then((r) => live && setState(r))
+    void syncProgress() // the finished lesson reaches the other device too
     return () => {
       live = false
     }

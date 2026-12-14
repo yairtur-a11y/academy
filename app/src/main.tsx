@@ -11,6 +11,9 @@ import '@fontsource/frank-ruhl-libre/latin-400.css'
 import '@fontsource/frank-ruhl-libre/latin-700.css'
 import './index.css'
 import App from './App.tsx'
+import { startAutoSync } from './sync'
+
+startAutoSync()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

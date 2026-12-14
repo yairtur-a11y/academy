@@ -37,6 +37,10 @@ export type CourseProgress = {
   summaries: Record<string, string>
   /** State of each interactive tool in the lessons, by tool id. */
   tools: Record<string, unknown>
+  /** When this course's progress last changed on this device (ISO time), for syncing between devices. */
+  touched: string
+  /** When the learner last cleared this course ("התחלה מחדש"); older progress on any device is dropped when syncing. */
+  resetAt: string
 }
 
 export type Settings = {
@@ -85,6 +89,8 @@ const emptyCourse = (): CourseProgress => ({
   saved: [],
   summaries: {},
   tools: {},
+  touched: '',
+  resetAt: '',
 })
 const COURSE_KEYS = Object.keys(emptyCourse()) as (keyof CourseProgress)[]
 
@@ -176,7 +182,10 @@ export function update(fn: (p: Progress) => Progress) {
     ...stored,
     settings: { ...stored.settings, ...pick<Settings>(data, SETTING_KEYS) },
     courses: current
-      ? { ...stored.courses, [current]: { ...emptyCourse(), ...pick<CourseProgress>(data, COURSE_KEYS) } }
+      ? {
+          ...stored.courses,
+          [current]: { ...emptyCourse(), ...pick<CourseProgress>(data, COURSE_KEYS), touched: new Date().toISOString() },
+        }
       : stored.courses,
   })
 }
@@ -404,5 +413,85 @@ export function setCompleted(lessonId: string, done: boolean) {
 /** Clears the learning progress in the open course. Settings and other courses are kept. */
 export function resetProgress() {
   if (!current) return
-  commit({ ...stored, courses: { ...stored.courses, [current]: emptyCourse() } })
+  const now = new Date().toISOString()
+  commit({ ...stored, courses: { ...stored.courses, [current]: { ...emptyCourse(), touched: now, resetAt: now } } })
+}
+
+// ---------- sync between devices ----------
+// Each device keeps its own copy. Syncing merges the copy saved online into this one, so nothing
+// learned on either device is lost: a lesson done anywhere is done, the device used last decides
+// where to continue, and spaced review keeps the item reviewed more times. Settings stay per device.
+
+/** Text fields: the newer device's text, unless it is empty there. */
+function mergeText(older: Record<string, string>, newer: Record<string, string>) {
+  const out = { ...older }
+  for (const [k, v] of Object.entries(newer)) if (v?.trim() || !out[k]?.trim()) out[k] = v
+  return out
+}
+
+export function mergeCourse(a: CourseProgress, b: CourseProgress): CourseProgress {
+  // A course cleared on one device: progress older than the clearing is dropped everywhere.
+  const resetAt = [a.resetAt ?? '', b.resetAt ?? ''].sort()[1]
+  if (resetAt) {
+    if ((a.touched ?? '') < resetAt) a = { ...emptyCourse(), touched: a.touched, resetAt }
+    if ((b.touched ?? '') < resetAt) b = { ...emptyCourse(), touched: b.touched, resetAt }
+  }
+  const [older, newer] = (a.touched ?? '') <= (b.touched ?? '') ? [a, b] : [b, a]
+  const tries = { ...older.tries }
+  for (const [k, v] of Object.entries(newer.tries)) if ((v?.length ?? 0) >= (tries[k]?.length ?? 0)) tries[k] = v
+  const quiz = { ...older.quiz }
+  for (const [k, v] of Object.entries(newer.quiz)) {
+    const o = quiz[k]
+    quiz[k] = !o
+      ? v
+      : { ...(v.attempts >= o.attempts ? v : o), best: Math.max(v.best, o.best), attempts: Math.max(v.attempts, o.attempts) }
+  }
+  const srs = { ...older.srs }
+  for (const [k, v] of Object.entries(newer.srs)) {
+    const o = srs[k]
+    if (!o || (v.n ?? 0) > (o.n ?? 0) || ((v.n ?? 0) === (o.n ?? 0) && v.due >= o.due)) srs[k] = v
+  }
+  const completed = [...new Set([...older.completed, ...newer.completed])]
+  // Where to continue: the newer device, unless it has no open lesson and the older one has an open
+  // lesson that is not done yet.
+  const active =
+    newer.active ?? (older.active && !completed.includes(older.active.lessonId) ? older.active : null)
+  return {
+    active,
+    completed,
+    choices: { ...older.choices, ...newer.choices },
+    tries,
+    submitted: { ...older.submitted, ...newer.submitted },
+    quiz,
+    writing: mergeText(older.writing, newer.writing),
+    criteria: { ...older.criteria, ...newer.criteria },
+    notes: mergeText(older.notes, newer.notes),
+    srs,
+    saved: [...new Set([...older.saved, ...newer.saved])],
+    summaries: mergeText(older.summaries, newer.summaries),
+    tools: { ...older.tools, ...newer.tools },
+    touched: newer.touched ?? '',
+    resetAt,
+  }
+}
+
+/** The learning progress to keep online: all courses, without this device's settings. */
+export const syncPayload = () => ({ schemaVersion: 2 as const, courses: stored.courses })
+
+/**
+ * Merges progress saved online into this device's progress. Returns true when this device's
+ * copy changed, so the caller knows the screens were refreshed.
+ */
+export function mergeRemote(remote: unknown): boolean {
+  const courses = (remote as { courses?: Record<string, Partial<CourseProgress>> })?.courses
+  if ((remote as { schemaVersion?: number })?.schemaVersion !== 2 || !courses || typeof courses !== 'object') return false
+  const merged: Record<string, CourseProgress> = { ...stored.courses }
+  for (const [id, rc] of Object.entries(courses)) {
+    const r = { ...emptyCourse(), ...rc }
+    const l = stored.courses[id]
+    merged[id] = l ? mergeCourse({ ...emptyCourse(), ...l }, r) : r
+  }
+  if (JSON.stringify(merged) === JSON.stringify(stored.courses)) return false
+  commit({ ...stored, courses: merged })
+  return true
 }
