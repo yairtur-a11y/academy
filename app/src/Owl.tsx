@@ -4,20 +4,21 @@ import correct from './assets/owl/correct.svg'
 import curious from './assets/owl/curious.svg'
 import encourage from './assets/owl/encourage.svg'
 import graduate from './assets/owl/graduate.svg'
+import hint from './assets/owl/hint.svg'
 import reading from './assets/owl/reading.svg'
 import review from './assets/owl/review.svg'
 import thinking from './assets/owl/thinking.svg'
 import welcome from './assets/owl/welcome.svg'
 
-const art = { welcome, curious, reading, thinking, celebrate, graduate, correct, encourage, review }
+const art = { welcome, curious, reading, thinking, hint, celebrate, graduate, correct, encourage, review }
 export type Mood = keyof typeof art
 
 /** The academy owl: decorative (empty alt), with an optional short line in a bubble.
  *  English lines get lang="en" and dir="ltr"; Hebrew lines keep the page direction. */
-export function Owl({ mood, line, size = 84 }: { mood: Mood; line?: string; size?: number }) {
+export function Owl({ mood, line, size = 84, start }: { mood: Mood; line?: string; size?: number; start?: boolean }) {
   const en = !!line && !/[\u0590-\u05FF]/.test(line)
   return (
-    <div className="owl" style={{ '--owl': `${size}px` } as CSSProperties}>
+    <div className={`owl${start ? ' owl-start' : ''}`} style={{ '--owl': `${size}px` } as CSSProperties}>
       <img src={art[mood]} alt="" width={size} height={size} />
       {line && (
         <p className="owl-bubble" lang={en ? 'en' : 'he'} dir={en ? 'ltr' : 'rtl'}>

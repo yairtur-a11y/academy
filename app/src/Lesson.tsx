@@ -271,11 +271,17 @@ function ScreenBody({
         </section>
       )
     case 'explain':
-      return <Explain lesson={lesson} />
+      return (
+        <>
+          <Owl mood="hint" size={80} start line={owlLine(courseMeta.id, "Here's the key idea.", 'הנה העיקר.')} />
+          <Explain lesson={lesson} />
+        </>
+      )
     case 'example': {
       const ex = lesson.example!
       return (
         <section aria-label="דוגמה מודרכת">
+          <Owl mood="curious" size={80} start line={owlLine(courseMeta.id, "Let's see it in action.", 'נראה דוגמה.')} />
           <h2 className="step-title">דוגמה מודרכת{ex.subtitle ? ` · ${ex.subtitle}` : ''}</h2>
           <div className="prose example">
             <Blocks blocks={ex.blocks} />
@@ -309,6 +315,9 @@ function ScreenBody({
       const total = lesson.questions.length
       return (
         <section aria-label={`שאלה ${n} מתוך ${total}`}>
+          {screen.q === 0 && lesson.mode === 'practice' && (
+            <Owl mood="thinking" size={72} start line={owlLine(courseMeta.id, 'Your turn!', 'עכשיו תורך!')} />
+          )}
           <QuestionProgress lesson={lesson} current={screen.q} />
           {/* Practice needs no instructions (the Markdown intros describe the old "open feedback" flow); a quiz shows its intro. */}
           {screen.q === 0 &&

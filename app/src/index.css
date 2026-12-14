@@ -997,3 +997,6 @@ h2 { font-weight: 700; }
 
 .sync-row { margin-block-start: 18px; }
 .sync-row .setting-title { font-size: 1rem; margin: 0 0 4px; }
+
+.owl.owl-start { justify-content: flex-start; margin-block: 12px 4px; }
+.tool > .owl, .syllabus > .owl { margin-block: 14px 4px; }

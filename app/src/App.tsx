@@ -427,6 +427,7 @@ function Syllabus() {
         <h1>רשימת שיעורים</h1>
         <SettingsButton />
       </header>
+      <Owl mood="curious" size={80} line={owlLine(courseMeta.id, 'Pick a lesson.', 'בוחרים שיעור?')} />
 
       <div className="segmented" role="radiogroup" aria-label="אילו שיעורים להציג">
         {(

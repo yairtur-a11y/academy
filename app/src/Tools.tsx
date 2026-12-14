@@ -84,6 +84,7 @@ export function GlossaryPage() {
   return (
     <main className="page tool">
       <BackBar title="מילון מונחים" />
+      <Owl mood="reading" size={80} line={owlLine(courseMeta.id, 'Look it up.', 'מחפשים מונח?')} />
       <label className="sr-only" htmlFor="gsearch">
         חיפוש מונח
       </label>
@@ -233,6 +234,7 @@ export function SummariesPage() {
   return (
     <main className="page tool">
       <BackBar title="סיכומים" />
+      <Owl mood="reading" size={80} line={owlLine(courseMeta.id, 'Quick recap.', 'סיכום קצר.')} />
       <div className="segmented" role="group" aria-label="אילו שיעורים להציג">
         <button aria-pressed={!all} onClick={() => setAll(false)}>
           שיעורים שהשלמתי
@@ -316,6 +318,7 @@ export function NotesPage() {
   return (
     <main className="page tool">
       <BackBar title="ההערות שלי" />
+      <Owl mood="curious" size={80} line={owlLine(courseMeta.id, 'Your notes.', 'ההערות שלך.')} />
       {withNotes.length === 0 ? (
         <p className="empty">
           עדיין אין הערות. בתוך שיעור, לחץ על <span aria-hidden="true">✎</span> בראש המסך כדי לכתוב הערה.
@@ -374,6 +377,7 @@ export function ReviewPage() {
     return (
       <main className="page tool">
         <BackBar title="חזרה מרווחת" />
+        <Owl mood="celebrate" size={96} line={owlLine(courseMeta.id, 'All caught up!', 'הכול מעודכן!')} />
         <div className="card review-empty">
           {total === 0 ? (
             <p>
