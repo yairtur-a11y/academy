@@ -162,6 +162,11 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
           <>
             {step === 0 && (
               <header className="lesson-head">
+                {lesson.mode === 'check' ? (
+                  <Owl mood="thinking" size={96} line={owlLine(courseMeta.id, 'Your turn!', 'עכשיו תורך!')} />
+                ) : (
+                  <Owl mood="reading" size={96} line={owlLine(courseMeta.id, "Let's look closely.", 'נקרא יחד.')} />
+                )}
                 <h1>{lesson.title}</h1>
                 <p className="meta row-meta">
                   <span>כ-{lesson.minutes} דקות</span>
@@ -791,11 +796,11 @@ function Done({ lesson }: { lesson: Lesson }) {
   return (
     <section className="done" aria-live="polite">
       {unitEnd ? (
-        <Owl mood="graduate" size={112} line={owlLine(courseMeta.id, 'Unit complete!', 'היחידה הושלמה!')} />
+        <Owl mood="graduate" size={140} line={owlLine(courseMeta.id, 'Unit complete!', 'היחידה הושלמה!')} />
       ) : q && q.last / q.total < 0.8 ? (
-        <Owl mood="encourage" size={112} line={owlLine(courseMeta.id, 'Almost there!', 'כמעט!')} />
+        <Owl mood="encourage" size={140} line={owlLine(courseMeta.id, 'Almost there!', 'כמעט!')} />
       ) : (
-        <Owl mood="celebrate" size={112} line={owlLine(courseMeta.id, 'Well done!', 'כל הכבוד!')} />
+        <Owl mood="celebrate" size={140} line={owlLine(courseMeta.id, 'Well done!', 'כל הכבוד!')} />
       )}
       <h1>{unitEnd ? `סיימת את יחידה ${unit!.number}` : 'השיעור הושלם'}</h1>
       <p className="lede">{lesson.title}</p>

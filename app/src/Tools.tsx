@@ -395,7 +395,7 @@ export function ReviewPage() {
       <main className="page tool">
         <BackBar title="חזרה מרווחת" />
         <div className="done">
-          <Owl mood="review" size={112} line={owlLine(courseMeta.id, 'Nice work!', 'עבודה יפה!')} />
+          <Owl mood="review" size={140} line={owlLine(courseMeta.id, 'Nice work!', 'עבודה יפה!')} />
           <h1>סיימת את החזרה להיום</h1>
           <p className="lede">
             {right} מתוך {queue.length} נכונות
@@ -501,6 +501,7 @@ export function ReviewPage() {
     <div className="lesson-shell">
       <BackBar title="חזרה מרווחת" />
       <main className="page lesson" ref={topRef}>
+        {i === 0 && <Owl mood="review" size={88} line={owlLine(courseMeta.id, 'Remember this one?', 'זוכרים את זה?')} />}
         <div className="q-progress">
           <p className="eyebrow">
             פריט {i + 1} מתוך {queue.length} · {where}

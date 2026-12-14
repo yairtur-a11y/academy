@@ -280,7 +280,7 @@ function AcademyHome() {
     <main className="page home academy">
       <header className="academy-band">
         <SettingsButton />
-        <Owl mood="welcome" line={started ? 'Welcome back!' : 'Ready to learn?'} size={80} />
+        <Owl mood="welcome" line={started ? 'Welcome back!' : 'Ready to learn?'} size={112} />
         <h1>{APP_NAME}</h1>
         {total > 0 && <p>{total === 1 ? 'שיעור אחד הושלם' : `${total} שיעורים הושלמו`}</p>}
       </header>
@@ -346,7 +346,7 @@ function Home() {
         <SettingsButton />
         <Owl
           mood="curious"
-          size={72}
+          size={96}
           line={done || continuePoint(lessons, p)?.inProgress ? owlLine(courseMeta.id, "Let's keep going.", 'ממשיכים?') : owlLine(courseMeta.id, 'Ready to learn?', 'מוכנים להתחיל?')}
         />
         {courseMeta.kind && <p className="band-kind">{courseMeta.kind}</p>}

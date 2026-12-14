@@ -4,10 +4,12 @@ import correct from './assets/owl/correct.svg'
 import curious from './assets/owl/curious.svg'
 import encourage from './assets/owl/encourage.svg'
 import graduate from './assets/owl/graduate.svg'
+import reading from './assets/owl/reading.svg'
 import review from './assets/owl/review.svg'
+import thinking from './assets/owl/thinking.svg'
 import welcome from './assets/owl/welcome.svg'
 
-const art = { welcome, curious, celebrate, graduate, correct, encourage, review }
+const art = { welcome, curious, reading, thinking, celebrate, graduate, correct, encourage, review }
 export type Mood = keyof typeof art
 
 /** The academy owl: decorative (empty alt), with an optional short line in a bubble.
@@ -28,7 +30,7 @@ export function Owl({ mood, line, size = 84 }: { mood: Mood; line?: string; size
 
 /** A small owl beside a verdict: no words, the verdict already says it. */
 export function VerdictOwl({ right }: { right: boolean }) {
-  return <img className="verdict-owl" src={right ? art.correct : art.encourage} alt="" width={44} height={44} />
+  return <img className="verdict-owl" src={right ? art.correct : art.encourage} alt="" width={56} height={56} />
 }
 
 /** The owl speaks English in the English courses and Hebrew elsewhere. */

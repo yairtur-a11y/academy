@@ -974,8 +974,9 @@ h2 { font-weight: 700; }
 .academy-band .owl-bubble { background: #fff6e2; color: #1d3447; }
 .done .owl { flex-direction: column; margin-block-end: 4px; }
 .verdict.has-owl { position: relative; }
-.verdict.has-owl .verdict-line { padding-inline-end: 46px; min-block-size: 36px; }
-.verdict-owl { position: absolute; inset-block-start: 8px; inset-inline-end: 10px; inline-size: 40px; block-size: 40px; }
+.verdict.has-owl .verdict-line { padding-inline-end: 62px; min-block-size: 48px; }
+.verdict-owl { position: absolute; inset-block-start: 6px; inset-inline-end: 8px; inline-size: 56px; block-size: 56px; }
+.lesson-head .owl { justify-content: flex-start; margin-block: 4px 0; }
 @media (prefers-reduced-motion: no-preference) {
   .owl img, .verdict-owl { animation: owl-arrive 0.2s ease-out; }
   @keyframes owl-arrive { from { transform: translateY(4px); opacity: 0.6; } }
