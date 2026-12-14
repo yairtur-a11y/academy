@@ -17,13 +17,21 @@
 
 **מטרת השיעור** · בסוף השיעור תדע:
 
-1. לזהות מתי המילה to היא חלק מהפועל, ואז הפועל בא אחריה כמו שהוא.
-2. לזהות מתי המילה to באה לפני דבר, ואז הפועל בא אחריה עם ing.
-3. לבחור במקרה של ספק, בעזרת שאלה אחת פשוטה.
+1. לזהות מתי to היא חלק מהפועל, ואז הפועל בא אחריה כמו שהוא.
+2. לזהות מתי to באה לפני דבר, ואז פועל שבא אחריה מקבל ing.
+3. לבדוק את עצמך כשאתה לא בטוח: לשים דבר במקום הפועל, ולדעת מתי הבדיקה לא מספיקה.
 
 ### פתיחה
 
-השיעור עוסק במילה to כשבא אחריה פועל. היא מופיעה כמעט בכל מייל, ובמיוחד בשורת הסיום שלו. לפעמים בא אחריה הפועל כמו שהוא, ולפעמים הפועל עם ing.
+השיעור הזה עוסק במה שבא אחרי המילה to, כשאחריה בא פועל. לפעמים הפועל בא כמו שהוא:
+
+> I want to ==see== you. ✓
+
+ולפעמים הוא מקבל ing:
+
+> I look forward to ==seeing== you. ✓
+
+בעברית אומרים בשני המשפטים ״ל-״: ״רוצה לראות אותך״, ״מצפה לראות אותך״. לכן קל לטעות, ודווקא במקום הכי גלוי במייל: שורת הסיום.
 
 במבחן הרמה כתבת:
 
@@ -36,23 +44,23 @@
 
 > I'm looking forward to ==seeing== you. ✓
 
-זו אחת הטעויות הנפוצות ביותר באנגלית, גם אצל מי שכותב היטב. והיא מופיעה בדיוק במקום הכי גלוי: המשפט האחרון של מייל.
+רצית לומר שאתה מצפה לפגוש את האדם שאתה כותב לו. ב-look forward to, ה-to היא כמו ״ל-״ שב״מצפה לפגישה״: אחריה בא דבר, כמו the meeting. כשרוצים לכתוב במקום הזה פעולה, מוסיפים לפועל ing, ו-see הופך ל-seeing. אחרי want, לעומת זאת, ה-to היא חלק מהפועל עצמו, ולכן want to see.
 
 </details>
 
-### מה קובע את הצורה: המילה שלפני to
+### to שהיא חלק מהפועל: אחריה הפועל כמו שהוא
 
-באנגלית המילה to ממלאת שני תפקידים. בעברית שניהם נראים אותו דבר, ״ל-״, ולכן העברית לא עוזרת לבחור.
+בעברית יש לכל פועל צורה עם ״ל-״: לראות, לחתום, לשלם. גם באנגלית יש צורה כזו: המילה to, ואחריה הפועל.
 
-מה שקובע הוא המילה שלפני to. כמעט כל מילה באה תמיד עם אותו סוג של to. למשל, אחרי want בא תמיד הפועל כמו שהוא. לעומת זאת, אחרי הצירוף look forward to בא תמיד ing.
+> to see ✓
 
-לכן לומדים את זה כמו שלומדים מילה חדשה. מכירים את שני הדפוסים, ורואים אותם בהרבה משפטים. יש גם שאלה אחת שעוזרת לבחור כשלא בטוחים, ותכיר אותה מיד אחרי הדפוסים.
+> to sign ✓
 
-### שני הדפוסים אחרי to
+> to pay ✓
 
-#### 1. כשה-to היא חלק מהפועל: הפועל כמו שהוא
+כאן to והפועל הם יחידה אחת, כמו ״לחתום״ בעברית. הפועל בא בה כמו שהוא, בלי s, בלי ed ובלי ing. זו צורת הבסיס, אותה צורה שבאה אחרי will ו-must בשיעור 3. בדקדוק, היחידה הזאת נקראת שם הפועל.
 
-כאן to והפועל שאחריה הם יחידה אחת, כמו ״לראות״ או ״לחתום״ בעברית. בשם המקצועי, היחידה הזאת נקראת שם הפועל. הפועל בא בה כמו שהוא, בלי שום תוספת. זו צורת הבסיס, אותה צורה שבאה אחרי will ו-must בשיעור 3:
+כך כותבים אחרי פעלים כמו ״רוצה״, ״צריך״ או ״החליט״:
 
 > I want to see you. ✓
 
@@ -60,31 +68,25 @@
 
 > I need to call my mom tonight. ✓
 
-זה הדפוס הנפוץ. הוא בא אחרי פעלים רבים, כמו want ו-decide. הוא בא גם אחרי שלוש מילים שכדאי לזכור, כי עוד נחזור אליהן:
+בכל אחד מהמשפטים האלה, to והפועל הם יחד הפעולה שרוצים, מחליטים או צריכים לעשות: לראות, למכור, להתקשר. לכן הפועל בא כמו שהוא.
 
-- agree, ״מסכים״
-- right, ״זכות״
-- obligation, ״חובה״
+### to שבאה לפני דבר: פועל אחריה מקבל ing
 
-> She agreed to help us. ✓
-
-> You have the right to cancel the order. ✓
-
-> The tenant has the obligation to pay the rent. ✓
-
-#### 2. כשה-to באה לפני דבר: ing
-
-כאן to היא מילה נפרדת, שבאה לפני דבר. ״דבר״ פירושו שם של משהו: אדם, מקום, אירוע, כמו the weekend או the meeting. ה-to הזאת דומה ל-״ל-״ ב״למשרד״ או ב״לפגישה״. בשם המקצועי, to כזו נקראת מילת יחס:
+יש גם to מסוג אחר. היא לא חלק מפועל, אלא באה לפני דבר: שם של אדם, של מקום, של חפץ או של אירוע. היא דומה ל״ל-״ שב״לפגישה״ או ב״למשרד״:
 
 > I look forward to the weekend. ✓
 
-אחרי מילת יחס בא דבר, ולא פעולה. כשרוצים לכתוב אחריה פעולה, הופכים את הפעולה לדבר בעזרת ing. בעברית עושים את אותו הדבר: ״לחתום״ הופך ל״החתימה״, ו״לשלם״ הופך ל״התשלום״. בשם המקצועי, פועל עם ing שמשמש כדבר נקרא gerund:
+> She objected to the new fee. ✓
 
-> I look forward to seeing you. ✓
+המשפט הראשון אומר ״אני מצפה לסוף השבוע״, והשני ״היא התנגדה לעמלה החדשה״. אחרי to כזו בא דבר, ולא פעולה. בדקדוק, to כזו נקראת מילת יחס.
 
-> She objected to paying for the extra hours. ✓
+ומה אם רוצים לכתוב אחריה פעולה? הופכים את הפעולה לדבר, בעזרת ing. גם בעברית הופכים פעולה לדבר: ״לשלם״ הופך ל״התשלום״. באנגלית מוסיפים לפועל ing:
 
-אלה הביטויים הנפוצים שבהם to היא מילת יחס. כדאי להכיר אותם בעל פה:
+> I look forward to ==seeing== you. ✓
+
+> She objected to ==paying== the new fee. ✓
+
+אלה צירופים נפוצים שבהם ה-to באה לפני דבר. לכן פועל שבא אחריהם מקבל ing:
 
 | ביטוי | משמעות | דוגמה |
 | --- | --- | --- |
@@ -95,44 +97,102 @@
 | when it comes to | כשמדובר ב- | When it comes to cooking, he is the best. ✓ |
 | contribute to | תורם ל- | Good planning contributes to saving time. ✓ |
 
-#### איך בוחרים: אפשר לשים כאן דבר?
+**נסה עכשיו.** השלם את הפועל accept בכל משפט. רק אחרי שתחליט, פתח את התשובה.
 
-כשאתה לא בטוח, שים במקום הפועל דבר שמתאים למשמעות, למשל the meeting.
+> The board decided to ___ the offer.
 
-אם המשפט נשבר, זה הדפוס הראשון, והפועל בא כמו שהוא:
+> The board is committed to ___ the offer.
 
-> I want to ==the meeting==. ✗
+<details>
+<summary>הצג תשובה</summary>
 
-> I want to ==see you==. ✓
+> The board decided to ==accept== the offer. ✓
 
-אם המשפט עדיין תקין, זה הדפוס השני, ולכן ing:
+> The board is committed to ==accepting== the offer. ✓
 
-> I look forward to ==the meeting==. ✓
+במשפט הראשון הדירקטוריון החליט לקבל את ההצעה. to accept היא יחידה אחת, כמו ״לקבל״, ולכן הפועל בא כמו שהוא. במשפט השני הדירקטוריון מחויב לקבלת ההצעה. אחרי committed to אפשר לכתוב the deal, ולכן ה-to באה לפני דבר, והפועל מקבל ing. לכן כותבים accepting.
 
-> I look forward to ==seeing you==. ✓
+</details>
 
-השאלה הזאת לא עובדת עם שלוש המילים מכרטיס 1: agree, right ו-obligation. אחריהן אפשר לשים דבר, ולכן לפי השאלה היה צריך ing. ובכל זאת, פועל בא אחריהן כמו שהוא:
+### כשלא בטוחים: שמים דבר במקום הפועל
 
-> She agreed to ==the price==. ✓
+כשאתה לא בטוח איזו to לפניך, מחק את הפועל ואת המילים שבאות אחריו, ושים במקומם דבר שמתאים למשמעות, למשל the meeting. אחר כך בדוק אם המשפט עדיין תקין.
+
+| המשפט | עם דבר במקום הפועל ומה שאחריו | ולכן |
+| --- | --- | --- |
+| I want to ___ you. | I want to the meeting. ✗ | I want to ==see== you. ✓ |
+| I look forward to ___ you. | I look forward to the meeting. ✓ | I look forward to ==seeing== you. ✓ |
+
+אם המשפט לא תקין, ה-to היא חלק מהפועל, והפועל בא כמו שהוא. אם המשפט נשאר תקין, ה-to באה לפני דבר, ולכן ing. יש לזה שני יוצאים מן הכלל.
+
+### מתי הבדיקה לא מספיקה: agree, right ו-obligation, ו-to שפירושה ״כדי״
+
+יש שני מקרים שבהם אפשר לשים דבר אחרי to, ובכל זאת פועל בא אחריה כמו שהוא.
+
+**המקרה הראשון: agree, right, obligation ו-be entitled to.** אלה מילים של הסכמה, זכות וחובה:
+
+- agree, ״מסכים״
+- right, ״זכות״
+- obligation, ״חובה״
+- be entitled to, ״זכאי ל-״
+
+אחרי מילים כאלה אפשר לכתוב דבר:
+
+> She agreed to the price. ✓
+
+> You have the right to a refund. ✓
+
+אבל כשבא אחריהן פועל, הוא אומר מה הפעולה שמסכימים לה, או שיש זכות או חובה לעשות אותה. פעולה כזו באה בשם הפועל, בדיוק כמו אחרי want:
+
+> She agreed to ==paying==. ✗
 
 > She agreed to ==pay==. ✓
 
+> You have the right to ==cancel== the order. ✓
+
+> The buyer is entitled to ==terminate== the agreement. ✓
+
+שים לב: be committed to, ״מחויב ל-״, נשמע כמו חובה, אבל הוא אחד הצירופים שבטבלה, ואחריו ing:
+
+> The tenant has an obligation to ==pay== the rent. ✓
+
+> The tenant is committed to ==paying== the rent. ✓
+
+המשמעות כמעט זהה. מה שקובע את הצורה הוא המילה שלפני to, ולכן את ארבע המילים של הסכמה, זכות וחובה זוכרים בשמן.
+
+**המקרה השני: to שפירושה ״כדי״.** אחרי I'm writing אפשר לשים to ואחריה דבר. אבל כשבא אחרי to פועל, היא אומרת למה עושים את הפעולה:
+
+> I'm writing to the client. ✓
+
+> I'm writing to ==inform== you about the hearing. ✓
+
+המשפט השני אומר ״אני כותב כדי ליידע אותך״. גם כאן הפועל בא כמו שהוא.
+
+לכן, כשהבדיקה אומרת שאפשר לשים דבר, שאל עוד שאלה: האם ה-to באה אחרי agree, right, obligation או be entitled to, או שהיא אומרת למה עושים משהו, כלומר ״כדי״? אם כן, הפועל בא כמו שהוא. אם לא, כמו אחרי הצירופים שבטבלה, ing.
+
+**נסה עכשיו.** איזו צורה מתאימה, sign או signing? רק אחרי שתחליט, פתח את התשובה.
+
+> The tenant has an obligation to ___ the lease by Friday.
+
 <details>
-<summary>להעמקה: למה agree ו-right שונות, ומתי השאלה מטעה</summary>
+<summary>הצג תשובה</summary>
 
-אחרי agree, right ו-obligation יכולים לבוא שני הסוגים של to. לפני דבר, ה-to היא מילת יחס. לפני פועל, היא חלק מהפועל. לכן השאלה עונה ״כן״, ובכל זאת אין ing:
+> The tenant has an obligation to ==sign== the lease by Friday. ✓
 
-> The buyer has the right to compensation. ✓
+השוכר חייב לחתום על חוזה השכירות עד יום שישי. אחרי obligation אפשר לשים דבר, אבל כאן הפועל אומר מה השוכר חייב לעשות. לכן הוא בא כמו שהוא: sign.
 
-> The buyer has the right to terminate the agreement. ✓
+</details>
 
-עוד דבר: השאלה עובדת רק כשבוחרים דבר שמתאים למשמעות. למשל, אחרי key to המילים the meeting נשמעות מוזרות. אבל זה רק כי ״המפתח לפגישה״ לא הגיוני, ולא כי אסור לשים כאן דבר. עם דבר שמתאים, כמו success, הצירוף תקין. לכן גם פועל בא כאן עם ing:
+<details>
+<summary>להעמקה: הבדיקה עובדת רק עם דבר שמתאים למשמעות, ועוד צירופים עם to לפני דבר</summary>
+
+הבדיקה עובדת רק כשבוחרים דבר שמתאים למשמעות. למשל, אחרי key to המילים the meeting נשמעות מוזרות. אבל זה רק כי ״המפתח לפגישה״ לא הגיוני, ולא כי אסור לשים כאן דבר. עם דבר שמתאים, כמו success, הצירוף תקין. לכן גם פועל בא כאן עם ing:
 
 > The key to success is preparation. ✓
 
 > The key to winning is preparation. ✓
 
-יש עוד ביטויים כאלה, מעבר לטבלה. למשל, גם אחרי objection ו-key, ה-to היא מילת יחס:
+יש עוד צירופים כאלה, מעבר לטבלה. למשל, גם אחרי objection ה-to באה לפני דבר:
 
 > The client raised an objection to paying the fee. ✓
 
@@ -140,29 +200,25 @@
 
 ### הטעות מהעברית: ״מצפים לקבל״
 
-בעברית אומרים ״מצפים לקבל״ בדיוק כמו ״רוצים לקבל״. לכן קל לכתוב גם באנגלית את הפועל כמו שהוא:
-
-> We look forward to ==receive== your comments. ✗
-
-> We look forward to ==receiving== your comments. ✓
-
-שני משפטים שנבדלים רק במילה שלפני to:
+בעברית אומרים ״מצפים לקבל״ בדיוק כמו ״רוצים לקבל״. באנגלית יש כאן שתי צורות שונות:
 
 > We ==want== to ==receive== your comments. ✓
 
 > We ==look forward== to ==receiving== your comments. ✓
 
-ה-״ל-״ העברית זהה בשניהם. רק המילה שלפני to אומרת לך איזה דפוס זה.
+ה-״ל-״ העברית זהה בשניהם. ההבדל הוא איזו to באה אחרי המילה: אחרי want באה to שהיא חלק מהפועל, ואחרי look forward באה to שלפני דבר. לכן ״מצפים לקבל״ הוא receiving.
 
 ### דוגמה מודרכת
 
 טיוטה של סוף מייל ללקוח:
 
-> Thank you for your patience. In addition to ==review== the draft, we have checked the tax issues. We look forward to ==receive== your comments. ✗
+> Thank you for your patience. Our client has agreed to extend the deadline. In addition to ==review== the draft, we have checked the tax issues. We look forward to ==receive== your comments. ✗
 
-יש כאן שתי טעויות. בודקים כל to שאחריה פועל.
+בודקים כל to שאחריה פועל, ושואלים: האם אפשר לשים כאן דבר?
 
-**הראשונה.** הצירוף in addition to הוא ביטוי מהטבלה. ליתר ביטחון, שמים דבר במקום הפועל:
+**ה-to הראשונה.** אחרי agreed אפשר לשים דבר, אבל agree היא אחת המילים של הסכמה, וכאן הפועל אומר מה הלקוח הסכים לעשות: להאריך את המועד. לכן extend כתוב נכון.
+
+**ה-to השנייה.** שמים דבר במקום הפועל:
 
 > In addition to ==the review== ✓
 
@@ -170,7 +226,7 @@
 
 > In addition to ==reviewing== the draft ✓
 
-**השנייה.** גם look forward to הוא מהטבלה. שוב שמים דבר במקום הפועל:
+**ה-to השלישית.** גם כאן שמים דבר במקום הפועל:
 
 > We look forward to ==your comments==. ✓
 
@@ -180,7 +236,7 @@
 
 הנוסח המתוקן:
 
-> Thank you for your patience. In addition to ==reviewing== the draft, we have checked the tax issues. We look forward to ==receiving== your comments. ✓
+> Thank you for your patience. Our client has agreed to extend the deadline. In addition to ==reviewing== the draft, we have checked the tax issues. We look forward to ==receiving== your comments. ✓
 
 #### נסה בעצמך - איזו שורה שגויה?
 
@@ -224,8 +280,8 @@
 **תשובה נכונה - ג׳**
 
 - **א׳.** במשפט הזה נמחקה המילה to, והביטוי look forward לא שלם בלעדיה.
-- **ב׳.** כאן השתנה רק הזמן, והטעות נשארה. ה-to ב-look forward to מצביעה על דבר, ולכן הפועל שאחריה צריך לקבל ing.
-- **ג׳.** נכון. אפשר לשים כאן דבר במקום הפועל, כמו your reply, ולכן ה-to מצביעה על דבר, והפועל מקבל ing, וכותבים hearing.
+- **ב׳.** כאן השתנה רק הזמן, והטעות נשארה. ה-to ב-look forward to באה לפני דבר, ולכן הפועל שאחריה צריך לקבל ing.
+- **ג׳.** נכון. אפשר לשים כאן דבר במקום הפועל, כמו your reply, ולכן ה-to באה לפני דבר, והפועל מקבל ing, וכותבים hearing.
 
 העיקרון: כשאחרי look forward to בא פועל, הוא מקבל ing.
 
@@ -247,17 +303,13 @@
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 הלקוח התנגד לתשלום, ובשורה 3 אנחנו מחויבים לעמוד במועד. בשתיהן אפשר לשים במקום הפועל דבר:
+בשורה 1 הלקוח התנגד לתשלום של העמלה. אפשר לכתוב objected to the fee, ולכן ה-to באה לפני דבר, והפועל מקבל ing. לכן כותבים paying.
 
-> objected to the fee
+בשורה 2 לקונה יש זכות לבטל את ההסכם. אחרי right אפשר לשים דבר, אבל כאן הפועל אומר מה הזכות מאפשרת לקונה לעשות. לכן הוא בא כמו שהוא: terminate.
 
-> committed to the deadline
+בשורה 3 אנחנו מחויבים לעמוד במועד. אפשר לכתוב committed to the deadline, ולכן ה-to באה לפני דבר, והפועל מקבל ing. לכן כותבים meeting.
 
-לכן ה-to מצביעה על דבר, והפועל מקבל ing, וכותבים paying ו-meeting.
-
-בשורה 4 הדירקטוריון החליט לדחות את ההצעה. כאן אי אפשר לשים דבר במקום הפועל, כי ״decided to the offer״ נשבר. לכן ה-to היא חלק מהפועל, והפועל בא כמו שהוא: reject.
-
-בשורה 2 לקונה יש זכות לבטל את ההסכם. אחרי right אפשר לשים דבר, כמו compensation, אבל זו אחת משלוש המילים שראית בכרטיס 1: לפני פועל, ה-to שאחריה היא חלק מהפועל. לכן הפועל בא כמו שהוא: terminate.
+בשורה 4 הדירקטוריון החליט לדחות את ההצעה. אי אפשר לכתוב ״decided to the offer״, ולכן ה-to היא חלק מהפועל, והפועל בא כמו שהוא: reject.
 
 </details>
 
@@ -276,8 +328,8 @@
 
 **תשובה נכונה - ב׳**
 
-- **א׳.** המשפט תקין. הצירוף when it comes to הוא ביטוי מהטבלה, ולכן הפועל שאחריו מקבל ing, וכותבים cooking.
-- **ב׳.** כאן הטעות. אפשר לכתוב object to the extra hours, ולכן ה-to מצביעה על דבר, והפועל צריך לקבל ing. לכן כותבים paying, ולא pay.
+- **א׳.** המשפט תקין. אחי הכי טוב כשמדובר בבישול. אפשר לכתוב when it comes to food, ולכן ה-to באה לפני דבר, והפועל מקבל ing. לכן כותבים cooking.
+- **ב׳.** כאן הטעות. אפשר לכתוב object to the extra hours, ולכן ה-to באה לפני דבר, והפועל צריך לקבל ing. לכן כותבים paying, ולא pay.
 - **ג׳.** המשפט תקין. אחרי want ה-to היא חלק מהפועל, ולכן הפועל בא כמו שהוא: finish.
 
 העיקרון: אחרי object to, כמו אחרי look forward to, פועל מקבל ing.
@@ -292,19 +344,21 @@
 
 | משפט | התשובה |
 | --- | --- |
-| The new procedure will contribute to ___ costs. (reduce) | [reducing] |
-| She agreed to ___ the meeting to Monday. (move) | [move] |
+| The new procedure will contribute to ___ our costs. (reduce) | [reducing] |
+| I'm writing to ___ you of the new date. (remind) | [remind] |
 | In addition to ___ the lease, we reviewed the loan documents. (draft) | [drafting] |
 | The board refused to ___ the merger. (approve) | [approve] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 הנוהל החדש יתרום להפחתת העלויות, ובשורה 3 ניסחנו את חוזה השכירות ובדקנו גם את מסמכי ההלוואה. בשתיהן אפשר לשים דבר במקום הפועל, כמו savings או the lease. לכן ה-to היא מילת יחס, והפועל מקבל ing. לכן כותבים reducing ו-drafting.
+בשורה 1 הנוהל החדש יתרום להפחתת העלויות. אפשר לכתוב contribute to lower costs, ולכן ה-to באה לפני דבר, והפועל מקבל ing. לכן כותבים reducing.
+
+בשורה 2 אני כותב כדי להזכיר לך את המועד החדש. אפשר אמנם לכתוב writing to the client, אבל כשבא כאן פועל, הוא אומר למה כותבים, וה-to פירושה ״כדי״. לכן הפועל בא כמו שהוא: remind.
+
+בשורה 3 ניסחנו את חוזה השכירות, ובנוסף בדקנו את מסמכי ההלוואה. אפשר לכתוב in addition to the lease, ולכן ה-to באה לפני דבר, והפועל מקבל ing. לכן כותבים drafting.
 
 בשורה 4 הדירקטוריון סירב לאשר את המיזוג. אי אפשר לכתוב ״refused to the merger״, ולכן ה-to היא חלק מהפועל, והפועל בא כמו שהוא: approve.
-
-בשורה 2 היא הסכימה להעביר את הפגישה. אחרי agree אפשר לשים דבר, אבל זו אחת משלוש המילים שאחריהן פועל בא כמו שהוא. לכן move.
 
 </details>
 
@@ -376,13 +430,13 @@ Under clause 5, the tenant shall ___ the apartment in good condition.
 **תשובה נכונה - ב׳**
 
 - **א׳.** אחרי decided ה-to היא חלק מהפועל, כי ״decided to the deadline״ נשבר. לכן הפועל בא כמו שהוא: extend.
-- **ב׳.** נכון. אפשר לכתוב committed to the deadline, ולכן ה-to מצביעה על דבר, והפועל מקבל ing, וכותבים meeting.
+- **ב׳.** נכון. אפשר לכתוב committed to the deadline, ולכן ה-to באה לפני דבר, והפועל מקבל ing, וכותבים meeting.
 - **ג׳.** אחרי need ה-to היא חלק מהפועל, כי ״need to the deadline״ נשבר. לכן הפועל בא כמו שהוא: check.
 
 העיקרון:
 
 - אם אי אפשר לשים דבר במקום הפועל, ה-to היא חלק מהפועל, והפועל בא כמו שהוא.
-- אם אפשר לשים דבר במקום הפועל, הפועל מקבל ing, חוץ מאחרי agree, right ו-obligation.
+- אם אפשר לשים דבר במקום הפועל, הפועל מקבל ing. יש שני מקרים יוצאים: אחרי agree, right, obligation ו-be entitled to, ובמקום שבו ה-to פירושה ״כדי״, הפועל בא כמו שהוא.
 
 </details>
 
@@ -404,9 +458,9 @@ Under clause 5, the tenant shall ___ the apartment in good condition.
 
 בשורה 1 אני צריך להתקשר לרופא השיניים. אחרי need ה-to היא חלק מהפועל, כי ״need to the dentist״ נשבר. לכן הפועל בא כמו שהוא: call.
 
-בשורה 2 היא מחויבת לשפר את הספרדית שלה. הצירוף be committed to הוא ביטוי מהטבלה, ואפשר לשים אחריו דבר, כמו the project. לכן הפועל מקבל ing, וכותבים improving.
+בשורה 2 היא מחויבת לשיפור הספרדית שלה. אחרי committed to אפשר לשים דבר, כמו the project, ולכן ה-to באה לפני דבר, והפועל מקבל ing. לכן כותבים improving.
 
-בשורה 3 הוא הסכים לפגוש אותנו בשדה התעופה. אחרי agree פועל בא כמו שהוא, גם כשאפשר לשים אחריו דבר, ולכן meet.
+בשורה 3 הוא הסכים לפגוש אותנו בשדה התעופה. אחרי agree אפשר לשים דבר, אבל כאן הפועל אומר מה הוא הסכים לעשות: לפגוש אותנו. לכן meet.
 
 בשורה 4 אני מצפה לראות אותך בשבוע הבא. אחרי look forward to פועל מקבל ing, ולכן seeing.
 
@@ -429,8 +483,8 @@ In addition to ___ the kids to school, she runs her own business.
 
 **תשובה נכונה - א׳**
 
-- **א׳.** נכון. היא מסיעה את הילדים בנוסף לעסק שלה, והצירוף in addition to הוא ביטוי מהטבלה שאפשר לשים אחריו דבר, כמו her job. לכן הפועל מקבל ing, וכותבים driving.
-- **ב׳.** בעברית ״בנוסף להסיע״ נשמע טבעי, אבל ה-to כאן היא מילת יחס, ולכן הפועל לא יכול לבוא אחריה כמו שהוא.
+- **א׳.** נכון. היא מסיעה את הילדים לבית הספר, ובנוסף מנהלת עסק משלה. אחרי in addition to אפשר לשים דבר, כמו her job, ולכן ה-to באה לפני דבר, והפועל מקבל ing. לכן כותבים driving.
+- **ב׳.** בעברית ה-״ל-״ נשמעת כאן כמו ב״להסיע״, אבל ב-in addition to ה-to באה לפני דבר, כמו her job. לכן הפועל לא יכול לבוא אחריה כמו שהוא.
 - **ג׳.** המילה to כבר כתובה במשפט, ולא כותבים אותה פעמיים.
 
 העיקרון: כשאחרי in addition to בא פועל, הוא מקבל ing.
@@ -443,17 +497,17 @@ In addition to ___ the kids to school, she runs her own business.
 
 איזה משפט כתוב נכון?
 
-- א׳. The tenant has the obligation to paying the rent monthly.
+- א׳. The tenant has an obligation to paying the rent monthly.
 - ב׳. The tenant is committed to pay the rent monthly.
-- ג׳. The tenant has the obligation to pay the rent monthly.
+- ג׳. The tenant has an obligation to pay the rent monthly.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - ג׳**
 
-- **א׳.** אחרי obligation הפועל בא כמו שהוא, בדיוק כמו אחרי right, ולכן לא כותבים כאן paying.
-- **ב׳.** אחרי committed to אפשר לשים דבר, כמו the payment, ולכן הפועל צריך לקבל ing. לכן כותבים paying, ולא pay.
+- **א׳.** אחרי obligation אפשר לשים דבר, אבל כאן הפועל אומר מה השוכר חייב לעשות, ולכן הוא בא כמו שהוא. כותבים pay, ולא paying.
+- **ב׳.** committed to נשמע כמו obligation, אבל הוא לא אחת המילים של הסכמה, זכות וחובה. אפשר לכתוב committed to the payment, ולכן ה-to באה לפני דבר, והפועל מקבל ing. לכן כותבים paying, ולא pay.
 - **ג׳.** נכון. על השוכר מוטלת חובה לשלם את דמי השכירות, ואחרי obligation הפועל בא כמו שהוא: pay.
 
 העיקרון:
@@ -480,7 +534,7 @@ When it comes to ___ contracts, she is very careful.
 
 **תשובה נכונה - ג׳**
 
-- **א׳.** אפשר לכתוב כאן when it comes to contracts, ולכן ה-to מצביעה על דבר, והפועל לא יכול לבוא כמו שהוא.
+- **א׳.** אפשר לכתוב כאן when it comes to contracts, ולכן ה-to באה לפני דבר, והפועל לא יכול לבוא כמו שהוא.
 - **ב׳.** המילה to כבר כתובה במשפט, ולא כותבים אותה פעמיים.
 - **ג׳.** נכון. כשמדובר בניסוח חוזים היא זהירה מאוד, ואחרי when it comes to הפועל מקבל ing, וכותבים drafting.
 
@@ -492,10 +546,10 @@ When it comes to ___ contracts, she is very careful.
 
 נסה להסביר במשפט אחד איך יודעים אם אחרי to בא ing, ותן שתי דוגמאות.
 
-- ל-to יש שני דפוסים, והמילה שלפניה קובעת איזה. ה-״ל-״ העברית לא מבדילה ביניהם.
-- כשה-to היא חלק מהפועל (שם הפועל), הפועל בא כמו שהוא: want to see. כך גם אחרי agree, right ו-obligation.
-- כשה-to היא מילת יחס, אחריה בא דבר, ופועל במקום הזה מקבל ing, למשל look forward to seeing.
-- לא בטוח? שים the meeting במקום הפועל. נשבר: הפועל כמו שהוא. תקין: ing.
+- יש שני סוגים של to, וה-״ל-״ העברית לא מבדילה ביניהם.
+- כשה-to היא חלק מהפועל (שם הפועל), הפועל בא כמו שהוא: want to see.
+- כשה-to באה לפני דבר (מילת יחס), פועל במקום הזה מקבל ing, כמו look forward to seeing.
+- לא בטוח? שים במקום הפועל דבר שמתאים למשמעות. אם המשפט לא תקין, הפועל בא כמו שהוא. אם הוא תקין, ing, חוץ משני מקרים: אחרי agree, right, obligation ו-be entitled to, וכשה-to פירושה ״כדי״ (I'm writing to inform you). שם הפועל בא כמו שהוא.
 
 ## שיעור 6 - ״פעם״ או ״רגיל ל-״: used to, be used to ו-get used to
 
