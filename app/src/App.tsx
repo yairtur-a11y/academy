@@ -526,6 +526,10 @@ function Syllabus() {
                 const step = active ? p.active!.step : 0
                 return (
                   <li key={id} className={`lesson-row${done ? ' done' : ''}${active ? ' active' : ''}`}>
+                    {/* the lesson's number, outside the card to its right, done or not (the circle only marks done) */}
+                    <span className="row-num" aria-hidden="true">
+                      {l.number}
+                    </span>
                     <button
                       className="status"
                       role="checkbox"
@@ -536,11 +540,7 @@ function Syllabus() {
                       <span aria-hidden="true">{done ? '✓' : ''}</span>
                     </button>
                     <a href={href(`lesson/${id}/${step}`)} className="row-link">
-                      {/* the lesson's number stays beside its name, done or not (the circle only marks done) */}
-                      <span className="row-title">
-                        <span className="row-num">{l.number}</span>
-                        {l.title}
-                      </span>
+                      <span className="row-title">{l.title}</span>
                       <span className="meta row-meta">
                         <span>כ-{l.minutes} דק׳</span>
                         {l.mode === 'check' && <span>מבדק</span>}
