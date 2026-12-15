@@ -23,7 +23,10 @@
   --title: var(--font); /* one font everywhere: titles follow the font chosen in the settings */
   --base: 18px;
   --measure: 36rem;
-  --font: -apple-system, BlinkMacSystemFont, 'SF Hebrew', 'Segoe UI', 'Arial Hebrew', Arial, sans-serif;
+  --font: 'Rubik', -apple-system, BlinkMacSystemFont, 'SF Hebrew', 'Segoe UI', 'Arial Hebrew', Arial, sans-serif;
+  /* practice tables: text and the outline of the cells you type in */
+  --table-ink: #1d3447;
+  --field-line: #8ea7bb;
   color-scheme: light;
 }
 
@@ -35,6 +38,8 @@
     --surface-2: #222c38;
     --ink: #e5ebf1;
     --ink-2: #9dabb8;
+    --table-ink: var(--ink);
+    --field-line: #6f879b;
     --line: #2b3745;
     --accent: #8fb3d4;
     --accent-ink: #0d1824;
@@ -58,6 +63,8 @@
   --surface-2: #222c38;
   --ink: #e5ebf1;
   --ink-2: #9dabb8;
+  --table-ink: var(--ink);
+  --field-line: #6f879b;
   --line: #2b3745;
   --accent: #8fb3d4;
   --accent-ink: #0d1824;
@@ -80,10 +87,12 @@ html[data-size='0'] { --base: 16px; }
 html[data-size='1'] { --base: 18px; }
 html[data-size='2'] { --base: 21px; }
 html[data-size='3'] { --base: 24px; }
+html[data-font='system'] { --font: -apple-system, BlinkMacSystemFont, 'SF Hebrew', 'Segoe UI', 'Arial Hebrew', Arial, sans-serif; }
 html[data-font='heebo'] { --font: 'Heebo', -apple-system, 'Segoe UI', Arial, sans-serif; }
 html[data-font='frank'] { --font: 'Frank Ruhl Libre', 'Times New Roman', serif; }
 html[data-spacing='relaxed'] body { line-height: 1.95; }
 html[data-spacing='relaxed'] .prose p { margin-block-end: 1.15em; }
+.font-rubik .font-sample { font-family: 'Rubik', sans-serif; }
 .font-heebo .font-sample { font-family: 'Heebo', sans-serif; }
 .font-frank .font-sample { font-family: 'Frank Ruhl Libre', serif; }
 .font-system .font-sample { font-family: -apple-system, BlinkMacSystemFont, 'SF Hebrew', 'Segoe UI', Arial, sans-serif; }
@@ -127,9 +136,7 @@ button, input, textarea { font: inherit; color: inherit; }
   position: sticky; inset-block-start: 0; z-index: 5;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding: calc(8px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: var(--bg); /* solid: a backdrop blur puts the bar on its own layer, and its text can render soft */
 }
 .syllabus .topbar { margin-inline: -16px; }
 .topbar h1, .top-title { margin: 0; font-size: 1rem; font-weight: 600; }
@@ -225,8 +232,7 @@ h2 { font-size: 1.2rem; line-height: 1.4; }
 .lesson-top { justify-content: space-between; }
 .stepper {
   position: sticky; inset-block-start: calc(60px + env(safe-area-inset-top)); z-index: 4;
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  background: var(--bg);
   border-block-end: 1px solid var(--line);
   overflow-x: auto; scrollbar-width: none;
 }
@@ -370,8 +376,7 @@ td.num { font-variant-numeric: tabular-nums; }
   position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 6;
   display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
   padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: var(--bg);
   border-block-start: 1px solid var(--line);
 }
 .step-nav .btn { flex: 1; max-inline-size: calc(var(--measure) / 2); }
@@ -1108,3 +1113,23 @@ h2 { font-weight: 700; }
   font-size: 1em; line-height: inherit; margin-block: 4px;
 }
 .tool-explain .option-why { margin-block: 4px 16px; }
+
+/* Typography (15.12.2026): Rubik everywhere, text 400, light stress 500, titles and labels 600-700.
+   800 is not loaded, so nothing asks for it (a missing weight is drawn as a smeared fake bold). */
+body { font-weight: 400; font-synthesis-weight: none; }
+.score-num, .box-n, .tt-cell { font-weight: 700; }
+
+/* Practice tables: the same size as the text around them, a darker ink, and cells to type in that read
+   clearly as fields. */
+.tt-wrap table, .truth-table, .truth-table thead th { font-size: 1rem; }
+.fill-table td, .fill-table th, .truth-table td.tt-given { color: var(--table-ink); font-weight: 500; }
+.fill-table thead th { color: var(--table-ink); font-weight: 600; }
+.fill-cell { border: 1.5px solid var(--field-line); color: var(--table-ink); }
+.fill-cell:focus { border-color: var(--accent); }
+.cell-choice { border: 1.5px solid var(--field-line); font-size: 1rem; color: var(--table-ink); font-weight: 500; }
+.choice-text { color: var(--table-ink); font-weight: 500; }
+/* On a screen with one device pixel per CSS pixel the browser rounds 1.5px down to 1px, which loses the
+   stronger outline; there the cells get 2px. Sharper screens (iPhone, Retina) draw 1.5px as it is. */
+@media (max-resolution: 1.49dppx) {
+  .fill-cell, .cell-choice { border-width: 2px; }
+}

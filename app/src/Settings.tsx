@@ -65,7 +65,8 @@ export function SettingsPage() {
           <div className="font-options" role="radiogroup" aria-label="גופן">
             {(
               [
-                ['system', 'גופן המכשיר', 'ברירת המחדל של האייפון'],
+                ['rubik', 'Rubik', 'ברירת המחדל, ברור ונעים לקריאה'],
+                ['system', 'גופן המכשיר', 'הגופן של האייפון או של המחשב'],
                 ['heebo', 'Heebo', 'עגול ומודרני'],
                 ['frank', 'Frank Ruhl Libre', 'עם תגים, נוח לקריאה ארוכה'],
               ] as const

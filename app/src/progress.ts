@@ -45,7 +45,7 @@ export type CourseProgress = {
 
 export type Settings = {
   textSize: 0 | 1 | 2 | 3
-  font: 'system' | 'heebo' | 'frank'
+  font: 'rubik' | 'system' | 'heebo' | 'frank'
   spacing: 'normal' | 'relaxed'
   theme: 'system' | 'light' | 'dark'
   /** Questions per spaced-review session. */
@@ -67,7 +67,7 @@ type Stored = {
 
 export const DEFAULT_SETTINGS: Settings = {
   textSize: 1,
-  font: 'system',
+  font: 'rubik',
   spacing: 'normal',
   theme: 'system',
   reviewSize: 10,
@@ -125,13 +125,25 @@ const normalize = (data: Stored): Stored => ({
 
 let storageProblem: string | null = null
 
+/** Rubik became the default font on 15.12.2026. A save from before then that still has the old default,
+ *  the device font, moves to Rubik once; a font chosen later in the settings is kept. */
+const RUBIK_KEY = 'academy:font-rubik'
+function withRubik(s: Stored): Stored {
+  if (localStorage.getItem(RUBIK_KEY)) return s
+  localStorage.setItem(RUBIK_KEY, '1')
+  if (s.settings.font !== 'system') return s
+  const moved = { ...s, settings: { ...s.settings, font: 'rubik' as const } }
+  localStorage.setItem(KEY, JSON.stringify(moved))
+  return moved
+}
+
 function load(): Stored {
   try {
     const raw = localStorage.getItem(KEY)
     if (raw) {
       const data = JSON.parse(raw)
       if (!isStored(data)) throw new Error('unknown schema')
-      return normalize(data)
+      return withRubik(normalize(data))
     }
     const legacy = localStorage.getItem(LEGACY_KEY)
     if (!legacy) return emptyStored()
