@@ -175,7 +175,15 @@ function checkMarks(text: string, key: string): ReactNode[] {
  * ==word== is highlighted: the word that changes between two forms, like Are → was.
  * In a wrong example (its text has ✗) the highlight is red instead of yellow.
  */
+/** A blank to fill in is written "___" in the content; it shows as one continuous line, not three dashes. */
 function withMarks(text: string, key: string, bad = false): ReactNode[] {
+  const segs = text.split(/(_{3,})/)
+  if (segs.length === 1) return marks(text, key, bad)
+  return segs.flatMap((s, i): ReactNode[] =>
+    i % 2 === 1 ? [<span key={`${key}-u${i}`} className="blank" role="img" aria-label="מקום ריק" />] : marks(s, `${key}-u${i}`, bad),
+  )
+}
+function marks(text: string, key: string, bad: boolean): ReactNode[] {
   const parts = text.split(/==([^=]+)==/)
   if (parts.length === 1) return withTerms(text, key)
   return parts.flatMap((part, i): ReactNode[] =>

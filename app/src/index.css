@@ -1464,3 +1464,6 @@ html[data-reading='book'] .book-shell .page.lesson { padding-block-end: calc(110
 /* cards in the regular look: no step buttons beside the tabs, so the tabs take the whole row, centred */
 .cards-shell .stepper { grid-template-columns: minmax(0, 1fr); }
 .cards-shell .stepper ol { justify-content: center; justify-self: stretch; inline-size: auto; max-inline-size: none; }
+
+/* a blank to fill in ("___" in the content): one continuous line on the baseline */
+.blank { display: inline-block; inline-size: 3.2em; block-size: 1em; border-block-end: 2px solid currentColor; vertical-align: -0.12em; margin-inline: 0.2em; }
