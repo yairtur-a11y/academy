@@ -1474,11 +1474,11 @@ html[data-reading='book'] .book-shell .page.lesson { padding-block-end: calc(110
 /* the lesson number, outside the card to its right (the card no longer clips, so its corners are on the rows) */
 .lesson-list { overflow: visible; }
 /* a phone has no margin beside the card, so the card makes room for the numbers */
-@media (max-width: 899px) { .lesson-list { margin-inline-start: 28px; } }
+@media (max-width: 899px) { .lesson-list { margin-inline-start: 38px; } }
 .lesson-list > li { position: relative; }
 .lesson-list > li:first-child { border-start-start-radius: var(--radius); border-start-end-radius: var(--radius); }
 .lesson-list > li:last-child { border-end-start-radius: var(--radius); border-end-end-radius: var(--radius); }
 .row-num {
-  position: absolute; inset-inline-end: calc(100% + 8px); inset-block: 0; inline-size: 24px;
+  position: absolute; inset-inline-end: calc(100% + 16px); inset-block: 0; inline-size: 24px;
   display: grid; place-items: center end; color: var(--ink-2); font-weight: 600; font-size: 0.95rem; font-variant-numeric: tabular-nums;
 }
