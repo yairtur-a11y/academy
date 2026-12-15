@@ -937,6 +937,39 @@ function buildCourse(dir) {
   }
   for (const u of units) if (!u.lessonIds.length) fail(u.id, 'unit has no lessons')
 
+  // Book mode: optional hand-made split of an explanation into cards (courses/<id>/book-cards.md), one line per lesson:
+  //   - u05-l20: 1+2 | 3 | 4 | 5 — why
+  // Numbers are the lesson's "###" sections in order, "|" starts a new card, "+" keeps sections on one card.
+  // A section can be cut at one of its "####" headings: "1 | 1@3. כשמשהו" (the second card starts at the
+  // heading that begins with that text). A lesson without a line gets the automatic split (app/src/Book.tsx).
+  const cardsFile = join(dir, 'book-cards.md')
+  if (existsSync(cardsFile)) {
+    for (const line of readFileSync(cardsFile, 'utf8').split(/\r?\n/)) {
+      const m = line.match(/^-\s*`?([\w-]+)`?:\s*(.+?)\s*(?:\s—\s.*)?$/)
+      if (!m) continue
+      const l = lessons.find((x) => x.id === m[1])
+      if (!l) fail('book-cards.md', `no lesson ${m[1]}`)
+      const cards = m[2].split('|').map((c) =>
+        c.split('+').map((item) => {
+          const [n, at] = item.trim().split('@')
+          const s = Number(n) - 1
+          const blocks = l.explain[s]?.blocks ?? []
+          const from = at ? blocks.findIndex((b) => b.t === 'h' && b.text.trim().startsWith(at.trim())) : 0
+          if (from < 0) fail('book-cards.md', `${m[1]}: no heading "${at}" in section ${n}`)
+          return { s, from, to: blocks.length }
+        }),
+      )
+      const flat = cards.flat()
+      flat.forEach((x, i) => {
+        if (flat[i + 1]?.s === x.s) x.to = flat[i + 1].from
+      })
+      const order = [...new Set(flat.map((x) => x.s))]
+      if (order.length !== l.explain.length || order.some((n, i) => n !== i) || flat.some((x) => x.from >= x.to))
+        fail('book-cards.md', `${m[1]}: every section 1-${l.explain.length} in order, each piece non-empty`)
+      l.bookCards = cards
+    }
+  }
+
   // The glossary is optional: a new course can start without one.
   const glossaryFile = join(dir, 'glossary.md')
   const glossary = existsSync(glossaryFile) ? readGlossary(readFileSync(glossaryFile, 'utf8')) : []

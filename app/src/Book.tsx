@@ -1,81 +1,62 @@
 // "מצב ספר": the lesson read as pages, one topic per page, turned with buttons, arrow keys or a swipe.
 // A page is a unit of meaning, not a screenful: a long page scrolls. The split follows the lesson's own
 // structure (see explainParts), so an example stays with its explanation and a question with its feedback.
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { lessonScreens, type Block, type Lesson } from './content'
+import { art } from './Owl'
+import { Blocks, Inline } from './Text'
 import { setSetting, useProgress, type Settings } from './progress'
 
 // ---------- the pages ----------
 
-/** One page of the explanation: a stretch of one section (its heading shows on the first stretch), or the enrichment cards. */
-export type ExplainPart = { section: number; from: number; to: number; first: boolean } | { enrich: true }
-type Range = { from: number; to: number }
+/** One page of the explanation: one section, or several neighbouring sections read as one topic.
+ *  The enrichment cards ride on the last page, where the scrolling lesson shows them too. */
+export type ExplainPart = { pieces: { s: number; from: number; to: number }[]; enrich: boolean }
 
 /** Words in some blocks, counting the text inside tables, lists, quotes and cards too. */
-function words(x: unknown): number {
+export function words(x: unknown): number {
   if (typeof x === 'string') return x.split(/\s+/).filter(Boolean).length
   if (Array.isArray(x)) return x.reduce((n: number, y) => n + words(y), 0)
   if (x && typeof x === 'object') return Object.entries(x).reduce((n, [k, v]) => n + (k === 't' ? 0 : words(v)), 0)
   return 0
 }
 
-// The split rule, from the learning-designer review (15.12.2026):
-// - A section splits only when it is longer than SPLIT_WORDS, and only at its #### sub-headings.
-// - Numbered sub-headings ("#### 1.", "#### 2.") are cards that are read side by side, so they stay with
-//   what comes before them; a "#### נסה…" heading is a try-it step that belongs to its explanation.
-// - A stretch shorter than MIN_WORDS joins the next one (the last joins the one before it).
-// - The worked example splits before its "נסה בעצמך" part, when it is longer than EXAMPLE_WORDS:
-//   first the solved example, then the learner's own try.
-const SPLIT_WORDS = 450
-const MIN_WORDS = 150
-const EXAMPLE_WORDS = 300
-
-const opensStretch = (b: Block) => b.t === 'h' && b.depth >= 4 && !/^\d+\./.test(b.text.trim()) && !b.text.trim().startsWith('נסה')
-
-function stretches(blocks: Block[]): Range[] {
-  if (words(blocks) <= SPLIT_WORDS) return [{ from: 0, to: blocks.length }]
-  const cuts = [0, ...blocks.map((b, i) => (i > 0 && opensStretch(b) ? i : -1)).filter((i) => i > 0), blocks.length]
-  let parts: Range[] = cuts.slice(0, -1).map((from, k) => ({ from, to: cuts[k + 1] }))
-  const short = (r: Range) => words(blocks.slice(r.from, r.to)) < MIN_WORDS
-  for (let k = 0; k < parts.length - 1; ) {
-    if (short(parts[k])) parts = [...parts.slice(0, k), { from: parts[k].from, to: parts[k + 1].to }, ...parts.slice(k + 2)]
-    else k++
-  }
-  if (parts.length > 1 && short(parts[parts.length - 1])) {
-    const a = parts[parts.length - 2]
-    parts = [...parts.slice(0, -2), { from: a.from, to: blocks.length }]
-  }
-  return parts
-}
+// The split (Yair, 15.12.2026): pages follow the topics, and scrolling inside a page is fine.
+// The learning part of a lesson (opening, explanation, worked example) aims at 3-6 pages, so the
+// explanation gets at most MAX_LEARNING minus the opening and the example. Each "###" section is a
+// topic; when there are too many, the two neighbouring sections that are shortest together are read
+// as one page, again and again (a short step such as "get used to" joins the step beside it).
+// A section is never cut, and examples, "נסה עכשיו", answers and "להעמקה" stay inside it.
+const MAX_LEARNING = 6
 
 export function explainParts(lesson: Lesson): ExplainPart[] {
-  const parts: ExplainPart[] = lesson.explain.flatMap((s, section) =>
-    stretches(s.blocks).map((r, k) => ({ section, ...r, first: k === 0 })),
-  )
-  if (lesson.enrichments.length) parts.push({ enrich: true })
+  const around = (lesson.opening.length || lesson.recall ? 1 : 0) + (lesson.example ? 1 : 0)
+  const max = Math.max(1, MAX_LEARNING - around)
+  let groups = lesson.explain.map((s, i) => ({ sections: [i], size: words(s.blocks) }))
+  while (groups.length > max) {
+    let best = 0
+    for (let k = 1; k < groups.length - 1; k++)
+      if (groups[k].size + groups[k + 1].size < groups[best].size + groups[best + 1].size) best = k
+    const a = groups[best]
+    const b = groups[best + 1]
+    groups = [...groups.slice(0, best), { sections: [...a.sections, ...b.sections], size: a.size + b.size }, ...groups.slice(best + 2)]
+  }
+  // A split set by hand for this lesson (courses/<id>/book-cards.md) wins over the automatic one.
+  const parts: ExplainPart[] = lesson.bookCards
+    ? lesson.bookCards.map((pieces) => ({ pieces, enrich: false }))
+    : groups.map((g) => ({ pieces: g.sections.map((s) => ({ s, from: 0, to: lesson.explain[s].blocks.length })), enrich: false }))
+  if (lesson.enrichments.length) {
+    if (parts.length) parts[parts.length - 1].enrich = true
+    else parts.push({ pieces: [], enrich: true })
+  }
   return parts
-}
-
-/** The worked example: one page, or the solved example and then "נסה בעצמך". */
-export function exampleParts(lesson: Lesson): Range[] {
-  const b = lesson.example?.blocks ?? []
-  const at = b.findIndex((x, i) => i > 0 && x.t === 'h' && x.text.trim().startsWith('נסה'))
-  if (at < 0 || words(b) <= EXAMPLE_WORDS) return [{ from: 0, to: b.length }]
-  return [
-    { from: 0, to: at },
-    { from: at, to: b.length },
-  ]
 }
 
 /** Every page of a lesson in book mode, in order: which screen, and which part of it. */
 export type BookPage = { step: number; part: number }
 export function bookPages(lesson: Lesson): BookPage[] {
   return lessonScreens(lesson).flatMap((s, step) =>
-    s.kind === 'explain'
-      ? explainParts(lesson).map((_, part) => ({ step, part }))
-      : s.kind === 'example'
-        ? exampleParts(lesson).map((_, part) => ({ step, part }))
-        : [{ step, part: 0 }],
+    s.kind === 'explain' ? explainParts(lesson).map((_, part) => ({ step, part })) : [{ step, part: 0 }],
   )
 }
 
@@ -281,4 +262,152 @@ export function BookToggle({ compact = false }: { compact?: boolean }) {
       {!compact && <span className="icon-text">{p.book ? 'גלילה' : 'מצב ספר'}</span>}
     </button>
   )
+}
+
+// ---------- the kinds of content, marked on the page (approved design: docs/design/academy-owl/book-sections) ----------
+// Explanation stays plain on the paper. An example, a "try it" step and a "להעמקה" card each open with an owl
+// and a speech-bubble label, on a soft tint with a thin line at the start of the line. One label per unit, however
+// many sentences it holds; nothing is boxed twice; when a stretch is not clearly one of the three, it stays plain.
+
+type Unit =
+  | { k: 'plain'; b: Block }
+  | { k: 'example'; blocks: Block[]; label?: string }
+  | { k: 'try'; label: string; lead: Block[]; body: Block[]; answer: Block | null }
+  | { k: 'extra'; title: string; blocks: Block[] }
+
+const TRY_P = /^\*\*(נסה (?:עכשיו|בעצמך))[.:]?\*\*\s*/
+const isAnswer = (b: Block) => b.t === 'details' && b.summary.trim().startsWith('הצג')
+const isExtra = (b: Block) => b.t === 'details' && b.summary.trim().startsWith('להעמקה')
+const isTryHead = (b: Block) => b.t === 'h' && /^נסה (עכשיו|בעצמך)/.test(b.text.trim())
+
+function units(blocks: Block[], worked: string | null): Unit[] {
+  const out: Unit[] = []
+  let i = 0
+  // The worked example: everything before its "נסה בעצמך" is one example unit.
+  if (worked !== null) {
+    const at = blocks.findIndex(isTryHead)
+    const end = at < 0 ? blocks.length : at
+    if (end > 0) out.push({ k: 'example', blocks: blocks.slice(0, end), label: worked })
+    i = end
+  }
+  while (i < blocks.length) {
+    const b = blocks[i]
+    // "**נסה עכשיו.** ..." then its sentences, up to and including "הצג תשובה" (no answer found: stays plain)
+    if (b.t === 'p' && TRY_P.test(b.text)) {
+      let j = i + 1
+      while (j < blocks.length && !isAnswer(blocks[j]) && blocks[j].t !== 'h' && !(blocks[j].t === 'p' && TRY_P.test((blocks[j] as { text: string }).text))) j++
+      if (j < blocks.length && isAnswer(blocks[j])) {
+        const label = b.text.match(TRY_P)![1]
+        const rest = b.text.replace(TRY_P, '')
+        out.push({ k: 'try', label, lead: rest ? [{ t: 'p', text: rest }] : [], body: blocks.slice(i + 1, j), answer: blocks[j] })
+        i = j + 1
+        continue
+      }
+    }
+    // "#### נסה בעצמך - איזו שורה שגויה?" and what follows it, up to the next heading
+    if (isTryHead(b) && b.t === 'h') {
+      let j = i + 1
+      while (j < blocks.length && blocks[j].t !== 'h') j++
+      const [label, ...rest] = b.text.split(/\s+-\s+/)
+      const ans = j - 1 > i && isAnswer(blocks[j - 1]) ? blocks[j - 1] : null
+      out.push({
+        k: 'try',
+        label: label.trim(),
+        lead: rest.length ? [{ t: 'p', text: `**${rest.join(' - ')}**` }] : [],
+        body: blocks.slice(i + 1, ans ? j - 1 : j),
+        answer: ans,
+      })
+      i = j
+      continue
+    }
+    if (isExtra(b) && b.t === 'details') {
+      out.push({ k: 'extra', title: b.summary.replace(/^להעמקה\s*[:：]?\s*/, ''), blocks: b.blocks })
+      i++
+      continue
+    }
+    // Example sentences: a run of quoted sentences, under one label
+    if (b.t === 'quote') {
+      let j = i
+      while (j < blocks.length && blocks[j].t === 'quote') j++
+      out.push({ k: 'example', blocks: blocks.slice(i, j) })
+      i = j
+      continue
+    }
+    out.push({ k: 'plain', b })
+    i++
+  }
+  return out
+}
+
+const LOOK = {
+  example: { mood: 'reading', label: 'דוגמה' },
+  try: { mood: 'thinking', label: 'נסה בעצמך' },
+  extra: { mood: 'hint', label: 'להעמקה' },
+} as const
+
+function Label({ kind, text, children }: { kind: keyof typeof LOOK; text?: string; children?: ReactNode }) {
+  return (
+    <span className="bu-label">
+      <img src={art[LOOK[kind].mood]} alt="" width={54} height={54} />
+      <span className="bu-bubble">{text ?? LOOK[kind].label}</span>
+      {children}
+    </span>
+  )
+}
+
+/** Book mode's reading of some blocks: plain text on the paper, with examples, try-it steps and deepening cards marked. */
+export function BookBlocks({ blocks, worked = null }: { blocks: Block[]; worked?: string | null }) {
+  const list = units(blocks, worked)
+  const plain: Block[] = []
+  const nodes: ReactNode[] = []
+  const flush = () => {
+    if (plain.length) nodes.push(<Blocks key={`p${nodes.length}`} blocks={plain.splice(0)} />)
+  }
+  list.forEach((u, n) => {
+    if (u.k === 'plain') return plain.push(u.b)
+    flush()
+    if (u.k === 'example')
+      nodes.push(
+        <div key={n} className="bu bu-example">
+          <Label kind="example" text={u.label} />
+          <Blocks blocks={u.blocks} />
+        </div>,
+      )
+    else if (u.k === 'try')
+      nodes.push(
+        <div key={n} className="bu bu-try">
+          <Label kind="try" text={u.label} />
+          <Blocks blocks={[...u.lead, ...u.body]} />
+          {u.answer && u.answer.t === 'details' && (
+            <details className="bu-answer">
+              <summary>
+                <span className="when-closed">הצג תשובה והסבר ＋</span>
+                <span className="when-open">הסתר תשובה −</span>
+              </summary>
+              <div className="bu-answer-body">
+                <Blocks blocks={u.answer.blocks} />
+              </div>
+            </details>
+          )}
+        </div>,
+      )
+    else
+      nodes.push(
+        <details key={n} className="bu bu-extra">
+          <summary>
+            <Label kind="extra">
+              <span className="bu-topic">
+                <Inline text={u.title} />
+              </span>
+              <span className="bu-arrow" aria-hidden="true">
+                ⌄
+              </span>
+            </Label>
+          </summary>
+          <Blocks blocks={u.blocks} />
+        </details>,
+      )
+  })
+  flush()
+  return <>{nodes}</>
 }

@@ -86,6 +86,8 @@ export type Lesson = {
   transfer?: { prompt: Block[]; solution: Block[]; criteria: string[] } | null
   summary: string[]
   enrichments: { title: string; blocks: Block[] }[]
+  /** Book mode: the explanation's "###" sections grouped into cards, when the course sets it by hand (book-cards.md). */
+  bookCards?: { s: number; from: number; to: number }[][]
   /** Prompt for the summary written from memory; empty means the default prompt. */
   summaryPrompt: string
   /** Parallel questions used only in spaced review. */

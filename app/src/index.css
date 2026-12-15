@@ -1343,3 +1343,66 @@ html .book-top .icon-btn svg { inline-size: 20px; block-size: 20px; }
 .stepper .book-li { margin-inline-start: auto; }
 .stepper .book-li .book-toggle { min-block-size: 36px; min-inline-size: 40px; border-radius: 99px; color: var(--ink-2); }
 @media (min-width: 900px) and (hover: hover) { .stepper .book-li { display: none; } }
+
+/* ---------- book mode: the kinds of content (design approved 15.12.2026, docs/design/academy-owl/book-sections) ----------
+   Each kind has a title colour and a tint; they are mixed with the chosen paper: the background takes 54% of
+   the tint, the label bubble 13% of the title colour, the line at the start of the line 52% of it. */
+.bu { --k-ink: #38566d; --k-tint: #e0e9ec; }
+.bu-try { --k-ink: #805122; --k-tint: #f5e5c9; }
+.bu-extra { --k-ink: #5e496e; --k-tint: #e8dfef; }
+html[data-paper='night'] .bu { --k-ink: #9fbdd3; --k-tint: #2c3a44; }
+html[data-paper='night'] .bu-try { --k-ink: #e0b07c; --k-tint: #46371f; }
+html[data-paper='night'] .bu-extra { --k-ink: #c4ade0; --k-tint: #3b3146; }
+.bu {
+  margin-block: 14px; padding: 10px 19px 12px; border-radius: 14px;
+  background: color-mix(in srgb, var(--k-tint) 54%, var(--bg));
+  border-inline-start: 3px solid color-mix(in srgb, var(--k-ink) 52%, var(--bg));
+}
+.bu-label { display: flex; align-items: center; gap: 7px; margin-block-end: 4px; }
+.bu-label > img { inline-size: 54px; block-size: 54px; flex: none; }
+.bu-bubble {
+  position: relative; padding: 6px 15px; border-radius: 16px 16px 4px 16px;
+  background: color-mix(in srgb, var(--k-ink) 13%, var(--bg)); color: var(--k-ink);
+  font-family: var(--font-ui, 'Rubik', 'Segoe UI', Arial, sans-serif); font-weight: 600; font-size: 17px; line-height: 1.3;
+}
+/* the bubble's tail points at the owl */
+.bu-bubble::before {
+  content: ''; position: absolute; inset-inline-start: -7px; inset-block-end: 6px;
+  border: 5px solid transparent; border-inline-end: 7px solid color-mix(in srgb, var(--k-ink) 13%, var(--bg));
+}
+.bu strong { color: var(--k-ink); }
+/* sentences inside a unit sit on the tint itself: no second box */
+.bu blockquote { margin: 4px 0; padding: 0; border: 0; background: none; border-radius: 0; }
+.bu blockquote p { margin-block: 2px; }
+.bu .card, .bu .tool { box-shadow: none; }
+.bu-answer > summary {
+  list-style: none; cursor: pointer; color: var(--k-ink); min-block-size: 42px; padding: 10px 0;
+  font-family: var(--font-ui, 'Rubik', 'Segoe UI', Arial, sans-serif); font-weight: 600; font-size: 16px; line-height: 1.4;
+}
+.bu-answer > summary::-webkit-details-marker { display: none; }
+.bu-answer[open] .when-closed, .bu-answer:not([open]) .when-open { display: none; }
+.bu-answer-body { border-block-start: 1px solid var(--line); padding-block-start: 8px; }
+.bu-extra { padding-block: 6px; }
+.bu-extra[open] { padding-block-end: 15px; }
+.bu-extra > summary { list-style: none; cursor: pointer; }
+.bu-extra > summary::-webkit-details-marker { display: none; }
+.bu-extra > summary .bu-label { margin: 0; }
+.bu-topic { font-family: var(--font-ui, 'Rubik', 'Segoe UI', Arial, sans-serif); font-weight: 600; font-size: 16px; color: var(--k-ink); line-height: 1.35; }
+.bu-arrow { margin-inline-start: auto; font-size: 21px; color: var(--k-ink); transition: transform 0.15s; }
+.bu-extra[open] .bu-arrow { transform: rotate(180deg); }
+@media (max-width: 480px) {
+  .bu { padding: 8px 12px; }
+  .bu-label > img { inline-size: 46px; block-size: 46px; }
+}
+@media (prefers-reduced-motion: reduce) { .bu-arrow { transition: none; } }
+/* English sentences keep their own left edge; only Hebrew paragraphs are justified */
+html[data-reading='book'] .prose blockquote p, html[data-reading='book'] .prose p:dir(ltr) { text-align: start; }
+/* a tool inside a unit sits on the unit's tint, not in a second card */
+.bu .tool-card { background: none; border: 0; padding: 0; margin-block: 6px 0; }
+.book-kicker, .book-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 360px) { .book-top .icon-btn { min-inline-size: 34px; padding: 0 2px; } }
+@media (max-width: 360px) {
+  /* a narrow phone: the lesson name gets the room, on up to two lines */
+  .book-kicker { display: none; }
+  .book-name { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.25; }
+}

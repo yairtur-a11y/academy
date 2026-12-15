@@ -10,7 +10,7 @@ import review from './assets/owl/review.svg'
 import thinking from './assets/owl/thinking.svg'
 import welcome from './assets/owl/welcome.svg'
 
-const art = { welcome, curious, reading, thinking, hint, celebrate, graduate, correct, encourage, review }
+export const art = { welcome, curious, reading, thinking, hint, celebrate, graduate, correct, encourage, review }
 export type Mood = keyof typeof art
 
 /** The academy owl: decorative (empty alt), with an optional short line in a bubble.

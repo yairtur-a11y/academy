@@ -34,7 +34,7 @@ import { Blocks, Inline, OptionWhy, Principle, ltr, markTerms } from './Text'
 import { PracticeTable, QuizTable, logTableAnswer, tableCorrect } from './TruthTable'
 import { autoSendLog, logChoice } from './log'
 import { syncProgress } from './sync'
-import { BookControls, BookToggle, bookPages, bookPos, exampleParts, explainParts, saveBookPos, usePageTurn } from './Book'
+import { BookBlocks, BookControls, BookToggle, bookPages, bookPos, explainParts, saveBookPos, usePageTurn } from './Book'
 import { HomeButton, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go } from './ui'
 
 export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'done' }) {
@@ -353,21 +353,23 @@ function ScreenBody({
       )
     case 'example': {
       const ex = lesson.example!
-      const range = part === undefined ? { from: 0, to: ex.blocks.length } : exampleParts(lesson)[part]
-      const lastPart = range.to === ex.blocks.length
+      const title = `דוגמה מודרכת${ex.subtitle ? ` · ${ex.subtitle}` : ''}`
+      // Book mode in an English course: the worked example and its "נסה בעצמך" carry their own owl and label.
+      if (part !== undefined && marked())
+        return (
+          <section aria-label="דוגמה מודרכת" className="prose book-marked">
+            <BookBlocks blocks={ex.blocks} worked={title} />
+            {ex.enrichment && <BookBlocks blocks={[{ t: 'details', summary: `להעמקה: ${ex.enrichment.summary}`, blocks: ex.enrichment.blocks }]} />}
+          </section>
+        )
       return (
         <section aria-label="דוגמה מודרכת">
-          {range.from === 0 && (
-            <Owl mood="curious" size={80} start line={owlLine(courseMeta.id, "Let's see it in action.", 'נראה דוגמה.')} />
-          )}
-          <h2 className="step-title">
-            {range.from === 0 ? 'דוגמה מודרכת' : 'דוגמה מודרכת, המשך'}
-            {ex.subtitle ? ` · ${ex.subtitle}` : ''}
-          </h2>
+          <Owl mood="curious" size={80} start line={owlLine(courseMeta.id, "Let's see it in action.", 'נראה דוגמה.')} />
+          <h2 className="step-title">{title}</h2>
           <div className="prose example">
-            <Blocks blocks={ex.blocks.slice(range.from, range.to)} />
+            <Blocks blocks={ex.blocks} />
           </div>
-          {lastPart && ex.enrichment && (
+          {ex.enrichment && (
             <details className="disclosure enrichment">
               <summary>
                 <span className="tag">העשרה</span>
@@ -451,9 +453,21 @@ function Explain({ lesson, part }: { lesson: Lesson; part?: number }) {
   if (part !== undefined) {
     const x = explainParts(lesson)[part]
     if (!x) return null
-    if ('enrich' in x)
-      return (
-        <section className="prose reading" aria-label="העשרה">
+    const B = marked() ? BookBlocks : Blocks
+    return (
+      <section className={`prose reading${marked() ? ' book-marked' : ''}`} aria-label="הסבר">
+        {x.pieces.map(({ s, from, to }) => (
+          <section key={`${s}.${from}`}>
+            <div className="section-head">
+              <h2>
+                <Inline text={sections[s].heading} />
+                {from > 0 && <span className="cont"> (המשך)</span>}
+              </h2>
+            </div>
+            <B blocks={sections[s].blocks.slice(from, to)} />
+          </section>
+        ))}
+        {x.enrich && (
           <div className="enrichments">
             {lesson.enrichments.map((e, i) => (
               <details key={i} className="disclosure enrichment">
@@ -470,20 +484,7 @@ function Explain({ lesson, part }: { lesson: Lesson; part?: number }) {
             ))}
             <p className="meta">כרטיסי ההעשרה אינם חובה. אפשר לדלג עליהם ולהמשיך.</p>
           </div>
-        </section>
-      )
-    const s = sections[x.section]
-    return (
-      <section className="prose reading" aria-label="הסבר">
-        <section>
-          <div className="section-head">
-            <h2>
-              <Inline text={s.heading} />
-              {!x.first && <span className="cont"> (המשך)</span>}
-            </h2>
-          </div>
-          <Blocks blocks={s.blocks.slice(x.from, x.to)} />
-        </section>
+        )}
       </section>
     )
   }
@@ -1203,3 +1204,6 @@ export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: n
     </div>
   )
 }
+
+/** The kinds of content are marked in book mode in the English courses (the approved design was made for them). */
+const marked = () => courseMeta.id.startsWith('english')
