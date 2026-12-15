@@ -992,10 +992,11 @@ h2 { font-weight: 700; }
 .read-progress { position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 4px; background: var(--accent-soft); }
 .read-progress span { display: block; block-size: 100%; background: var(--accent); border-start-end-radius: 3px; border-end-end-radius: 3px; transition: inline-size 0.08s linear; }
 
-/* body text is justified (titles, buttons, tables and centred screens are not) */
+/* body text is aligned to the start of the line: right in Hebrew, left in English (15.12.2026: justified text
+   left uneven gaps between words, so it was dropped) */
 .prose p, .prose li, .verdict p, .verdict li, .principle, .objective p, .objective li,
 .lede, .summary li, .summary-list li, .tool-explain p, .g-entry dd p, .card > p {
-  text-align: justify;
+  text-align: start;
 }
 .done > p, .done > .lede, .empty p, .score p { text-align: center; }
 /* English sentences and question prompts keep normal alignment, so their words never spread apart */
@@ -1252,7 +1253,6 @@ html[data-reading='book'] body { padding-block-start: 0; line-height: var(--book
 html[data-reading='book'][data-spacing] body { line-height: var(--book-leading, 1.8); }
 html[data-reading='book'] h1 { font-size: 1.4rem; }
 html[data-reading='book'] h2, html[data-reading='book'] .reading h2 { font-size: 1.1rem; }
-html[data-reading='book'] .prose p { text-align: justify; }
 
 .book-shell { min-block-size: 100dvh; }
 /* The header: small, quiet, scrolls away with the page. */
@@ -1269,8 +1269,9 @@ html[data-reading='book'] .prose p { text-align: justify; }
 .book-title { margin: 0; text-align: center; overflow: hidden; }
 .book-kicker { display: block; font-size: 12px; letter-spacing: 0.02em; }
 .book-name { display: block; font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.book-aa { font-family: var(--book-family, serif); font-size: 20px; line-height: 1; }
-.book-aa .aa-small { font-size: 0.72em; margin-inline-end: 1px; }
+.view-glyph { font-family: 'Frank Ruhl Libre', 'Times New Roman', serif; font-size: 20px; line-height: 1; font-weight: 700; }
+.view-glyph .aa-small { font-size: 0.72em; margin-inline-end: 1px; }
+
 .book-page { padding-block: 8px calc(110px + env(safe-area-inset-bottom)); }
 .book-page .lesson-head { padding-block-start: 12px; }
 .book-page .lesson-head .lesson-sub { font-size: 0.8rem; }
@@ -1282,7 +1283,7 @@ html[data-reading='book'] .prose p { text-align: justify; }
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 12px;
   padding: 8px max(14px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
   background: var(--bg); border-block-start: 1px solid var(--line);
-  font-family: var(--book-family, serif); font-size: 17px; color: var(--ink);
+  font-family: var(--font); font-size: 17px; color: var(--ink);
 }
 .book-nav > * { max-inline-size: none; }
 .book-turn {
@@ -1293,8 +1294,8 @@ html[data-reading='book'] .prose p { text-align: justify; }
 .book-turn.next { justify-self: end; border-color: var(--ink-2); }
 .book-turn:disabled { opacity: 0.4; cursor: default; }
 .book-turn-spacer { justify-self: end; }
-.book-count { margin: 0; text-align: center; font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: 15px; line-height: 1.25; }
-.book-step { display: block; font-size: 12px; letter-spacing: 0.03em; }
+.book-count { margin: 0; text-align: center; font-variant-numeric: tabular-nums; color: var(--ink); font-size: 18px; font-weight: 600; line-height: 1.25; }
+.book-step { display: block; font-size: 14px; font-weight: 400; color: var(--ink-2); letter-spacing: 0.02em; }
 .book-hint { grid-column: 1 / -1; margin: 4px 0 0; text-align: center; font-size: 13px; color: var(--ink-2); }
 @media (min-width: 900px) {
   /* the strip spans the window (whole pixels, no transform); its buttons line up with the reading column */
@@ -1350,9 +1351,18 @@ html .book-top .icon-btn svg { inline-size: 20px; block-size: 20px; }
 .bu { --k-ink: #38566d; --k-tint: #e0e9ec; }
 .bu-try { --k-ink: #805122; --k-tint: #f5e5c9; }
 .bu-extra { --k-ink: #5e496e; --k-tint: #e8dfef; }
-html[data-paper='night'] .bu { --k-ink: #9fbdd3; --k-tint: #2c3a44; }
-html[data-paper='night'] .bu-try { --k-ink: #e0b07c; --k-tint: #46371f; }
-html[data-paper='night'] .bu-extra { --k-ink: #c4ade0; --k-tint: #3b3146; }
+/* night colours: the book look on night paper, or the regular look in the dark theme */
+html[data-reading='book'][data-paper='night'] .bu,
+:root[data-theme='dark']:not([data-reading='book']) .bu { --k-ink: #9fbdd3; --k-tint: #2c3a44; }
+html[data-reading='book'][data-paper='night'] .bu-try,
+:root[data-theme='dark']:not([data-reading='book']) .bu-try { --k-ink: #e0b07c; --k-tint: #46371f; }
+html[data-reading='book'][data-paper='night'] .bu-extra,
+:root[data-theme='dark']:not([data-reading='book']) .bu-extra { --k-ink: #c4ade0; --k-tint: #3b3146; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-reading='book']) .bu { --k-ink: #9fbdd3; --k-tint: #2c3a44; }
+  :root:not([data-theme='light']):not([data-reading='book']) .bu-try { --k-ink: #e0b07c; --k-tint: #46371f; }
+  :root:not([data-theme='light']):not([data-reading='book']) .bu-extra { --k-ink: #c4ade0; --k-tint: #3b3146; }
+}
 .bu {
   margin-block: 14px; padding: 10px 19px 12px; border-radius: 14px;
   background: color-mix(in srgb, var(--k-tint) 54%, var(--bg));
@@ -1430,3 +1440,20 @@ html[data-reading='book'] .book-stepper .step-chip {
 }
 html[data-reading='book'] .book-stepper .step-chip.current { background: var(--ink); color: var(--bg); }
 @media (max-width: 360px) { .book-exit { padding: 0 8px; font-size: 13px; } }
+
+/* ---------- the "תצוגה" menu (layout and look, 15.12.2026) ---------- */
+.view-btn.book-exit { display: inline-flex; align-items: center; gap: 6px; }
+.view-btn.book-exit .view-glyph { font-size: 16px; }
+.view-scrim { position: fixed; inset: 0; z-index: 29; }
+.view-pop.book-panel { position: fixed; inset-block-start: calc(env(safe-area-inset-top, 0px) + 58px); max-block-size: calc(100dvh - 140px); overflow-y: auto; }
+.view-sub { margin: 12px 0 6px; font-size: 13px; color: var(--ink-2); }
+.view-choices .bc-label { font-weight: 600; color: var(--ink); }
+.settings-h3 { font-size: 1rem; margin: 18px 0 4px; }
+.settings .view-choices { margin-block: 10px 4px; }
+/* the tabs bar in the book look: no step buttons beside the tabs (the bottom bar has them) */
+html[data-reading='book'] .book-stepper .step-side, html[data-reading='book'] .book-stepper .step-side-hint { display: none; }
+/* scrolling in the book look: the bottom bar is the book one, so the page keeps room for it */
+html[data-reading='book'] .book-shell .page.lesson { padding-block-end: calc(110px + env(safe-area-inset-bottom)); }
+/* cards in the regular look: the regular bars, and the page turner at the bottom on a computer too */
+.cards-shell .page.lesson { padding-block-end: calc(110px + env(safe-area-inset-bottom)); }
+.cards-shell .stepper .step-side, .cards-shell .stepper .step-side-hint { display: none; }

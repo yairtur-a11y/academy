@@ -8,7 +8,7 @@ import {
   type Settings,
 } from './progress'
 import { courseMeta } from './content'
-import { BookControls } from './Book'
+import { BookControls, ViewChoices } from './Book'
 import { exportLog, logCount, sendKey, sendLog, setSendKey } from './log'
 import { lastSync, syncProgress } from './sync'
 import { BackBar } from './ui'
@@ -128,17 +128,14 @@ export function SettingsPage() {
       </section>
 
       <section aria-labelledby="s-book">
-        <h2 id="s-book" className="settings-h">מצב ספר</h2>
-        <fieldset className="setting">
-          <legend>קריאה בעמודים</legend>
-          <label className="switch-row">
-            <input type="checkbox" role="switch" checked={p.book} onChange={(e) => setSetting('book', e.target.checked)} />
-            <span>
-              במקום גלילה ארוכה, השיעור מחולק לעמודים לפי נושאים, על רקע בגוון נייר. מדפדפים בכפתורים שבתחתית, בחצים במקלדת
-              או בהחלקה באייפון. אפשר לעבור בין המצבים גם מתוך השיעור.
-            </span>
-          </label>
-        </fieldset>
+        <h2 id="s-book" className="settings-h">תצוגת השיעור</h2>
+        <p className="meta">
+          שתי בחירות נפרדות. המבנה קובע אם השיעור נקרא בגלילה אחת רציפה, או בכרטיסיות לפי נושאים, שמדפדפים ביניהן בכפתורים,
+          בחצים במקלדת או בהחלקה באייפון. הסגנון קובע אם השיעור מוצג בעיצוב הרגיל, או בעיצוב ספר שקט על רקע בגוון נייר. אפשר
+          לשנות את שתיהן גם מתוך השיעור, בכפתור ״תצוגה״.
+        </p>
+        <ViewChoices />
+        <h3 className="settings-h3">הגדרות הקריאה בסגנון ספר</h3>
         <BookControls />
       </section>
 

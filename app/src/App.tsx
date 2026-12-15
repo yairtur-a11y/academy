@@ -27,7 +27,7 @@ import {
   useProgress,
 } from './progress'
 import { BookLessonView, LessonView } from './Lesson'
-import { BookToggle } from './Book'
+import { ViewMenu } from './Book'
 import { Owl, owlLine } from './Owl'
 import { SettingsPage } from './Settings'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
@@ -115,6 +115,14 @@ export default function App() {
     document.title = inCourse ? `${courseMeta.short} · ${APP_NAME}` : APP_NAME
   }, [inCourse, want])
 
+  // The book look (paper, quiet bars) covers the whole page while a lesson is open with it, in either layout.
+  const inLesson = inCourse && (routeCourse ? route[1] : route[0]) === 'lesson'
+  useEffect(() => {
+    const d = document.documentElement.dataset
+    if (inLesson && p.bookLook) d.reading = 'book'
+    else delete d.reading
+  }, [inLesson, p.bookLook])
+
   if (!isAcademy && (!want || loadedCourseId() !== want)) return null
   const rest = routeCourse ? route.slice(1) : route
 
@@ -124,10 +132,10 @@ export default function App() {
   else if (rest[0] === 'lesson' && rest[1] && getLesson(rest[1])) {
     const lesson = getLesson(rest[1])!
     const screens = lessonScreens(lesson)
-    // In book mode a screen can span several pages: /lesson/<id>/<step>.<page>
+    // In the cards layout a screen can span several cards: /lesson/<id>/<step>.<card>
     const [s, part] = (rest[2] ?? '').split('.')
     const step = s === 'done' ? 'done' : Math.min(Math.max(Number(s) || 0, 0), screens.length - 1)
-    view = p.book ? (
+    view = p.cards ? (
       <BookLessonView key={lesson.id} lesson={lesson} step={step} part={part === undefined ? undefined : Number(part) || 0} />
     ) : (
       <LessonView key={lesson.id} lesson={lesson} step={step} />
@@ -150,8 +158,8 @@ export default function App() {
           </button>
         </div>
       )}
-      {/* A lesson in book mode has its own quiet header instead of the bar. */}
-      {!(p.book && !isAcademy && !isSettings && rest[0] === 'lesson') && <DeskBar
+      {/* A lesson in the book look has its own quiet header instead of the bar. */}
+      {!(p.bookLook && !isAcademy && !isSettings && rest[0] === 'lesson') && <DeskBar
         isAcademy={isAcademy}
         lessonId={!isAcademy && !isSettings && rest[0] === 'lesson' && getLesson(rest[1]) ? rest[1] : null}
         noteHere={rest[2] !== 'done'}
@@ -202,7 +210,7 @@ function DeskBar({ isAcademy, lessonId, noteHere }: { isAcademy: boolean; lesson
           <NoteButton hasNote={!!p.notes[lesson.id]?.trim()} onClick={() => dispatchEvent(new Event(OPEN_NOTE))} />
         )}
         {/* In a lesson: home and lesson list on the right, note and settings on the left. */}
-        {lesson && <BookToggle />}
+        {lesson && <ViewMenu variant="bar" />}
         {lesson && <SettingsButton />}
       </div>
     </nav>

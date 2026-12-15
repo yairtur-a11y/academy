@@ -52,8 +52,10 @@ export type Settings = {
   reviewSize: 5 | 10 | 20
   /** Link glossary terms inside explanations. */
   termLinks: boolean
-  /** "מצב ספר": lessons are read as pages, turned one topic at a time, instead of one long scroll. */
-  book: boolean
+  /** How a lesson is laid out: false = one continuous scroll per part, true = cards turned one topic at a time. */
+  cards: boolean
+  /** How it looks: false = the regular steel-blue interface, true = the quiet paper "book" look. Independent of cards. */
+  bookLook: boolean
   bookPaper: 'warm' | 'white' | 'sepia' | 'night'
   bookFont: 'david' | 'times' | 'frank'
   /** Text size on a computer, in px; a phone shows it a little smaller. */
@@ -81,7 +83,8 @@ export const DEFAULT_SETTINGS: Settings = {
   theme: 'system',
   reviewSize: 10,
   termLinks: true,
-  book: false,
+  cards: false,
+  bookLook: false,
   bookPaper: 'warm',
   bookFont: 'david',
   bookSize: 24,
@@ -134,9 +137,20 @@ const isStored = (data: unknown): data is Stored =>
 const normalize = (data: Stored): Stored => ({
   ...emptyStored(),
   ...data,
-  settings: { ...DEFAULT_SETTINGS, ...data.settings },
+  settings: splitBook({ ...DEFAULT_SETTINGS, ...data.settings }, data.settings),
   courses: data.courses ?? {},
 })
+
+/** Until 15.12.2026 one switch, "book", set both the cards and the paper look. A save from then keeps both. */
+function splitBook(s: Settings, raw: unknown): Settings {
+  const old = (raw ?? {}) as Partial<Settings> & { book?: boolean }
+  if (old.book === undefined) return s
+  return {
+    ...s,
+    cards: 'cards' in old ? !!old.cards : old.book,
+    bookLook: 'bookLook' in old ? !!old.bookLook : old.book,
+  }
+}
 
 let storageProblem: string | null = null
 

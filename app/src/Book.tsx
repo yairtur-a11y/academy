@@ -1,7 +1,7 @@
 // "מצב ספר": the lesson read as pages, one topic per page, turned with buttons, arrow keys or a swipe.
 // A page is a unit of meaning, not a screenful: a long page scrolls. The split follows the lesson's own
 // structure (see explainParts), so an example stays with its explanation and a question with its feedback.
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { lessonScreens, type Block, type Lesson } from './content'
 import { art } from './Owl'
 import { Blocks, Inline } from './Text'
@@ -61,23 +61,72 @@ export function bookPages(lesson: Lesson): BookPage[] {
 }
 
 // ---------- where the reader stopped, per lesson, on this device ----------
+// Kept in a way both layouts understand: the screen, and inside the explanation the section at the top of the
+// window and how far into it the reader was. So switching between cards and scrolling, or reopening the app,
+// lands on the same sentence. Sections carry data-sec in the page (Explain in Lesson.tsx).
 
-const POS_KEY = 'academy:book-pos'
-type Pos = { step: number; part: number; y: number }
-const readAll = (): Record<string, Pos> => {
+const POS_KEY = 'academy:read-pos'
+const OLD_POS_KEY = 'academy:book-pos' // until 15.12.2026: { step, part, y }, cards only
+export type ReadPos = { step: number; part: number; sec: number | null; off: number; y: number; cards: boolean }
+const readAll = (key: string): Record<string, ReadPos> => {
   try {
-    return JSON.parse(localStorage.getItem(POS_KEY) ?? '{}') ?? {}
+    return JSON.parse(localStorage.getItem(key) ?? '{}') ?? {}
   } catch {
     return {}
   }
 }
-export const bookPos = (key: string): Pos | null => readAll()[key] ?? null
-export function saveBookPos(key: string, pos: Pos) {
+export function readPos(key: string): ReadPos | null {
+  const pos = readAll(POS_KEY)[key]
+  if (pos) return pos
+  const old = readAll(OLD_POS_KEY)[key] as unknown as { step: number; part: number; y: number } | undefined
+  return old ? { ...old, sec: null, off: 0, cards: true } : null
+}
+function savePos(key: string, pos: ReadPos) {
   try {
-    localStorage.setItem(POS_KEY, JSON.stringify({ ...readAll(), [key]: pos }))
+    localStorage.setItem(POS_KEY, JSON.stringify({ ...readAll(POS_KEY), [key]: pos }))
   } catch {
     /* storage full or blocked: the position is a convenience */
   }
+}
+
+/** Where the reading line sits: below the sticky header and tabs. */
+const PROBE = 150
+/** The explanation section at the reading line, and how far into it the reader is. */
+function sectionAtProbe(): { sec: number | null; off: number } {
+  let found: { sec: number | null; off: number } = { sec: null, off: 0 }
+  for (const el of document.querySelectorAll<HTMLElement>('[data-sec]')) {
+    const top = el.getBoundingClientRect().top
+    if (top <= PROBE) found = { sec: Number(el.dataset.sec), off: PROBE - top }
+  }
+  return found
+}
+export function captureReadPos(key: string, step: number, part: number, cards: boolean) {
+  savePos(key, { step, part, cards, y: Math.round(scrollY), ...sectionAtProbe() })
+}
+/** Scrolls back to a saved place, once the page has been drawn. */
+export function restoreReadPos(pos: ReadPos, cards: boolean) {
+  const go = () => {
+    const el = pos.sec === null ? null : document.querySelector<HTMLElement>(`[data-sec="${pos.sec}"]`)
+    if (el) scrollTo(0, Math.max(0, scrollY + el.getBoundingClientRect().top - PROBE + pos.off))
+    else scrollTo(0, pos.cards === cards ? pos.y : 0)
+  }
+  requestAnimationFrame(() => requestAnimationFrame(go))
+}
+/** Saves the place while the reader scrolls. */
+export function useSaveReadPos(key: string, step: number | null, part: number, cards: boolean) {
+  useEffect(() => {
+    if (step === null) return
+    let timer = 0
+    const onScroll = () => {
+      clearTimeout(timer)
+      timer = window.setTimeout(() => captureReadPos(key, step, part, cards), 250)
+    }
+    addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      clearTimeout(timer)
+      removeEventListener('scroll', onScroll)
+    }
+  }, [key, step, part, cards])
 }
 
 // ---------- turning pages: arrow keys on a computer, a swipe on a phone ----------
@@ -91,7 +140,7 @@ export function usePageTurn(next: () => void, prev: () => void, off: boolean) {
     const typing = (t: EventTarget | null) =>
       t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))
     const onKey = (e: KeyboardEvent) => {
-      if (r.current.off || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || typing(e.target)) return
+      if (r.current.off || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || typing(e.target) || menuOpen()) return
       if (e.key === 'ArrowLeft') r.current.next()
       else if (e.key === 'ArrowRight') r.current.prev()
       else return
@@ -110,7 +159,7 @@ export function usePageTurn(next: () => void, prev: () => void, off: boolean) {
       start = e.touches.length === 1 && !sideways(e.target) ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() } : null
     }
     const onEnd = (e: TouchEvent) => {
-      if (!start || r.current.off) return
+      if (!start || r.current.off || menuOpen()) return
       const dx = e.changedTouches[0].clientX - start.x
       const dy = e.changedTouches[0].clientY - start.y
       const quick = Date.now() - start.t < 700
@@ -241,26 +290,101 @@ export function BookControls() {
   )
 }
 
-/** Switches between book mode and the regular scrolling lesson. */
-export function BookToggle({ compact = false }: { compact?: boolean }) {
+// ---------- the "תצוגה" menu: layout and look, chosen separately, from inside the lesson ----------
+
+const menuOpen = () => !!document.querySelector('.view-pop')
+/** A choice made in the menu can swap the whole lesson screen (and its header); the menu then opens again in the new one. */
+let reopen = false
+
+function Seg<T extends string | boolean>({ label, value, options, onPick }: { label: string; value: T; options: [T, string][]; onPick: (v: T) => void }) {
+  return (
+    <div className="bc-row" role="radiogroup" aria-label={label}>
+      <span className="bc-label">{label}</span>
+      <div className="bc-seg">
+        {options.map(([v, name]) => (
+          <button
+            key={String(v)}
+            role="radio"
+            aria-checked={value === v}
+            onClick={() => {
+              reopen = !!document.querySelector('.view-pop')
+              onPick(v)
+              setTimeout(() => (reopen = false), 400)
+            }}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** The two choices: how the lesson is laid out, and how it looks. Used in the menu and in the settings page. */
+export function ViewChoices() {
   const p = useProgress()
   return (
-    <button
-      className={`icon-btn book-toggle${p.book ? ' on' : ''}`}
-      aria-pressed={p.book}
-      aria-label={p.book ? 'חזרה למצב רגיל' : 'מעבר למצב ספר'}
-      title={p.book ? 'חזרה למצב רגיל' : 'מעבר למצב ספר'}
-      onClick={() => setSetting('book', !p.book)}
-    >
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        {p.book ? (
-          <path d="M4 6h16M4 12h16M4 18h16" />
-        ) : (
-          <path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13" />
-        )}
-      </svg>
-      {!compact && <span className="icon-text">{p.book ? 'מצב רגיל' : 'מצב ספר'}</span>}
-    </button>
+    <div className="book-controls view-choices">
+      <Seg label="מבנה" value={p.cards} options={[[false, 'גלילה רציפה'], [true, 'כרטיסיות']]} onPick={(v) => setSetting('cards', v)} />
+      <Seg label="סגנון" value={p.bookLook} options={[[false, 'רגיל'], [true, 'ספר']]} onPick={(v) => setSetting('bookLook', v)} />
+    </div>
+  )
+}
+
+/** A compact button that opens the lesson's display menu. "pill" shows a word; "icon" only the glyph. */
+export function ViewMenu({ variant = 'icon' }: { variant?: 'icon' | 'pill' | 'bar' }) {
+  const p = useProgress()
+  const [open, setOpen] = useState(reopen)
+  const btn = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    // only the menu whose button is on screen (a computer and a phone each show one) opens again
+    if (open && btn.current?.offsetParent === null) setOpen(false)
+    setTimeout(() => (reopen = false))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  }, [open])
+  return (
+    <>
+      <button
+        ref={btn}
+        className={variant === 'pill' ? 'book-exit view-btn' : 'icon-btn view-btn'}
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        aria-label="תצוגה: מבנה, סגנון והגדרות קריאה"
+        title="תצוגה"
+        onClick={() => setOpen((x) => !x)}
+      >
+        <span className="view-glyph" aria-hidden="true">
+          <span className="aa-small">א</span>א
+        </span>
+        {variant !== 'icon' && <span className={variant === 'bar' ? 'icon-text' : undefined}>תצוגה</span>}
+      </button>
+      {open && (
+        <>
+          <div className="view-scrim" onClick={() => setOpen(false)} aria-hidden="true" />
+          <div className="view-pop book-panel" role="dialog" aria-label="תצוגה">
+            <ViewChoices />
+            {p.bookLook && (
+              <>
+                <p className="view-sub">הגדרות הקריאה בסגנון ספר</p>
+                <BookControls />
+              </>
+            )}
+            <div className="book-panel-foot">
+              <span />
+              <button className="btn" onClick={() => setOpen(false)}>
+                סגור
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+    </>
   )
 }
 

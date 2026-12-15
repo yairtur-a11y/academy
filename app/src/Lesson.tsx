@@ -22,7 +22,6 @@ import {
   newQuizAttempt,
   practiceState,
   setActive,
-  setSetting,
   setCompleted,
   setWriting,
   submitQuiz,
@@ -34,7 +33,7 @@ import { Blocks, Inline, OptionWhy, Principle, ltr, markTerms } from './Text'
 import { PracticeTable, QuizTable, logTableAnswer, tableCorrect } from './TruthTable'
 import { autoSendLog, logChoice } from './log'
 import { syncProgress } from './sync'
-import { BookBlocks, BookControls, BookToggle, bookPages, bookPos, explainParts, saveBookPos, usePageTurn } from './Book'
+import { BookBlocks, ViewMenu, bookPages, captureReadPos, explainParts, readPos, restoreReadPos, usePageTurn, useSaveReadPos } from './Book'
 import { HomeButton, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go } from './ui'
 
 export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'done' }) {
@@ -51,12 +50,25 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
   }, [])
   const hasNote = !!p.notes[lesson.id]?.trim()
   const unit = getUnit(lesson.unitId)
+  const look = p.bookLook
+  const posKey = `${courseMeta.id}:${lesson.id}`
 
+  // The first time the lesson opens here (from the list, after reopening the app, or after switching from cards),
+  // it goes back to the saved place when that place is on this screen; any later screen starts at its top.
+  const first = useRef(true)
   useEffect(() => {
     if (step !== 'done') setActive(lesson.id, step)
-    scrollTo(0, 0)
+    const saved = first.current ? readPos(posKey) : null
+    first.current = false
+    if (saved && saved.step === step) restoreReadPos(saved, false)
+    else {
+      scrollTo(0, 0)
+      if (step !== 'done') captureReadPos(posKey, step, 0, false)
+    }
     mainRef.current?.focus({ preventScroll: true })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson.id, step])
+  useSaveReadPos(posKey, step === 'done' ? null : step, 0, false)
 
   const [navHidden, setNavHidden] = useAutoHideNav(`${lesson.id}/${step}`)
 
@@ -110,37 +122,15 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
   )
 
   return (
-    <div className={`lesson-shell${lesson.subtitle ? ' has-sub' : ''}`}>
-      <header className="topbar lesson-top">
-        <div className="top-actions">
-          <HomeButton />
-          <SyllabusButton />
-        </div>
-        <div className="top-title" title={lesson.title}>
-          <span className="top-kicker">
-            {unit?.number ? `יחידה ${unit.number} · ` : ''}
-            שיעור {lesson.number}
-            {lesson.mode === 'check' ? ' · מבדק' : ''}
-          </span>
-          <span className="top-name">{lesson.title}</span>
-          {lesson.subtitle && (
-            <span className="top-sub" dir="ltr" lang="en">
-              {lesson.subtitle}
-            </span>
-          )}
-        </div>
-        <div className="top-actions">
-          <NoteButton hasNote={hasNote} onClick={() => setNoteOpen(true)} />
-          <SettingsButton />
-        </div>
-      </header>
+    <div className={look ? 'book-shell' : `lesson-shell${lesson.subtitle ? ' has-sub' : ''}`}>
+      <LessonTop lesson={lesson} look={look} hasNote={hasNote} onNote={() => setNoteOpen(true)} />
       <NoteSheet lesson={lesson} open={noteOpen} onClose={closeNote} />
 
       {screen && (
         // On a computer the dock is a full-width, opaque strip that carries the floating card: see .stepper-dock.
-        <div className={`stepper-dock${navHidden ? ' nav-hidden' : ''}`}>
+        <div className={`stepper-dock${look ? ' book-dock' : ''}${navHidden && !look ? ' nav-hidden' : ''}`}>
           <nav
-            className={`stepper${navHidden ? ' nav-hidden' : ''}`}
+            className={`stepper${look ? ' book-stepper' : ''}${navHidden && !look ? ' nav-hidden' : ''}`}
             aria-label="שלבי השיעור"
             onFocus={() => setNavHidden(false)}
           >
@@ -163,10 +153,12 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
                   </li>
                 )
               })}
-              {/* phone: the switch to book mode sits at the end of the tabs (the top bar has no room); a computer has it in the top bar */}
-              <li className="book-li">
-                <BookToggle compact />
-              </li>
+              {/* phone: the display menu sits at the end of the tabs (the top bar has no room); a computer has it in the top bar */}
+              {!look && (
+                <li className="book-li">
+                  <ViewMenu />
+                </li>
+              )}
             </ol>
             <div className="step-side">{nextButton}</div>
             {blockNext && <p className="nav-hint step-side-hint">{blockNext}</p>}
@@ -223,7 +215,18 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
         )}
       </main>
 
-      {screen && (
+      {screen && look && (
+        <BookNav
+          count={`${(step as number) + 1} מתוך ${screens.length}`}
+          label={STEP_LABEL[screenStep(screen)]}
+          atStart={step === 0}
+          isLast={isLast}
+          blockNext={blockNext}
+          onPrev={() => goTo((step as number) - 1)}
+          onNext={isLast ? finish : goNext}
+        />
+      )}
+      {screen && !look && (
         <footer className={`step-nav${screen.kind === 'practice' || screen.kind === 'submit' ? ' at-questions' : ''}`}>
           {prevButton}
           {nextButton}
@@ -355,7 +358,7 @@ function ScreenBody({
       const ex = lesson.example!
       const title = `דוגמה מודרכת${ex.subtitle ? ` · ${ex.subtitle}` : ''}`
       // Book mode in an English course: the worked example and its "נסה בעצמך" carry their own owl and label.
-      if (part !== undefined && marked())
+      if (marked())
         return (
           <section aria-label="דוגמה מודרכת" className="prose book-marked">
             <BookBlocks blocks={ex.blocks} worked={title} />
@@ -457,7 +460,7 @@ function Explain({ lesson, part }: { lesson: Lesson; part?: number }) {
     return (
       <section className={`prose reading${marked() ? ' book-marked' : ''}`} aria-label="הסבר">
         {x.pieces.map(({ s, from, to }) => (
-          <section key={`${s}.${from}`}>
+          <section key={`${s}.${from}`} data-sec={s}>
             <div className="section-head">
               <h2>
                 <Inline text={sections[s].heading} />
@@ -491,13 +494,13 @@ function Explain({ lesson, part }: { lesson: Lesson; part?: number }) {
   return (
     <section className="prose reading" aria-label="הסבר">
       {sections.map((s, i) => (
-        <section key={i}>
+        <section key={i} data-sec={i}>
           <div className="section-head">
             <h2>
               <Inline text={s.heading} />
             </h2>
           </div>
-          <Blocks blocks={s.blocks} />
+          {marked() ? <BookBlocks blocks={s.blocks} /> : <Blocks blocks={s.blocks} />}
         </section>
       ))}
       {lesson.enrichments.length > 0 && (
@@ -999,53 +1002,49 @@ export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: n
   const pages = useMemo(() => bookPages(lesson), [lesson])
   const steps = lessonSteps(lesson)
   const posKey = `${courseMeta.id}:${lesson.id}`
+  const look = p.bookLook
   const [noteOpen, setNoteOpen] = useState(false)
-  const [panel, setPanel] = useState(false)
   const closeNote = useCallback(() => setNoteOpen(false), [])
+  useEffect(() => {
+    const open = () => setNoteOpen(true)
+    addEventListener(OPEN_NOTE, open)
+    return () => removeEventListener(OPEN_NOTE, open)
+  }, [])
   const mainRef = useRef<HTMLElement>(null)
   const hasNote = !!p.notes[lesson.id]?.trim()
   const unit = getUnit(lesson.unitId)
 
-  // Opened without a page (from "continue", the lesson list, or the switch from scrolling): back to where the reader stopped.
-  const saved = useMemo(() => bookPos(posKey), [posKey])
+  // Opened without a page (from "continue", the lesson list, or the switch from scrolling): back to where the reader
+  // stopped. In the explanation that is the card holding the section the reader was in, in either layout.
+  const saved = useMemo(() => readPos(posKey), [posKey])
   const restoring = part === undefined && step !== 'done' && saved?.step === step
-  const at = step === 'done' ? -1 : pages.findIndex((x) => x.step === step && x.part === (part ?? (restoring ? saved!.part : 0)))
+  const savedPart = () => {
+    if (!saved) return 0
+    if (saved.sec !== null && screens[saved.step]?.kind === 'explain') {
+      const k = explainParts(lesson).findIndex((x) => x.pieces.some((pc) => pc.s === saved.sec))
+      if (k >= 0) return k
+    }
+    return saved.cards ? saved.part : 0
+  }
+  const at = step === 'done' ? -1 : pages.findIndex((x) => x.step === step && x.part === (part ?? (restoring ? savedPart() : 0)))
   const index = at >= 0 ? at : pages.findIndex((x) => x.step === step)
   const page = index >= 0 ? pages[index] : null
   const screen = page ? screens[page.step] : null
 
-  // The book look applies to the whole page (body included) while the book is open.
-  useEffect(() => {
-    document.documentElement.dataset.reading = 'book'
-    return () => {
-      delete document.documentElement.dataset.reading
-    }
-  }, [])
-
+  const first = useRef(true)
   useEffect(() => {
     if (!page) return
     setActive(lesson.id, page.step)
-    const y = restoring && saved && saved.part === page.part ? saved.y : 0
-    scrollTo(0, y)
-    if (!restoring) saveBookPos(posKey, { ...page, y: 0 })
+    if (first.current && restoring && saved) restoreReadPos(saved, true)
+    else {
+      scrollTo(0, 0)
+      captureReadPos(posKey, page.step, page.part, true)
+    }
+    first.current = false
     mainRef.current?.focus({ preventScroll: true })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson.id, page?.step, page?.part])
-
-  // Remember the scroll position inside the page.
-  useEffect(() => {
-    if (!page) return
-    let timer = 0
-    const onScroll = () => {
-      clearTimeout(timer)
-      timer = window.setTimeout(() => saveBookPos(posKey, { ...page, y: Math.round(scrollY) }), 250)
-    }
-    addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      clearTimeout(timer)
-      removeEventListener('scroll', onScroll)
-    }
-  }, [posKey, page])
+  useSaveReadPos(posKey, page ? page.step : null, page?.part ?? 0, true)
 
   const goPage = (i: number) => go(`lesson/${lesson.id}/${pages[i].step}.${pages[i].part}`)
   const quizLocked = lesson.mode === 'check' && !p.submitted[lesson.id]
@@ -1085,49 +1084,15 @@ export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: n
     if (step === 'done') return goPage(pages.length - 1)
     if (index > 0) goPage(index - 1)
   }
-  usePageTurn(next, prev, noteOpen || panel)
-  useEffect(() => {
-    if (!panel) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setPanel(false)
-    addEventListener('keydown', onKey)
-    return () => removeEventListener('keydown', onKey)
-  }, [panel])
+  usePageTurn(next, prev, noteOpen)
 
   return (
-    <div className="book-shell">
-      <header className="book-top">
-        <div className="book-actions">
-          <HomeButton />
-          <SyllabusButton />
-        </div>
-        <p className="book-title" title={lesson.title}>
-          <span className="book-kicker">
-            {unit?.number ? `יחידה ${unit.number} · ` : ''}שיעור {lesson.number}
-          </span>
-          <span className="book-name">{lesson.title}</span>
-        </p>
-        <div className="book-actions">
-          <button
-            className="icon-btn book-aa"
-            aria-expanded={panel}
-            aria-label="הגדרות הקריאה"
-            title="הגדרות הקריאה"
-            onClick={() => setPanel((x) => !x)}
-          >
-            <span aria-hidden="true">
-              <span className="aa-small">א</span>א
-            </span>
-          </button>
-          <NoteButton hasNote={hasNote} onClick={() => setNoteOpen(true)} />
-          <button className="book-exit" onClick={() => setSetting('book', false)}>
-            מצב רגיל
-          </button>
-        </div>
-      </header>
+    <div className={look ? 'book-shell' : `lesson-shell cards-shell${lesson.subtitle ? ' has-sub' : ''}`}>
+      <LessonTop lesson={lesson} look={look} hasNote={hasNote} onNote={() => setNoteOpen(true)} />
       {/* The lesson's tabs, as in the regular view: each opens the first page of its part. */}
       {page && (
-        <div className="stepper-dock book-dock">
-          <nav className="stepper book-stepper" aria-label="שלבי השיעור">
+        <div className={`stepper-dock${look ? ' book-dock' : ''}`}>
+          <nav className={`stepper${look ? ' book-stepper' : ''}`} aria-label="שלבי השיעור">
             <ol>
               {steps.map((s, i) => {
                 const current = steps.indexOf(screenStep(screens[page.step]))
@@ -1148,21 +1113,13 @@ export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: n
                   </li>
                 )
               })}
+              {!look && (
+                <li className="book-li">
+                  <ViewMenu />
+                </li>
+              )}
             </ol>
           </nav>
-        </div>
-      )}
-      {panel && (
-        <div className="book-panel" role="dialog" aria-label="הגדרות הקריאה">
-          <BookControls />
-          <div className="book-panel-foot">
-            <button className="link" onClick={() => setSetting('book', false)}>
-              חזרה למצב רגיל
-            </button>
-            <button className="btn" onClick={() => setPanel(false)}>
-              סגור
-            </button>
-          </div>
         </div>
       )}
       <NoteSheet lesson={lesson} open={noteOpen} onClose={closeNote} />
@@ -1211,30 +1168,105 @@ export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: n
         )}
       </main>
 
-      <footer className="book-nav">
-        <button className="book-turn" disabled={step !== 'done' && index <= 0} onClick={prev}>
-          <span aria-hidden="true">→</span> הקודם
-        </button>
-        <p className="book-count" aria-live="polite">
-          {step === 'done' ? 'סוף השיעור' : `${index + 1} מתוך ${pages.length}`}
-          {screen && <span className="book-step">{STEP_LABEL[screenStep(screen)]}</span>}
-        </p>
-        {step === 'done' ? (
-          <span className="book-turn-spacer" aria-hidden="true" />
-        ) : (
-          <button className="book-turn next" disabled={!!blockNext} onClick={next} aria-describedby={blockNext ? 'book-hint' : undefined}>
-            {isLast ? 'סיום' : 'הבא'} <span aria-hidden="true">{isLast ? '✓' : '←'}</span>
-          </button>
-        )}
-        {blockNext && (
-          <p id="book-hint" className="book-hint">
-            {blockNext}
-          </p>
-        )}
-      </footer>
+      <BookNav
+        count={step === 'done' ? 'סוף השיעור' : `${index + 1} מתוך ${pages.length}`}
+        label={screen ? STEP_LABEL[screenStep(screen)] : ''}
+        atStart={step !== 'done' && index <= 0}
+        isLast={isLast}
+        done={step === 'done'}
+        blockNext={blockNext}
+        onPrev={prev}
+        onNext={next}
+      />
     </div>
   )
 }
 
 /** The kinds of content are marked in book mode in the English courses (the approved design was made for them). */
 const marked = () => courseMeta.id.startsWith('english')
+
+/** The lesson's top bar: the quiet one of the book look, or the regular one (on a computer the fixed bar in App.tsx takes its place). */
+function LessonTop({ lesson, look, hasNote, onNote }: { lesson: Lesson; look: boolean; hasNote: boolean; onNote: () => void }) {
+  const unit = getUnit(lesson.unitId)
+  if (look)
+    return (
+      <header className="book-top">
+        <div className="book-actions">
+          <HomeButton />
+          <SyllabusButton />
+        </div>
+        <p className="book-title" title={lesson.title}>
+          <span className="book-kicker">
+            {unit?.number ? `יחידה ${unit.number} · ` : ''}שיעור {lesson.number}
+          </span>
+          <span className="book-name">{lesson.title}</span>
+        </p>
+        <div className="book-actions">
+          <NoteButton hasNote={hasNote} onClick={onNote} />
+          <ViewMenu variant="pill" />
+        </div>
+      </header>
+    )
+  return (
+    <header className="topbar lesson-top">
+      <div className="top-actions">
+        <HomeButton />
+        <SyllabusButton />
+      </div>
+      <div className="top-title" title={lesson.title}>
+        <span className="top-kicker">
+          {unit?.number ? `יחידה ${unit.number} · ` : ''}
+          שיעור {lesson.number}
+          {lesson.mode === 'check' ? ' · מבדק' : ''}
+        </span>
+        <span className="top-name">{lesson.title}</span>
+        {lesson.subtitle && (
+          <span className="top-sub" dir="ltr" lang="en">
+            {lesson.subtitle}
+          </span>
+        )}
+      </div>
+      <div className="top-actions">
+        <NoteButton hasNote={hasNote} onClick={onNote} />
+        <SettingsButton />
+      </div>
+    </header>
+  )
+}
+
+/** Previous, where we are, next: at the bottom of the screen, in both looks (cards: "3 מתוך 8"). */
+function BookNav(props: {
+  count: string
+  label: string
+  atStart: boolean
+  isLast: boolean
+  done?: boolean
+  blockNext: string | null
+  onPrev: () => void
+  onNext: () => void
+}) {
+  const { count, label, atStart, isLast, done, blockNext, onPrev, onNext } = props
+  return (
+    <footer className="book-nav">
+      <button className="book-turn" disabled={atStart} onClick={onPrev}>
+        <span aria-hidden="true">→</span> הקודם
+      </button>
+      <p className="book-count" aria-live="polite">
+        {count}
+        {label && <span className="book-step">{label}</span>}
+      </p>
+      {done ? (
+        <span className="book-turn-spacer" aria-hidden="true" />
+      ) : (
+        <button className="book-turn next" disabled={!!blockNext} onClick={onNext} aria-describedby={blockNext ? 'book-hint' : undefined}>
+          {isLast ? 'סיום' : 'הבא'} <span aria-hidden="true">{isLast ? '✓' : '←'}</span>
+        </button>
+      )}
+      {blockNext && (
+        <p id="book-hint" className="book-hint">
+          {blockNext}
+        </p>
+      )}
+    </footer>
+  )
+}
