@@ -997,6 +997,7 @@ export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: n
   const p = useProgress()
   const screens = lessonScreens(lesson)
   const pages = useMemo(() => bookPages(lesson), [lesson])
+  const steps = lessonSteps(lesson)
   const posKey = `${courseMeta.id}:${lesson.id}`
   const [noteOpen, setNoteOpen] = useState(false)
   const [panel, setPanel] = useState(false)
@@ -1117,16 +1118,46 @@ export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: n
               <span className="aa-small">א</span>א
             </span>
           </button>
-          <BookToggle compact />
           <NoteButton hasNote={hasNote} onClick={() => setNoteOpen(true)} />
+          <button className="book-exit" onClick={() => setSetting('book', false)}>
+            מצב רגיל
+          </button>
         </div>
       </header>
+      {/* The lesson's tabs, as in the regular view: each opens the first page of its part. */}
+      {page && (
+        <div className="stepper-dock book-dock">
+          <nav className="stepper book-stepper" aria-label="שלבי השיעור">
+            <ol>
+              {steps.map((s, i) => {
+                const current = steps.indexOf(screenStep(screens[page.step]))
+                const first = screens.findIndex((x) => screenStep(x) === s)
+                const locked = s === 'transfer' && quizLocked
+                return (
+                  <li key={s}>
+                    <button
+                      className={`step-chip${i === current ? ' current' : ''}${i < current ? ' past' : ''}`}
+                      aria-current={i === current ? 'step' : undefined}
+                      disabled={locked}
+                      onClick={() =>
+                        go(`lesson/${lesson.id}/${s === 'practice' && steps[current] !== 'practice' ? resumeAt() : first}.0`)
+                      }
+                    >
+                      {STEP_LABEL[s]}
+                    </button>
+                  </li>
+                )
+              })}
+            </ol>
+          </nav>
+        </div>
+      )}
       {panel && (
         <div className="book-panel" role="dialog" aria-label="הגדרות הקריאה">
           <BookControls />
           <div className="book-panel-foot">
             <button className="link" onClick={() => setSetting('book', false)}>
-              מעבר לגלילה רגילה
+              חזרה למצב רגיל
             </button>
             <button className="btn" onClick={() => setPanel(false)}>
               סגור

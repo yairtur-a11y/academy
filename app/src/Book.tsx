@@ -248,8 +248,8 @@ export function BookToggle({ compact = false }: { compact?: boolean }) {
     <button
       className={`icon-btn book-toggle${p.book ? ' on' : ''}`}
       aria-pressed={p.book}
-      aria-label={p.book ? 'מעבר לגלילה רגילה' : 'מעבר למצב ספר'}
-      title={p.book ? 'מעבר לגלילה רגילה' : 'מעבר למצב ספר'}
+      aria-label={p.book ? 'חזרה למצב רגיל' : 'מעבר למצב ספר'}
+      title={p.book ? 'חזרה למצב רגיל' : 'מעבר למצב ספר'}
       onClick={() => setSetting('book', !p.book)}
     >
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -259,7 +259,7 @@ export function BookToggle({ compact = false }: { compact?: boolean }) {
           <path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13" />
         )}
       </svg>
-      {!compact && <span className="icon-text">{p.book ? 'גלילה' : 'מצב ספר'}</span>}
+      {!compact && <span className="icon-text">{p.book ? 'מצב רגיל' : 'מצב ספר'}</span>}
     </button>
   )
 }
