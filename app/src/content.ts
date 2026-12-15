@@ -67,6 +67,8 @@ export type Lesson = {
   unitId: string
   number: number
   title: string
+  /** Optional English subtitle, shown only inside the lesson (under the Hebrew name). Empty when there is none. */
+  subtitle?: string
   minutes: number
   /** 1 = בסיסי, 2 = בינוני, 3 = מאתגר */
   level: 1 | 2 | 3

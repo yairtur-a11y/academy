@@ -690,6 +690,9 @@ function parseTransfer(blocks, where) {
 function parseLesson(title, blocks, unitNo, file) {
   const m = title.match(/^שיעור (\d+)\s*[—-]\s*(.+)$/)
   const number = Number(m[1])
+  // An optional English subtitle after " | ": "## שיעור 6 - הרגלים בעבר ובהווה | Used to · Be used to".
+  // The Hebrew name shows everywhere; the subtitle only inside the lesson.
+  const [name, subtitle = ''] = m[2].split(/\s+\|\s+/)
   const idPrefix = `u${String(Math.max(unitNo, 1)).padStart(2, '0')}-l`
   const defaultId = idPrefix + String(number).padStart(2, '0')
   const [pre, sections] = splitAt(blocks, 3)
@@ -708,7 +711,8 @@ function parseLesson(title, blocks, unitNo, file) {
     id,
     unitId: `u${String(unitNo).padStart(2, '0')}`,
     number,
-    title: m[2].trim(),
+    title: name.trim(),
+    subtitle: subtitle.trim(),
     minutes: null,
     /** 1 = בסיסי, 2 = בינוני, 3 = מאתגר */
     level: null,
@@ -1001,7 +1005,7 @@ for (const { id, meta, units, lessons, glossary } of built) {
   writeFileSync(join(OUT_DIR, 'courses', `${id}.json`), JSON.stringify({ schemaVersion: 1, units, lessons, glossary }, null, 1))
   const q = lessons.reduce((n, l) => n + l.questions.length, 0)
   // A short lesson list, so the academy home can show progress and the next lesson without loading the course.
-  const index = lessons.map((l) => ({ id: l.id, number: l.number, title: l.title, minutes: l.minutes, level: l.level, mode: l.mode }))
+  const index = lessons.map((l) => ({ id: l.id, number: l.number, title: l.title, subtitle: l.subtitle, minutes: l.minutes, level: l.level, mode: l.mode }))
   catalog.push({ id, ...meta, lessons: lessons.length, units: units.length, index })
   console.log(
     `${id}: ${lessons.length} lessons, ${q} questions, ${units.length} units, ${glossary.length} glossary terms${meta.status === 'published' ? '' : ` (${meta.status})`}`,

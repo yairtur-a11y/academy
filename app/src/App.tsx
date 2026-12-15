@@ -175,6 +175,11 @@ function DeskBar({ isAcademy, lessonId, noteHere }: { isAcademy: boolean; lesson
             {lesson.mode === 'check' ? ' · מבדק' : ''}
           </span>
           <span className="top-name">{lesson.title}</span>
+            {lesson.subtitle && (
+              <span className="top-sub" dir="ltr" lang="en">
+                {lesson.subtitle}
+              </span>
+            )}
         </div>
       )}
       <div className="top-actions">

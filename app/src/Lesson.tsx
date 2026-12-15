@@ -108,7 +108,7 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
   )
 
   return (
-    <div className="lesson-shell">
+    <div className={`lesson-shell${lesson.subtitle ? ' has-sub' : ''}`}>
       <header className="topbar lesson-top">
         <div className="top-actions">
           <HomeButton />
@@ -121,6 +121,11 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
             {lesson.mode === 'check' ? ' · מבדק' : ''}
           </span>
           <span className="top-name">{lesson.title}</span>
+          {lesson.subtitle && (
+            <span className="top-sub" dir="ltr" lang="en">
+              {lesson.subtitle}
+            </span>
+          )}
         </div>
         <div className="top-actions">
           <NoteButton hasNote={hasNote} onClick={() => setNoteOpen(true)} />
@@ -178,6 +183,11 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
                   <Owl mood="reading" size={96} line={owlLine(courseMeta.id, "Let's look closely.", 'נקרא יחד.')} />
                 )}
                 <h1>{lesson.title}</h1>
+                {lesson.subtitle && (
+                  <p className="lesson-sub" dir="ltr" lang="en">
+                    {lesson.subtitle}
+                  </p>
+                )}
                 <p className="meta row-meta">
                   <span>כ-{lesson.minutes} דקות</span>
                   <span>{unit?.number ? `יחידה ${unit.number}: ${unit.title}` : 'מבוא'}</span>
