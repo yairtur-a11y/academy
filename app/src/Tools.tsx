@@ -257,7 +257,9 @@ export function SummariesPage() {
               return (
                 <details key={id} className="disclosure">
                   <summary>
-                    שיעור {l.number}: {l.title}
+                    <span className="summary-text">
+                      שיעור {l.number}: {l.title}
+                    </span>
                   </summary>
                   <div className="disclosure-body">
                     <ul className="summary-list">

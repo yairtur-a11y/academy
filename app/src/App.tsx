@@ -146,8 +146,8 @@ function DeskBar({ isAcademy, lessonId, noteHere }: { isAcademy: boolean; lesson
       ) : (
         <div className="top-title desk-title" title={lesson.title}>
           <span className="top-kicker">
+            {unit?.number ? `יחידה ${unit.number} · ` : ''}
             שיעור {lesson.number}
-            {unit?.number ? ` · יחידה ${unit.number}` : ''}
             {lesson.mode === 'check' ? ' · מבדק' : ''}
           </span>
           <span className="top-name">{lesson.title}</span>

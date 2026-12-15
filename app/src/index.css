@@ -994,7 +994,8 @@ h2 { font-weight: 700; }
 }
 .done > p, .done > .lede, .empty p, .score p { text-align: center; }
 /* English sentences and question prompts keep normal alignment, so their words never spread apart */
-[dir='ltr'], [dir='ltr'] p, [dir='ltr'] li, blockquote p, .q-prompt, .q-prompt p, .verdict-line { text-align: start; }
+[dir='ltr'], [dir='ltr'] p, [dir='ltr'] li, blockquote p, .q-prompt, .q-prompt p, .verdict-line,
+.prose p[dir='ltr'], .prose blockquote p, .verdict p[dir='ltr'], .card > p[dir='ltr'] { text-align: start; }
 
 .sync-row { margin-block-start: 18px; }
 .sync-row .setting-title { font-size: 1rem; margin: 0 0 4px; }
@@ -1058,3 +1059,6 @@ h2 { font-weight: 700; }
 @media (min-width: 900px) and (hover: hover) and (prefers-reduced-motion: reduce) {
   .stepper { transition: none; }
 }
+
+/* a details title is one text block, so an English word inside it stays in the line */
+.disclosure > summary > .summary-text, .step-title > .summary-text { flex: 1; min-inline-size: 0; }

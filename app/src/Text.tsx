@@ -303,8 +303,10 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
           <span className="step-num" aria-hidden="true">
             {m[1]}
           </span>
-          <span className="sr-only">{m[1]}. </span>
-          <Inline text={m[2]} />
+          <span className="summary-text">
+            <span className="sr-only">{m[1]}. </span>
+            <Inline text={m[2]} />
+          </span>
         </h4>
         {body.map((x, j) => (
           <BlockView key={j} b={x} />
@@ -450,7 +452,10 @@ function BlockView({ b }: { b: Block }) {
       return (
         <details className="disclosure">
           <summary>
-            <Inline text={b.summary} />
+            {/* one flex item: English words inside the title must not split it into columns */}
+            <span className="summary-text">
+              <Inline text={b.summary} />
+            </span>
           </summary>
           <div className="disclosure-body">
             <Blocks blocks={b.blocks} />

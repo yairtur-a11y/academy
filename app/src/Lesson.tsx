@@ -116,8 +116,8 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
         </div>
         <div className="top-title" title={lesson.title}>
           <span className="top-kicker">
+            {unit?.number ? `יחידה ${unit.number} · ` : ''}
             שיעור {lesson.number}
-            {unit?.number ? ` · יחידה ${unit.number}` : ''}
             {lesson.mode === 'check' ? ' · מבדק' : ''}
           </span>
           <span className="top-name">{lesson.title}</span>
@@ -341,7 +341,10 @@ function ScreenBody({
           {ex.enrichment && (
             <details className="disclosure enrichment">
               <summary>
-                <span className="tag">העשרה</span> <Inline text={ex.enrichment.summary} />
+                <span className="tag">העשרה</span>
+                <span className="summary-text">
+                  <Inline text={ex.enrichment.summary} />
+                </span>
               </summary>
               <div className="disclosure-body prose">
                 <Blocks blocks={ex.enrichment.blocks} />
@@ -426,7 +429,10 @@ function Explain({ lesson }: { lesson: Lesson }) {
           {lesson.enrichments.map((e, i) => (
             <details key={i} className="disclosure enrichment">
               <summary>
-                <span className="tag">העשרה</span> <Inline text={e.title} />
+                <span className="tag">העשרה</span>
+                <span className="summary-text">
+                  <Inline text={e.title} />
+                </span>
               </summary>
               <div className="disclosure-body prose">
                 <Blocks blocks={e.blocks} />
