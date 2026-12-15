@@ -52,6 +52,15 @@ export type Settings = {
   reviewSize: 5 | 10 | 20
   /** Link glossary terms inside explanations. */
   termLinks: boolean
+  /** "מצב ספר": lessons are read as pages, turned one topic at a time, instead of one long scroll. */
+  book: boolean
+  bookPaper: 'warm' | 'white' | 'sepia' | 'night'
+  bookFont: 'david' | 'times' | 'frank'
+  /** Text size on a computer, in px; a phone shows it a little smaller. */
+  bookSize: number
+  bookLeading: 1.5 | 1.8 | 2.1
+  /** Widest reading column, in px. */
+  bookWidth: 520 | 610 | 720
 }
 
 /** What the screens see: the open course's progress together with the settings. */
@@ -72,6 +81,12 @@ export const DEFAULT_SETTINGS: Settings = {
   theme: 'system',
   reviewSize: 10,
   termLinks: true,
+  book: false,
+  bookPaper: 'warm',
+  bookFont: 'david',
+  bookSize: 24,
+  bookLeading: 1.8,
+  bookWidth: 610,
 }
 const SETTING_KEYS = Object.keys(DEFAULT_SETTINGS) as (keyof Settings)[]
 

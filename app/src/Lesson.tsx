@@ -22,6 +22,7 @@ import {
   newQuizAttempt,
   practiceState,
   setActive,
+  setSetting,
   setCompleted,
   setWriting,
   submitQuiz,
@@ -33,6 +34,7 @@ import { Blocks, Inline, OptionWhy, Principle, ltr, markTerms } from './Text'
 import { PracticeTable, QuizTable, logTableAnswer, tableCorrect } from './TruthTable'
 import { autoSendLog, logChoice } from './log'
 import { syncProgress } from './sync'
+import { BookControls, BookToggle, bookPages, bookPos, exampleParts, explainParts, saveBookPos, usePageTurn } from './Book'
 import { HomeButton, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go } from './ui'
 
 export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'done' }) {
@@ -161,6 +163,10 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
                   </li>
                 )
               })}
+              {/* phone: the switch to book mode sits at the end of the tabs (the top bar has no room); a computer has it in the top bar */}
+              <li className="book-li">
+                <BookToggle compact />
+              </li>
             </ol>
             <div className="step-side">{nextButton}</div>
             {blockNext && <p className="nav-hint step-side-hint">{blockNext}</p>}
@@ -306,11 +312,14 @@ function ScreenBody({
   screen,
   screens,
   goTo,
+  part,
 }: {
   lesson: Lesson
   screen: Screen
   screens: Screen[]
   goTo: (i: number) => void
+  /** Book mode: which page of this screen. Undefined shows the whole screen. */
+  part?: number
 }) {
   switch (screen.kind) {
     case 'opening':
@@ -338,20 +347,27 @@ function ScreenBody({
     case 'explain':
       return (
         <>
-          <Owl mood="hint" size={80} start line={owlLine(courseMeta.id, "Here's the key idea.", 'הנה העיקר.')} />
-          <Explain lesson={lesson} />
+          {!part && <Owl mood="hint" size={80} start line={owlLine(courseMeta.id, "Here's the key idea.", 'הנה העיקר.')} />}
+          <Explain lesson={lesson} part={part} />
         </>
       )
     case 'example': {
       const ex = lesson.example!
+      const range = part === undefined ? { from: 0, to: ex.blocks.length } : exampleParts(lesson)[part]
+      const lastPart = range.to === ex.blocks.length
       return (
         <section aria-label="דוגמה מודרכת">
-          <Owl mood="curious" size={80} start line={owlLine(courseMeta.id, "Let's see it in action.", 'נראה דוגמה.')} />
-          <h2 className="step-title">דוגמה מודרכת{ex.subtitle ? ` · ${ex.subtitle}` : ''}</h2>
+          {range.from === 0 && (
+            <Owl mood="curious" size={80} start line={owlLine(courseMeta.id, "Let's see it in action.", 'נראה דוגמה.')} />
+          )}
+          <h2 className="step-title">
+            {range.from === 0 ? 'דוגמה מודרכת' : 'דוגמה מודרכת, המשך'}
+            {ex.subtitle ? ` · ${ex.subtitle}` : ''}
+          </h2>
           <div className="prose example">
-            <Blocks blocks={ex.blocks} />
+            <Blocks blocks={ex.blocks.slice(range.from, range.to)} />
           </div>
-          {ex.enrichment && (
+          {lastPart && ex.enrichment && (
             <details className="disclosure enrichment">
               <summary>
                 <span className="tag">העשרה</span>
@@ -387,6 +403,15 @@ function ScreenBody({
             <Owl mood="thinking" size={72} start line={owlLine(courseMeta.id, 'Your turn!', 'עכשיו תורך!')} />
           )}
           <QuestionProgress lesson={lesson} current={screen.q} />
+          {/* Book mode: the case is a page of its own, so each question can open it in place. */}
+          {part !== undefined && lesson.caseText.length > 0 && (
+            <details className="disclosure case-peek">
+              <summary>הצג את המקרה</summary>
+              <div className="disclosure-body prose case">
+                <Blocks blocks={lesson.caseText} />
+              </div>
+            </details>
+          )}
           {/* Practice needs no instructions (the Markdown intros describe the old "open feedback" flow); a quiz shows its intro. */}
           {screen.q === 0 &&
             (lesson.mode === 'practice' ? null : (
@@ -416,13 +441,52 @@ function ScreenBody({
 }
 
 /** The reading step. Glossary terms link on first appearance; enrichment cards come last. */
-function Explain({ lesson }: { lesson: Lesson }) {
+function Explain({ lesson, part }: { lesson: Lesson; part?: number }) {
   const { termLinks } = useProgress()
   const sections = useMemo(() => {
     if (termLinks === false) return lesson.explain
     const seen = new Set<string>()
     return lesson.explain.map((s) => ({ ...s, blocks: markTerms(s.blocks, seen) }))
   }, [lesson, termLinks])
+  if (part !== undefined) {
+    const x = explainParts(lesson)[part]
+    if (!x) return null
+    if ('enrich' in x)
+      return (
+        <section className="prose reading" aria-label="העשרה">
+          <div className="enrichments">
+            {lesson.enrichments.map((e, i) => (
+              <details key={i} className="disclosure enrichment">
+                <summary>
+                  <span className="tag">העשרה</span>
+                  <span className="summary-text">
+                    <Inline text={e.title} />
+                  </span>
+                </summary>
+                <div className="disclosure-body prose">
+                  <Blocks blocks={e.blocks} />
+                </div>
+              </details>
+            ))}
+            <p className="meta">כרטיסי ההעשרה אינם חובה. אפשר לדלג עליהם ולהמשיך.</p>
+          </div>
+        </section>
+      )
+    const s = sections[x.section]
+    return (
+      <section className="prose reading" aria-label="הסבר">
+        <section>
+          <div className="section-head">
+            <h2>
+              <Inline text={s.heading} />
+              {!x.first && <span className="cont"> (המשך)</span>}
+            </h2>
+          </div>
+          <Blocks blocks={s.blocks.slice(x.from, x.to)} />
+        </section>
+      </section>
+    )
+  }
   return (
     <section className="prose reading" aria-label="הסבר">
       {sections.map((s, i) => (
@@ -922,5 +986,220 @@ function Done({ lesson }: { lesson: Lesson }) {
         )}
       </div>
     </section>
+  )
+}
+
+/** "מצב ספר": the same lesson, read one page at a time on quiet paper. The pages come from bookPages:
+ *  one topic each, so a turn of the page is a step forward in the subject. Buttons, arrow keys and a
+ *  swipe turn pages; the exact place (page and scroll) is kept per lesson on this device. */
+export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: number | 'done'; part?: number }) {
+  const p = useProgress()
+  const screens = lessonScreens(lesson)
+  const pages = useMemo(() => bookPages(lesson), [lesson])
+  const posKey = `${courseMeta.id}:${lesson.id}`
+  const [noteOpen, setNoteOpen] = useState(false)
+  const [panel, setPanel] = useState(false)
+  const closeNote = useCallback(() => setNoteOpen(false), [])
+  const mainRef = useRef<HTMLElement>(null)
+  const hasNote = !!p.notes[lesson.id]?.trim()
+  const unit = getUnit(lesson.unitId)
+
+  // Opened without a page (from "continue", the lesson list, or the switch from scrolling): back to where the reader stopped.
+  const saved = useMemo(() => bookPos(posKey), [posKey])
+  const restoring = part === undefined && step !== 'done' && saved?.step === step
+  const at = step === 'done' ? -1 : pages.findIndex((x) => x.step === step && x.part === (part ?? (restoring ? saved!.part : 0)))
+  const index = at >= 0 ? at : pages.findIndex((x) => x.step === step)
+  const page = index >= 0 ? pages[index] : null
+  const screen = page ? screens[page.step] : null
+
+  // The book look applies to the whole page (body included) while the book is open.
+  useEffect(() => {
+    document.documentElement.dataset.reading = 'book'
+    return () => {
+      delete document.documentElement.dataset.reading
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!page) return
+    setActive(lesson.id, page.step)
+    const y = restoring && saved && saved.part === page.part ? saved.y : 0
+    scrollTo(0, y)
+    if (!restoring) saveBookPos(posKey, { ...page, y: 0 })
+    mainRef.current?.focus({ preventScroll: true })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lesson.id, page?.step, page?.part])
+
+  // Remember the scroll position inside the page.
+  useEffect(() => {
+    if (!page) return
+    let timer = 0
+    const onScroll = () => {
+      clearTimeout(timer)
+      timer = window.setTimeout(() => saveBookPos(posKey, { ...page, y: Math.round(scrollY) }), 250)
+    }
+    addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      clearTimeout(timer)
+      removeEventListener('scroll', onScroll)
+    }
+  }, [posKey, page])
+
+  const goPage = (i: number) => go(`lesson/${lesson.id}/${pages[i].step}.${pages[i].part}`)
+  const quizLocked = lesson.mode === 'check' && !p.submitted[lesson.id]
+  const firstQuestion = screens.findIndex((x) => x.kind === 'practice')
+  const resumeAt = () => {
+    const open = lesson.questions.findIndex((q) =>
+      lesson.mode === 'check' ? !isAnswered(q, p.choices[q.id]) : !practiceState(p.tries[q.id] ?? [], q.answerId).done,
+    )
+    if (open >= 0) return screens.findIndex((x) => x.kind === 'practice' && x.q === open)
+    const submit = screens.findIndex((x) => x.kind === 'submit')
+    return submit >= 0 ? submit : firstQuestion
+  }
+  let blockNext: string | null = null
+  if (screen?.kind === 'practice' && lesson.mode === 'practice') {
+    const q = lesson.questions[screen.q]
+    if (!practiceState(p.tries[q.id] ?? [], q.answerId).done) blockNext = 'בחר תשובה כדי להמשיך'
+  }
+  if (screen?.kind === 'submit' && quizLocked)
+    blockNext = lesson.transfer ? 'משימת היישום נפתחת אחרי הגשת המבדק' : 'הגש את המבדק כדי לסיים'
+  const isLast = index === pages.length - 1
+  const finish = () => {
+    completeLesson(lesson.id)
+    go(`lesson/${lesson.id}/done`)
+  }
+  const next = () => {
+    if (!page || blockNext) return
+    if (isLast) return finish()
+    const n = pages[index + 1]
+    // Entering the questions resumes at the first one not yet answered, as in the regular view.
+    if (n.step === firstQuestion && n.step !== page.step) {
+      const r = resumeAt()
+      return go(`lesson/${lesson.id}/${r}.0`)
+    }
+    goPage(index + 1)
+  }
+  const prev = () => {
+    if (step === 'done') return goPage(pages.length - 1)
+    if (index > 0) goPage(index - 1)
+  }
+  usePageTurn(next, prev, noteOpen || panel)
+  useEffect(() => {
+    if (!panel) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setPanel(false)
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  }, [panel])
+
+  return (
+    <div className="book-shell">
+      <header className="book-top">
+        <div className="book-actions">
+          <HomeButton />
+          <SyllabusButton />
+        </div>
+        <p className="book-title" title={lesson.title}>
+          <span className="book-kicker">
+            {unit?.number ? `יחידה ${unit.number} · ` : ''}שיעור {lesson.number}
+          </span>
+          <span className="book-name">{lesson.title}</span>
+        </p>
+        <div className="book-actions">
+          <button
+            className="icon-btn book-aa"
+            aria-expanded={panel}
+            aria-label="הגדרות הקריאה"
+            title="הגדרות הקריאה"
+            onClick={() => setPanel((x) => !x)}
+          >
+            <span aria-hidden="true">
+              <span className="aa-small">א</span>א
+            </span>
+          </button>
+          <BookToggle compact />
+          <NoteButton hasNote={hasNote} onClick={() => setNoteOpen(true)} />
+        </div>
+      </header>
+      {panel && (
+        <div className="book-panel" role="dialog" aria-label="הגדרות הקריאה">
+          <BookControls />
+          <div className="book-panel-foot">
+            <button className="link" onClick={() => setSetting('book', false)}>
+              מעבר לגלילה רגילה
+            </button>
+            <button className="btn" onClick={() => setPanel(false)}>
+              סגור
+            </button>
+          </div>
+        </div>
+      )}
+      <NoteSheet lesson={lesson} open={noteOpen} onClose={closeNote} />
+
+      <main className="page lesson book-page" ref={mainRef} tabIndex={-1}>
+        {!screen || !page ? (
+          <Done lesson={lesson} />
+        ) : (
+          <>
+            {index === 0 && (
+              <header className="lesson-head">
+                <h1>{lesson.title}</h1>
+                {lesson.subtitle && (
+                  <p className="lesson-sub" dir="ltr" lang="en">
+                    {lesson.subtitle}
+                  </p>
+                )}
+                <p className="meta row-meta">
+                  <span>כ-{lesson.minutes} דקות</span>
+                  <span>{unit?.number ? `יחידה ${unit.number}: ${unit.title}` : 'מבוא'}</span>
+                </p>
+                <div className="objective">
+                  <p>
+                    <strong>מטרת השיעור</strong> · <Inline text={lesson.objective} />
+                  </p>
+                  {lesson.objectiveList?.length ? (
+                    <ol>
+                      {lesson.objectiveList.map((it, i) => (
+                        <li key={i}>
+                          <Inline text={it} />
+                        </li>
+                      ))}
+                    </ol>
+                  ) : null}
+                </div>
+              </header>
+            )}
+            <ScreenBody
+              lesson={lesson}
+              screen={screen}
+              screens={screens}
+              goTo={(i) => go(`lesson/${lesson.id}/${i}.0`)}
+              part={page.part}
+            />
+          </>
+        )}
+      </main>
+
+      <footer className="book-nav">
+        <button className="book-turn" disabled={step !== 'done' && index <= 0} onClick={prev}>
+          <span aria-hidden="true">→</span> הקודם
+        </button>
+        <p className="book-count" aria-live="polite">
+          {step === 'done' ? 'סוף השיעור' : `${index + 1} מתוך ${pages.length}`}
+          {screen && <span className="book-step">{STEP_LABEL[screenStep(screen)]}</span>}
+        </p>
+        {step === 'done' ? (
+          <span className="book-turn-spacer" aria-hidden="true" />
+        ) : (
+          <button className="book-turn next" disabled={!!blockNext} onClick={next} aria-describedby={blockNext ? 'book-hint' : undefined}>
+            {isLast ? 'סיום' : 'הבא'} <span aria-hidden="true">{isLast ? '✓' : '←'}</span>
+          </button>
+        )}
+        {blockNext && (
+          <p id="book-hint" className="book-hint">
+            {blockNext}
+          </p>
+        )}
+      </footer>
+    </div>
   )
 }

@@ -26,7 +26,8 @@ import {
   setCompleted,
   useProgress,
 } from './progress'
-import { LessonView } from './Lesson'
+import { BookLessonView, LessonView } from './Lesson'
+import { BookToggle } from './Book'
 import { Owl, owlLine } from './Owl'
 import { SettingsPage } from './Settings'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
@@ -76,7 +77,14 @@ export default function App() {
     d.spacing = p.spacing
     if (p.theme === 'system') delete d.theme
     else d.theme = p.theme
-  }, [p.textSize, p.font, p.spacing, p.theme])
+    // Book mode's look; the CSS uses it only while a lesson is open in book mode (html[data-reading='book']).
+    d.paper = p.bookPaper
+    d.bookFont = p.bookFont
+    const s = document.documentElement.style
+    s.setProperty('--book-size', `${p.bookSize}px`)
+    s.setProperty('--book-leading', String(p.bookLeading))
+    s.setProperty('--book-width', `${p.bookWidth}px`)
+  }, [p.textSize, p.font, p.spacing, p.theme, p.bookPaper, p.bookFont, p.bookSize, p.bookLeading, p.bookWidth])
 
   // English words inside Hebrew text are scaled to the chosen font (see matchLatinSize).
   useEffect(() => {
@@ -116,8 +124,14 @@ export default function App() {
   else if (rest[0] === 'lesson' && rest[1] && getLesson(rest[1])) {
     const lesson = getLesson(rest[1])!
     const screens = lessonScreens(lesson)
-    const step = rest[2] === 'done' ? 'done' : Math.min(Math.max(Number(rest[2]) || 0, 0), screens.length - 1)
-    view = <LessonView key={lesson.id} lesson={lesson} step={step} />
+    // In book mode a screen can span several pages: /lesson/<id>/<step>.<page>
+    const [s, part] = (rest[2] ?? '').split('.')
+    const step = s === 'done' ? 'done' : Math.min(Math.max(Number(s) || 0, 0), screens.length - 1)
+    view = p.book ? (
+      <BookLessonView key={lesson.id} lesson={lesson} step={step} part={part === undefined ? undefined : Number(part) || 0} />
+    ) : (
+      <LessonView key={lesson.id} lesson={lesson} step={step} />
+    )
   } else if (rest[0] === 'syllabus') view = <Syllabus />
   else if (rest[0] === 'glossary') view = <GlossaryPage />
   else if (rest[0] === 'summaries') view = <SummariesPage />
@@ -136,11 +150,12 @@ export default function App() {
           </button>
         </div>
       )}
-      <DeskBar
+      {/* A lesson in book mode has its own quiet header instead of the bar. */}
+      {!(p.book && !isAcademy && !isSettings && rest[0] === 'lesson') && <DeskBar
         isAcademy={isAcademy}
         lessonId={!isAcademy && !isSettings && rest[0] === 'lesson' && getLesson(rest[1]) ? rest[1] : null}
         noteHere={rest[2] !== 'done'}
-      />
+      />}
       {view}
       <TermSheet />
       <UpdatePrompt />
@@ -187,6 +202,7 @@ function DeskBar({ isAcademy, lessonId, noteHere }: { isAcademy: boolean; lesson
           <NoteButton hasNote={!!p.notes[lesson.id]?.trim()} onClick={() => dispatchEvent(new Event(OPEN_NOTE))} />
         )}
         {/* In a lesson: home and lesson list on the right, note and settings on the left. */}
+        {lesson && <BookToggle />}
         {lesson && <SettingsButton />}
       </div>
     </nav>

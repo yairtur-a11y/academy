@@ -8,6 +8,7 @@ import {
   type Settings,
 } from './progress'
 import { courseMeta } from './content'
+import { BookControls } from './Book'
 import { exportLog, logCount, sendKey, sendLog, setSendKey } from './log'
 import { lastSync, syncProgress } from './sync'
 import { BackBar } from './ui'
@@ -124,6 +125,21 @@ export function SettingsPage() {
             גשם״.
           </p>
         </div>
+      </section>
+
+      <section aria-labelledby="s-book">
+        <h2 id="s-book" className="settings-h">מצב ספר</h2>
+        <fieldset className="setting">
+          <legend>קריאה בעמודים</legend>
+          <label className="switch-row">
+            <input type="checkbox" role="switch" checked={p.book} onChange={(e) => setSetting('book', e.target.checked)} />
+            <span>
+              במקום גלילה ארוכה, השיעור מחולק לעמודים לפי נושאים, על רקע בגוון נייר. מדפדפים בכפתורים שבתחתית, בחצים במקלדת
+              או בהחלקה באייפון. אפשר לעבור בין המצבים גם מתוך השיעור.
+            </span>
+          </label>
+        </fieldset>
+        <BookControls />
       </section>
 
       <section aria-labelledby="s-learn">
