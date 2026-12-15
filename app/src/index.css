@@ -1467,3 +1467,6 @@ html[data-reading='book'] .book-shell .page.lesson { padding-block-end: calc(110
 
 /* a blank to fill in ("___" in the content): one continuous line on the baseline */
 .blank { display: inline-block; inline-size: 3.2em; block-size: 1em; border-block-end: 2px solid currentColor; vertical-align: -0.12em; margin-inline: 0.2em; }
+
+/* the lesson number beside its name in the lesson list */
+.row-num { display: inline-block; min-inline-size: 1.6em; margin-inline-end: 6px; color: var(--ink-2); font-weight: 600; font-variant-numeric: tabular-nums; }

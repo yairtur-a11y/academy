@@ -533,10 +533,14 @@ function Syllabus() {
                       aria-label={`שיעור ${l.number}: ${done ? 'נלמד. לחץ לביטול הסימון' : 'סמן כנלמד'}`}
                       onClick={() => setCompleted(id, !done)}
                     >
-                      <span aria-hidden="true">{done ? '✓' : l.number}</span>
+                      <span aria-hidden="true">{done ? '✓' : ''}</span>
                     </button>
                     <a href={href(`lesson/${id}/${step}`)} className="row-link">
-                      <span className="row-title">{l.title}</span>
+                      {/* the lesson's number stays beside its name, done or not (the circle only marks done) */}
+                      <span className="row-title">
+                        <span className="row-num">{l.number}</span>
+                        {l.title}
+                      </span>
                       <span className="meta row-meta">
                         <span>כ-{l.minutes} דק׳</span>
                         {l.mode === 'check' && <span>מבדק</span>}
