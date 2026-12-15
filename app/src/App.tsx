@@ -402,7 +402,7 @@ function Home() {
         <Owl
           mood="curious"
           size={96}
-          line={done || continuePoint(lessons, p)?.inProgress ? owlLine(courseMeta.id, "Let's keep going.", 'ממשיכים?') : owlLine(courseMeta.id, 'Ready to learn?', 'מוכנים להתחיל?')}
+          line={done || continuePoint(lessons, p)?.inProgress ? owlLine("Let's keep going.", 'ממשיכים?') : owlLine('Ready to learn?', 'מוכנים להתחיל?')}
         />
         {courseMeta.kind && <p className="band-kind">{courseMeta.kind}</p>}
         <h1>{courseMeta.title}</h1>
@@ -482,7 +482,7 @@ function Syllabus() {
         <h1>רשימת שיעורים</h1>
         <SettingsButton />
       </header>
-      <Owl mood="curious" size={80} line={owlLine(courseMeta.id, 'Pick a lesson.', 'בוחרים שיעור?')} />
+      <Owl mood="curious" size={80} line={owlLine('Pick a lesson.', 'בוחרים שיעור?')} />
 
       <div className="segmented" role="radiogroup" aria-label="אילו שיעורים להציג">
         {(

@@ -20,6 +20,9 @@ const OUT_DIR = resolve(here, '..', 'src', 'content')
 const errors = []
 let currentCourse = ''
 const fail = (where, msg) => errors.push(`${currentCourse ? currentCourse + ' › ' : ''}${where}: ${msg}`)
+// Something the authoring guide asks for, but that older lessons may still lack: reported, and the build goes on.
+const warnings = []
+const warn = (where, msg) => warnings.push(`${currentCourse ? currentCourse + ' › ' : ''}${where}: ${msg}`)
 
 // ---------- Markdown -> simple block tree ----------
 
@@ -367,9 +370,10 @@ function parseFix(blocks, where) {
   let after = explain
   if (options) {
     const wi = explain.findIndex((b) => b.t === 'ul' && b.items.every((it) => OPTION_ITEM.test(it)))
-    // Required in the English courses; older courses may still have one running paragraph.
+    // Asked for in every course (one paragraph per option, shown by OptionWhy); older lessons may still have one
+    // running paragraph, which is shown as it is and reported here.
     if (wi < 0) {
-      if (/^english/.test(where)) fail(where, 'fix: "הסבר:" needs one item per fix ("- **א׳.** …")')
+      warn(where, 'fix: "הסבר:" needs one item per fix ("- **א׳.** …")')
     } else {
       why = {}
       for (const it of explain[wi].items) {
@@ -881,14 +885,16 @@ function readGlossary(md) {
 // ---------- course.md ----------
 // "# Title" followed by "**key** · value" lines, like the lesson header.
 
-const META_KEYS = { 'שם קצר': 'short', 'סוג': 'kind', 'תיאור': 'description', 'מצב': 'status' }
+const META_KEYS = { 'שם קצר': 'short', 'סוג': 'kind', 'תיאור': 'description', 'מצב': 'status', 'שפת הלימוד': 'language' }
+// The language being taught, when it is not Hebrew: the owl then speaks it. Absent = Hebrew.
+const LANGUAGES = { 'עברית': 'he', 'אנגלית': 'en' }
 // archived: an older edition, hidden from the home screen; its saved progress stays on the device
 const STATUS = { 'פורסם': 'published', 'טיוטה': 'draft', 'ארכיון': 'archived' }
 
 function readMeta(md) {
   const blocks = blocksFrom(md)
   const title = blocks.find((b) => b.t === 'h' && b.depth === 1)?.text ?? ''
-  const meta = { title, short: '', kind: '', description: '', status: '' }
+  const meta = { title, short: '', kind: '', description: '', status: '', language: 'עברית' }
   for (const b of blocks) {
     if (b.t !== 'p') continue
     const m = stripBold(b.text).match(/^(.+?)\s*·\s*([\s\S]+)$/)
@@ -898,6 +904,8 @@ function readMeta(md) {
   if (!meta.short) meta.short = meta.title
   if (!STATUS[meta.status]) fail('course.md', `status (מצב) should be ${Object.keys(STATUS).join(' / ')}`)
   meta.status = STATUS[meta.status] ?? 'draft'
+  if (!LANGUAGES[meta.language]) fail('course.md', `language (שפת הלימוד) should be ${Object.keys(LANGUAGES).join(' / ')}`)
+  meta.language = LANGUAGES[meta.language] ?? 'he'
   return meta
 }
 
@@ -1046,6 +1054,7 @@ for (const { id, meta, units, lessons, glossary } of built) {
 }
 writeFileSync(join(OUT_DIR, 'catalog.json'), JSON.stringify(catalog, null, 1))
 console.log(`-> src/content/ (${catalog.length} courses)`)
+if (warnings.length) console.log(`To improve (${warnings.length}), see docs/authoring-guide.md:\n- ` + warnings.join('\n- '))
 
 // Proofreading: English words that merge across punctuation in a Hebrew sentence (see proof.mjs).
 const proof = []

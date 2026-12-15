@@ -1,6 +1,5 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react'
 import {
-  courseMeta,
   findQuestion,
   findSection,
   getLesson,
@@ -83,7 +82,7 @@ export function GlossaryPage() {
   return (
     <main className="page tool">
       <BackBar title="מילון מונחים" />
-      <Owl mood="reading" size={80} line={owlLine(courseMeta.id, 'Look it up.', 'מחפשים מונח?')} />
+      <Owl mood="reading" size={80} line={owlLine('Look it up.', 'מחפשים מונח?')} />
       <label className="sr-only" htmlFor="gsearch">
         חיפוש מונח
       </label>
@@ -168,7 +167,7 @@ export function SummariesPage() {
   return (
     <main className="page tool">
       <BackBar title="סיכומים" />
-      <Owl mood="reading" size={80} line={owlLine(courseMeta.id, 'Quick recap.', 'סיכום קצר.')} />
+      <Owl mood="reading" size={80} line={owlLine('Quick recap.', 'סיכום קצר.')} />
       <div className="segmented" role="group" aria-label="אילו שיעורים להציג">
         <button aria-pressed={!all} onClick={() => setAll(false)}>
           שיעורים שהשלמתי
@@ -254,7 +253,7 @@ export function NotesPage() {
   return (
     <main className="page tool">
       <BackBar title="ההערות שלי" />
-      <Owl mood="curious" size={80} line={owlLine(courseMeta.id, 'Your notes.', 'ההערות שלך.')} />
+      <Owl mood="curious" size={80} line={owlLine('Your notes.', 'ההערות שלך.')} />
       {withNotes.length === 0 ? (
         <p className="empty">
           עדיין אין הערות. בתוך שיעור, לחץ על <span aria-hidden="true">✎</span> בראש המסך כדי לכתוב הערה.
@@ -313,7 +312,7 @@ export function ReviewPage() {
     return (
       <main className="page tool">
         <BackBar title="חזרה מרווחת" />
-        <Owl mood="celebrate" size={96} line={owlLine(courseMeta.id, 'All caught up!', 'הכול מעודכן!')} />
+        <Owl mood="celebrate" size={96} line={owlLine('All caught up!', 'הכול מעודכן!')} />
         <div className="card review-empty">
           {total === 0 ? (
             <p>
@@ -335,7 +334,7 @@ export function ReviewPage() {
       <main className="page tool">
         <BackBar title="חזרה מרווחת" />
         <div className="done">
-          <Owl mood="review" size={140} line={owlLine(courseMeta.id, 'Nice work!', 'עבודה יפה!')} />
+          <Owl mood="review" size={140} line={owlLine('Nice work!', 'עבודה יפה!')} />
           <h1>סיימת את החזרה להיום</h1>
           <p className="lede">
             {right} מתוך {queue.length} נכונות
@@ -441,7 +440,7 @@ export function ReviewPage() {
     <div className="lesson-shell">
       <BackBar title="חזרה מרווחת" />
       <main className="page lesson" ref={topRef}>
-        {i === 0 && <Owl mood="review" size={88} line={owlLine(courseMeta.id, 'Remember this one?', 'זוכרים את זה?')} />}
+        {i === 0 && <Owl mood="review" size={88} line={owlLine('Remember this one?', 'זוכרים את זה?')} />}
         <div className="q-progress">
           <p className="eyebrow">
             פריט {i + 1} מתוך {queue.length} · {where}

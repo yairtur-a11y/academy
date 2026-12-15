@@ -128,6 +128,8 @@ export type CourseMeta = {
   kind: string
   description: string
   status: 'published' | 'draft' | 'archived'
+  /** The language the course teaches, when not Hebrew ('en'): the owl speaks it. From course.md, "שפת הלימוד". */
+  language: 'he' | 'en'
   /** The cover colour on the academy home, like #2f5d50. White text sits on it. */
   lessons: number
   units: number

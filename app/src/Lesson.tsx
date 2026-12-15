@@ -179,9 +179,9 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
             {step === 0 && (
               <header className="lesson-head">
                 {lesson.mode === 'check' ? (
-                  <Owl mood="thinking" size={96} line={owlLine(courseMeta.id, 'Your turn!', 'עכשיו תורך!')} />
+                  <Owl mood="thinking" size={96} line={owlLine('Your turn!', 'עכשיו תורך!')} />
                 ) : (
-                  <Owl mood="reading" size={96} line={owlLine(courseMeta.id, "Let's look closely.", 'נקרא יחד.')} />
+                  <Owl mood="reading" size={96} line={owlLine("Let's look closely.", 'נקרא יחד.')} />
                 )}
                 <h1>{lesson.title}</h1>
                 {lesson.subtitle && (
@@ -350,41 +350,18 @@ function ScreenBody({
     case 'explain':
       return (
         <>
-          {!part && <Owl mood="hint" size={80} start line={owlLine(courseMeta.id, "Here's the key idea.", 'הנה העיקר.')} />}
+          {!part && <Owl mood="hint" size={80} start line={owlLine("Here's the key idea.", 'הנה העיקר.')} />}
           <Explain lesson={lesson} part={part} />
         </>
       )
     case 'example': {
       const ex = lesson.example!
       const title = `דוגמה מודרכת${ex.subtitle ? ` · ${ex.subtitle}` : ''}`
-      // Book mode in an English course: the worked example and its "נסה בעצמך" carry their own owl and label.
-      if (marked())
-        return (
-          <section aria-label="דוגמה מודרכת" className="prose book-marked">
-            <BookBlocks blocks={ex.blocks} worked={title} />
-            {ex.enrichment && <BookBlocks blocks={[{ t: 'details', summary: `להעמקה: ${ex.enrichment.summary}`, blocks: ex.enrichment.blocks }]} />}
-          </section>
-        )
+      // The worked example and its "נסה בעצמך" carry their own owl and label (in every course, layout and look).
       return (
-        <section aria-label="דוגמה מודרכת">
-          <Owl mood="curious" size={80} start line={owlLine(courseMeta.id, "Let's see it in action.", 'נראה דוגמה.')} />
-          <h2 className="step-title">{title}</h2>
-          <div className="prose example">
-            <Blocks blocks={ex.blocks} />
-          </div>
-          {ex.enrichment && (
-            <details className="disclosure enrichment">
-              <summary>
-                <span className="tag">העשרה</span>
-                <span className="summary-text">
-                  <Inline text={ex.enrichment.summary} />
-                </span>
-              </summary>
-              <div className="disclosure-body prose">
-                <Blocks blocks={ex.enrichment.blocks} />
-              </div>
-            </details>
-          )}
+        <section aria-label="דוגמה מודרכת" className="prose book-marked">
+          <BookBlocks blocks={ex.blocks} worked={title} />
+          {ex.enrichment && <BookBlocks blocks={[{ t: 'details', summary: `להעמקה: ${ex.enrichment.summary}`, blocks: ex.enrichment.blocks }]} />}
         </section>
       )
     }
@@ -405,7 +382,7 @@ function ScreenBody({
       return (
         <section aria-label={`שאלה ${n} מתוך ${total}`}>
           {screen.q === 0 && lesson.mode === 'practice' && (
-            <Owl mood="thinking" size={72} start line={owlLine(courseMeta.id, 'Your turn!', 'עכשיו תורך!')} />
+            <Owl mood="thinking" size={72} start line={owlLine('Your turn!', 'עכשיו תורך!')} />
           )}
           <QuestionProgress lesson={lesson} current={screen.q} />
           {/* Book mode: the case is a page of its own, so each question can open it in place. */}
@@ -456,9 +433,8 @@ function Explain({ lesson, part }: { lesson: Lesson; part?: number }) {
   if (part !== undefined) {
     const x = explainParts(lesson)[part]
     if (!x) return null
-    const B = marked() ? BookBlocks : Blocks
     return (
-      <section className={`prose reading${marked() ? ' book-marked' : ''}`} aria-label="הסבר">
+      <section className="prose reading book-marked" aria-label="הסבר">
         {x.pieces.map(({ s, from, to }) => (
           <section key={`${s}.${from}`} data-sec={s}>
             <div className="section-head">
@@ -467,7 +443,7 @@ function Explain({ lesson, part }: { lesson: Lesson; part?: number }) {
                 {from > 0 && <span className="cont"> (המשך)</span>}
               </h2>
             </div>
-            <B blocks={sections[s].blocks.slice(from, to)} />
+            <BookBlocks blocks={sections[s].blocks.slice(from, to)} />
           </section>
         ))}
         {x.enrich && (
@@ -500,7 +476,7 @@ function Explain({ lesson, part }: { lesson: Lesson; part?: number }) {
               <Inline text={s.heading} />
             </h2>
           </div>
-          {marked() ? <BookBlocks blocks={s.blocks} /> : <Blocks blocks={s.blocks} />}
+          <BookBlocks blocks={s.blocks} />
         </section>
       ))}
       {lesson.enrichments.length > 0 && (
@@ -942,11 +918,11 @@ function Done({ lesson }: { lesson: Lesson }) {
   return (
     <section className="done" aria-live="polite">
       {unitEnd ? (
-        <Owl mood="graduate" size={140} line={owlLine(courseMeta.id, 'Unit complete!', 'היחידה הושלמה!')} />
+        <Owl mood="graduate" size={140} line={owlLine('Unit complete!', 'היחידה הושלמה!')} />
       ) : q && q.last / q.total < 0.8 ? (
-        <Owl mood="encourage" size={140} line={owlLine(courseMeta.id, 'Almost there!', 'כמעט!')} />
+        <Owl mood="encourage" size={140} line={owlLine('Almost there!', 'כמעט!')} />
       ) : (
-        <Owl mood="celebrate" size={140} line={owlLine(courseMeta.id, 'Well done!', 'כל הכבוד!')} />
+        <Owl mood="celebrate" size={140} line={owlLine('Well done!', 'כל הכבוד!')} />
       )}
       <h1>{unitEnd ? `סיימת את יחידה ${unit!.number}` : 'השיעור הושלם'}</h1>
       <p className="lede">{lesson.title}</p>
@@ -1181,9 +1157,6 @@ export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: n
     </div>
   )
 }
-
-/** The kinds of content are marked in book mode in the English courses (the approved design was made for them). */
-const marked = () => courseMeta.id.startsWith('english')
 
 /** The lesson's top bar: the quiet one of the book look, or the regular one (on a computer the fixed bar in App.tsx takes its place). */
 function LessonTop({ lesson, look, hasNote, onNote }: { lesson: Lesson; look: boolean; hasNote: boolean; onNote: () => void }) {

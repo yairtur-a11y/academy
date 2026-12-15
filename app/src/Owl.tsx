@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { courseMeta } from './content'
 import celebrate from './assets/owl/celebrate.svg'
 import correct from './assets/owl/correct.svg'
 import curious from './assets/owl/curious.svg'
@@ -35,7 +36,7 @@ export function VerdictOwl({ right }: { right: boolean }) {
   return <img className="verdict-owl" src={right ? art.correct : art.encourage} alt="" width={56} height={56} />
 }
 
-/** The owl speaks English in the English courses and Hebrew elsewhere. */
-export function owlLine(courseId: string, en: string, he: string) {
-  return courseId.startsWith('english') ? en : he
+/** The owl speaks the language the course teaches (course.md, "שפת הלימוד"), and Hebrew otherwise. */
+export function owlLine(en: string, he: string) {
+  return courseMeta.language === 'en' ? en : he
 }
