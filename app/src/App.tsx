@@ -1,3 +1,4 @@
+import { assessments, Placement } from './Placement'
 import { useEffect, useState } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import {
@@ -93,7 +94,8 @@ export default function App() {
   }, [p.font])
 
   // #/ is the academy home and needs no course. Settings use the open course (its reset button acts on it).
-  const isAcademy = route.length === 0
+  const test = route[0] === 'placement' ? assessments.find(t=>t.id===route[1]) : undefined
+  const isAcademy = route.length === 0 || !!test
   const isSettings = route[0] === 'settings'
   const routeCourse = findCourse(route[0])?.id
   const fallback = findCourse(loadedCourseId() ?? lastCourseId() ?? undefined)?.id ?? catalog[0]?.id
@@ -127,7 +129,7 @@ export default function App() {
   const rest = routeCourse ? route.slice(1) : route
 
   let view
-  if (isAcademy) view = <AcademyHome />
+  if (isAcademy) view = test ? <Placement key={test.id} test={test}/> : <AcademyHome />
   else if (isSettings) view = <SettingsPage />
   else if (rest[0] === 'lesson' && rest[1] && getLesson(rest[1])) {
     const lesson = getLesson(rest[1])!
@@ -340,6 +342,7 @@ function AcademyHome() {
         {total > 0 && <p>{total === 1 ? 'שיעור אחד הושלם' : `${total} שיעורים הושלמו`}</p>}
       </header>
 
+      {assessments.map(t=><a dir="ltr" className="placementLink" key={t.id} href={"#/placement/"+t.id}>{t.title} →</a>)}
       <ul className="course-rows">
         {courses.map((c) => (
           <CourseRow key={c.id} c={c} />

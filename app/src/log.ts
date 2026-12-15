@@ -137,10 +137,17 @@ export async function sendLog(): Promise<{ ok: boolean; message: string }> {
   if (!key) return { ok: false, message: 'קודם צריך להדביק את מפתח השליחה.' }
   const now = new Date().toISOString()
   const body = JSON.stringify({ exported: now, entries: read() }, null, 1)
+  return uploadReport(body, 'academy-log')
+}
+
+export async function uploadReport(body: string, prefix: 'academy-log' | 'placement') {
+  const key = sendKey()
+  if (!key) return {ok:false,message:'Missing key'}
+  const now = new Date().toISOString()
   const bytes = new TextEncoder().encode(body)
   let bin = ''
   for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
-  const path = `logs/academy-log-${now.replace(/[:.]/g, '-')}.json`
+  const path = `logs/${prefix}-${now.replace(/[:.]/g, '-')}.json`
   try {
     const res = await fetch(`https://api.github.com/repos/${SEND_REPO}/contents/${path}`, {
       method: 'PUT',
