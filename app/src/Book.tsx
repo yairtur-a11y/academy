@@ -359,10 +359,14 @@ export function ViewMenu({ variant = 'icon' }: { variant?: 'icon' | 'pill' | 'ba
         title="תצוגה"
         onClick={() => setOpen((x) => !x)}
       >
-        <span className="view-glyph" aria-hidden="true">
-          <span className="aa-small">א</span>א
-        </span>
-        {variant !== 'icon' && <span className={variant === 'bar' ? 'icon-text' : undefined}>תצוגה</span>}
+        {/* the glyph only where there is no room for the word (the phone's tabs row) */}
+        {variant === 'icon' ? (
+          <span className="view-glyph" aria-hidden="true">
+            <span className="aa-small">א</span>א
+          </span>
+        ) : (
+          <span className={variant === 'bar' ? 'icon-text' : undefined}>תצוגה</span>
+        )}
       </button>
       {open && (
         <>

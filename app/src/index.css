@@ -887,6 +887,9 @@ mark.hl.bad { background: #f6c8c2; }
 @media (min-width: 900px) and (hover: hover) {
   .icon-btn { display: inline-flex; align-items: center; gap: 8px; min-block-size: 52px; padding-inline: 16px; font: inherit; font-weight: 600; white-space: nowrap; }
   .icon-btn svg { inline-size: 24px; block-size: 24px; }
+  /* the icon sits on the middle of the label, not on its baseline */
+  .icon-btn > span[aria-hidden] { display: flex; }
+  .icon-btn svg { display: block; }
   .icon-text { display: inline; }
 }
 
@@ -894,7 +897,7 @@ mark.hl.bad { background: #f6c8c2; }
    and their sticky headers sit under the bar. On a phone the bar is hidden. */
 .desk-bar { display: none; }
 @media (min-width: 900px) and (hover: hover) {
-  :root { --desk-h: 72px; }
+  :root { --desk-h: 82px; } /* room above the kicker and below the English subtitle */
   .desk-bar {
     display: flex; align-items: center; justify-content: space-between;
     position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 20; block-size: var(--desk-h);
@@ -1457,3 +1460,7 @@ html[data-reading='book'] .book-shell .page.lesson { padding-block-end: calc(110
 /* cards in the regular look: the regular bars, and the page turner at the bottom on a computer too */
 .cards-shell .page.lesson { padding-block-end: calc(110px + env(safe-area-inset-bottom)); }
 .cards-shell .stepper .step-side, .cards-shell .stepper .step-side-hint { display: none; }
+
+/* cards in the regular look: no step buttons beside the tabs, so the tabs take the whole row, centred */
+.cards-shell .stepper { grid-template-columns: minmax(0, 1fr); }
+.cards-shell .stepper ol { justify-content: center; justify-self: stretch; inline-size: auto; max-inline-size: none; }
