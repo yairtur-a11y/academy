@@ -1168,3 +1168,40 @@ body { font-weight: 400; font-synthesis-weight: none; }
 @media (min-width: 900px) and (hover: hover) {
   .lesson-shell.has-sub .lesson-top { display: none; }
 }
+
+/* Sharp text in the bars on a computer (15.12.2026).
+   Chrome draws a fixed or sticky element on a layer of its own. When that layer is not fully opaque
+   (the floating card has rounded corners and a shadow), or sits on half a pixel (the card was centred
+   in an odd-width page), its text loses the sub-pixel smoothing the page text has, and looks soft.
+   So on a computer the sticky part is a full-width strip in the page colour, starting at x = 0 and with
+   nothing painted outside it; the white card sits inside it and does not stick by itself. At rest
+   nothing in either bar is transformed or animated, and the white text is fully opaque.
+   On a phone the dock is display: contents, so the card works exactly as before. */
+.stepper-dock { display: contents; }
+@media (min-width: 900px) and (hover: hover) {
+  .lesson-shell .stepper-dock {
+    display: block; position: sticky; z-index: 4; inset-block-start: var(--desk-h);
+    background: var(--bg); padding: 14px 12px 8px; overflow: clip; /* 14 + card + 8: the same room as before */
+    transition: inset-block-start 0.2s ease;
+  }
+  .lesson-shell .stepper-dock.nav-hidden { inset-block-start: calc(var(--desk-h) - 140px); pointer-events: none; }
+  .lesson-shell .stepper-dock .stepper,
+  .lesson-shell .stepper-dock .stepper.nav-hidden {
+    position: relative; inset-block-start: auto; margin: 0 auto; transition: none; pointer-events: auto;
+    /* a shadow that stays inside the strip, so the strip stays one opaque rectangle */
+    box-shadow: 0 1px 2px rgb(29 52 71 / 0.08), 0 2px 6px rgb(29 52 71 / 0.10);
+  }
+  .lesson-shell .stepper-dock .stepper::before { display: none; }
+  .desk-bar.in-lesson .top-kicker, .desk-bar.in-lesson .top-sub { color: #fff; }
+  /* 600 keeps the letters of the name open at this size; 700 filled them in on a standard screen. */
+  .desk-bar.in-lesson .top-name { font-weight: 600; }
+}
+@media (min-width: 900px) and (hover: hover) and (prefers-reduced-motion: reduce) {
+  .lesson-shell .stepper-dock { transition: none; }
+}
+@media (min-width: 900px) and (hover: hover) and (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .lesson-shell .stepper-dock .stepper { box-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 3px 10px rgb(0 0 0 / 0.3); }
+}
+@media (min-width: 900px) and (hover: hover) {
+  :root[data-theme='dark'] .lesson-shell .stepper-dock .stepper { box-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 3px 10px rgb(0 0 0 / 0.3); }
+}

@@ -135,35 +135,38 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
       <NoteSheet lesson={lesson} open={noteOpen} onClose={closeNote} />
 
       {screen && (
-        <nav
-          className={`stepper${navHidden ? ' nav-hidden' : ''}`}
-          aria-label="שלבי השיעור"
-          onFocus={() => setNavHidden(false)}
-        >
-          <div className="step-side">{prevButton}</div>
-          <ol>
-            {steps.map((s, i) => {
-              const current = steps.indexOf(screenStep(screen))
-              const first = screens.findIndex((x) => screenStep(x) === s)
-              const locked = s === 'transfer' && quizLocked
-              return (
-                <li key={s}>
-                  <button
-                    className={`step-chip${i === current ? ' current' : ''}${i < current ? ' past' : ''}`}
-                    aria-current={i === current ? 'step' : undefined}
-                    disabled={locked}
-                    onClick={() => goTo(s === 'practice' && steps[current] !== 'practice' ? resumeAt() : first)}
-                  >
-                    {STEP_LABEL[s]}
-                  </button>
-                </li>
-              )
-            })}
-          </ol>
-          <div className="step-side">{nextButton}</div>
-          {blockNext && <p className="nav-hint step-side-hint">{blockNext}</p>}
-          {screen.kind !== 'practice' && screen.kind !== 'submit' && <ReadProgress key={screen.kind} />}
-        </nav>
+        // On a computer the dock is a full-width, opaque strip that carries the floating card: see .stepper-dock.
+        <div className={`stepper-dock${navHidden ? ' nav-hidden' : ''}`}>
+          <nav
+            className={`stepper${navHidden ? ' nav-hidden' : ''}`}
+            aria-label="שלבי השיעור"
+            onFocus={() => setNavHidden(false)}
+          >
+            <div className="step-side">{prevButton}</div>
+            <ol>
+              {steps.map((s, i) => {
+                const current = steps.indexOf(screenStep(screen))
+                const first = screens.findIndex((x) => screenStep(x) === s)
+                const locked = s === 'transfer' && quizLocked
+                return (
+                  <li key={s}>
+                    <button
+                      className={`step-chip${i === current ? ' current' : ''}${i < current ? ' past' : ''}`}
+                      aria-current={i === current ? 'step' : undefined}
+                      disabled={locked}
+                      onClick={() => goTo(s === 'practice' && steps[current] !== 'practice' ? resumeAt() : first)}
+                    >
+                      {STEP_LABEL[s]}
+                    </button>
+                  </li>
+                )
+              })}
+            </ol>
+            <div className="step-side">{nextButton}</div>
+            {blockNext && <p className="nav-hint step-side-hint">{blockNext}</p>}
+            {screen.kind !== 'practice' && screen.kind !== 'submit' && <ReadProgress key={screen.kind} />}
+          </nav>
+        </div>
       )}
       {/* computer: while the tab bar is hidden, the reading line stays under the fixed top bar */}
       {screen && navHidden && screen.kind !== 'practice' && screen.kind !== 'submit' && (
