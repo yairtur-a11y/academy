@@ -56,6 +56,8 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
     mainRef.current?.focus({ preventScroll: true })
   }, [lesson.id, step])
 
+  const [navHidden, setNavHidden] = useAutoHideNav(`${lesson.id}/${step}`)
+
   const quizLocked = lesson.mode === 'check' && !p.submitted[lesson.id]
   const screen = step === 'done' ? null : screens[step]
   const isLast = step !== 'done' && step === screens.length - 1
@@ -128,7 +130,11 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
       <NoteSheet lesson={lesson} open={noteOpen} onClose={closeNote} />
 
       {screen && (
-        <nav className="stepper" aria-label="שלבי השיעור">
+        <nav
+          className={`stepper${navHidden ? ' nav-hidden' : ''}`}
+          aria-label="שלבי השיעור"
+          onFocus={() => setNavHidden(false)}
+        >
           <div className="step-side">{prevButton}</div>
           <ol>
             {steps.map((s, i) => {
@@ -153,6 +159,10 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
           {blockNext && <p className="nav-hint step-side-hint">{blockNext}</p>}
           {screen.kind !== 'practice' && screen.kind !== 'submit' && <ReadProgress key={screen.kind} />}
         </nav>
+      )}
+      {/* computer: while the tab bar is hidden, the reading line stays under the fixed top bar */}
+      {screen && navHidden && screen.kind !== 'practice' && screen.kind !== 'submit' && (
+        <ReadProgress key={`desk-${screen.kind}`} desk />
       )}
 
       <main className="page lesson" ref={mainRef} tabIndex={-1}>
@@ -209,8 +219,50 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
   )
 }
 
+/** On a computer, the lesson's tab bar slides away while you scroll down and comes back when you scroll up,
+ *  move the mouse to the top edge, focus it with the keyboard, or open another part of the lesson.
+ *  On a phone or tablet (no hover, or narrow) it never hides. */
+const DESKTOP = '(min-width: 900px) and (hover: hover)'
+function useAutoHideNav(screenKey: string) {
+  const [hidden, setHidden] = useState(false)
+  useEffect(() => setHidden(false), [screenKey]) // a new part of the lesson starts with the bar shown
+  useEffect(() => {
+    const mq = matchMedia(DESKTOP)
+    let lastY = scrollY
+    let travel = 0 // scroll distance in the current direction since the last change
+    const TOP = 80 // near the top of the page the bar always shows
+    const HIDE_AFTER = 24 // px of downward scroll before hiding
+    const SHOW_AFTER = 6 // px of upward scroll before showing
+    const onScroll = () => {
+      if (!mq.matches) return
+      const y = scrollY
+      const d = y - lastY
+      lastY = y
+      if (y < TOP) { travel = 0; setHidden(false); return }
+      travel = Math.sign(d) === Math.sign(travel) ? travel + d : d
+      if (travel > HIDE_AFTER) setHidden(true)
+      else if (travel < -SHOW_AFTER) setHidden(false)
+    }
+    const onMove = (e: MouseEvent) => {
+      if (!mq.matches) return
+      const deskH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--desk-h')) || 72
+      if (e.clientY < deskH + 16) setHidden(false)
+    }
+    const onMq = () => { if (!mq.matches) setHidden(false) }
+    addEventListener('scroll', onScroll, { passive: true })
+    addEventListener('mousemove', onMove, { passive: true })
+    mq.addEventListener('change', onMq)
+    return () => {
+      removeEventListener('scroll', onScroll)
+      removeEventListener('mousemove', onMove)
+      mq.removeEventListener('change', onMq)
+    }
+  }, [])
+  return [hidden, setHidden] as const
+}
+
 /** A thin bar under the lesson tabs that fills as you scroll down a reading screen. Hidden when the screen fits. */
-function ReadProgress() {
+function ReadProgress({ desk = false }: { desk?: boolean }) {
   const [pct, setPct] = useState<number | null>(null)
   useEffect(() => {
     const update = () => {
@@ -230,7 +282,7 @@ function ReadProgress() {
   }, [])
   if (pct === null) return null
   return (
-    <div className="read-progress" aria-hidden="true">
+    <div className={`read-progress${desk ? ' desk' : ''}`} aria-hidden="true">
       <span style={{ inlineSize: `${pct}%` }} />
     </div>
   )

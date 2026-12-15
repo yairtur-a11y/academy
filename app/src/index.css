@@ -1043,3 +1043,18 @@ h2 { font-weight: 700; }
   .lesson-shell .step-side:first-child .btn { border: 0; background: transparent; }
   .lesson-shell .step-side:first-child .btn:not(:disabled):hover { background: var(--accent-soft); }
 }
+
+/* Computer only: the lesson tab bar slides up behind the fixed top bar while you read (useAutoHideNav).
+   It keeps its place in the page flow, so the text never moves. While it is hidden, a copy of the
+   reading-progress line sits under the top bar. On a phone the bar never hides. */
+.read-progress.desk { display: none; }
+@media (min-width: 900px) and (hover: hover) {
+  .stepper { transition: transform 0.2s ease, opacity 0.2s ease; }
+  .stepper.nav-hidden { transform: translateY(calc(-100% - 50px)); opacity: 0; pointer-events: none; }
+  .lesson-shell .read-progress.desk {
+    display: block; position: fixed; z-index: 19; inset-block-start: var(--desk-h); inset-inline: 0; border-radius: 0;
+  }
+}
+@media (min-width: 900px) and (hover: hover) and (prefers-reduced-motion: reduce) {
+  .stepper { transition: none; }
+}
