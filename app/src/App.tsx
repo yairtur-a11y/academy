@@ -45,6 +45,24 @@ function useRoute() {
   return hash.replace(/^#\/?/, '').split('/').filter(Boolean)
 }
 
+/** In most fonts Latin lowercase is shorter than Hebrew letters, so at the same size an English word
+ *  inside a Hebrew sentence looks smaller. Measure both in the font on screen and set --latin-scale,
+ *  which enlarges Latin runs (.latin) part of the way: enough to look even, not so much that capitals stand out. */
+function matchLatinSize() {
+  const ctx = document.createElement('canvas').getContext('2d')
+  if (!ctx) return
+  ctx.font = `100px ${getComputedStyle(document.body).fontFamily}`
+  const height = (s: string) => {
+    const m = ctx.measureText(s)
+    return m.actualBoundingBoxAscent + m.actualBoundingBoxDescent
+  }
+  const hebrew = (height('ש') + height('מ')) / 2
+  const latin = (height('x') + height('o')) / 2
+  if (!hebrew || !latin) return
+  const scale = Math.min(1.12, Math.max(1, 1 + (hebrew / latin - 1) * 0.45))
+  document.documentElement.style.setProperty('--latin-scale', scale.toFixed(3))
+}
+
 export default function App() {
   const route = useRoute()
   const p = useProgress()
@@ -59,6 +77,12 @@ export default function App() {
     if (p.theme === 'system') delete d.theme
     else d.theme = p.theme
   }, [p.textSize, p.font, p.spacing, p.theme])
+
+  // English words inside Hebrew text are scaled to the chosen font (see matchLatinSize).
+  useEffect(() => {
+    matchLatinSize()
+    document.fonts?.ready.then(matchLatinSize)
+  }, [p.font])
 
   // #/ is the academy home and needs no course. Settings use the open course (its reset button acts on it).
   const isAcademy = route.length === 0

@@ -1089,3 +1089,10 @@ h2 { font-weight: 700; }
   .lesson-shell .stepper { padding-block: 10px 16px; }
   .step-nav.at-questions { justify-content: space-between; }
 }
+
+/* An English word inside Hebrew text: Latin lowercase is shorter than Hebrew letters at the same size,
+   so it is enlarged a little, by a factor measured for the font on screen (matchLatinSize in App.tsx).
+   line-height 1 keeps the slightly larger word from making its line taller.
+   Only inside right-to-left text: an all-English block has no Hebrew to match.
+*/
+:dir(rtl) > .latin { font-size: calc(1em * var(--latin-scale, 1)); line-height: 1; }

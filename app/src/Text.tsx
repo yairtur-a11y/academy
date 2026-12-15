@@ -119,7 +119,7 @@ function isolateLatin(text: string, key: string): ReactNode[] {
     return [
       ...isolateLatin(text.slice(0, q.index), `${key}-a`),
       '״',
-      <bdi dir="ltr" lang="en" key={`${key}-q`}>
+      <bdi dir="ltr" lang="en" className="latin" key={`${key}-q`}>
         {q[1]}
       </bdi>,
       '״',
@@ -132,7 +132,7 @@ function isolateLatin(text: string, key: string): ReactNode[] {
   for (const m of text.matchAll(LTR_RUN)) {
     if (m.index > last) out.push(...checkMarks(text.slice(last, m.index), `${key}-m${i}`))
     out.push(
-      <bdi dir="ltr" key={`${key}-${i++}`}>
+      <bdi dir="ltr" className="latin" key={`${key}-${i++}`}>
         {m[0]}
       </bdi>,
     )
