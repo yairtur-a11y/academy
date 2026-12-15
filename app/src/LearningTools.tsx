@@ -4,7 +4,7 @@ import { setToolState, useProgress } from './progress'
 import { logTool } from './log'
 
 const plain = (t: string) => t.replace(/\*\*/g, '')
-import { Blocks, Inline, ltr } from './Text'
+import { Blocks, Inline, OptionWhy, ltr } from './Text'
 import { SimulateTool, type Simulate } from './Simulator'
 
 // Interactive tools placed inside lesson text (```evidence, ```roles … in the Markdown).
@@ -18,6 +18,9 @@ type Fix = {
   options: Option[] | null
   answerId: string | null
   criteria: string[]
+  /** With fixes to choose from: text above the per-fix explanations, and each fix's explanation. */
+  intro?: Block[]
+  why?: Record<string, string> | null
   explain: Block[]
 }
 type Order = { prompt: Block[]; items: string[]; after: [number, number][] | null; explain: Block[] }
@@ -349,7 +352,20 @@ function FixTool({ id, d }: { id: string; d: Fix }) {
           )}
           {s.shown && (
             <>
-              <Explanation blocks={d.explain} title="תיקון לדוגמה והסבר" />
+              {d.options && d.why ? (
+                <div className="tool-explain" aria-live="polite">
+                  <p className="eyebrow">הסבר</p>
+                  <div className="prose">
+                    {d.intro && <Blocks blocks={d.intro} />}
+                    <OptionWhy
+                      items={d.options.map((o) => ({ label: o.label, text: d.why![o.id] ?? '', correct: o.id === d.answerId }))}
+                    />
+                    <Blocks blocks={d.explain} />
+                  </div>
+                </div>
+              ) : (
+                <Explanation blocks={d.explain} title="תיקון לדוגמה והסבר" />
+              )}
               {d.criteria.length > 0 && (
                 <>
                   <p className="eyebrow">בדיקה עצמית</p>

@@ -112,6 +112,10 @@ function isolate(text: string, key: string): ReactNode[] {
 // qualify, starting with a Latin letter or digit, so the gap between two short quotes (״P״, ״Q״) never matches.
 const EN_QUOTE = /״([A-Za-z0-9][^״֐-׿]*\s[^״֐-׿]*[^\s״])״/
 
+/** An English sentence: starts with a capital letter and has four words or more. A shorter or
+ *  lowercase run ("used to", "when it comes to food") is a phrase and stays inside the Hebrew line. */
+const isSentence = (s: string) => /^[A-Z]/.test(s.trim()) && s.trim().split(/\s+/).filter((w) => /[A-Za-z]/.test(w)).length >= 4
+
 function isolateLatin(text: string, key: string): ReactNode[] {
   const q = text.match(EN_QUOTE)
   if (q && q.index !== undefined) {
@@ -119,7 +123,7 @@ function isolateLatin(text: string, key: string): ReactNode[] {
     return [
       ...isolateLatin(text.slice(0, q.index), `${key}-a`),
       '״',
-      <bdi dir="ltr" lang="en" className="latin" key={`${key}-q`}>
+      <bdi dir="ltr" lang="en" className={`latin${isSentence(q[1]) ? ' sentence' : ''}`} key={`${key}-q`}>
         {q[1]}
       </bdi>,
       '״',
@@ -130,13 +134,20 @@ function isolateLatin(text: string, key: string): ReactNode[] {
   let last = 0
   let i = 0
   for (const m of text.matchAll(LTR_RUN)) {
+    if (m.index < last) continue
     if (m.index > last) out.push(...checkMarks(text.slice(last, m.index), `${key}-m${i}`))
+    // A whole English sentence: it ends where the text ends, or with its own . ? or ! , which it takes
+    // with it. A run that the Hebrew sentence goes on after ("Could you tell me, ולכן …") stays in the line.
+    const rest = text.slice(m.index + m[0].length)
+    const end = rest.match(/^[.?!]/)?.[0] ?? (rest.trim() === '' ? '' : null)
+    const sentence = isSentence(m[0]) && end !== null
+    const tail = sentence ? end! : ''
     out.push(
-      <bdi dir="ltr" className="latin" key={`${key}-${i++}`}>
-        {m[0]}
+      <bdi dir="ltr" className={`latin${sentence ? ' sentence' : ''}`} key={`${key}-${i++}`}>
+        {m[0] + tail}
       </bdi>,
     )
-    last = m.index + m[0].length
+    last = m.index + m[0].length + tail.length
   }
   if (last < text.length) out.push(...checkMarks(text.slice(last), `${key}-m${i}`))
   return out
@@ -227,25 +238,32 @@ export function Inline({ text: raw }: { text: string }) {
 }
 
 /**
- * Why each picked option is right or wrong, shown inside the verdict box under the
- * question (never under the option itself). A lone explanation goes without its label,
- * and a leading "נכון." is dropped because the verdict line already says it.
+ * Why each option is right or wrong, shown inside the verdict box under the question
+ * (never under the option itself). With several options, each gets its own paragraph that
+ * opens with its letter and whether it is right ("א׳ - התשובה הנכונה."), and an English
+ * sentence inside it stands on its own line (see .option-why in index.css). A lone explanation
+ * goes without its label, and a leading "נכון." is dropped because the label or verdict line says it.
  */
-export function OptionWhy({ items }: { items: { label: string; text: string }[] }) {
+export function OptionWhy({ items }: { items: { label: string; text: string; correct?: boolean }[] }) {
   const one = items.length === 1
   return (
-    <>
+    <div className={`option-why${one ? ' one' : ''}`}>
       {items.map((it) => {
         const text = it.text.replace(/^\s*נכון[.!:,]\s*/, '')
         if (!text) return null
         return (
           <p className="verdict-why" key={it.label}>
-            {!one && <strong>{it.label}. </strong>}
+            {!one && (
+              <strong className="why-label">
+                {it.label}
+                {it.correct === undefined ? '' : it.correct ? ' - התשובה הנכונה' : ' - תשובה שגויה'}.{' '}
+              </strong>
+            )}
             <Inline text={text} />
           </p>
         )
       })}
-    </>
+    </div>
   )
 }
 

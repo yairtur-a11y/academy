@@ -340,6 +340,8 @@ function parseRoles(blocks, where) {
   return { prompt: pre.filter((_, i) => i !== li), roles, items, explain: f['הסבר']?.blocks ?? [] }
 }
 
+const OPTION_ITEM = /^\*\*([א-ה])[׳']\.\*\*\s*([\s\S]*)$/
+
 function parseFix(blocks, where) {
   const [pre, f] = fields(blocks)
   const li = lastList(pre)
@@ -357,7 +359,29 @@ function parseFix(blocks, where) {
   const criteria = f['בדיקה עצמית']?.blocks.filter((b) => b.t === 'ul').flatMap((b) => b.items) ?? []
   if (!options && !criteria.length) fail(where, 'fix: give "תיקונים:" with an answer, or "בדיקה עצמית:" for a written fix')
   if (!f['הסבר']?.blocks.length) fail(where, 'fix: missing "הסבר:"')
-  return { prompt: pre.filter((_, i) => i !== li), items, options, answerId, criteria, explain: f['הסבר']?.blocks ?? [] }
+  const explain = f['הסבר']?.blocks ?? []
+  // With fixes to choose from, the explanation gives each fix its own item ("- **א׳.** …"), so the learner
+  // sees at once which explanation belongs to which fix. Text before the list is shown above it, the rest below.
+  let intro = []
+  let why = null
+  let after = explain
+  if (options) {
+    const wi = explain.findIndex((b) => b.t === 'ul' && b.items.every((it) => OPTION_ITEM.test(it)))
+    // Required in the English courses; older courses may still have one running paragraph.
+    if (wi < 0) {
+      if (/^english/.test(where)) fail(where, 'fix: "הסבר:" needs one item per fix ("- **א׳.** …")')
+    } else {
+      why = {}
+      for (const it of explain[wi].items) {
+        const m = it.match(OPTION_ITEM)
+        why[LETTERS[m[1]]] = m[2].trim()
+      }
+      for (const o of options) if (!why[o.id]) fail(where, `fix: "הסבר:" has no item for ${o.label}`)
+      intro = explain.slice(0, wi)
+      after = explain.slice(wi + 1)
+    }
+  }
+  return { prompt: pre.filter((_, i) => i !== li), items, options, answerId, criteria, intro, why, explain: after }
 }
 
 function parseOrder(blocks, where) {

@@ -480,7 +480,7 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
   const wrongs = tries.filter((t) => t !== q.answerId)
   // Explanations for the given option ids, in the order the options appear.
   const why = (ids: string[]) =>
-    q.options.filter((o) => ids.includes(o.id)).map((o) => ({ label: o.label, text: q.feedback[o.id] ?? '' }))
+    q.options.filter((o) => ids.includes(o.id)).map((o) => ({ label: o.label, text: q.feedback[o.id] ?? '', correct: o.id === q.answerId }))
   const verdictRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -723,7 +723,7 @@ function QuestionCard({ q, n, total, mode }: { q: Question; n: number; total: nu
       {revealed && (
         <div className={`verdict ${correct ? 'right' : 'wrong'}`}>
           <p className="verdict-line">{correct ? 'נכון.' : 'לא מדויק.'}</p>
-          <OptionWhy items={q.options.map((o) => ({ label: o.label, text: q.feedback[o.id] ?? '' }))} />
+          <OptionWhy items={q.options.map((o) => ({ label: o.label, text: q.feedback[o.id] ?? '', correct: o.id === q.answerId }))} />
           {q.principle && (
             <Principle text={q.principle} />
           )}

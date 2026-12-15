@@ -540,7 +540,7 @@ function ReviewChoice({ q, chosen, onPick }: { q: Question; chosen: string | und
           <OptionWhy
             items={q.options
               .filter((o) => o.id === q.answerId || o.id === chosen)
-              .map((o) => ({ label: o.label, text: q.feedback[o.id] ?? '' }))}
+              .map((o) => ({ label: o.label, text: q.feedback[o.id] ?? '', correct: o.id === q.answerId }))}
           />
           {q.principle && (
             <Principle text={q.principle} />

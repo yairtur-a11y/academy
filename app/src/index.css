@@ -1096,3 +1096,15 @@ h2 { font-weight: 700; }
    Only inside right-to-left text: an all-English block has no Hebrew to match.
 */
 :dir(rtl) > .latin { font-size: calc(1em * var(--latin-scale, 1)); line-height: 1; }
+
+/* Feedback on several options (15.12.2026): each option is its own paragraph, opening with its letter
+   and whether it is right, with room between them. An English sentence inside stands on its own line,
+   left to right, so it is never lost in the Hebrew around it. */
+.option-why { display: flex; flex-direction: column; gap: 12px; margin-block: 8px 12px; }
+.option-why .verdict-why { margin: 0; }
+.option-why .why-label { color: var(--ink); }
+.option-why:not(.one) .verdict-why bdi.latin.sentence {
+  display: block; direction: ltr; text-align: left; unicode-bidi: isolate;
+  font-size: 1em; line-height: inherit; margin-block: 4px;
+}
+.tool-explain .option-why { margin-block: 4px 16px; }
