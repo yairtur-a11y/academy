@@ -1050,14 +1050,25 @@ h2 { font-weight: 700; }
    reading-progress line sits under the top bar. On a phone the bar never hides. */
 .read-progress.desk { display: none; }
 @media (min-width: 900px) and (hover: hover) {
-  .stepper { transition: transform 0.2s ease, opacity 0.2s ease; }
-  .stepper.nav-hidden { transform: translateY(calc(-100% - 50px)); opacity: 0; pointer-events: none; }
+  /* The bar slides by moving its sticky offset, not with transform or opacity: those put it on its own GPU
+     layer, and Chrome draws such a layer's text soft until it re-renders it a few seconds later. */
+  .stepper { transition: inset-block-start 0.2s ease; }
+  .lesson-shell .stepper.nav-hidden { inset-block-start: calc(var(--desk-h) - 140px); pointer-events: none; }
   .lesson-shell .read-progress.desk {
     display: block; position: fixed; z-index: 19; inset-block-start: var(--desk-h); inset-inline: 0; border-radius: 0;
   }
 }
 @media (min-width: 900px) and (hover: hover) and (prefers-reduced-motion: reduce) {
   .stepper { transition: none; }
+}
+
+/* Computer: on the question screens, previous and next also sit under the question, not only in the top bar. */
+@media (min-width: 900px) and (hover: hover) {
+  .step-nav.at-questions {
+    display: flex; position: static; z-index: auto; inline-size: auto; max-inline-size: calc(var(--measure) + 32px);
+    margin: -64px auto 40px; padding: 0 16px; background: none; border: 0;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
 }
 
 /* a details title is one text block, so an English word inside it stays in the line */

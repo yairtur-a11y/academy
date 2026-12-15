@@ -205,7 +205,7 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
       </main>
 
       {screen && (
-        <footer className="step-nav">
+        <footer className={`step-nav${screen.kind === 'practice' || screen.kind === 'submit' ? ' at-questions' : ''}`}>
           {prevButton}
           {nextButton}
           {blockNext && (
