@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { NoteSheet, RecallSummary, SaveForReview } from './Tools'
+import { NoteSheet, SaveForReview, SummaryCard } from './Tools'
 import { Owl, VerdictOwl, owlLine } from './Owl'
 import {
   STEP_LABEL,
@@ -879,7 +879,7 @@ function Done({ lesson }: { lesson: Lesson }) {
       )}
       {lesson.mode === 'practice' && <PracticeScore lesson={lesson} />}
       <AutoSend />
-      <RecallSummary lesson={lesson} />
+      <SummaryCard lesson={lesson} />
       {unitEnd && (
         <div className="card unit-summary">
           <p className="eyebrow">{unit!.title}</p>

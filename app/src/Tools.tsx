@@ -12,7 +12,7 @@ import {
   type Lesson,
   type Question,
 } from './content'
-import { dueQuestionIds, nextReviewDate, reviewAnswer, setNote, setSummary, toggleSaved, useProgress } from './progress'
+import { dueQuestionIds, nextReviewDate, reviewAnswer, setNote, toggleSaved, useProgress } from './progress'
 import { Blocks, Inline, OptionWhy, Principle, ltr } from './Text'
 import { Owl, owlLine } from './Owl'
 import { ReviewTable } from './TruthTable'
@@ -166,51 +166,7 @@ export function SaveForReview({ itemKey, label, compact }: { itemKey: string; la
 
 // ---------- summaries ----------
 
-/**
- * End of lesson: write the main idea from memory first, then compare with the key points.
- * Writing before seeing them is the point, so the points stay hidden until asked for.
- */
-export function RecallSummary({ lesson }: { lesson: Lesson }) {
-  const p = useProgress()
-  const text = p.summaries[lesson.id] ?? ''
-  const [open, setOpen] = useState(() => !!text.trim())
-  if (!lessonSummary(lesson).length) return null
-  return (
-    <div className="card recall-summary">
-      <p className="eyebrow">סיכום מהזיכרון</p>
-      <p className="recall-prompt">
-        <Inline text={lesson.summaryPrompt || 'מה הרעיון המרכזי של השיעור? כתוב שניים או שלושה משפטים במילים שלך, בלי להציץ.'} />
-      </p>
-      <textarea
-        className="writing"
-        dir="rtl"
-        rows={4}
-        value={text}
-        aria-label="הסיכום שלך"
-        placeholder="הסיכום שלך נשמר במכשיר"
-        onChange={(e) => setSummary(lesson.id, e.target.value)}
-      />
-      {!open ? (
-        <div className="recall-actions">
-          <button className="btn primary" onClick={() => setOpen(true)}>
-            השווה לעיקרי השיעור
-          </button>
-          {!text.trim() && (
-            <button className="link" onClick={() => setOpen(true)}>
-              דלג והצג
-            </button>
-          )}
-        </div>
-      ) : (
-        <>
-          <SummaryCard lesson={lesson} />
-          <p className="meta">מה חסר אצלך? אפשר להשלים את הסיכום שלך גם עכשיו.</p>
-        </>
-      )}
-    </div>
-  )
-}
-
+/** The lesson's key points as bullets: shown at the end of a lesson and on the summaries page. */
 export function SummaryCard({ lesson, title = 'עיקרי השיעור' }: { lesson: Lesson; title?: string }) {
   const points = lessonSummary(lesson)
   if (!points.length) return null
