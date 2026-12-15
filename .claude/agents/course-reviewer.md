@@ -14,7 +14,7 @@ model: opus
 - `courses/<id>/course.md` ו־`courses/<id>/syllabus.md`: היעד, היחידות והשיעורים.
 - `courses/<id>/notes/syllabus-draft.md`, אם קיים: הסילבוס המלא והנימוקים שלו.
 - `courses/<id>/notes/progress.md`: החלטות שכבר התקבלו. החלטה שהבעלים קיבל במפורש לא פותחים מחדש בלי נימוק חדש.
-- `courses/<id>/notes/review-guide.md`, אם קיים.
+- `courses/<id>/notes/review-guide.md` ו-`courses/<id>/notes/teaching-notes.md`, אם קיימים, ו-`docs/teaching-standard.md`.
 - את השיעורים עצמם קוראים בצורה ממוקדת: כותרת, מטרה, ראשי הקטעים, המקרה במבדק היחידה. קרא שיעור מלא רק כשצריך להכריע בשאלה של חפיפה, סדר או רמה. השתמש ב־Grep כדי למצוא איפה מושג מופיע לאורך הקורס.
 - אם קיבלת נתוני אורך או זמני קריאה, השתמש בהם בהמלצות על פיצול ואיחוד.
 

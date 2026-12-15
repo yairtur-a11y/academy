@@ -20,9 +20,31 @@ const OUT_DIR = resolve(here, '..', 'src', 'content')
 const errors = []
 let currentCourse = ''
 const fail = (where, msg) => errors.push(`${currentCourse ? currentCourse + ' › ' : ''}${where}: ${msg}`)
-// Something the authoring guide asks for, but that older lessons may still lack: reported, and the build goes on.
+// Something older lessons may still lack: reported, and the build goes on (see the quality ratchet below).
 const warnings = []
 const warn = (where, msg) => warnings.push(`${currentCourse ? currentCourse + ' › ' : ''}${where}: ${msg}`)
+
+// ---------- The quality ratchet (docs/teaching-standard.md) ----------
+// A rule of the standard that older lessons still break lists those lessons in courses/quality-baseline.json.
+// A listed lesson gets a warning until it is fixed. Any other lesson, new or rewritten, fails the build.
+// Once a listed lesson meets the rule, the build fails until it is taken off the list, so a fixed lesson
+// can't slip back by mistake. The list can only shrink: quality only goes up.
+const BASELINE_FILE = resolve(COURSES_DIR, 'quality-baseline.json')
+const baseline = existsSync(BASELINE_FILE) ? JSON.parse(readFileSync(BASELINE_FILE, 'utf8')) : {}
+const broken = new Map() // rule -> the "course:lesson" keys that break it in this build
+function ruleBroken(rule, where, msg) {
+  const key = `${currentCourse}:${where.split(' › ')[1]}`
+  if (!broken.has(rule)) broken.set(rule, new Set())
+  broken.get(rule).add(key)
+  if (baseline[rule]?.lessons?.includes(key)) warn(where, msg)
+  else fail(where, `${msg}. Required in every new or rewritten lesson (docs/teaching-standard.md)`)
+}
+function checkBaseline() {
+  for (const [rule, { lessons = [] }] of Object.entries(baseline))
+    for (const key of lessons)
+      if (!broken.get(rule)?.has(key))
+        fail('quality-baseline.json', `${key} now meets "${rule}" (or no longer exists): take it off the list`)
+}
 
 // ---------- Markdown -> simple block tree ----------
 
@@ -370,10 +392,10 @@ function parseFix(blocks, where) {
   let after = explain
   if (options) {
     const wi = explain.findIndex((b) => b.t === 'ul' && b.items.every((it) => OPTION_ITEM.test(it)))
-    // Asked for in every course (one paragraph per option, shown by OptionWhy); older lessons may still have one
-    // running paragraph, which is shown as it is and reported here.
+    // Required in every course (one paragraph per option, shown by OptionWhy). Older lessons that still have one
+    // running paragraph are listed in courses/quality-baseline.json, and are shown as they are until fixed.
     if (wi < 0) {
-      warn(where, 'fix: "הסבר:" needs one item per fix ("- **א׳.** …")')
+      ruleBroken('fix-option-items', where, 'fix: "הסבר:" needs one item per fix ("- **א׳.** …")')
     } else {
       why = {}
       for (const it of explain[wi].items) {
@@ -1033,6 +1055,7 @@ for (const id of ids) {
 }
 currentCourse = ''
 if (!built.length) fail('courses', 'no courses found')
+checkBaseline()
 
 if (errors.length) {
   console.error(`Content errors (${errors.length}):\n- ` + errors.join('\n- '))

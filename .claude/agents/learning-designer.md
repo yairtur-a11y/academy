@@ -9,7 +9,8 @@ model: sonnet
 
 ## קרא לפני כל בדיקה
 
-- בקורס האנגלית: `courses/english-2/notes/teaching-model.md`, ושיעור 1 כדוגמה לרמה הנדרשת. בדוק את מבנה השיעור מול סעיפים 1-9 שם.
+- `docs/teaching-standard.md`: התקן המשותף של האקדמיה. בדוק את מבנה השיעור מול סעיף 3 שם, בכל קורס.
+- `courses/<id>/notes/teaching-notes.md`, אם קיים: מה שייחודי לתחום, ושיעור הרף של הקורס. בקורס האנגלית הוא מפנה גם ל-`teaching-model.md`, עם הדוגמאות מיחידה 1.
 
 - `docs/learning-tools.md`: הכלים שקיימים באפליקציה, ואיך בוחרים כלי לשיעור.
 - `docs/authoring-guide.md`: מבנה של שיעור ושל מבדק.
