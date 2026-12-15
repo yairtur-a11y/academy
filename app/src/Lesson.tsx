@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { NoteSheet, SaveForReview, SummaryCard } from './Tools'
+import { NoteSheet, SummaryCard } from './Tools'
 import { Owl, VerdictOwl, owlLine } from './Owl'
 import {
   STEP_LABEL,
@@ -392,7 +392,6 @@ function ScreenBody({
               <PracticeQuestion key={q.id} q={q} n={n} total={total} />
             )
           )}
-          {lesson.mode === 'practice' && <SaveForReview itemKey={q.id} label="השאלה" />}
         </section>
       )
     }
@@ -419,7 +418,6 @@ function Explain({ lesson }: { lesson: Lesson }) {
             <h2>
               <Inline text={s.heading} />
             </h2>
-            <SaveForReview itemKey={`sec:${lesson.id}:${i}`} label="הקטע" compact />
           </div>
           <Blocks blocks={s.blocks} />
         </section>

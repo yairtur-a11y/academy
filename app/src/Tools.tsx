@@ -12,7 +12,7 @@ import {
   type Lesson,
   type Question,
 } from './content'
-import { dueQuestionIds, nextReviewDate, reviewAnswer, setNote, toggleSaved, useProgress } from './progress'
+import { dueQuestionIds, nextReviewDate, reviewAnswer, setNote, useProgress } from './progress'
 import { Blocks, Inline, OptionWhy, Principle, ltr } from './Text'
 import { Owl, owlLine } from './Owl'
 import { ReviewTable } from './TruthTable'
@@ -48,7 +48,6 @@ export function TermSheet() {
             <Blocks blocks={g.blocks} />
           </div>
           <AppearsIn ids={g.appearsIn} onGo={() => openTerm(null)} />
-          <SaveForReview itemKey={`term:${g.term}`} label="המושג" />
           <div className="sheet-actions">
             <button
               className="btn"
@@ -140,27 +139,6 @@ function AppearsIn({ ids, onGo }: { ids: string[]; onGo?: () => void }) {
         </span>
       ))}
     </p>
-  )
-}
-
-// ---------- save for review ----------
-
-/** "שמור לחזרה": adds a question, concept or section to the spaced-review queue. */
-export function SaveForReview({ itemKey, label, compact }: { itemKey: string; label: string; compact?: boolean }) {
-  const p = useProgress()
-  const saved = p.saved.includes(itemKey)
-  const text = saved ? 'נשמר לחזרה' : 'שמור לחזרה'
-  return (
-    <button
-      className={`save-review${saved ? ' on' : ''}${compact ? ' compact' : ''}`}
-      aria-pressed={saved}
-      aria-label={`${saved ? 'הסר מהחזרה' : 'שמור לחזרה'}: ${label}`}
-      title={text}
-      onClick={() => toggleSaved(itemKey)}
-    >
-      <span aria-hidden="true">{saved ? '★' : '☆'}</span>
-      {!compact && <span>{text}</span>}
-    </button>
   )
 }
 
@@ -340,7 +318,7 @@ export function ReviewPage() {
           {total === 0 ? (
             <p>
               שאלות שענית עליהן בתרגול ובמבדקים נכנסות לכאן, וחוזרות במרווחים שהולכים וגדלים: אחרי יום, שלושה ימים,
-              שבוע ועוד. שאלה שטעית בה חוזרת מהר יותר. אפשר גם להוסיף שאלות, מושגים וקטעי הסבר בכפתור ״שמור לחזרה״.
+              שבוע ועוד. שאלה שטעית בה חוזרת מהר יותר.
             </p>
           ) : (
             <p>אין פריטים לחזרה היום.{next ? ` החזרה הבאה: ${formatDate(next)}.` : ''}</p>
