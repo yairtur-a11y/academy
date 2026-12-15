@@ -153,13 +153,16 @@ function Grid({
         })}
       </ol>
     )
+  // A table to fill whose sentences are all English reads left to right: the sentence, then the answer
+  // cell on its right, where the reader's eye ends up. The Hebrew headings keep their own direction.
+  const englishRows = fill && t.rows.every((row) => row.filter((c) => !c.blank).every((c) => englishOnly(c.text)))
   return (
     <div className="table-wrap tt-wrap">
-      <table className={fill ? 'truth-table fill-table' : 'truth-table'}>
+      <table className={fill ? 'truth-table fill-table' : 'truth-table'} {...(englishRows ? { dir: 'ltr' } : {})}>
         <thead>
           <tr>
             {t.head.map((h, i) => (
-              <th key={i} scope="col">
+              <th key={i} scope="col" {...(englishRows && !englishOnly(h) ? { dir: 'rtl' } : {})}>
                 <Inline text={h} />
               </th>
             ))}
