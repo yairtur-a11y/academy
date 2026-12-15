@@ -1073,3 +1073,19 @@ h2 { font-weight: 700; }
 
 /* a details title is one text block, so an English word inside it stays in the line */
 .disclosure > summary > .summary-text, .step-title > .summary-text { flex: 1; min-inline-size: 0; }
+
+/* Computer (15.12.2026): previous and next are one size, framed alike, and sit on the same line as the tabs.
+   Under the questions they are the same small size, not half the column each. */
+@media (min-width: 900px) and (hover: hover) {
+  .lesson-shell .step-side .btn,
+  .step-nav.at-questions .btn {
+    flex: none; min-block-size: 38px; block-size: 38px; inline-size: 110px; padding: 0 12px;
+    font-size: 0.95rem; box-shadow: none;
+  }
+  .lesson-shell .step-side:first-child .btn { border: 1px solid var(--line); background: var(--surface); }
+  .lesson-shell .step-side:first-child .btn:not(:disabled):hover { background: var(--accent-soft); border-color: var(--accent); }
+  .lesson-shell .step-side .btn:not(:disabled):active, .step-nav.at-questions .btn:not(:disabled):active { transform: none; }
+  .lesson-shell .step-chip { min-block-size: 38px; }
+  .lesson-shell .stepper { padding-block: 10px 16px; }
+  .step-nav.at-questions { justify-content: space-between; }
+}
