@@ -1084,7 +1084,7 @@ h2 { font-weight: 700; }
 @media (min-width: 900px) and (hover: hover) {
   .lesson-shell .step-side .btn,
   .step-nav.at-questions .btn {
-    flex: none; min-block-size: 38px; block-size: 38px; inline-size: 110px; padding: 0 12px;
+    flex: none; min-block-size: 38px; block-size: 38px; inline-size: auto; min-inline-size: 110px; padding: 0 14px; white-space: nowrap;
     font-size: 0.95rem; box-shadow: none;
   }
   .lesson-shell .step-side:first-child .btn { border: 1px solid var(--line); background: var(--surface); }
