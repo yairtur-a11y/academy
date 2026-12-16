@@ -342,7 +342,6 @@ function AcademyHome() {
         {total > 0 && <p>{total === 1 ? 'שיעור אחד הושלם' : `${total} שיעורים הושלמו`}</p>}
       </header>
 
-      {assessments.map(t=><a dir="ltr" className="placementLink" key={t.id} href={"#/placement/"+t.id}>{t.title} →</a>)}
       <ul className="course-rows">
         {courses.map((c) => (
           <CourseRow key={c.id} c={c} />
