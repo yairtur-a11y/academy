@@ -1062,6 +1062,10 @@ export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: n
   }
   usePageTurn(next, prev, noteOpen)
 
+  // The count at the bottom is per tab (פתיחה, הסבר, דוגמה...), so it says how many cards this part has.
+  const tabPages = page ? pages.filter((p) => screenStep(screens[p.step]) === screenStep(screens[page.step])) : []
+  const tabCount = page ? `${tabPages.indexOf(page) + 1} מתוך ${tabPages.length}` : ''
+
   return (
     <div className={look ? 'book-shell' : `lesson-shell cards-shell${lesson.subtitle ? ' has-sub' : ''}`}>
       <LessonTop lesson={lesson} look={look} hasNote={hasNote} onNote={() => setNoteOpen(true)} />
@@ -1145,7 +1149,7 @@ export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: n
       </main>
 
       <BookNav
-        count={step === 'done' ? 'סוף השיעור' : `${index + 1} מתוך ${pages.length}`}
+        count={step === 'done' ? 'סוף השיעור' : tabCount}
         label={screen ? STEP_LABEL[screenStep(screen)] : ''}
         atStart={step !== 'done' && index <= 0}
         isLast={isLast}
