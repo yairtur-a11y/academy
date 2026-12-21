@@ -1527,6 +1527,7 @@ html[data-reading='book'] .book-shell .page.lesson { padding-block-end: calc(110
 .socratic-closed { margin-block-start: 10px; }
 .socratic .option.right-other .option-btn { border-color: var(--right); border-style: dashed; }
 .socratic .option.picked .option-btn { border-color: var(--accent); background: var(--surface-2); }
+.socratic .option.picked .opt-label { background: var(--accent); color: var(--accent-ink); }
 .socratic .option .option-btn:disabled { opacity: 1; }
 .btn.ghost { background: transparent; border-color: var(--line); }
 .btn.small { padding: 6px 12px; min-block-size: 36px; font-size: 0.92rem; }

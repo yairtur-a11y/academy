@@ -22,6 +22,10 @@ const LABEL: Record<Sequence['purpose'], string> = {
   recommend: 'מה היית ממליץ?',
 }
 
+/** The option letters, as in the lesson's own questions (א׳, ב׳ ...), by the option's place in the step. */
+const LETTER = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳']
+const letterOf = (step: Step, id: string) => (step.kind === 'choice' ? (LETTER[step.options.findIndex((o) => o.id === id)] ?? '') : '')
+
 /** Paragraphs split by a blank line; a paragraph in English alone stands on its own line, left to right. */
 function Paras({ text }: { text: string }) {
   return (
@@ -175,7 +179,10 @@ function Change({ text }: { text: string }) {
 function PastStep({ step, state }: { step: Step; state: SeqState }) {
   const a = state.answers[step.id]
   let line = ''
-  if (step.kind === 'choice') line = step.options.find((o) => o.id === a)?.text ?? ''
+  if (step.kind === 'choice') {
+    const o = step.options.find((x) => x.id === a)
+    line = o ? `${letterOf(step, o.id)} ${o.text}` : ''
+  }
   else if (a === 'right') line = 'ענית נכון.'
   else if (a === 'wrong') line = 'לא מדויק, וראית את ההסבר.'
   else if (a === 'self') line = 'כתבת והשווית לתשובת מופת.'
@@ -263,7 +270,7 @@ function CurrentStep({
 
       {step.kind === 'choice' && (
         <div className="options" role="radiogroup">
-          {step.options.map((o) => {
+          {step.options.map((o, i) => {
             const chosen = value === o.id
             const predict = seq.purpose === 'predict'
             const state = !answered ? '' : chosen ? (predict ? 'picked' : o.valid ? 'right' : 'wrong') : o.valid ? 'right-other' : 'other'
@@ -272,10 +279,14 @@ function CurrentStep({
                 <button
                   role="radio"
                   aria-checked={chosen}
+                  aria-label={`${LETTER[i] ?? ''} ${o.text.replace(/\*\*/g, '')}`}
                   disabled={answered}
                   className="option-btn"
                   onClick={() => settle(o.id, o.valid)}
                 >
+                  <span className="opt-label" aria-hidden="true">
+                    {LETTER[i]}
+                  </span>
                   <span className="opt-text" {...ltr(o.text)}>
                     <Inline text={o.text} />
                   </span>
