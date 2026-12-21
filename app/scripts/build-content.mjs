@@ -1041,10 +1041,11 @@ function buildCourse(dir) {
   }
   // Optional interludes (interludes.md, see interludes.mjs, package ד): checked against the built course.
   let interludes
+  let interludePlans
   const interludeFile = join(dir, 'interludes.md')
   if (existsSync(interludeFile)) {
     try {
-      interludes = compileInterludes({ units, lessons }, readFileSync(interludeFile, 'utf8')).interludes
+      ;({ interludes, interludePlans } = compileInterludes({ units, lessons }, readFileSync(interludeFile, 'utf8')))
     } catch (e) {
       fail('interludes.md', e.message)
     }
@@ -1052,14 +1053,20 @@ function buildCourse(dir) {
   // Optional Socratic sequences (socratic.md, see socratic.mjs, package ו).
   let socratic
   const socraticFile = join(dir, 'socratic.md')
-  if (existsSync(socraticFile)) {
+  // Package י: more sequences may sit in courses/<id>/socratic/*.md, one file per unit, read after socratic.md.
+  const socraticDir = join(dir, 'socratic')
+  const socraticFiles = [
+    ...(existsSync(socraticFile) ? [socraticFile] : []),
+    ...(existsSync(socraticDir) ? readdirSync(socraticDir).filter((f) => f.endsWith('.md')).sort().map((f) => join(socraticDir, f)) : []),
+  ]
+  if (socraticFiles.length) {
     try {
-      socratic = compileSocratic({ units, lessons }, readFileSync(socraticFile, 'utf8')).socratic
+      socratic = compileSocratic({ units, lessons }, socraticFiles.map((f) => readFileSync(f, 'utf8')).join('\n\n')).socratic
     } catch (e) {
       fail('socratic.md', e.message)
     }
   }
-  return { meta, units, lessons, glossary, pathways, interludes, socratic }
+  return { meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic }
 }
 
 // ---------- Main ----------
@@ -1098,7 +1105,7 @@ if (errors.length) {
 rmSync(OUT_DIR, { recursive: true, force: true })
 mkdirSync(join(OUT_DIR, 'courses'), { recursive: true })
 const catalog = []
-for (const { id, meta, units, lessons, glossary, pathways, interludes, socratic } of built) {
+for (const { id, meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic } of built) {
   // A course without pathways.md, interludes.md or socratic.md is written exactly as before: no empty field.
   const course = {
     schemaVersion: 1,
@@ -1107,6 +1114,8 @@ for (const { id, meta, units, lessons, glossary, pathways, interludes, socratic 
     glossary,
     ...(pathways ? { pathways } : {}),
     ...(interludes ? { interludes } : {}),
+    // Package י: every plan, the first one also as interludes above (older code and tests read that one).
+    ...(interludePlans && interludePlans.length > 1 ? { interludePlans } : {}),
     ...(socratic ? { socratic } : {}),
   }
   writeFileSync(join(OUT_DIR, 'courses', `${id}.json`), JSON.stringify(course, null, 1))

@@ -116,7 +116,17 @@ export type Unit = {
   lessonIds: string[]
 }
 
-type Course = { schemaVersion: number; units: Unit[]; lessons: Lesson[]; glossary: GlossaryEntry[]; interludes?: InterludePlan; socratic?: Sequence[] }
+type Course = {
+  schemaVersion: number
+  units: Unit[]
+  lessons: Lesson[]
+  glossary: GlossaryEntry[]
+  interludes?: InterludePlan
+  /** Package י: every plan of the course, when it has more than one (the first is also `interludes`). */
+  interludePlans?: InterludePlan[]
+  socratic?: Sequence[]
+}
+const plansIn = (c: Course): InterludePlan[] => c.interludePlans ?? (c.interludes ? [c.interludes] : [])
 
 export const APP_NAME = 'האקדמיה של יאיר'
 
@@ -166,8 +176,11 @@ export let units: Unit[] = []
 export let glossary: GlossaryEntry[] = []
 let loadedId: string | null = null
 /** Interludes of every course opened so far (package ד, interludes.md): the open course's, and those met before. */
-const plans = new Map<string, InterludePlan>()
-export const interludePlan = (course: string | null) => (course ? (plans.get(course) ?? null) : null)
+const plans = new Map<string, InterludePlan[]>()
+/** Every interlude plan of a course (package י: one per target), in the order of interludes.md. */
+export const interludePlans = (course: string | null): InterludePlan[] => (course ? (plans.get(course) ?? []) : [])
+/** The course's first plan, as before package י. */
+export const interludePlan = (course: string | null) => interludePlans(course)[0] ?? null
 /** Socratic sequences (package ו, socratic.md) of every course opened so far, by course. */
 const sequences = new Map<string, Sequence[]>()
 export const socraticOf = (course: string | null): Sequence[] => (course ? (sequences.get(course) ?? []) : [])
@@ -179,14 +192,20 @@ let sectionIndex = new Map<string, { lesson: Lesson; section: Lesson['explain'][
 export const loadedCourseId = () => loadedId
 
 /** Opens a course: loads its content and points progress at it. */
-/** A course's interlude plan without opening the course (package ה: importing a personal pack from the settings). */
-export async function interludePlanOf(id: string): Promise<InterludePlan | null> {
+/** A course's interlude plans without opening the course (package ה: importing a personal pack from the settings). */
+export async function interludePlansOf(id: string): Promise<InterludePlan[]> {
   if (plans.has(id)) return plans.get(id)!
   const load = findCourse(id) ? loaderFor(id) : undefined
-  if (!load) return null
+  if (!load) return []
   const c = (await load()).default as Course
-  if (c.interludes) plans.set(id, c.interludes)
-  return c.interludes ?? null
+  const all = plansIn(c)
+  if (all.length) plans.set(id, all)
+  return all
+}
+/** The plan of a course for one target (a pack names its target), or the first plan when none is named. */
+export async function interludePlanOf(id: string, target?: string): Promise<InterludePlan | null> {
+  const all = await interludePlansOf(id)
+  return (target ? all.find((p) => p.target.id === target) : all[0]) ?? null
 }
 
 export async function loadCourse(id: string) {
@@ -199,7 +218,8 @@ export async function loadCourse(id: string) {
   lessons = c.lessons
   units = c.units
   glossary = c.glossary
-  if (c.interludes) plans.set(id, c.interludes)
+  const all = plansIn(c)
+  if (all.length) plans.set(id, all)
   else plans.delete(id)
   if (c.socratic) sequences.set(id, c.socratic)
   else sequences.delete(id)

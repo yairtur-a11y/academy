@@ -1,5 +1,7 @@
 // Package ו: Socratic sequences, written and reviewed in advance, in an optional file courses/<id>/socratic.md
-// (one ```academy-socratic``` JSON block). The converter checks every sequence against the built course and
+// (one or more ```academy-socratic``` JSON blocks, each { "sequences": [...] }; package י: also in files
+// courses/<id>/socratic/*.md, read after socratic.md in name order, so each unit can keep its own file).
+// The converter checks every sequence against the built course and
 // writes it to the course JSON as `socratic`. A course without the file is built exactly as before.
 //
 // A sequence belongs to one practice lesson and opens at one moment:
@@ -31,12 +33,20 @@ function block(raw) {
     found.push({ line: i + 1, text: lines.slice(i + 1, end).join('\n') })
     i = end
   }
-  if (found.length !== 1) fail('file', `expected exactly one academy-socratic block, found ${found.length}`)
-  try {
-    return JSON.parse(found[0].text)
-  } catch (e) {
-    fail(`line ${found[0].line}`, `the block is not valid JSON (${e.message})`)
+  if (!found.length) fail('file', 'expected at least one academy-socratic block, found 0')
+  const sequences = []
+  for (const b of found) {
+    let v
+    try {
+      v = JSON.parse(b.text)
+    } catch (e) {
+      fail(`line ${b.line}`, `the block is not valid JSON (${e.message})`)
+    }
+    keys(v, ['sequences'], `block at line ${b.line}`)
+    if (!Array.isArray(v.sequences) || !v.sequences.length) fail(`block at line ${b.line}`, 'sequences must be a non-empty list')
+    sequences.push(...v.sequences)
   }
+  return { sequences }
 }
 function keys(v, required, where, optional = []) {
   if (!isRecord(v)) fail(where, 'must be an object')

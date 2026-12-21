@@ -198,7 +198,7 @@ function contextOf(a) {
       escalate: step.escalate ?? null,
     }
   }
-  const it = (c.interludes?.items ?? []).find((x) => x.id === a.item)
+  const it = (c.interludePlans ?? (c.interludes ? [c.interludes] : [])).flatMap((p) => p.items).find((x) => x.id === a.item)
   if (!it || it.answer?.kind !== 'open') return { found: false }
   const l = a.lesson ? lessonOf(c, a.lesson) : null
   return {

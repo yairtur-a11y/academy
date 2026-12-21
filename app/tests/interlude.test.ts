@@ -359,7 +359,7 @@ test('the content check refuses what the rules do not allow', () => {
     [{ items: item({ prompt: 'The schedule of payments in both loan agreements ___ on page 4.' }) }, /repeats question u02-l05-q5/],
   ]
   for (const [over, why] of bad) assert.throws(() => compileInterludes(enCourse, plan(over)), why, JSON.stringify(over))
-  assert.throws(() => compileInterludes(enCourse, 'no block'), /exactly one academy-interludes block/)
+  assert.throws(() => compileInterludes(enCourse, 'no block'), /at least one academy-interludes block/)
 })
 
 test('an interlude never repeats the text of a quiz question', () => {

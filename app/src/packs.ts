@@ -3,7 +3,7 @@
 // backup, never part of the public build. Damaged or missing storage means no packs, and the course's own
 // interlude items are used as before.
 import { useSyncExternalStore } from 'react'
-import { interludePlan, interludePlanOf } from './content'
+import { interludePlanOf, interludePlans } from './content'
 import type { InterludePlan } from './interlude-core.ts'
 import { activePack, checkPack, importPack, readPackState, rollbackPack, withPack, type PackState } from './pack-core.ts'
 
@@ -31,12 +31,14 @@ function store(s: PackState): boolean {
   }
 }
 
-/** The course's interlude plan, with its active personal pack (if any) first. */
-export function planWithPack(course: string | null): InterludePlan | null {
-  const plan = interludePlan(course)
-  if (!plan || !course) return plan
-  return withPack(plan, activePack(load(), course, plan.target, new Date().toISOString()))
+/** Every interlude plan of the course, each with its active personal pack (if any) first. */
+export function plansWithPacks(course: string | null): InterludePlan[] {
+  if (!course) return []
+  const now = new Date().toISOString()
+  return interludePlans(course).map((plan) => withPack(plan, activePack(load(), course, plan.target, now)))
 }
+/** The course's first plan with its pack, as before package י. */
+export const planWithPack = (course: string | null): InterludePlan | null => plansWithPacks(course)[0] ?? null
 
 export type ImportOutcome = { ok: boolean; message: string }
 /** Imports a pack file chosen on this device. Its course is read from the file and checked. */
@@ -48,7 +50,10 @@ export async function importPackText(text: string): Promise<ImportOutcome> {
     return { ok: false, message: 'הקובץ אינו קובץ חבילה תקין.' }
   }
   const course = raw && typeof raw === 'object' && typeof (raw as { course?: unknown }).course === 'string' ? (raw as { course: string }).course : ''
-  const plan = course ? await interludePlanOf(course).catch(() => null) : null
+  // The pack joins the plan of its own target (package י: a course may have several).
+  const t = raw && typeof raw === 'object' ? (raw as { target?: { id?: unknown } }).target : undefined
+  const target = t && typeof t === 'object' && typeof t.id === 'string' ? t.id : undefined
+  const plan = course ? await interludePlanOf(course, target).catch(() => null) : null
   const now = new Date().toISOString()
   const c = checkPack(raw, { course, plan, now })
   if (!c.ok) return { ok: false, message: `החבילה לא נקלטה: ${c.why}.` }

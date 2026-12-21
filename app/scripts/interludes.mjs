@@ -4,7 +4,12 @@
 // worked example to the practice. Which exercise, if any, depends on earlier answers to existing questions
 // of the course (the sources), as the learning memory recorded them (app/src/interlude.ts decides).
 //
-// One ```academy-interludes code block holding JSON; text outside the block is notes for authors.
+// One or more ```academy-interludes code blocks, each holding one plan as JSON; text outside the blocks is notes
+// for authors. Package י: a course may have several plans, each with its own point, target, sources and items.
+// Across the plans a target, a source question and an item id each appear once, so every answer is evidence
+// for one target at most. The app offers at most one interlude a day per course and two in all (interlude-core).
+//
+// Each plan:
 //   point    { lesson, at: 'example-practice' }: a practice lesson with a worked example and questions.
 //   target   { id, version }: what the sources and the items practise. A new version is a new target: no
 //            evidence carries over to it.
@@ -20,7 +25,8 @@
 //            followUp { question, prompt?, accept?, answer }: a further question; with accept, the learner may
 //            type an answer and it is checked; its written answer is revealed on request. It scores nothing.
 //
-// Checked in full against the built course; returned as course.interludes, with each source's lesson.
+// Checked in full against the built course; returned as course.interludePlans (in file order), with each
+// source's lesson, and the first plan also as course.interludes, as before package י.
 // Nothing else in the course changes. Pure and synchronous, like pathways.mjs.
 
 const ROOT_KEYS = ['point', 'target', 'sources', 'items']
@@ -35,7 +41,7 @@ const fail = (where, msg) => {
   throw new InterludeError(`interludes.md › ${where}: ${msg}`)
 }
 
-function block(raw) {
+function blocks(raw) {
   const lines = raw.replace(/\r\n?/g, '\n').split('\n')
   const found = []
   for (let i = 0; i < lines.length; i++) {
@@ -45,12 +51,14 @@ function block(raw) {
     found.push({ line: i + 1, text: lines.slice(i + 1, end).join('\n') })
     i = end
   }
-  if (found.length !== 1) fail('file', `expected exactly one academy-interludes block, found ${found.length}`)
-  try {
-    return JSON.parse(found[0].text)
-  } catch (e) {
-    fail(`line ${found[0].line}`, `the block is not valid JSON (${e.message})`)
-  }
+  if (!found.length) fail('file', 'expected at least one academy-interludes block, found 0')
+  return found.map((b) => {
+    try {
+      return { line: b.line, plan: JSON.parse(b.text) }
+    } catch (e) {
+      fail(`line ${b.line}`, `the block is not valid JSON (${e.message})`)
+    }
+  })
 }
 
 export const isRecord = (v) => !!v && typeof v === 'object' && !Array.isArray(v)
@@ -93,7 +101,35 @@ export function* strings(v) {
 
 export function compileInterludes(course, raw) {
   if (raw === undefined) return course
-  const plan = block(raw)
+  const found = blocks(raw)
+  const plans = found.map(({ plan, line }) => {
+    try {
+      return compilePlan(course, plan)
+    } catch (e) {
+      if (found.length > 1 && e instanceof InterludeError) throw new InterludeError(e.message.replace('interludes.md ›', `interludes.md › block at line ${line} ›`))
+      throw e
+    }
+  })
+  // Across plans: one target, one source question and one item id each appear once.
+  const targets = new Set()
+  const sources = new Set()
+  const items = new Set()
+  for (const p of plans) {
+    if (targets.has(p.target.id)) fail(`target ${p.target.id}`, 'two plans have the same target')
+    targets.add(p.target.id)
+    for (const s of p.sources) {
+      if (sources.has(s.question)) fail(`sources (${s.question})`, 'the question is a source of two plans: its answer would be evidence for two targets')
+      sources.add(s.question)
+    }
+    for (const it of p.items) {
+      if (items.has(it.id)) fail(`items (${it.id})`, 'id is used in two plans')
+      items.add(it.id)
+    }
+  }
+  return { ...course, interludes: plans[0], interludePlans: plans }
+}
+
+function compilePlan(course, plan) {
   keys(plan, ROOT_KEYS, 'root')
   const lessons = course.lessons
   const at = (id) => lessons.findIndex((l) => l.id === id)
@@ -183,5 +219,5 @@ export function compileInterludes(course, raw) {
       if (leak) fail(where, `repeats the text of ${leak.id}, which is kept for checking`)
     }
   })
-  return { ...course, interludes: { point: plan.point, target: plan.target, sources, items: plan.items } }
+  return { point: plan.point, target: plan.target, sources, items: plan.items }
 }
