@@ -242,9 +242,9 @@
           "model": "Under clause 6, the Tenant shall give the Landlord 60 days' notice. In my view, you should send the notice this week. We will send you a draft of the notice tomorrow.",
           "rubric": [
             "במשפט שמוסר את הסעיף כתבת shall, או must, כי הוא מטיל חובה על השוכר.",
-            "במשפט שבו אתה ממליץ ללקוח כתבת should, ולא shall.",
+            "במשפט שבו אתה ממליץ ללקוח כתבת should, או ניסוח אחר של המלצה, ולא shall.",
             "במשפט על מה שתעשה מחר כתבת will.",
-            "אחרי כל אחת משלוש המילים האלה כתבת את הפועל בצורת הבסיס, בלי s ובלי to, למשל give ו-send."
+            "אחרי shall או must, אחרי should ואחרי will כתבת את הפועל בצורת הבסיס, בלי s ובלי to, למשל give ו-send. אם המלצת בניסוח כמו I recommend that you, גם אחריו בא send בצורת הבסיס."
           ],
           "alternatives": [
             {
@@ -252,8 +252,8 @@
               "when": "גם must מקובלת בחוזים חדשים כדי לומר שזו חובה. אם החוזה עצמו כתוב עם shall, עדיף לשמור על המילה שלו"
             },
             {
-              "text": "I think you should send the notice this week.",
-              "when": "גם הפתיחה הזאת מביעה דעה, ולכן should מתאימה כאן בדיוק כמו בתשובת המופת"
+              "text": "I recommend that you send the notice this week.",
+              "when": "גם זו המלצה, אף שאין בה should. העיקר הוא שלא כתבת shall, כי אז ההמלצה נשמעת כמו הוראה. ובכל זאת, בשיעור הזה מתרגלים את should, ולכן כדאי לנסות גם נוסח איתה"
             },
             {
               "text": "I will send you a draft of the notice tomorrow.",
@@ -326,6 +326,10 @@
             {
               "text": "The loan terms that the bank offered are clear.",
               "when": "גם כאן הנושא הוא התנאים, ברבים, ולכן are. המילה loan רק מתארת אותם"
+            },
+            {
+              "text": "The draft of the agreement that the buyer's lawyers sent yesterday is not complete.",
+              "when": "גם הניסוח הזה אומר שהטיוטה לא שלמה. הפועל עדיין is, כי הנושא הוא הטיוטה"
             }
           ]
         }
