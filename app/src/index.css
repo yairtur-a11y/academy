@@ -1531,3 +1531,7 @@ html[data-reading='book'] .book-shell .page.lesson { padding-block-end: calc(110
 .btn.ghost { background: transparent; border-color: var(--line); }
 .btn.small { padding: 6px 12px; min-block-size: 36px; font-size: 0.92rem; }
 .linkbtn { background: none; border: 0; padding: 4px 0; color: var(--accent); font: inherit; font-size: 0.9rem; text-decoration: underline; cursor: pointer; }
+.packs { margin-block-start: 12px; border-block-start: 1px solid var(--line); padding-block-start: 10px; }
+.packs-file { display: inline-flex; align-items: center; cursor: pointer; margin-block: 6px; }
+.packs-list { padding-inline-start: 1.1em; margin: 6px 0; }
+.packs-list li { margin-block: 4px; display: flex; gap: 10px; justify-content: space-between; align-items: baseline; }

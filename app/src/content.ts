@@ -179,6 +179,16 @@ let sectionIndex = new Map<string, { lesson: Lesson; section: Lesson['explain'][
 export const loadedCourseId = () => loadedId
 
 /** Opens a course: loads its content and points progress at it. */
+/** A course's interlude plan without opening the course (package ה: importing a personal pack from the settings). */
+export async function interludePlanOf(id: string): Promise<InterludePlan | null> {
+  if (plans.has(id)) return plans.get(id)!
+  const load = findCourse(id) ? loaderFor(id) : undefined
+  if (!load) return null
+  const c = (await load()).default as Course
+  if (c.interludes) plans.set(id, c.interludes)
+  return c.interludes ?? null
+}
+
 export async function loadCourse(id: string) {
   if (loadedId === id) return
   const meta = findCourse(id)

@@ -37,6 +37,17 @@ async function start() {
     }
     m.startEvidenceSync()
   })
+  // Package ה: in development only, the weekly digest of this browser's memory (synthetic data in tests),
+  // so the review can be tried end to end. Nothing like it exists in the public build: no data leaves here.
+  if (import.meta.env.DEV)
+    void Promise.all([import('./review-digest.ts'), import('./memory.ts')]).then(([d, m]) =>
+      Object.assign(window, {
+        academyReview: {
+          digest: async (to?: number) =>
+            d.buildDigest(await m.memoryStore().all(), { to: to ?? d.reviewWeekEnding(new Date().toISOString()), partial: false }),
+        },
+      }),
+    )
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <App />

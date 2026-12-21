@@ -2,7 +2,7 @@
 // Off while the memory is off (the default) or the learner turned interludes off; turning them off keeps
 // everything saved. Nothing here blocks a lesson: when anything fails, the lesson goes on as it is.
 import type { Lesson } from './content'
-import { interludePlan } from './content'
+import { planWithPack } from './packs'
 import { evidence, offerIn, targetIn, type Decision, type InterludeItem } from './interlude-core.ts'
 import { installId, memory, memoryEnabled, memoryStore, restoreUnfinished, sessionId, setTargets } from './memory'
 import { currentCourseId, practiceState, progressIn, type Progress } from './progress'
@@ -11,7 +11,7 @@ import { evidenceUncertain } from './evidence-sync.ts'
 // The memory records each answer with the skill it is evidence for: the course's interlude plan says which.
 // Set here, when the lessons load, and not in content.ts, which the older test harnesses load on its own.
 setTargets((course, item) => {
-  const plan = interludePlan(course)
+  const plan = planWithPack(course)
   return plan ? targetIn(plan, item) : null
 })
 
@@ -48,7 +48,7 @@ export async function interludeAt(lesson: Lesson, p: Progress): Promise<Offered 
   lastDecision = null
   try {
     const course = currentCourseId()
-    const plan = interludePlan(course)
+    const plan = planWithPack(course)
     if (!course || !plan || !interludesOn() || restoreUnfinished()) return null
     if (plan.point.lesson !== lesson.id || lesson.mode !== 'practice') return null
     const started = lesson.questions.some((q) => (p.tries[q.id]?.length ?? 0) > 0)

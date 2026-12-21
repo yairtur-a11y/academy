@@ -1,3 +1,4 @@
+import { PackSettings } from './PackSettings'
 import { useEffect, useState, type ReactNode } from 'react'
 import { applyAnyBackup, exportBackup, exportRescue, readAnyBackup, releaseRestore, restoreUnfinished } from './backup'
 import {
@@ -153,6 +154,7 @@ function AdaptiveSettings() {
         </label>
       )}
       <p className="meta">כיבוי לא מוחק את מה שכבר נשמר. החזרה המרווחת והתרגול הרגיל נשארים כמו שהם.</p>
+      {memoryOn && interludesOn() && <PackSettings />}
     </fieldset>
   )
 }
