@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { VerdictOwl } from './Owl'
 import { Inline, ltr } from './Text'
-import { chooseAfter, fresh, grade, nextOf, type SeqState, type Sequence, type Step } from './socratic-core.ts'
+import { chooseAfter, fresh, grade, nextOf, shownOrder, type SeqState, type Sequence, type Step } from './socratic-core.ts'
 import { draftOf, isFinished, lessonSequences, saveDraft, useAlreadyReasoned, useSeqState, useStepAttempt } from './socratic'
 import { currentCourseId } from './progress'
 import { answersReachReview, recordOpenAnswer, updateTicks } from './review-channel'
@@ -22,9 +22,10 @@ const LABEL: Record<Sequence['purpose'], string> = {
   recommend: 'מה היית ממליץ?',
 }
 
-/** The option letters, as in the lesson's own questions (א׳, ב׳ ...), by the option's place in the step. */
+/** The option letters, as in the lesson's own questions (א׳, ב׳ ...), by the option's place as shown. */
 const LETTER = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳']
-const letterOf = (step: Step, id: string) => (step.kind === 'choice' ? (LETTER[step.options.findIndex((o) => o.id === id)] ?? '') : '')
+const optionsOf = (seq: Sequence, step: Step) => (step.kind === 'choice' ? shownOrder(seq.id, step.id, step.options) : [])
+const letterOf = (seq: Sequence, step: Step, id: string) => LETTER[optionsOf(seq, step).findIndex((o) => o.id === id)] ?? ''
 
 /** Paragraphs split by a blank line; a paragraph in English alone stands on its own line, left to right. */
 function Paras({ text }: { text: string }) {
@@ -138,7 +139,7 @@ export function SocraticCard({ seq }: { seq: Sequence }) {
       </div>
 
       {done.map((s) => (
-        <PastStep key={s.id} step={s} state={state} />
+        <PastStep key={s.id} seq={seq} step={s} state={state} />
       ))}
 
       {current && !ended && (
@@ -176,12 +177,12 @@ function Change({ text }: { text: string }) {
 }
 
 /** A step already answered: its question and what the learner chose, short. */
-function PastStep({ step, state }: { step: Step; state: SeqState }) {
+function PastStep({ seq, step, state }: { seq: Sequence; step: Step; state: SeqState }) {
   const a = state.answers[step.id]
   let line = ''
   if (step.kind === 'choice') {
     const o = step.options.find((x) => x.id === a)
-    line = o ? `${letterOf(step, o.id)} ${o.text}` : ''
+    line = o ? `${letterOf(seq, step, o.id)} ${o.text}` : ''
   }
   else if (a === 'right') line = 'ענית נכון.'
   else if (a === 'wrong') line = 'לא מדויק, וראית את ההסבר.'
@@ -240,6 +241,8 @@ function CurrentStep({
   const answered = step.id in state.answers
   const hints = state.hints[step.id] ?? 0
   const [typed, setTyped] = useState('')
+  /** A number written in another unit: the learner is asked to write it again; nothing is counted. */
+  const [unitNote, setUnitNote] = useState<string | null>(null)
   const [written, setWritten] = useState(() => (step.kind === 'open' ? draftOf(`${seq.id}:${step.id}`) : ''))
   const [kept, setKept] = useState(true)
   const verdict = useRef<HTMLDivElement>(null)
@@ -270,7 +273,7 @@ function CurrentStep({
 
       {step.kind === 'choice' && (
         <div className="options" role="radiogroup">
-          {step.options.map((o, i) => {
+          {optionsOf(seq, step).map((o, i) => {
             const chosen = value === o.id
             const predict = seq.purpose === 'predict'
             const state = !answered ? '' : chosen ? (predict ? 'picked' : o.valid ? 'right' : 'wrong') : o.valid ? 'right-other' : 'other'
@@ -304,6 +307,8 @@ function CurrentStep({
             e.preventDefault()
             if (!typed.trim() || answered) return
             const g = grade(step, typed)
+            if (g.clash) return setUnitNote(g.feedback ?? null)
+            setUnitNote(null)
             settle(g.right ? 'right' : 'wrong', g.right)
           }}
         >
@@ -317,9 +322,17 @@ function CurrentStep({
             aria-label="התשובה שלך"
             value={typed}
             readOnly={answered}
-            onChange={(e) => setTyped(e.target.value)}
+            onChange={(e) => {
+              setTyped(e.target.value)
+              setUnitNote(null)
+            }}
           />
           {step.kind === 'number' && step.unit && <span className="socratic-unit">{step.unit}</span>}
+          {unitNote && (
+            <p className="meta socratic-unit-note" role="status">
+              {unitNote}
+            </p>
+          )}
           {!answered && (
             <button className="btn primary" disabled={!typed.trim()}>
               בדיקה

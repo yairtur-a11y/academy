@@ -19,7 +19,7 @@ import { DIGEST_FIELDS, buildDigest } from '../src/review-digest.ts'
 import { reviewDraft, weeklyReview } from '../src/review-signals.ts'
 import { checkBatch, merge } from '../src/memory-core.ts'
 import { dayOf } from '../src/interlude-core.ts'
-import { checkAnswer, checkResult } from '../src/review-channel-core.ts'
+import { checkAnswer, checkResult, isDevice } from '../src/review-channel-core.ts'
 
 const fail = (m) => {
   console.error(m)
@@ -71,8 +71,12 @@ function inbox(repo, name, check) {
   for (const device of readdirSync(dir).sort()) {
     const p = join(dir, device, name)
     if (!existsSync(p)) continue
+    if (!isDevice(device)) {
+      problems.push(`${device}: not an installation folder`)
+      continue
+    }
     try {
-      out.push(check(readJson(p)))
+      out.push(check(readJson(p), device))
     } catch (e) {
       problems.push(`${device}/${name}: ${e.message}`)
     }
@@ -84,8 +88,9 @@ function inbox(repo, name, check) {
  * The answer log as sent at the end of lessons (logs/academy-log-<time>.json). Each device sends its whole log,
  * and the files do not say which device sent them, so every file of the last 130 days is read and the entries
  * are joined without repeats. Only the time and the course are used here: when the learner was active.
+ * Entries from before a course's latest reset are left out. A file that cannot be read is noted in `problems`.
  */
-function answerLog(repo, to) {
+function answerLog(repo, to, resets, problems) {
   const dir = join(repo, 'logs')
   if (!existsSync(dir)) return []
   const from = dateOf(to - 130)
@@ -96,11 +101,13 @@ function answerLog(repo, to) {
     let v
     try {
       v = readJson(join(dir, f))
-    } catch {
+    } catch (e) {
+      problems.push(`logs/${f}: ${e.message}`)
       continue
     }
     for (const e of Array.isArray(v?.entries) ? v.entries : []) {
       if (!e || typeof e.t !== 'string' || typeof e.course !== 'string' || Number.isNaN(Date.parse(e.t))) continue
+      if (resets[e.course] && e.t < resets[e.course]) continue
       const k = `${e.t}|${e.course}|${e.q}|${e.kind}`
       if (seen.has(k)) continue
       seen.add(k)
@@ -123,7 +130,7 @@ function whereStopped(id, progress) {
   return { stopped: next ? { lesson: next.id, number: next.number, title: next.title, inProgress: !!active } : null, recent }
 }
 
-function activityStatus(repo, events, to) {
+function activityStatus(repo, events, to, progress, resets, problems, partial) {
   const days = new Map() // course -> Set of days
   const add = (courseId, at) => {
     if (!courseId) return
@@ -132,9 +139,10 @@ function activityStatus(repo, events, to) {
     days.get(courseId).add(d)
   }
   for (const e of events) if (e.kind !== 'erase') add(e.course, e.at)
-  for (const e of answerLog(repo, to)) add(e.course, e.t)
-  const progressPath = join(repo, 'progress', 'progress.json')
-  const progress = existsSync(progressPath) ? readJson(progressPath) : null
+  const before = problems.length
+  for (const e of answerLog(repo, to, resets, problems)) add(e.course, e.t)
+  // Part of what shows activity could not be read: a quiet week here may be a gap in the data, not a rest.
+  const unsure = partial || problems.length > before
   const from = to - 6
   const out = {}
   for (const id of [...days.keys()].sort()) {
@@ -147,6 +155,11 @@ function activityStatus(repo, events, to) {
     const state = inWeek ? 'active' : idle >= 14 ? 'idle-long' : 'idle-week'
     const { stopped, recent } = whereStopped(id, progress)
     let line = null
+    if (state !== 'active' && unsure) {
+      // No line about a break: the review says the data was partial instead.
+      out[id] = { name: NAMES[id] ?? id, state, unsure: true, activeDays: inWeek, lastActive: dateOf(last), daysIdle: idle, stopped, recent, line }
+      continue
+    }
     if (state === 'idle-week')
       line = stopped
         ? `השבוע לא למדת בקורס הזה. עצרת בשיעור ${stopped.number}, "${stopped.title}", ואפשר להמשיך בדיוק משם.`
@@ -212,11 +225,25 @@ function prepare(repo, date) {
   mkdirSync(runDir, { recursive: true })
   mkdirSync(digestDir, { recursive: true })
 
+  // 0. The synced progress: where each course stands, and its latest reset ("התחלה מחדש"). Nothing from before a
+  // reset is counted: not attempts, not the answer log, not open answers.
+  const progressPath = join(repo, 'progress', 'progress.json')
+  let progress = null
+  const early = []
+  try {
+    progress = existsSync(progressPath) ? readJson(progressPath) : null
+  } catch (e) {
+    early.push(`progress/progress.json: ${e.message}`)
+  }
+  const resets = Object.fromEntries(Object.entries(progress?.courses ?? {}).map(([id, c]) => [id, typeof c?.resetAt === 'string' ? c.resetAt : '']))
+
   // 1. The memory of every installation, merged. A damaged file is left out, and the week is then partial.
-  const mem = inbox(repo, 'memory.json', (b) => {
+  const mem = inbox(repo, 'memory.json', (b, device) => {
     checkBatch(b)
+    if (b.events.some((e) => e.device !== device)) throw new Error('events of another installation')
     return b
   })
+  mem.problems.unshift(...early)
   let events = []
   let partial = mem.problems.length > 0
   try {
@@ -228,9 +255,11 @@ function prepare(repo, date) {
 
   // 2. The digest of the week and the review (every 4th is the deep one).
   const name = `digest-${dateOf(to)}.json`
+  // Every event any earlier digest counted, not only last week's: an old attempt counted once is never again
+  // "late" in a later week (a digest of the same week, from an earlier run, is left out).
   const earlier = readdirSync(digestDir).filter((f) => /^digest-.*\.json$/.test(f) && f < name).sort()
-  const seen = earlier.length ? readJson(join(digestDir, earlier.at(-1))).events : undefined
-  const digest = buildDigest(events, { to, partial, seen })
+  const seen = earlier.length ? [...new Set(earlier.flatMap((f) => readJson(join(digestDir, f)).events))] : undefined
+  const digest = buildDigest(events, { to, partial, seen, epochs: resets })
   checkDigest(digest)
   writeJson(join(digestDir, name), digest)
   const all = readdirSync(digestDir).filter((f) => /^digest-.*\.json$/.test(f) && f <= name).sort().map((f) => readJson(join(digestDir, f)))
@@ -238,15 +267,19 @@ function prepare(repo, date) {
   writeJson(join(runDir, 'review.json'), review)
   writeFileSync(join(runDir, 'review.md'), reviewDraft(review, NAMES) + '\n')
 
-  // 3. Who learned, who rested, and where they stopped.
-  const status = { week: { from: dateOf(to - 6), to: dateOf(to) }, deep: review.deep, partial, memory: events.length > 0, problems: mem.problems, courses: activityStatus(repo, events, to) }
-  writeJson(join(runDir, 'status.json'), status)
-
-  // 4. The open answers still without feedback, with what they answer.
-  const ans = inbox(repo, 'answers.json', (f) => {
+  // 3. The open answers still without feedback (read now, so a damaged file counts as partial data below).
+  const runEnd = Date.parse(`${date}T23:59:59.999Z`) + DAY
+  const ans = inbox(repo, 'answers.json', (f, device) => {
     if (!f || f.schema !== 'academy-answers' || f.version !== 1 || !Array.isArray(f.answers)) throw new Error('not an answers file')
-    return f.answers.filter(checkAnswer)
+    if (f.device !== device) throw new Error('the file names another installation')
+    return f.answers.filter((a) => checkAnswer(a) && Date.parse(a.at) <= runEnd && (!resets[a.course] || a.at >= resets[a.course]))
   })
+
+  // 4. Who learned, who rested, and where they stopped. Activity read only in part makes no claim of a break.
+  const problems = [...mem.problems, ...ans.problems]
+  const courses = activityStatus(repo, events, to, progress, resets, problems, partial || ans.problems.length > 0)
+  const status = { week: { from: dateOf(to - 6), to: dateOf(to) }, deep: review.deep, partial: partial || problems.length > 0, memory: events.length > 0, problems, courses }
+  writeJson(join(runDir, 'status.json'), status)
   const done = given(repo)
   const seenIds = new Set()
   const pending = []
@@ -258,11 +291,11 @@ function prepare(repo, date) {
   writeJson(join(runDir, 'answers.json'), pending)
 
   const lines = [
-    `week ${status.week.from} .. ${status.week.to}${review.deep ? ' (deep review)' : ''}${partial ? ' (partial data)' : ''}`,
+    `week ${status.week.from} .. ${status.week.to}${review.deep ? ' (deep review)' : ''}${status.partial ? ' (partial data)' : ''}`,
     `memory events: ${events.length}${status.memory ? '' : ' (memory off: no signals, activity from the answer log only)'}`,
-    ...Object.entries(status.courses).map(([id, c]) => `${id}: ${c.state}, ${c.activeDays} days this week, last ${c.lastActive}`),
+    ...Object.entries(status.courses).map(([id, c]) => `${id}: ${c.state}${c.unsure ? ' (unsure: data missing)' : ''}, ${c.activeDays} days this week, last ${c.lastActive}`),
     `open answers waiting for feedback: ${pending.length}`,
-    ...mem.problems.concat(ans.problems).map((p) => `problem: ${p}`),
+    ...problems.map((p) => `problem: ${p}`),
     `next: write ${join(runDir, 'result.draft.json')}, then run finish`,
   ]
   console.log(lines.join('\n'))

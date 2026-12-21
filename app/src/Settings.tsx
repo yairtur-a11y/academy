@@ -9,6 +9,7 @@ import {
   progressInaccessible,
   releaseUnreadable,
   resetProgress,
+  currentCourseId,
   skippedNote,
   unreadableText,
   setSetting,
@@ -23,7 +24,7 @@ import { BackBar } from './ui'
 import { interludesOn, setInterludes } from './interlude'
 import { evidenceRemoteAvailable, evidenceState, evidenceSyncOn, evidenceWords, onEvidenceState, setEvidenceSync, syncEvidenceNow } from './evidence-sync.ts'
 import { memoryEnabled } from './memory'
-import { checkForReview, setReviewSend, useReviewInbox, useReviewSend } from './review-channel'
+import { checkForReview, forgetCourseReview, setReviewSend, useReviewInbox, useReviewSend } from './review-channel'
 
 const courseTitle = (id: string) => findCourse(id)?.title ?? id
 const lines = (ids: string[]) => ids.map((id) => `- ${courseTitle(id)}`).join('\n')
@@ -477,7 +478,10 @@ export function SettingsPage() {
           onClick={() => {
             if (!confirm(`למחוק את ההתקדמות בקורס ״${courseMeta.title}״? אי אפשר לבטל את הפעולה. כדאי לשמור גיבוי קודם.`))
               return
+            const course = currentCourseId()
             resetProgress()
+            // The open answers of the course and their feedback go too, and are not sent to the weekly review.
+            if (course) forgetCourseReview(course)
             setMsg('ההתקדמות אופסה.')
           }}
         >

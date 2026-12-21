@@ -22,7 +22,8 @@ const course = draft.course
 if (typeof course !== 'string' || !/^[a-z0-9-]+$/.test(course)) fail('the draft needs a course')
 const root = new URL('..', import.meta.url)
 const built = JSON.parse(readFileSync(new URL(`src/content/courses/${course}.json`, root), 'utf8'))
-const source = readFileSync(new URL(`../courses/${course}/interludes.md`, root), 'utf8')
+// CRLF or LF, as the checkout has it (a Windows checkout may turn the file to CRLF).
+const source = readFileSync(new URL(`../courses/${course}/interludes.md`, root), 'utf8').replace(/\r\n/g, '\n')
 const m = source.match(/```academy-interludes\n([\s\S]*?)\n```/)
 if (!m) fail(`courses/${course}/interludes.md has no academy-interludes block`)
 const plan = JSON.parse(m[1])

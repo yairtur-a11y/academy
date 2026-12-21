@@ -65,6 +65,20 @@ export function chooseAfter(seqs: Sequence[], question: string, tries: string[],
   return here.sort((a, b) => rank(a) - rank(b))[0] ?? null
 }
 
+/**
+ * The options of a choice step in the order they are shown: mixed by a fixed key of the sequence and step, so
+ * the right one is not always where the author wrote it (usually first), and the order is the same every time
+ * the learner comes back. The written order stays the source: ids and feedback do not change.
+ */
+export function shownOrder<T extends { id: string }>(seq: string, step: string, options: T[]): T[] {
+  const key = (id: string) => {
+    let h = 0x811c9dc5
+    for (const ch of `${seq}:${step}:${id}`) h = Math.imul(h ^ ch.charCodeAt(0), 0x01000193)
+    return h >>> 0
+  }
+  return [...options].sort((a, b) => key(a.id) - key(b.id) || (a.id < b.id ? -1 : 1))
+}
+
 /** A number as people type it: 1,000,000 / ₪1,000,000 / 12.5% / 3.5 מיליון. */
 export function parseNumber(raw: string): number | null {
   let t = raw.trim().replace(/[₪$€,\s%]/g, '').replace(/[״"']/g, '')
@@ -80,7 +94,34 @@ export function parseNumber(raw: string): number | null {
   return Number(t) * scale
 }
 
-export type Graded = { right: boolean | null; feedback?: string }
+/** What a unit or an answer is counted in: dollars, shekels or a percentage; null when it does not say. */
+export function unitKind(text: string): 'usd' | 'ils' | 'pct' | null {
+  if (/%|אחוז/.test(text)) return 'pct'
+  if (/₪|שקל|ש״ח|ש"ח|\bils\b|\bnis\b/i.test(text)) return 'ils'
+  if (/\$|דולר|\bdollars?\b|\busd\b/i.test(text)) return 'usd'
+  return null
+}
+const scaleOf = (text: string) => (/מיליון|million|\bm\b|\dm\b/i.test(text) ? 1e6 : /אלף|thousand|\bk\b|\dk\b/i.test(text) ? 1e3 : 1)
+
+/**
+ * An answer whose unit does not fit the step's: another currency or a percentage ("10 שקלים", "10%" when the
+ * step counts millions of dollars), or the currency without the scale ("10 דולר" for "מיליון דולר").
+ * The answer is then neither right nor wrong: the learner is asked to write it in the step's unit.
+ */
+export function unitClash(answer: string, unit?: string): boolean {
+  if (!unit) return false
+  const want = unitKind(unit)
+  const got = unitKind(answer)
+  if (got && got !== want) return true
+  const scale = scaleOf(unit)
+  if (got && scale > 1 && scaleOf(answer) === 1) {
+    const n = parseNumber(answer.replace(/[^\d.,-]/g, ''))
+    return n !== null && Math.abs(n) < scale
+  }
+  return false
+}
+
+export type Graded = { right: boolean | null; feedback?: string; clash?: boolean }
 /**
  * The number an answer gives, in the step's unit. Words of the unit itself are ignored, so "10 מיליון דולר"
  * and "10" both mean 10 when the unit is "מיליון דולר", while "10 מיליון" still means ten million when the
@@ -107,6 +148,7 @@ export function grade(step: Step, answer: string): Graded {
     case 'typed':
       return { right: step.accept.some((a) => normalizeTyped(a) === normalizeTyped(answer)) }
     case 'number': {
+      if (unitClash(answer, step.unit)) return { right: null, clash: true, feedback: `כתוב את התשובה ב${step.unit}, בלי יחידה אחרת. למשל: 10.` }
       const n = numberIn(answer, step.unit)
       return { right: n !== null && Math.abs(n - step.answer) <= (step.tolerance ?? 0) }
     }

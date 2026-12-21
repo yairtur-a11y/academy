@@ -45,10 +45,19 @@ export function checkAnswer(a: unknown): a is OpenAnswer {
   return true
 }
 
-/** The answers to send: valid, within KEEP_DAYS of now, oldest first. */
-export function answersFile(device: string, all: unknown[], now: string): AnswersFile {
+/** An installation id as memory.ts makes it: one folder name, nothing that could reach another path. */
+export const isDevice = (v: unknown): v is string => typeof v === 'string' && /^[A-Za-z0-9_-]{3,80}$/.test(v)
+
+/**
+ * The answers to send: valid, within KEEP_DAYS before now (and not after it), written after the latest reset
+ * of their course ("התחלה מחדש": `resets` holds its time per course, '' for none), oldest first.
+ */
+export function answersFile(device: string, all: unknown[], now: string, resets: Record<string, string> = {}): AnswersFile {
   const from = Date.parse(now) - KEEP_DAYS * DAY
-  const answers = all.filter(checkAnswer).filter((a) => Date.parse(a.at) >= from)
+  const to = Date.parse(now) + DAY
+  const answers = all
+    .filter(checkAnswer)
+    .filter((a) => Date.parse(a.at) >= from && Date.parse(a.at) <= to && (!resets[a.course] || a.at >= resets[a.course]))
   answers.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : a.id < b.id ? -1 : 1))
   return { schema: 'academy-answers', version: 1, device, answers }
 }
@@ -113,7 +122,7 @@ export function checkResult(raw: unknown, now: string): ResultCheck {
     if (f.verdict !== 'good' && f.verdict !== 'partial' && f.verdict !== 'revisit') return no('bad verdict')
     if (!text(f.text, 2000)) return no('feedback text')
   }
-  if (!Array.isArray(raw.packs) || raw.packs.length > MAX_PACKS) return no('bad packs')
+  if (!Array.isArray(raw.packs) || raw.packs.length > MAX_PACKS || !raw.packs.every(isObj)) return no('bad packs')
   return { ok: true, result: raw as unknown as ReviewResult }
 }
 
@@ -138,10 +147,10 @@ export function readInbox(raw: string | null): ReviewInbox {
   return emptyInbox()
 }
 
-/** Takes a checked result in. A result already taken in, or an older one, changes nothing. */
+/** Takes a checked result in. A result already taken in, or an older one, changes nothing, not even the list. */
 export function takeIn(inbox: ReviewInbox, r: ReviewResult, now: string): { inbox: ReviewInbox; fresh: boolean } {
   if (inbox.results.includes(r.id)) return { inbox, fresh: false }
-  if (inbox.latest && r.created < inbox.latest.created) return { inbox: { ...inbox, results: [...inbox.results, r.id] }, fresh: false }
+  if (inbox.latest && r.created < inbox.latest.created) return { inbox, fresh: false }
   const feedback = { ...inbox.feedback }
   for (const f of r.feedback) feedback[f.answer] = { ...f, result: r.id, received: now, read: false }
   return {
@@ -166,7 +175,8 @@ export function markRead(i: ReviewInbox): ReviewInbox {
 
 export type Fetch = (url: string, init?: RequestInit) => Promise<Response>
 export type Repo = { fetch: Fetch; base: string; key: string }
-export type PutResult = 'sent' | 'same' | 'denied' | 'offline'
+/** 'stopped': `allowed` said no before a request (sending was turned off, or a reset came) and nothing more went out. */
+export type PutResult = 'sent' | 'same' | 'denied' | 'offline' | 'stopped'
 
 const headers = (key: string) => ({ Authorization: `Bearer ${key}`, Accept: 'application/vnd.github+json' })
 export function toBase64(s: string) {
@@ -196,13 +206,19 @@ async function current(r: Repo, path: string): Promise<{ sha?: string; text?: st
   return { sha: f.sha, text: body }
 }
 
-/** Writes one file of this installation. Nothing is written when the file already holds exactly this. */
-export async function putFile(r: Repo, path: string, body: string, message: string): Promise<PutResult> {
+/**
+ * Writes one file of this installation. Nothing is written when the file already holds exactly this.
+ * `allowed` is asked again before every request, so turning sending off stops what has not gone out yet (a request
+ * already on its way cannot be called back).
+ */
+export async function putFile(r: Repo, path: string, body: string, message: string, allowed: () => boolean = () => true): Promise<PutResult> {
   try {
     for (let round = 0; round < 2; round++) {
+      if (!allowed()) return 'stopped'
       const now = await current(r, path)
       if (now === 'denied' || now === 'offline') return now
       if (now.text === body) return 'same'
+      if (!allowed()) return 'stopped'
       const res = await r.fetch(`${r.base}/${path}`, {
         method: 'PUT',
         headers: headers(r.key),

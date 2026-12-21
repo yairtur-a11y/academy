@@ -142,7 +142,8 @@ export function spacedChoice(list: Evidence[], plan: InterludePlan): boolean {
   return false
 }
 
-export type TodayOffer = { course: string; target: string | null; item: string; attempt: string; ended: boolean; day: number }
+/** `epoch`: the course's reset when the offer was made ('' before any): an offer from before a reset is not resumed. */
+export type TodayOffer = { course: string; target: string | null; item: string; attempt: string; ended: boolean; day: number; epoch?: string }
 export type Decision =
   | { kind: 'none'; why: string; spaced?: boolean }
   | { kind: 'resume'; item: string; attempt: string }
@@ -160,6 +161,8 @@ export type DecideInput = {
   started: boolean
   /** A question still open in the lesson's practice already practises the target. */
   covered: boolean
+  /** The course's current reset ('' before any): only an offer from it is resumed. */
+  epoch?: string
 }
 
 export function decide(x: DecideInput): Decision {
@@ -169,7 +172,9 @@ export function decide(x: DecideInput): Decision {
   const todays = x.offers.filter((o) => o.day === today)
   const mine = todays.filter((o) => o.course === x.course && o.target === plan.target.id)
   // Shown today and not finished: the same one again, counted once.
-  const open = mine.find((o) => !o.ended)
+  // Only within the course's current reset: an interlude left open before "התחלה מחדש" is not brought back.
+  // The daily limits below still count it: a reset does not give the day new interludes.
+  const open = mine.find((o) => !o.ended && (o.epoch ?? '') === (x.epoch ?? ''))
   if (open) return { kind: 'resume', item: open.item, attempt: open.attempt }
   if (x.started) return { kind: 'none', why: 'the practice was started already' }
   if (mine.length) return { kind: 'none', why: 'one per target per day' }
@@ -222,7 +227,7 @@ export function offersIn(found: MemoryEvent[]): TodayOffer[] {
   const ended = new Set(found.filter((e) => e.kind === 'answer' || e.kind === 'skip').map((e) => e.attempt))
   return found.flatMap((e) =>
     e.kind === 'offer' && e.mode === 'interlude'
-      ? [{ course: e.course, target: e.target, item: e.item, attempt: e.attempt, ended: ended.has(e.attempt), day: dayOf(e.at) }]
+      ? [{ course: e.course, target: e.target, item: e.item, attempt: e.attempt, ended: ended.has(e.attempt), day: dayOf(e.at), epoch: e.epoch }]
       : [],
   )
 }

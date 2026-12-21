@@ -14,11 +14,13 @@ import { sendKey } from './log'
 import { installId, memoryEnabled, memoryStore, restoreUnfinished } from './memory'
 import { newId } from './memory-core.ts'
 import { importPackText } from './packs'
+import { progressIn } from './progress'
 import {
   answersFile,
   checkAnswer,
   checkResult,
   emptyInbox,
+  isDevice,
   markRead,
   memoryFile,
   putFile,
@@ -35,6 +37,9 @@ import {
 
 const BASE = 'https://api.github.com/repos/yairtur-a11y/academy-logs/contents'
 const ANSWERS = 'academy:answers'
+/** A copy of an answers list this device could not read, kept once before a new list replaces it. */
+const DAMAGED = 'academy:answers-damaged'
+const PROGRESS = 'academy:progress'
 const SWITCH = 'academy:review-send'
 const INBOX = 'academy:review'
 const STATE = 'academy:review-state'
@@ -53,10 +58,22 @@ const safe = <T,>(f: () => T, fallback: T): T => {
 const listeners = new Set<() => void>()
 const changed = () => listeners.forEach((f) => f())
 
+/**
+ * Raised when sending is turned off or a course is reset, here or in another tab: a send that began before it
+ * makes no further request, even if sending is turned on again meanwhile.
+ */
+let generation = 0
+const stopSending = () => void generation++
+if (typeof window !== 'undefined')
+  window.addEventListener('storage', (e) => {
+    if (e.key === SWITCH || e.key === PROGRESS || e.key === ANSWERS || e.key === null) stopSending()
+  })
+
 // ---------- the switch ----------
 
 export const reviewSendOn = () => safe(() => localStorage.getItem(SWITCH) !== 'off', false)
 export function setReviewSend(on: boolean) {
+  if (!on) stopSending()
   safe(() => (on ? localStorage.removeItem(SWITCH) : localStorage.setItem(SWITCH, 'off')), undefined)
   changed()
   if (on) void sendForReview(true)
@@ -66,15 +83,21 @@ export const answersReachReview = () => reviewSendOn() && (!!sendKey() || devFet
 
 // ---------- the open answers ----------
 
-function readAnswers(): OpenAnswer[] {
+/** The answers kept here; null when they cannot be read (storage refused, or the list is damaged): then nothing is sent. */
+function storedAnswers(): OpenAnswer[] | null {
   return safe(() => {
-    const v = JSON.parse(localStorage.getItem(ANSWERS) ?? '[]')
-    return Array.isArray(v) ? v.filter(checkAnswer) : []
-  }, [])
+    const raw = localStorage.getItem(ANSWERS)
+    if (raw === null) return []
+    const v = JSON.parse(raw)
+    return Array.isArray(v) ? v.filter(checkAnswer) : null
+  }, null)
 }
+const readAnswers = () => storedAnswers() ?? []
 function writeAnswers(list: OpenAnswer[]): boolean {
   const keep = Date.now() - 120 * 86_400_000
   return safe(() => {
+    // A damaged list is not thrown away unseen: one copy is kept before the new list takes its place.
+    if (storedAnswers() === null && localStorage.getItem(DAMAGED) === null) localStorage.setItem(DAMAGED, localStorage.getItem(ANSWERS) ?? '')
     localStorage.setItem(ANSWERS, JSON.stringify(list.filter((a) => Date.parse(a.at) >= keep)))
     return true
   }, false)
@@ -103,6 +126,23 @@ export function updateTicks(course: string, item: string, ticked: number[]) {
 
 export const answerById = (id: string) => readAnswers().find((a) => a.id === id) ?? null
 
+/**
+ * After "התחלה מחדש" in a course: its open answers and their feedback leave this device, and the next send
+ * writes the answers file without them. (What was pushed before stays in the repository's history; the weekly
+ * run also leaves out answers from before the reset, by the reset time in the synced progress.)
+ */
+export function forgetCourseReview(course: string) {
+  stopSending()
+  const list = storedAnswers()
+  if (list) writeAnswers(list.filter((a) => a.course !== course))
+  const inbox = loadInbox()
+  const feedback = Object.fromEntries(Object.entries(inbox.feedback).filter(([, f]) => f.course !== course))
+  saveInbox({ ...inbox, feedback })
+  const st = readState()
+  saveState({ ...st, sent: undefined, bodies: {} })
+  void sendForReview(true)
+}
+
 // ---------- the repository ----------
 
 let devFetch: Fetch | null = null
@@ -126,36 +166,58 @@ function print(s: string) {
   return `${s.length}:${(h >>> 0).toString(16)}`
 }
 
+type Locks = { request: (name: string, opts: { ifAvailable: boolean }, f: (lock: unknown) => Promise<string>) => Promise<string> }
+/** One send at a time on this device, across tabs: a tab that finds another sending leaves it to that one. */
+function alone(f: () => Promise<string>): Promise<string> {
+  const locks = safe(() => (navigator as unknown as { locks?: Locks }).locks, undefined)
+  if (!locks) return f()
+  return locks.request('academy-review-send', { ifAvailable: true }, (lock) => (lock ? f() : Promise.resolve('skipped')))
+}
+
 let sending: Promise<string> | null = null
-/** Sends this installation's memory and open answers, if anything changed. Never throws. */
+/**
+ * Sends this installation's memory and open answers, if anything changed. Never throws.
+ * Everything is read inside one lock, and before every request it is checked again that sending is still on,
+ * with the same key and installation, and that nothing was turned off or reset since it began.
+ */
 export function sendForReview(now = false): Promise<string> {
-  sending ??= (async () => {
+  sending ??= alone(async () => {
     const r = repo()
     const device = installId()
-    if (!reviewSendOn() || !r || !device || restoreUnfinished()) return 'skipped'
+    if (!reviewSendOn() || !r || !isDevice(device) || restoreUnfinished()) return 'skipped'
     if (safe(() => navigator.onLine === false, false)) return 'offline'
     const st = readState()
     if (!now && st.sent && Date.now() - st.sent < SEND_EVERY) return 'skipped'
+    const began = generation
+    const allowed = () => generation === began && reviewSendOn() && repo()?.key === r.key && installId() === device && !restoreUnfinished()
     const at = new Date().toISOString()
-    const files: [string, string][] = [[`review/inbox/${device}/answers.json`, JSON.stringify(answersFile(device, readAnswers(), at), null, 1)]]
+    const files: [string, string][] = []
+    // A list that cannot be read is not sent: an empty file must never replace the answers already there.
+    const answers = storedAnswers()
+    if (answers) {
+      const resets = Object.fromEntries([...new Set(answers.map((a) => a.course))].map((c) => [c, progressIn(c).resetAt ?? '']))
+      files.push([`review/inbox/${device}/answers.json`, JSON.stringify(answersFile(device, answers, at, resets), null, 1)])
+    }
     if (memoryEnabled()) {
       const events = await memoryStore()
         .all()
         .catch(() => null)
       if (events) files.push([`review/inbox/${device}/memory.json`, JSON.stringify(memoryFile(device, events, at))])
     }
+    if (!allowed()) return 'stopped'
     const bodies = { ...(st.bodies ?? {}) }
-    let result = 'same'
+    let result = answers ? 'same' : 'damaged'
     for (const [path, body] of files) {
       if (bodies[path] === print(body)) continue
-      const res = await putFile(r, path, body, `Review inbox ${at}`)
+      const res = await putFile(r, path, body, `Review inbox ${at}`, allowed)
       if (res === 'sent' || res === 'same') bodies[path] = print(body)
       else result = res
+      if (res === 'stopped') break
       if (res === 'sent' && result === 'same') result = 'sent'
     }
-    saveState({ ...readState(), sent: Date.now(), bodies })
+    if (result !== 'stopped') saveState({ ...readState(), sent: Date.now(), bodies })
     return result
-  })()
+  })
     .catch(() => 'offline')
     .finally(() => (sending = null))
   return sending
@@ -205,13 +267,19 @@ export function checkForReview(now = false): Promise<string> {
     const c = checkResult(parsed, at)
     if (!c.ok) return 'damaged'
     const { inbox, fresh } = takeIn(loadInbox(), c.result, at)
-    if (!fresh) {
-      saveInbox(inbox)
-      return 'same'
+    if (!fresh) return 'same'
+    // Packs first: a pack that fails its own checks is left out (and counted), and the rest of the result is kept.
+    let left = 0
+    for (const p of c.result.packs) {
+      const ok = await importPackText(JSON.stringify(p)).then(
+        (m) => m.ok,
+        () => false,
+      )
+      if (!ok) left++
     }
-    // Packs first: a pack that fails its own checks is left out, and the rest of the result is still kept.
-    for (const p of c.result.packs) await importPackText(JSON.stringify(p)).catch(() => undefined)
-    saveInbox(inbox)
+    // Not kept on this device (storage full or refused): it is not counted as taken in, and the next check tries again.
+    if (!saveInbox(inbox)) return 'storage'
+    saveState({ ...readState(), last: left ? `${c.result.id}: ${left} of ${c.result.packs.length} packs left out` : c.result.id })
     return 'new'
   })()
     .catch(() => 'offline')

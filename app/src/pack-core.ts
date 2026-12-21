@@ -78,7 +78,7 @@ export function checkPack(raw: unknown, x: { course: string; plan: InterludePlan
   if (raw.course !== x.course) return no('the pack is for another course')
   if (!x.plan) return no('the course has no interludes for a pack to join')
   const t = raw.target
-  if (!isRecord(t) || t.id !== x.plan.target.id) return no('the pack is for another target')
+  if (!isRecord(t) || !only(t, ['id', 'version']) || t.id !== x.plan.target.id) return no('the pack is for another target')
   if (t.version !== x.plan.target.version) return no('the target changed since the pack was made')
   if (!text(raw.review) || !text(raw.reason) || !text(raw.checked)) return no('missing review, reason or check')
   if (!time(raw.created) || !time(raw.validUntil)) return no('bad dates')

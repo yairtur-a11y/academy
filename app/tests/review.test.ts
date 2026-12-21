@@ -369,3 +369,8 @@ test('speeding up needs weeks of steady practice: never after recent errors or a
   const gapReview = weeklyReview(await digestsOf(await gap.all(), 4)).courses.find((c) => c.course === 'english-2')!
   assert.notEqual(gapReview.pace, 'speed', 'two weeks of nothing is not stability')
 })
+
+test('a pack target holds only its id and version: an extra field is refused (Codex acceptance, 21.12.2026)', () => {
+  const p = { ...packOf(), target: { id: 'en.head', version: 1, extra: true } }
+  assert.equal(checkPack(p, { course: 'english-2', plan: EN, now: NOW }).ok, false)
+})

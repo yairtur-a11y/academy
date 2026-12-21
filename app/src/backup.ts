@@ -73,10 +73,9 @@ export async function readAnyBackup(file: File, title: (id: string) => string): 
     const s = memoryStore()
     ;[local, alignBefore] = await Promise.all([s.all(), s.alignment()])
   } catch {
-    if (env && (env.memory.events.length || Object.keys(env.alignment).length))
-      return { ok: false, error: `לא הצלחנו לקרוא את זיכרון הלמידה במכשיר, ולכן לא שחזרנו דבר. ${UNCHANGED}` }
-    // No memory in the backup, and none readable here: the progress alone, as in package ג1.
-    return { ok: true, plan: { progress, add: [], alignBefore: {}, alignAfter: {}, paused: [] } }
+    // Not even a backup without memory: the memory here may hold attempts that the restored progress does not
+    // fit, and they could not be paused, so the recommendations would rest on them once the memory reads again.
+    return { ok: false, error: `לא הצלחנו לקרוא את זיכרון הלמידה במכשיר, ולכן לא שחזרנו דבר. סגור את האפליקציה, פתח אותה שוב ונסה שוב. ${UNCHANGED}` }
   }
   try {
     const m = planMemory(local, alignBefore, env && { events: env.memory.events, alignment: env.alignment }, replaced, new Date().toISOString())
