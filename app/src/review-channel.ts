@@ -187,6 +187,16 @@ function alone(f: () => Promise<string>): Promise<string> {
   return locks.request('academy-review-send', { ifAvailable: true }, (lock) => (lock ? f() : Promise.resolve('skipped')))
 }
 
+/** Each course's latest reset in the stored progress ('' for none); a course not there is missing. */
+function knownResets(): Record<string, string> {
+  return safe(() => {
+    const p = JSON.parse(localStorage.getItem(PROGRESS) ?? '{}') as { courses?: Record<string, { resetAt?: unknown }> }
+    const out: Record<string, string> = {}
+    for (const [id, c] of Object.entries(p?.courses ?? {})) out[id] = typeof c?.resetAt === 'string' ? c.resetAt : ''
+    return out
+  }, {})
+}
+
 let sending: Promise<string> | null = null
 /**
  * Sends this installation's memory and open answers, if anything changed. Never throws.
@@ -208,6 +218,9 @@ export function sendForReview(now = false): Promise<string> {
     const memoryAllowed = () => allowed() && memoryGeneration === memoryBegan && memoryEnabled()
     const at = new Date().toISOString()
     const resetOf = (c: string) => progressIn(c).resetAt ?? ''
+    // Every course reset this device knows of, from the stored progress (also of a course with nothing here any
+    // more). Part of each file's fingerprint, so a reset alone makes the files be written again without the old.
+    const resets = knownResets()
     // Each file is written from what the repository holds at that moment (answersBody, memoryBody): what is
     // already there is kept, and a file there that cannot be read is left as it is.
     const files: { path: string; local: string; body: (remote: Remote) => string | null; ok: () => boolean }[] = []
@@ -216,7 +229,7 @@ export function sendForReview(now = false): Promise<string> {
     if (answers) {
       files.push({
         path: `review/inbox/${device}/answers.json`,
-        local: JSON.stringify(answers),
+        local: JSON.stringify([answers, resets]),
         body: (remote) => {
           // Read again at every round, so an answer kept here meanwhile is not left out after a conflict.
           const now = storedAnswers()
@@ -230,11 +243,11 @@ export function sendForReview(now = false): Promise<string> {
         .all()
         .catch(() => null)
       if (events && memoryAllowed()) {
-        const epochs = Object.fromEntries([...new Set(events.map((e) => e.course))].map((c) => [c, resetOf(c)]))
         files.push({
           path: `review/inbox/${device}/memory.json`,
-          local: JSON.stringify([events.length, events.map((e) => e.id).sort(), epochs]),
-          body: (remote) => (memoryAllowed() ? memoryBody(device, events, remote, at, epochs) : null),
+          local: JSON.stringify([events.length, events.map((e) => e.id).sort(), resets]),
+          // A course this device has no progress for keeps its events: there is no reset to measure them by.
+          body: (remote) => (memoryAllowed() ? memoryBody(device, events, remote, at, (c) => resets[c]) : null),
           ok: memoryAllowed,
         })
       }

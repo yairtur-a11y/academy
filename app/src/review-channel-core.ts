@@ -9,7 +9,7 @@
 //   review/outbox/latest.json                 the latest review result: a short report per course, feedback on
 //                                             open answers, and 0 to 3 personal packs (pack-core.ts).
 // A result is checked field by field before anything is kept; one that fails changes nothing.
-import { checkBatch, isId, isTime, type Batch, type MemoryEvent } from './memory-core.ts'
+import { checkBatch, isId, isTime, merge, type Batch, type MemoryEvent } from './memory-core.ts'
 
 export const KEEP_DAYS = 120
 const DAY = 86_400_000
@@ -113,14 +113,18 @@ export function answersBody(
     if (remote.text === undefined) return null
     try {
       const f = JSON.parse(remote.text)
-      if (!isObj(f) || f.schema !== 'academy-answers' || f.version !== 1 || f.device !== device || !Array.isArray(f.answers)) return null
+      if (!isObj(f) || !only(f, ['schema', 'version', 'device', 'answers'])) return null
+      if (f.schema !== 'academy-answers' || f.version !== 1 || f.device !== device || !Array.isArray(f.answers)) return null
+      // One row this version does not know is enough to leave the file as it is: it is not ours to drop. Only a
+      // valid answer leaves on purpose, below (from before its course's reset, or past KEEP_DAYS).
+      if (!f.answers.every(checkAnswer)) return null
       there = f.answers
     } catch {
       return null
     }
   }
   const mine = new Set(local.map((a) => a.id))
-  const all = [...local, ...there.filter((a): a is OpenAnswer => checkAnswer(a) && !mine.has(a.id))]
+  const all = [...local, ...(there as OpenAnswer[]).filter((a) => !mine.has(a.id))]
   // The reset of every course in the file, also of a course this device no longer has answers in.
   const of = typeof resets === 'function' ? resets : (c: string) => resets[c] ?? ''
   const byCourse = Object.fromEntries([...new Set(all.map((a) => a.course))].map((c) => [c, of(c)]))
@@ -132,7 +136,13 @@ export function answersBody(
  * installation's own (the device may have lost part of its memory), under the same rules as memoryFile. null when
  * the file there could not be read, or does not merge.
  */
-export function memoryBody(device: string, events: MemoryEvent[], remote: Remote, now: string, epochs: Record<string, string>): string | null {
+export function memoryBody(
+  device: string,
+  events: MemoryEvent[],
+  remote: Remote,
+  now: string,
+  epochs: Record<string, string> | ((course: string) => string),
+): string | null {
   let there: MemoryEvent[] = []
   if (remote.exists) {
     if (remote.text === undefined) return null
@@ -143,11 +153,21 @@ export function memoryBody(device: string, events: MemoryEvent[], remote: Remote
     } catch {
       return null
     }
+    // The file of this installation holds only its own events: one of another installation means it is not the
+    // file we think it is, and it is left as it is.
+    if (there.some((e) => e.device !== device)) return null
   }
-  const byId = new Map<string, MemoryEvent>()
-  for (const e of [...there, ...events]) byId.set(e.id, e)
   try {
-    return JSON.stringify(memoryFile(device, [...byId.values()], now, epochs))
+    // merge() refuses one id with two contents, so a disagreement leaves the file as it is too.
+    const all = merge({ schema: 1, events: there }, { schema: 1, events: events.filter((e) => e.device === device) }).events
+    // The reset of every course on either side, also of a course whose events this device no longer has.
+    const of = typeof epochs === 'function' ? epochs : (c: string) => epochs[c]
+    const byCourse: Record<string, string> = {}
+    for (const c of new Set(all.map((e) => e.course))) {
+      const r = of(c)
+      if (r !== undefined) byCourse[c] = r
+    }
+    return JSON.stringify(memoryFile(device, all, now, byCourse))
   } catch {
     return null
   }

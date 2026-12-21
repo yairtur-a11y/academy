@@ -209,3 +209,55 @@ test('weekly run: memory events from before a reset are not counted as active da
   const status = JSON.parse(readFileSync(join(repo, 'review/runs/2027-01-09/status.json'), 'utf8'))
   assert.equal(status.courses.logic, undefined, JSON.stringify(status.courses))
 })
+
+// ---------- Codex's focused review of 0f88f3a (Academy Upgrade/Codex/FOCUSED_0f88f3a.md) ----------
+
+test('a file there with one row this version does not know is left as it is, alone or among valid rows', () => {
+  const local = [answer({ id: 'here' })]
+  assert.equal(answersBody('phone', local, remoteFile([{ ...answer({ id: 'x' }), unknown: true }]), NOW, {}), null)
+  assert.equal(answersBody('phone', local, remoteFile([answer({ id: 'ok' }), { ...answer({ id: 'x' }), unknown: true }]), NOW, {}), null)
+  assert.equal(answersBody('phone', local, remoteFile([answer({ id: 'ok' }), 'not an answer']), NOW, {}), null)
+  const extra = { exists: true, text: JSON.stringify({ schema: 'academy-answers', version: 1, device: 'phone', answers: [], more: 1 }) }
+  assert.equal(answersBody('phone', local, extra, NOW, {}), null, 'an unknown field in the file itself')
+  // What leaves on purpose still leaves: a valid answer from before its course's reset.
+  assert.deepEqual(ids(answersBody('phone', [], remoteFile([answer({ id: 'old' })]), NOW, { logic: '2027-01-08T00:00:00.000Z' })), [])
+})
+
+test('a memory file there with an event of another installation is left as it is', () => {
+  const there = { exists: true, text: JSON.stringify({ schema: 1, events: [ev({ id: 'm1' }), ev({ id: 'm2', device: 'laptop' })] }) }
+  assert.equal(memoryBody('phone', [ev({ id: 'e1' })], there, NOW, {}), null)
+  const clash = { exists: true, text: JSON.stringify({ schema: 1, events: [ev({ id: 'e1', at: '2027-01-06T10:00:00.000Z' })] }) }
+  assert.equal(memoryBody('phone', [ev({ id: 'e1' })], clash, NOW, {}), null, 'one id with two contents')
+})
+
+test('memory only in the repository, from before a reset this device knows of, is left out even with no events here', () => {
+  const reset = '2027-01-08T00:00:00.000Z'
+  const there = { exists: true, text: JSON.stringify({ schema: 1, events: [ev({ id: 'old', epoch: '' }), ev({ id: 'other', course: 'english-2', epoch: '' })] }) }
+  const resets: Record<string, string> = { logic: reset }
+  const body = memoryBody('phone', [], there, NOW, (c) => resets[c])
+  assert.deepEqual((JSON.parse(body ?? '{}') as { events: MemoryEvent[] }).events.map((e) => e.id), ['other'], 'a course with no known reset keeps its events')
+})
+
+test('after a conflict the file is read again, and the same checks hold: a bad row then means no write at all', async () => {
+  for (const code of [409, 422]) {
+    let reads = 0
+    const puts: string[] = []
+    const good = JSON.stringify({ schema: 'academy-answers', version: 1, device: 'phone', answers: [answer({ id: 'first' })] })
+    const bad = JSON.stringify({ schema: 'academy-answers', version: 1, device: 'phone', answers: [{ ...answer({ id: 'first' }), unknown: true }] })
+    const r: Repo = {
+      base: 'mock://x',
+      key: 'k',
+      fetch: async (_u, init) => {
+        if (init?.method === 'PUT') {
+          puts.push(String(init.body))
+          return new Response(null, { status: code })
+        }
+        reads++
+        return Response.json({ sha: `v${reads}`, content: toBase64(reads === 1 ? good : bad) })
+      },
+    }
+    const res = await putFile(r, 'review/inbox/phone/answers.json', (now) => answersBody('phone', [answer({ id: 'mine' })], now, NOW, {}), 'm')
+    assert.equal(res, 'damaged', String(code))
+    assert.equal(puts.length, 1, `${code}: only the first write, before the conflict; none after reading the bad file`)
+  }
+})
