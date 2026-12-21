@@ -13,7 +13,8 @@ export type Alignment = Record<string, { paused: true; since: string; reason: 'r
  * whole store inside the same transaction. Kept for small checks, such as today's interludes on this device.
  */
 export type Query = { slots?: string[]; attempts?: string[]; where?: (e: MemoryEvent) => boolean }
-export type Change = { add: MemoryEvent[]; alignment?: Alignment }
+/** `known`: package ג4, the event ids a sync has seen on the remote, stored with the events in one write. */
+export type Change = { add: MemoryEvent[]; alignment?: Alignment; known?: string[] }
 
 export interface MemoryStore {
   /** Every event, or the events of one course. */
@@ -28,6 +29,9 @@ export interface MemoryStore {
   remove(ids: string[], alignment: Alignment): Promise<void>
   /** How many of these ids are there: to check a write by reading it back. */
   count(ids: string[]): Promise<number>
+  /** Package ג4: how many events there are, and the ids the last sync verified on the remote. */
+  size?(): Promise<number>
+  known?(): Promise<string[]>
 }
 
 /** Where an attempt is looked for when a task is offered again: same installation, course, reset and task. */
@@ -127,6 +131,7 @@ export function indexedStore(): MemoryStore {
           if (!there) events.put({ id: e.id, slot: slotOfEvent(e), attempt: e.attempt, course: e.course, event: e } satisfies Row)
         }
         if (change.alignment) meta.put(change.alignment, 'alignment')
+        if (change.known) meta.put(change.known, 'known')
       } catch (e) {
         fail(e)
       }
@@ -144,6 +149,13 @@ export function indexedStore(): MemoryStore {
       const there = await Promise.all(ids.map((id) => result(s.count(id))))
       return there.reduce((a, b) => a + b, 0)
     },
+    async size() {
+      return result((await get()).transaction('events').objectStore('events').count())
+    },
+    async known() {
+      const tx = (await get()).transaction('meta')
+      return ((await result(tx.objectStore('meta').get('known'))) as string[] | undefined) ?? []
+    },
   }
 }
 
@@ -153,6 +165,7 @@ export type Fault = 'quota' | 'crash' | null
 export function memoryStore(seed: MemoryEvent[] = [], alignment: Alignment = {}) {
   const events = new Map<string, MemoryEvent>(seed.map((e) => [e.id, structuredClone(e)]))
   let align = structuredClone(alignment)
+  let known: string[] = []
   const state = {
     events,
     get alignment() {
@@ -192,6 +205,7 @@ export function memoryStore(seed: MemoryEvent[] = [], alignment: Alignment = {})
       write(() => {
         for (const e of add) events.set(e.id, e)
         if (change.alignment) align = structuredClone(change.alignment)
+        if (change.known) known = [...change.known]
       })
     },
     async remove(ids, alignment) {
@@ -202,6 +216,12 @@ export function memoryStore(seed: MemoryEvent[] = [], alignment: Alignment = {})
     },
     async count(ids) {
       return ids.filter((id) => events.has(id)).length
+    },
+    async size() {
+      return events.size
+    },
+    async known() {
+      return [...known]
     },
   }
   return { store, state }

@@ -28,6 +28,15 @@ async function start() {
   await recoverAtStart()
   const [{ default: App }, { startAutoSync }] = await Promise.all([import('./App.tsx'), import('./sync')])
   startAutoSync()
+  // Package ג4: the memory sync, off by default. A remote exists only in development, as a mock.
+  void import('./evidence-sync.ts').then(async (m) => {
+    if (import.meta.env.DEV) {
+      const mock = await import('./evidence-mock.ts')
+      m.setEvidenceRemote(mock.mockRemote())
+      Object.assign(window, { academyEvidenceMock: mock.mockControls, academyEvidenceSync: m.syncEvidenceNow })
+    }
+    m.startEvidenceSync()
+  })
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <App />

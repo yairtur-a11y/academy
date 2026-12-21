@@ -6,6 +6,7 @@ import { interludePlan } from './content'
 import { evidence, offerIn, targetIn, type Decision, type InterludeItem } from './interlude-core.ts'
 import { installId, memory, memoryEnabled, memoryStore, restoreUnfinished, sessionId, setTargets } from './memory'
 import { currentCourseId, practiceState, progressIn, type Progress } from './progress'
+import { evidenceUncertain } from './evidence-sync.ts'
 
 // The memory records each answer with the skill it is evidence for: the course's interlude plan says which.
 // Set here, when the lessons load, and not in content.ts, which the older test harnesses load on its own.
@@ -55,6 +56,8 @@ export async function interludeAt(lesson: Lesson, p: Progress): Promise<Offered 
     const read = await memory.read(course)
     // Checked again after the wait: a reset or a restore since then means no interlude now.
     if (!read.ready || read.resetAt !== (progressIn(course).resetAt ?? '') || restoreUnfinished()) return null
+    // Package ג4: the synced data was found not to be what it should be. No choice based on it until it is.
+    if (evidenceUncertain()) return null
     const ev = evidence(read.events, plan, { course, resetAt: read.resetAt, ready: true })
     const device = installId()
     if (!device) return null

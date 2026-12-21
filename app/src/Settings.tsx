@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { applyAnyBackup, exportBackup, exportRescue, readAnyBackup, releaseRestore, restoreUnfinished } from './backup'
 import {
   coursesKept,
@@ -20,6 +20,7 @@ import { exportLog, logCount, sendKey, sendLog, setSendKey } from './log'
 import { lastSync, syncProgress } from './sync'
 import { BackBar } from './ui'
 import { interludesOn, setInterludes } from './interlude'
+import { evidenceRemoteAvailable, evidenceState, evidenceSyncOn, evidenceWords, onEvidenceState, setEvidenceSync, syncEvidenceNow } from './evidence-sync.ts'
 import { memoryEnabled } from './memory'
 
 const courseTitle = (id: string) => findCourse(id)?.title ?? id
@@ -136,6 +137,21 @@ function AdaptiveSettings() {
         />
         <span>הצע לפעמים תרגיל קצר לפני התרגול של שיעור, לפי מה שכבר ענית</span>
       </label>
+      {evidenceRemoteAvailable() && (
+        <label className="switch-row">
+          <input
+            type="checkbox"
+            role="switch"
+            disabled={!memoryOn}
+            checked={evidenceSyncOn()}
+            onChange={(e) => {
+              setEvidenceSync(e.target.checked)
+              redraw((n) => n + 1)
+            }}
+          />
+          <span>סנכרן את הזיכרון גם למכשירים האחרים שלי. נשלח רק מה שענית ואיך, בלי טקסט</span>
+        </label>
+      )}
       <p className="meta">כיבוי לא מוחק את מה שכבר נשמר. החזרה המרווחת והתרגול הרגיל נשארים כמו שהם.</p>
     </fieldset>
   )
@@ -464,6 +480,24 @@ function SyncRow({ hasKey }: { hasKey: boolean }) {
           {msg}
         </p>
       )}
+      <EvidenceLine />
     </div>
+  )
+}
+
+/** Package ג4: the memory's sync, apart from the progress's. Shown only when it was turned on. */
+function EvidenceLine() {
+  const [, redraw] = useState(0)
+  useEffect(() => onEvidenceState(() => redraw((n) => n + 1)), [])
+  if (!evidenceSyncOn()) return null
+  return (
+    <>
+      <p className="meta" role="status">
+        {evidenceWords(evidenceState())}.
+      </p>
+      <button className="btn" onClick={() => void syncEvidenceNow()}>
+        סנכרון הזיכרון עכשיו
+      </button>
+    </>
   )
 }
