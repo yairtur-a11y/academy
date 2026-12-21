@@ -11,7 +11,8 @@
 
 export const SCHEMA_VERSION = 2
 
-export type SyncResult = 'synced' | 'offline' | 'denied' | 'skipped' | 'blocked'
+/** 'held': this device does not know for sure what it holds (progress.ts syncPayload), so it sent nothing. */
+export type SyncResult = 'synced' | 'offline' | 'denied' | 'skipped' | 'blocked' | 'held'
 
 // ---------- checking a progress file before anything is merged or written ----------
 // Every course is checked before the merge, so a damaged file changes nothing on this device
@@ -95,7 +96,7 @@ export type SyncDeps = {
   key: string
   /** Merges the file into this device's progress. May throw. */
   merge: (remote: unknown) => unknown
-  /** This device's progress after the merge, as saved online. */
+  /** This device's progress after the merge, as saved online; null to send nothing. */
   payload: () => unknown
   now?: () => Date
 }
@@ -152,7 +153,9 @@ export async function syncOnce(d: SyncDeps): Promise<SyncResult | 'conflict'> {
       return 'blocked'
     }
   } else if (res.status !== 404) return 'offline'
-  const body = JSON.stringify(d.payload())
+  const data = d.payload()
+  if (data === null) return 'held'
+  const body = JSON.stringify(data)
   if (body === remoteText) return 'synced'
   const put = await d.fetch(d.url, {
     method: 'PUT',

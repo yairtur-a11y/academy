@@ -27,11 +27,13 @@ import {
   submitQuiz,
   toggleCriterion,
   tryAnswer,
+  activeLessonId,
   useProgress,
 } from './progress'
 import { Blocks, Inline, OptionWhy, Principle, ltr, markTerms } from './Text'
 import { PracticeTable, QuizTable, logTableAnswer, tableCorrect } from './TruthTable'
 import { autoSendLog, logChoice } from './log'
+import { recordQuiz, useAttempt } from './memory'
 import { syncProgress } from './sync'
 import { BookBlocks, ViewMenu, bookPages, captureReadPos, explainParts, readPos, restoreReadPos, usePageTurn, useSaveReadPos } from './Book'
 import { HomeButton, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go } from './ui'
@@ -537,6 +539,8 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
   const why = (ids: string[]) =>
     q.options.filter((o) => ids.includes(o.id)).map((o) => ({ label: o.label, text: q.feedback[o.id] ?? '', correct: o.id === q.answerId }))
   const verdictRef = useRef<HTMLDivElement>(null)
+  // Learning memory (off by default): one attempt per try; the try after feedback is guided.
+  const remember = useAttempt(done ? null : { item: q.id, mode: 'practice', queue: null }, tries.length)
 
   useEffect(() => {
     if (tries.length) verdictRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
@@ -565,6 +569,7 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
                 className="option-btn"
                 onClick={() => {
                   logChoice(q, 'practice', o.id, tries.length + 1)
+                  remember(o.id === q.answerId, tries.length ? 'hint' : 'none')
                   tryAnswer(q.id, o.id, q.answerId)
                 }}
               >
@@ -618,6 +623,9 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
 
 /** Quiz: choose freely; feedback is revealed only after the whole quiz is submitted. */
 function QuizQuestion({ q, n, total }: { q: Question; n: number; total: number }) {
+  const p = useProgress()
+  // Learning memory (off by default): the question is offered when shown; the answers are saved at submission.
+  useAttempt(p.submitted[activeLessonId() ?? ''] ? null : { item: q.id, mode: 'quiz', queue: null })
   if (q.type !== 'choice')
     return (
       <div className="card question tt-question">
@@ -669,6 +677,7 @@ function QuizSubmit({ lesson, screens, goTo }: { lesson: Lesson; screens: Screen
               if (q.type === 'choice') logChoice(q, 'quiz', p.choices[q.id])
               else logTableAnswer(q, 'quiz', p.choices[q.id])
             }
+            recordQuiz(Object.fromEntries(lesson.questions.map((q) => [q.id, right(q)])))
             submitQuiz(
               lesson.id,
               score,

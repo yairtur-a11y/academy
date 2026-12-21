@@ -19,13 +19,19 @@ import '@fontsource/frank-ruhl-libre/hebrew-700.css'
 import '@fontsource/frank-ruhl-libre/latin-400.css'
 import '@fontsource/frank-ruhl-libre/latin-700.css'
 import './index.css'
-import App from './App.tsx'
-import { startAutoSync } from './sync'
+import { recoverAtStart } from './recovery.ts'
 
-startAutoSync()
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+// A restore cut off last time is finished first (package ג3), before the modules that read and write the
+// progress load: App imports progress.ts, which reads the progress as it loads. A regular start, with no
+// unfinished restore, goes straight on without touching any storage here.
+async function start() {
+  await recoverAtStart()
+  const [{ default: App }, { startAutoSync }] = await Promise.all([import('./App.tsx'), import('./sync')])
+  startAutoSync()
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+}
+void start()

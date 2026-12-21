@@ -173,6 +173,20 @@ const UNREADABLE_KEY = 'academy:progress-unreadable'
 let inaccessible = false
 const writesBlocked = () => inaccessible || (!!unreadable && !unreadable.copy)
 
+/**
+ * Present while a restore writes the progress and the learning memory together (backup.ts, package ג3),
+ * and kept when one could not be finished. Meanwhile no tab saves progress or syncs: what this tab
+ * changes waits in memory, and is saved once the restore is done.
+ */
+const JOURNAL_KEY = 'academy:restore-journal'
+function restoreHeld(): boolean {
+  try {
+    return localStorage.getItem(JOURNAL_KEY) !== null
+  } catch {
+    return true
+  }
+}
+
 /** Keeps an exact copy of unreadable progress under its own key. An earlier copy is never overwritten. */
 function keepUnreadable(text: string): string | null {
   for (let i = 1; i <= 20; i++) {
@@ -267,6 +281,10 @@ function load(): Stored {
 }
 
 let stored: Stored = load()
+// A restore that main.tsx could not finish safely: nothing is saved or synced until the learner decides.
+if (!inaccessible && restoreHeld())
+  storageProblem =
+    'שחזור מגיבוי לא הושלם, ולא הצלחנו לסיים אותו בבטחה. כדי שלא יאבד מידע, ההתקדמות לא תישמר ולא תסונכרן עד שתטפל בזה בהגדרות, בחלק ״גיבוי ושחזור״.'
 /** The course whose progress the screens see; set when a course is opened. */
 let current: string | null = null
 const listeners = new Set<() => void>()
@@ -278,13 +296,15 @@ function makeView(): Progress {
 let view: Progress = makeView()
 
 function save() {
-  if (writesBlocked()) {
+  if (writesBlocked() || restoreHeld()) {
     unsaved = true
     return
   }
   const text = JSON.stringify(stored)
   try {
     localStorage.setItem(KEY, text)
+    // Read back: a storage that reports success and keeps the old text has not saved anything.
+    if (localStorage.getItem(KEY) !== text) throw new Error('not saved')
     onDisk = text
     unsaved = false
     if (storageProblem?.startsWith('השמירה')) storageProblem = null
@@ -294,6 +314,76 @@ function save() {
   }
 }
 
+/**
+ * Takes in what another tab saved since this tab last read or wrote (package ג3). Every change starts here,
+ * so a tab never saves its older copy over another tab's newer save. With nothing unsaved here, the saved
+ * progress is taken as it is; with progress here that could not be saved, the two are merged course by
+ * course, as the sync merges two devices. Text this tab cannot read is copied exactly first.
+ * Reading and then writing in one go is not a lock: two tabs saving in the very same instant are rare,
+ * and the merge on the next change keeps both.
+ * While a restore journal exists, what is saved may still be rolled back: nothing is taken in until it is
+ * gone (the storage event of its removal brings this tab up to date). Returns true when something changed.
+ */
+function refresh(): boolean {
+  if (inaccessible || (unreadable && !unreadable.copy) || restoreHeld()) return false
+  let now: string | null
+  try {
+    now = localStorage.getItem(KEY)
+  } catch {
+    return false
+  }
+  // Nothing new; or the progress was removed (the site's data cleared): saving puts this tab's copy back.
+  if (now === onDisk || now === null) return false
+  let data: unknown
+  try {
+    data = JSON.parse(now)
+  } catch {
+    data = null
+  }
+  if (!isStored(data) || !isRecord(data.courses) || !Object.values(data.courses).every(courseIsValid)) {
+    const copy = keepUnreadable(now)
+    unreadable = { text: now, copy }
+    onDisk = now
+    storageProblem = copy
+      ? 'לשונית אחרת שמרה התקדמות שהגרסה הזו לא מצליחה לקרוא. שמרנו עותק שלה במכשיר, ואפשר לשמור אותו לקובץ בהגדרות.'
+      : 'לשונית אחרת שמרה התקדמות שהגרסה הזו לא מצליחה לקרוא, ואין מקום לשמור עותק שלה. כדי שלא תימחק, ההתקדמות בלשונית הזו לא תישמר עד שתשמור את הנתונים לקובץ בהגדרות.'
+    return true
+  }
+  const theirs = normalize(data)
+  if (unsaved) {
+    // What this tab last read or wrote is the common base: a part only this tab changed keeps this tab's
+    // version, a part only the other side changed takes theirs (so a restore there is not undone here), and
+    // a part both changed is merged as the sync merges two devices.
+    let base: Stored | null = null
+    try {
+      const b = onDisk === null ? null : (JSON.parse(onDisk) as unknown)
+      if (isStored(b) && isRecord(b.courses)) base = normalize(b)
+    } catch {
+      // no base: merged as two devices
+    }
+    const courses: Record<string, CourseProgress> = { ...theirs.courses }
+    for (const [id, mine] of Object.entries(stored.courses)) {
+      const there = courses[id]
+      const was = base?.courses[id]
+      courses[id] = !there ? mine : !was ? mergeCourse({ ...emptyCourse(), ...there }, { ...emptyCourse(), ...mine }) : threeWay(was, mine, there)
+    }
+    stored = { ...theirs, settings: stored.settings, courses }
+  } else stored = theirs
+  onDisk = now
+  view = makeView()
+  return true
+}
+
+function threeWay(base: CourseProgress, mine: CourseProgress, theirs: CourseProgress): CourseProgress {
+  const [b, m, t] = [base, mine, theirs].map((c) => ({ ...emptyCourse(), ...c }) as Record<string, unknown>)
+  const both = mergeCourse(t as CourseProgress, m as CourseProgress) as Record<string, unknown>
+  const same = (x: unknown, y: unknown) => JSON.stringify(x) === JSON.stringify(y)
+  const out: Record<string, unknown> = {}
+  for (const k of new Set([...Object.keys(m), ...Object.keys(t)]))
+    out[k] = same(m[k], b[k]) ? t[k] : same(t[k], b[k]) ? m[k] : both[k]
+  return out as CourseProgress
+}
+
 function commit(next: Stored) {
   stored = next
   view = makeView()
@@ -301,8 +391,20 @@ function commit(next: Stored) {
   listeners.forEach((l) => l())
 }
 
+// Another tab saved, or a restore finished: show it here at once, and save what waited for the restore.
+if (typeof addEventListener === 'function')
+  addEventListener('storage', (e: StorageEvent) => {
+    if (e.storageArea && e.storageArea !== localStorage) return
+    if (e.key !== KEY && e.key !== JOURNAL_KEY && e.key !== null) return
+    refresh()
+    if (unsaved && !restoreHeld()) save()
+    view = makeView()
+    listeners.forEach((l) => l())
+  })
+
 /** Changes the open course's progress or the settings. */
 export function update(fn: (p: Progress) => Progress) {
+  refresh()
   const next = fn(view)
   if (next === view) return
   const data = next as unknown as Record<string, unknown>
@@ -320,6 +422,7 @@ export function update(fn: (p: Progress) => Progress) {
 
 /** Points progress at a course. Called by loadCourse. */
 export function openCourseProgress(id: string) {
+  refresh()
   current = id
   commit({ ...stored, lastCourse: id })
 }
@@ -485,7 +588,14 @@ export function completeLesson(lessonId: string) {
 // ---------- backup ----------
 // Home-screen apps keep data per device and iOS can clear it, so the learner can save a copy.
 
+/** The saved progress with settings, as a backup holds it (backup.ts adds the learning memory to it). */
+export function backupProgress(): unknown {
+  refresh()
+  return JSON.parse(JSON.stringify(stored))
+}
+
 export async function exportProgress() {
+  refresh()
   const date = new Date().toISOString().slice(0, 10)
   const file = new File([JSON.stringify(stored, null, 1)], `academy-backup-${date}.json`, {
     type: 'application/json',
@@ -672,12 +782,12 @@ const hasProgress = (c: CourseProgress) =>
   JSON.stringify({ ...emptyCourse(), ...c, touched: '', resetAt: '' }) !== JSON.stringify(emptyCourse())
 
 /** Writes a checked backup. Returns an error message, or null when it was restored and saved. */
-export function applyBackup(plan: RestorePlan): string | null {
+/** Why a checked restore cannot be written now, or null when it can. */
+function cannotApply(plan: RestorePlan): string | null {
   if (inaccessible) return NO_ACCESS
   if (writesBlocked())
     return `ההתקדמות השמורה במכשיר פגומה, ואין מקום לשמור עותק שלה. כדי שלא תימחק, לא שחזרנו דבר. שמור אותה לקובץ בהגדרות, ואז נסה שוב. ${UNCHANGED}`
   // Another tab saved, or this tab changed, after the plan was shown: the learner confirmed something else.
-  // Comparing is not a lock: two tabs writing in the same instant are left for package ג3.
   let now: string | null
   try {
     now = localStorage.getItem(KEY)
@@ -686,12 +796,36 @@ export function applyBackup(plan: RestorePlan): string | null {
   }
   if (onDisk !== plan.base || now !== plan.base)
     return `ההתקדמות השתנתה בזמן שאישרת את השחזור, למשל בלשונית אחרת. כדי לא למחוק את השינוי, לא שחזרנו דבר. בחר שוב את קובץ הגיבוי. ${UNCHANGED}`
-  const next: Stored = {
-    ...stored,
-    settings: plan.settings ?? stored.settings,
-    courses: { ...stored.courses, ...plan.courses },
-  }
-  const text = JSON.stringify(next)
+  return null
+}
+const RESTORE_BUSY = `שחזור אחר עוד לא הסתיים, אולי בלשונית אחרת. לא שחזרנו דבר. נסה שוב בעוד רגע. ${UNCHANGED}`
+const planned = (plan: RestorePlan): Stored => ({
+  ...stored,
+  settings: plan.settings ?? stored.settings,
+  courses: { ...stored.courses, ...plan.courses },
+})
+
+/**
+ * For a restore that also writes the learning memory (backup.ts, package ג3): the saved progress before it
+ * and the exact text it will write, checked as applyBackup checks them; or why it cannot be written.
+ */
+export function prepareApply(plan: RestorePlan): { before: string | null; after: string } | string {
+  if (restoreHeld()) return RESTORE_BUSY
+  return cannotApply(plan) ?? { before: plan.base, after: JSON.stringify(planned(plan)) }
+}
+
+/**
+ * Writes a checked backup. Returns an error message, or null when it was restored and saved. `prepared`
+ * is the text from prepareApply, written as it is while backup.ts holds the restore journal: then only the
+ * disk is written, and the screens and the sync keep the progress as it was until finishRestore, since a
+ * restore can still be rolled back after this write.
+ */
+export function applyBackup(plan: RestorePlan, prepared?: string): string | null {
+  if (prepared === undefined && restoreHeld()) return RESTORE_BUSY
+  const why = cannotApply(plan)
+  if (why) return why
+  const next: Stored = prepared === undefined ? planned(plan) : normalize(JSON.parse(prepared) as Stored)
+  const text = prepared ?? JSON.stringify(next)
   let before: string | null = null
   try {
     before = localStorage.getItem(KEY)
@@ -706,13 +840,39 @@ export function applyBackup(plan: RestorePlan): string | null {
     }
     return `לא הצלחנו לשמור את השחזור במכשיר, אולי כי אין בו מספיק מקום. לא שחזרנו דבר, ו${UNCHANGED}`
   }
+  if (prepared === undefined) adopt(next, text)
+  return null
+}
+
+/** This tab now holds exactly what was restored and saved. */
+function adopt(next: Stored, text: string) {
   stored = next
   onDisk = text
   unsaved = false
   view = makeView()
   if (storageProblem?.startsWith('השמירה')) storageProblem = null
   listeners.forEach((l) => l())
-  return null
+}
+
+/**
+ * After a restore through the journal is committed and the journal is gone: shows the restored progress
+ * and lets the sync go on. Returns false when the restore is not finished, or what is saved is not `after`
+ * (then this tab takes in what is saved, as from another tab).
+ */
+export function finishRestore(after: string): boolean {
+  if (restoreHeld()) return false
+  let now: string | null = null
+  try {
+    now = localStorage.getItem(KEY)
+  } catch {
+    // treated as not saved
+  }
+  if (now !== after) {
+    if (refresh()) listeners.forEach((l) => l())
+    return false
+  }
+  adopt(normalize(JSON.parse(after) as Stored), after)
+  return true
 }
 
 // ---------- saved progress that could not be read ----------
@@ -775,6 +935,7 @@ export function setCompleted(lessonId: string, done: boolean) {
 /** Clears the learning progress in the open course. Settings and other courses are kept. */
 export function resetProgress() {
   if (!current) return
+  refresh()
   const now = new Date().toISOString()
   commit({ ...stored, courses: { ...stored.courses, [current]: { ...emptyCourse(), touched: now, resetAt: now } } })
 }
@@ -837,8 +998,16 @@ export function mergeCourse(a: CourseProgress, b: CourseProgress): CourseProgres
   }
 }
 
-/** The learning progress to keep online: all courses, without this device's settings. */
-export const syncPayload = () => ({ schemaVersion: 2 as const, courses: stored.courses })
+/**
+ * The learning progress to keep online: all courses, without this device's settings. Null (nothing is sent)
+ * while this device does not know for sure what it holds: the saved progress could not be read, could not
+ * be copied, or a restore is unfinished. The progress online is then left as it is.
+ */
+export function syncPayload() {
+  // What is sent is what is saved now, also if another tab saved it a moment ago.
+  if (refresh()) listeners.forEach((l) => l())
+  return writesBlocked() || restoreHeld() ? null : { schemaVersion: 2 as const, courses: stored.courses }
+}
 
 /**
  * Merges progress saved online into this device's progress. Returns true when this device's
@@ -846,6 +1015,9 @@ export const syncPayload = () => ({ schemaVersion: 2 as const, courses: stored.c
  */
 export function mergeRemote(remote: unknown): boolean {
   if (!isKnownProgressFile(remote)) return false
+  // During a restore the sync waits: syncPayload holds the upload, and nothing is merged.
+  if (restoreHeld()) return false
+  refresh()
   const courses = remote.courses as Record<string, Partial<CourseProgress>>
   const merged: Record<string, CourseProgress> = { ...stored.courses }
   for (const [id, rc] of Object.entries(courses)) {

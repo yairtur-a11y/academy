@@ -16,6 +16,7 @@ import { Blocks, Inline, OptionWhy, Principle, ltr } from './Text'
 import { Owl, owlLine } from './Owl'
 import { ReviewTable } from './TruthTable'
 import { logChoice } from './log'
+import { useAttempt } from './memory'
 import { features } from './features'
 import { pickVersion, reviewContext, reviewVersions, type ReviewState } from './review-select'
 import { BackBar, Sheet, go, href, openTerm, useOpenTerm } from './ui'
@@ -308,6 +309,11 @@ export function ReviewPage() {
   const [results, setResults] = useState<Record<string, boolean>>({})
   const [picked, setPicked] = useState<Record<string, string>>({})
   const topRef = useRef<HTMLDivElement>(null)
+  // Learning memory (off by default): the question shown, and the queue item it was shown for.
+  const shown = queue[i]
+  const remember = useAttempt(
+    shown?.kind === 'q' && !(shown.key in results) ? { item: shown.show, mode: 'review', queue: shown.key } : null,
+  )
 
   const total = Object.keys(p.srs).length
   if (!queue.length) {
@@ -357,6 +363,7 @@ export function ReviewPage() {
   const answered = item.key in results
   const record = (ok: boolean) => {
     setResults((r) => ({ ...r, [item.key]: ok }))
+    if (item.kind === 'q') remember(ok, 'none')
     reviewAnswer(item.key, ok)
   }
 

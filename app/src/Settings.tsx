@@ -1,13 +1,11 @@
 import { useState, type ReactNode } from 'react'
+import { applyAnyBackup, exportBackup, exportRescue, readAnyBackup, releaseRestore, restoreUnfinished } from './backup'
 import {
-  applyBackup,
   coursesKept,
   currentSettings,
-  exportProgress,
   exportUnreadable,
   progressWritable,
   progressInaccessible,
-  readBackup,
   releaseUnreadable,
   resetProgress,
   skippedNote,
@@ -30,9 +28,10 @@ const lines = (ids: string[]) => ids.map((id) => `- ${courseTitle(id)}`).join('\
  * Returns the message to show. Nothing changes unless the learner confirms and the backup is valid.
  */
 async function restoreFrom(file: File): Promise<string | null> {
-  const read = await readBackup(file, courseTitle)
+  const read = await readAnyBackup(file, courseTitle)
   if (!read.ok) return read.error
-  const { plan } = read
+  const full = read.plan
+  const plan = full.progress
   const replaced = Object.keys(plan.courses)
   const kept = coursesKept(plan)
   const settings = !!plan.settings && JSON.stringify(plan.settings) !== JSON.stringify(currentSettings())
@@ -45,10 +44,13 @@ async function restoreFrom(file: File): Promise<string | null> {
     kept.length && `ההתקדמות בקורסים שאינם בגיבוי תישאר כמו שהיא:\n${lines(kept)}`,
     skipped,
     settings && 'גם הגדרות התצוגה יוחלפו בהגדרות מהגיבוי.',
+    full.add.length > 0 && `זיכרון הלמידה מהגיבוי יתווסף לזיכרון שבמכשיר (${full.add.length} רשומות). שום דבר לא יימחק ממנו.`,
+    full.paused.length > 0 &&
+      `בקורסים האלה זיכרון הלמידה לא ישמש להתאמה אישית, עד שיתברר שהוא מתאים להתקדמות ששוחזרה:\n${lines(full.paused)}`,
     'להמשיך?',
   ]
   if (!confirm(question.filter(Boolean).join('\n\n'))) return null
-  const error = applyBackup(plan)
+  const error = await applyAnyBackup(full)
   if (error) return error
   const done = replaced.length
     ? `ההתקדמות שוחזרה בקורסים: ${replaced.map(courseTitle).join(', ')}.`
@@ -212,11 +214,11 @@ export function SettingsPage() {
       <section aria-labelledby="s-backup">
         <h2 id="s-backup" className="settings-h">גיבוי ושחזור</h2>
         <p className="meta">
-          ההתקדמות, התשובות שכתבת, ההערות וההגדרות נשמרים רק במכשיר הזה. מדי פעם כדאי לשמור עותק, למשל ב״קבצים״ או
-          ב-iCloud.
+          ההתקדמות, התשובות שכתבת, ההערות וההגדרות נשמרים במכשיר הזה. כשהסנכרון פועל, גם ההתקדמות, התשובות שכתבת
+          וההערות נשמרות במאגר הפרטי שלך, וההגדרות נשארות במכשיר. מדי פעם כדאי לשמור עותק, למשל ב״קבצים״ או ב-iCloud.
         </p>
         <div className="backup-actions">
-          <button className="btn" onClick={() => exportProgress()}>
+          <button className="btn" onClick={async () => setMsg(await exportBackup())}>
             שמירת גיבוי
           </button>
           <label className="btn">
@@ -240,6 +242,28 @@ export function SettingsPage() {
           <p className="meta" role="status">
             {msg}
           </p>
+        )}
+        {restoreUnfinished() && (
+          <>
+            <p className="meta" role="status">
+              שחזור מגיבוי לא הושלם, ולא הצלחנו לסיים אותו בבטחה. כדי שלא יאבד מידע, ההתקדמות לא נשמרת ולא מסתנכרנת. שמור
+              קודם את הנתונים לקובץ. אחר כך אפשר להשאיר את המצב כמו שהוא עכשיו ולהמשיך.
+            </p>
+            <div className="backup-actions">
+              <button className="btn" onClick={() => exportRescue()}>
+                שמירת הנתונים לקובץ
+              </button>
+              <button
+                className="btn"
+                onClick={() => {
+                  if (confirm('שמרת את הקובץ? אחרי האישור האפליקציה תיפתח מחדש, וההתקדמות תישמר מהמצב הנוכחי.'))
+                    void releaseRestore().then((m) => m && alert(m))
+                }}
+              >
+                שמרתי, אפשר להמשיך
+              </button>
+            </div>
+          </>
         )}
         {progressInaccessible() && (
           <p className="meta" role="status">
@@ -375,6 +399,8 @@ function SyncRow({ hasKey }: { hasKey: boolean }) {
                   ? 'הסנכרון נדחה: למפתח אין הרשאה למאגר, או שפג תוקפו.'
                   : r === 'blocked'
                     ? 'קובץ ההתקדמות במאגר לא נקרא כראוי, ולכן לא נשמר עליו דבר. ההתקדמות במכשיר הזה שמורה.'
+                    : r === 'held'
+                      ? 'ההתקדמות במכשיר הזה לא נקראה או לא נשמרה כראוי, ולכן לא שלחנו אותה. ההתקדמות במאגר לא השתנתה.'
                     : 'אין חיבור כרגע. הסנכרון יקרה בפעם הבאה שיהיה חיבור.',
             )
           }}

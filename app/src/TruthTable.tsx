@@ -3,6 +3,7 @@ import { acceptedValues, normalizeCell, type Question } from './content'
 import { choose, practiceState, tryAnswer, useProgress } from './progress'
 import { Blocks, Inline, Principle, englishOnly } from './Text'
 import { logTable, type LogKind } from './log'
+import { useAttempt } from './memory'
 
 // Tables to fill, in two kinds:
 // - Truth table: the learner taps each empty cell to set it to א (true) or ש (false).
@@ -261,6 +262,8 @@ export function PracticeTable({ q }: { q: Question }) {
   const lastV = last ? decode(q, last) : null
   const [draft, setDraft] = useState<string[]>(() => decode(q, last))
   const verdictRef = useRef<HTMLDivElement>(null)
+  // Learning memory (off by default): one attempt per try; the try after feedback is guided.
+  const remember = useAttempt(done ? null : { item: q.id, mode: 'practice', queue: null }, tries.length)
 
   useEffect(() => {
     if (tries.length) verdictRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
@@ -295,6 +298,7 @@ export function PracticeTable({ q }: { q: Question }) {
           disabled={!full || same}
           onClick={() => {
             logTableAnswer(q, 'practice', draft, tries.length + 1)
+            remember(practiceTry(q, draft) === q.answerId, tries.length ? 'hint' : 'none')
             tryAnswer(q.id, practiceTry(q, draft), q.answerId)
           }}
         >
