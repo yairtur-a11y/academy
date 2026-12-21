@@ -31,6 +31,7 @@ import { BookLessonView, LessonView } from './Lesson'
 import { ViewMenu } from './Book'
 import { Owl, owlLine } from './Owl'
 import { SettingsPage } from './Settings'
+import { FeedbackPage, ReviewNotice } from './Feedback'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
 import { HomeButton, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go, goApp, href } from './ui'
 
@@ -96,7 +97,8 @@ export default function App() {
   // #/ is the academy home and needs no course. Settings use the open course (its reset button acts on it).
   const test = route[0] === 'placement' ? assessments.find(t=>t.id===route[1]) : undefined
   const isAcademy = route.length === 0 || !!test
-  const isSettings = route[0] === 'settings'
+  // #/settings and #/feedback (package ח, the weekly review) are screens of the academy, outside any course.
+  const isSettings = route[0] === 'settings' || route[0] === 'feedback'
   const routeCourse = findCourse(route[0])?.id
   const fallback = findCourse(loadedCourseId() ?? lastCourseId() ?? undefined)?.id ?? catalog[0]?.id
   const want = isAcademy ? null : (routeCourse ?? fallback)
@@ -130,7 +132,7 @@ export default function App() {
 
   let view
   if (isAcademy) view = test ? <Placement key={test.id} test={test}/> : <AcademyHome />
-  else if (isSettings) view = <SettingsPage />
+  else if (isSettings) view = route[0] === 'feedback' ? <FeedbackPage /> : <SettingsPage />
   else if (rest[0] === 'lesson' && rest[1] && getLesson(rest[1])) {
     const lesson = getLesson(rest[1])!
     const screens = lessonScreens(lesson)
@@ -342,6 +344,7 @@ function AcademyHome() {
         {total > 0 && <p>{total === 1 ? 'שיעור אחד הושלם' : `${total} שיעורים הושלמו`}</p>}
       </header>
 
+      <ReviewNotice />
       <ul className="course-rows">
         {courses.map((c) => (
           <CourseRow key={c.id} c={c} />

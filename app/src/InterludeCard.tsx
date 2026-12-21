@@ -1,12 +1,17 @@
 // The interlude card (Academy Upgrade, package ד): a short exercise shown between a lesson's worked example
 // and its practice, in place of the next screen, without changing the lesson's screens, links or reading
 // place. It has no score, title or counter of its own: it looks like one more question of the lesson.
-// What the learner types or writes stays in this card: only right, wrong or "compared alone" is saved.
+// What the learner types stays in this card: only right, wrong or "compared alone" is saved. An open answer is
+// also kept for the weekly review when sending to it is on (package ח, review-channel.ts), and its feedback
+// shows here later.
 import { useRef, useState } from 'react'
 import { VerdictOwl } from './Owl'
 import { Inline, ltr } from './Text'
 import { typedRight } from './interlude-core.ts'
 import { interludeAnswer, interludeHelp, interludeSkip, type Offered } from './interlude'
+import { activeLessonId } from './progress'
+import { answersReachReview, recordOpenAnswer } from './review-channel'
+import { CardFeedback } from './Feedback'
 
 /** Paragraphs split by a blank line; a paragraph in English alone stands on its own line, left to right. */
 function Paras({ text }: { text: string }) {
@@ -40,6 +45,7 @@ export function Interlude({ offered, onDone }: { offered: Offered; onDone: () =>
     once.current = true
     setResult(r)
     interludeAnswer(offered, r === 'open' ? null : r === 'right', hint)
+    if (r === 'open') recordOpenAnswer({ course: offered.course, source: 'interlude', item: it.id, lesson: activeLessonId(), text: written })
   }
   const leave = () => {
     if (!once.current) {
@@ -104,7 +110,11 @@ export function Interlude({ offered, onDone }: { offered: Offered; onDone: () =>
           />
           {!result && (
             <>
-              <p className="meta">מה שתכתוב נשאר כאן, ולא נבדק ולא נשמר. אחר כך תשווה אותו לתשובה אפשרית.</p>
+              <p className="meta">
+                {answersReachReview()
+                  ? 'אחרי שתכתוב תשווה את התשובה לתשובה אפשרית. היא תישלח גם לסקירה השבועית, ותקבל עליה משוב.'
+                  : 'מה שתכתוב נשאר כאן, ולא נבדק ולא נשמר. אחר כך תשווה אותו לתשובה אפשרית.'}
+              </p>
               <button className="btn primary" disabled={!written.trim()} onClick={() => answer('open')}>
                 כתבתי, הצג תשובה אפשרית
               </button>
@@ -145,6 +155,7 @@ export function Interlude({ offered, onDone }: { offered: Offered; onDone: () =>
               ))}
             </ul>
             <Paras text={it.explanation} />
+            <CardFeedback course={offered.course} item={it.id} />
           </div>
         )}
         {result && it.followUp && (

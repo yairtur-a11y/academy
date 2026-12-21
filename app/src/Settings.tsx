@@ -23,6 +23,7 @@ import { BackBar } from './ui'
 import { interludesOn, setInterludes } from './interlude'
 import { evidenceRemoteAvailable, evidenceState, evidenceSyncOn, evidenceWords, onEvidenceState, setEvidenceSync, syncEvidenceNow } from './evidence-sync.ts'
 import { memoryEnabled } from './memory'
+import { checkForReview, setReviewSend, useReviewInbox, useReviewSend } from './review-channel'
 
 const courseTitle = (id: string) => findCourse(id)?.title ?? id
 const lines = (ids: string[]) => ids.map((id) => `- ${courseTitle(id)}`).join('\n')
@@ -97,18 +98,10 @@ function Choice<K extends keyof Settings>({
 
 /**
  * Package ד: the learning memory and the interludes, each can be turned off without deleting anything.
- * Shown only on a device where the memory was turned on once (academy:memory exists): until Yair decides
- * to use it, nothing here appears, and nothing is collected.
+ * Since package ח the memory is on by default (memory.ts), so the switches are always shown.
  */
 function AdaptiveSettings() {
   const [, redraw] = useState(0)
-  let known = false
-  try {
-    known = localStorage.getItem('academy:memory') !== null
-  } catch {
-    // storage blocked: nothing to show
-  }
-  if (!known) return null
   const memoryOn = memoryEnabled()
   const setMemory = (on: boolean) => {
     try {
@@ -156,6 +149,60 @@ function AdaptiveSettings() {
       <p className="meta">כיבוי לא מוחק את מה שכבר נשמר. החזרה המרווחת והתרגול הרגיל נשארים כמו שהם.</p>
       {memoryOn && interludesOn() && <PackSettings />}
     </fieldset>
+  )
+}
+
+/** Package ח: the weekly review. Sending is on by default (the learner's decision); it needs the send key. */
+function ReviewRow({ hasKey }: { hasKey: boolean }) {
+  const on = useReviewSend()
+  const inbox = useReviewInbox()
+  const [msg, setMsg] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  const words: Record<string, string> = {
+    new: 'הגיעה סקירה חדשה.',
+    same: 'אין סקירה חדשה מאז האחרונה.',
+    none: 'עוד לא הוכנה סקירה.',
+    damaged: 'קובץ הסקירה לא נקרא כראוי, ולכן לא נקלט דבר.',
+    denied: 'הבדיקה נדחתה: המפתח לא תקין או שאין לו הרשאה.',
+    offline: 'אין חיבור לאינטרנט. נסה שוב כשיש חיבור.',
+    skipped: 'צריך קודם מפתח שליחה.',
+  }
+  const last = inbox.latest ? new Date(inbox.latest.created) : null
+  return (
+    <>
+      <h3 className="settings-h3">הסקירה השבועית</h3>
+      <label className="switch-row">
+        <input type="checkbox" role="switch" checked={on} onChange={(e) => setReviewSend(e.target.checked)} />
+        <span>לשלוח לסקירה השבועית את התשובות שכתבתי, ואת הזיכרון: מה ענית בכל שאלה ואיך</span>
+      </label>
+      {on && !hasKey && <p className="meta">כדי שהסקירה תקבל משהו, צריך מפתח שליחה.</p>}
+      {on && hasKey && !memoryEnabled() && (
+        <p className="meta">
+          הזיכרון כבוי, ולכן הסקירה תראה רק את התשובות שכתבת ואת הימים שבהם למדת. כדי שתראה גם איפה ההבנה חזקה ואיפה היא עדיין חלשה, הפעל את הזיכרון.
+        </p>
+      )}
+      <p className="meta">
+        {last ? `הסקירה האחרונה הגיעה ב-${last.getDate()}.${last.getMonth() + 1}.${last.getFullYear()}. ` : 'עוד לא הגיעה סקירה. '}
+        <a href="#/feedback">למסך הסקירה</a>
+      </p>
+      <button
+        className="btn"
+        disabled={!hasKey || busy}
+        onClick={async () => {
+          setBusy(true)
+          const r = await checkForReview(true)
+          setBusy(false)
+          setMsg(words[r] ?? words.offline)
+        }}
+      >
+        {busy ? 'בודק…' : 'לבדוק עכשיו אם הגיעה סקירה'}
+      </button>
+      {msg && (
+        <p className="meta" role="status">
+          {msg}
+        </p>
+      )}
+    </>
   )
 }
 
@@ -417,6 +464,7 @@ export function SettingsPage() {
           </button>
         </details>
         <SyncRow hasKey={hasKey} />
+        <ReviewRow hasKey={hasKey} />
       </section>
 
       <section aria-labelledby="s-reset">

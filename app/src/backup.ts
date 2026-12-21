@@ -21,10 +21,15 @@ import {
 const UNCHANGED = 'ההתקדמות במכשיר לא השתנתה.'
 const MEMORY_FLAG = 'academy:memory'
 
-/** True once the memory was ever turned on here (even if it is off now): only then is IndexedDB read. */
+/**
+ * Whether the memory may hold anything here, so IndexedDB is read for a backup. Since package ח the memory is on
+ * by default, with no flag saved, so this is true whenever storage can be read: a memory turned off later still
+ * keeps what it saved. A backup still holds the memory only when there is some (journal.ts).
+ */
 function memoryUsed(): boolean {
   try {
-    return localStorage.getItem(MEMORY_FLAG) !== null
+    localStorage.getItem(MEMORY_FLAG)
+    return true
   } catch {
     return false
   }

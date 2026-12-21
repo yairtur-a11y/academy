@@ -33,6 +33,7 @@ import {
 import { Blocks, Inline, OptionWhy, Principle, ltr, markTerms } from './Text'
 import { PracticeTable, QuizTable, logTableAnswer, tableCorrect } from './TruthTable'
 import { autoSendLog, logChoice } from './log'
+import { sendForReview } from './review-channel'
 import { recordQuiz, useAttempt } from './memory'
 import { SocraticAfter, SocraticBefore } from './SocraticCard'
 import { useStepBackPending } from './socratic'
@@ -946,6 +947,7 @@ function AutoSend() {
     let live = true
     autoSendLog().then((r) => live && setState(r))
     void syncProgress() // the finished lesson reaches the other device too
+    void sendForReview(true) // package ח: the memory and open answers, for the weekly review
     return () => {
       live = false
     }

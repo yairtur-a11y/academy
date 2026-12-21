@@ -1,0 +1,319 @@
+// Package ח: the weekly review run, on a local copy of the learner's private log repository. It reads files there
+// and writes files there; it never touches the network (the session pulls before and pushes after, see
+// Academy Upgrade/Claude/H_SCHEDULED_TASK.md). Run `npm run content` first, so the built courses are current.
+//
+//   node scripts/weekly-run.mjs prepare <repo> <YYYY-MM-DD>
+//       the week ending on the last Saturday before that day: digest, signals, who was idle and where they stopped,
+//       and the open answers still without feedback, each with its question, model answer and rubric.
+//       Writes review/digests/digest-<saturday>.json and review/runs/<saturday>/.
+//   (the session writes review/runs/<saturday>/result.draft.json)
+//   node scripts/weekly-run.mjs finish <repo> <YYYY-MM-DD>
+//       checks the draft, stamps its packs (scripts/pack.mjs), and writes review/outbox/latest.json, which the app
+//       takes in. Records which answers got feedback, so they are not sent for feedback again.
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { execFileSync } from 'node:child_process'
+import { tmpdir } from 'node:os'
+import { fileURLToPath } from 'node:url'
+import { DIGEST_FIELDS, buildDigest } from '../src/review-digest.ts'
+import { reviewDraft, weeklyReview } from '../src/review-signals.ts'
+import { checkBatch, merge } from '../src/memory-core.ts'
+import { dayOf } from '../src/interlude-core.ts'
+import { checkAnswer, checkResult } from '../src/review-channel-core.ts'
+
+const fail = (m) => {
+  console.error(m)
+  process.exit(1)
+}
+const DAY = 86_400_000
+const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'))
+const writeJson = (p, v) => writeFileSync(p, JSON.stringify(v, null, 1) + '\n')
+const appRoot = new URL('..', import.meta.url)
+/** As in weekly-review.mjs: a digest holds only the fields it may hold, so no text can slip in. */
+function checkDigest(d) {
+  const only = (o, keys, where) => {
+    for (const k of Object.keys(o)) if (!keys.includes(k)) fail(`digest ${where}: unexpected field ${k}`)
+  }
+  only(d, DIGEST_FIELDS.root, 'root')
+  for (const [id, c] of Object.entries(d.courses)) {
+    only(c, DIGEST_FIELDS.course, id)
+    for (const a of c.attempts) only(a, DIGEST_FIELDS.attempt, `${id} attempt`)
+  }
+}
+const NAMES = { 'english-2': 'אנגלית מדויקת', logic: 'לוגיקה ובניית טיעון', 'mergers-acquisitions': 'מיזוגים ורכישות' }
+
+/** A calendar day (dayOf number) as YYYY-MM-DD. */
+const dateOf = (day) => new Date(day * DAY).toISOString().slice(0, 10)
+/** The day of a YYYY-MM-DD in Jerusalem. */
+const dayOfDate = (d) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Number.isNaN(Date.parse(d))) fail(`not a date: ${d}`)
+  return dayOf(new Date(`${d}T10:00:00.000Z`).toISOString())
+}
+/** The last Saturday strictly before the day: a run on Sunday reviews the week that ended the day before. */
+const weekEnding = (today) => today - (((new Date(today * DAY).getUTCDay() - 6 + 7) % 7) || 7)
+
+const courseCache = new Map()
+function course(id) {
+  if (!courseCache.has(id)) {
+    const p = new URL(`src/content/courses/${id}.json`, appRoot)
+    courseCache.set(id, existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : null)
+  }
+  return courseCache.get(id)
+}
+const lessonOf = (c, id) => c?.lessons.find((l) => l.id === id) ?? null
+
+/** Every file of one kind in review/inbox/<installation>/, checked; a damaged file is left out and noted. */
+function inbox(repo, name, check) {
+  const dir = join(repo, 'review', 'inbox')
+  const out = []
+  const problems = []
+  if (!existsSync(dir)) return { out, problems }
+  for (const device of readdirSync(dir).sort()) {
+    const p = join(dir, device, name)
+    if (!existsSync(p)) continue
+    try {
+      out.push(check(readJson(p)))
+    } catch (e) {
+      problems.push(`${device}/${name}: ${e.message}`)
+    }
+  }
+  return { out, problems }
+}
+
+/**
+ * The answer log as sent at the end of lessons (logs/academy-log-<time>.json). Each device sends its whole log,
+ * and the files do not say which device sent them, so every file of the last 130 days is read and the entries
+ * are joined without repeats. Only the time and the course are used here: when the learner was active.
+ */
+function answerLog(repo, to) {
+  const dir = join(repo, 'logs')
+  if (!existsSync(dir)) return []
+  const from = dateOf(to - 130)
+  const files = readdirSync(dir).filter((f) => /^academy-log-.*\.json$/.test(f) && f.slice(12, 22) >= from).sort()
+  const seen = new Set()
+  const out = []
+  for (const f of files) {
+    let v
+    try {
+      v = readJson(join(dir, f))
+    } catch {
+      continue
+    }
+    for (const e of Array.isArray(v?.entries) ? v.entries : []) {
+      if (!e || typeof e.t !== 'string' || typeof e.course !== 'string' || Number.isNaN(Date.parse(e.t))) continue
+      const k = `${e.t}|${e.course}|${e.q}|${e.kind}`
+      if (seen.has(k)) continue
+      seen.add(k)
+      out.push(e)
+    }
+  }
+  return out
+}
+
+/** Where the learner stopped in a course, and (after a long break) what to go over first. */
+function whereStopped(id, progress) {
+  const c = course(id)
+  const p = progress?.courses?.[id]
+  if (!c || !p) return { stopped: null, recent: [] }
+  const done = new Set(p.completed ?? [])
+  const ordered = [...c.lessons].sort((a, b) => a.number - b.number)
+  const active = p.active?.lessonId ? lessonOf(c, p.active.lessonId) : null
+  const next = active ?? ordered.find((l) => !done.has(l.id)) ?? null
+  const recent = ordered.filter((l) => done.has(l.id)).slice(-2).map((l) => ({ number: l.number, title: l.title }))
+  return { stopped: next ? { lesson: next.id, number: next.number, title: next.title, inProgress: !!active } : null, recent }
+}
+
+function activityStatus(repo, events, to) {
+  const days = new Map() // course -> Set of days
+  const add = (courseId, at) => {
+    if (!courseId) return
+    const d = dayOf(at)
+    if (!days.has(courseId)) days.set(courseId, new Set())
+    days.get(courseId).add(d)
+  }
+  for (const e of events) if (e.kind !== 'erase') add(e.course, e.at)
+  for (const e of answerLog(repo, to)) add(e.course, e.t)
+  const progressPath = join(repo, 'progress', 'progress.json')
+  const progress = existsSync(progressPath) ? readJson(progressPath) : null
+  const from = to - 6
+  const out = {}
+  for (const id of [...days.keys()].sort()) {
+    const ds = [...days.get(id)].filter((d) => d <= to)
+    if (!ds.length) continue
+    const last = Math.max(...ds)
+    const inWeek = ds.filter((d) => d >= from).length
+    const idle = to - last
+    if (idle > 120) continue
+    const state = inWeek ? 'active' : idle >= 14 ? 'idle-long' : 'idle-week'
+    const { stopped, recent } = whereStopped(id, progress)
+    let line = null
+    if (state === 'idle-week')
+      line = stopped
+        ? `השבוע לא למדת בקורס הזה. עצרת בשיעור ${stopped.number}, "${stopped.title}", ואפשר להמשיך בדיוק משם.`
+        : 'השבוע לא למדת בקורס הזה. אפשר להמשיך מהמקום שבו עצרת.'
+    if (state === 'idle-long') {
+      const back = recent.length === 2 ? `שיעורים ${recent[0].number} ו-${recent[1].number}` : recent.length === 1 ? `שיעור ${recent[0].number}` : null
+      line =
+        `עברו ${idle} ימים מאז הפעם האחרונה שלמדת בקורס הזה.` +
+        (back ? ` כדאי לפתוח בחזרה קצרה על ${back}, ורק אחר כך להמשיך` : ' כדאי לפתוח בחזרה קצרה, ורק אחר כך להמשיך') +
+        (stopped ? ` לשיעור ${stopped.number}.` : '.')
+    }
+    out[id] = { name: NAMES[id] ?? id, state, activeDays: inWeek, lastActive: dateOf(last), daysIdle: idle, stopped, recent, line }
+  }
+  return out
+}
+
+/** The question an answer was written to, with its model answer and rubric, from the built course. */
+function contextOf(a) {
+  const c = course(a.course)
+  if (!c) return { found: false }
+  if (a.source === 'socratic') {
+    const i = a.item.lastIndexOf(':')
+    const seq = (c.socratic ?? []).find((s) => s.id === a.item.slice(0, i))
+    const step = seq?.steps.find((s) => s.id === a.item.slice(i + 1))
+    if (!seq || !step || step.kind !== 'open') return { found: false }
+    const l = lessonOf(c, seq.lesson)
+    return {
+      found: true,
+      lesson: seq.lesson,
+      lessonTitle: l ? `שיעור ${l.number} - ${l.title}` : null,
+      intro: seq.intro,
+      prompt: [step.change, step.prompt].filter(Boolean).join('\n\n'),
+      model: step.model,
+      rubric: step.rubric,
+      alternatives: step.alternatives ?? [],
+      escalate: step.escalate ?? null,
+    }
+  }
+  const it = (c.interludes?.items ?? []).find((x) => x.id === a.item)
+  if (!it || it.answer?.kind !== 'open') return { found: false }
+  const l = a.lesson ? lessonOf(c, a.lesson) : null
+  return {
+    found: true,
+    lesson: a.lesson,
+    lessonTitle: l ? `שיעור ${l.number} - ${l.title}` : null,
+    intro: it.intro,
+    prompt: [it.task, it.prompt].filter(Boolean).join('\n\n'),
+    model: it.answer.model,
+    rubric: it.answer.rubric,
+    alternatives: [],
+    escalate: null,
+  }
+}
+
+const givenPath = (repo) => join(repo, 'review', 'feedback-given.json')
+const given = (repo) => new Set(existsSync(givenPath(repo)) ? readJson(givenPath(repo)) : [])
+
+function prepare(repo, date) {
+  const today = dayOfDate(date)
+  const to = weekEnding(today)
+  const runDir = join(repo, 'review', 'runs', dateOf(to))
+  const digestDir = join(repo, 'review', 'digests')
+  mkdirSync(runDir, { recursive: true })
+  mkdirSync(digestDir, { recursive: true })
+
+  // 1. The memory of every installation, merged. A damaged file is left out, and the week is then partial.
+  const mem = inbox(repo, 'memory.json', (b) => {
+    checkBatch(b)
+    return b
+  })
+  let events = []
+  let partial = mem.problems.length > 0
+  try {
+    events = merge({ schema: 1, events: [] }, ...mem.out).events
+  } catch (e) {
+    partial = true
+    mem.problems.push(`merge: ${e.message}`)
+  }
+
+  // 2. The digest of the week and the review (every 4th is the deep one).
+  const name = `digest-${dateOf(to)}.json`
+  const earlier = readdirSync(digestDir).filter((f) => /^digest-.*\.json$/.test(f) && f < name).sort()
+  const seen = earlier.length ? readJson(join(digestDir, earlier.at(-1))).events : undefined
+  const digest = buildDigest(events, { to, partial, seen })
+  checkDigest(digest)
+  writeJson(join(digestDir, name), digest)
+  const all = readdirSync(digestDir).filter((f) => /^digest-.*\.json$/.test(f) && f <= name).sort().map((f) => readJson(join(digestDir, f)))
+  const review = weeklyReview(all)
+  writeJson(join(runDir, 'review.json'), review)
+  writeFileSync(join(runDir, 'review.md'), reviewDraft(review, NAMES) + '\n')
+
+  // 3. Who learned, who rested, and where they stopped.
+  const status = { week: { from: dateOf(to - 6), to: dateOf(to) }, deep: review.deep, partial, memory: events.length > 0, problems: mem.problems, courses: activityStatus(repo, events, to) }
+  writeJson(join(runDir, 'status.json'), status)
+
+  // 4. The open answers still without feedback, with what they answer.
+  const ans = inbox(repo, 'answers.json', (f) => {
+    if (!f || f.schema !== 'academy-answers' || f.version !== 1 || !Array.isArray(f.answers)) throw new Error('not an answers file')
+    return f.answers.filter(checkAnswer)
+  })
+  const done = given(repo)
+  const seenIds = new Set()
+  const pending = []
+  for (const a of ans.out.flat().sort((x, y) => (x.at < y.at ? -1 : 1))) {
+    if (done.has(a.id) || seenIds.has(a.id)) continue
+    seenIds.add(a.id)
+    pending.push({ ...a, context: contextOf(a) })
+  }
+  writeJson(join(runDir, 'answers.json'), pending)
+
+  const lines = [
+    `week ${status.week.from} .. ${status.week.to}${review.deep ? ' (deep review)' : ''}${partial ? ' (partial data)' : ''}`,
+    `memory events: ${events.length}${status.memory ? '' : ' (memory off: no signals, activity from the answer log only)'}`,
+    ...Object.entries(status.courses).map(([id, c]) => `${id}: ${c.state}, ${c.activeDays} days this week, last ${c.lastActive}`),
+    `open answers waiting for feedback: ${pending.length}`,
+    ...mem.problems.concat(ans.problems).map((p) => `problem: ${p}`),
+    `next: write ${join(runDir, 'result.draft.json')}, then run finish`,
+  ]
+  console.log(lines.join('\n'))
+}
+
+function finish(repo, date) {
+  const to = weekEnding(dayOfDate(date))
+  const runDir = join(repo, 'review', 'runs', dateOf(to))
+  const draftPath = join(runDir, 'result.draft.json')
+  if (!existsSync(draftPath)) fail(`no ${draftPath}`)
+  const draft = readJson(draftPath)
+  const review = readJson(join(runDir, 'review.json'))
+  const pending = new Map(readJson(join(runDir, 'answers.json')).map((a) => [a.id, a]))
+  for (const k of Object.keys(draft)) if (!['report', 'feedback', 'packs'].includes(k)) fail(`draft: unknown field ${k}`)
+
+  const feedback = (draft.feedback ?? []).map((f) => {
+    const a = pending.get(f.answer)
+    if (!a) fail(`feedback on ${f.answer}: no such answer waiting in this run`)
+    if (!a.context.found) fail(`feedback on ${f.answer}: its question is no longer in the course`)
+    for (const k of Object.keys(f)) if (!['answer', 'verdict', 'text'].includes(k)) fail(`feedback ${f.answer}: unknown field ${k}`)
+    return { answer: a.id, course: a.course, item: a.item, lesson: a.context.lesson ?? null, prompt: a.context.prompt, verdict: f.verdict, text: f.text }
+  })
+
+  // Every pack draft goes through scripts/pack.mjs: the course's checks and the app's import check, then the stamp.
+  const tmp = join(tmpdir(), `academy-pack-${process.pid}`)
+  mkdirSync(tmp, { recursive: true })
+  const packs = (draft.packs ?? []).map((p, i) => {
+    const inFile = join(tmp, `draft-${i}.json`)
+    const outFile = join(tmp, `pack-${i}.json`)
+    writeJson(inFile, p)
+    try {
+      execFileSync(process.execPath, [fileURLToPath(new URL('pack.mjs', import.meta.url)), inFile, outFile], { stdio: 'pipe' })
+    } catch (e) {
+      fail(`pack ${p.id ?? i}: ${String(e.stderr ?? e.message).trim()}`)
+    }
+    return readJson(outFile)
+  })
+
+  const now = new Date().toISOString()
+  const result = { schema: 'academy-review-result', version: 1, id: `review-${dateOf(to)}`, created: now, deep: review.deep, report: draft.report ?? [], feedback, packs }
+  const c = checkResult(result, now)
+  if (!c.ok) fail(`the result would be refused by the app: ${c.why}`)
+  writeJson(join(runDir, 'result.json'), result)
+  mkdirSync(join(repo, 'review', 'outbox'), { recursive: true })
+  writeJson(join(repo, 'review', 'outbox', 'latest.json'), result)
+  writeJson(givenPath(repo), [...new Set([...given(repo), ...feedback.map((f) => f.answer)])].sort())
+  console.log(`result ${result.id}: ${result.report.length} course reports, ${feedback.length} feedback, ${packs.length} packs. Ready to commit and push.`)
+}
+
+const [, , cmd, repo, date] = process.argv
+if (!repo || !date || !existsSync(repo)) fail('usage: weekly-run.mjs prepare|finish <repo folder> <YYYY-MM-DD>')
+if (cmd === 'prepare') prepare(repo, date)
+else if (cmd === 'finish') finish(repo, date)
+else fail('usage: weekly-run.mjs prepare|finish <repo folder> <YYYY-MM-DD>')

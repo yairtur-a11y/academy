@@ -1,6 +1,6 @@
 // The learning memory in the browser (Academy Upgrade, package ג2): memory-record.ts wired to IndexedDB,
-// to the course progress and to the screens. Off by default, with no switch in the learning path: while
-// off, nothing here reads or writes any storage. The course progress is not changed by any of this.
+// to the course progress and to the screens. On by default since package ח (memoryEnabled), with no switch in
+// the learning path: while turned off, nothing here reads or writes any storage. The course progress is not changed by any of this.
 import { useEffect, useRef } from 'react'
 import { newId, type Assistance, type Mode } from './memory-core.ts'
 import { indexedStore, type MemoryStore } from './memory-db.ts'
@@ -13,10 +13,13 @@ const SESSION = 'academy:session'
 /** Present while a restore writes the progress and the memory (backup.ts). */
 export const JOURNAL_KEY = 'academy:restore-journal'
 
-/** Off by default. Turning it off keeps what was saved. */
+/**
+ * On by default since package ח (Yair's decision, 21.12.2026: the weekly review needs it). Off only where the
+ * learner turned it off in the settings ('off'). Turning it off keeps what was saved. Storage blocked: off.
+ */
 export function memoryEnabled(): boolean {
   try {
-    return localStorage.getItem(FLAG) === 'on'
+    return localStorage.getItem(FLAG) !== 'off'
   } catch {
     return false
   }

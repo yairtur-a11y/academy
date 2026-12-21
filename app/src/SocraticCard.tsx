@@ -7,6 +7,9 @@ import { VerdictOwl } from './Owl'
 import { Inline, ltr } from './Text'
 import { chooseAfter, fresh, grade, nextOf, type SeqState, type Sequence, type Step } from './socratic-core.ts'
 import { draftOf, isFinished, lessonSequences, saveDraft, useAlreadyReasoned, useSeqState, useStepAttempt } from './socratic'
+import { currentCourseId } from './progress'
+import { answersReachReview, recordOpenAnswer, updateTicks } from './review-channel'
+import { CardFeedback } from './Feedback'
 
 const LABEL: Record<Sequence['purpose'], string> = {
   predict: 'לפני שקוראים',
@@ -330,12 +333,22 @@ function CurrentStep({
           {!answered && (
             <>
               <p className="meta">
-                {kept
-                  ? 'מה שתכתוב נשמר רק במכשיר הזה, לא נבדק ולא נשלח לשום מקום. אחר כך תשווה אותו לתשובת מופת.'
-                  : 'המכשיר לא שומר כרגע טיוטות: מה שתכתוב יישאר רק על המסך.'}
+                {!kept
+                  ? 'המכשיר לא שומר כרגע טיוטות: מה שתכתוב יישאר רק על המסך.'
+                  : answersReachReview()
+                    ? 'אחרי שתכתוב תשווה את התשובה לתשובת מופת. היא תישלח גם לסקירה השבועית, ותקבל עליה משוב.'
+                    : 'מה שתכתוב נשמר רק במכשיר הזה, לא נבדק ולא נשלח לשום מקום. אחר כך תשווה אותו לתשובת מופת.'}
               </p>
               <div className="socratic-actions">
-                <button className="btn primary" disabled={!written.trim()} onClick={() => settle('self', null)}>
+                <button
+                  className="btn primary"
+                  disabled={!written.trim()}
+                  onClick={() => {
+                    const course = currentCourseId()
+                    if (course) recordOpenAnswer({ course, source: 'socratic', item: `${seq.id}:${step.id}`, lesson: seq.lesson, text: written })
+                    settle('self', null)
+                  }}
+                >
                   כתבתי, הצג תשובת מופת
                 </button>
                 <button
@@ -423,8 +436,12 @@ function Verdict({
     )
   // An open step: a model answer, other reasonable answers, and a rubric the learner ticks alone.
   const ticked = state.self[step.id] ?? []
-  const toggle = (i: number) =>
-    onState({ self: { ...state.self, [step.id]: ticked.includes(i) ? ticked.filter((x) => x !== i) : [...ticked, i].sort() } })
+  const toggle = (i: number) => {
+    const next = ticked.includes(i) ? ticked.filter((x) => x !== i) : [...ticked, i].sort()
+    onState({ self: { ...state.self, [step.id]: next } })
+    const course = currentCourseId()
+    if (course) updateTicks(course, `${seq.id}:${step.id}`, next)
+  }
   return (
     <div className="verdict open">
       <p className="verdict-line">תשובת מופת</p>
@@ -470,6 +487,7 @@ function Verdict({
           <Inline text={step.escalate} />
         </p>
       )}
+      <CardFeedback course={currentCourseId()} item={`${seq.id}:${step.id}`} />
     </div>
   )
 }

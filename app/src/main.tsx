@@ -37,6 +37,16 @@ async function start() {
     }
     m.startEvidenceSync()
   })
+  // Package ח: the weekly review through the private log repository. Without a send key nothing is sent or read.
+  // In development only, a mock repository in this browser's storage stands in for it.
+  void import('./review-channel.ts').then(async (m) => {
+    if (import.meta.env.DEV) {
+      const mock = await import('./review-mock.ts')
+      m.setReviewFetch(mock.mockFetch)
+      Object.assign(window, { academyReviewMock: mock.reviewMockControls, academyReviewCheck: m.checkForReview, academyReviewSend: m.sendForReview })
+    }
+    m.startReviewChannel()
+  })
   // Package ה: in development only, the weekly digest of this browser's memory (synthetic data in tests),
   // so the review can be tried end to end. Nothing like it exists in the public build: no data leaves here.
   if (import.meta.env.DEV)

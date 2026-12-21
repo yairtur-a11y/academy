@@ -1,0 +1,228 @@
+// Package ח: the weekly review, for real, through the learner's private log repository (the same repository
+// and key that already receive the answer log and the progress, log.ts and sync.ts). Pure: no storage, and the
+// network is passed in, so tests drive it with fake responses. The browser side is review-channel.ts.
+//
+// Out (each installation writes only its own files, so the phone and the computer never conflict):
+//   review/inbox/<installation>/memory.json   this installation's learning-memory events (no text), 120 days;
+//   review/inbox/<installation>/answers.json  the open answers the learner wrote, with what they ticked, 120 days.
+// In:
+//   review/outbox/latest.json                 the latest review result: a short report per course, feedback on
+//                                             open answers, and 0 to 3 personal packs (pack-core.ts).
+// A result is checked field by field before anything is kept; one that fails changes nothing.
+import { checkBatch, isId, isTime, type Batch, type MemoryEvent } from './memory-core.ts'
+
+export const KEEP_DAYS = 120
+const DAY = 86_400_000
+const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
+const text = (v: unknown, max: number) => typeof v === 'string' && v.trim().length > 0 && v.length <= max
+const only = (o: Record<string, unknown>, keys: string[]) => Object.keys(o).every((k) => keys.includes(k))
+
+// ---------- the open answers ----------
+
+export type OpenAnswer = {
+  /** Random and stable: the feedback names it. */
+  id: string
+  course: string
+  /** 'socratic': a step of a sequence (item is "<sequence>:<step>"); 'interlude': a package ד item. */
+  source: 'socratic' | 'interlude'
+  item: string
+  lesson: string | null
+  at: string
+  text: string
+  /** The rubric lines the learner ticked, when the card asks for it. */
+  ticked: number[] | null
+}
+export type AnswersFile = { schema: 'academy-answers'; version: 1; device: string; answers: OpenAnswer[] }
+export const MAX_ANSWER = 4000
+
+export function checkAnswer(a: unknown): a is OpenAnswer {
+  if (!isObj(a) || !only(a, ['id', 'course', 'source', 'item', 'lesson', 'at', 'text', 'ticked'])) return false
+  if (!isId(a.id) || !isId(a.course) || !isId(a.item) || !isTime(a.at)) return false
+  if (a.source !== 'socratic' && a.source !== 'interlude') return false
+  if (a.lesson !== null && !isId(a.lesson)) return false
+  if (!text(a.text, MAX_ANSWER)) return false
+  if (a.ticked !== null && !(Array.isArray(a.ticked) && a.ticked.every((i) => Number.isInteger(i) && i >= 0 && i < 10))) return false
+  return true
+}
+
+/** The answers to send: valid, within KEEP_DAYS of now, oldest first. */
+export function answersFile(device: string, all: unknown[], now: string): AnswersFile {
+  const from = Date.parse(now) - KEEP_DAYS * DAY
+  const answers = all.filter(checkAnswer).filter((a) => Date.parse(a.at) >= from)
+  answers.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : a.id < b.id ? -1 : 1))
+  return { schema: 'academy-answers', version: 1, device, answers }
+}
+
+/** The memory to send: only this installation's own events, within KEEP_DAYS, as a checked batch. */
+export function memoryFile(device: string, events: MemoryEvent[], now: string): Batch {
+  const from = Date.parse(now) - KEEP_DAYS * DAY
+  const own = events.filter((e) => e.device === device && Date.parse(e.at) >= from)
+  own.sort((a, b) => (a.id < b.id ? -1 : 1))
+  const batch: Batch = { schema: 1, events: own }
+  checkBatch(batch)
+  return batch
+}
+
+// ---------- the review result ----------
+
+export const RESULT_SCHEMA = 'academy-review-result'
+export const MAX_FEEDBACK = 40
+export const MAX_PACKS = 3
+
+export type Verdict = 'good' | 'partial' | 'revisit'
+/** `prompt` is the question as the learner saw it, so the feedback screen needs no course loaded. */
+export type Feedback = { answer: string; course: string; item: string; lesson: string | null; prompt: string; verdict: Verdict; text: string }
+export type CourseReport = { course: string; lines: string[] }
+export type ReviewResult = {
+  schema: typeof RESULT_SCHEMA
+  version: 1
+  id: string
+  created: string
+  deep: boolean
+  report: CourseReport[]
+  feedback: Feedback[]
+  /** Personal packs (pack-core.ts); each is checked again with checkPack when it is taken in. */
+  packs: unknown[]
+}
+
+export type ResultCheck = { ok: true; result: ReviewResult } | { ok: false; why: string }
+
+/** Is this a review result this version knows, with nothing more in it? */
+export function checkResult(raw: unknown, now: string): ResultCheck {
+  const no = (why: string): ResultCheck => ({ ok: false, why })
+  if (!isObj(raw) || raw.schema !== RESULT_SCHEMA) return no('not a review result')
+  if (raw.version !== 1) return no('unsupported version')
+  if (!only(raw, ['schema', 'version', 'id', 'created', 'deep', 'report', 'feedback', 'packs'])) return no('unknown field')
+  if (!isId(raw.id) || !isTime(raw.created) || typeof raw.deep !== 'boolean') return no('bad id, date or deep')
+  if (Date.parse(raw.created) > Date.parse(now) + DAY) return no('created in the future')
+  if (!Array.isArray(raw.report) || raw.report.length > 10) return no('bad report')
+  const courses = new Set<string>()
+  for (const r of raw.report) {
+    if (!isObj(r) || !only(r, ['course', 'lines']) || !isId(r.course) || courses.has(r.course)) return no('bad report course')
+    courses.add(r.course)
+    if (!Array.isArray(r.lines) || r.lines.length < 1 || r.lines.length > 4 || !r.lines.every((l) => text(l, 400))) return no('a report has 1 to 4 lines')
+  }
+  if (!Array.isArray(raw.feedback) || raw.feedback.length > MAX_FEEDBACK) return no('bad feedback list')
+  const answers = new Set<string>()
+  for (const f of raw.feedback) {
+    if (!isObj(f) || !only(f, ['answer', 'course', 'item', 'lesson', 'prompt', 'verdict', 'text'])) return no('bad feedback')
+    if (f.lesson !== null && !isId(f.lesson)) return no('bad feedback lesson')
+    if (!text(f.prompt, 1500)) return no('feedback prompt')
+    if (!isId(f.answer) || !isId(f.course) || !isId(f.item) || answers.has(f.answer)) return no('bad feedback ids')
+    answers.add(f.answer)
+    if (f.verdict !== 'good' && f.verdict !== 'partial' && f.verdict !== 'revisit') return no('bad verdict')
+    if (!text(f.text, 2000)) return no('feedback text')
+  }
+  if (!Array.isArray(raw.packs) || raw.packs.length > MAX_PACKS) return no('bad packs')
+  return { ok: true, result: raw as unknown as ReviewResult }
+}
+
+// ---------- what the device keeps of the results ----------
+
+export type FeedbackEntry = Feedback & { result: string; received: string; read: boolean }
+export type ReviewInbox = {
+  /** Result ids already taken in: the same file again changes nothing. */
+  results: string[]
+  latest: { id: string; created: string; deep: boolean; report: CourseReport[]; read: boolean } | null
+  feedback: Record<string, FeedbackEntry>
+}
+export const emptyInbox = (): ReviewInbox => ({ results: [], latest: null, feedback: {} })
+
+export function readInbox(raw: string | null): ReviewInbox {
+  try {
+    const v = JSON.parse(raw ?? '')
+    if (isObj(v) && Array.isArray(v.results) && isObj(v.feedback) && (v.latest === null || isObj(v.latest))) return v as unknown as ReviewInbox
+  } catch {
+    /* damaged: start empty, learning goes on */
+  }
+  return emptyInbox()
+}
+
+/** Takes a checked result in. A result already taken in, or an older one, changes nothing. */
+export function takeIn(inbox: ReviewInbox, r: ReviewResult, now: string): { inbox: ReviewInbox; fresh: boolean } {
+  if (inbox.results.includes(r.id)) return { inbox, fresh: false }
+  if (inbox.latest && r.created < inbox.latest.created) return { inbox: { ...inbox, results: [...inbox.results, r.id] }, fresh: false }
+  const feedback = { ...inbox.feedback }
+  for (const f of r.feedback) feedback[f.answer] = { ...f, result: r.id, received: now, read: false }
+  return {
+    inbox: {
+      results: [...inbox.results, r.id].slice(-60),
+      latest: { id: r.id, created: r.created, deep: r.deep, report: r.report, read: false },
+      feedback,
+    },
+    fresh: true,
+  }
+}
+
+export const unread = (i: ReviewInbox) => (i.latest && !i.latest.read ? 1 : 0) + Object.values(i.feedback).filter((f) => !f.read).length
+
+export function markRead(i: ReviewInbox): ReviewInbox {
+  const feedback: Record<string, FeedbackEntry> = {}
+  for (const [k, f] of Object.entries(i.feedback)) feedback[k] = f.read ? f : { ...f, read: true }
+  return { ...i, latest: i.latest ? { ...i.latest, read: true } : null, feedback }
+}
+
+// ---------- the repository files (GitHub contents API) ----------
+
+export type Fetch = (url: string, init?: RequestInit) => Promise<Response>
+export type Repo = { fetch: Fetch; base: string; key: string }
+export type PutResult = 'sent' | 'same' | 'denied' | 'offline'
+
+const headers = (key: string) => ({ Authorization: `Bearer ${key}`, Accept: 'application/vnd.github+json' })
+export function toBase64(s: string) {
+  const bytes = new TextEncoder().encode(s)
+  let bin = ''
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
+  return btoa(bin)
+}
+export function fromBase64(b64: string) {
+  const bin = atob(b64.replace(/\s/g, ''))
+  return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)))
+}
+
+async function current(r: Repo, path: string): Promise<{ sha?: string; text?: string } | 'denied' | 'offline'> {
+  const res = await r.fetch(`${r.base}/${path}`, { headers: headers(r.key), cache: 'no-store' })
+  if (res.status === 404) return {}
+  if (res.status === 401 || res.status === 403) return 'denied'
+  if (!res.ok) return 'offline'
+  const f = (await res.json()) as { sha?: unknown; content?: unknown }
+  if (typeof f?.sha !== 'string') return 'offline'
+  let body: string | undefined
+  if (typeof f.content === 'string' && f.content) body = fromBase64(f.content)
+  else {
+    const raw = await r.fetch(`${r.base}/${path}`, { headers: { ...headers(r.key), Accept: 'application/vnd.github.raw' }, cache: 'no-store' })
+    if (raw.ok) body = await raw.text()
+  }
+  return { sha: f.sha, text: body }
+}
+
+/** Writes one file of this installation. Nothing is written when the file already holds exactly this. */
+export async function putFile(r: Repo, path: string, body: string, message: string): Promise<PutResult> {
+  try {
+    for (let round = 0; round < 2; round++) {
+      const now = await current(r, path)
+      if (now === 'denied' || now === 'offline') return now
+      if (now.text === body) return 'same'
+      const res = await r.fetch(`${r.base}/${path}`, {
+        method: 'PUT',
+        headers: headers(r.key),
+        body: JSON.stringify({ message, content: toBase64(body), ...(now.sha ? { sha: now.sha } : {}) }),
+      })
+      if (res.ok) return 'sent'
+      if (res.status === 401 || res.status === 403) return 'denied'
+      if (res.status !== 409 && res.status !== 422) return 'offline'
+    }
+    return 'offline'
+  } catch {
+    return 'offline'
+  }
+}
+
+/** Reads one file as text; null when it does not exist. Throws Error('denied' | 'offline'). */
+export async function readFile(r: Repo, path: string): Promise<string | null> {
+  const now = await current(r, path).catch(() => 'offline' as const)
+  if (now === 'denied' || now === 'offline') throw new Error(now)
+  if (!now.sha) return null
+  if (now.text === undefined) throw new Error('offline')
+  return now.text
+}
