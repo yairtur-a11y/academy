@@ -39,7 +39,9 @@ const SWITCH = 'academy:review-send'
 const INBOX = 'academy:review'
 const STATE = 'academy:review-state'
 const SEND_EVERY = 60 * 60_000
-const CHECK_EVERY = 3 * 60 * 60_000
+// The result is one small read: checked at every opening, at most every 15 minutes, so a review pushed in the
+// morning shows the next time the app is opened (it was 3 hours, which hid a fresh review for hours).
+const CHECK_EVERY = 15 * 60_000
 
 const safe = <T,>(f: () => T, fallback: T): T => {
   try {
