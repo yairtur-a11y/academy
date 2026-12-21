@@ -25,6 +25,14 @@ courses/<מזהה-באנגלית>/       ← למשל logic, mergers-acquisition
 - **חומרי מקור** (ספרים, PDF, מצגות) הולכים לתיקייה `sources/<מזהה הקורס>/` בשורש. היא מוחרגת מ-Git ולא מתפרסמת לעולם, כי המאגר ציבורי.
 
 ## course.md
+### קבצים של ההוראה המותאמת
+
+- `skills.md`: מפת המיומנויות של הקורס, גוש `academy-skills`.
+- `socratic.md`, ו-`socratic/unit-NN.md`: שאלות ההמשך הסוקרטיות. אפשר לכתוב קובץ לכל יחידה, והבנייה קוראת את כולם.
+- `interludes.md`: התרגיל המשולב. כל גוש `academy-interludes` הוא תכנית אחת, ואפשר לכתוב כמה.
+
+הפורמט המדויק כתוב בראש הממירים (`app/scripts/socratic.mjs`, `app/scripts/interludes.mjs`, `app/scripts/coverage.mjs`), וכללי הכתיבה ב-[adaptive-teaching.md](adaptive-teaching.md).
+
 
 ```markdown
 # לוגיקה ובניית טיעון
