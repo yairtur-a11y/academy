@@ -1,0 +1,466 @@
+# מפת המיומנויות של הקורס
+
+המפה מונה את המיומנויות שהקורס מלמד, ואת השיעורים של כל אחת. דוח הכיסוי (`cd app && npm run coverage`) בודק מה כל מיומנות מרכזית קיבלה: נימוק, מקרה חדש, ראיה אחרי זמן וכתיבה. הכללים כתובים ב-`docs/adaptive-teaching.md`, סעיף 2. רק גוש `academy-skills` נקרא.
+
+```academy-skills
+{
+  "skills": [
+    {
+      "id": "ma.u01-rights-transfer",
+      "title": "מה עובר עם המניה",
+      "lessons": [
+        "u01-l01"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u01-veto-map",
+      "title": "מי יכול לעצור עסקה",
+      "lessons": [
+        "u01-l02",
+        "u01-l03"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u01-waterfall",
+      "title": "העדפת פירוק ומפל",
+      "lessons": [
+        "u01-l04",
+        "u01-l05"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u01-option-pool",
+      "title": "מאגר האופציות במחיר הסבב",
+      "lessons": [
+        "u01-l06"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u02-safe-round",
+      "title": "המרת SAFE בסבב",
+      "lessons": [
+        "u02-l08",
+        "u02-l09"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u02-sale-instruments",
+      "title": "מכשירים פתוחים במכירה",
+      "lessons": [
+        "u02-l10",
+        "u02-l12"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u02-distress",
+      "title": "גישור וסבב יורד",
+      "lessons": [
+        "u02-l11",
+        "u02-l13"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u03-option-tax",
+      "title": "מיסוי אופציות ותיעוד המענק",
+      "lessons": [
+        "u03-l15",
+        "u03-l16"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u03-option-merger",
+      "title": "אופציות במיזוג",
+      "lessons": [
+        "u03-l17"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u03-founder-exit",
+      "title": "האצה, הבשלה הפוכה והשקעה חוזרת",
+      "lessons": [
+        "u03-l18",
+        "u03-l19"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u04-transfer-rights",
+      "title": "הסכם בעלי המניות וזכויות ההעברה",
+      "lessons": [
+        "u04-l21",
+        "u04-l22"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u04-drag-along",
+      "title": "חובת הצטרפות",
+      "lessons": [
+        "u04-l23"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u04-conflicts",
+      "title": "דירקטור ממונה ועניין אישי",
+      "lessons": [
+        "u04-l24",
+        "u04-l25"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u04-strategic-rights",
+      "title": "זכויות משקיע אסטרטגי",
+      "lessons": [
+        "u04-l26"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u05-deal-structure",
+      "title": "בחירת מבנה העסקה ומס",
+      "lessons": [
+        "u05-l28",
+        "u05-l32"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u05-foreign-merger",
+      "title": "מיזוג עם רוכש זר: תמורה וסגירה",
+      "lessons": [
+        "u05-l29",
+        "u05-l30",
+        "u05-l31"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u05-tax-indemnity",
+      "title": "סיכון המס של העבר",
+      "lessons": [
+        "u05-l33"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u06-price-bridge",
+      "title": "גשר המחיר והון חוזר",
+      "lessons": [
+        "u06-l35",
+        "u06-l36"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u06-post-closing",
+      "title": "זליגה ומחלוקת על החשבון",
+      "lessons": [
+        "u06-l37",
+        "u06-l38"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u06-earnout",
+      "title": "Earn-out: מדד והגנות",
+      "lessons": [
+        "u06-l39",
+        "u06-l40"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u07-rep-promise",
+      "title": "מה המצג מבטיח",
+      "lessons": [
+        "u07-l42",
+        "u07-l43"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u07-disclosure",
+      "title": "גילוי וידיעת הרוכש",
+      "lessons": [
+        "u07-l44",
+        "u07-l45"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u07-closing-liability",
+      "title": "סגירה וחבות המוכרים",
+      "lessons": [
+        "u07-l46",
+        "u07-l47"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u08-claim-amount",
+      "title": "מהעילה לסכום",
+      "lessons": [
+        "u08-l49",
+        "u08-l50"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u08-recovery-source",
+      "title": "מקור הגבייה",
+      "lessons": [
+        "u08-l51",
+        "u08-l54"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u08-claim-process",
+      "title": "הודעה, הגנה ופשרה",
+      "lessons": [
+        "u08-l52",
+        "u08-l53"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u09-conditions",
+      "title": "תנאים מתלים וראיות",
+      "lessons": [
+        "u09-l56"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u09-efforts",
+      "title": "מאמצים ונטל רגולטורי",
+      "lessons": [
+        "u09-l57"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u09-interim",
+      "title": "תקופת הביניים ו-gun jumping",
+      "lessons": [
+        "u09-l58"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u09-mae",
+      "title": "קריאת סעיף MAE",
+      "lessons": [
+        "u09-l59"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u09-financing",
+      "title": "מימון הרכישה",
+      "lessons": [
+        "u09-l60"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u09-approvals",
+      "title": "מפת האישורים הרגולטוריים",
+      "lessons": [
+        "u09-l61",
+        "u09-l62"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u10-finding-tool",
+      "title": "מממצא לתגובה חוזית",
+      "lessons": [
+        "u10-l64"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u10-code-chain",
+      "title": "שרשרת הזכויות בקוד",
+      "lessons": [
+        "u10-l65"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u10-oss-past-future",
+      "title": "קוד פתוח: עבר ועתיד",
+      "lessons": [
+        "u10-l66"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u10-patent-questions",
+      "title": "בעלות, הגנה וחופש פעולה",
+      "lessons": [
+        "u10-l67"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u10-brand-secret",
+      "title": "מותג וסוד מסחרי",
+      "lessons": [
+        "u10-l68"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u10-contract-trigger",
+      "title": "טריגר בחוזה מסחרי",
+      "lessons": [
+        "u10-l69"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u10-employees",
+      "title": "עובדים לפי מבנה העסקה",
+      "lessons": [
+        "u10-l70"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u10-privacy-clocks",
+      "title": "פרטיות ושעוני דיווח",
+      "lessons": [
+        "u10-l71"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u11-third-party",
+      "title": "שירותי מעבר וזכות של צד שלישי",
+      "lessons": [
+        "u11-l73",
+        "u11-l74"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u11-public-thresholds",
+      "title": "ספי הצעת רכש ומבחני קבלה",
+      "lessons": [
+        "u11-l75",
+        "u11-l76"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u11-committee",
+      "title": "ועדה בלתי תלויה",
+      "lessons": [
+        "u11-l77"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u11-secondary",
+      "title": "עסקת סקנדרי",
+      "lessons": [
+        "u11-l78"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u12-scope-validity",
+      "title": "היקף ותוקף של פטנט",
+      "lessons": [
+        "u12-l80",
+        "u12-l81"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u12-deal-mechanics",
+      "title": "מועדים ותנאים בעסקה",
+      "lessons": [
+        "u12-l82",
+        "u12-l85"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u12-title-fto",
+      "title": "בעלות וחופש פעולה",
+      "lessons": [
+        "u12-l83",
+        "u12-l84"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u13-jv-setup",
+      "title": "מבנה המיזם ותרומות",
+      "lessons": [
+        "u13-l87",
+        "u13-l88"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u13-jv-control",
+      "title": "סמכויות ומימון במיזם",
+      "lessons": [
+        "u13-l89",
+        "u13-l90"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u13-jv-exit",
+      "title": "מבוי סתום ויציאה",
+      "lessons": [
+        "u13-l91",
+        "u13-l92"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u14-fund-authority",
+      "title": "מי מוכר ומי חותם בקרן",
+      "lessons": [
+        "u14-l94"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u14-fund-economics",
+      "title": "הכסף של הקרן",
+      "lessons": [
+        "u14-l95",
+        "u14-l96"
+      ],
+      "central": true
+    },
+    {
+      "id": "ma.u14-conflicts-endlife",
+      "title": "ניגודים וסוף חיי הקרן",
+      "lessons": [
+        "u14-l97",
+        "u14-l98"
+      ],
+      "central": true
+    }
+  ]
+}
+```

@@ -1043,9 +1043,15 @@ function buildCourse(dir) {
   let interludes
   let interludePlans
   const interludeFile = join(dir, 'interludes.md')
-  if (existsSync(interludeFile)) {
+  // Package י: more plans may sit in courses/<id>/interludes/*.md, one file per unit, read after interludes.md.
+  const interludeDir = join(dir, 'interludes')
+  const interludeFiles = [
+    ...(existsSync(interludeFile) ? [interludeFile] : []),
+    ...(existsSync(interludeDir) ? readdirSync(interludeDir).filter((f) => f.endsWith('.md')).sort().map((f) => join(interludeDir, f)) : []),
+  ]
+  if (interludeFiles.length) {
     try {
-      ;({ interludes, interludePlans } = compileInterludes({ units, lessons }, readFileSync(interludeFile, 'utf8')))
+      ;({ interludes, interludePlans } = compileInterludes({ units, lessons }, interludeFiles.map((f) => readFileSync(f, 'utf8')).join('\n\n')))
     } catch (e) {
       fail('interludes.md', e.message)
     }

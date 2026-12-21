@@ -33,6 +33,9 @@ export default defineConfig({
         // woff2: the bundled Hebrew fonts (only the Hebrew and Latin subsets are imported)
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
         navigateFallback: 'index.html',
+        // Each course is one chunk, and it must be cached to work offline. With the Socratic
+        // sequences and interlude plans of packages יא-יג a course passed the 2 MiB default.
+        maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
       },
     }),
   ],

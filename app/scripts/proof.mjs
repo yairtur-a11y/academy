@@ -23,9 +23,13 @@ const inEnglishQuote = (s, i) => {
   return false
 }
 
-/** Returns the problem spots in one string, as short excerpts. */
+/** Returns the problem spots in one string, as short excerpts. A string of several paragraphs (an empty
+ * line between them, as in a Socratic card or an interlude) is checked paragraph by paragraph: each paragraph
+ * is shown on its own, so an all-English paragraph is one left-to-right run and reads correctly. */
 export function englishCollisions(text) {
   if (typeof text !== 'string' || !HEBREW.test(text)) return []
+  const paragraphs = text.split(/\n[ \t]*\n/)
+  if (paragraphs.length > 1) return paragraphs.flatMap((p) => englishCollisions(p))
   const plain = text.replace(/\*\*|==/g, '')
   const out = []
   for (const m of plain.matchAll(JOIN)) {

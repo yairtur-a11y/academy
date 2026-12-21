@@ -39,10 +39,12 @@ test('a step back opens only on its error, and never on the right answer', () =>
   }
 })
 
-test('M&A has one representative sequence, with a checked number, several fair answers and a referral', () => {
+test('the M&A pilot sequence keeps its checked number, several fair answers and a referral', () => {
+  // Package יג added sequences in every unit (courses/<id>/socratic/*.md); the pilot one stays first.
   const seqs = MA.socratic as Sequence[]
-  assert.equal(seqs.length, 1)
-  const [s] = seqs
+  const s = seqs.find((x) => x.id === 'ma.earnout.basis')!
+  assert.ok(s)
+  assert.equal(seqs[0].id, 'ma.earnout.basis')
   const n = s.steps.find((x) => x.kind === 'number')!
   assert.equal(grade(n, '10 מיליון').right, true)
   for (const ok of ['10', '10 מיליון דולר', '10 מיליון', '$10m', '10,000,000']) assert.equal(grade(n, ok).right, true, ok)
