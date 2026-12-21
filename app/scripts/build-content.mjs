@@ -11,6 +11,7 @@ import { fromMarkdown } from 'mdast-util-from-markdown'
 import { gfmTable } from 'micromark-extension-gfm-table'
 import { gfmTableFromMarkdown } from 'mdast-util-gfm-table'
 import { proofValue } from './proof.mjs'
+import { compilePlan } from './pathways.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 // courses/<id>/course.md (title, status), syllabus.md (unit titles), glossary.md, lessons/*.md
@@ -1026,7 +1027,17 @@ function buildCourse(dir) {
   for (const l of lessons)
     for (const q of l.reviewQuestions)
       if (q.skill && !skills.has(q.skill)) fail(q.id, `no practice question has the skill "${q.skill}"`)
-  return { meta, units, lessons, glossary }
+  // Optional pathways (pathways.md, see pathways.mjs): checked against the built course, kept apart from the lessons.
+  let pathways
+  const planFile = join(dir, 'pathways.md')
+  if (existsSync(planFile)) {
+    try {
+      pathways = compilePlan({ schemaVersion: 1, units, lessons, glossary }, readFileSync(planFile, 'utf8')).pathways
+    } catch (e) {
+      fail('pathways.md', e.message)
+    }
+  }
+  return { meta, units, lessons, glossary, pathways }
 }
 
 // ---------- Main ----------
@@ -1065,8 +1076,10 @@ if (errors.length) {
 rmSync(OUT_DIR, { recursive: true, force: true })
 mkdirSync(join(OUT_DIR, 'courses'), { recursive: true })
 const catalog = []
-for (const { id, meta, units, lessons, glossary } of built) {
-  writeFileSync(join(OUT_DIR, 'courses', `${id}.json`), JSON.stringify({ schemaVersion: 1, units, lessons, glossary }, null, 1))
+for (const { id, meta, units, lessons, glossary, pathways } of built) {
+  // A course without pathways.md is written exactly as before: no empty pathways field.
+  const course = { schemaVersion: 1, units, lessons, glossary, ...(pathways ? { pathways } : {}) }
+  writeFileSync(join(OUT_DIR, 'courses', `${id}.json`), JSON.stringify(course, null, 1))
   const q = lessons.reduce((n, l) => n + l.questions.length, 0)
   // A short lesson list, so the academy home can show progress and the next lesson without loading the course.
   const index = lessons.map((l) => ({ id: l.id, number: l.number, title: l.title, subtitle: l.subtitle, minutes: l.minutes, level: l.level, mode: l.mode }))
