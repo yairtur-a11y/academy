@@ -203,13 +203,8 @@ export function lessonSummary(l: Lesson): string[] {
 
 export const findQuestion = (qid: string) => questionIndex.get(qid)
 
-/** Questions that test the same skill, the given one first. Review rotates through them. */
-export function sameSkill(qid: string): string[] {
-  const q = questionIndex.get(qid)?.question
-  if (!q?.skill) return [qid]
-  const others = [...questionIndex.values()].filter((x) => x.question.skill === q.skill && x.question.id !== qid)
-  return [qid, ...others.map((x) => x.question.id)]
-}
+/** Every question of the open course, with its lesson. Review picks parallel questions from these (review-select.ts). */
+export const courseQuestions = () => questionIndex.values()
 
 /** An explanation section saved for review: key "<lessonId>:<index>". */
 export const findSection = (key: string) => sectionIndex.get(key)

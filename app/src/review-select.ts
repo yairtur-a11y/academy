@@ -1,0 +1,110 @@
+// Which question spaced review shows for a due item. Pure rules, no React and no storage,
+// so the tests in app/tests run them directly on the built course content.
+//
+// A due question may be shown as a parallel question with the same skill, so review tests the
+// idea and not the memory of one question. A parallel question is allowed only when the learner
+// has already met it (Academy Upgrade, package א):
+// - a question in a quiz lesson only after that quiz attempt was submitted. A quiz that is not
+//   submitted, or was opened again for another attempt, stays closed;
+// - any other question only when its lesson is completed, or the question itself was answered.
+// The highest lesson reached does not count: lessons the learner skipped stay closed.
+// Dedicated review questions come first, then practice, then quiz questions.
+// When no parallel question is safe, the due question itself is shown, or the item is skipped
+// when even that would open a quiz attempt in progress.
+import type { Block, Lesson, Question } from './content'
+
+/** The progress fields the rules read. Same shape as in CourseProgress. */
+export type ReviewState = {
+  completed: string[]
+  tries: Record<string, string[]>
+  submitted: Record<string, boolean>
+}
+
+export type Located = { lesson: Lesson; question: Question }
+
+/** Same rule as practiceState in progress.ts: settled when right, or after two tries. */
+const settled = (tries: string[] | undefined, answerId: string) =>
+  !!tries && (tries[tries.length - 1] === answerId || tries.length >= 2)
+
+const isDedicated = (x: Located) => x.lesson.reviewQuestions.some((q) => q.id === x.question.id)
+
+/** Whether the learner has already met this question, under the rules above. */
+export function hasMet(x: Located, s: ReviewState): boolean {
+  if (x.lesson.mode === 'check') return s.submitted[x.lesson.id] === true
+  if (s.completed.includes(x.lesson.id)) return true
+  return !isDedicated(x) && settled(s.tries[x.question.id], x.question.answerId)
+}
+
+// ---------- what review shows next to the question ----------
+
+/** A practice question gets its lesson's example only when the question points at it. */
+const POINTS_AT_EXAMPLE = /דוגמ|מקרה|לעיל|למעלה|שלפניך|בטבלה/
+
+/**
+ * Context shown with a question in review. Quiz questions need their case: it holds the facts.
+ * The worked example of a practice lesson often shows the rule being tested, so it is a hint,
+ * and is shown only when the question refers to it. The lesson title and the skill label are not shown.
+ */
+export function reviewContext(x: Located): { label: string; blocks: Block[] } | null {
+  const { lesson, question } = x
+  if (lesson.mode === 'check') return lesson.caseText.length ? { label: 'המקרה מהמבדק', blocks: lesson.caseText } : null
+  const blocks = lesson.example?.blocks ?? []
+  if (!blocks.length || !POINTS_AT_EXAMPLE.test(plain(question.prompt))) return null
+  return { label: 'הדוגמה מהשיעור', blocks }
+}
+
+const plain = (b: unknown) => JSON.stringify(b).replace(/\*\*/g, '').toLowerCase()
+
+/** The right answer as text: the right option, or the values of the blank table cells. */
+function answerTexts(q: Question): string[] {
+  if (q.type === 'choice') {
+    const o = q.options.find((x) => x.id === q.answerId)
+    return o ? [o.text] : []
+  }
+  return (q.table?.rows ?? []).flat().flatMap((c) => (c.blank && c.v ? c.v.split(' / ') : []))
+}
+
+/** True when the context shown with the question contains its answer (answers under 4 letters are ignored). */
+export function contextRevealsAnswer(x: Located): boolean {
+  const ctx = reviewContext(x)
+  if (!ctx) return false
+  const text = plain(ctx.blocks)
+  return answerTexts(x.question)
+    .map((a) => a.replace(/\*\*/g, '').trim().toLowerCase())
+    .some((a) => a.length >= 4 && text.includes(a))
+}
+
+// ---------- choosing ----------
+
+const ORDER = (x: Located) => (isDedicated(x) ? 0 : x.lesson.mode === 'check' ? 2 : 1)
+
+/**
+ * The questions review takes turns through for a due question, the due question first.
+ * `all` is the open course only, so another course (or an archived one) is never drawn from.
+ * Returns [] when the item should be skipped.
+ */
+export function reviewVersions(
+  key: string,
+  find: (id: string) => Located | undefined,
+  all: Iterable<Located>,
+  s: ReviewState,
+  opts: { alternates: boolean } = { alternates: true },
+): string[] {
+  const own = find(key)
+  if (!own) return []
+  // The due question itself: skipped while its quiz is open for a new attempt.
+  if (own.lesson.mode === 'check' && s.submitted[own.lesson.id] !== true) return []
+  const skill = own.question.skill
+  if (!opts.alternates || !skill) return [key]
+  const others = [...all]
+    .filter((x) => x.question.skill === skill && x.question.id !== key && hasMet(x, s) && !contextRevealsAnswer(x))
+    .map((x, i) => ({ x, i }))
+    .sort((a, b) => ORDER(a.x) - ORDER(b.x) || a.i - b.i)
+    .map(({ x }) => x.question.id)
+  return [key, ...others]
+}
+
+/** The question shown for a due item reviewed `n` times before, or null to skip it. */
+export function pickVersion(versions: string[], n: number): string | null {
+  return versions.length ? versions[n % versions.length] : null
+}

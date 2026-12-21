@@ -6,7 +6,7 @@ import {
   getTerm,
   glossary,
   lessonSummary,
-  sameSkill,
+  courseQuestions,
   units,
   type Lesson,
   type Question,
@@ -16,6 +16,8 @@ import { Blocks, Inline, OptionWhy, Principle, ltr } from './Text'
 import { Owl, owlLine } from './Owl'
 import { ReviewTable } from './TruthTable'
 import { logChoice } from './log'
+import { features } from './features'
+import { pickVersion, reviewContext, reviewVersions, type ReviewState } from './review-select'
 import { BackBar, Sheet, go, href, openTerm, useOpenTerm } from './ui'
 
 const formatDate = (iso: string) => {
@@ -283,13 +285,14 @@ const SESSION_SIZE = 10
 /** One review item: a question (possibly shown as a parallel version), a saved concept, or a saved section. */
 type ReviewItem = { key: string; kind: 'q'; show: string } | { key: string; kind: 'term'; term: string } | { key: string; kind: 'sec' }
 
-function reviewItem(key: string, n: number): ReviewItem | null {
+function reviewItem(key: string, n: number, s: ReviewState): ReviewItem | null {
   if (key.startsWith('term:')) return getTerm(key.slice(5)) ? { key, kind: 'term', term: key.slice(5) } : null
   if (key.startsWith('sec:')) return findSection(key.slice(4)) ? { key, kind: 'sec' } : null
-  if (!findQuestion(key)) return null
   // Questions with the same skill take turns, so review tests the idea and not the memory of one question.
-  const versions = sameSkill(key)
-  return { key, kind: 'q', show: versions[n % versions.length] }
+  // Only questions the learner has already met take part (review-select.ts). `key` is the queue item
+  // that the answer schedules; `show` is the question on screen.
+  const show = pickVersion(reviewVersions(key, findQuestion, courseQuestions(), s, { alternates: features().reviewAlternates }), n)
+  return show ? { key, kind: 'q', show } : null
 }
 
 export function ReviewPage() {
@@ -297,7 +300,7 @@ export function ReviewPage() {
   // The session's items are fixed when it starts, so answering doesn't reshuffle the queue.
   const [queue] = useState(() =>
     dueQuestionIds(p)
-      .map((k) => reviewItem(k, p.srs[k]?.n ?? 0))
+      .map((k) => reviewItem(k, p.srs[k]?.n ?? 0, p))
       .filter((x): x is ReviewItem => !!x)
       .slice(0, p.reviewSize ?? SESSION_SIZE),
   )
@@ -360,21 +363,18 @@ export function ReviewPage() {
   let body: ReactNode
   let where = ''
   if (item.kind === 'q') {
-    const { lesson, question: q } = findQuestion(item.show)!
+    const located = findQuestion(item.show)!
+    const { lesson, question: q } = located
     where = `שיעור ${lesson.number}`
-    // Quiz questions refer to the lesson's case, practice questions sometimes to its example.
-    const context = lesson.mode === 'check' ? lesson.caseText : (lesson.example?.blocks ?? [])
+    // No lesson title or skill label: they name the rule being tested. The case stays, since it holds the facts.
+    const context = reviewContext(located)
     body = (
       <>
-        <p className="meta">
-          {lesson.title}
-          {q.skill ? ` · מיומנות: ${q.skill}` : ''}
-        </p>
-        {context.length > 0 && (
+        {context && (
           <details className="disclosure">
-            <summary>{lesson.mode === 'check' ? 'המקרה מהמבדק' : 'הדוגמה מהשיעור'}</summary>
+            <summary>{context.label}</summary>
             <div className="disclosure-body prose">
-              <Blocks blocks={context} />
+              <Blocks blocks={context.blocks} />
             </div>
           </details>
         )}

@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { isKnownProgressFile } from './sync-core'
 
 // Stored as one object for all courses: display settings, plus learning progress per course.
 // The first version kept a single course under 'logic-course:progress'; it is read once and left in place.
@@ -524,8 +525,8 @@ export const syncPayload = () => ({ schemaVersion: 2 as const, courses: stored.c
  * copy changed, so the caller knows the screens were refreshed.
  */
 export function mergeRemote(remote: unknown): boolean {
-  const courses = (remote as { courses?: Record<string, Partial<CourseProgress>> })?.courses
-  if ((remote as { schemaVersion?: number })?.schemaVersion !== 2 || !courses || typeof courses !== 'object') return false
+  if (!isKnownProgressFile(remote)) return false
+  const courses = remote.courses as Record<string, Partial<CourseProgress>>
   const merged: Record<string, CourseProgress> = { ...stored.courses }
   for (const [id, rc] of Object.entries(courses)) {
     const r = { ...emptyCourse(), ...rc }
