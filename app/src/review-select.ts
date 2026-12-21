@@ -108,3 +108,38 @@ export function reviewVersions(
 export function pickVersion(versions: string[], n: number): string | null {
   return versions.length ? versions[n % versions.length] : null
 }
+
+/**
+ * The questions one review session shows, each at most once (package ד, a finding of Codex: two due items
+ * could both show the same parallel question). `items` are the session's due questions in queue order, with
+ * their versions (reviewVersions) and review counts. Each first gets its turn as pickVersion gives it; where
+ * several items would show one question, those showing it as a parallel question go back to their own
+ * question, and this repeats until nothing is shown twice. An item's own question always comes first in its
+ * versions, and keys are unique, so own questions never collide. An item whose versions are empty (its quiz is
+ * open) stays out. `taken` are questions already shown in this session: an item that could only show one of
+ * them is left for a later session, with no change to its date and no credit (null).
+ */
+export function assignShows(
+  items: { key: string; versions: string[]; n: number }[],
+  taken: ReadonlySet<string> = new Set(),
+): Map<string, string | null> {
+  const show = new Map(items.map((i) => [i.key, pickVersion(i.versions, i.n)]))
+  const own = new Map(items.map((i) => [i.key, i.versions[0] ?? null]))
+  for (let round = 0; round <= items.length; round++) {
+    const holders = new Map<string, string[]>()
+    for (const [key, q] of show) if (q) holders.set(q, [...(holders.get(q) ?? []), key])
+    let changed = false
+    for (const [q, keys] of holders) {
+      const clash = keys.length > 1 || taken.has(q)
+      if (!clash) continue
+      for (const key of keys)
+        if (show.get(key) !== own.get(key)) {
+          show.set(key, own.get(key)!)
+          changed = true
+        }
+    }
+    if (!changed) break
+  }
+  for (const [key, q] of show) if (q && taken.has(q)) show.set(key, null)
+  return show
+}

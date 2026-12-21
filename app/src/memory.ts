@@ -50,7 +50,7 @@ export function installId(): string | null {
 
 let tabSession: string | null = null
 /** One sitting in this tab; reloading the tab keeps it. */
-function sessionId(): string {
+export function sessionId(): string {
   try {
     let id = sessionStorage.getItem(SESSION)
     if (!id) {

@@ -12,6 +12,7 @@ import { gfmTable } from 'micromark-extension-gfm-table'
 import { gfmTableFromMarkdown } from 'mdast-util-gfm-table'
 import { proofValue } from './proof.mjs'
 import { compilePlan } from './pathways.mjs'
+import { compileInterludes } from './interludes.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 // courses/<id>/course.md (title, status), syllabus.md (unit titles), glossary.md, lessons/*.md
@@ -1037,7 +1038,17 @@ function buildCourse(dir) {
       fail('pathways.md', e.message)
     }
   }
-  return { meta, units, lessons, glossary, pathways }
+  // Optional interludes (interludes.md, see interludes.mjs, package ד): checked against the built course.
+  let interludes
+  const interludeFile = join(dir, 'interludes.md')
+  if (existsSync(interludeFile)) {
+    try {
+      interludes = compileInterludes({ units, lessons }, readFileSync(interludeFile, 'utf8')).interludes
+    } catch (e) {
+      fail('interludes.md', e.message)
+    }
+  }
+  return { meta, units, lessons, glossary, pathways, interludes }
 }
 
 // ---------- Main ----------
@@ -1076,9 +1087,9 @@ if (errors.length) {
 rmSync(OUT_DIR, { recursive: true, force: true })
 mkdirSync(join(OUT_DIR, 'courses'), { recursive: true })
 const catalog = []
-for (const { id, meta, units, lessons, glossary, pathways } of built) {
-  // A course without pathways.md is written exactly as before: no empty pathways field.
-  const course = { schemaVersion: 1, units, lessons, glossary, ...(pathways ? { pathways } : {}) }
+for (const { id, meta, units, lessons, glossary, pathways, interludes } of built) {
+  // A course without pathways.md or interludes.md is written exactly as before: no empty field.
+  const course = { schemaVersion: 1, units, lessons, glossary, ...(pathways ? { pathways } : {}), ...(interludes ? { interludes } : {}) }
   writeFileSync(join(OUT_DIR, 'courses', `${id}.json`), JSON.stringify(course, null, 1))
   const q = lessons.reduce((n, l) => n + l.questions.length, 0)
   // A short lesson list, so the academy home can show progress and the next lesson without loading the course.
@@ -1094,10 +1105,11 @@ if (warnings.length) console.log(`To improve (${warnings.length}), see docs/auth
 
 // Proofreading: English words that merge across punctuation in a Hebrew sentence (see proof.mjs).
 const proof = []
-for (const { id, lessons, glossary } of built) {
+for (const { id, lessons, glossary, interludes } of built) {
   const report = (path, ex) => proof.push(`${id} ${path}: …${ex}…`)
   for (const l of lessons) proofValue(l, l.id, report)
   proofValue(glossary, 'glossary', report)
+  if (interludes) proofValue(interludes.items, 'interludes', report)
 }
 // A failed check stops the build, so text like this never reaches the app.
 if (proof.length) {

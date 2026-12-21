@@ -34,6 +34,8 @@ import { Blocks, Inline, OptionWhy, Principle, ltr, markTerms } from './Text'
 import { PracticeTable, QuizTable, logTableAnswer, tableCorrect } from './TruthTable'
 import { autoSendLog, logChoice } from './log'
 import { recordQuiz, useAttempt } from './memory'
+import { Interlude } from './InterludeCard'
+import { interludeAt, type Offered } from './interlude'
 import { syncProgress } from './sync'
 import { BookBlocks, ViewMenu, bookPages, captureReadPos, explainParts, readPos, restoreReadPos, usePageTurn, useSaveReadPos } from './Book'
 import { HomeButton, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go } from './ui'
@@ -90,7 +92,22 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
     const submit = screens.findIndex((x) => x.kind === 'submit')
     return submit >= 0 ? submit : firstQuestion
   }
-  const goNext = () => goTo(step !== 'done' && step + 1 === firstQuestion ? resumeAt() : (step as number) + 1)
+  // Package ד: moving on from the worked example to the practice may show a short interlude first, in place of
+  // the next screen (same address, same screen numbers). It ends by going where the next button was going.
+  const [inter, setInter] = useState<{ o: Offered; to: number; at: number | 'done' } | null>(null)
+  const showing = inter && inter.at === step ? inter : null
+  const asking = useRef(false)
+  const goNext = () => {
+    if (step === 'done' || step + 1 !== firstQuestion) return goTo((step as number) + 1)
+    const to = resumeAt()
+    if (screens[step].kind !== 'example' || asking.current) return asking.current ? undefined : goTo(to)
+    asking.current = true
+    void interludeAt(lesson, p).then((o) => {
+      asking.current = false
+      if (o) setInter({ o, to, at: step })
+      else goTo(to)
+    })
+  }
 
   // Practice: move on only after the question is settled (right, or missed twice).
   // Quiz: the application task opens after the quiz is submitted.
@@ -212,12 +229,22 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
                 </div>
               </header>
             )}
-            <ScreenBody lesson={lesson} screen={screen} goTo={goTo} screens={screens} />
+            {showing ? (
+              <Interlude
+                offered={showing.o}
+                onDone={() => {
+                  setInter(null)
+                  goTo(showing.to)
+                }}
+              />
+            ) : (
+              <ScreenBody lesson={lesson} screen={screen} goTo={goTo} screens={screens} />
+            )}
           </>
         )}
       </main>
 
-      {screen && look && (
+      {screen && look && !showing && (
         <BookNav
           count={`${(step as number) + 1} מתוך ${screens.length}`}
           label={STEP_LABEL[screenStep(screen)]}
@@ -228,7 +255,7 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
           onNext={isLast ? finish : goNext}
         />
       )}
-      {screen && !look && (
+      {screen && !look && !showing && (
         <footer className={`step-nav${screen.kind === 'practice' || screen.kind === 'submit' ? ' at-questions' : ''}`}>
           {prevButton}
           {nextButton}
@@ -1054,14 +1081,26 @@ export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: n
     completeLesson(lesson.id)
     go(`lesson/${lesson.id}/done`)
   }
+  // Package ד, as in the regular view: an interlude may come between the worked example and the practice.
+  const [inter, setInter] = useState<{ o: Offered; to: number; at: string } | null>(null)
+  const here = page ? `${page.step}.${page.part}` : 'done'
+  const showing = inter && inter.at === here ? inter : null
+  const asking = useRef(false)
   const next = () => {
-    if (!page || blockNext) return
+    if (!page || blockNext || showing || asking.current) return
     if (isLast) return finish()
     const n = pages[index + 1]
     // Entering the questions resumes at the first one not yet answered, as in the regular view.
     if (n.step === firstQuestion && n.step !== page.step) {
       const r = resumeAt()
-      return go(`lesson/${lesson.id}/${r}.0`)
+      if (screens[page.step].kind !== 'example') return go(`lesson/${lesson.id}/${r}.0`)
+      asking.current = true
+      void interludeAt(lesson, p).then((o) => {
+        asking.current = false
+        if (o) setInter({ o, to: r, at: here })
+        else go(`lesson/${lesson.id}/${r}.0`)
+      })
+      return
     }
     goPage(index + 1)
   }
@@ -1069,7 +1108,7 @@ export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: n
     if (step === 'done') return goPage(pages.length - 1)
     if (index > 0) goPage(index - 1)
   }
-  usePageTurn(next, prev, noteOpen)
+  usePageTurn(next, prev, noteOpen || !!showing)
 
   // The count at the bottom is per tab (פתיחה, הסבר, דוגמה...), so it says how many cards this part has.
   const tabPages = page ? pages.filter((p) => screenStep(screens[p.step]) === screenStep(screens[page.step])) : []
@@ -1146,17 +1185,28 @@ export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: n
                 </div>
               </header>
             )}
-            <ScreenBody
-              lesson={lesson}
-              screen={screen}
-              screens={screens}
-              goTo={(i) => go(`lesson/${lesson.id}/${i}.0`)}
-              part={page.part}
-            />
+            {showing ? (
+              <Interlude
+                offered={showing.o}
+                onDone={() => {
+                  setInter(null)
+                  go(`lesson/${lesson.id}/${showing.to}.0`)
+                }}
+              />
+            ) : (
+              <ScreenBody
+                lesson={lesson}
+                screen={screen}
+                screens={screens}
+                goTo={(i) => go(`lesson/${lesson.id}/${i}.0`)}
+                part={page.part}
+              />
+            )}
           </>
         )}
       </main>
 
+      {!showing && (
       <BookNav
         count={step === 'done' ? 'סוף השיעור' : tabCount}
         label={screen ? STEP_LABEL[screenStep(screen)] : ''}
@@ -1167,6 +1217,7 @@ export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: n
         onPrev={prev}
         onNext={next}
       />
+      )}
     </div>
   )
 }

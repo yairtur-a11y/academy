@@ -8,7 +8,11 @@ import { checkEvent, sameEvent, type MemoryEvent } from './memory-core.ts'
 /** Courses whose memory does not match the progress for sure (after a restore): package ד leaves them alone. */
 export type Alignment = Record<string, { paused: true; since: string; reason: 'restore' }>
 
-export type Query = { slots?: string[]; attempts?: string[] }
+/**
+ * Which events a change sees: by slot, by attempt, and (package ד) by a test on every event, which reads the
+ * whole store inside the same transaction. Kept for small checks, such as today's interludes on this device.
+ */
+export type Query = { slots?: string[]; attempts?: string[]; where?: (e: MemoryEvent) => boolean }
 export type Change = { add: MemoryEvent[]; alignment?: Alignment }
 
 export interface MemoryStore {
@@ -111,6 +115,7 @@ export function indexedStore(): MemoryStore {
           ...(query.slots ?? []).map((k) => result<Row[]>(events.index('slot').getAll(k))),
           ...(query.attempts ?? []).map((k) => result<Row[]>(events.index('attempt').getAll(k))),
         ]
+        if (query.where) reads.push(result<Row[]>(events.getAll()).then((rows) => rows.filter((r) => query.where!(r.event))))
         const align = result(meta.get('alignment')) as Promise<Alignment | undefined>
         const found = new Map<string, MemoryEvent>()
         for (const rows of await Promise.all(reads)) for (const r of rows) found.set(r.id, r.event)
@@ -174,7 +179,7 @@ export function memoryStore(seed: MemoryEvent[] = [], alignment: Alignment = {})
     },
     async change(query, fn) {
       const found = [...events.values()].filter(
-        (e) => query.slots?.includes(slotOfEvent(e)) || query.attempts?.includes(e.attempt),
+        (e) => query.slots?.includes(slotOfEvent(e)) || query.attempts?.includes(e.attempt) || !!query.where?.(e),
       )
       const change = fn(structuredClone(found), structuredClone(align))
       const add: MemoryEvent[] = []

@@ -1,4 +1,5 @@
 import catalogRaw from './content/catalog.json'
+import type { InterludePlan } from './interlude-core.ts'
 import { openCourseProgress, type CourseProgress } from './progress'
 
 export type Block =
@@ -114,7 +115,7 @@ export type Unit = {
   lessonIds: string[]
 }
 
-type Course = { schemaVersion: number; units: Unit[]; lessons: Lesson[]; glossary: GlossaryEntry[] }
+type Course = { schemaVersion: number; units: Unit[]; lessons: Lesson[]; glossary: GlossaryEntry[]; interludes?: InterludePlan }
 
 export const APP_NAME = 'האקדמיה של יאיר'
 
@@ -163,6 +164,10 @@ export let lessons: Lesson[] = []
 export let units: Unit[] = []
 export let glossary: GlossaryEntry[] = []
 let loadedId: string | null = null
+/** Interludes of every course opened so far (package ד, interludes.md): the open course's, and those met before. */
+const plans = new Map<string, InterludePlan>()
+export const interludePlan = (course: string | null) => (course ? (plans.get(course) ?? null) : null)
+// Answers to a mapped question or interlude are saved with its verified target; anything else with none.
 let questionIndex = new Map<string, { lesson: Lesson; question: Question }>()
 let byId = new Map<string, Lesson>()
 let sectionIndex = new Map<string, { lesson: Lesson; section: Lesson['explain'][number] }>()
@@ -180,6 +185,8 @@ export async function loadCourse(id: string) {
   lessons = c.lessons
   units = c.units
   glossary = c.glossary
+  if (c.interludes) plans.set(id, c.interludes)
+  else plans.delete(id)
   questionIndex = new Map(
     lessons.flatMap((l) => [...l.questions, ...l.reviewQuestions].map((q) => [q.id, { lesson: l, question: q }] as const)),
   )

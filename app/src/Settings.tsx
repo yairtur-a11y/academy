@@ -19,6 +19,8 @@ import { BookControls, ViewChoices } from './Book'
 import { exportLog, logCount, sendKey, sendLog, setSendKey } from './log'
 import { lastSync, syncProgress } from './sync'
 import { BackBar } from './ui'
+import { interludesOn, setInterludes } from './interlude'
+import { memoryEnabled } from './memory'
 
 const courseTitle = (id: string) => findCourse(id)?.title ?? id
 const lines = (ids: string[]) => ids.map((id) => `- ${courseTitle(id)}`).join('\n')
@@ -87,6 +89,54 @@ function Choice<K extends keyof Settings>({
         ))}
       </div>
       {hint && <p className="meta">{hint}</p>}
+    </fieldset>
+  )
+}
+
+/**
+ * Package ד: the learning memory and the interludes, each can be turned off without deleting anything.
+ * Shown only on a device where the memory was turned on once (academy:memory exists): until Yair decides
+ * to use it, nothing here appears, and nothing is collected.
+ */
+function AdaptiveSettings() {
+  const [, redraw] = useState(0)
+  let known = false
+  try {
+    known = localStorage.getItem('academy:memory') !== null
+  } catch {
+    // storage blocked: nothing to show
+  }
+  if (!known) return null
+  const memoryOn = memoryEnabled()
+  const setMemory = (on: boolean) => {
+    try {
+      localStorage.setItem('academy:memory', on ? 'on' : 'off')
+    } catch {
+      // stays as it was
+    }
+    redraw((n) => n + 1)
+  }
+  return (
+    <fieldset className="setting">
+      <legend>תרגול לפי מה שכבר ענית</legend>
+      <label className="switch-row">
+        <input type="checkbox" role="switch" checked={memoryOn} onChange={(e) => setMemory(e.target.checked)} />
+        <span>שמור במכשיר אילו תרגילים ענית ואיך, בלי הטקסט שכתבת</span>
+      </label>
+      <label className="switch-row">
+        <input
+          type="checkbox"
+          role="switch"
+          disabled={!memoryOn}
+          checked={interludesOn()}
+          onChange={(e) => {
+            setInterludes(e.target.checked)
+            redraw((n) => n + 1)
+          }}
+        />
+        <span>הצע לפעמים תרגיל קצר לפני התרגול של שיעור, לפי מה שכבר ענית</span>
+      </label>
+      <p className="meta">כיבוי לא מוחק את מה שכבר נשמר. החזרה המרווחת והתרגול הרגיל נשארים כמו שהם.</p>
     </fieldset>
   )
 }
@@ -209,6 +259,7 @@ export function SettingsPage() {
             { value: 20, label: '20' },
           ]}
         />
+        <AdaptiveSettings />
       </section>
 
       <section aria-labelledby="s-backup">

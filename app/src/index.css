@@ -1482,3 +1482,19 @@ html[data-reading='book'] .book-shell .page.lesson { padding-block-end: calc(110
   position: absolute; inset-inline-end: calc(100% + 16px); inset-block: 0; inline-size: 24px;
   display: grid; place-items: center end; color: var(--ink-2); font-weight: 600; font-size: 0.95rem; font-variant-numeric: tabular-nums;
 }
+
+/* Package ד: an interlude between the worked example and the practice. It looks like one more question. */
+.interlude-intro { margin: 0 0 10px; color: var(--muted, inherit); }
+.interlude-type { display: flex; gap: 8px; align-items: center; margin-block: 10px; }
+.interlude input, .interlude-write {
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 10px 12px; min-block-size: 44px;
+}
+.interlude-type input { inline-size: 10em; max-inline-size: 60%; font-size: 1.05rem; }
+.interlude-write { display: block; inline-size: 100%; box-sizing: border-box; margin-block: 10px 6px; resize: vertical; }
+.interlude-more input { inline-size: 10em; margin-block-end: 8px; display: block; }
+.verdict.open { background: var(--surface); border: 1px solid var(--line); }
+.interlude-check { margin: 10px 0 4px; font-weight: 700; }
+.interlude-rubric { margin: 0 0 10px; padding-inline-start: 1.2em; }
+.interlude-rubric li { margin-block: 4px; }
+.interlude-more { margin-block-start: 14px; }
+.interlude-actions { display: flex; justify-content: flex-end; margin-block-start: 14px; }

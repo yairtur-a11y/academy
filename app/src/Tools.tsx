@@ -18,7 +18,7 @@ import { ReviewTable } from './TruthTable'
 import { logChoice } from './log'
 import { useAttempt } from './memory'
 import { features } from './features'
-import { pickVersion, reviewContext, reviewVersions, type ReviewState } from './review-select'
+import { assignShows, pickVersion, reviewContext, reviewVersions, type ReviewState } from './review-select'
 import { BackBar, Sheet, go, href, openTerm, useOpenTerm } from './ui'
 
 const formatDate = (iso: string) => {
@@ -296,15 +296,34 @@ function reviewItem(key: string, n: number, s: ReviewState): ReviewItem | null {
   return show ? { key, kind: 'q', show } : null
 }
 
+/**
+ * The session's items, in queue order, each as reviewItem gives it, except that no question is shown twice in
+ * one session (package ד, assignShows): where two items would show the same question, they show their own.
+ */
+function reviewItems(keys: string[], p: ReviewState & { srs: Record<string, { n?: number } | undefined> }): ReviewItem[] {
+  const alternates = features().reviewAlternates
+  const questions = keys.filter((k) => !k.startsWith('term:') && !k.startsWith('sec:'))
+  const shows = assignShows(
+    questions.map((key) => ({
+      key,
+      versions: reviewVersions(key, findQuestion, courseQuestions(), p, { alternates }),
+      n: p.srs[key]?.n ?? 0,
+    })),
+  )
+  return keys.flatMap((key): ReviewItem[] => {
+    const one = reviewItem(key, p.srs[key]?.n ?? 0, p)
+    if (!one || one.kind !== 'q') return one ? [one] : []
+    const show = shows.get(key)
+    return show ? [{ ...one, show }] : []
+  })
+}
+
 export function ReviewPage() {
   const p = useProgress()
   // The session's items are fixed when it starts, so answering doesn't reshuffle the queue.
-  const [queue] = useState(() =>
-    dueQuestionIds(p)
-      .map((k) => reviewItem(k, p.srs[k]?.n ?? 0, p))
-      .filter((x): x is ReviewItem => !!x)
-      .slice(0, p.reviewSize ?? SESSION_SIZE),
-  )
+  const [queue] = useState(() => reviewItems(dueQuestionIds(p), p).slice(0, p.reviewSize ?? SESSION_SIZE))
+  // An answer moves its queue item once: a second tap before the screen updates does nothing.
+  const answeredKeys = useRef(new Set<string>())
   const [i, setI] = useState(0)
   const [results, setResults] = useState<Record<string, boolean>>({})
   const [picked, setPicked] = useState<Record<string, string>>({})
@@ -362,6 +381,8 @@ export function ReviewPage() {
   const item = queue[i]
   const answered = item.key in results
   const record = (ok: boolean) => {
+    if (answeredKeys.current.has(item.key)) return
+    answeredKeys.current.add(item.key)
     setResults((r) => ({ ...r, [item.key]: ok }))
     if (item.kind === 'q') remember(ok, 'none')
     reviewAnswer(item.key, ok)
