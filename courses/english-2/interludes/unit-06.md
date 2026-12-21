@@ -222,13 +222,13 @@
         "kind": "open",
         "model": "The new office is big. On the other hand, it is far from the train station.",
         "rubric": [
-          "כתבתי צירוף שמוסיף צד אחר, כמו On the other hand או However, ולא On the contrary.",
+          "כתבתי On the other hand, However או but, שמוסיפים צד אחר של אותו משרד. לא כתבתי On the contrary, וגם לא In contrast או In addition.",
           "כתבתי שני משפטים עם נקודה ביניהם, או משפט אחד עם פסיק ו-but.",
           "אחרי הצירוף בא פסיק, ואחריו משפט שלם."
         ]
       },
       "hint": "האם במשפט הראשון נדחה רעיון כלשהו? ״להפך״ מתאים רק אחרי רעיון שנדחה.",
-      "explanation": "המשרד גדול, וזה יתרון. הוא רחוק מהרכבת, וזה חיסרון. שני הדברים נכונים, ואין כאן רעיון שנדחה. לכן ״לעומת זאת״ מוסיף צד אחר, ובאנגלית כותבים On the other hand או However:\n\nThe new office is big. On the contrary, it is far from the train station. ✗\n\nThe new office is big. On the other hand, it is far from the train station. ✓\n\nהצירוף On the contrary פירושו ״להפך״, והוא בא רק אחרי משפט שדוחה רעיון, למשל עם not. אפשר גם לחבר את שני החלקים למשפט אחד, עם פסיק ו-but:\n\nThe new office is big, but it is far from the train station. ✓"
+      "explanation": "המשרד גדול, וזה יתרון. הוא רחוק מהרכבת, וזה חיסרון. שני הדברים נכונים, ואין כאן רעיון שנדחה. לכן ״לעומת זאת״ מוסיף צד אחר, ובאנגלית כותבים On the other hand או However:\n\nThe new office is big. On the contrary, it is far from the train station. ✗\n\nThe new office is big. On the other hand, it is far from the train station. ✓\n\nהצירוף On the contrary פירושו ״להפך״, והוא בא רק אחרי משפט שדוחה רעיון, למשל עם not. אפשר גם לחבר את שני החלקים למשפט אחד, עם פסיק ו-but:\n\nThe new office is big, but it is far from the train station. ✓\n\nבמילון תמצא ל״לעומת זאת״ גם את התרגום In contrast. אבל הצירוף הזה משווה בין שני דברים שונים, למשל בין המשרד הישן למשרד החדש:\n\nThe old office was small. In contrast, the new office is big. ✓\n\nכאן שני המשפטים מדברים על אותו משרד, ולכן כותבים On the other hand או However. גם In addition לא מתאים כאן, כי הוא מוסיף עוד משהו באותו כיוון, ולא צד אחר."
     },
     {
       "id": "en.linking-words.rules",

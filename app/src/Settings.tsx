@@ -24,7 +24,8 @@ import { BackBar } from './ui'
 import { interludesOn, setInterludes } from './interlude'
 import { evidenceRemoteAvailable, evidenceState, evidenceSyncOn, evidenceWords, onEvidenceState, setEvidenceSync, syncEvidenceNow } from './evidence-sync.ts'
 import { memoryEnabled } from './memory'
-import { checkForReview, forgetCourseReview, setReviewSend, useReviewInbox, useReviewSend } from './review-channel'
+import { forgetCourseDrafts } from './socratic'
+import { checkForReview, forgetCourseReview, memoryChanged, setReviewSend, useReviewInbox, useReviewSend } from './review-channel'
 
 const courseTitle = (id: string) => findCourse(id)?.title ?? id
 const lines = (ids: string[]) => ids.map((id) => `- ${courseTitle(id)}`).join('\n')
@@ -110,6 +111,8 @@ function AdaptiveSettings() {
     } catch {
       // stays as it was
     }
+    // A send to the weekly review already under way sends no memory after this (review-channel.ts).
+    memoryChanged()
     redraw((n) => n + 1)
   }
   return (
@@ -147,7 +150,7 @@ function AdaptiveSettings() {
           <span>סנכרן את הזיכרון גם למכשירים האחרים שלי. נשלח רק מה שענית ואיך, בלי טקסט</span>
         </label>
       )}
-      <p className="meta">כיבוי לא מוחק את מה שכבר נשמר. החזרה המרווחת והתרגול הרגיל נשארים כמו שהם.</p>
+      <p className="meta">כיבוי לא מוחק את מה שכבר נשמר במכשיר, וגם לא עותק שכבר נשלח לסקירה השבועית. מרגע הכיבוי הזיכרון לא נשלח יותר. החזרה המרווחת והתרגול הרגיל נשארים כמו שהם.</p>
       {memoryOn && interludesOn() && <PackSettings />}
     </fieldset>
   )
@@ -177,6 +180,7 @@ function ReviewRow({ hasKey }: { hasKey: boolean }) {
         <span>לשלוח לסקירה השבועית את התשובות שכתבתי, ואת הזיכרון: מה ענית בכל שאלה ואיך</span>
       </label>
       {on && !hasKey && <p className="meta">כדי שהסקירה תקבל משהו, צריך מפתח שליחה.</p>}
+      <p className="meta">כיבוי עוצר את השליחה מעכשיו והלאה. מה שכבר נשלח נשאר במאגר הפרטי שלך.</p>
       {on && hasKey && !memoryEnabled() && (
         <p className="meta">
           הזיכרון כבוי, ולכן הסקירה תראה רק את התשובות שכתבת ואת הימים שבהם למדת. כדי שתראה גם איפה ההבנה חזקה ואיפה היא עדיין חלשה, הפעל את הזיכרון.
@@ -482,6 +486,8 @@ export function SettingsPage() {
             resetProgress()
             // The open answers of the course and their feedback go too, and are not sent to the weekly review.
             if (course) forgetCourseReview(course)
+            // Drafts of open steps written before the reset do not come back in the same boxes.
+            if (course) forgetCourseDrafts(course)
             setMsg('ההתקדמות אופסה.')
           }}
         >

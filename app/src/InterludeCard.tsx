@@ -4,6 +4,7 @@
 // What the learner types stays in this card: only right, wrong or "compared alone" is saved. An open answer is
 // also kept for the weekly review when sending to it is on (package ח, review-channel.ts), and its feedback
 // shows here later.
+import { paragraphs } from './paragraphs.ts'
 import { useRef, useState } from 'react'
 import { VerdictOwl } from './Owl'
 import { Inline, ltr } from './Text'
@@ -17,7 +18,7 @@ import { CardFeedback } from './Feedback'
 function Paras({ text }: { text: string }) {
   return (
     <>
-      {text.split(/\n\n+/).map((t, i) => (
+      {paragraphs(text).map((t, i) => (
         <p key={i} {...ltr(t)}>
           <Inline text={t} />
         </p>

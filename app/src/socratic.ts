@@ -9,9 +9,9 @@
 //   the learning memory (if on)       - one attempt per scored step, with the help seen; open steps 'unscored'.
 import { useEffect, useRef, useState } from 'react'
 import { socraticOf } from './content'
-import { addTargets, memory, memoryEnabled, memoryStore, sessionId } from './memory'
-import { currentCourseId, setToolState, useProgress } from './progress'
-import { alreadyReasoned, chooseAfter, finished, itemOf, type SeqState, type Sequence, type Step } from './socratic-core.ts'
+import { addTargets, memory, memoryEnabled, sessionId } from './memory'
+import { currentCourseId, progressIn, setToolState, useProgress } from './progress'
+import { alreadyReasoned, chooseAfter, finished, itemOf, liveEvents, type SeqState, type Sequence, type Step } from './socratic-core.ts'
 
 // The steps of a sequence with a target are evidence for it; anything else is kept with no target.
 addTargets((course, item) => {
@@ -35,25 +35,30 @@ export function useSeqState(seq: Sequence): [SeqState | undefined, (s: SeqState)
 
 /**
  * Leaves out a "why" probe the learner already answered right on their own in another sitting (when the
- * memory is on). Until the memory answers, and whenever it cannot, the probe is shown.
+ * memory is on), since the course's latest reset: after "התחלה מחדש" every probe is offered again. Until the
+ * memory answers, and whenever it cannot (off, a restore unfinished, paused), the probe is shown.
  */
 export function useAlreadyReasoned(seq: Sequence | undefined): boolean {
   const [found, setFound] = useState<string | null>(null)
   const course = currentCourseId()
+  const p = useProgress()
+  const resetAt = p.resetAt ?? ''
+  const key = `${course}/${resetAt}/${seq?.id}`
   useEffect(() => {
     if (!seq || !course || seq.purpose !== 'reason' || !seq.target || !memoryEnabled()) return
     let live = true
-    memoryStore()
-      .all(course)
-      .then((events) => {
-        if (live && alreadyReasoned(events, seq, sessionId(), new Date().toISOString())) setFound(`${course}/${seq.id}`)
+    memory
+      .read(course)
+      .then((r) => {
+        if (!live || !r.ready) return
+        if (alreadyReasoned(liveEvents(r.events, course, r.resetAt), seq, sessionId(), new Date().toISOString())) setFound(`${course}/${r.resetAt}/${seq.id}`)
       })
       .catch(() => undefined)
     return () => {
       live = false
     }
-  }, [seq, course])
-  return !!seq && found === `${course}/${seq.id}`
+  }, [seq, course, resetAt])
+  return !!seq && found === key
 }
 
 export const isFinished = finished
@@ -103,10 +108,12 @@ export function useStepAttempt(seq: Sequence, step: Step | undefined, open: bool
 }
 
 // ---------- Drafts: on this device only ----------
+// Kept by course and step ("<course>/<sequence>:<step>"), with the course's reset when written: a draft from
+// before "התחלה מחדש" does not come back, and a reset clears only its own course's drafts.
 
 const DRAFTS = 'academy:drafts'
 const KEEP = 30 * 86_400_000
-type Drafts = Record<string, { text: string; at: number }>
+type Drafts = Record<string, { text: string; at: number; epoch?: string }>
 function readDrafts(): Drafts {
   try {
     const d = JSON.parse(localStorage.getItem(DRAFTS) ?? '{}') as Drafts
@@ -115,21 +122,46 @@ function readDrafts(): Drafts {
     return {}
   }
 }
-export function draftOf(id: string): string {
-  const d = readDrafts()[id]
-  return d && typeof d.text === 'string' && Date.now() - d.at < KEEP ? d.text : ''
+const epochOf = (course: string) => progressIn(course).resetAt ?? ''
+/**
+ * The draft of a step in a course, from its latest reset. A draft kept before drafts carried their course (its
+ * key is the step alone) is read only when written after the reset.
+ */
+export function draftOf(course: string, id: string): string {
+  const all = readDrafts()
+  const epoch = epochOf(course)
+  const d = all[`${course}/${id}`]
+  const fresh = (x: Drafts[string] | undefined) => !!x && typeof x.text === 'string' && Date.now() - x.at < KEEP
+  if (fresh(d) && (d.epoch ?? '') === epoch) return d.text
+  const old = all[id]
+  if (fresh(old) && old.epoch === undefined && (!epoch || old.at >= Date.parse(epoch))) return old.text
+  return ''
 }
 /** Saves a draft; false when the device would not keep it (the text then stays only on the screen). */
-export function saveDraft(id: string, text: string): boolean {
+export function saveDraft(course: string, id: string, text: string): boolean {
   try {
     const d = readDrafts()
     const now = Date.now()
     for (const [k, v] of Object.entries(d)) if (!v || now - v.at >= KEEP) delete d[k]
-    if (text.trim()) d[id] = { text, at: now }
-    else delete d[id]
+    delete d[id]
+    if (text.trim()) d[`${course}/${id}`] = { text, at: now, epoch: epochOf(course) }
+    else delete d[`${course}/${id}`]
     localStorage.setItem(DRAFTS, JSON.stringify(d))
     return true
   } catch {
     return false
+  }
+}
+/**
+ * After "התחלה מחדש": the course's drafts leave this device. Drafts of other courses stay; an old draft without
+ * a course is left to its 30 days, and draftOf no longer shows it (it was written before the reset).
+ */
+export function forgetCourseDrafts(course: string) {
+  try {
+    const d = readDrafts()
+    for (const k of Object.keys(d)) if (k.startsWith(`${course}/`)) delete d[k]
+    localStorage.setItem(DRAFTS, JSON.stringify(d))
+  } catch {
+    // storage refused: draftOf still leaves them out, by the reset time
   }
 }

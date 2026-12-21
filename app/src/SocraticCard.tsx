@@ -2,6 +2,7 @@
 // of the explanation, for a prediction). Its steps are written in advance; the card says plainly which steps
 // the app checks and which the learner checks alone against a model answer. It can always be skipped, and
 // the lesson never waits for it: the lesson's own buttons stay where they are.
+import { paragraphs } from './paragraphs.ts'
 import { useEffect, useRef, useState } from 'react'
 import { VerdictOwl } from './Owl'
 import { Inline, ltr } from './Text'
@@ -31,7 +32,7 @@ const letterOf = (seq: Sequence, step: Step, id: string) => LETTER[optionsOf(seq
 function Paras({ text }: { text: string }) {
   return (
     <>
-      {text.split(/\n\n+/).map((t, i) => (
+      {paragraphs(text).map((t, i) => (
         <p key={i} {...ltr(t)}>
           <Inline text={t} />
         </p>
@@ -243,7 +244,7 @@ function CurrentStep({
   const [typed, setTyped] = useState('')
   /** A number written in another unit: the learner is asked to write it again; nothing is counted. */
   const [unitNote, setUnitNote] = useState<string | null>(null)
-  const [written, setWritten] = useState(() => (step.kind === 'open' ? draftOf(`${seq.id}:${step.id}`) : ''))
+  const [written, setWritten] = useState(() => (step.kind === 'open' ? draftOf(currentCourseId() ?? '', `${seq.id}:${step.id}`) : ''))
   const [kept, setKept] = useState(true)
   const verdict = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -351,7 +352,7 @@ function CurrentStep({
             readOnly={answered}
             onChange={(e) => {
               setWritten(e.target.value)
-              setKept(saveDraft(`${seq.id}:${step.id}`, e.target.value))
+              setKept(saveDraft(currentCourseId() ?? '', `${seq.id}:${step.id}`, e.target.value))
             }}
           />
           {!answered && (

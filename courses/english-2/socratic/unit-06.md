@@ -530,7 +530,7 @@
           "prompt": "עכשיו תקן בעצמך. בכל אחד משני המשפטים האלה, מתוך טיוטה של מייל ללקוח, יש זוג ששני החצאים שלו לא נפתחים באותה צורה:\n\nThe court criticized both the seller's conduct and for his delay.\n\nThe buyer may either cancel the order or asking for a refund.\n\nכתוב את שני המשפטים מחדש. אחר כך כתוב בעברית, במשפט אחד לכל משפט, מה תיקנת ולמה.",
           "model": "The court criticized both the seller's conduct and his delay.\n\nThe buyer may either cancel the order or ask for a refund.\n\nבמשפט הראשון מחקתי את for, כי אחרי both בא דבר, ולכן גם אחרי and צריך לבוא דבר. במשפט השני כתבתי ask, כי אחרי either בא הפועל כמו שהוא, cancel, ולכן גם אחרי or בא הפועל כמו שהוא.",
           "rubric": [
-            "במשפט הראשון אין מילה קטנה אחרי and, ושני החצאים נפתחים בדבר.",
+            "במשפט הראשון שני החצאים נפתחים באותה צורה. או שאחרי both ואחרי and בא דבר, או שכתבתי את המוכר מיד אחרי criticized, ואז שני החצאים נפתחים ב-for.",
             "במשפט השני כתבתי אחרי or פועל בלי ing ובלי to, כמו cancel.",
             "שמרתי על הזוגות עצמם, ולא החלפתי את and או את or במילה אחרת.",
             "ההסבר בעברית אומר בכל משפט מה בא אחרי המילה הראשונה בזוג, ולכן מה צריך לבוא אחרי השנייה."
@@ -543,6 +543,10 @@
             {
               "text": "The court criticized both the seller's conduct and the seller's delay.",
               "when": "אפשר לחזור על the seller's במקום his. גם כך שני החצאים נפתחים בדבר"
+            },
+            {
+              "text": "The court criticized the seller both for his conduct and for his delay.",
+              "when": "גם זה נכון. כאן בית המשפט ביקר את המוכר, ושני החצאים נפתחים באותה מילה קטנה, for, שפירושה כאן ״על״"
             }
           ]
         }

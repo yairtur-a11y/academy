@@ -16,14 +16,15 @@ import { newId } from './memory-core.ts'
 import { importPackText } from './packs'
 import { progressIn } from './progress'
 import {
-  answersFile,
+  answersBody,
   checkAnswer,
   checkResult,
   emptyInbox,
   isDevice,
   markRead,
-  memoryFile,
+  memoryBody,
   putFile,
+  readAnswerList,
   readFile,
   readInbox,
   takeIn,
@@ -31,6 +32,7 @@ import {
   type Fetch,
   type FeedbackEntry,
   type OpenAnswer,
+  type Remote,
   type Repo,
   type ReviewInbox,
 } from './review-channel-core.ts'
@@ -41,6 +43,7 @@ const ANSWERS = 'academy:answers'
 const DAMAGED = 'academy:answers-damaged'
 const PROGRESS = 'academy:progress'
 const SWITCH = 'academy:review-send'
+const MEMORY = 'academy:memory'
 const INBOX = 'academy:review'
 const STATE = 'academy:review-state'
 const SEND_EVERY = 60 * 60_000
@@ -64,9 +67,16 @@ const changed = () => listeners.forEach((f) => f())
  */
 let generation = 0
 const stopSending = () => void generation++
+/**
+ * Raised when the learning memory is turned off or on, here or in another tab: a send that began before it sends
+ * no memory, while the open answers it carries may still go (they have their own switch, above).
+ */
+let memoryGeneration = 0
+export const memoryChanged = () => void memoryGeneration++
 if (typeof window !== 'undefined')
   window.addEventListener('storage', (e) => {
     if (e.key === SWITCH || e.key === PROGRESS || e.key === ANSWERS || e.key === null) stopSending()
+    if (e.key === MEMORY || e.key === null) memoryChanged()
   })
 
 // ---------- the switch ----------
@@ -83,16 +93,19 @@ export const answersReachReview = () => reviewSendOn() && (!!sendKey() || devFet
 
 // ---------- the open answers ----------
 
-/** The answers kept here; null when they cannot be read (storage refused, or the list is damaged): then nothing is sent. */
+/**
+ * The answers kept here; null when they cannot be trusted: storage refused, the list is not a list, or any row in
+ * it fails the check (one damaged row is enough). Then no answers file is sent, so a list that lost rows on this
+ * device never replaces the file in the repository.
+ */
 function storedAnswers(): OpenAnswer[] | null {
   return safe(() => {
-    const raw = localStorage.getItem(ANSWERS)
-    if (raw === null) return []
-    const v = JSON.parse(raw)
-    return Array.isArray(v) ? v.filter(checkAnswer) : null
+    const l = readAnswerList(localStorage.getItem(ANSWERS))
+    return l.damaged ? null : l.answers
   }, null)
 }
-const readAnswers = () => storedAnswers() ?? []
+/** The rows that pass the check, even in a damaged list: a new answer is added to them, not to an empty list. */
+const readAnswers = () => safe(() => readAnswerList(localStorage.getItem(ANSWERS)).answers, [] as OpenAnswer[])
 function writeAnswers(list: OpenAnswer[]): boolean {
   const keep = Date.now() - 120 * 86_400_000
   return safe(() => {
@@ -189,30 +202,52 @@ export function sendForReview(now = false): Promise<string> {
     const st = readState()
     if (!now && st.sent && Date.now() - st.sent < SEND_EVERY) return 'skipped'
     const began = generation
+    const memoryBegan = memoryGeneration
     const allowed = () => generation === began && reviewSendOn() && repo()?.key === r.key && installId() === device && !restoreUnfinished()
+    // The memory has its own switch: turned off (or off and on again) since this send began, no memory goes out.
+    const memoryAllowed = () => allowed() && memoryGeneration === memoryBegan && memoryEnabled()
     const at = new Date().toISOString()
-    const files: [string, string][] = []
-    // A list that cannot be read is not sent: an empty file must never replace the answers already there.
+    const resetOf = (c: string) => progressIn(c).resetAt ?? ''
+    // Each file is written from what the repository holds at that moment (answersBody, memoryBody): what is
+    // already there is kept, and a file there that cannot be read is left as it is.
+    const files: { path: string; local: string; body: (remote: Remote) => string | null; ok: () => boolean }[] = []
+    // A list that cannot be trusted is not sent: a file with fewer answers must never replace the answers already there.
     const answers = storedAnswers()
     if (answers) {
-      const resets = Object.fromEntries([...new Set(answers.map((a) => a.course))].map((c) => [c, progressIn(c).resetAt ?? '']))
-      files.push([`review/inbox/${device}/answers.json`, JSON.stringify(answersFile(device, answers, at, resets), null, 1)])
+      files.push({
+        path: `review/inbox/${device}/answers.json`,
+        local: JSON.stringify(answers),
+        body: (remote) => {
+          // Read again at every round, so an answer kept here meanwhile is not left out after a conflict.
+          const now = storedAnswers()
+          return now ? answersBody(device, now, remote, at, resetOf) : null
+        },
+        ok: allowed,
+      })
     }
-    if (memoryEnabled()) {
+    if (memoryAllowed()) {
       const events = await memoryStore()
         .all()
         .catch(() => null)
-      if (events) files.push([`review/inbox/${device}/memory.json`, JSON.stringify(memoryFile(device, events, at))])
+      if (events && memoryAllowed()) {
+        const epochs = Object.fromEntries([...new Set(events.map((e) => e.course))].map((c) => [c, resetOf(c)]))
+        files.push({
+          path: `review/inbox/${device}/memory.json`,
+          local: JSON.stringify([events.length, events.map((e) => e.id).sort(), epochs]),
+          body: (remote) => (memoryAllowed() ? memoryBody(device, events, remote, at, epochs) : null),
+          ok: memoryAllowed,
+        })
+      }
     }
     if (!allowed()) return 'stopped'
     const bodies = { ...(st.bodies ?? {}) }
     let result = answers ? 'same' : 'damaged'
-    for (const [path, body] of files) {
-      if (bodies[path] === print(body)) continue
-      const res = await putFile(r, path, body, `Review inbox ${at}`, allowed)
-      if (res === 'sent' || res === 'same') bodies[path] = print(body)
-      else result = res
-      if (res === 'stopped') break
+    for (const f of files) {
+      if (bodies[f.path] === print(f.local)) continue
+      const res = await putFile(r, f.path, f.body, `Review inbox ${at}`, f.ok)
+      if (res === 'sent' || res === 'same') bodies[f.path] = print(f.local)
+      else if (!(res === 'stopped' && f.ok !== allowed && allowed())) result = res
+      if (res === 'stopped' && !allowed()) break
       if (res === 'sent' && result === 'same') result = 'sent'
     }
     if (result !== 'stopped') saveState({ ...readState(), sent: Date.now(), bodies })

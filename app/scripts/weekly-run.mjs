@@ -138,7 +138,14 @@ function activityStatus(repo, events, to, progress, resets, problems, partial) {
     if (!days.has(courseId)) days.set(courseId, new Set())
     days.get(courseId).add(d)
   }
-  for (const e of events) if (e.kind !== 'erase') add(e.course, e.at)
+  // The same rule as the digest (review-digest.ts): an event from before its course's latest reset, or of an
+  // erased attempt, is not activity of the course as it is now.
+  const erased = new Set(events.filter((e) => e.kind === 'erase').map((e) => e.attempt))
+  for (const e of events) {
+    if (e.kind === 'erase' || erased.has(e.attempt)) continue
+    if (resets[e.course] !== undefined && e.epoch !== resets[e.course]) continue
+    add(e.course, e.at)
+  }
   const before = problems.length
   for (const e of answerLog(repo, to, resets, problems)) add(e.course, e.t)
   // Part of what shows activity could not be read: a quiet week here may be a gap in the data, not a rest.

@@ -70,13 +70,25 @@ export function chooseAfter(seqs: Sequence[], question: string, tries: string[],
  * the right one is not always where the author wrote it (usually first), and the order is the same every time
  * the learner comes back. The written order stays the source: ids and feedback do not change.
  */
-export function shownOrder<T extends { id: string }>(seq: string, step: string, options: T[]): T[] {
-  const key = (id: string) => {
+export function shownOrder<T extends { id: string; valid?: boolean }>(seq: string, step: string, options: T[]): T[] {
+  const hash = (t: string) => {
     let h = 0x811c9dc5
-    for (const ch of `${seq}:${step}:${id}`) h = Math.imul(h ^ ch.charCodeAt(0), 0x01000193)
+    for (const ch of t) h = Math.imul(h ^ ch.charCodeAt(0), 0x01000193)
+    // A final mix, so keys that differ only at the end do not land in neighbouring places.
+    h ^= h >>> 15
+    h = Math.imul(h, 0x2c1b3c6d)
+    h ^= h >>> 12
     return h >>> 0
   }
-  return [...options].sort((a, b) => key(a.id) - key(b.id) || (a.id < b.id ? -1 : 1))
+  const key = (id: string) => hash(`${seq}:${step}:${id}`)
+  const mixed = [...options].sort((a, b) => key(a.id) - key(b.id) || (a.id < b.id ? -1 : 1))
+  // With one right option, its place is drawn evenly from all the places by the step's own key (sorting by keys
+  // alone left it first or last far more often than in the middle); the others keep their mixed order.
+  const right = mixed.filter((o) => o.valid === true)
+  if (right.length !== 1 || mixed.length < 2) return mixed
+  const rest = mixed.filter((o) => o !== right[0])
+  rest.splice(hash(`${seq}:${step}`) % mixed.length, 0, right[0])
+  return rest
 }
 
 /** A number as people type it: 1,000,000 / ₪1,000,000 / 12.5% / 3.5 מיליון. */
@@ -176,6 +188,16 @@ export const scored = (seq: Sequence, step: Step) => seq.purpose !== 'predict' &
 
 /** The memory item of a step: the sequence and the step, never confused with a lesson question. */
 export const itemOf = (seq: Sequence, step: Step) => `${seq.id}:${step.id}`
+
+/**
+ * The events of one course since its latest reset ("התחלה מחדש"), without erased attempts: what the learner
+ * did before a reset, or what was taken back, says nothing about the course as it is now.
+ */
+export function liveEvents(events: MemoryEvent[], course: string, resetAt: string): MemoryEvent[] {
+  const mine = events.filter((e) => e.course === course && e.epoch === resetAt)
+  const erased = new Set(mine.filter((e) => e.kind === 'erase').map((e) => e.attempt))
+  return mine.filter((e) => e.kind !== 'erase' && !erased.has(e.attempt))
+}
 
 /**
  * Using the pedagogical memory: a reasoning probe after a right answer is left out when the learner already

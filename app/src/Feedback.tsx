@@ -1,6 +1,7 @@
 // Package ח: what comes back from the weekly review. A line on the academy home when something new arrived,
 // the review screen (#/feedback) with the short report per course and the feedback on each open answer, and the
 // same feedback inside the card, under the model answer of the step it is about.
+import { paragraphs } from './paragraphs.ts'
 import { useEffect } from 'react'
 import { findCourse } from './content'
 import { Inline, ltr } from './Text'
@@ -17,7 +18,7 @@ const VERDICT: Record<Verdict, string> = {
 function Paras({ text }: { text: string }) {
   return (
     <>
-      {text.split(/\n\n+/).map((t, i) => (
+      {paragraphs(text).map((t, i) => (
         <p key={i} {...ltr(t)}>
           <Inline text={t} />
         </p>

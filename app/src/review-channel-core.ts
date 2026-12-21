@@ -62,14 +62,95 @@ export function answersFile(device: string, all: unknown[], now: string, resets:
   return { schema: 'academy-answers', version: 1, device, answers }
 }
 
-/** The memory to send: only this installation's own events, within KEEP_DAYS, as a checked batch. */
-export function memoryFile(device: string, events: MemoryEvent[], now: string): Batch {
+/**
+ * The memory to send: only this installation's own events, within KEEP_DAYS, as a checked batch. With `epochs`
+ * (each course's latest reset, '' for none), an event recorded before its course's latest reset is left out, as
+ * the digest leaves it out: what came before "התחלה מחדש" is not sent again. A course missing there keeps all.
+ */
+export function memoryFile(device: string, events: MemoryEvent[], now: string, epochs: Record<string, string> = {}): Batch {
   const from = Date.parse(now) - KEEP_DAYS * DAY
-  const own = events.filter((e) => e.device === device && Date.parse(e.at) >= from)
+  const own = events.filter((e) => e.device === device && Date.parse(e.at) >= from && (epochs[e.course] === undefined || e.epoch === epochs[e.course]))
   own.sort((a, b) => (a.id < b.id ? -1 : 1))
   const batch: Batch = { schema: 1, events: own }
   checkBatch(batch)
   return batch
+}
+
+/**
+ * The answers list kept on the device. `damaged` when it is not a list, or when any row in it fails the
+ * check: then the rows that pass are still `answers`, but the list is not trusted to say what was written.
+ */
+export function readAnswerList(raw: string | null): { answers: OpenAnswer[]; damaged: boolean } {
+  if (raw === null) return { answers: [], damaged: false }
+  try {
+    const v = JSON.parse(raw)
+    if (!Array.isArray(v)) return { answers: [], damaged: true }
+    const answers = v.filter(checkAnswer)
+    return { answers, damaged: answers.length !== v.length }
+  } catch {
+    return { answers: [], damaged: true }
+  }
+}
+
+/** What the repository holds now, as putFile read it just before writing. `text` is missing when it could not be read. */
+export type Remote = { exists: boolean; text?: string }
+
+/**
+ * The answers file to write, given what the repository holds now. Answers already there are kept even when this
+ * device no longer has them (storage cleared, a damaged list): only an answer from before its course's reset, or
+ * past KEEP_DAYS, leaves the file, since only those were deleted on purpose. null, and nothing is written, when
+ * the file there could not be read or is not an answers file of this installation.
+ */
+export function answersBody(
+  device: string,
+  local: OpenAnswer[],
+  remote: Remote,
+  now: string,
+  resets: Record<string, string> | ((course: string) => string),
+): string | null {
+  let there: unknown[] = []
+  if (remote.exists) {
+    if (remote.text === undefined) return null
+    try {
+      const f = JSON.parse(remote.text)
+      if (!isObj(f) || f.schema !== 'academy-answers' || f.version !== 1 || f.device !== device || !Array.isArray(f.answers)) return null
+      there = f.answers
+    } catch {
+      return null
+    }
+  }
+  const mine = new Set(local.map((a) => a.id))
+  const all = [...local, ...there.filter((a): a is OpenAnswer => checkAnswer(a) && !mine.has(a.id))]
+  // The reset of every course in the file, also of a course this device no longer has answers in.
+  const of = typeof resets === 'function' ? resets : (c: string) => resets[c] ?? ''
+  const byCourse = Object.fromEntries([...new Set(all.map((a) => a.course))].map((c) => [c, of(c)]))
+  return JSON.stringify(answersFile(device, all, now, byCourse), null, 1)
+}
+
+/**
+ * The memory file to write, given what the repository holds now: the events already there stay with this
+ * installation's own (the device may have lost part of its memory), under the same rules as memoryFile. null when
+ * the file there could not be read, or does not merge.
+ */
+export function memoryBody(device: string, events: MemoryEvent[], remote: Remote, now: string, epochs: Record<string, string>): string | null {
+  let there: MemoryEvent[] = []
+  if (remote.exists) {
+    if (remote.text === undefined) return null
+    try {
+      const b = JSON.parse(remote.text)
+      checkBatch(b)
+      there = (b as Batch).events
+    } catch {
+      return null
+    }
+  }
+  const byId = new Map<string, MemoryEvent>()
+  for (const e of [...there, ...events]) byId.set(e.id, e)
+  try {
+    return JSON.stringify(memoryFile(device, [...byId.values()], now, epochs))
+  } catch {
+    return null
+  }
 }
 
 // ---------- the review result ----------
@@ -175,8 +256,11 @@ export function markRead(i: ReviewInbox): ReviewInbox {
 
 export type Fetch = (url: string, init?: RequestInit) => Promise<Response>
 export type Repo = { fetch: Fetch; base: string; key: string }
-/** 'stopped': `allowed` said no before a request (sending was turned off, or a reset came) and nothing more went out. */
-export type PutResult = 'sent' | 'same' | 'denied' | 'offline' | 'stopped'
+/**
+ * 'stopped': `allowed` said no before a request (sending was turned off, or a reset came) and nothing more went out.
+ * 'damaged': the file there could not be read reliably, or this device's own list is damaged, and it was left as it is.
+ */
+export type PutResult = 'sent' | 'same' | 'denied' | 'offline' | 'stopped' | 'damaged'
 
 const headers = (key: string) => ({ Authorization: `Bearer ${key}`, Accept: 'application/vnd.github+json' })
 export function toBase64(s: string) {
@@ -210,19 +294,29 @@ async function current(r: Repo, path: string): Promise<{ sha?: string; text?: st
  * Writes one file of this installation. Nothing is written when the file already holds exactly this.
  * `allowed` is asked again before every request, so turning sending off stops what has not gone out yet (a request
  * already on its way cannot be called back).
+ * `body` may be a function of what the file holds now: it is asked again after a conflict (another write came
+ * between the read and the write), so nothing read before is written over; null leaves the file as it is.
  */
-export async function putFile(r: Repo, path: string, body: string, message: string, allowed: () => boolean = () => true): Promise<PutResult> {
+export async function putFile(
+  r: Repo,
+  path: string,
+  body: string | ((remote: Remote) => string | null),
+  message: string,
+  allowed: () => boolean = () => true,
+): Promise<PutResult> {
   try {
     for (let round = 0; round < 2; round++) {
       if (!allowed()) return 'stopped'
       const now = await current(r, path)
       if (now === 'denied' || now === 'offline') return now
-      if (now.text === body) return 'same'
+      const next = typeof body === 'function' ? body({ exists: !!now.sha, text: now.text }) : body
+      if (next === null) return 'damaged'
+      if (now.text === next) return 'same'
       if (!allowed()) return 'stopped'
       const res = await r.fetch(`${r.base}/${path}`, {
         method: 'PUT',
         headers: headers(r.key),
-        body: JSON.stringify({ message, content: toBase64(body), ...(now.sha ? { sha: now.sha } : {}) }),
+        body: JSON.stringify({ message, content: toBase64(next), ...(now.sha ? { sha: now.sha } : {}) }),
       })
       if (res.ok) return 'sent'
       if (res.status === 401 || res.status === 403) return 'denied'
