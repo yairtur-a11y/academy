@@ -1,5 +1,6 @@
 import catalogRaw from './content/catalog.json'
 import type { InterludePlan } from './interlude-core.ts'
+import type { Sequence } from './socratic-core.ts'
 import { openCourseProgress, type CourseProgress } from './progress'
 
 export type Block =
@@ -115,7 +116,7 @@ export type Unit = {
   lessonIds: string[]
 }
 
-type Course = { schemaVersion: number; units: Unit[]; lessons: Lesson[]; glossary: GlossaryEntry[]; interludes?: InterludePlan }
+type Course = { schemaVersion: number; units: Unit[]; lessons: Lesson[]; glossary: GlossaryEntry[]; interludes?: InterludePlan; socratic?: Sequence[] }
 
 export const APP_NAME = 'האקדמיה של יאיר'
 
@@ -167,6 +168,9 @@ let loadedId: string | null = null
 /** Interludes of every course opened so far (package ד, interludes.md): the open course's, and those met before. */
 const plans = new Map<string, InterludePlan>()
 export const interludePlan = (course: string | null) => (course ? (plans.get(course) ?? null) : null)
+/** Socratic sequences (package ו, socratic.md) of every course opened so far, by course. */
+const sequences = new Map<string, Sequence[]>()
+export const socraticOf = (course: string | null): Sequence[] => (course ? (sequences.get(course) ?? []) : [])
 // Answers to a mapped question or interlude are saved with its verified target; anything else with none.
 let questionIndex = new Map<string, { lesson: Lesson; question: Question }>()
 let byId = new Map<string, Lesson>()
@@ -187,6 +191,8 @@ export async function loadCourse(id: string) {
   glossary = c.glossary
   if (c.interludes) plans.set(id, c.interludes)
   else plans.delete(id)
+  if (c.socratic) sequences.set(id, c.socratic)
+  else sequences.delete(id)
   questionIndex = new Map(
     lessons.flatMap((l) => [...l.questions, ...l.reviewQuestions].map((q) => [q.id, { lesson: l, question: q }] as const)),
   )

@@ -53,7 +53,7 @@ function block(raw) {
   }
 }
 
-const isRecord = (v) => !!v && typeof v === 'object' && !Array.isArray(v)
+export const isRecord = (v) => !!v && typeof v === 'object' && !Array.isArray(v)
 function keys(v, required, where, optional = []) {
   if (!isRecord(v)) fail(where, 'must be an object')
   const extra = Object.keys(v).filter((k) => !required.includes(k) && !optional.includes(k))
@@ -65,14 +65,14 @@ const text = (v, where) => {
   if (typeof v !== 'string' || !v.trim()) fail(where, 'must be non-empty text')
 }
 /** For the leak check: letters and digits only, lower case, single spaces. */
-const plain = (t) =>
+export const plain = (t) =>
   String(t)
     .toLowerCase()
     .replace(/[*_`"'״׳“”‘’]/g, '')
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 /** The words of a question's prompt: the text of its blocks and table cells, without the block structure. */
-function blocksText(v) {
+export function blocksText(v) {
   const out = []
   const walk = (x) => {
     if (Array.isArray(x)) x.forEach(walk)
@@ -85,7 +85,7 @@ function blocksText(v) {
   walk(v)
   return out.join(' ')
 }
-function* strings(v) {
+export function* strings(v) {
   if (typeof v === 'string') yield v
   else if (Array.isArray(v)) for (const x of v) yield* strings(x)
   else if (isRecord(v)) for (const x of Object.values(v)) yield* strings(x)

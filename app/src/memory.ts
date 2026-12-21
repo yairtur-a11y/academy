@@ -66,6 +66,18 @@ export function sessionId(): string {
 let targetOf: (course: string, item: string) => Target = () => null
 /** Until package ד maps items to verified targets, every target is null: kept, never counted as mastery. */
 export const setTargets = (f: typeof targetOf) => void (targetOf = f)
+/** More items with targets (package ו: the steps of Socratic sequences), asked when the first map has none. */
+const moreTargets: (typeof targetOf)[] = []
+export const addTargets = (f: typeof targetOf) => void moreTargets.push(f)
+const anyTarget: typeof targetOf = (course, item) => {
+  const t = targetOf(course, item)
+  if (t) return t
+  for (const f of moreTargets) {
+    const m = f(course, item)
+    if (m) return m
+  }
+  return null
+}
 
 export const memory = recorder({
   enabled: memoryEnabled,
@@ -73,7 +85,7 @@ export const memory = recorder({
   device: installId,
   session: sessionId,
   epoch: (course) => progressIn(course).resetAt ?? '',
-  target: (course, item) => targetOf(course, item),
+  target: anyTarget,
   store: memoryStore,
 })
 

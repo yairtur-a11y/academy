@@ -34,6 +34,8 @@ import { Blocks, Inline, OptionWhy, Principle, ltr, markTerms } from './Text'
 import { PracticeTable, QuizTable, logTableAnswer, tableCorrect } from './TruthTable'
 import { autoSendLog, logChoice } from './log'
 import { recordQuiz, useAttempt } from './memory'
+import { SocraticAfter, SocraticBefore } from './SocraticCard'
+import { useStepBackPending } from './socratic'
 import { Interlude } from './InterludeCard'
 import { interludeAt, type Offered } from './interlude'
 import { syncProgress } from './sync'
@@ -380,6 +382,7 @@ function ScreenBody({
       return (
         <>
           {!part && <Owl mood="hint" size={80} start line={owlLine("Here's the key idea.", 'הנה העיקר.')} />}
+          {!part && lesson.mode === 'practice' && <SocraticBefore lessonId={lesson.id} />}
           <Explain lesson={lesson} part={part} />
         </>
       )
@@ -573,7 +576,10 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
     if (tries.length) verdictRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
   }, [tries.length])
 
+  const lessonId = activeLessonId()
+  const stepBack = useStepBackPending(lessonId, q.id, tries, q.answerId)
   return (
+    <>
     <fieldset className="card question">
       <legend className="sr-only">
         שאלה {n} מתוך {total}
@@ -619,7 +625,7 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
           <div className="verdict wrong has-owl">
             <VerdictOwl right={false} />
             <p className="verdict-line">לא מדויק. נסה שוב.</p>
-            <OptionWhy items={why(wrongs)} />
+            {stepBack ? <p>לפני הניסיון השני, שאלה קטנה אחת למטה. ההסבר על מה שבחרת יופיע אחריה.</p> : <OptionWhy items={why(wrongs)} />}
             <p className="meta">נשאר לך עוד ניסיון אחד.</p>
           </div>
         )}
@@ -645,6 +651,8 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
         )}
       </div>
     </fieldset>
+    {lessonId && <SocraticAfter lessonId={lessonId} questionId={q.id} tries={tries} answerId={q.answerId} />}
+    </>
   )
 }
 

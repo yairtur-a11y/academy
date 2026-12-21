@@ -13,6 +13,7 @@ import { gfmTableFromMarkdown } from 'mdast-util-gfm-table'
 import { proofValue } from './proof.mjs'
 import { compilePlan } from './pathways.mjs'
 import { compileInterludes } from './interludes.mjs'
+import { compileSocratic } from './socratic.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 // courses/<id>/course.md (title, status), syllabus.md (unit titles), glossary.md, lessons/*.md
@@ -1048,7 +1049,17 @@ function buildCourse(dir) {
       fail('interludes.md', e.message)
     }
   }
-  return { meta, units, lessons, glossary, pathways, interludes }
+  // Optional Socratic sequences (socratic.md, see socratic.mjs, package ו).
+  let socratic
+  const socraticFile = join(dir, 'socratic.md')
+  if (existsSync(socraticFile)) {
+    try {
+      socratic = compileSocratic({ units, lessons }, readFileSync(socraticFile, 'utf8')).socratic
+    } catch (e) {
+      fail('socratic.md', e.message)
+    }
+  }
+  return { meta, units, lessons, glossary, pathways, interludes, socratic }
 }
 
 // ---------- Main ----------
@@ -1087,9 +1098,17 @@ if (errors.length) {
 rmSync(OUT_DIR, { recursive: true, force: true })
 mkdirSync(join(OUT_DIR, 'courses'), { recursive: true })
 const catalog = []
-for (const { id, meta, units, lessons, glossary, pathways, interludes } of built) {
-  // A course without pathways.md or interludes.md is written exactly as before: no empty field.
-  const course = { schemaVersion: 1, units, lessons, glossary, ...(pathways ? { pathways } : {}), ...(interludes ? { interludes } : {}) }
+for (const { id, meta, units, lessons, glossary, pathways, interludes, socratic } of built) {
+  // A course without pathways.md, interludes.md or socratic.md is written exactly as before: no empty field.
+  const course = {
+    schemaVersion: 1,
+    units,
+    lessons,
+    glossary,
+    ...(pathways ? { pathways } : {}),
+    ...(interludes ? { interludes } : {}),
+    ...(socratic ? { socratic } : {}),
+  }
   writeFileSync(join(OUT_DIR, 'courses', `${id}.json`), JSON.stringify(course, null, 1))
   const q = lessons.reduce((n, l) => n + l.questions.length, 0)
   // A short lesson list, so the academy home can show progress and the next lesson without loading the course.
@@ -1105,11 +1124,12 @@ if (warnings.length) console.log(`To improve (${warnings.length}), see docs/auth
 
 // Proofreading: English words that merge across punctuation in a Hebrew sentence (see proof.mjs).
 const proof = []
-for (const { id, lessons, glossary, interludes } of built) {
+for (const { id, lessons, glossary, interludes, socratic } of built) {
   const report = (path, ex) => proof.push(`${id} ${path}: …${ex}…`)
   for (const l of lessons) proofValue(l, l.id, report)
   proofValue(glossary, 'glossary', report)
   if (interludes) proofValue(interludes.items, 'interludes', report)
+  if (socratic) proofValue(socratic, 'socratic', report)
 }
 // A failed check stops the build, so text like this never reaches the app.
 if (proof.length) {

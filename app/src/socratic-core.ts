@@ -1,0 +1,141 @@
+// Package ו: Socratic sequences inside a lesson, pure. The steps are written and reviewed in advance
+// (courses/<id>/socratic.md, scripts/socratic.mjs): the app never interprets an open answer. Three kinds of
+// check, never mixed up:
+//   checked here  - a choice, a typed word or a number: the app knows the right answer;
+//   self-check    - an open answer: the learner compares it with a model answer and a rubric, and the app
+//                   records only that it was written (unscored), never a grade;
+//   reviewed later - professional feedback on open answers between sessions (package ה), only with permission.
+import type { MemoryEvent } from './memory-core.ts'
+import { normalizeTyped } from './interlude-core.ts'
+
+export type Option = { id: string; text: string; valid: boolean; feedback: string; next?: string }
+type Common = { id: string; prompt: string; change?: string; hints?: string[]; next?: string }
+export type Step =
+  | (Common & { kind: 'choice'; options: Option[]; explanation?: string })
+  | (Common & { kind: 'typed'; accept: string[]; explanation: string; wrongNext?: string })
+  | (Common & { kind: 'number'; answer: number; tolerance?: number; unit?: string; explanation: string; wrongNext?: string })
+  | (Common & { kind: 'open'; model: string; rubric: string[]; alternatives?: { text: string; when: string }[]; escalate?: string })
+  | (Common & { kind: 'reveal'; answer: string })
+export type At = { explain: true } | { question: string; on: 'right' | 'done' } | { question: string; on: 'wrong'; option: string }
+export type Sequence = {
+  id: string
+  lesson: string
+  at: At
+  purpose: 'predict' | 'reason' | 'step' | 'assumption' | 'counter' | 'whatif' | 'transfer' | 'recommend'
+  intro: string
+  target?: { id: string; version: number; family: string }
+  /** Shown once: after it was finished or skipped, never again (default true). */
+  once?: boolean
+  steps: Step[]
+}
+
+/** What the learner did in one sequence. Kept in the course progress: no written text, only choices. */
+export type SeqState = {
+  step: string // the current step, or 'end'
+  /** Per step: the option chosen, 'right'/'wrong' for a typed or number answer, 'self' for an open one, 'seen'. */
+  answers: Record<string, string>
+  /** Per step: how many hints were opened. */
+  hints: Record<string, number>
+  /** Per open step: the rubric lines the learner ticked. */
+  self: Record<string, number[]>
+  skipped?: boolean
+}
+export const fresh = (seq: Sequence): SeqState => ({ step: seq.steps[0].id, answers: {}, hints: {}, self: {} })
+export const finished = (s: SeqState | undefined) => !!s && (s.step === 'end' || !!s.skipped)
+
+/** Does the sequence open now, given the tries on its question (practice: up to two)? */
+export function opensAt(seq: Sequence, tries: string[], answerId: string): boolean {
+  const at = seq.at
+  if ('explain' in at) return true
+  const solved = tries.includes(answerId)
+  const done = solved || tries.length >= 2
+  if (at.on === 'right') return solved
+  if (at.on === 'done') return done
+  return 'option' in at && tries[0] === at.option // after the first wrong try with that option; stays once opened
+}
+
+/**
+ * At most one sequence per question, so a question never brings a chain of follow-ups: a step back after
+ * the expected wrong try wins (the learner then answered with its help), then one after a right answer,
+ * then one for any ending.
+ */
+export function chooseAfter(seqs: Sequence[], question: string, tries: string[], answerId: string): Sequence | null {
+  const here = seqs.filter((s) => 'question' in s.at && s.at.question === question && opensAt(s, tries, answerId))
+  const rank = (s: Sequence) => ('on' in s.at ? { wrong: 0, right: 1, done: 2 }[s.at.on] : 3)
+  return here.sort((a, b) => rank(a) - rank(b))[0] ?? null
+}
+
+/** A number as people type it: 1,000,000 / ₪1,000,000 / 12.5% / 3.5 מיליון. */
+export function parseNumber(raw: string): number | null {
+  let t = raw.trim().replace(/[₪$€,\s%]/g, '').replace(/[״"']/g, '')
+  let scale = 1
+  if (/מיליון$|m$/i.test(t)) {
+    scale = 1e6
+    t = t.replace(/מיליון$|m$/i, '')
+  } else if (/אלף$|k$/i.test(t)) {
+    scale = 1e3
+    t = t.replace(/אלף$|k$/i, '')
+  }
+  if (!/^-?\d+(\.\d+)?$/.test(t)) return null
+  return Number(t) * scale
+}
+
+export type Graded = { right: boolean | null; feedback?: string }
+export function grade(step: Step, answer: string): Graded {
+  switch (step.kind) {
+    case 'choice': {
+      const o = step.options.find((x) => x.id === answer)
+      return o ? { right: o.valid, feedback: o.feedback } : { right: false }
+    }
+    case 'typed':
+      return { right: step.accept.some((a) => normalizeTyped(a) === normalizeTyped(answer)) }
+    case 'number': {
+      const n = parseNumber(answer)
+      return { right: n !== null && Math.abs(n - step.answer) <= (step.tolerance ?? 0) }
+    }
+    default:
+      return { right: null } // open and reveal: not checked here
+  }
+}
+
+/** Where the sequence goes after this step: the option's own branch, the wrong branch, the step's next, the step after. */
+export function nextOf(seq: Sequence, step: Step, answer: string, right: boolean | null): string {
+  let to: string | undefined
+  if (step.kind === 'choice') to = step.options.find((o) => o.id === answer)?.next
+  if (to === undefined && right === false && (step.kind === 'typed' || step.kind === 'number')) to = step.wrongNext
+  to ??= step.next
+  if (to !== undefined) return to
+  const i = seq.steps.findIndex((s) => s.id === step.id)
+  return seq.steps[i + 1]?.id ?? 'end'
+}
+
+/** The help a step's answer came with: none, graded hints, or the explanation seen first. */
+export const assistanceOf = (hints: number) => (hints > 0 ? 'hint' : 'none') as 'hint' | 'none'
+
+/** Steps whose answer is evidence: checked here and tied to a target. Predictions and open answers never are. */
+export const scored = (seq: Sequence, step: Step) => seq.purpose !== 'predict' && (step.kind === 'choice' || step.kind === 'typed' || step.kind === 'number')
+
+/** The memory item of a step: the sequence and the step, never confused with a lesson question. */
+export const itemOf = (seq: Sequence, step: Step) => `${seq.id}:${step.id}`
+
+/**
+ * Using the pedagogical memory: a reasoning probe after a right answer is left out when the learner already
+ * gave the right reason on their own, for the same target, in another session in the last 60 days. Without
+ * memory (or without a target) the probe is shown: it is short and can always be skipped.
+ */
+export function alreadyReasoned(events: MemoryEvent[], seq: Sequence, session: string, now: string): boolean {
+  if (seq.purpose !== 'reason' || !seq.target) return false
+  const t = seq.target
+  const limit = Date.parse(now) - 60 * 86_400_000
+  return events.some(
+    (e) =>
+      e.kind === 'answer' &&
+      e.target === t.id &&
+      e.version === t.version &&
+      e.family === t.family &&
+      e.outcome === 'right' &&
+      e.assistance === 'none' &&
+      e.session !== session &&
+      Date.parse(e.at) >= limit,
+  )
+}

@@ -1498,3 +1498,36 @@ html[data-reading='book'] .book-shell .page.lesson { padding-block-end: calc(110
 .interlude-rubric li { margin-block: 4px; }
 .interlude-more { margin-block-start: 14px; }
 .interlude-actions { display: flex; justify-content: flex-end; margin-block-start: 14px; }
+/* Package ו: a Socratic sequence after a practice question, or before the explanation. A quieter card. */
+.socratic { margin-block-start: 14px; border-inline-start: 4px solid var(--accent); }
+.socratic-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-block-end: 6px; }
+.socratic-intro p { margin-block: 0 8px; }
+.socratic input, .socratic .interlude-write {
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 10px 12px; min-block-size: 44px;
+}
+.socratic .interlude-type input { inline-size: 10em; max-inline-size: 60%; font-size: 1.05rem; }
+.socratic-step { margin-block-start: 10px; }
+.socratic-change { background: var(--surface-2); border-radius: 10px; padding: 8px 12px; margin-block: 6px 10px; }
+.socratic-change p { margin-block: 4px; }
+.socratic-change-label { font-weight: 700; }
+.socratic-hints { margin-block: 10px; }
+.socratic-hint { background: var(--surface-2); border-radius: 10px; padding: 6px 12px; margin-block-end: 8px; }
+.socratic-hint p { margin-block: 4px; }
+.socratic-hint-label { font-weight: 700; font-size: 0.9rem; }
+.socratic-past summary { font-size: 0.95rem; }
+.socratic-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.socratic-next { margin-block-start: 12px; }
+.socratic-rubric { list-style: none; padding: 0; margin: 0 0 10px; }
+.socratic-rubric li { margin-block: 6px; }
+.socratic-rubric label { display: flex; gap: 8px; align-items: flex-start; }
+.socratic-rubric input { min-block-size: auto; margin-block-start: 4px; }
+.socratic-alts { margin: 0 0 10px; padding-inline-start: 1.2em; }
+.socratic-escalate { margin-block: 10px 0; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--wrong) 10%, var(--surface)); }
+.socratic-unit { color: var(--ink-2); }
+.socratic-closed { margin-block-start: 10px; }
+.socratic .option.right-other .option-btn { border-color: var(--right); border-style: dashed; }
+.socratic .option.picked .option-btn { border-color: var(--accent); background: var(--surface-2); }
+.socratic .option .option-btn:disabled { opacity: 1; }
+.btn.ghost { background: transparent; border-color: var(--line); }
+.btn.small { padding: 6px 12px; min-block-size: 36px; font-size: 0.92rem; }
+.linkbtn { background: none; border: 0; padding: 4px 0; color: var(--accent); font: inherit; font-size: 0.9rem; text-decoration: underline; cursor: pointer; }
