@@ -129,6 +129,7 @@ function fromLegacy(data: Record<string, unknown>): Stored {
   }
 }
 
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
 const isLegacy = (data: unknown): data is Record<string, unknown> =>
   (data as { schemaVersion?: number })?.schemaVersion === 1 && Array.isArray((data as { completed?: unknown }).completed)
 const isStored = (data: unknown): data is Stored =>
@@ -154,6 +155,60 @@ function splitBook(s: Settings, raw: unknown): Settings {
 }
 
 let storageProblem: string | null = null
+/** The progress text as this tab last read or wrote it: another tab's save shows up as a difference. */
+let onDisk: string | null = null
+/** A save failed since the last good one: memory holds progress that storage does not. */
+let unsaved = false
+/**
+ * Saved progress this version could not read, and the key of its exact copy. With no copy (storage full),
+ * nothing is written over it until the learner saves it to a file (exportUnreadable). The sync may go on:
+ * it merges, never deletes progress online, and its result is held in memory, not written over this text.
+ */
+let unreadable: { text: string; copy: string | null } | null = null
+const UNREADABLE_KEY = 'academy:progress-unreadable'
+/**
+ * The browser refused to read the saved progress at all (storage blocked or failing). Nothing is known
+ * about what is saved, so it is not a new, empty install: nothing is written until the app is opened again.
+ */
+let inaccessible = false
+const writesBlocked = () => inaccessible || (!!unreadable && !unreadable.copy)
+
+/** Keeps an exact copy of unreadable progress under its own key. An earlier copy is never overwritten. */
+function keepUnreadable(text: string): string | null {
+  for (let i = 1; i <= 20; i++) {
+    const key = i === 1 ? UNREADABLE_KEY : `${UNREADABLE_KEY}-${i}`
+    try {
+      const there = localStorage.getItem(key)
+      if (there === text) return key
+      if (there !== null) continue
+      localStorage.setItem(key, text)
+      return localStorage.getItem(key) === text ? key : null
+    } catch {
+      return null
+    }
+  }
+  return null
+}
+
+const INACCESSIBLE =
+  'לא הצלחנו לגשת להתקדמות השמורה במכשיר. ייתכן שהדפדפן חוסם כרגע את האחסון, למשל בגלישה פרטית. ההתקדמות השמורה לא נמחקה, ולא נשנה אותה. אפשר ללמוד, אבל מה שתלמד עכשיו לא יישמר במכשיר. כדי לנסות שוב, סגור את האפליקציה ופתח אותה מחדש.'
+
+function inaccessibleStart(): Stored {
+  inaccessible = true
+  onDisk = null
+  storageProblem = INACCESSIBLE
+  return emptyStored()
+}
+
+function unreadableStart(text: string): Stored {
+  const copy = keepUnreadable(text)
+  unreadable = { text, copy }
+  onDisk = text
+  storageProblem = copy
+    ? 'לא הצלחנו לקרוא את ההתקדמות השמורה. שמרנו עותק שלה במכשיר, ואפשר לשמור אותו לקובץ בהגדרות. אפשר להמשיך ללמוד, וההתקדמות תישמר מעכשיו.'
+    : 'לא הצלחנו לקרוא את ההתקדמות השמורה, ואין במכשיר מקום לשמור עותק שלה. כדי שלא תימחק, התקדמות חדשה לא תישמר עד שתשמור את הנתונים לקובץ בהגדרות.'
+  return emptyStored()
+}
 
 /** Rubik became the default font on 15.12.2026. A save from before then that still has the old default,
  *  the device font, moves to Rubik once; a font chosen later in the settings is kept. */
@@ -163,26 +218,49 @@ function withRubik(s: Stored): Stored {
   localStorage.setItem(RUBIK_KEY, '1')
   if (s.settings.font !== 'system') return s
   const moved = { ...s, settings: { ...s.settings, font: 'rubik' as const } }
-  localStorage.setItem(KEY, JSON.stringify(moved))
+  const text = JSON.stringify(moved)
+  localStorage.setItem(KEY, text)
+  onDisk = text
   return moved
 }
 
 function load(): Stored {
+  let raw: string | null
+  let legacy: string | null = null
   try {
-    const raw = localStorage.getItem(KEY)
-    if (raw) {
-      const data = JSON.parse(raw)
-      if (!isStored(data)) throw new Error('unknown schema')
-      return withRubik(normalize(data))
+    raw = localStorage.getItem(KEY)
+    if (!raw) legacy = localStorage.getItem(LEGACY_KEY)
+  } catch {
+    // Not the same as nothing saved: an empty start would later be saved over whatever is there.
+    return inaccessibleStart()
+  }
+  if (raw) {
+    let data: unknown
+    try {
+      data = JSON.parse(raw)
+    } catch {
+      return unreadableStart(raw)
     }
-    const legacy = localStorage.getItem(LEGACY_KEY)
+    // Kept as it is until a copy exists: the first save would otherwise write an empty progress over it.
+    if (!isStored(data) || !isRecord(data.courses)) return unreadableStart(raw)
+    onDisk = raw
+    try {
+      return withRubik(normalize(data))
+    } catch {
+      return normalize(data)
+    }
+  }
+  try {
     if (!legacy) return emptyStored()
     const data = JSON.parse(legacy)
     if (!isLegacy(data)) throw new Error('unknown schema')
     const migrated = fromLegacy(data)
-    localStorage.setItem(KEY, JSON.stringify(migrated))
+    const text = JSON.stringify(migrated)
+    localStorage.setItem(KEY, text)
+    onDisk = text
     return migrated
   } catch {
+    // The first version's key is never written, so what is there stays for a later version to read.
     storageProblem = 'לא הצלחנו לקרוא את ההתקדמות השמורה. אפשר להמשיך ללמוד, וההתקדמות תישמר מעכשיו.'
     return emptyStored()
   }
@@ -200,10 +278,18 @@ function makeView(): Progress {
 let view: Progress = makeView()
 
 function save() {
+  if (writesBlocked()) {
+    unsaved = true
+    return
+  }
+  const text = JSON.stringify(stored)
   try {
-    localStorage.setItem(KEY, JSON.stringify(stored))
+    localStorage.setItem(KEY, text)
+    onDisk = text
+    unsaved = false
     if (storageProblem?.startsWith('השמירה')) storageProblem = null
   } catch {
+    unsaved = true
     storageProblem = 'השמירה במכשיר נכשלה. אפשר להמשיך ללמוד, אבל ייתכן שההתקדמות לא תישמר.'
   }
 }
@@ -423,23 +509,257 @@ export async function shareFile(file: File, title: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
+// ---------- restoring a backup (Academy Upgrade, package ג1) ----------
+// A backup is read and checked in full before anything changes. Courses in the backup replace the same
+// courses on this device; courses that are not in it stay as they are. Settings are restored only when the
+// backup has them (a backup saved from this screen does; a copy of the progress file online does not).
+// The result is written to storage and read back before the screens or the sync see it: if storage is
+// full, nothing changes on this device and nothing new is synced.
+
+const oneOf =
+  (...values: unknown[]) =>
+  (v: unknown) =>
+    values.includes(v)
+const isBool = (v: unknown) => typeof v === 'boolean'
+/** Every value each setting has ever had (checked against the history of this file on 21.12.2026). */
+const SETTING_CHECKS: Record<string, (v: unknown) => boolean> = {
+  textSize: oneOf(0, 1, 2, 3),
+  font: oneOf('rubik', 'system', 'heebo', 'frank'),
+  spacing: oneOf('normal', 'relaxed'),
+  theme: oneOf('system', 'light', 'dark'),
+  reviewSize: oneOf(5, 10, 20),
+  termLinks: isBool,
+  cards: isBool,
+  bookLook: isBool,
+  bookPaper: oneOf('warm', 'white', 'sepia', 'night'),
+  bookFont: oneOf('david', 'times', 'frank'),
+  bookSize: (v) => typeof v === 'number' && Number.isFinite(v) && v >= 10 && v <= 60,
+  bookLeading: oneOf(1.5, 1.8, 2.1),
+  bookWidth: oneOf(520, 610, 720),
+  /** The single switch before 15.12.2026; splitBook turns it into cards and bookLook. */
+  book: isBool,
+}
+/** One course, by the same check the sync uses for the progress file online (package א). */
+const courseIsValid = (c: unknown) => isKnownProgressFile({ schemaVersion: 2, courses: { c } })
+
+/** What a backup will change, worked out before anything is written. */
+export type RestorePlan = {
+  /** 2: saved from this screen, or the progress file online. 1: the first version, logic only. */
+  version: 1 | 2
+  /** Courses whose progress the backup replaces. May be empty: an empty backup is not a damaged one. */
+  courses: Record<string, CourseProgress>
+  /** The settings after the restore, or null when the backup has none and the current ones stay. */
+  settings: Settings | null
+  /** Courses in the backup from before a reset known here ("התחלה מחדש"): not restored, and the learner is told. */
+  skipped: string[]
+  /** The saved progress the plan was made against. If it changed since, applyBackup writes nothing. */
+  base: string | null
+}
+export type BackupRead = { ok: true; plan: RestorePlan } | { ok: false; error: string }
+
+const UNCHANGED = 'ההתקדמות במכשיר לא השתנתה.'
+const NO_ACCESS = `לא הצלחנו לגשת להתקדמות השמורה במכשיר, ולכן לא שחזרנו דבר. סגור את האפליקציה, פתח אותה מחדש ונסה שוב. ${UNCHANGED}`
+
 /**
- * Restores a backup. Returns an error message, or null when it was restored.
- * A backup from the first version holds the logic course only, so other courses are kept.
+ * Takes in progress that another tab saved since this tab last read or wrote it, so a restore is planned on
+ * what is saved now. Returns an error when that is not safe: this tab has progress it could not save, or
+ * the saved progress cannot be read.
  */
-export async function importProgress(file: File): Promise<string | null> {
+function catchUp(): string | null {
+  let now: string | null
   try {
-    const data = JSON.parse(await file.text())
-    if (isStored(data)) commit(normalize(data))
-    else if (isLegacy(data)) {
-      const old = fromLegacy(data)
-      commit({ ...stored, settings: old.settings, courses: { ...stored.courses, ...old.courses } })
-    } else return 'הקובץ אינו גיבוי של האפליקציה.'
-    return null
+    now = localStorage.getItem(KEY)
   } catch {
-    return 'לא הצלחנו לקרוא את הקובץ.'
+    return NO_ACCESS
+  }
+  if (now === onDisk) return null
+  if (unsaved || unreadable)
+    return `ההתקדמות השמורה השתנתה בלשונית אחרת, ובלשונית הזו יש התקדמות שעוד לא נשמרה. כדי לא לאבד אף אחת מהן, לא שחזרנו דבר. סגור את הלשונית הזו ופתח את האפליקציה מחדש. ${UNCHANGED}`
+  let data: unknown
+  try {
+    data = now === null ? null : JSON.parse(now)
+  } catch {
+    data = null
+  }
+  if (!isStored(data) || !isRecord(data.courses) || !Object.values(data.courses).every(courseIsValid))
+    return `ההתקדמות השמורה השתנתה בלשונית אחרת, ולא הצלחנו לקרוא אותה. לא שחזרנו דבר. פתח את האפליקציה מחדש. ${UNCHANGED}`
+  stored = normalize(data)
+  onDisk = now
+  view = makeView()
+  listeners.forEach((l) => l())
+  return null
+}
+
+/**
+ * The plan, without courses that would erase progress or undo a reset known on this device. A course in the
+ * backup from before the reset here (its own reset is older) stays as it is here: an old backup does not
+ * bring back what the learner cleared. Judged by the reset, not by `touched`, so a device clock that ran
+ * ahead does not count as newer.
+ */
+function makePlan(version: 1 | 2, found: Record<string, CourseProgress>, settings: Settings | null): RestorePlan {
+  const courses: Record<string, CourseProgress> = {}
+  const skipped: string[] = []
+  for (const [id, c] of Object.entries(found)) {
+    // A course opened but not studied when the backup was saved would only erase progress here.
+    if (!hasProgress(c)) continue
+    const resetHere = stored.courses[id]?.resetAt ?? ''
+    if (resetHere && (c.resetAt ?? '') < resetHere) skipped.push(id)
+    else courses[id] = c
+  }
+  return { version, courses, settings, skipped, base: onDisk }
+}
+
+/** Reads and checks a backup without changing anything. `title` names a course in the message. */
+export async function readBackup(file: File, title: (id: string) => string = (id) => id): Promise<BackupRead> {
+  let data: unknown
+  try {
+    data = JSON.parse(await file.text())
+  } catch {
+    return { ok: false, error: `לא הצלחנו לקרוא את הקובץ. ${UNCHANGED}` }
+  }
+  if (inaccessible) return { ok: false, error: NO_ACCESS }
+  const behind = catchUp()
+  if (behind) return { ok: false, error: behind }
+  const damaged = (where?: string) => ({
+    ok: false as const,
+    error: `הגיבוי פגום${where ? `, ב${where}` : ''}, ולכן לא שחזרנו ממנו דבר. ${UNCHANGED}`,
+  })
+  const badSetting = (s: Record<string, unknown>, known: (k: string) => boolean) =>
+    Object.entries(s).some(([k, v]) => known(k) && !SETTING_CHECKS[k](v))
+
+  if (isRecord(data) && data.schemaVersion === 2) {
+    // The stored shape (settings, lastCourse, courses), or the progress file online (courses only).
+    if (Object.keys(data).some((k) => !['schemaVersion', 'settings', 'lastCourse', 'courses'].includes(k)))
+      return { ok: false, error: `הגיבוי נוצר בגרסה חדשה יותר של האפליקציה. ${UNCHANGED}` }
+    if (!isRecord(data.courses)) return damaged()
+    if (data.lastCourse !== undefined && data.lastCourse !== null && typeof data.lastCourse !== 'string')
+      return damaged()
+    const s = data.settings
+    if (s !== undefined && (!isRecord(s) || Object.keys(s).some((k) => !Object.hasOwn(SETTING_CHECKS, k))))
+      return damaged('הגדרות התצוגה')
+    if (s && badSetting(s, () => true)) return damaged('הגדרות התצוגה')
+    const courses: Record<string, CourseProgress> = {}
+    for (const [id, c] of Object.entries(data.courses)) {
+      if (!courseIsValid(c)) return damaged(`קורס ״${title(id)}״`)
+      courses[id] = { ...emptyCourse(), ...(c as Partial<CourseProgress>) }
+    }
+    const settings = s ? splitBook({ ...stored.settings, ...(s as Partial<Settings>) }, s) : null
+    return { ok: true, plan: makePlan(2, courses, settings) }
+  }
+  if (isLegacy(data)) {
+    // Fields the first version had and dropped later (such as "checked") are left out, as before.
+    const course = pick<CourseProgress>(data, COURSE_KEYS)
+    if (!courseIsValid(course)) return damaged(`קורס ״${title(LEGACY_COURSE)}״`)
+    if (badSetting(data, (k) => Object.hasOwn(SETTING_CHECKS, k))) return damaged('הגדרות התצוגה')
+    const old = { ...pick<Settings>(data, SETTING_KEYS) }
+    const courses = { [LEGACY_COURSE]: { ...emptyCourse(), ...course } }
+    return { ok: true, plan: makePlan(1, courses, splitBook({ ...stored.settings, ...old }, data)) }
+  }
+  if (isRecord(data) && typeof data.schemaVersion === 'number' && data.schemaVersion > 2)
+    return { ok: false, error: `הגיבוי נוצר בגרסה חדשה יותר של האפליקציה. ${UNCHANGED}` }
+  return { ok: false, error: `הקובץ אינו גיבוי של האפליקציה. ${UNCHANGED}` }
+}
+
+/** The settings now, to tell whether a backup changes them. */
+export const currentSettings = () => stored.settings
+
+/** Courses on this device that have progress and are not in the backup: the restore keeps them. */
+export const coursesKept = (plan: RestorePlan) =>
+  Object.keys(stored.courses).filter(
+    (id) => !(id in plan.courses) && !plan.skipped.includes(id) && hasProgress(stored.courses[id]),
+  )
+const hasProgress = (c: CourseProgress) =>
+  JSON.stringify({ ...emptyCourse(), ...c, touched: '', resetAt: '' }) !== JSON.stringify(emptyCourse())
+
+/** Writes a checked backup. Returns an error message, or null when it was restored and saved. */
+export function applyBackup(plan: RestorePlan): string | null {
+  if (inaccessible) return NO_ACCESS
+  if (writesBlocked())
+    return `ההתקדמות השמורה במכשיר פגומה, ואין מקום לשמור עותק שלה. כדי שלא תימחק, לא שחזרנו דבר. שמור אותה לקובץ בהגדרות, ואז נסה שוב. ${UNCHANGED}`
+  // Another tab saved, or this tab changed, after the plan was shown: the learner confirmed something else.
+  // Comparing is not a lock: two tabs writing in the same instant are left for package ג3.
+  let now: string | null
+  try {
+    now = localStorage.getItem(KEY)
+  } catch {
+    return NO_ACCESS
+  }
+  if (onDisk !== plan.base || now !== plan.base)
+    return `ההתקדמות השתנתה בזמן שאישרת את השחזור, למשל בלשונית אחרת. כדי לא למחוק את השינוי, לא שחזרנו דבר. בחר שוב את קובץ הגיבוי. ${UNCHANGED}`
+  const next: Stored = {
+    ...stored,
+    settings: plan.settings ?? stored.settings,
+    courses: { ...stored.courses, ...plan.courses },
+  }
+  const text = JSON.stringify(next)
+  let before: string | null = null
+  try {
+    before = localStorage.getItem(KEY)
+    localStorage.setItem(KEY, text)
+    if (localStorage.getItem(KEY) !== text) throw new Error('not saved')
+  } catch {
+    // Storage full or refused. Put back what was there, in case a part was written; memory is untouched.
+    try {
+      if (before !== null && localStorage.getItem(KEY) !== before) localStorage.setItem(KEY, before)
+    } catch {
+      // Nothing more to do: the screens and the sync still have the progress as it was.
+    }
+    return `לא הצלחנו לשמור את השחזור במכשיר, אולי כי אין בו מספיק מקום. לא שחזרנו דבר, ו${UNCHANGED}`
+  }
+  stored = next
+  onDisk = text
+  unsaved = false
+  view = makeView()
+  if (storageProblem?.startsWith('השמירה')) storageProblem = null
+  listeners.forEach((l) => l())
+  return null
+}
+
+// ---------- saved progress that could not be read ----------
+
+/** The unreadable progress text, from this session or the copy kept earlier, or null. */
+export function unreadableText(): string | null {
+  if (unreadable) return unreadable.text
+  try {
+    return localStorage.getItem(UNREADABLE_KEY)
+  } catch {
+    return null
   }
 }
+/** True when the saved progress could not be read at all this session: nothing is saved until the app opens again. */
+export const progressInaccessible = () => inaccessible
+/** True while nothing may be written over unreadable progress (no copy could be kept). */
+export const progressWritable = () => !writesBlocked()
+
+/** Saves the unreadable progress to a file, exactly as it was, so it can be recovered elsewhere. */
+export async function exportUnreadable() {
+  const text = unreadableText()
+  if (text === null) return
+  const date = new Date().toISOString().slice(0, 10)
+  await shareFile(new File([text], `academy-unreadable-${date}.txt`, { type: 'text/plain' }), 'התקדמות שלא נקראה')
+}
+
+/** After the learner saved it to a file: new progress may be saved over it again. */
+export function releaseUnreadable() {
+  if (!unreadable) return
+  unreadable = { ...unreadable, copy: 'file' }
+  storageProblem = null
+  save()
+  listeners.forEach((l) => l())
+}
+
+/**
+ * Restores a backup: reads, checks, then writes. Returns an error message, or null when it was restored.
+ * Courses that are not in the backup are kept; a first-version backup holds the logic course only.
+ */
+export async function importProgress(file: File): Promise<string | null> {
+  const read = await readBackup(file)
+  return read.ok ? applyBackup(read.plan) : read.error
+}
+
+/** The learner's explanation for courses an old backup does not restore. */
+export const skippedNote = (ids: string[], title: (id: string) => string, done = false) =>
+  `${done ? 'לא שחזרנו' : 'לא נשחזר'} את ${ids.map((id) => `״${title(id)}״`).join(', ')}, כי התחלת ${ids.length > 1 ? 'אותם' : 'אותו'} מחדש אחרי שהגיבוי נשמר. גיבוי ישן לא מבטל התחלה מחדש.`
 
 export const setSetting = <K extends keyof Settings>(key: K, value: Settings[K]) =>
   update((p) => ({ ...p, [key]: value }))

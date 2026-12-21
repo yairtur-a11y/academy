@@ -1,17 +1,60 @@
 import { useState, type ReactNode } from 'react'
 import {
+  applyBackup,
+  coursesKept,
+  currentSettings,
   exportProgress,
-  importProgress,
+  exportUnreadable,
+  progressWritable,
+  progressInaccessible,
+  readBackup,
+  releaseUnreadable,
   resetProgress,
+  skippedNote,
+  unreadableText,
   setSetting,
   useProgress,
   type Settings,
 } from './progress'
-import { courseMeta } from './content'
+import { courseMeta, findCourse } from './content'
 import { BookControls, ViewChoices } from './Book'
 import { exportLog, logCount, sendKey, sendLog, setSendKey } from './log'
 import { lastSync, syncProgress } from './sync'
 import { BackBar } from './ui'
+
+const courseTitle = (id: string) => findCourse(id)?.title ?? id
+const lines = (ids: string[]) => ids.map((id) => `- ${courseTitle(id)}`).join('\n')
+
+/**
+ * Restores a backup: checks it, says what it will replace and what it will keep, then writes it.
+ * Returns the message to show. Nothing changes unless the learner confirms and the backup is valid.
+ */
+async function restoreFrom(file: File): Promise<string | null> {
+  const read = await readBackup(file, courseTitle)
+  if (!read.ok) return read.error
+  const { plan } = read
+  const replaced = Object.keys(plan.courses)
+  const kept = coursesKept(plan)
+  const settings = !!plan.settings && JSON.stringify(plan.settings) !== JSON.stringify(currentSettings())
+  const skipped = plan.skipped.length ? skippedNote(plan.skipped, courseTitle) : ''
+  const skippedDone = plan.skipped.length ? skippedNote(plan.skipped, courseTitle, true) : ''
+  if (!replaced.length && !settings)
+    return `${skippedDone || 'בגיבוי אין התקדמות או הגדרות לשחזר.'} ההתקדמות במכשיר לא השתנתה.`
+  const question = [
+    replaced.length && `ההתקדמות במכשיר תוחלף בהתקדמות מהגיבוי, בקורסים האלה:\n${lines(replaced)}`,
+    kept.length && `ההתקדמות בקורסים שאינם בגיבוי תישאר כמו שהיא:\n${lines(kept)}`,
+    skipped,
+    settings && 'גם הגדרות התצוגה יוחלפו בהגדרות מהגיבוי.',
+    'להמשיך?',
+  ]
+  if (!confirm(question.filter(Boolean).join('\n\n'))) return null
+  const error = applyBackup(plan)
+  if (error) return error
+  const done = replaced.length
+    ? `ההתקדמות שוחזרה בקורסים: ${replaced.map(courseTitle).join(', ')}.`
+    : 'הגדרות התצוגה שוחזרו.'
+  return [done, kept.length && 'ההתקדמות בשאר הקורסים נשארה כמו שהייתה.', skippedDone].filter(Boolean).join(' ')
+}
 
 /** A row of mutually exclusive choices, shown as a segmented control. */
 function Choice<K extends keyof Settings>({
@@ -186,8 +229,9 @@ export function SettingsPage() {
                 const f = e.target.files?.[0]
                 e.target.value = ''
                 if (!f) return
-                if (!confirm('השחזור יחליף את ההתקדמות הנוכחית במכשיר. להמשיך?')) return
-                setMsg((await importProgress(f)) ?? 'ההתקדמות שוחזרה.')
+                setMsg(null)
+                const result = await restoreFrom(f)
+                if (result) setMsg(result)
               }}
             />
           </label>
@@ -196,6 +240,34 @@ export function SettingsPage() {
           <p className="meta" role="status">
             {msg}
           </p>
+        )}
+        {progressInaccessible() && (
+          <p className="meta" role="status">
+            לא הצלחנו לגשת להתקדמות השמורה במכשיר, ולכן מה שתלמד עכשיו לא יישמר בו. ההתקדמות השמורה לא נמחקה. סגור את האפליקציה ופתח אותה מחדש.
+          </p>
+        )}
+        {unreadableText() !== null && (
+          <>
+            <p className="meta">
+              ההתקדמות שהייתה שמורה במכשיר לפני כן לא נקראה. כדאי לשמור אותה לקובץ, כדי שאפשר יהיה לשחזר ממנה בעתיד.
+            </p>
+            <div className="backup-actions">
+              <button className="btn" onClick={() => exportUnreadable()}>
+                שמירת ההתקדמות שלא נקראה
+              </button>
+              {!progressWritable() && (
+                <button
+                  className="btn"
+                  onClick={() => {
+                    if (confirm('שמרת את הקובץ? אחרי האישור, התקדמות חדשה תישמר במקום ההתקדמות שלא נקראה.'))
+                      releaseUnreadable()
+                  }}
+                >
+                  שמרתי, אפשר להמשיך לשמור
+                </button>
+              )}
+            </div>
+          </>
         )}
       </section>
 

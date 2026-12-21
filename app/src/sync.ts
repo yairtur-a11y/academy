@@ -31,7 +31,13 @@ export function syncProgress(): Promise<SyncResult> {
   return inFlight
 }
 
-export const lastSync = () => localStorage.getItem(LAST_KEY)
+export function lastSync(): string | null {
+  try {
+    return localStorage.getItem(LAST_KEY)
+  } catch {
+    return null
+  }
+}
 
 let lastRun = 0
 /** Syncs when the app opens, when it comes back to the screen (at most once a minute), and when it goes to the background. */

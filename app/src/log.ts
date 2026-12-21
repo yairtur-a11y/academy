@@ -125,7 +125,13 @@ export async function exportLog() {
 const SEND_REPO = 'yairtur-a11y/academy-logs'
 const SEND_KEY = 'academy:log-send-key'
 
-export const sendKey = () => localStorage.getItem(SEND_KEY) ?? ''
+export function sendKey(): string {
+  try {
+    return localStorage.getItem(SEND_KEY) ?? ''
+  } catch {
+    return '' // storage blocked: no key, so nothing is sent
+  }
+}
 export function setSendKey(key: string) {
   if (key.trim()) localStorage.setItem(SEND_KEY, key.trim())
   else localStorage.removeItem(SEND_KEY)
