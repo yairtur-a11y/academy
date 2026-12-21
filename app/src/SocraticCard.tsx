@@ -66,12 +66,34 @@ export function SocraticCard({ seq }: { seq: Sequence }) {
   const current = seq.steps.find((s) => s.id === state.step)
   const attempt = useStepAttempt(seq, current, !ended && !!current && !(current.id in state.answers))
   const top = useRef<HTMLElement>(null)
+  // A card that opens now, after an answer, is brought into view so the learner sees it is the next step.
+  // A step back comes to the top (its question waits above it, dimmed); a card after a right answer is
+  // brought up only as far as needed, so the explanation of the answer stays in view above it.
+  const arrived = useRef(saved === undefined && 'question' in seq.at)
+  useEffect(() => {
+    if (!arrived.current) return
+    const back = 'on' in seq.at && seq.at.on === 'wrong'
+    const t = setTimeout(() => {
+      arrived.current = false
+      const el = top.current
+      if (!el) return
+      if (back) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      else {
+        const r = el.getBoundingClientRect()
+        if (r.top > innerHeight * 0.6) scrollBy({ top: r.top - innerHeight * 0.55, behavior: 'smooth' })
+      }
+    }, 350)
+    return () => clearTimeout(t)
+  }, [seq])
 
   const update = (s: Partial<SeqState>) => {
     save({ ...state, ...s })
     // A step back before the second try ends by returning to the question, which is just above the card.
-    if (s.step === 'end' && 'on' in seq.at && seq.at.on === 'wrong')
-      top.current?.previousElementSibling?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    // It waits for the screen to update: the note above the question goes away and the question moves up.
+    if (s.step === 'end' && 'on' in seq.at && seq.at.on === 'wrong') {
+      const question = top.current?.previousElementSibling
+      setTimeout(() => question?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60)
+    }
   }
   const done = seq.steps.filter((s) => s.id in state.answers && s.id !== state.step)
 
@@ -101,6 +123,9 @@ export function SocraticCard({ seq }: { seq: Sequence }) {
           </button>
         )}
       </div>
+      {!ended && 'on' in seq.at && seq.at.on !== 'wrong' && done.length === 0 && (
+        <p className="meta socratic-lead">שאלת המשך קצרה, לפני שממשיכים בשיעור. אפשר גם לדלג.</p>
+      )}
       <div className="prose socratic-intro">
         <Paras text={seq.intro} />
       </div>
@@ -406,7 +431,7 @@ function Verdict({
       <Paras text={step.model} />
       {step.alternatives && (
         <>
-          <p className="interlude-check">גם אלה תשובות סבירות:</p>
+          <p className="interlude-check">תשובות אחרות שאולי כתבת:</p>
           <ul className="socratic-alts">
             {step.alternatives.map((a, i) => (
               <li key={i}>

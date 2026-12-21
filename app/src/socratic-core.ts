@@ -81,6 +81,23 @@ export function parseNumber(raw: string): number | null {
 }
 
 export type Graded = { right: boolean | null; feedback?: string }
+/**
+ * The number an answer gives, in the step's unit. Words of the unit itself are ignored, so "10 מיליון דולר"
+ * and "10" both mean 10 when the unit is "מיליון דולר", while "10 מיליון" still means ten million when the
+ * unit is plain dollars.
+ */
+export function numberIn(answer: string, unit?: string): number | null {
+  const words = /\s*(דולרים|דולר|שקלים|שקל|ש״ח|ש"ח|dollars?|usd)\s*$/i
+  let a = answer.trim()
+  if (unit) a = a.split(unit.trim()).join(' ').trim()
+  a = a.replace(words, '').trim()
+  const n = parseNumber(a)
+  if (n === null || !unit) return n
+  const scale = /מיליון|\bm\b|million/i.test(unit) ? 1e6 : /אלף|\bk\b|thousand/i.test(unit) ? 1e3 : 1
+  // An answer written in full (10,000,000 or "10 מיליון") is brought to the unit's scale.
+  return scale > 1 && Math.abs(n) >= scale ? n / scale : n
+}
+
 export function grade(step: Step, answer: string): Graded {
   switch (step.kind) {
     case 'choice': {
@@ -90,7 +107,7 @@ export function grade(step: Step, answer: string): Graded {
     case 'typed':
       return { right: step.accept.some((a) => normalizeTyped(a) === normalizeTyped(answer)) }
     case 'number': {
-      const n = parseNumber(answer)
+      const n = numberIn(answer, step.unit)
       return { right: n !== null && Math.abs(n - step.answer) <= (step.tolerance ?? 0) }
     }
     default:

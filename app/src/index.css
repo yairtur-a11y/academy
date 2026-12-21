@@ -1535,3 +1535,7 @@ html[data-reading='book'] .book-shell .page.lesson { padding-block-end: calc(110
 .packs-file { display: inline-flex; align-items: center; cursor: pointer; margin-block: 6px; }
 .packs-list { padding-inline-start: 1.1em; margin: 6px 0; }
 .packs-list li { margin-block: 4px; display: flex; gap: 10px; justify-content: space-between; align-items: baseline; }
+.question.waiting { opacity: 0.45; filter: grayscale(0.4); transition: opacity 0.25s; }
+.question.waiting * { cursor: default; }
+.question-waiting { margin: 0 0 8px; padding: 8px 12px; border-inline-start: 3px solid var(--accent); background: var(--accent-soft); border-radius: 8px; font-weight: 500; }
+.socratic-lead { margin: 0 0 6px; }

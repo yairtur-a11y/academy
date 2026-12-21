@@ -580,7 +580,12 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
   const stepBack = useStepBackPending(lessonId, q.id, tries, q.answerId)
   return (
     <>
-    <fieldset className="card question">
+    {stepBack && (
+      <p className="question-waiting" role="status">
+        השאלה ממתינה. ענה קודם על השאלה הקטנה שלמטה, ואחר כך תחזור לכאן לניסיון השני.
+      </p>
+    )}
+    <fieldset className={stepBack ? 'card question waiting' : 'card question'} disabled={stepBack} aria-disabled={stepBack}>
       <legend className="sr-only">
         שאלה {n} מתוך {total}
       </legend>
