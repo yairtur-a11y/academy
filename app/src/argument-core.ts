@@ -138,7 +138,8 @@ export function freeMap(f: Free): ArgMap {
 
 /** The map as plain sentences, for the writing box: one line for each part. */
 export function freeText(f: Free): string {
-  const clean = (s: string) => s.trim().replace(/\s+/g, ' ')
+  // Each part ends as a sentence, so premises written without a period don't run into each other.
+  const clean = (s: string) => s.trim().replace(/\s+/g, ' ').replace(/([^.!?…:;,״"])$/, '$1.')
   const reasons = f.reasons.map((g) => g.map(clean).filter(Boolean)).filter((g) => g.length)
   const lines = [`הטענה שלי: ${clean(f.claim)}`]
   reasons.forEach((g, i) => lines.push(`${reasons.length > 1 ? `נימוק ${i + 1}` : 'הנימוק'}: ${g.join(' ')}`))

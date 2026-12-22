@@ -102,7 +102,7 @@ test('the free map becomes a map and plain sentences', () => {
   const m = freeMap(f)
   assert.equal(m.claims.length, 4)
   assert.equal(end(m, [m.claims[0].id]), 'fewer')
-  assert.equal(freeText(f), 'הטענה שלי: טענה\nנימוק 1: א ב ב\nנימוק 2: ג\nההתנגדות החזקה ביותר: נגד')
+  assert.equal(freeText(f), 'הטענה שלי: טענה.\nנימוק 1: א. ב ב.\nנימוק 2: ג.\nההתנגדות החזקה ביותר: נגד.')
 })
 
 test('the demo has the four modes', () => {

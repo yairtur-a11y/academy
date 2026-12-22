@@ -1649,14 +1649,18 @@ button.arg-claim:focus-visible { outline: 3px solid var(--accent); outline-offse
 .link.arg-small { min-block-size: 44px; font-size: 0.88rem; }
 .arg-pool { border-block-start: 1px solid var(--line); padding-block-start: 8px; margin-block: 14px; }
 .arg-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; font-weight: 700; margin: 0; }
-.arg-status { position: sticky; inset-block-end: 8px; z-index: 1; margin: 10px 0; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--right); background: var(--right-soft); }
+.arg-status { position: sticky; inset-block-end: 88px; z-index: 1; margin: 10px 0; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--right); background: var(--right-soft); }
 .arg-now { padding: 10px 12px; border-radius: 12px; background: var(--quote); }
 .arg-status.fewer, .arg-now.fewer { border-color: var(--brown); background: var(--warn-soft); }
 .arg-status.lost, .arg-now.lost { border-color: var(--wrong); background: var(--wrong-soft); }
-.arg-reply { border-inline-start: 3px solid var(--accent); padding-inline-start: 10px; }
+.arg-reply { margin-block: 12px; border-inline-start: 3px solid var(--accent); padding-inline-start: 10px; }
 .arg-gap { margin-block-start: 16px; }
 .arg-foot { margin: 14px 0 0; }
 .arg-field { display: block; margin-block: 8px; }
+.arg-field .writing { min-block-size: 76px; }
+.tool-argument .btn { min-block-size: 44px; }
 .arg-field > span { display: block; font-weight: 600; margin-block-end: 4px; }
 .arg-chip { text-align: start; border-radius: 14px; max-inline-size: 100%; overflow-wrap: anywhere; }
 .tool-argument .chip { min-block-size: 44px; }
+.tool-argument .pick-text { flex-basis: 9rem; }
+.tool-argument .pick-list { padding: 0; }

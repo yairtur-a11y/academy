@@ -210,7 +210,7 @@ function Predict({
     <div className="case-step">
       <p className="case-title">מה נופל?</p>
       <p>
-        נניח שאתה לא מקבל את הנחה {id}: ״<Inline text={textOf(map, id)} />״. מה קורה למסקנה?
+        נניח שאתה לא מקבל את הנחה {id}: ״<Inline text={textOf(map, id).replace(/\.$/, '')} />״. מה קורה למסקנה?
       </p>
       <div className="role-choices" role="group" aria-label={`מה קורה למסקנה בלי הנחה ${id}`}>
         {GUESSES.map((g) => (
@@ -291,7 +291,9 @@ function Build({ id, d }: { id: string; d: Given }) {
       </>
     )
 
-  const open = canSupport(map, s.steps, to)
+  const inMap = (c: string) => s.steps.some((x) => x.to === c || x.from.includes(c))
+  // What is not in the map yet comes first.
+  const open = canSupport(map, s.steps, to).sort((a, b) => Number(inMap(a)) - Number(inMap(b)))
   const after = [...(d.missing ? ['missing'] : []), ...d.predict]
   const answered = (x: string) => (x === 'missing' ? !!s.miss : !!s.guess[x])
   const reached = s.done ? after.slice(0, after.findIndex((x) => !answered(x)) + 1 || after.length) : []
@@ -346,7 +348,6 @@ function Build({ id, d }: { id: string; d: Given }) {
             <ul className="pick-list">
               {open.map((c) => {
                 const on = sel.includes(c)
-                const used = s.steps.some((x) => x.to === c || x.from.includes(c))
                 return (
                   <li key={c}>
                     <button className={`pick${on ? ' on' : ''}`} aria-pressed={on} onClick={() => setSel(on ? sel.filter((x) => x !== c) : [...sel, c])}>
@@ -354,7 +355,7 @@ function Build({ id, d }: { id: string; d: Given }) {
                       <span className="pick-text">
                         <Inline text={textOf(d, c)} />
                       </span>
-                      {used && <span className="pick-mark">כבר במפה</span>}
+                      {inMap(c) && <span className="pick-mark">כבר במפה</span>}
                     </button>
                   </li>
                 )
@@ -396,7 +397,6 @@ function Build({ id, d }: { id: string; d: Given }) {
             </details>
           )}
           {d.background.length > 0 && <p className="meta">רקע: {d.background.length > 1 ? 'משפטים' : 'משפט'} {joined(d.background)}.</p>}
-          {!quiet && <Explain blocks={d.explain} />}
         </>
       )}
 
@@ -416,7 +416,8 @@ function Build({ id, d }: { id: string; d: Given }) {
           }} />
         ),
       )}
-      {quiet && finished && <Explain blocks={d.explain} />}
+      {/* Last, so it doesn't answer the questions above it. */}
+      {finished && <Explain blocks={d.explain} />}
       {finished && !quiet && (
         <details className="disclosure">
           <summary>נסה בעצמך: מה נופל עם כל הנחה</summary>
