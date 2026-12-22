@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { acceptedValues, normalizeCell, type Question } from './content'
 import { choose, practiceState, tryAnswer, useProgress } from './progress'
-import { Blocks, Inline, Principle, englishOnly } from './Text'
+import { Blocks, Inline, Principle, englishOnly, ltr } from './Text'
 import { logTable, type LogKind } from './log'
 import { useAttempt } from './memory'
 
@@ -101,6 +101,13 @@ function ChoiceButtons({
   )
 }
 
+/** Hebrew that says what an English sentence should mean is read first, so it goes above the sentence. */
+const meaningFirst = <C extends { blank?: boolean; text: string }>(row: C[]): C[] => {
+  const isMeaning = (c: C) => !c.blank && /[א-ת]/.test(c.text)
+  if (!row.some((c) => !c.blank && englishOnly(c.text))) return row
+  return [...row.filter(isMeaning), ...row.filter((c) => !isMeaning(c))]
+}
+
 /** The table itself. `marks[i]` colours blank cell i; with 'reveal' it shows the right value. */
 function Grid({
   q,
@@ -124,13 +131,13 @@ function Grid({
     return (
       <ol className="choice-rows">
         {t.rows.map((row, r) => {
-          const text = row.filter((c) => !c.blank).map((c) => c.text).join(' ')
+          const english = row.some((c) => !c.blank && englishOnly(c.text))
           return (
-            <li key={r} className="choice-row" {...(englishOnly(text) ? { dir: 'ltr', lang: 'en' } : {})}>
-              {row.map((c, j) => {
+            <li key={r} className="choice-row" {...(english ? { dir: 'ltr' } : {})}>
+              {meaningFirst(row).map((c, j) => {
                 if (!c.blank)
                   return c.text.trim() ? (
-                    <p key={j} className="choice-text">
+                    <p key={j} className="choice-text" {...(/[א-ת]/.test(c.text) ? { dir: 'rtl' } : ltr(c.text))}>
                       <Inline text={c.text} />
                     </p>
                   ) : null
