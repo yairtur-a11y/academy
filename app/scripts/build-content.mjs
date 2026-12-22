@@ -13,6 +13,7 @@ import { gfmTableFromMarkdown } from 'mdast-util-gfm-table'
 import { proofValue } from './proof.mjs'
 import { parseEffect, parseRead } from './reading-tools.mjs'
 import { parseGame } from './game-tool.mjs'
+import { parseArgument } from './argument.mjs'
 import { compilePlan } from './pathways.mjs'
 import { compileInterludes } from './interludes.mjs'
 import { compileSocratic } from './socratic.mjs'
@@ -304,7 +305,7 @@ const feedbackFor = (body, blocks, where) =>
 // The fence holds Markdown. Paragraphs that start with a known field name and a colon ("הסבר: …")
 // begin that field; everything up to the next field belongs to it.
 
-const TOOL_KINDS = new Set(['evidence', 'roles', 'fix', 'order', 'compare', 'case', 'simulate', 'read', 'effect', 'game'])
+const TOOL_KINDS = new Set(['evidence', 'roles', 'fix', 'order', 'compare', 'case', 'simulate', 'read', 'effect', 'game', 'argument'])
 const FIELD_NAMES = ['קביעה', 'תפקידים', 'תיקונים', 'תשובה', 'בדיקה עצמית', 'הסבר', 'סדר גמיש', 'שאלה', 'דיון', 'ניתוח']
 const FIELD = new RegExp(`^(${FIELD_NAMES.join('|')}):\\s*([\\s\\S]*)$`)
 
@@ -678,7 +679,7 @@ const TOOL_PARSERS = {
   case: parseCase,
 }
 
-const OWN_FORMAT = { read: parseRead, effect: parseEffect, game: parseGame }
+const OWN_FORMAT = { read: parseRead, effect: parseEffect, game: parseGame, argument: parseArgument }
 
 /** Parses every tool block in a lesson part and gives it a stable id (lesson id + running number). */
 function prepareTools(blocks, lessonId, counter, where) {

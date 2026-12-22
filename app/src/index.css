@@ -1622,3 +1622,41 @@ html[data-reading='book'] .book-shell .page.lesson { padding-block-end: calc(110
 .review-feedback.revisit { border-inline-start-color: var(--wrong); background: var(--wrong-soft); }
 .review-feedback p { margin-block: 6px; }
 .card-feedback { margin-block-start: 12px; }
+
+/* ---------- argument (a map of premises and a conclusion) ---------- */
+.tool-card .arg-map ul { list-style: none; margin: 0; padding: 0; }
+.arg-map { margin-block: 10px; }
+.arg-claim {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; inline-size: 100%; box-sizing: border-box; text-align: start;
+  padding: 10px 12px; min-block-size: 44px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); color: inherit; font: inherit; line-height: 1.55;
+}
+button.arg-claim { cursor: pointer; }
+button.arg-claim:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.arg-claim .pick-text { flex: 1 1 9rem; overflow-wrap: anywhere; }
+.arg-claim.end { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.arg-claim.fallen .pick-text { text-decoration: line-through; opacity: 0.75; }
+.arg-claim.fallen, .arg-claim.lost { border-style: dashed; border-color: var(--wrong); background: var(--wrong-soft); }
+.arg-claim.fewer { border-style: dashed; border-color: var(--brown); background: var(--warn-soft); }
+.arg-n { flex: none; color: var(--accent); font-weight: 700; font-size: 0.85rem; }
+.arg-state { flex-basis: 100%; font-size: 0.8rem; font-weight: 700; }
+.arg-claim.fallen .arg-state, .arg-claim.lost .arg-state { color: var(--wrong); }
+.arg-claim.held .arg-state { color: var(--right); }
+.arg-groups { margin-inline-start: 12px !important; }
+.arg-group { margin-block-start: 8px; }
+.arg-group.linked { border: 1.5px solid var(--field-line); border-radius: 14px; padding: 4px 8px 8px; }
+.arg-label { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin: 0; min-block-size: 32px; font-size: 0.85rem; font-weight: 700; color: var(--ink-2); }
+.arg-from > li + li { margin-block-start: 6px; }
+.link.arg-small { min-block-size: 44px; font-size: 0.88rem; }
+.arg-pool { border-block-start: 1px solid var(--line); padding-block-start: 8px; margin-block: 14px; }
+.arg-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; font-weight: 700; margin: 0; }
+.arg-status { position: sticky; inset-block-end: 8px; z-index: 1; margin: 10px 0; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--right); background: var(--right-soft); }
+.arg-now { padding: 10px 12px; border-radius: 12px; background: var(--quote); }
+.arg-status.fewer, .arg-now.fewer { border-color: var(--brown); background: var(--warn-soft); }
+.arg-status.lost, .arg-now.lost { border-color: var(--wrong); background: var(--wrong-soft); }
+.arg-reply { border-inline-start: 3px solid var(--accent); padding-inline-start: 10px; }
+.arg-gap { margin-block-start: 16px; }
+.arg-foot { margin: 14px 0 0; }
+.arg-field { display: block; margin-block: 8px; }
+.arg-field > span { display: block; font-weight: 600; margin-block-end: 4px; }
+.arg-chip { text-align: start; border-radius: 14px; max-inline-size: 100%; overflow-wrap: anywhere; }
+.tool-argument .chip { min-block-size: 44px; }
