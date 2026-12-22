@@ -390,7 +390,7 @@ function tableView({ d, s, seed, move }: Play<TableGame>): View {
         <strong>{one ? 'התוצאה:' : `סך הכול ב-${n} סבבים:`}</strong> <Both names={d.names} pay={total} />
       </p>
     ),
-    rule: ruleText(t, rival, d.names[1]) + (t.slip && t.slip <= n ? ` בסבב ${t.slip} הייתה טעות מכוונת, ונבחר ההפך ממה שהכלל קובע.` : ''),
+    rule: ruleText(t, rival, d.names[1]) + (t.slip && t.slip <= n ? ` בסבב ${t.slip} הצד השני טעה, ונבחר ההפך ממה שהכלל קובע.` : ''),
     compare: (
       <>
         <Compare
