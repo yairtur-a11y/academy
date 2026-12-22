@@ -108,6 +108,9 @@ test('offer: an opponent that gives way like the learner', () => {
   assert.deepEqual(playTalk(d, [50, 'accept']).end, { end: 'deal', price: 110 })
   // Going back on an offer does not push the other side back up.
   assert.equal(playTalk(d, [50, 60, 40]).standing, 100)
+  // Going back and then up to the same offer again is not a new concession.
+  assert.equal(playTalk(d, [50, 60, 40, 60]).standing, 100)
+  assert.equal(playTalk(d, [50, 60, 40, 70]).standing, 90)
 })
 
 test('offer: trading issues beats splitting each one', () => {

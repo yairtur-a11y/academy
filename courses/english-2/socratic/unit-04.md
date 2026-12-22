@@ -232,7 +232,7 @@
         {
           "id": "s2",
           "kind": "open",
-          "prompt": "תרגם לאנגלית שני משפטים ממייל ללקוח:\n\n1. ״אם הבנק לא יאשר את ההלוואה עד יום שישי, נבקש דחייה.״ כתוב את המשפט עם unless.\n2. ״נשלח לך את החוזה החתום ברגע שהקונה יחתום עליו.״",
+          "prompt": "תרגם לאנגלית שני משפטים ממייל ללקוח:\n\n1. ״אם הבנק לא יאשר את ההלוואה עד יום שישי, נבקש דחייה״. כתוב את המשפט עם unless.\n2. ״נשלח לך את החוזה החתום ברגע שהקונה יחתום עליו״.",
           "model": "Unless the bank approves the loan by Friday, we will ask for an extension.\n\nWe will send you the signed contract as soon as the buyer signs it.",
           "rubric": [
             "אחרי unless הפועל בהווה, approves, ובלי שלילה, כי unless כבר אומרת ״אם לא״.",

@@ -27,8 +27,9 @@ function termRegExp() {
     )
     termRe = glossary.length
       ? new RegExp(
-          // optional Hebrew prefix letters (ה, ו, ב, ל, מ, ש, כ), whole word only
-          `(^|[^א-תA-Za-z])([והבלמשכ]{0,2})(${[...glossary]
+          // optional Hebrew prefix letters (ה, ו, ב, ל, מ, ש, כ), whole word only. As few as possible, so a
+          // term that starts with one of them wins (״מרווח גולמי״ is ״מרווח״, not מ + ״רווח גולמי״)
+          `(^|[^א-תA-Za-z])([והבלמשכ]{0,2}?)(${[...glossary]
             .map((g) => g.term)
             .sort((a, b) => b.length - a.length)
             .map(termPattern)

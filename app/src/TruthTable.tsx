@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { acceptedValues, normalizeCell, type Question } from './content'
-import { choose, practiceState, tryAnswer, useProgress } from './progress'
+import { normalizeCell, type Question } from './content'
+import { answerOk, oneAnswer, rowNotes, spellingSlip, type Slip } from './table-core.ts'
+import { addSpellings, choose, practiceState, tryAnswer, useProgress } from './progress'
 import { Blocks, Inline, Principle, englishOnly, ltr } from './Text'
 import { logTable, type LogKind } from './log'
 import { useAttempt } from './memory'
@@ -11,7 +12,8 @@ import { useAttempt } from './memory'
 // - Fill table: the learner types a value (a number, a word). Values are kept as the typed
 //   texts joined by "|"; numbers compare by value, so "1,200" matches "1200".
 
-type Mark = 'right' | 'wrong' | 'reveal' | undefined
+/** 'spell': the form is right and one word is misspelled; the cell shows the right spelling. */
+type Mark = 'right' | 'wrong' | 'reveal' | 'spell' | undefined
 
 const SHOW = { T: 'א', F: 'ש', '-': '' } as const
 const SAY = { T: 'אמת', F: 'שקר', '-': 'לא מולא' } as const
@@ -33,10 +35,28 @@ const decode = (q: Question, s: string | undefined): string[] => {
   return isFill(q) ? s.split('|').concat(Array(n).fill('')).slice(0, n) : [...s]
 }
 const encode = (q: Question, v: string[]) => (isFill(q) ? v.map((x) => x.replace(/\|/g, '')).join('|') : v.join(''))
-/** The form stored as a practice try, comparable to answerId. */
-const encodeTry = (q: Question, v: string[]) => (isFill(q) ? v.map(normalizeCell).join('|') : v.join(''))
+/** For each blank: the text of its row, and whether it is typed. */
+const blanks = (q: Question) =>
+  q.table!.rows.flatMap((r) => {
+    const given = r.map((c) => (c.blank ? '' : c.text)).join(' ')
+    return r.filter((c) => c.blank).map((c) => ({ given, typed: !c.choices }))
+  })
+/** A question that teaches spelling (its skill is named "איות…"): there a misspelled word is a mistake. */
+const teachesSpelling = (q: Question) => /^איות/.test(q.skill ?? '')
+/** The misspelled word in a cell whose form is right, or null. */
+const slip = (q: Question, v: string[], i: number): Slip | null => {
+  if (!isFill(q) || teachesSpelling(q)) return null
+  const b = blanks(q)[i]
+  return b?.typed ? spellingSlip(expected(q)[i], v[i], b.given) : null
+}
+/** The words misspelled in an answer whose form is right, as they should be written. */
+const slips = (q: Question, v: string[]) => [...new Set(v.flatMap((_, i) => slip(q, v, i)?.word ?? []))]
+export const slipWords = (q: Question, stored: string | undefined) => slips(q, decode(q, stored))
 const cellOk = (q: Question, v: string[], i: number) =>
-  isFill(q) ? acceptedValues(expected(q)[i]).some((a) => normalizeCell(a) === normalizeCell(v[i])) : v[i] === q.answerId[i]
+  isFill(q) ? answerOk(expected(q)[i], v[i]) || !!slip(q, v, i) : v[i] === q.answerId[i]
+/** The form stored as a practice try, comparable to answerId. A misspelled word is stored as it should be written. */
+const encodeTry = (q: Question, v: string[]) =>
+  isFill(q) ? v.map((x, i) => normalizeCell(slip(q, v, i)?.answer ?? oneAnswer(expected(q)[i], x))).join('|') : v.join('')
 /** What to store as a practice try: a fully right table is stored as answerId, so a second accepted form also counts as solved. */
 const practiceTry = (q: Question, v: string[]) => (v.every((_, i) => cellOk(q, v, i)) ? q.answerId : encodeTry(q, v))
 const isEmpty = (q: Question, v: string) => (isFill(q) ? v.trim() === '' : v === '-')
@@ -53,7 +73,54 @@ export function logTableAnswer(q: Question, kind: LogKind, answer: string | stri
   const v = Array.isArray(answer) ? answer : decode(q, answer)
   const show = (x: string) => (isFill(q) ? x : SHOW[x as keyof typeof SHOW] || '?')
   const correct = complete(q, v) && v.every((_, i) => cellOk(q, v, i))
-  logTable(q, kind, v.map(show), expected(q).map(show), correct, attempt)
+  logTable(q, kind, v.map(show), expected(q).map(show), correct, attempt, slips(q, v))
+}
+
+/** The colours of a checked table: misspelled cells and wrong ones show the right value. */
+const checkedMarks = (q: Question, v: string[]): Mark[] =>
+  v.map((_, i) => (slip(q, v, i) ? 'spell' : cellOk(q, v, i) ? 'right' : 'reveal'))
+
+/** Said next to a right answer: how the misspelled words are written. */
+function SpellingNote({ q, values }: { q: Question; values: string[] }) {
+  const words = slips(q, values)
+  if (!words.length) return null
+  return (
+    <>
+      <p className="principle">
+        {words.length === 1 ? 'יש שגיאת כתיב במילה אחת. היא לא נחשבת טעות, וכך כותבים אותה:' : 'יש שגיאות כתיב בכמה מילים. הן לא נחשבות טעות, וכך כותבים אותן:'}
+      </p>
+      {words.map((w) => (
+        <p key={w} className="principle" dir="ltr" lang="en">
+          <strong>{w}</strong>
+        </p>
+      ))}
+    </>
+  )
+}
+
+/**
+ * The explanation after a mistake. When every row has its own explanation, the rows that were wrong come first and
+ * the others are folded; otherwise the whole explanation is shown.
+ */
+function MissedRows({ q, values }: { q: Question; values: string[] }) {
+  const text = q.principle ?? ''
+  let k = 0
+  const ok = q.table!.rows.map((r) => r.filter((c) => c.blank).map(() => cellOk(q, values, k++)).every(Boolean))
+  const notes = rowNotes(text, ok.length)
+  if (!notes || ok.every((x) => x === ok[0])) return <Principle text={text} />
+  const pick = (want: boolean) => notes.rows.filter((_, r) => ok[r] === want).join('\n\n')
+  return (
+    <>
+      <Principle text={pick(false)} />
+      {notes.general && <Principle text={notes.general} />}
+      <details className="disclosure">
+        <summary>ההסבר לשורות שענית עליהן נכון</summary>
+        <div className="disclosure-body">
+          <Principle text={pick(true)} />
+        </div>
+      </details>
+    </>
+  )
 }
 
 const nextValue = (v: string) => (v === 'T' ? 'F' : 'T')
@@ -126,6 +193,11 @@ function Grid({
   const right = expected(q)
   const fill = isFill(q)
   let k = -1
+  // Once the answers are shown, the rows that were wrong are marked, unless all of them were.
+  let n = 0
+  const wrongRows = t.rows.map((r) => r.filter((c) => c.blank).map(() => marks[n++] === 'reveal').some(Boolean))
+  const missed = (r: number) => wrongRows[r] && !wrongRows.every(Boolean)
+  const tag = <span className="row-tag" dir="rtl">כאן טעית</span>
   // Only options to tap: each row is the sentence, with its options under it, using the full width.
   if (fill && allChoices(q))
     return (
@@ -133,7 +205,8 @@ function Grid({
         {t.rows.map((row, r) => {
           const english = row.some((c) => !c.blank && englishOnly(c.text))
           return (
-            <li key={r} className="choice-row" {...(english ? { dir: 'ltr' } : {})}>
+            <li key={r} className={`choice-row${missed(r) ? ' missed' : ''}`} {...(english ? { dir: 'ltr' } : {})}>
+              {missed(r) && tag}
               {meaningFirst(row).map((c, j) => {
                 if (!c.blank)
                   return c.text.trim() ? (
@@ -178,11 +251,12 @@ function Grid({
         </thead>
         <tbody>
           {t.rows.map((row, r) => (
-            <tr key={r}>
+            <tr key={r} className={missed(r) ? 'missed' : undefined}>
               {row.map((c, j) => {
                 if (!c.blank)
                   return (
                     <td key={j} className="tt-given" {...(englishOnly(c.text) ? { dir: 'ltr', lang: 'en' } : {})}>
+                      {j === row.findIndex((x) => !x.blank) && missed(r) && tag}
                       <Inline text={c.text} />
                     </td>
                   )
@@ -200,7 +274,12 @@ function Grid({
                   const numeric = /^-?[\d,.]+%?$/.test(right[i].trim())
                   return (
                     <td key={j}>
-                      {mark === 'reveal' ? (
+                      {mark === 'spell' ? (
+                        <span className="fill-cell reveal spell" aria-label={`${where}: ${slip(q, values, i)?.answer}`}>
+                          <bdi>{slip(q, values, i)?.answer}</bdi>
+                          <s className="fill-was">{values[i]}</s>
+                        </span>
+                      ) : mark === 'reveal' ? (
                         <span className="fill-cell reveal" aria-label={`${where}: ${right[i]}`}>
                           <bdi>{right[i]}</bdi>
                           {values[i] && <s className="fill-was">{values[i]}</s>}
@@ -258,6 +337,8 @@ const Legend = ({ q }: { q: Question }) => (
   </p>
 )
 
+const sameCell = (q: Question, a: string, b: string) => (isFill(q) ? same(a, b) : a === b)
+
 const setAt = (v: string[], i: number, x: string) => v.map((y, k) => (k === i ? x : y))
 
 /** Practice: fill, check; one more try after a miss; after two misses the right table is shown. */
@@ -278,9 +359,10 @@ export function PracticeTable({ q }: { q: Question }) {
 
   // After a miss, cells still holding the checked wrong value stay red until changed.
   const marks: Mark[] = draft.map((_, i) => {
+    if (lastV && slip(q, draft, i) && encodeTry(q, draft).split('|')[i] === normalizeCell(lastV[i])) return 'spell'
     if (solved) return 'right'
     if (failed) return cellOk(q, draft, i) ? 'right' : 'reveal'
-    if (lastV && encodeTry(q, [draft[i]]) === encodeTry(q, [lastV[i]]) && !cellOk(q, lastV, i)) return 'wrong'
+    if (lastV && sameCell(q, draft[i], lastV[i]) && !cellOk(q, lastV, i)) return 'wrong'
     return undefined
   })
   const wrongCount = lastV && !done ? lastV.filter((_, i) => !cellOk(q, lastV, i)).length : 0
@@ -307,6 +389,7 @@ export function PracticeTable({ q }: { q: Question }) {
             logTableAnswer(q, 'practice', draft, tries.length + 1)
             remember(practiceTry(q, draft) === q.answerId, tries.length ? 'hint' : 'none')
             tryAnswer(q.id, practiceTry(q, draft), q.answerId)
+            addSpellings(q.id, slips(q, draft).filter((w) => !lastV?.some((x) => x.includes(w))))
           }}
         >
           {!full ? 'מלא את כל התאים' : same ? 'שנה תא כדי לבדוק שוב' : 'בדיקה'}
@@ -324,13 +407,15 @@ export function PracticeTable({ q }: { q: Question }) {
         {solved && (
           <div className="verdict right">
             <p className="verdict-line">{tries.length === 1 ? 'נכון!' : 'נכון, בניסיון השני.'}</p>
+            <SpellingNote q={q} values={draft} />
             <Principle text={q.principle} />
           </div>
         )}
         {failed && (
           <div className="verdict wrong">
             <p className="verdict-line">{revealLine(q)}</p>
-            <Principle text={q.principle} />
+            <SpellingNote q={q} values={draft} />
+            <MissedRows q={q} values={draft} />
           </div>
         )}
       </div>
@@ -342,7 +427,7 @@ export function PracticeTable({ q }: { q: Question }) {
 export function QuizTable({ q, reveal }: { q: Question; reveal?: boolean }) {
   const p = useProgress()
   const values = decode(q, p.choices[q.id])
-  const marks: Mark[] | undefined = reveal ? values.map((_, i) => (cellOk(q, values, i) ? 'right' : 'reveal')) : undefined
+  const marks: Mark[] | undefined = reveal ? checkedMarks(q, values) : undefined
   const correct = tableCorrect(q, p.choices[q.id])
   return (
     <>
@@ -365,7 +450,8 @@ export function QuizTable({ q, reveal }: { q: Question; reveal?: boolean }) {
       {reveal && (
         <div className={`verdict ${correct ? 'right' : 'wrong'}`}>
           <p className="verdict-line">{correct ? 'נכון.' : revealLine(q)}</p>
-          <Principle text={q.principle} />
+          <SpellingNote q={q} values={values} />
+          <MissedRows q={q} values={values} />
         </div>
       )}
     </>
@@ -377,7 +463,7 @@ export function ReviewTable({ q, onAnswer }: { q: Question; onAnswer: (correct: 
   const [draft, setDraft] = useState<string[]>(() => decode(q, undefined))
   const [checked, setChecked] = useState(false)
   const correct = draft.every((_, i) => cellOk(q, draft, i))
-  const marks: Mark[] | undefined = checked ? draft.map((_, i) => (cellOk(q, draft, i) ? 'right' : 'reveal')) : undefined
+  const marks: Mark[] | undefined = checked ? checkedMarks(q, draft) : undefined
   const full = complete(q, draft)
   return (
     <div className="card question tt-question">
@@ -393,6 +479,7 @@ export function ReviewTable({ q, onAnswer }: { q: Question; onAnswer: (correct: 
           onClick={() => {
             setChecked(true)
             logTableAnswer(q, 'review', draft)
+            addSpellings(q.id, slips(q, draft))
             onAnswer(correct)
           }}
         >
@@ -400,10 +487,82 @@ export function ReviewTable({ q, onAnswer }: { q: Question; onAnswer: (correct: 
         </button>
       ) : (
         <div className={`verdict ${correct ? 'right' : 'wrong'}`} aria-live="polite">
-          <p className="verdict-line">{correct ? 'נכון! השאלה תחזור בעוד כמה ימים.' : 'השאלה תחזור מחר.'}</p>
-          <Principle text={q.principle} />
+          <p className="verdict-line">{correct ? 'נכון!' : revealLine(q)}</p>
+          <SpellingNote q={q} values={draft} />
+          <MissedRows q={q} values={draft} />
         </div>
       )}
     </div>
+  )
+}
+
+/** Where a "spell:<question id>:<word>" item comes from: the sentence, with only the word missing. Null when it is gone. */
+export function spellingItem(key: string, find: (qid: string) => Question | undefined) {
+  const [, qid, word] = key.split(':')
+  const q = find(qid)
+  if (!q?.table || !word) return null
+  for (const row of q.table.rows)
+    for (const c of row)
+      for (const answer of c.blank && !c.choices ? (c.v ?? '').split(' / ') : []) {
+        const parts = answer.split(' ')
+        const at = parts.findIndex((x) => x.toLowerCase() === word)
+        if (at < 0) continue
+        const gap = parts.map((x, i) => (i === at ? '___' : x)).join(' ')
+        const text = row.find((x) => !x.blank && x.text.includes('___'))?.text.replace('___', gap) ?? gap
+        return { q, word: parts[at], text }
+      }
+  return null
+}
+
+/** Spaced review of one word that was misspelled: the sentence, the first letter and the length, and one try. */
+export function ReviewSpelling({ q, word, text, onAnswer }: { q: Question; word: string; text: string; onAnswer: (correct: boolean) => void }) {
+  const [draft, setDraft] = useState('')
+  const [checked, setChecked] = useState(false)
+  const correct = same(draft, word)
+  return (
+    <form
+      className="card question"
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (checked || !draft.trim()) return
+        setChecked(true)
+        logTable({ ...q, skill: 'איות' }, 'spelling', [draft], [word], correct)
+        onAnswer(correct)
+      }}
+    >
+      <p className="recall-prompt">כתוב את המילה החסרה, ושים לב לאיות.</p>
+      <p dir="ltr" lang="en">
+        <Inline text={text} />
+      </p>
+      <p className="meta">
+        המילה מתחילה באות <bdi>{word[0]}</bdi>, ויש בה {word.length} אותיות.
+      </p>
+      <input
+        className={`fill-cell spell-input${checked ? (correct ? ' right' : ' wrong') : ''}`}
+        value={draft}
+        readOnly={checked}
+        autoCapitalize="off"
+        autoCorrect="off"
+        autoComplete="off"
+        spellCheck={false}
+        dir="ltr"
+        aria-label="המילה החסרה"
+        onChange={(e) => setDraft(e.target.value)}
+      />
+      {!checked ? (
+        <button className="btn primary" disabled={!draft.trim()}>
+          בדיקה
+        </button>
+      ) : (
+        <div className={`verdict ${correct ? 'right' : 'wrong'}`} aria-live="polite">
+          <p className="verdict-line">{correct ? 'נכון!' : 'לא מדויק. כך כותבים את המילה:'}</p>
+          {!correct && (
+            <p className="principle" dir="ltr" lang="en">
+              <strong>{word}</strong>
+            </p>
+          )}
+        </div>
+      )}
+    </form>
   )
 }

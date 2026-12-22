@@ -64,12 +64,8 @@ export function Interlude({ offered, onDone }: { offered: Offered; onDone: () =>
         <Inline text={it.intro} />
       </p>
       <div className="prose q-prompt">
-        <p {...ltr(it.prompt)}>
-          <Inline text={it.prompt} />
-        </p>
-        <p>
-          <Inline text={it.task} />
-        </p>
+        <Paras text={it.prompt} />
+        <Paras text={it.task} />
       </div>
 
       {typedAnswer && (

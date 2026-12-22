@@ -518,6 +518,22 @@ export function reviewAnswer(key: string, correct: boolean) {
   })
 }
 
+/**
+ * Words misspelled in an answer whose form was right: each returns as a short spelling question of its own,
+ * under "spell:<question id>:<word>". A word misspelled again goes back to the first box.
+ */
+export function addSpellings(qid: string, words: string[]) {
+  if (!words.length) return
+  update((p) => {
+    const srs = { ...p.srs }
+    for (const word of words) {
+      const known = Object.keys(srs).find((k) => k.startsWith('spell:') && k.endsWith(`:${word}`))
+      srs[known ?? `spell:${qid}:${word}`] = known ? { ...srs[known], ...schedule(0) } : schedule(1)
+    }
+    return { ...p, srs }
+  })
+}
+
 /** "שמור לחזרה": the item joins the review queue for today, or leaves it when tapped again. */
 export function toggleSaved(key: string) {
   update((p) => {

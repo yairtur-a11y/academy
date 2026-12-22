@@ -53,7 +53,7 @@ export const HomeOwl = () => <img className="home-owl" src={homeOwl} alt="" widt
  * The address is checked too: a very quick second tap comes before the course home is on screen.
  */
 export const HomeButton = ({ top }: { top?: boolean }) => (
-  <IconButton label={top ? 'בית האקדמיה' : 'בית'} onClick={() => (top || location.hash === href('') ? goApp('') : go(''))}>
+  <IconButton label="בית" onClick={() => (top || location.hash === href('') ? goApp('') : go(''))}>
     <HomeOwl />
   </IconButton>
 )
