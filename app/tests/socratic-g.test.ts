@@ -6,6 +6,12 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { chooseAfter, grade, numberIn, type Sequence } from '../src/socratic-core.ts'
 
+test('a thousand or more in a unit of thousands is read as it is written', () => {
+  const step = { id: 's1', kind: 'number' as const, prompt: 'p', answer: 1400, unit: 'אלף ש״ח', explanation: 'e' }
+  for (const a of ['1400', '1,400', '1400 אלף', '1,400 אלף ש״ח', '1,400,000', '1,400,000 ש״ח']) assert.equal(grade(step, a).right, true, a)
+  for (const a of ['1.4', '1400 ש״ח', '140', '']) assert.notEqual(grade(step, a).right, true, a)
+})
+
 const built = (id: string) => JSON.parse(readFileSync(new URL(`../src/content/courses/${id}.json`, import.meta.url), 'utf8'))
 const LOGIC = built('logic')
 const MA = built('mergers-acquisitions')
@@ -58,5 +64,6 @@ test('a number answer is read in the step unit, and a plain unit keeps its scale
   assert.equal(numberIn('2.5 מיליון', 'דולר'), 2_500_000)
   assert.equal(numberIn('2.5', 'מיליון דולר'), 2.5)
   assert.equal(numberIn('40%', '%'), 40)
+  for (const a of ['34', '34%', '34 אחוז', '34 אחוזים']) assert.equal(numberIn(a, 'אחוזים'), 34, a)
   assert.equal(numberIn('אין לי מושג', 'מיליון דולר'), null)
 })

@@ -144,6 +144,7 @@ export function numberIn(answer: string, unit?: string): number | null {
   let a = answer.trim()
   if (unit) a = a.split(unit.trim()).join(' ').trim()
   a = a.replace(words, '').trim()
+  if (unit && unitKind(unit) === 'pct') a = a.replace(/\s*(אחוזים|אחוז|%)$/, '')
   const n = parseNumber(a)
   if (n === null || !unit) return n
   const scale = /מיליון|\bm\b|million/i.test(unit) ? 1e6 : /אלף|\bk\b|thousand/i.test(unit) ? 1e3 : 1
@@ -161,8 +162,11 @@ export function grade(step: Step, answer: string): Graded {
       return { right: step.accept.some((a) => normalizeTyped(a) === normalizeTyped(answer)) }
     case 'number': {
       if (unitClash(answer, step.unit)) return { right: null, clash: true, feedback: `כתוב את התשובה ב${step.unit}, בלי יחידה אחרת. למשל: 10.` }
-      const n = numberIn(answer, step.unit)
-      return { right: n !== null && Math.abs(n - step.answer) <= (step.tolerance ?? 0) }
+      const fits = (n: number | null) => n !== null && Math.abs(n - step.answer) <= (step.tolerance ?? 0)
+      // "1400" for "אלף ש״ח" is already in the step's unit, though numberIn reads a number that large as written in
+      // full. An answer that names a currency without the scale ("1400 ש״ח") is not read that way.
+      const bare = !(unitKind(answer) && scaleOf(answer) === 1)
+      return { right: fits(numberIn(answer, step.unit)) || (bare && fits(numberIn(answer.replace(step.unit ?? '', '')))) }
     }
     default:
       return { right: null } // open and reveal: not checked here
