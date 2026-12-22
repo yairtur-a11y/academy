@@ -77,7 +77,8 @@ function PersonCard({ person: x, back, onBack, onGo }: { person: Person; back?: 
   useEffect(() => {
     const sheet = ref.current?.closest<HTMLElement>('.sheet')
     sheet?.scrollTo(0, 0)
-    sheet?.focus()
+    // The button that led here is gone, and the focus with it. On the first card the sheet takes the focus itself.
+    if (document.activeElement === document.body) sheet?.focus()
   }, [])
   const { links, hidden } = linksOf(timeline!, x.name, completed)
   return (
