@@ -44,10 +44,17 @@ export function IconButton({
   )
 }
 
-export const HomeButton = ({ onClick }: { onClick?: () => void }) => (
-  <IconButton label="בית" onClick={onClick ?? (() => go(''))}>
-    {/* The home button is the academy's owl. */}
-    <img className="home-owl" src={homeOwl} alt="" width={32} height={32} />
+/** The academy's owl, the picture on every way home. */
+export const HomeOwl = () => <img className="home-owl" src={homeOwl} alt="" width={32} height={32} />
+
+/**
+ * The owl goes one level up: from a page in a course to the course home, and from there (`top`) to the academy home.
+ * The course home has its own owl at the same place (App.tsx), so two taps in a row reach the academy from anywhere.
+ * The address is checked too: a very quick second tap comes before the course home is on screen.
+ */
+export const HomeButton = ({ top }: { top?: boolean }) => (
+  <IconButton label={top ? 'בית האקדמיה' : 'בית'} onClick={() => (top || location.hash === href('') ? goApp('') : go(''))}>
+    <HomeOwl />
   </IconButton>
 )
 

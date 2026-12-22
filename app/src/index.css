@@ -708,9 +708,11 @@ bdi { unicode-bidi: isolate; }
 .course-band .band-kind { margin: 0 0 2px; font-size: 0.8rem; font-weight: 600; opacity: 0.8; }
 .band-back {
   position: absolute; inset-inline-start: 6px; inset-block-start: calc(14px + env(safe-area-inset-top));
-  min-block-size: 44px; display: inline-flex; align-items: center; padding-inline: 10px;
+  min-block-size: 44px; display: inline-flex; align-items: center; gap: 8px; padding-inline: 10px;
   color: #fff; text-decoration: none; font-size: 0.9rem; opacity: 0.9;
 }
+/* Two quick taps on the owl are two steps up, not a zoom. */
+.icon-btn, .band-back { touch-action: manipulation; }
 .band-back:focus-visible { outline: 2px solid #fff; border-radius: 10px; }
 .course-lede { margin-block-end: 14px; }
 
@@ -1012,7 +1014,7 @@ h2 { font-weight: 700; }
 .owl.owl-start { justify-content: flex-start; margin-block: 12px 4px; }
 .tool > .owl, .syllabus > .owl { margin-block: 14px 4px; }
 .owl-en .owl-bubble { border-radius: 18px 18px 18px 4px; } /* the tail points at the owl, now on the left */
-.icon-btn .home-owl { display: block; inline-size: 32px; block-size: 32px; }
+:is(.icon-btn, .band-back) .home-owl { display: block; inline-size: 32px; block-size: 32px; }
 
 /* ---------- lesson bars (14.12.2026): a steel blue top bar and a floating white steps card ---------- */
 

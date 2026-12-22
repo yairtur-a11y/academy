@@ -33,7 +33,7 @@ import { SettingsPage } from './Settings'
 import { FeedbackPage, ReviewNotice } from './Feedback'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
 import { useSyncStopped } from './sync'
-import { HomeButton, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go, goApp, href } from './ui'
+import { HomeButton, HomeOwl, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go, goApp, href } from './ui'
 
 // Hash routes: #/ (academy home) · #/settings, and inside a course (#/<course>/…):
 //   #/<course> · /syllabus · /glossary · /summaries · /notes · /review
@@ -164,6 +164,7 @@ export default function App() {
       {/* A lesson in the book look has its own quiet header instead of the bar. */}
       {!(p.bookLook && !isAcademy && !isSettings && rest[0] === 'lesson') && <DeskBar
         isAcademy={isAcademy}
+        isCourseHome={view.type === Home}
         lessonId={!isAcademy && !isSettings && rest[0] === 'lesson' && getLesson(rest[1]) ? rest[1] : null}
         noteHere={rest[2] !== 'done'}
       />}
@@ -179,14 +180,14 @@ export default function App() {
  * (home, lesson list and settings on the right; in a lesson, settings moves to the left beside the note). The screens' own top buttons are
  * hidden there by the CSS; on a phone this bar is hidden and the screens keep their buttons.
  */
-function DeskBar({ isAcademy, lessonId, noteHere }: { isAcademy: boolean; lessonId: string | null; noteHere: boolean }) {
+function DeskBar({ isAcademy, isCourseHome, lessonId, noteHere }: { isAcademy: boolean; isCourseHome: boolean; lessonId: string | null; noteHere: boolean }) {
   const p = useProgress()
   const lesson = lessonId ? getLesson(lessonId) : null
   const unit = lesson ? getUnit(lesson.unitId) : null
   return (
     <nav className={`desk-bar${lesson ? ' in-lesson' : ''}`} aria-label="ניווט ראשי">
       <div className="top-actions">
-        <HomeButton onClick={isAcademy ? () => goApp('') : undefined} />
+        <HomeButton top={isAcademy || isCourseHome} />
         {!isAcademy && <SyllabusButton />}
         {!lesson && <SettingsButton />}
       </div>
@@ -439,7 +440,8 @@ function Home() {
     <main className="page home">
       <header className="academy-band course-band">
         <a className="band-back" href="#/">
-          <span aria-hidden="true">›</span> כל הקורסים
+          <HomeOwl />
+          כל הקורסים
         </a>
         <SettingsButton />
         <Owl
