@@ -390,7 +390,7 @@ function tableView({ d, s, seed, move }: Play<TableGame>): View {
         <strong>{one ? 'התוצאה:' : `סך הכול ב-${n} סבבים:`}</strong> <Both names={d.names} pay={total} />
       </p>
     ),
-    rule: ruleText(t, rival, d.names[1]) + (t.slip && t.slip <= n ? ` בסבב ${t.slip} הייתה טעות מכוונת, ונבחר ההפך ממה שהכלל קובע.` : ''),
+    rule: ruleText(t, rival, d.names[1]) + (t.slip && t.slip <= n ? ` בסבב ${t.slip} הצד השני טעה, ונבחר ההפך ממה שהכלל קובע.` : ''),
     compare: (
       <>
         <Compare
@@ -688,7 +688,7 @@ function talkView({ d, s, move }: Play<Extract<OfferGame, { offer: Offer }>>): V
     ),
     rule: (
       <>
-        {d.names[1]} מוותר בכל סבב בדיוק כמו שאתה ויתרת, עד הגבול שלו: <N v={a.floor} unit={u} />. הצעה ראשונה {a.open > a.floor ? 'נמוכה' : 'גבוהה'} מ-
+        {d.names[1]} מוותר בכל סבב בדיוק כמו שאתה ויתרת, עד הגבול שלו: <N v={a.floor} unit={u} />. אם חזרת בך מהצעה ואחר כך חזרת אליה, זה לא נחשב ויתור חדש. הצעה ראשונה {a.open > a.floor ? 'נמוכה' : 'גבוהה'} מ-
         <N v={a.walk} unit={u} /> גורמת לו לפרוש.
       </>
     ),
