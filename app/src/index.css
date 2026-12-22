@@ -846,6 +846,11 @@ span.fill-cell.reveal { inline-size: auto; min-inline-size: 6.5em; max-inline-si
 
 /* fill table: a blank answered by tapping one of its options */
 .cell-choices { display: flex; flex-direction: column; gap: 6px; min-inline-size: 8.5em; max-inline-size: 11em; }
+/* On a phone a label column and a choice column must fit side by side, or the buttons are cut off. */
+@media (max-width: 420px) {
+  .fill-table td.tt-given { min-inline-size: 7.5em; }
+  .fill-table .cell-choices { min-inline-size: 7em; }
+}
 .cell-choice {
   padding: 6px 10px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface);
   font: inherit; font-size: 0.92rem; color: inherit; white-space: normal; text-align: center; cursor: pointer;
