@@ -688,7 +688,7 @@ function talkView({ d, s, move }: Play<Extract<OfferGame, { offer: Offer }>>): V
     ),
     rule: (
       <>
-        {d.names[1]} מוותר בכל סבב בדיוק כמו שאתה ויתרת, עד הגבול שלו: <N v={a.floor} unit={u} />. הצעה ראשונה {a.open > a.floor ? 'נמוכה' : 'גבוהה'} מ-
+        {d.names[1]} מוותר בכל סבב בדיוק כמו שאתה ויתרת, עד הגבול שלו: <N v={a.floor} unit={u} />. אם חזרת בך מהצעה ואחר כך חזרת אליה, זה לא נחשב ויתור חדש. הצעה ראשונה {a.open > a.floor ? 'נמוכה' : 'גבוהה'} מ-
         <N v={a.walk} unit={u} /> גורמת לו לפרוש.
       </>
     ),
