@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { parseArgument } from '../scripts/argument.mjs'
 import {
-  EMPTY_FREE, NO_DOUBT, addStep, apply, canPredict, canSupport, evaluate, freeMap, freeText, hasCircle, judge, readyFree, sameSteps,
+  EMPTY_FREE, NO_DOUBT, addStep, apply, canPredict, canSupport, evaluate, freeMap, freeText, hasCircle, judge, placed, readyFree, sameSteps,
   type ArgMap, type Step,
 } from '../src/argument-core.ts'
 
@@ -57,6 +57,11 @@ test('objections: to a premise, to a step, and to the conclusion', () => {
   assert.deepEqual(apply(m, NO_DOUBT, { k: 'claim', id: '2' }).fallen, ['2'])
   assert.deepEqual(apply(m, NO_DOUBT, { k: 'step', i: 1 }).rejected, [1])
   assert.deepEqual(apply(m, NO_DOUBT, { k: 'claim', id: '4' }), NO_DOUBT)
+  // A word that shifts breaks its own step, and the separate reason stays.
+  const word = { k: 'word', word: 'w', i: 0 } as const
+  assert.equal(evaluate(m, apply(m, NO_DOUBT, word))['4'], 'fewer')
+  assert.ok(placed('word', word) && placed('s0', word))
+  assert.ok(!placed('s1', word) && !placed('c1', word) && !placed('word', { k: 'step', i: 0 }))
 })
 
 test('a map is judged by its support, not by the order it was built in', () => {
@@ -109,7 +114,7 @@ test('the demo has the four modes', () => {
   assert.deepEqual(maps.map((m) => m.mode), ['build', 'critique', 'check', 'free'])
   assert.equal(end(maps[0], ['3']), 'fewer')
   assert.equal(end(maps[2], ['1']), 'fewer')
-  assert.deepEqual(maps[1].objections.map((o: Any) => o.target.k), ['claim', 'step', 'claim'])
+  assert.deepEqual(maps[1].objections.map((o: Any) => o.target.k), ['claim', 'step', 'word', 'claim'])
 })
 
 // ---------- the converter ----------
@@ -155,6 +160,8 @@ test('converter: what stops the build', () => {
     [src(`${Array.from({ length: 9 }, (_, i) => `${i + 1}: א`).join('\n')}\nמסקנה: 9\nתמיכה: 1+2+3+4+5+6+7+8 > מסקנה`), /at most 8/],
     [src('1: א\nמסקנה: ב\nתמיכה: 1 > מסקנה'), /number the conclusion/],
     [src(`${LINKED}\nהתנגדות: נגד\nמענה: כן`, 'ביקורת'), /has no "תוקפת:"/],
+    [src(`${LINKED}\nהתנגדות: נגד\nתוקפת: מילה חופש\nמענה: כן`, 'ביקורת'), /should look like/],
+    [src(`${LINKED}\nהתנגדות: נגד\nתוקפת: מילה חופש | 2\nמענה: כן`, 'ביקורת'), /should name the step/],
     [src(LINKED, 'ביקורת'), /needs "חיזוי:" or "התנגדות:"/],
     [src(`${LINKED}\nהתנגדות: נגד\nתוקפת: 1 > מסקנה\nמענה: כן`, 'ביקורת'), /not one of/],
     [src('', 'חופשית'), /needs "תשובת מופת:"/],

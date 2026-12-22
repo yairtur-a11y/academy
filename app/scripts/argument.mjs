@@ -124,11 +124,16 @@ export function parseArgument(src, where, t) {
     if (!o.target) fail(`the objection "${o.text.slice(0, 30)}" has no "תוקפת:"`)
     if (!o.reply) fail(`the objection "${o.text.slice(0, 30)}" has no "מענה:"`)
     let target = null
-    if (o.target.includes('>')) {
-      const s = step(o.target)
+    const word = o.target.match(/^מילה\s+([^|]+)\|(.+)$/)
+    const move = word ? word[2].trim() : o.target
+    if (/^מילה\s/.test(o.target) && !word) fail(`"תוקפת: ${o.target}" should look like "מילה חופש | 1 + 2 > מסקנה"`)
+    else if (move.includes('>')) {
+      const s = step(move)
       const i = steps.findIndex((x) => sameSteps([x], [s]))
       if (i < 0) fail(`"תוקפת: ${o.target}" is not one of the "תמיכה:" lines`)
-      target = { k: 'step', i }
+      target = word ? { k: 'word', word: word[1].trim(), i } : { k: 'step', i }
+    } else if (word) {
+      fail(`"תוקפת: ${o.target}" should name the step that the word breaks, after "|"`)
     } else if (o.target) target = { k: 'claim', id: id(o.target) }
     return { text: o.text, target, reply: o.reply }
   })

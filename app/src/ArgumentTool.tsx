@@ -4,7 +4,7 @@ import { logTool } from './log'
 import { activeLessonId, setToolState, setWriting, useProgress } from './progress'
 import { Blocks, Inline, OptionWhy } from './Text'
 import {
-  EMPTY_FREE, MAX_CLAIMS, MAX_TEXT, NO_DOUBT, addStep, apply, canSupport, countFree, cut, evaluate, freeMap, freeText, judge, readyFree, sameSteps, targetKey,
+  EMPTY_FREE, MAX_CLAIMS, MAX_TEXT, NO_DOUBT, addStep, apply, canSupport, countFree, cut, evaluate, freeMap, freeText, judge, placed, readyFree, sameSteps, targetKey,
   type ArgMap, type Doubt, type Free, type Mistake, type State, type Step, type Target,
 } from './argument-core.ts'
 
@@ -533,13 +533,14 @@ function ObjectionStep({
   onChange: (h: Handled, answer?: { mine: string; ok: boolean; real: string }) => void
 }) {
   const label = (t: Target) =>
-    t.k === 'claim' ? (t.id === d.conclusion ? 'המסקנה עצמה' : nameOf(d, t.id)) : stepName(d, d.steps[t.i])
+    t.k === 'claim' ? (t.id === d.conclusion ? 'המסקנה עצמה' : nameOf(d, t.id)) : t.k === 'step' ? stepName(d, d.steps[t.i]) : 'המשמעות של מילה'
   const targets: Target[] = [
     ...d.claims.filter((c) => c.id !== d.conclusion && !d.background.includes(c.id)).map((c): Target => ({ k: 'claim', id: c.id })),
     ...d.steps.map((_, i): Target => ({ k: 'step', i })),
+    // Offered on every objection of a map that has one, so its place doesn't give the answer away.
+    ...(d.objections.some((x) => x.target.k === 'word') ? [{ k: 'word', word: '', i: 0 } as Target] : []),
     { k: 'claim', id: d.conclusion },
   ]
-  const real = targetKey(o.target)
   const end = hitsEnd(d, o)
   // What the learner holds now: nothing falls until the objection is accepted, and it returns if the reply convinced.
   const holds = h.accept && h.stay !== false
@@ -562,7 +563,7 @@ function ObjectionStep({
               className={`chip${h.target === k ? ' on' : ''}`}
               aria-pressed={h.target === k}
               disabled={!!h.target}
-              onClick={() => onChange({ target: k }, { mine: `התנגדות ${n + 1} תוקפת: ${label(t)}`, ok: k === real, real: `התנגדות ${n + 1} תוקפת: ${label(o.target)}` })}
+              onClick={() => onChange({ target: k }, { mine: `התנגדות ${n + 1} תוקפת: ${label(t)}`, ok: placed(k, o.target), real: `התנגדות ${n + 1} תוקפת: ${label(o.target)}` })}
             >
               {label(t)}
             </button>
@@ -571,9 +572,15 @@ function ObjectionStep({
       </div>
       {h.target && (
         <>
-          <Verdict ok={h.target === real}>
-            {h.target === real ? 'נכון.' : 'לא מדויק.'} היא תוקפת את {label(o.target)}.
+          <Verdict ok={placed(h.target, o.target)}>
+            {placed(h.target, o.target) ? 'נכון.' : 'לא מדויק.'} היא תוקפת את {label(o.target)}
+            {o.target.k === 'word' && ` ״${o.target.word}״`}.
           </Verdict>
+          {o.target.k === 'word' && (
+            <p>
+              ״{o.target.word}״ מקבלת בטיעון שתי משמעויות, ולכן {stepName(d, d.steps[o.target.i])} לא מחזיק. כדי להציל אותו צריך משמעות אחת לכל אורך הטיעון.
+            </p>
+          )}
           {o.target.k === 'step' && <p>גם מי שמקבל את ההנחות יכול לטעון שהמסקנה לא נובעת מהן.</p>}
           <p className="meta">האם אתה מקבל אותה?</p>
           <div className="role-choices" role="group" aria-label="האם אתה מקבל את ההתנגדות">

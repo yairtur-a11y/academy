@@ -100,9 +100,15 @@ export const canSupport = (map: ArgMap, steps: Step[], to: string) =>
 
 // ---------- objections ----------
 
-/** What an objection attacks: a claim, or the move from premises to a claim (a step). */
-export type Target = { k: 'claim'; id: string } | { k: 'step'; i: number }
-export const targetKey = (t: Target) => (t.k === 'claim' ? `c${t.id}` : `s${t.i}`)
+/**
+ * What an objection attacks: a claim, the move from premises to a claim (a step), or a word that means one thing
+ * in one premise and another in the next. The word breaks the step that it holds together.
+ */
+export type Target = { k: 'claim'; id: string } | { k: 'step'; i: number } | { k: 'word'; word: string; i: number }
+export const targetKey = (t: Target) => (t.k === 'claim' ? `c${t.id}` : t.k === 'step' ? `s${t.i}` : 'word')
+
+/** Pointing at the step that a shifting word breaks is right too: it is the same place, named less exactly. */
+export const placed = (key: string, t: Target) => key === targetKey(t) || (t.k === 'word' && key === `s${t.i}`)
 
 /**
  * What an accepted objection does. Against the conclusion it changes nothing by itself: it is a reason on the other
