@@ -72,7 +72,9 @@ export function judge(mine: Step[], accepted: Step[][], background: string[]): '
   if (!mine.length) return 'empty'
   if (accepted.some((a) => sameSteps(a, mine))) return 'right'
   if (mine.some((s) => s.from.some((f) => background.includes(f)) || background.includes(s.to))) return 'background'
-  const real = accepted[0]
+  // An unfinished map is compared to the accepted structure it is part of, and to the first one when it fits none.
+  const fits = (a: Step[]) => mine.every((m) => a.some((r) => r.to === m.to && m.from.every((f) => r.from.includes(f))))
+  const real = accepted.find(fits) ?? accepted[0]
   if (mine.some((s) => s.from.some((f) => above(real, s.to).has(f)))) return 'reversed'
   for (const m of mine) {
     const groups = real.filter((r) => r.to === m.to)
@@ -84,7 +86,7 @@ export function judge(mine: Step[], accepted: Step[][], background: string[]): '
     if (new Set(parts.flatMap((m) => m.from)).size === r.from.length) return 'split'
   }
   // Everything drawn is right, but something is not drawn yet.
-  if (mine.every((m) => real.some((r) => r.to === m.to && m.from.every((f) => r.from.includes(f))))) return 'missing'
+  if (fits(real)) return 'missing'
   return 'place'
 }
 

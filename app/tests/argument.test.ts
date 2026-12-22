@@ -90,6 +90,14 @@ test('a second accepted structure is right too', () => {
   assert.equal(judge(b, [a], []), 'merged')
 })
 
+test('part of a second accepted structure is unfinished, not wrong', () => {
+  const a = [step('1+4+6>5'), step('3+5>2')]
+  const b = [step('3>6'), ...a]
+  assert.equal(judge([step('3>6')], [a, b], []), 'missing')
+  assert.equal(judge([step('3>6'), step('1+4+6>5')], [a, b], []), 'missing')
+  assert.notEqual(judge([step('3>6')], [a], []), 'missing')
+})
+
 test('building refuses circles and repeats', () => {
   const m = map(4, '4', '1>3', '3>4')
   assert.ok(hasCircle([step('1>2'), step('2>1')]))
