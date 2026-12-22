@@ -1,0 +1,102 @@
+{
+  "welcome": {
+    "en": [
+      "Welcome back!",
+      "Ready to learn?"
+    ],
+    "he": [
+      "טוב שחזרת!",
+      "מוכנים להתחיל?"
+    ]
+  },
+  "curious": {
+    "en": [
+      "What’s next?",
+      "Let’s keep going."
+    ],
+    "he": [
+      "מה הצעד הבא?",
+      "ממשיכים?"
+    ]
+  },
+  "reading": {
+    "en": [
+      "Let’s find the subject.",
+      "Let’s look closely."
+    ],
+    "he": [
+      "נקרא יחד.",
+      "נתבונן בדוגמה."
+    ]
+  },
+  "thinking": {
+    "en": [
+      "Your turn!",
+      "Give it a try."
+    ],
+    "he": [
+      "עכשיו תורך!",
+      "שווה לנסות."
+    ]
+  },
+  "hint": {
+    "en": [
+      "What’s ready?",
+      "Which thing is ready?"
+    ],
+    "he": [
+      "צריך רמז?",
+      "מה הנתון החשוב?"
+    ]
+  },
+  "encourage": {
+    "en": [
+      "Almost! Try again.",
+      "Take another look."
+    ],
+    "he": [
+      "כמעט!",
+      "ננסה שוב?"
+    ]
+  },
+  "correct": {
+    "en": [
+      "Exactly!",
+      "You got it!"
+    ],
+    "he": [
+      "בדיוק!",
+      "יפה מאוד!"
+    ]
+  },
+  "review": {
+    "en": [
+      "Remember this one?",
+      "Let’s review."
+    ],
+    "he": [
+      "זוכרים את זה?",
+      "זמן לחזרה קצרה."
+    ]
+  },
+  "celebrate": {
+    "en": [
+      "Well done!",
+      "Nice work!"
+    ],
+    "he": [
+      "כל הכבוד!",
+      "עבודה יפה!"
+    ]
+  },
+  "graduate": {
+    "en": [
+      "Unit complete!",
+      "You did it!"
+    ],
+    "he": [
+      "היחידה הושלמה!",
+      "עשית את זה!"
+    ]
+  }
+}

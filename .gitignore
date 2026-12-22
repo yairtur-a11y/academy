@@ -10,3 +10,7 @@ sources/
 
 # the learner's answer log, exported from the app (personal, never published)
 learning-log/
+
+# private working material: archive of finished work, planning, reviews (local only, never published)
+_private/
+Academy Upgrade/

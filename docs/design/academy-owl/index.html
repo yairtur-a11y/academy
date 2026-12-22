@@ -1,0 +1,23 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>האקדמיה · הינשוף</title><link rel="stylesheet" href="theme.css">
+<main><div><small>האקדמיה  /  תצוגת עיצוב</small><h1>הינשוף לאורך השיעור</h1><nav><button onclick="show(0)"><img alt="" src="owl/welcome.svg">בית</button><button onclick="show(1)"><img alt="" src="owl/curious.svg">קורס</button><button onclick="show(2)"><img alt="" src="owl/reading.svg">קריאה</button><button onclick="show(3)"><img alt="" src="owl/thinking.svg">תרגול</button><button onclick="show(4)"><img alt="" src="owl/hint.svg">רמז</button><button onclick="show(5)"><img alt="" src="owl/encourage.svg">עידוד</button><button onclick="show(6)"><img alt="" src="owl/correct.svg">הצלחה</button><button onclick="show(7)"><img alt="" src="owl/review.svg">חזרה</button><button onclick="show(8)"><img alt="" src="owl/celebrate.svg">סיום</button><button onclick="show(9)"><img alt="" src="owl/graduate.svg">תעודה</button></nav><footer>בחרו מצב או נסו לענות על השאלה. ההדגמה אינה שומרת התקדמות.</footer></div><article aria-live="polite"></article></main>
+<script>
+const lines={"welcome":{"en":["Welcome back!","Ready to learn?"],"he":["טוב שחזרת!","מוכנים להתחיל?"]},"curious":{"en":["What’s next?","Let’s keep going."],"he":["מה הצעד הבא?","ממשיכים?"]},"reading":{"en":["Let’s find the subject.","Let’s look closely."],"he":["נקרא יחד.","נתבונן בדוגמה."]},"thinking":{"en":["Your turn!","Give it a try."],"he":["עכשיו תורך!","שווה לנסות."]},"hint":{"en":["What’s ready?","Which thing is ready?"],"he":["צריך רמז?","מה הנתון החשוב?"]},"encourage":{"en":["Almost! Try again.","Take another look."],"he":["כמעט!","ננסה שוב?"]},"correct":{"en":["Exactly!","You got it!"],"he":["בדיוק!","יפה מאוד!"]},"review":{"en":["Remember this one?","Let’s review."],"he":["זוכרים את זה?","זמן לחזרה קצרה."]},"celebrate":{"en":["Well done!","Nice work!"],"he":["כל הכבוד!","עבודה יפה!"]},"graduate":{"en":["Unit complete!","You did it!"],"he":["היחידה הושלמה!","עשית את זה!"]}},keys=Object.keys(lines),labels=["בית","קורס","קריאה","תרגול","רמז","עידוד","הצלחה","חזרה","סיום","תעודה"]
+const btn=(i,t,c='primary')=>'<button class="'+c+'" onclick="show('+i+')">'+t+'</button>'
+function show(i){
+let k=keys[i],question='<p dir="ltr" lang="en">The list of clients ___ ready.</p>'+btn(6,'is','')+btn(5,'are','')
+let content=[
+'<h2>טוב שחזרת</h2><section>הקורס שלך<h2>אנגלית מדויקת</h2>יחידה 1 מתוך 7</section>'+btn(1,'להמשך הקורס'),
+'<h2>אנגלית מדויקת</h2><section>יחידה 01<h2>התאמה בין נושא לפועל</h2><bdi>3/4</bdi> מפגשים הושלמו<progress value="3" max="4"></progress>'+btn(7,'למבדק · 15 דקות')+'</section>'+btn(2,'למפגש 04',''),
+'<h2>מה קובע את צורת הפועל?</h2><p dir="ltr">The <strong>list</strong> of clients <strong>is</strong> ready.</p>מה מוכן? הרשימה. המילים <bdi>of clients</bdi> מתארות את הרשימה. לכן הפועל מתאים ל־<bdi>list</bdi>, ביחיד.'+btn(3,'לתרגול'),
+'<h2>איזה פועל מתאים?</h2>'+question+btn(4,'רמז',''),
+'<section>מה מוכן כאן, הרשימה או הלקוחות?</section>'+question,
+'<section>בחרת <bdi>are</bdi>. הלקוחות אמנם רבים, אבל מה שמוכן הוא הרשימה. נסה שוב.</section>'+question,
+'<p dir="ltr">The list of clients <b>is</b> ready.</p><section>נכון. יש רשימה אחת, ולכן בוחרים <bdi>is</bdi>.</section>'+btn(8,'לסיכום'),
+'<h2>חזרה קצרה</h2><p dir="ltr">The keys to the office ___ here.</p>'+btn(9,'are','')+btn(10,'is',''),
+'<h2>סיימת את המפגש</h2><section>כדי לבחור פועל, כדאי לזהות קודם על מי או על מה מדברים.</section>'+btn(7,'לחזרה קצרה')+btn(1,'לקורס',''),
+'<h2>סיימת את היחידה</h2><section>המפתחות הם הנושא. לכן אומרים <bdi>The keys to the office are here.</bdi></section>'+btn(0,'לבית')]
+if(i===10){show(7);document.querySelector('h2').textContent='כמה מפתחות יש?';return}
+document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+document.querySelector('article').innerHTML='<header>אנגלית מדויקת <span>'+labels[i]+'</span></header><aside><img src="owl/'+k+'.svg" alt=""><b dir="ltr" lang="en">'+lines[k].en[0]+'</b></aside>'+content[i]
+}show(3)
+</script></html>
