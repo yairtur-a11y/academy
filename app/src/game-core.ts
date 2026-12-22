@@ -314,7 +314,7 @@ export function playTalk(d: Offer, moves: (number | string)[]): { talk: Talk[]; 
     if (m === 'accept') return { talk, standing, end: { end: 'deal', price: standing } }
     const x = m as number
     if (prev === null && (a.walk - x) * dir > 0) return { talk: [{ mine: x, theirs: standing }], standing, end: { end: 'walked' } }
-    if ((x - standing) * dir >= 0) return { talk: [...talk, { mine: x, theirs: standing }], standing, end: { end: 'deal', price: standing } }
+    if (prev === null && (x - standing) * dir >= 0) return { talk: [{ mine: x, theirs: standing }], standing, end: { end: 'deal', price: standing } }
     if (prev !== null) {
       const next: number = standing - Math.max(0, (x - prev) * dir) * dir
       standing = (next - a.floor) * dir < 0 ? a.floor : next

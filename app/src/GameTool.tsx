@@ -226,7 +226,7 @@ const History = ({ children }: { children: ReactNode[] }) =>
   children.length ? <ol className="game-history" aria-live="polite">{children}</ol> : null
 
 /** "What would have happened": a short table, a label and its results. */
-function Compare({ title, head, rows }: { title: string; head: string[]; rows: { label: ReactNode; cells: ReactNode[]; on?: boolean }[] }) {
+function Compare({ title, head, rows }: { title: string; head: string[]; rows: { label: ReactNode; cells: (string | number)[]; on?: boolean }[] }) {
   return (
     <>
       <p className="game-sub">
@@ -246,7 +246,7 @@ function Compare({ title, head, rows }: { title: string; head: string[]; rows: {
               <tr key={i} className={r.on ? 'on' : ''}>
                 <th scope="row">{r.label}</th>
                 {r.cells.map((c, j) => (
-                  <td key={j}>{c}</td>
+                  <td key={j}>{typeof c === 'number' ? <N v={c} /> : c}</td>
                 ))}
               </tr>
             ))}
@@ -398,7 +398,7 @@ function tableView({ d, s, seed, move }: Play<TableGame>): View {
           head={['הבחירה', d.names[0], ...(both ? [d.names[1]] : [])]}
           rows={d.plans.map((x) => {
             const pay = tryPlan(t, rival, seed, x)
-            return { label: planName(t, x, one), on: one && x.k === 'always' && x.move === last?.me, cells: [<N v={pay[0]} />, ...(both ? [<N v={pay[1]} />] : [])] }
+            return { label: planName(t, x, one), on: one && x.k === 'always' && x.move === last?.me, cells: [pay[0], ...(both ? [pay[1]] : [])] }
           })}
         />
         {d.chainFrom !== null && (
@@ -476,7 +476,7 @@ function movesView({ d, s, move }: Play<MovesGame>): View {
         head={pile ? ['המהלך', 'מי מנצח'] : ['הבחירה', d.names[0], d.names[1]]}
         rows={first.node.moves.map((m) => {
           const v = worth(d.tree, m)
-          return { label: m.label, on: m === first.move, cells: pile ? [v[0] ? d.names[0] : d.names[1]] : [<N v={v[0]} />, <N v={v[1]} />] }
+          return { label: m.label, on: m === first.move, cells: pile ? [v[0] ? d.names[0] : d.names[1]] : [v[0], v[1]] }
         })}
       />
     ),
@@ -529,10 +529,10 @@ function offerView(play: Play<Extract<OfferGame, { offer: Offer }>>): View {
         rows={xs.map((x) => {
           const a = averageOf(o, x)
           const cells = o.hidden
-            ? [`${a.yes} מתוך ${a.n}`, <N v={a.all[0]} />]
+            ? [`${a.yes} מתוך ${a.n}`, a.all[0]]
             : o.accept.k === 'chance'
-              ? [`${fmt(a.yes)}%`, <N v={a.all[0]} />]
-              : [a.yes ? d.words[0] : d.words[1], <N v={a.all[0]} />, <N v={a.all[1]} />]
+              ? [`${fmt(a.yes)}%`, a.all[0]]
+              : [a.yes ? d.words[0] : d.words[1], a.all[0], a.all[1]]
           return { label: <N v={x} />, on: x === mine, cells }
         })}
       />
@@ -555,7 +555,7 @@ function offerView(play: Play<Extract<OfferGame, { offer: Offer }>>): View {
               head={[o.hidden.label, 'התשובה', d.names[0]]}
               rows={o.hidden.values.map((v) => {
                 const r = answerTo(o, x!, v, seed, 0)
-                return { label: <N v={v} />, cells: [r.ok ? d.words[0] : d.words[1], <N v={r.pay[0]} />] }
+                return { label: <N v={v} />, cells: [r.ok ? d.words[0] : d.words[1], r.pay[0]] }
               })}
             />
           </div>
@@ -698,7 +698,7 @@ function talkView({ d, s, move }: Play<Extract<OfferGame, { offer: Offer }>>): V
         head={['ההצעה הראשונה', 'המחיר בסוף']}
         rows={opening.map((x) => {
           const end = priceFrom(o, x)
-          return { label: <N v={x} />, on: x === first, cells: [end === null ? 'אין עסקה' : <N v={end} />] }
+          return { label: <N v={x} />, on: x === first, cells: [end === null ? 'אין עסקה' : end] }
         })}
       />
     ),
