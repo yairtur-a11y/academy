@@ -367,7 +367,6 @@ export function ReviewPage() {
           <p className="lede">
             {right} מתוך {queue.length} נכונות
           </p>
-          <p className="meta">מה שלא ידעת יחזור מחר. השאר יחזור בעוד כמה ימים.</p>
           <div className="done-actions">
             <button className="btn primary block" onClick={() => go('')}>
               לבית
@@ -542,7 +541,7 @@ function ReviewChoice({ q, chosen, onPick }: { q: Question; chosen: string | und
       </div>
       {answered && (
         <div className={`verdict ${correct ? 'right' : 'wrong'}`} aria-live="polite">
-          <p className="verdict-line">{correct ? 'נכון! השאלה תחזור בעוד כמה ימים.' : 'לא מדויק. השאלה תחזור מחר.'}</p>
+          <p className="verdict-line">{correct ? 'נכון!' : 'לא מדויק.'}</p>
           <OptionWhy
             items={q.options
               .filter((o) => o.id === q.answerId || o.id === chosen)
@@ -596,7 +595,7 @@ function RecallCard({
             </div>
           ) : (
             <p className="meta" aria-live="polite">
-              נרשם. הפריט יחזור בהתאם.
+              נרשם.
             </p>
           )}
         </>

@@ -400,7 +400,7 @@ export function ReviewTable({ q, onAnswer }: { q: Question; onAnswer: (correct: 
         </button>
       ) : (
         <div className={`verdict ${correct ? 'right' : 'wrong'}`} aria-live="polite">
-          <p className="verdict-line">{correct ? 'נכון! השאלה תחזור בעוד כמה ימים.' : 'השאלה תחזור מחר.'}</p>
+          <p className="verdict-line">{correct ? 'נכון!' : revealLine(q)}</p>
           <Principle text={q.principle} />
         </div>
       )}
