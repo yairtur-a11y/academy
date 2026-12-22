@@ -1,4 +1,4 @@
-// Where the learning memory is kept (Academy Upgrade, packages ג2 and ג3). It lives in IndexedDB, apart
+// Where the learning memory is kept (December 2026 upgrade, packages ג2 and ג3). It lives in IndexedDB, apart
 // from the course progress (localStorage, academy:progress, unchanged): the memory grows with every answer,
 // and localStorage has room for a few megabytes only. Each change is one IndexedDB transaction, so a quiz
 // is saved whole or not at all. This module does not import progress.ts: the restore recovery in main.tsx

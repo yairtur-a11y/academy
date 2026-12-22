@@ -1,4 +1,4 @@
-// The fixes after Codex's final acceptance review of packages ח-יד (Academy Upgrade/Codex/FINAL_REVIEW_I_TO_N.md):
+// The fixes after Codex's final acceptance review of packages ח-יד (Codex's FINAL_REVIEW_I_TO_N.md):
 // a damaged answers list never replaces the file there, a conflict reads the file again, nothing from before a
 // reset is sent or counted, a reset brings the Socratic probes back, the right option is spread over the places,
 // the coverage report keeps direct and lesson links apart, and paragraphs split by one rule. Synthetic data only.
@@ -210,7 +210,7 @@ test('weekly run: memory events from before a reset are not counted as active da
   assert.equal(status.courses.logic, undefined, JSON.stringify(status.courses))
 })
 
-// ---------- Codex's focused review of 0f88f3a (Academy Upgrade/Codex/FOCUSED_0f88f3a.md) ----------
+// ---------- Codex's focused review of 0f88f3a (Codex's FOCUSED_0f88f3a.md) ----------
 
 test('a file there with one row this version does not know is left as it is, alone or among valid rows', () => {
   const local = [answer({ id: 'here' })]

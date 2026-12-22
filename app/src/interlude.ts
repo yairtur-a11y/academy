@@ -1,4 +1,4 @@
-// Interludes in the browser (Academy Upgrade, package ד): interlude-core.ts wired to the learning memory.
+// Interludes in the browser (December 2026 upgrade, package ד): interlude-core.ts wired to the learning memory.
 // Off while the memory is off (the default) or the learner turned interludes off; turning them off keeps
 // everything saved. Nothing here blocks a lesson: when anything fails, the lesson goes on as it is.
 import type { Lesson } from './content'

@@ -6,6 +6,7 @@
 //   node scripts/weekly-review.mjs review <digest dir> <out dir>
 //       reads every digest-*.json in the folder, oldest first, and writes review.json and review.md
 //       for the latest week; every 4th review is the deep one
+import { courseNames } from './course-names.mjs'
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { DIGEST_FIELDS, buildDigest } from '../src/review-digest.ts'
@@ -17,7 +18,6 @@ const fail = (m) => {
   process.exit(1)
 }
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'))
-const NAMES = { 'english-2': 'אנגלית מדויקת', logic: 'לוגיקה ובניית טיעון', 'mergers-acquisitions': 'מיזוגים ורכישות' }
 
 /** A digest holds only the fields it is allowed to hold: refuse anything else, so no text can slip in. */
 export function checkDigest(d) {
@@ -52,6 +52,6 @@ if (cmd === 'digest') {
   const r = weeklyReview(digests)
   mkdirSync(outDir, { recursive: true })
   writeFileSync(join(outDir, 'review.json'), JSON.stringify(r, null, 1) + '\n')
-  writeFileSync(join(outDir, 'review.md'), reviewDraft(r, NAMES) + '\n')
+  writeFileSync(join(outDir, 'review.md'), reviewDraft(r, courseNames()) + '\n')
   console.log(`review ${r.run}${r.deep ? ' (deep)' : ''}: ${r.courses.map((c) => `${c.course} ${c.pace}`).join(', ')}`)
 } else fail('usage: weekly-review.mjs digest|review ...')

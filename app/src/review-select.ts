@@ -3,7 +3,7 @@
 //
 // A due question may be shown as a parallel question with the same skill, so review tests the
 // idea and not the memory of one question. A parallel question is allowed only when the learner
-// has already met it (Academy Upgrade, package א):
+// has already met it (December 2026 upgrade, package א):
 // - a question in a quiz lesson only after that quiz attempt was submitted. A quiz that is not
 //   submitted, or was opened again for another attempt, stays closed;
 // - any other question only when its lesson is completed, or the question itself was answered.

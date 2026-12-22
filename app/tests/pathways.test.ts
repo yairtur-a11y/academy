@@ -1,5 +1,5 @@
 // Package ב: optional pathways in the converter (scripts/pathways.mjs, build-content.mjs).
-// Every plan here is invented for the tests. The private drafts in Academy Upgrade are not used.
+// Every plan here is invented for the tests. The private drafts in December 2026 upgrade are not used.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'

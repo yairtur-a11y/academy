@@ -1,6 +1,6 @@
 // Package ג4: the evidence sync (evidence-sync-core.ts) on the real memory store (evidence-local.ts), against
 // a mock remote that keeps a complete snapshot at one revision and writes only at that revision. Synthetic data
-// only; no network. Codex's own contract runs too: adapters/c4.mjs with Academy Upgrade/Codex/C4-acceptance.mjs.
+// only; no network. Codex's own contract runs too: adapters/c4.mjs with Codex's C4-acceptance.mjs.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { LIMITS, nextDelay, readSnapshot, syncEvidence, type Remote, type Snapshot } from '../src/evidence-sync-core.ts'

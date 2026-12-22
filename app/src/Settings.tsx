@@ -420,7 +420,8 @@ export function SettingsPage() {
         <h2 id="s-log" className="settings-h">יומן למידה</h2>
         <p className="meta">
           כל תשובה שאתה נותן, בכל הקורסים, נרשמת ביומן במכשיר: מה ענית, אם צדקת, באיזה שיעור ובאיזו מיומנות. שלח אותו ל-Claude,
-          ושאל איפה אתה טועה. עד עכשיו נרשמו {logCount()} תשובות.
+          ושאל איפה אתה טועה. במכשיר שמורות עכשיו {logCount()} תשובות. תשובות שכבר נשלחו נשארות במאגר הפרטי שלך, ונמחקות מהמכשיר אחרי
+          חודשיים.
         </p>
         <div className="backup-actions">
           <button
@@ -430,7 +431,7 @@ export function SettingsPage() {
               setSending(true)
               const r = await sendLog()
               setSending(false)
-              setLogMsg(r.message)
+              setLogMsg(r)
             }}
           >
             {sending ? 'שולח…' : 'שליחת היומן ל-Claude'}

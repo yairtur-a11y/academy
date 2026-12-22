@@ -498,7 +498,7 @@ const schedule = (box: number) => {
   return { box: b, due: today(INTERVALS[b]) }
 }
 
-export const dueQuestionIds = (p: Progress) =>
+export const dueQuestionIds = (p: Pick<Progress, 'srs'>) =>
   Object.entries(p.srs)
     .filter(([, s]) => s.due <= today())
     .sort((a, b) => a[1].due.localeCompare(b[1].due) || a[1].box - b[1].box)
@@ -619,7 +619,7 @@ export async function shareFile(file: File, title: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-// ---------- restoring a backup (Academy Upgrade, package ג1) ----------
+// ---------- restoring a backup (December 2026 upgrade, package ג1) ----------
 // A backup is read and checked in full before anything changes. Courses in the backup replace the same
 // courses on this device; courses that are not in it stay as they are. Settings are restored only when the
 // backup has them (a backup saved from this screen does; a copy of the progress file online does not).

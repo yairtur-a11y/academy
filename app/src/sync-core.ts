@@ -1,7 +1,7 @@
 // One sync round against the progress file online, with the network and the local progress passed in,
 // so the tests in app/tests drive it with fake responses. sync.ts wires it to fetch and to progress.ts.
 //
-// Write guard (Academy Upgrade, package א). It has no switch and always stays on.
+// Write guard (December 2026 upgrade, package א). It has no switch and always stays on.
 // This device writes its progress back only when it read the file online and merged it:
 // - the file does not exist yet (404): the first save creates it;
 // - the file was read, is a progress file this version knows (schemaVersion 2), and merged without error.
@@ -168,7 +168,8 @@ export async function syncOnce(d: SyncDeps): Promise<SyncResult | 'conflict'> {
   })
   if (put.ok) return 'synced'
   if (put.status === 409 || put.status === 422) return 'conflict'
-  if (put.status === 401 || put.status === 403) return 'denied'
+  // 404 on a write: the key does not reach the private repository (GitHub hides it instead of refusing).
+  if (put.status === 401 || put.status === 403 || put.status === 404) return 'denied'
   return 'offline'
 }
 

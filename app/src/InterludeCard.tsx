@@ -1,4 +1,4 @@
-// The interlude card (Academy Upgrade, package ד): a short exercise shown between a lesson's worked example
+// The interlude card (December 2026 upgrade, package ד): a short exercise shown between a lesson's worked example
 // and its practice, in place of the next screen, without changing the lesson's screens, links or reading
 // place. It has no score, title or counter of its own: it looks like one more question of the lesson.
 // What the learner types stays in this card: only right, wrong or "compared alone" is saved. An open answer is

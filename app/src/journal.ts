@@ -1,4 +1,4 @@
-// Restoring the progress and the learning memory together, safely (Academy Upgrade, package ג3).
+// Restoring the progress and the learning memory together, safely (December 2026 upgrade, package ג3).
 // The two live in different stores (localStorage and IndexedDB), and no browser transaction spans both.
 // So a restore keeps a small journal in localStorage before it changes anything:
 //

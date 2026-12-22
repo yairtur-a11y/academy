@@ -1,4 +1,3 @@
-import { assessments, Placement } from './Placement'
 import { useEffect, useState } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import {
@@ -33,6 +32,7 @@ import { Owl, owlLine } from './Owl'
 import { SettingsPage } from './Settings'
 import { FeedbackPage, ReviewNotice } from './Feedback'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
+import { useSyncStopped } from './sync'
 import { HomeButton, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go, goApp, href } from './ui'
 
 // Hash routes: #/ (academy home) · #/settings, and inside a course (#/<course>/…):
@@ -95,8 +95,7 @@ export default function App() {
   }, [p.font])
 
   // #/ is the academy home and needs no course. Settings use the open course (its reset button acts on it).
-  const test = route[0] === 'placement' ? assessments.find(t=>t.id===route[1]) : undefined
-  const isAcademy = route.length === 0 || !!test
+  const isAcademy = route.length === 0
   // #/settings and #/feedback (package ח, the weekly review) are screens of the academy, outside any course.
   const isSettings = route[0] === 'settings' || route[0] === 'feedback'
   const routeCourse = findCourse(route[0])?.id
@@ -131,7 +130,7 @@ export default function App() {
   const rest = routeCourse ? route.slice(1) : route
 
   let view
-  if (isAcademy) view = test ? <Placement key={test.id} test={test}/> : <AcademyHome />
+  if (isAcademy) view = <AcademyHome />
   else if (isSettings) view = route[0] === 'feedback' ? <FeedbackPage /> : <SettingsPage />
   else if (rest[0] === 'lesson' && rest[1] && getLesson(rest[1])) {
     const lesson = getLesson(rest[1])!
@@ -344,13 +343,52 @@ function AcademyHome() {
         {total > 0 && <p>{total === 1 ? 'שיעור אחד הושלם' : `${total} שיעורים הושלמו`}</p>}
       </header>
 
+      <SyncNotice />
       <ReviewNotice />
+      <Today courses={courses} />
       <ul className="course-rows">
         {courses.map((c) => (
           <CourseRow key={c.id} c={c} />
         ))}
       </ul>
     </main>
+  )
+}
+
+/** Shown when the online backup stopped and only the learner can start it again (a key that expired, most of all). */
+function SyncNotice() {
+  const stopped = useSyncStopped()
+  if (!stopped) return null
+  return (
+    <a className="review-notice warn" href="#/settings" role="status">
+      <span>
+        {stopped === 'denied'
+          ? 'ההתקדמות נשמרת במכשיר, אבל הגיבוי ברשת נעצר: מפתח השליחה כבר לא מתקבל. אפשר להחליף אותו בהגדרות.'
+          : 'ההתקדמות נשמרת במכשיר, אבל הגיבוי ברשת נעצר: הקובץ במאגר לא נקרא כראוי. כדאי לבקש מ-Claude לבדוק אותו.'}
+      </span>
+      <span aria-hidden="true">←</span>
+    </a>
+  )
+}
+
+/** The review waiting today in every course, in one place; nothing when there is none. */
+function Today({ courses }: { courses: CourseMeta[] }) {
+  const due = courses.map((c) => ({ c, n: dueQuestionIds(progressIn(c.id)).length })).filter((x) => x.n > 0)
+  if (!due.length) return null
+  return (
+    <section className="today" aria-labelledby="today-h">
+      <h2 id="today-h">החזרה להיום</h2>
+      <ul>
+        {due.map(({ c, n }) => (
+          <li key={c.id}>
+            <a href={`#/${c.id}/review`}>
+              <span>{c.title}</span>
+              <span className="today-n">{n === 1 ? 'שאלה אחת' : `${n} שאלות`} ←</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 

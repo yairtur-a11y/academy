@@ -1,4 +1,4 @@
-// The fixes after Codex's acceptance review of 21.12.2026 (Academy Upgrade/Codex/REVIEW_C2_H.md): sending that
+// The fixes after Codex's acceptance review of 21.12.2026 (Codex's REVIEW_C2_H.md): sending that
 // stops when turned off, answers from before a reset, results and packs checked fully, interludes across a reset,
 // numbers written in another unit, the order of choice options, and the weekly run with damaged or reset data.
 // Synthetic data only.

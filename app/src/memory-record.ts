@@ -1,4 +1,4 @@
-// Recording the learning memory: the rules, with storage and the progress passed in (Academy Upgrade, package ג2).
+// Recording the learning memory: the rules, with storage and the progress passed in (December 2026 upgrade, package ג2).
 // memory.ts wires this to the browser; the tests in app/tests drive it with an in-memory store.
 //
 // Each task the learner is actually shown gets an attempt, and the attempt records how it ended: answered

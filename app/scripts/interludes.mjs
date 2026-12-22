@@ -1,4 +1,4 @@
-// Interludes for a course (Academy Upgrade, package ד): courses/<id>/interludes.md.
+// Interludes for a course (December 2026 upgrade, package ד): courses/<id>/interludes.md.
 //
 // A short exercise the app may offer at one approved point of one lesson: when the learner moves from the
 // worked example to the practice. Which exercise, if any, depends on earlier answers to existing questions

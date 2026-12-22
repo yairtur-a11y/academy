@@ -1,4 +1,4 @@
-// The learning memory in the browser (Academy Upgrade, package ג2): memory-record.ts wired to IndexedDB,
+// The learning memory in the browser (December 2026 upgrade, package ג2): memory-record.ts wired to IndexedDB,
 // to the course progress and to the screens. On by default since package ח (memoryEnabled), with no switch in
 // the learning path: while turned off, nothing here reads or writes any storage. The course progress is not changed by any of this.
 import { useEffect, useRef } from 'react'

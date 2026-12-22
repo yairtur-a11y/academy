@@ -29,6 +29,9 @@ jobs:
           cache: npm
           cache-dependency-path: app/package-lock.json
       - run: npm ci
+      # A failing test or a course with missing coverage stops the publishing.
+      - run: npm test
+      - run: npm run coverage -- --check
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

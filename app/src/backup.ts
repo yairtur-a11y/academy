@@ -1,4 +1,4 @@
-// Backup and restore of the progress together with the learning memory (Academy Upgrade, package ג3).
+// Backup and restore of the progress together with the learning memory (December 2026 upgrade, package ג3).
 // While the memory was never used, everything here is the restore of package ג1 as it was: the same file,
 // the same checks, one write. Once there is memory, a backup also holds it, and a restore writes both
 // stores under the journal of journal.ts, so a restore cut off midway is rolled back or completed.

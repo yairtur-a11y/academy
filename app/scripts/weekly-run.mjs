@@ -1,6 +1,6 @@
 // Package ח: the weekly review run, on a local copy of the learner's private log repository. It reads files there
 // and writes files there; it never touches the network (the session pulls before and pushes after, see
-// Academy Upgrade/Claude/H_SCHEDULED_TASK.md). Run `npm run content` first, so the built courses are current.
+// docs/weekly-review.md). Run `npm run content` first, so the built courses are current.
 //
 //   node scripts/weekly-run.mjs prepare <repo> <YYYY-MM-DD>
 //       the week ending on the last Saturday before that day: digest, signals, who was idle and where they stopped,
@@ -8,8 +8,8 @@
 //       Writes review/digests/digest-<saturday>.json and review/runs/<saturday>/.
 //   (the session writes review/runs/<saturday>/result.draft.json)
 //   node scripts/weekly-run.mjs finish <repo> <YYYY-MM-DD>
-//       checks the draft, stamps its packs (scripts/pack.mjs), and writes review/outbox/latest.json, which the app
-//       takes in. Records which answers got feedback, so they are not sent for feedback again.
+//       checks the draft, stamps its packs (scripts/pack.mjs), and writes review/outbox/recent.json (the last eight
+//       results), which the app takes in, and latest.json for an older version of the app. Records which answers got feedback, so they are not sent for feedback again.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { execFileSync } from 'node:child_process'
@@ -19,7 +19,8 @@ import { DIGEST_FIELDS, buildDigest } from '../src/review-digest.ts'
 import { reviewDraft, weeklyReview } from '../src/review-signals.ts'
 import { checkBatch, merge } from '../src/memory-core.ts'
 import { dayOf } from '../src/interlude-core.ts'
-import { checkAnswer, checkResult, isDevice } from '../src/review-channel-core.ts'
+import { checkAnswer, checkResult, isDevice, recentFile } from '../src/review-channel-core.ts'
+import { courseNames } from './course-names.mjs'
 
 const fail = (m) => {
   console.error(m)
@@ -40,7 +41,7 @@ function checkDigest(d) {
     for (const a of c.attempts) only(a, DIGEST_FIELDS.attempt, `${id} attempt`)
   }
 }
-const NAMES = { 'english-2': 'אנגלית מדויקת', logic: 'לוגיקה ובניית טיעון', 'mergers-acquisitions': 'מיזוגים ורכישות' }
+const NAMES = courseNames()
 
 /** A calendar day (dayOf number) as YYYY-MM-DD. */
 const dateOf = (day) => new Date(day * DAY).toISOString().slice(0, 10)
@@ -85,9 +86,9 @@ function inbox(repo, name, check) {
 }
 
 /**
- * The answer log as sent at the end of lessons (logs/academy-log-<time>.json). Each device sends its whole log,
- * and the files do not say which device sent them, so every file of the last 130 days is read and the entries
- * are joined without repeats. Only the time and the course are used here: when the learner was active.
+ * The answer log as sent at the end of lessons (logs/academy-log-<time>.json). Each file holds the
+ * answers not sent before it (files from before 22.12.2026 hold the whole log), and does not say which device sent
+ * it, so every file of the last 130 days is read and the entries are joined without repeats. Only the time and the course are used here: when the learner was active.
  * Entries from before a course's latest reset are left out. A file that cannot be read is noted in `problems`.
  */
 function answerLog(repo, to, resets, problems) {
@@ -308,6 +309,23 @@ function prepare(repo, date) {
   console.log(lines.join('\n'))
 }
 
+/** Every finished run's result, checked; the app takes in the ones it has not seen. */
+function pastResults(repo, now) {
+  const runs = join(repo, 'review', 'runs')
+  return readdirSync(runs).flatMap((d) => {
+    const p = join(runs, d, 'result.json')
+    if (!existsSync(p)) return []
+    try {
+      const c = checkResult(readJson(p), now)
+      if (c.ok) return [c.result]
+      console.error(`left out of recent.json: ${d}: ${c.why}`)
+    } catch (e) {
+      console.error(`left out of recent.json: ${d}: ${e.message}`)
+    }
+    return []
+  })
+}
+
 function finish(repo, date) {
   const to = weekEnding(dayOfDate(date))
   const runDir = join(repo, 'review', 'runs', dateOf(to))
@@ -348,6 +366,7 @@ function finish(repo, date) {
   writeJson(join(runDir, 'result.json'), result)
   mkdirSync(join(repo, 'review', 'outbox'), { recursive: true })
   writeJson(join(repo, 'review', 'outbox', 'latest.json'), result)
+  writeJson(join(repo, 'review', 'outbox', 'recent.json'), recentFile(pastResults(repo, now)))
   writeJson(givenPath(repo), [...new Set([...given(repo), ...feedback.map((f) => f.answer)])].sort())
   console.log(`result ${result.id}: ${result.report.length} course reports, ${feedback.length} feedback, ${packs.length} packs. Ready to commit and push.`)
 }

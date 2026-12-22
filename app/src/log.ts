@@ -2,11 +2,13 @@
 // under its own key (separate from progress, so backups and "start over" don't touch it).
 // The learner exports it from Settings and asks Claude where they go wrong most.
 import { lessons, type Lesson, type Question } from './content'
+import { trimLog, unsent } from './log-core.ts'
+import { toBase64 } from './review-channel-core.ts'
 import { activeLessonId, currentCourseId, shareFile } from './progress'
 
 const KEY = 'academy:log'
-/** Oldest entries are dropped beyond this, so the log never fills the device storage. */
-const MAX_ENTRIES = 20000
+/** The time of the last answer the private repository already has. */
+const SENT_KEY = 'academy:log-sent'
 
 export type LogKind = 'practice' | 'quiz' | 'review' | 'fix-line' | 'fix-option'
 
@@ -39,13 +41,26 @@ function read(): LogEntry[] {
   }
 }
 
-function append(e: LogEntry) {
+function sentMark(): string {
   try {
-    const all = read()
-    all.push(e)
-    localStorage.setItem(KEY, JSON.stringify(all.slice(-MAX_ENTRIES)))
+    return localStorage.getItem(SENT_KEY) ?? ''
   } catch {
-    // The log is a convenience: a full or blocked storage must never stop the lesson.
+    return ''
+  }
+}
+
+function append(e: LogEntry) {
+  const all = [...read(), e]
+  const now = new Date().toISOString()
+  try {
+    localStorage.setItem(KEY, JSON.stringify(trimLog(all, sentMark(), now)))
+  } catch {
+    try {
+      // The storage is full: the answers already in the private repository make room.
+      localStorage.setItem(KEY, JSON.stringify(trimLog(all, sentMark(), now, 0)))
+    } catch {
+      // The log is a convenience: a full or blocked storage must never stop the lesson.
+    }
   }
 }
 
@@ -137,59 +152,44 @@ export function setSendKey(key: string) {
   else localStorage.removeItem(SEND_KEY)
 }
 
-/** Uploads the whole log as logs/academy-log-<time>.json. Resolves to a message for the learner. */
-export async function sendLog(): Promise<{ ok: boolean; message: string }> {
-  const key = sendKey()
-  if (!key) return { ok: false, message: 'קודם צריך להדביק את מפתח השליחה.' }
-  const now = new Date().toISOString()
-  const body = JSON.stringify({ exported: now, entries: read() }, null, 1)
-  return uploadReport(body, 'academy-log')
+export type SendState = 'sent' | 'failed' | 'denied' | 'skipped'
+
+let inFlight: Promise<{ state: SendState; message: string }> | null = null
+/**
+ * Uploads the answers not sent yet as logs/academy-log-<time>.json; the weekly review joins the files. One send at
+ * a time: the end screen may mount twice (development) or be reopened quickly. Never throws.
+ */
+function send() {
+  inFlight ??= upload().finally(() => (inFlight = null))
+  return inFlight
 }
 
-export async function uploadReport(body: string, prefix: 'academy-log' | 'placement') {
+async function upload(): Promise<{ state: SendState; message: string }> {
   const key = sendKey()
-  if (!key) return {ok:false,message:'Missing key'}
+  if (!key) return { state: 'skipped', message: 'קודם צריך להדביק את מפתח השליחה.' }
+  const entries = unsent(read(), sentMark())
+  if (!entries.length) return { state: 'skipped', message: 'כל התשובות כבר נשלחו.' }
   const now = new Date().toISOString()
-  const bytes = new TextEncoder().encode(body)
-  let bin = ''
-  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
-  const path = `logs/${prefix}-${now.replace(/[:.]/g, '-')}.json`
+  const path = `logs/academy-log-${now.replace(/[:.]/g, '-')}.json`
   try {
     const res = await fetch(`https://api.github.com/repos/${SEND_REPO}/contents/${path}`, {
       method: 'PUT',
       headers: { Authorization: `Bearer ${key}`, Accept: 'application/vnd.github+json' },
-      body: JSON.stringify({ message: `Log ${now}`, content: btoa(bin) }),
+      body: JSON.stringify({ message: `Log ${now}`, content: toBase64(JSON.stringify({ exported: now, entries }, null, 1)) }),
     })
-    if (res.ok) return { ok: true, message: `היומן נשלח (${read().length} תשובות). אפשר לבקש מ-Claude לבדוק אותו.` }
+    if (res.ok) {
+      localStorage.setItem(SENT_KEY, entries[entries.length - 1].t)
+      return { state: 'sent', message: `היומן נשלח (${entries.length} תשובות חדשות). אפשר לבקש מ-Claude לבדוק אותו.` }
+    }
     if (res.status === 401 || res.status === 403 || res.status === 404)
-      return { ok: false, message: 'השליחה נדחתה: המפתח לא תקין, פג תוקפו, או שאין לו הרשאה למאגר היומנים.' }
-    return { ok: false, message: `השליחה נכשלה (קוד ${res.status}). נסה שוב מאוחר יותר.` }
+      return { state: 'denied', message: 'השליחה נדחתה: המפתח לא תקין, פג תוקפו, או שאין לו הרשאה למאגר היומנים.' }
+    return { state: 'failed', message: `השליחה נכשלה (קוד ${res.status}). נסה שוב מאוחר יותר.` }
   } catch {
-    return { ok: false, message: 'אין חיבור לאינטרנט. נסה שוב כשיש חיבור.' }
+    return { state: 'failed', message: 'אין חיבור לאינטרנט. נסה שוב כשיש חיבור.' }
   }
 }
 
-const SENT_KEY = 'academy:log-sent'
-
-/**
- * Sends the log at the end of a lesson, if a key is saved and there are answers not sent yet
- * (so reopening the end screen doesn't create another file). Never throws; resolves to
- * 'sent', 'failed', or 'skipped'.
- */
-let inFlight: Promise<'sent' | 'failed' | 'skipped'> | null = null
-export function autoSendLog(): Promise<'sent' | 'failed' | 'skipped'> {
-  // One send at a time: the end screen may mount twice (development) or be reopened quickly.
-  inFlight ??= doAutoSend().finally(() => (inFlight = null))
-  return inFlight
-}
-
-async function doAutoSend(): Promise<'sent' | 'failed' | 'skipped'> {
-  if (!sendKey()) return 'skipped'
-  const all = read()
-  const last = all.length ? all[all.length - 1].t : ''
-  if (!last || localStorage.getItem(SENT_KEY) === last) return 'skipped'
-  const r = await sendLog()
-  if (!r.ok) return 'failed'
-  localStorage.setItem(SENT_KEY, last)
-  return 'sent'
-}
+/** The button in the settings: a message for the learner. */
+export const sendLog = async () => (await send()).message
+/** The end of a lesson: only what happened. */
+export const autoSendLog = async () => (await send()).state

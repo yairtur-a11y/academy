@@ -227,6 +227,29 @@ export function checkResult(raw: unknown, now: string): ResultCheck {
   return { ok: true, result: raw as unknown as ReviewResult }
 }
 
+/**
+ * The last results together (review/outbox/recent.json), so a week in which the app was not opened loses nothing.
+ * latest.json is still written for a version of the app that does not know this file.
+ */
+export const RECENT_SCHEMA = 'academy-review-results'
+export const MAX_RECENT = 8
+export type RecentResults = { schema: typeof RECENT_SCHEMA; version: 1; results: ReviewResult[] }
+const byCreated = (a: ReviewResult, b: ReviewResult) => (a.created < b.created ? -1 : a.created > b.created ? 1 : 0)
+
+export function recentFile(results: ReviewResult[]): RecentResults {
+  return { schema: RECENT_SCHEMA, version: 1, results: [...results].sort(byCreated).slice(-MAX_RECENT) }
+}
+
+/** The good results in the file, oldest first, and how many were left out; null when it is not such a file. */
+export function readRecent(raw: unknown, now: string): { results: ReviewResult[]; bad: number } | null {
+  if (!isObj(raw) || raw.schema !== RECENT_SCHEMA || raw.version !== 1 || !Array.isArray(raw.results)) return null
+  const results = raw.results.flatMap((r) => {
+    const c = checkResult(r, now)
+    return c.ok ? [c.result] : []
+  })
+  return { results: results.sort(byCreated), bad: raw.results.length - results.length }
+}
+
 // ---------- what the device keeps of the results ----------
 
 export type FeedbackEntry = Feedback & { result: string; received: string; read: boolean }

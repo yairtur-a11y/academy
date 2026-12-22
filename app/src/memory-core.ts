@@ -1,9 +1,9 @@
-// Learning memory, the rules only (Academy Upgrade, package ג2). Pure functions: no storage, no network.
+// Learning memory, the rules only (December 2026 upgrade, package ג2). Pure functions: no storage, no network.
 // The memory is a set of small events about tasks the learner was offered and answered. It keeps no
 // free text, no chosen option and no settings: only which item, in which course and reset, how it ended,
 // and how much help was given. Events are facts: they are only added, never changed. Two copies are
 // combined by event id, so merging again, in any order, adds nothing.
-// The rules match Codex's reference model (Academy Upgrade/Codex/C-reference.mjs). No mastery is
+// The rules match Codex's reference model (C-reference.mjs). No mastery is
 // computed here: project() only sorts attempts, for package ד to choose from.
 
 export const MEMORY_SCHEMA = 1

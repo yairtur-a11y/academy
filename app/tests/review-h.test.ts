@@ -22,6 +22,8 @@ import {
   putFile,
   readFile,
   takeIn,
+  readRecent,
+  recentFile,
   toBase64,
   unread,
   type OpenAnswer,
@@ -107,6 +109,23 @@ test('inbox: a result is taken in once; an older one never replaces a newer one;
   const next = takeIn(inbox, result({ id: 'review-2027-01-16', created: at('2027-01-17'), feedback: [] }), now)
   assert.equal(next.fresh, true)
   assert.equal(next.inbox.feedback.a1.read, true, 'earlier feedback stays, and stays read')
+})
+
+test('recent results: two weeks unopened both reach the phone, and one seen before is not taken in again', () => {
+  const now = at('2027-01-24', 9)
+  const w1 = result()
+  const w2 = result({ id: 'review-2027-01-16', created: at('2027-01-17'), feedback: [{ ...result().feedback[0], answer: 'a2' }] })
+  const file = JSON.parse(JSON.stringify(recentFile([w2, w1])))
+  const read = readRecent({ ...file, results: [...file.results, { schema: 'x' }] }, now)
+  assert.equal(read?.bad, 1, 'a damaged result is left out, the rest are kept')
+  let inbox = emptyInbox()
+  for (const r of read!.results) inbox = takeIn(inbox, r, now).inbox
+  assert.deepEqual(Object.keys(inbox.feedback).sort(), ['a1', 'a2'])
+  assert.equal(inbox.latest?.id, 'review-2027-01-16')
+  for (const r of read!.results) assert.equal(takeIn(inbox, r, now).fresh, false)
+  const many = Array.from({ length: 10 }, (_, i) => result({ id: `r${i}`, created: at(`2027-01-${10 + i}`) }))
+  assert.deepEqual(recentFile(many).results.map((r) => r.id), many.slice(2).map((r) => r.id))
+  assert.equal(readRecent({ schema: 'academy-review-result' }, now), null)
 })
 
 /** A fake of the repository's file API: files with a sha, a conditional write, and switches to misbehave. */
@@ -236,8 +255,8 @@ test('weekly run: a week of learning, a quiet week and a long break, with feedba
   assert.equal(run('finish', repo, '2027-01-10').ok, false)
   assert.equal(existsSync(join(repo, 'review/outbox/latest.json')), false)
 
-  const sample = fileURLToPath(new URL('../../Academy Upgrade/Claude/samples/pack-logic-sample.draft.json', import.meta.url))
-  const packs = existsSync(sample) ? [read(sample)] : []
+  const sample = fileURLToPath(new URL('./fixtures/pack-logic-sample.draft.json', import.meta.url))
+  const packs = [read(sample)]
   write(join(dir, 'result.draft.json'), {
     report: [{ course: 'logic', lines: ['השבוע למדת יומיים בלוגיקה.'] }],
     feedback: [{ answer: 'a1', verdict: 'partial', text: 'הכיוון נכון. חסר לומר שהתקפות תלויה במבנה בלבד.' }],
@@ -251,8 +270,12 @@ test('weekly run: a week of learning, a quiet week and a long break, with feedba
   assert.equal(latest.feedback[0].lesson, 'u02-l06')
   assert.ok(latest.feedback[0].prompt.length > 10, 'the question travels with the feedback')
   assert.equal(latest.packs.length, packs.length)
-  if (packs.length) assert.match(latest.packs[0].checked, /^[0-9a-f]{16}$/)
+  assert.match(latest.packs[0].checked, /^[0-9a-f]{16}$/)
   assert.deepEqual(read(join(repo, 'review/feedback-given.json')), ['a1'])
+
+  // The app reads the last results together, so a week in which it was not opened loses nothing.
+  const recent = readRecent(read(join(repo, 'review/outbox/recent.json')), new Date().toISOString())
+  assert.deepEqual(recent?.results.map((x) => x.id), ['review-2027-01-09'])
 
   // Sunday 17 January: nothing learned that week. The answer already reviewed is not asked about again.
   r = run('prepare', repo, '2027-01-17')

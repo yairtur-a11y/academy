@@ -28,6 +28,8 @@ async function start() {
   await recoverAtStart()
   const [{ default: App }, { startAutoSync }] = await Promise.all([import('./App.tsx'), import('./sync')])
   startAutoSync()
+  // Asks the browser not to clear the progress when the device runs low on space. It may refuse; nothing depends on it.
+  void navigator.storage?.persist?.().catch(() => false)
   // Package ג4: the memory sync, off by default. A remote exists only in development, as a mock.
   void import('./evidence-sync.ts').then(async (m) => {
     if (import.meta.env.DEV) {

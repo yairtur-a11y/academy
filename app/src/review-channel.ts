@@ -18,7 +18,6 @@ import { progressIn } from './progress'
 import {
   answersBody,
   checkAnswer,
-  checkResult,
   emptyInbox,
   isDevice,
   markRead,
@@ -27,6 +26,8 @@ import {
   readAnswerList,
   readFile,
   readInbox,
+  readRecent,
+  RECENT_SCHEMA,
   takeIn,
   unread,
   type Fetch,
@@ -289,7 +290,7 @@ function saveInbox(i: ReviewInbox): boolean {
 }
 
 let checking: Promise<string> | null = null
-/** Reads the latest review result and takes it in once. Never throws. */
+/** Reads the recent review results and takes in, oldest first, each one not taken in yet. Never throws. */
 export function checkForReview(now = false): Promise<string> {
   checking ??= (async () => {
     const r = repo()
@@ -298,8 +299,14 @@ export function checkForReview(now = false): Promise<string> {
     const st = readState()
     if (!now && st.checked && Date.now() - st.checked < CHECK_EVERY) return 'skipped'
     let raw: string | null
+    let recent = true
     try {
-      raw = await readFile(r, 'review/outbox/latest.json')
+      raw = await readFile(r, 'review/outbox/recent.json')
+      if (raw === null) {
+        // A review written before the file of recent results existed.
+        recent = false
+        raw = await readFile(r, 'review/outbox/latest.json')
+      }
     } catch (e) {
       return e instanceof Error ? e.message : 'offline'
     }
@@ -312,23 +319,27 @@ export function checkForReview(now = false): Promise<string> {
       return 'damaged'
     }
     const at = new Date().toISOString()
-    const c = checkResult(parsed, at)
-    if (!c.ok) return 'damaged'
-    const { inbox, fresh } = takeIn(loadInbox(), c.result, at)
-    if (!fresh) return 'same'
-    // Packs first: a pack that fails its own checks is left out (and counted), and the rest of the result is kept.
-    let left = 0
-    for (const p of c.result.packs) {
-      const ok = await importPackText(JSON.stringify(p)).then(
-        (m) => m.ok,
-        () => false,
-      )
-      if (!ok) left++
+    const list = readRecent(recent ? parsed : { schema: RECENT_SCHEMA, version: 1, results: [parsed] }, at)
+    if (!list) return 'damaged'
+    let outcome = list.bad ? 'damaged' : 'same'
+    for (const result of list.results) {
+      const { inbox, fresh } = takeIn(loadInbox(), result, at)
+      if (!fresh) continue
+      // Packs first: a pack that fails its own checks is left out (and counted), and the rest of the result is kept.
+      let left = 0
+      for (const p of result.packs) {
+        const ok = await importPackText(JSON.stringify(p)).then(
+          (m) => m.ok,
+          () => false,
+        )
+        if (!ok) left++
+      }
+      // Not kept on this device (storage full or refused): it is not counted as taken in, and the next check tries again.
+      if (!saveInbox(inbox)) return 'storage'
+      saveState({ ...readState(), last: left ? `${result.id}: ${left} of ${result.packs.length} packs left out` : result.id })
+      outcome = 'new'
     }
-    // Not kept on this device (storage full or refused): it is not counted as taken in, and the next check tries again.
-    if (!saveInbox(inbox)) return 'storage'
-    saveState({ ...readState(), last: left ? `${c.result.id}: ${left} of ${c.result.packs.length} packs left out` : c.result.id })
-    return 'new'
+    return outcome
   })()
     .catch(() => 'offline')
     .finally(() => (checking = null))

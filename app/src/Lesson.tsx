@@ -32,7 +32,7 @@ import {
 } from './progress'
 import { Blocks, Inline, OptionWhy, Principle, ltr, markTerms } from './Text'
 import { PracticeTable, QuizTable, logTableAnswer, tableCorrect } from './TruthTable'
-import { autoSendLog, logChoice } from './log'
+import { autoSendLog, logChoice, type SendState } from './log'
 import { sendForReview } from './review-channel'
 import { recordQuiz, useAttempt } from './memory'
 import { SocraticAfter, SocraticBefore } from './SocraticCard'
@@ -942,7 +942,7 @@ function PracticeScore({ lesson }: { lesson: Lesson }) {
 
 /** At the end of a lesson the answer log goes to Claude by itself (when a send key is saved). */
 function AutoSend() {
-  const [state, setState] = useState<'sent' | 'failed' | 'skipped' | null>(null)
+  const [state, setState] = useState<SendState | null>(null)
   useEffect(() => {
     let live = true
     autoSendLog().then((r) => live && setState(r))
@@ -953,6 +953,12 @@ function AutoSend() {
     }
   }, [])
   if (state === 'sent') return <p className="meta">היומן נשלח ל-Claude.</p>
+  if (state === 'denied')
+    return (
+      <p className="meta" role="status">
+        היומן לא נשלח, כי מפתח השליחה כבר לא מתקבל. <a href="#/settings">להחלפת המפתח בהגדרות</a>
+      </p>
+    )
   if (state === 'failed') return <p className="meta">היומן לא נשלח הפעם. הוא יישלח בסוף השיעור הבא.</p>
   return null
 }

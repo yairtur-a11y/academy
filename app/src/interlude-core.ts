@@ -1,5 +1,5 @@
 // Interludes: which short exercise, if any, to offer between a lesson's worked example and its practice
-// (Academy Upgrade, package ד). Pure rules: no storage, no React. interlude.ts reads the learning memory
+// (December 2026 upgrade, package ד). Pure rules: no storage, no React. interlude.ts reads the learning memory
 // (package ג2), calls decide(), and records the offer in the same transaction that checks the daily limit.
 //
 // The evidence is only what the learning memory recorded with a verified target: answers to the course's

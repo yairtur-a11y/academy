@@ -1,4 +1,4 @@
-// Optional pathways for a course (Academy Upgrade, package ב): courses/<id>/pathways.md.
+// Optional pathways for a course (December 2026 upgrade, package ב): courses/<id>/pathways.md.
 //
 // One ```academy-plan code block holding JSON; text outside the block is notes for authors.
 //   aliases  a stable id for an existing practice question (source = the id the converter gives it today)
