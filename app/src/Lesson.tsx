@@ -25,13 +25,14 @@ import {
   setCompleted,
   setWriting,
   submitQuiz,
+  addSpellings,
   toggleCriterion,
   tryAnswer,
   activeLessonId,
   useProgress,
 } from './progress'
 import { Blocks, Inline, OptionWhy, Principle, ltr, markTerms } from './Text'
-import { PracticeTable, QuizTable, logTableAnswer, tableCorrect } from './TruthTable'
+import { PracticeTable, QuizTable, logTableAnswer, slipWords, tableCorrect } from './TruthTable'
 import { autoSendLog, logChoice, type SendState } from './log'
 import { sendForReview } from './review-channel'
 import { recordQuiz, useAttempt } from './memory'
@@ -716,7 +717,10 @@ function QuizSubmit({ lesson, screens, goTo }: { lesson: Lesson; screens: Screen
           onClick={() => {
             for (const q of lesson.questions) {
               if (q.type === 'choice') logChoice(q, 'quiz', p.choices[q.id])
-              else logTableAnswer(q, 'quiz', p.choices[q.id])
+              else {
+                logTableAnswer(q, 'quiz', p.choices[q.id])
+                addSpellings(q.id, slipWords(q, p.choices[q.id]))
+              }
             }
             recordQuiz(Object.fromEntries(lesson.questions.map((q) => [q.id, right(q)])))
             submitQuiz(

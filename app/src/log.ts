@@ -10,7 +10,7 @@ const KEY = 'academy:log'
 /** The time of the last answer the private repository already has. */
 const SENT_KEY = 'academy:log-sent'
 
-export type LogKind = 'practice' | 'quiz' | 'review' | 'fix-line' | 'fix-option' | 'read' | 'effect' | 'game'
+export type LogKind = 'practice' | 'quiz' | 'review' | 'fix-line' | 'fix-option' | 'read' | 'effect' | 'game' | 'spelling'
 
 export type LogEntry = {
   /** ISO time of the answer. */
@@ -28,6 +28,8 @@ export type LogEntry = {
   /** The right answer, when it is not the answer given. */
   expected?: string
   correct: boolean
+  /** Words misspelled in an answer whose form is right, as they should be written. */
+  spelling?: string[]
   /** 1 or 2 in practice, where a second try is allowed. */
   attempt?: number
 }
@@ -96,7 +98,7 @@ export function logChoice(q: Question, kind: LogKind, optionId: string, attempt?
 }
 
 /** A table answer: the cells as typed or chosen, and the expected cells. */
-export function logTable(q: Question, kind: LogKind, cells: string[], expected: string[], correct: boolean, attempt?: number) {
+export function logTable(q: Question, kind: LogKind, cells: string[], expected: string[], correct: boolean, attempt?: number, spelling: string[] = []) {
   append({
     t: new Date().toISOString(),
     ...where(lessonOf(q.id)),
@@ -106,6 +108,7 @@ export function logTable(q: Question, kind: LogKind, cells: string[], expected: 
     answer: cells.join(' | '),
     ...(correct ? {} : { expected: expected.join(' | ') }),
     correct,
+    ...(spelling.length ? { spelling } : {}),
     ...(attempt ? { attempt } : {}),
   })
 }

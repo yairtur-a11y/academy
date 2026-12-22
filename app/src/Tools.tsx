@@ -14,7 +14,7 @@ import {
 import { dueQuestionIds, nextReviewDate, reviewAnswer, setNote, useProgress } from './progress'
 import { Blocks, Inline, OptionWhy, Principle, ltr } from './Text'
 import { Owl, owlLine } from './Owl'
-import { ReviewTable } from './TruthTable'
+import { ReviewSpelling, ReviewTable, spellingItem } from './TruthTable'
 import { logChoice } from './log'
 import { useAttempt } from './memory'
 import { features } from './features'
@@ -284,11 +284,14 @@ export function NotesPage() {
 const SESSION_SIZE = 10
 
 /** One review item: a question (possibly shown as a parallel version), a saved concept, or a saved section. */
-type ReviewItem = { key: string; kind: 'q'; show: string } | { key: string; kind: 'term'; term: string } | { key: string; kind: 'sec' }
+type ReviewItem = { key: string; kind: 'q'; show: string } | { key: string; kind: 'term'; term: string } | { key: string; kind: 'sec' } | { key: string; kind: 'spell' }
+
+const spelling = (key: string) => spellingItem(key, (id) => findQuestion(id)?.question)
 
 function reviewItem(key: string, n: number, s: ReviewState): ReviewItem | null {
   if (key.startsWith('term:')) return getTerm(key.slice(5)) ? { key, kind: 'term', term: key.slice(5) } : null
   if (key.startsWith('sec:')) return findSection(key.slice(4)) ? { key, kind: 'sec' } : null
+  if (key.startsWith('spell:')) return spelling(key) ? { key, kind: 'spell' } : null
   // Questions with the same skill take turns, so review tests the idea and not the memory of one question.
   // Only questions the learner has already met take part (review-select.ts). `key` is the queue item
   // that the answer schedules; `show` is the question on screen.
@@ -302,7 +305,7 @@ function reviewItem(key: string, n: number, s: ReviewState): ReviewItem | null {
  */
 function reviewItems(keys: string[], p: ReviewState & { srs: Record<string, { n?: number } | undefined> }): ReviewItem[] {
   const alternates = features().reviewAlternates
-  const questions = keys.filter((k) => !k.startsWith('term:') && !k.startsWith('sec:'))
+  const questions = keys.filter((k) => !/^(term|sec|spell):/.test(k))
   const shows = assignShows(
     questions.map((key) => ({
       key,
@@ -421,6 +424,9 @@ export function ReviewPage() {
         )}
       </>
     )
+  } else if (item.kind === 'spell') {
+    where = 'איות'
+    body = <ReviewSpelling key={item.key} {...spelling(item.key)!} onAnswer={record} />
   } else if (item.kind === 'term') {
     const g = getTerm(item.term)!
     where = 'מושג'

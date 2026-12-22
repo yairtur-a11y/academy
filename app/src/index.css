@@ -868,6 +868,14 @@ span.fill-cell.reveal { display: inline-flex; flex-direction: column; align-item
 /* A revealed answer with several accepted forms wraps inside the cell instead of spilling over the sentence. */
 span.fill-cell.reveal { inline-size: auto; min-inline-size: 6.5em; max-inline-size: 12em; white-space: normal; }
 .fill-was { font-size: 0.75em; font-weight: 400; color: var(--wrong); }
+/* Right form, one word misspelled: the right spelling, in green. */
+span.fill-cell.reveal.spell { border-color: var(--right); background: var(--right-soft); color: var(--right); }
+span.fill-cell.spell .fill-was { color: var(--ink-2); }
+.spell-input { display: block; inline-size: 100%; max-inline-size: 16em; margin-block: 8px 12px; }
+/* The rows answered wrong, once the answers are shown. */
+.choice-row.missed { background: var(--wrong-soft); box-shadow: inset 4px 0 0 var(--wrong); }
+.truth-table tr.missed > td { background: var(--wrong-soft); }
+.row-tag { display: block; inline-size: fit-content; margin-block-end: 4px; font-size: 0.8rem; font-weight: 700; color: var(--wrong); }
 
 /* fill table: a blank answered by tapping one of its options */
 .cell-choices { display: flex; flex-direction: column; gap: 6px; min-inline-size: 8.5em; max-inline-size: 11em; }
