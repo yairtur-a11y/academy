@@ -319,7 +319,8 @@ export function playTalk(d: Offer, moves: (number | string)[]): { talk: Talk[]; 
       const next: number = standing - Math.max(0, (x - prev) * dir) * dir
       standing = (next - a.floor) * dir < 0 ? a.floor : next
     }
-    prev = x
+    // Only what beats the best offer so far counts, so going back and up again earns nothing.
+    prev = prev === null ? x : dir > 0 ? Math.max(prev, x) : Math.min(prev, x)
     talk.push({ mine: x, theirs: standing })
     // The two offers met or crossed: they settle halfway.
     if ((x - standing) * dir >= 0) return { talk, standing, end: { end: 'deal', price: (x + standing) / 2 } }
