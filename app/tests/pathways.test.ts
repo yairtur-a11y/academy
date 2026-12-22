@@ -182,8 +182,8 @@ test('converter: add a plan, reject a bad one without touching the output, remov
     mkdirSync(join(tmp, 'app'), { recursive: true })
     cpSync(join(ROOT, 'courses'), join(tmp, 'courses'), { recursive: true })
     cpSync(join(APP, 'scripts'), join(tmp, 'app', 'scripts'), { recursive: true })
-    // The proofreading check shares its paragraph rule with the screen (src/paragraphs.ts).
-    cpSync(join(APP, 'src', 'paragraphs.ts'), join(tmp, 'app', 'src', 'paragraphs.ts'))
+    // The converter shares these rules with the screen: paragraphs (proofreading), and the games with their formulas.
+    for (const f of ['paragraphs.ts', 'game-core.ts', 'formula.ts']) cpSync(join(APP, 'src', f), join(tmp, 'app', 'src', f))
     const out = join(tmp, 'app', 'src', 'content')
     const build = () => execFileSync(process.execPath, [join(tmp, 'app', 'scripts', 'build-content.mjs')], { cwd: join(tmp, 'app'), stdio: 'pipe' })
     const snapshot = () =>

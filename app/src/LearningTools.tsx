@@ -8,6 +8,7 @@ import { Blocks, Inline, OptionWhy, ltr } from './Text'
 import { SimulateTool, type Simulate } from './Simulator'
 import { ReadTool, type Read } from './ReadTool'
 import { EffectTool, type Effect } from './EffectTool'
+import { GameTool, type Game } from './GameTool'
 
 // Interactive tools placed inside lesson text (```evidence, ```roles … in the Markdown).
 // Each keeps its state in progress under its tool id, so it survives leaving the lesson.
@@ -49,6 +50,7 @@ const TITLES: Record<ToolKind, string> = {
   simulate: 'סימולטור',
   read: 'קריאה מהירה',
   effect: 'פעולה אחת, כמה דוחות',
+  game: 'משחק מול יריב',
 }
 
 export function ToolBlock({ kind, id, data }: { kind: ToolKind; id: string; data: unknown }) {
@@ -73,6 +75,8 @@ export function ToolBlock({ kind, id, data }: { kind: ToolKind; id: string; data
         return <ReadTool id={id} d={data as Read} />
       case 'effect':
         return <EffectTool id={id} d={data as Effect} />
+      case 'game':
+        return <GameTool id={id} d={data as Game} />
     }
   })()
   return (
