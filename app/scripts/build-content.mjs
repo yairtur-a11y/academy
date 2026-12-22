@@ -12,6 +12,7 @@ import { gfmTable } from 'micromark-extension-gfm-table'
 import { gfmTableFromMarkdown } from 'mdast-util-gfm-table'
 import { proofValue } from './proof.mjs'
 import { parseEffect, parseRead } from './reading-tools.mjs'
+import { parseGame } from './game-tool.mjs'
 import { compilePlan } from './pathways.mjs'
 import { compileInterludes } from './interludes.mjs'
 import { compileSocratic } from './socratic.mjs'
@@ -303,7 +304,7 @@ const feedbackFor = (body, blocks, where) =>
 // The fence holds Markdown. Paragraphs that start with a known field name and a colon ("הסבר: …")
 // begin that field; everything up to the next field belongs to it.
 
-const TOOL_KINDS = new Set(['evidence', 'roles', 'fix', 'order', 'compare', 'case', 'simulate', 'read', 'effect'])
+const TOOL_KINDS = new Set(['evidence', 'roles', 'fix', 'order', 'compare', 'case', 'simulate', 'read', 'effect', 'game'])
 const FIELD_NAMES = ['קביעה', 'תפקידים', 'תיקונים', 'תשובה', 'בדיקה עצמית', 'הסבר', 'סדר גמיש', 'שאלה', 'דיון', 'ניתוח']
 const FIELD = new RegExp(`^(${FIELD_NAMES.join('|')}):\\s*([\\s\\S]*)$`)
 
@@ -588,7 +589,7 @@ function compileFormula(src, known, where) {
     if (p !== toks.length) throw new Error(`unexpected "${toks[p].op ?? toks[p].id ?? toks[p].num}"`)
     return tree
   } catch (e) {
-    fail(where, `simulate: formula "${src}": ${e.message}`)
+    fail(where, `formula "${src}": ${e.message}`)
     return { n: 0 }
   }
 }
@@ -677,7 +678,7 @@ const TOOL_PARSERS = {
   case: parseCase,
 }
 
-const OWN_FORMAT = { read: parseRead, effect: parseEffect }
+const OWN_FORMAT = { read: parseRead, effect: parseEffect, game: parseGame }
 
 /** Parses every tool block in a lesson part and gives it a stable id (lesson id + running number). */
 function prepareTools(blocks, lessonId, counter, where) {
@@ -689,7 +690,7 @@ function prepareTools(blocks, lessonId, counter, where) {
         b.kind === 'simulate'
           ? parseSimulate(b.src, where)
           : OWN_FORMAT[b.kind]
-          ? OWN_FORMAT[b.kind](b.src, where, { blocksFrom, splitAt, fields, fail })
+          ? OWN_FORMAT[b.kind](b.src, where, { blocksFrom, splitAt, fields, fail, compile: compileFormula, options: parseOptions })
           : (TOOL_PARSERS[b.kind](blocksFrom(b.src), `${where} › ${b.kind}`) ?? null)
       delete b.src
     } else if (b.blocks) prepareTools(b.blocks, lessonId, counter, where)

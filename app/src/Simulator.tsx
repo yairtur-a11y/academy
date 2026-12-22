@@ -2,46 +2,14 @@ import { useState } from 'react'
 import type { Block } from './content'
 import { setToolState, useProgress } from './progress'
 import { Blocks } from './Text'
+import { evaluate, type Tree } from './formula.ts'
 
 // ```simulate: sliders change inputs, and results are recomputed from formulas.
 // The converter compiles each formula into a small tree; here we only evaluate it.
 
-type Tree =
-  | { n: number }
-  | { v: string }
-  | { f: 'min' | 'max' | 'abs' | 'round' | 'if'; args: Tree[] }
-  | { op: string; a: Tree; b?: Tree }
-
 type Input = { id: string; label: string; unit: string; min: number; max: number; step: number; start: number }
 type Step = { id: string; tree: Tree; show: boolean; label: string; unit: string }
 export type Simulate = { prompt: Block[]; inputs: Input[]; steps: Step[]; bar: string[] | null; question: Block[]; explain: Block[] }
-
-function evaluate(t: Tree, env: Record<string, number>): number {
-  if ('n' in t) return t.n
-  if ('v' in t) return env[t.v]
-  if ('f' in t) {
-    const a = t.args.map((x) => evaluate(x, env))
-    if (t.f === 'if') return a[0] ? a[1] : a[2]
-    if (t.f === 'round') return Math.round(a[0] * 10 ** (a[1] ?? 0)) / 10 ** (a[1] ?? 0)
-    if (t.f === 'abs') return Math.abs(a[0])
-    return Math[t.f](...a)
-  }
-  const x = evaluate(t.a, env)
-  if (t.op === 'neg') return -x
-  const y = evaluate(t.b!, env)
-  switch (t.op) {
-    case '+': return x + y
-    case '-': return x - y
-    case '*': return x * y
-    case '/': return x / y
-    case '<': return +(x < y)
-    case '>': return +(x > y)
-    case '<=': return +(x <= y)
-    case '>=': return +(x >= y)
-    case '==': return +(x === y)
-    default: return +(x !== y)
-  }
-}
 
 /** "$M" → $12.5M, "%" → 25%, "x" → 3x, "$" → $4.67, anything else → "12 units". */
 export function formatValue(v: number, unit: string): string {
