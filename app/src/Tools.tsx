@@ -484,7 +484,8 @@ export function ReviewPage() {
         </div>
         {body}
       </main>
-      <footer className="step-nav">
+      {/* at-questions: on a computer the plain bar is hidden, since a lesson has its buttons at the top; here it is the only way on. */}
+      <footer className="step-nav at-questions">
         <button className="btn" onClick={() => go('')}>
           הפסקה
         </button>
