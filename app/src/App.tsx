@@ -12,6 +12,7 @@ import {
   lessonScreens,
   loadCourse,
   loadedCourseId,
+  timeline,
   units,
   type CourseMeta,
   type LessonInfo,
@@ -31,12 +32,13 @@ import { ViewMenu } from './Book'
 import { Owl, owlLine } from './Owl'
 import { SettingsPage } from './Settings'
 import { FeedbackPage, ReviewNotice } from './Feedback'
+import { TimelinePage } from './Timeline'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
 import { useSyncStopped } from './sync'
 import { HomeButton, HomeOwl, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go, goApp, href } from './ui'
 
 // Hash routes: #/ (academy home) · #/settings, and inside a course (#/<course>/…):
-//   #/<course> · /syllabus · /glossary · /summaries · /notes · /review
+//   #/<course> · /syllabus · /glossary · /timeline · /summaries · /notes · /review
 //   /lesson/<id>/<step> · /lesson/<id>/done
 function useRoute() {
   const [hash, setHash] = useState(() => location.hash)
@@ -145,6 +147,7 @@ export default function App() {
     )
   } else if (rest[0] === 'syllabus') view = <Syllabus />
   else if (rest[0] === 'glossary') view = <GlossaryPage />
+  else if (rest[0] === 'timeline' && timeline) view = <TimelinePage />
   else if (rest[0] === 'summaries') view = <SummariesPage />
   else if (rest[0] === 'notes') view = <NotesPage />
   else if (rest[0] === 'review') view = <ReviewPage key={location.hash} />
@@ -492,6 +495,12 @@ function Home() {
           <span className="tool-name">הערות</span>
           <span className="meta">{notes ? `${notes} הערות` : 'ההערות שלך'}</span>
         </a>
+        {timeline && (
+          <a href={href('timeline')} className="tool-tile tile-wide">
+            <span className="tool-name">ציר הזמן</span>
+            <span className="meta">מי חי מתי, ולמי הוא הגיב</span>
+          </a>
+        )}
       </nav>
     </main>
   )

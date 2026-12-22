@@ -14,6 +14,7 @@ import { proofValue } from './proof.mjs'
 import { parseEffect, parseRead } from './reading-tools.mjs'
 import { parseGame } from './game-tool.mjs'
 import { parseArgument } from './argument.mjs'
+import { parseTimeline } from './timeline.mjs'
 import { compilePlan } from './pathways.mjs'
 import { compileInterludes } from './interludes.mjs'
 import { compileSocratic } from './socratic.mjs'
@@ -1081,13 +1082,21 @@ function buildCourse(dir) {
       fail('socratic.md', e.message)
     }
   }
-  return { meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic }
+  // Optional timeline (timeline.md, see timeline.mjs): people in the order they lived.
+  let timeline
+  const timelineFile = join(dir, 'timeline.md')
+  if (existsSync(timelineFile)) {
+    const read = parseTimeline(readFileSync(timelineFile, 'utf8'), lessons)
+    for (const m of read.errors) fail('timeline.md', m)
+    timeline = read.timeline
+  }
+  return { meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic, timeline }
 }
 
 // ---------- Main ----------
 
 // Course ids share the hash routes with app pages (#/<course>/…, #/settings).
-const RESERVED = new Set(['settings', 'lesson', 'syllabus', 'glossary', 'summaries', 'notes', 'review'])
+const RESERVED = new Set(['settings', 'lesson', 'syllabus', 'glossary', 'timeline', 'summaries', 'notes', 'review'])
 const ids = readdirSync(COURSES_DIR, { withFileTypes: true })
   .filter((d) => d.isDirectory())
   .map((d) => d.name)
@@ -1120,7 +1129,7 @@ if (errors.length) {
 rmSync(OUT_DIR, { recursive: true, force: true })
 mkdirSync(join(OUT_DIR, 'courses'), { recursive: true })
 const catalog = []
-for (const { id, meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic } of built) {
+for (const { id, meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic, timeline } of built) {
   // A course without pathways.md, interludes.md or socratic.md is written exactly as before: no empty field.
   const course = {
     schemaVersion: 1,
@@ -1132,6 +1141,7 @@ for (const { id, meta, units, lessons, glossary, pathways, interludes, interlude
     // Package י: every plan, the first one also as interludes above (older code and tests read that one).
     ...(interludePlans && interludePlans.length > 1 ? { interludePlans } : {}),
     ...(socratic ? { socratic } : {}),
+    ...(timeline ? { timeline } : {}),
   }
   writeFileSync(join(OUT_DIR, 'courses', `${id}.json`), JSON.stringify(course, null, 1))
   const q = lessons.reduce((n, l) => n + l.questions.length, 0)
@@ -1148,12 +1158,13 @@ if (warnings.length) console.log(`To improve (${warnings.length}), see docs/auth
 
 // Proofreading: English words that merge across punctuation in a Hebrew sentence (see proof.mjs).
 const proof = []
-for (const { id, lessons, glossary, interludes, socratic } of built) {
+for (const { id, lessons, glossary, interludes, socratic, timeline } of built) {
   const report = (path, ex) => proof.push(`${id} ${path}: …${ex}…`)
   for (const l of lessons) proofValue(l, l.id, report)
   proofValue(glossary, 'glossary', report)
   if (interludes) proofValue(interludes.items, 'interludes', report)
   if (socratic) proofValue(socratic, 'socratic', report)
+  if (timeline) proofValue(timeline, 'timeline', report)
 }
 // A failed check stops the build, so text like this never reaches the app.
 if (proof.length) {
