@@ -51,6 +51,22 @@ function checkBaseline() {
         fail('quality-baseline.json', `${key} now meets "${rule}" (or no longer exists): take it off the list`)
 }
 
+// Punctuation and layout (docs/teaching-standard.md, סעיפים 4 ו-7). `x` is any built content: a lesson, a glossary.
+function checkWriting(x, where) {
+  const text = JSON.stringify(x)
+  const inside = text.match(/.{0,40}(?<!\.)\.(\*\*)?״/) ?? text.match(/.{0,40}(?<!\.)\.\)(?!\s?[,.;:?!])/)
+  if (inside) ruleBroken('period-inside', where, `the full stop comes after the closing quotation mark or bracket: "${inside[0]}"`)
+}
+/** An exercise: a quoted sentence ends its paragraph, and in a long paragraph the question starts a new one. */
+function checkExercise(blocks, where) {
+  for (const b of blocks) {
+    if (b.t !== 'p') continue
+    const quoted = b.text.match(/״(?:[^״\s]+\s+){4,}[^״]*״\.\s+\S.{0,30}/)
+    const asked = b.text.length >= 130 && /[^?.]{8}\.\s+[^.?״]+\?$/.test(b.text) && !/שאל את עצמך|אחר כך/.test(b.text)
+    if (quoted || asked) ruleBroken('exercise-one-paragraph', where, `an exercise in one running paragraph: "${(quoted?.[0] ?? b.text).slice(-90)}"`)
+  }
+}
+
 // ---------- Markdown -> simple block tree ----------
 
 function inline(nodes) {
@@ -876,6 +892,10 @@ function parseLesson(title, blocks, unitNo, file) {
     if (q.answerId && !ids.includes(q.answerId)) fail(q.id, `answer ${q.answerId} is not an option`)
     for (const o of ids) if (!q.feedback?.[o]) fail(q.id, `option ${o} has no feedback`)
   }
+  checkWriting(lesson, where)
+  for (const q of [...lesson.questions, ...lesson.reviewQuestions]) checkExercise(q.prompt, where)
+  for (const bs of [lesson.opening, lesson.example?.blocks ?? [], ...lesson.explain.map((s) => s.blocks)])
+    checkExercise(bs.filter((b) => b.t === 'p' && /^\*\*נסה (עכשיו|בעצמך)/.test(b.text)), where)
   return lesson
 }
 
@@ -1014,6 +1034,7 @@ function buildCourse(dir) {
   // The glossary is optional: a new course can start without one.
   const glossaryFile = join(dir, 'glossary.md')
   const glossary = existsSync(glossaryFile) ? readGlossary(readFileSync(glossaryFile, 'utf8')) : []
+  checkWriting(glossary, 'glossary.md › glossary')
   const terms = new Set()
   for (const g of glossary) {
     if (terms.has(g.term)) fail('glossary.md', `duplicate term "${g.term}"`)
@@ -1080,6 +1101,9 @@ function buildCourse(dir) {
       fail('socratic.md', e.message)
     }
   }
+  if (interludePlans ?? interludes) checkWriting(interludePlans ?? interludes, 'interludes.md › interludes')
+  if (socratic) checkWriting(socratic, 'socratic.md › socratic')
+
   return { meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic }
 }
 

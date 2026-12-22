@@ -590,11 +590,11 @@ When it comes to ___ contracts, she is very careful.
 
 > I ==used== to ==work== late. ✓
 
-״פעם עבדתי עד שעה מאוחרת, והיום כבר לא.״
+״פעם עבדתי עד שעה מאוחרת, והיום כבר לא״.
 
 > ==I'm used== to ==working== late. ✓
 
-״אני רגיל לעבוד עד שעה מאוחרת.״
+״אני רגיל לעבוד עד שעה מאוחרת״.
 
 ההבדל הוא במילה שבאה לפני used. במשפט השני באה לפני used המילה am, שמסתתרת בקיצור I'm. בלי am המשפט מספר על העבר, וה-to היא חלק מהפועל, ולכן הפועל בא כמו שהוא: work. עם am המשפט מספר על הרגל של היום, וה-to באה לפני דבר, ולכן הפועל מקבל ing, וכותבים working.
 
@@ -790,7 +790,9 @@ When it comes to ___ contracts, she is very careful.
 
 > I'm used to drive in this city.
 
-הוא רצה לומר ״אני כבר רגיל לנהוג בעיר הזאת״. איך מתקנים?
+הוא רצה לומר ״אני כבר רגיל לנהוג בעיר הזאת״.
+
+איך מתקנים?
 
 - א׳. I'm used to driving in this city.
 - ב׳. I used to drive in this city.
