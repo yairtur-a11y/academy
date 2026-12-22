@@ -6,6 +6,8 @@ import { logTool } from './log'
 const plain = (t: string) => t.replace(/\*\*/g, '')
 import { Blocks, Inline, OptionWhy, ltr } from './Text'
 import { SimulateTool, type Simulate } from './Simulator'
+import { ReadTool, type Read } from './ReadTool'
+import { EffectTool, type Effect } from './EffectTool'
 
 // Interactive tools placed inside lesson text (```evidence, ```roles … in the Markdown).
 // Each keeps its state in progress under its tool id, so it survives leaving the lesson.
@@ -45,6 +47,8 @@ const TITLES: Record<ToolKind, string> = {
   compare: 'השוואה',
   case: 'מקרה בשלבים',
   simulate: 'סימולטור',
+  read: 'קריאה מהירה',
+  effect: 'פעולה אחת, כמה דוחות',
 }
 
 export function ToolBlock({ kind, id, data }: { kind: ToolKind; id: string; data: unknown }) {
@@ -65,6 +69,10 @@ export function ToolBlock({ kind, id, data }: { kind: ToolKind; id: string; data
         return <CaseTool id={id} d={data as Case} />
       case 'simulate':
         return <SimulateTool id={id} d={data as Simulate} />
+      case 'read':
+        return <ReadTool id={id} d={data as Read} />
+      case 'effect':
+        return <EffectTool id={id} d={data as Effect} />
     }
   })()
   return (

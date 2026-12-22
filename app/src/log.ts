@@ -10,7 +10,7 @@ const KEY = 'academy:log'
 /** The time of the last answer the private repository already has. */
 const SENT_KEY = 'academy:log-sent'
 
-export type LogKind = 'practice' | 'quiz' | 'review' | 'fix-line' | 'fix-option'
+export type LogKind = 'practice' | 'quiz' | 'review' | 'fix-line' | 'fix-option' | 'read' | 'effect'
 
 export type LogEntry = {
   /** ISO time of the answer. */
@@ -110,14 +110,15 @@ export function logTable(q: Question, kind: LogKind, cells: string[], expected: 
   })
 }
 
-/** A step in the fix tool, inside the open lesson. */
-export function logTool(toolId: string, kind: LogKind, answer: string, correct: boolean, expected?: string) {
+/** A step in a tool (fix, read, effect), inside the open lesson. */
+export function logTool(toolId: string, kind: LogKind, answer: string, correct: boolean, expected?: string, skill?: string) {
   const id = activeLessonId()
   append({
     t: new Date().toISOString(),
     ...where(lessons.find((l) => l.id === id)),
     kind,
     q: toolId,
+    ...(skill ? { skill } : {}),
     answer,
     ...(correct || !expected ? {} : { expected }),
     correct,

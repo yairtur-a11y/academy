@@ -11,6 +11,7 @@ import { fromMarkdown } from 'mdast-util-from-markdown'
 import { gfmTable } from 'micromark-extension-gfm-table'
 import { gfmTableFromMarkdown } from 'mdast-util-gfm-table'
 import { proofValue } from './proof.mjs'
+import { parseEffect, parseRead } from './reading-tools.mjs'
 import { compilePlan } from './pathways.mjs'
 import { compileInterludes } from './interludes.mjs'
 import { compileSocratic } from './socratic.mjs'
@@ -302,7 +303,7 @@ const feedbackFor = (body, blocks, where) =>
 // The fence holds Markdown. Paragraphs that start with a known field name and a colon ("הסבר: …")
 // begin that field; everything up to the next field belongs to it.
 
-const TOOL_KINDS = new Set(['evidence', 'roles', 'fix', 'order', 'compare', 'case', 'simulate'])
+const TOOL_KINDS = new Set(['evidence', 'roles', 'fix', 'order', 'compare', 'case', 'simulate', 'read', 'effect'])
 const FIELD_NAMES = ['קביעה', 'תפקידים', 'תיקונים', 'תשובה', 'בדיקה עצמית', 'הסבר', 'סדר גמיש', 'שאלה', 'דיון', 'ניתוח']
 const FIELD = new RegExp(`^(${FIELD_NAMES.join('|')}):\\s*([\\s\\S]*)$`)
 
@@ -310,15 +311,17 @@ const FIELD = new RegExp(`^(${FIELD_NAMES.join('|')}):\\s*([\\s\\S]*)$`)
 const LINE_FIELDS = new Set(['קביעה', 'תפקידים', 'תשובה', 'סדר גמיש'])
 
 /** Splits blocks into the main part (outside any field) and the fields: { name: { text, blocks } }. */
-function fields(blocks) {
+function fields(blocks, names = null, lineNames = null) {
+  const field = names ? new RegExp(`^(${names.join('|')}):\\s*([\\s\\S]*)$`) : FIELD
+  const line = lineNames ? new Set(lineNames) : LINE_FIELDS
   const pre = []
   const out = {}
   let cur = null
   for (const b of blocks) {
-    const m = b.t === 'p' ? b.text.replace(/^\*\*([^*]+?):\*\*/, '$1:').match(FIELD) : null
+    const m = b.t === 'p' ? b.text.replace(/^\*\*([^*]+?):\*\*/, '$1:').match(field) : null
     if (m) {
       const f = (out[m[1]] = { text: m[2].trim(), blocks: m[2].trim() ? [{ t: 'p', text: m[2].trim() }] : [] })
-      cur = LINE_FIELDS.has(m[1]) ? null : f
+      cur = line.has(m[1]) ? null : f
     } else if (cur) cur.blocks.push(b)
     else pre.push(b)
   }
@@ -674,6 +677,8 @@ const TOOL_PARSERS = {
   case: parseCase,
 }
 
+const OWN_FORMAT = { read: parseRead, effect: parseEffect }
+
 /** Parses every tool block in a lesson part and gives it a stable id (lesson id + running number). */
 function prepareTools(blocks, lessonId, counter, where) {
   for (const b of blocks) {
@@ -683,6 +688,8 @@ function prepareTools(blocks, lessonId, counter, where) {
       b.data =
         b.kind === 'simulate'
           ? parseSimulate(b.src, where)
+          : OWN_FORMAT[b.kind]
+          ? OWN_FORMAT[b.kind](b.src, where, { blocksFrom, splitAt, fields, fail })
           : (TOOL_PARSERS[b.kind](blocksFrom(b.src), `${where} › ${b.kind}`) ?? null)
       delete b.src
     } else if (b.blocks) prepareTools(b.blocks, lessonId, counter, where)

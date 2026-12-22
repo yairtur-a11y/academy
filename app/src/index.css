@@ -799,6 +799,38 @@ bdi { unicode-bidi: isolate; }
 .case-question { font-weight: 500; }
 .case-step > .btn { margin-block-start: 10px; }
 
+/* ---------- read (documents with rows to point at) and effect (predict, then see) ---------- */
+.read-steps { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 8px 12px; }
+.read-steps .chip[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.read-steps .chip:disabled { opacity: 0.55; }
+.read-score { font-weight: 700; }
+.read-table { font-size: 0.9rem; }
+.read-table th, .read-table td { padding: 0 8px; vertical-align: middle; }
+.read-table thead th { padding-block: 8px; }
+.read-table td, .read-table thead th:not(:first-child) { text-align: right; /* units under units */ white-space: nowrap; font-variant-numeric: tabular-nums; }
+.read-table tbody th { padding: 0; text-align: start; font-weight: 400; position: sticky; inset-inline-start: 0; background: var(--surface); }
+.read-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; inline-size: 100%; min-block-size: 44px;
+  padding: 6px 10px; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer;
+}
+.read-row:disabled { cursor: default; color: inherit; }
+.read-row:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.read-table tr.on > *, .read-notes li.on { background: var(--accent-soft); }
+.read-table tr.key > *, .read-notes li.key { background: var(--right-soft); }
+.read-table tr.key .pick-mark, .read-notes li.key .pick-mark { color: var(--right); }
+.tool-card .read-notes { list-style: none; margin: 0 0 1em; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.read-notes li { border: 1px solid var(--line); border-radius: 12px; }
+.read-key { margin: 4px 0 0; padding-inline-start: 1.2em; }
+.tool-card .effect-list { list-style: none; margin: 8px 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.effect-list > li { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.effect-list > li.right { border-color: var(--right); background: var(--right-soft); }
+.effect-list > li.wrong { border-color: var(--wrong); background: var(--wrong-soft); }
+.effect-list > li.right .pick-mark { color: var(--right); }
+.effect-list > li.wrong .pick-mark { color: var(--wrong); }
+.effect-name { display: flex; justify-content: space-between; gap: 12px; }
+.effect-val { font-variant-numeric: tabular-nums; }
+.effect-list .role-choices { margin: 8px 0 0; }
+
 /* fill table: typed values */
 .fill-cell {
   inline-size: 6.5em; min-block-size: 40px; padding: 6px 8px; border-radius: 10px; text-align: center;
