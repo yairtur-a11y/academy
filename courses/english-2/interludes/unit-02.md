@@ -107,7 +107,7 @@
         ]
       },
       "hint": "האם יש צורה של ״להיות״ בין the two companies לבין used?",
-      "explanation": "התשובה היא file. לפני המיזוג כל חברה הגישה דוח שנתי משלה, והיום כבר לא. בין החברות לבין used אין צורה של ״להיות״, ולכן הפירוש הוא ״פעם״. ה-to היא כאן חלק מהפועל, והפועל בא אחריה כמו שהוא:\n\nBefore the merger, the two companies used to file separate annual reports. ✓",
+      "explanation": "התשובה היא file. לפני המיזוג כל חברה הגישה דו״ח שנתי משלה, והיום כבר לא. בין החברות לבין used אין צורה של ״להיות״, ולכן הפירוש הוא ״פעם״. ה-to היא כאן חלק מהפועל, והפועל בא אחריה כמו שהוא:\n\nBefore the merger, the two companies used to file separate annual reports. ✓",
       "followUp": {
         "question": "ועכשיו אותו נושא, אחרי המיזוג. איזו צורה מתאימה כאן?",
         "prompt": "Today the finance team is used to ___ one joint report. (file)",

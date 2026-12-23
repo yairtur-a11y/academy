@@ -36,8 +36,8 @@
           "whose"
         ]
       },
-      "hint": "של מי הדוח? אם הוא שייך למומחה, איזו מילה אומרת גם ״ש-״ וגם ״שלו״?",
-      "explanation": "התשובה היא whose. הדוח שייך למומחה: ״המומחה שהדוח שלו היה אמור להגיע בשבוע שעבר״. לכן כותבים whose, ומיד אחריה את מה ששייך, report:\n\nWe are still waiting for the expert whose report was due last week. ✓\n\nלא כותבים that ואחריה his, כי whose כבר כוללת את ״שלו״. גם הקיצור who's לא מתאים, כי הוא אומר ״שהוא״, ולא ״ששלו״.",
+      "hint": "של מי הדו״ח? אם הוא שייך למומחה, איזו מילה אומרת גם ״ש-״ וגם ״שלו״?",
+      "explanation": "התשובה היא whose. הדו״ח שייך למומחה: ״המומחה שהדו״ח שלו היה אמור להגיע בשבוע שעבר״. לכן כותבים whose, ומיד אחריה את מה ששייך, report:\n\nWe are still waiting for the expert whose report was due last week. ✓\n\nלא כותבים that ואחריה his, כי whose כבר כוללת את ״שלו״. גם הקיצור who's לא מתאים, כי הוא אומר ״שהוא״, ולא ״ששלו״.",
       "followUp": {
         "question": "ועכשיו משפט דומה, שבו אין שייכות. איזו מילה מתאימה כאן?",
         "prompt": "We are still waiting for the expert ___ prepared the report.",
@@ -45,7 +45,7 @@
           "who",
           "that"
         ],
-        "answer": "הפעם התשובה היא who, ובסגנון פחות רשמי גם that. המומחה הוא אדם, והתיאור אומר מה הוא עשה: הוא הכין את הדוח. שום דבר לא שייך כאן למומחה, ולכן לא כותבים whose:\n\nWe are still waiting for the expert who prepared the report. ✓"
+        "answer": "הפעם התשובה היא who, ובסגנון פחות רשמי גם that. המומחה הוא אדם, והתיאור אומר מה הוא עשה: הוא הכין את הדו״ח. שום דבר לא שייך כאן למומחה, ולכן לא כותבים whose:\n\nWe are still waiting for the expert who prepared the report. ✓"
       }
     },
     {

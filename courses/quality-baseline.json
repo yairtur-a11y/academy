@@ -1,7 +1,38 @@
 {
  "fix-option-items": {
   "rule": "כלי ״מציאת טעות ותיקונה״: ההסבר נותן פריט נפרד לכל תיקון (- **א׳.** …), ולא פסקה אחת רצופה. docs/teaching-standard.md, סעיף 6.",
+  "lessons": []
+ },
+ "ordinal-reference": {
+  "rule": "לא מפנים אל ״השאלה הראשונה״ או ״השנייה״ בלי לומר מהי השאלה. docs/teaching-standard.md, סעיף 4.",
   "lessons": [
+   "english-2:u04-l15",
+   "financial-statements:u03-l15",
+   "financial-statements:u06-l28",
+   "financial-statements:u07-l29",
+   "financial-statements:u07-l30",
+   "game-theory:u01-l01",
+   "game-theory:u01-l03",
+   "game-theory:u02-l06",
+   "game-theory:u04-l15",
+   "logic:u01-l00",
+   "logic:u01-l01",
+   "logic:u01-l02",
+   "logic:u03-l13",
+   "logic:u05-l23",
+   "logic:u08-l36",
+   "logic:interludes",
+   "logic:socratic",
+   "mergers-acquisitions:u01-l02",
+   "mergers-acquisitions:u14-l95",
+   "mergers-acquisitions:interludes",
+   "mergers-acquisitions:socratic",
+   "philosophy:u01-l01",
+   "philosophy:u03-l10",
+   "philosophy:u04-l15",
+   "philosophy:u04-l17",
+   "philosophy:u07-l30",
+   "philosophy:u08-l35"
   ]
  }
 }

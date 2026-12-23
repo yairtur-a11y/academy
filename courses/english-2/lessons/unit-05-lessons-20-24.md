@@ -497,7 +497,7 @@ If we had a branch in London, we would handle the case there.
 
 > If we ==had== more time, we ==would check== every clause. ✓
 
-בשיעור הזה מדברים על משהו שכבר קרה, ואי אפשר לשנות אותו. לא קראנו את הדוח, ולכן לא הזהרנו אותך:
+בשיעור הזה מדברים על משהו שכבר קרה, ואי אפשר לשנות אותו. לא קראנו את הדו״ח, ולכן לא הזהרנו אותך:
 
 > If we ==had read== the report, we ==would have warned== you. ✓
 
@@ -540,7 +540,7 @@ If we had a branch in London, we would handle the case there.
 
 ### כשמדמיינים משהו שלא קרה בעבר, כותבים בתנאי had, ובתוצאה would have
 
-לא קראנו את הדוח, ולכן לא הזהרנו אותך:
+לא קראנו את הדו״ח, ולכן לא הזהרנו אותך:
 
 > If we ==had read== the report, we ==would have warned== you. ✓
 
@@ -682,7 +682,7 @@ If we had a branch in London, we would handle the case there.
 
 המשפט הראשון רק מתאר מה קרה. בשלושת המשפטים שאחריו יש שתי טעויות.
 
-**המשפט על הדוח.** לא ראינו את הדוח בזמן, כלומר זה משהו שלא קרה בעבר. בתוצאה יש would have advised, ולכן בתנאי כותבים had ואחריו את הצורה השלישית, had seen. את would כותבים רק בתוצאה:
+**המשפט על הדו״ח.** לא ראינו את הדו״ח בזמן, כלומר זה משהו שלא קרה בעבר. בתוצאה יש would have advised, ולכן בתנאי כותבים had ואחריו את הצורה השלישית, had seen. את would כותבים רק בתוצאה:
 
 > If we ==had seen== the report earlier, we would have advised you differently. ✓
 
@@ -792,7 +792,7 @@ If we had a branch in London, we would handle the case there.
 
 **תשובה נכונה - ב׳**
 
-- **א׳.** המשפט תקין. לא קראנו את הדוח ולא הזהרנו, ולכן כותבים had read בתנאי, ו-would have warned בתוצאה.
+- **א׳.** המשפט תקין. לא קראנו את הדו״ח ולא הזהרנו, ולכן כותבים had read בתנאי, ו-would have warned בתוצאה.
 - **ב׳.** נכון, במשפט הזה צריך לתקן. המילה would באה רק בתוצאה, ולכן בתנאי כותבים had called.
 - **ג׳.** המשפט תקין. התנאי מדבר על שנה שעברה, ולכן כותבים בו had signed. התוצאה מדברת על היום, ולכן כותבים בה would be.
 
@@ -816,7 +816,7 @@ If we had a branch in London, we would handle the case there.
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 בתוצאה יש would have, כי המשפט מתאר משהו שלא קרה: לא ראינו את הדוח בזמן. לכן בתנאי כותבים had ואחריו את הצורה השלישית של see, כלומר had seen.
+בשורה 1 בתוצאה יש would have, כי המשפט מתאר משהו שלא קרה: לא ראינו את הדו״ח בזמן. לכן בתנאי כותבים had ואחריו את הצורה השלישית של see, כלומר had seen.
 
 בשורה 2 בתנאי כתוב had asked, כי מדובר במשהו שלא קרה: לא ביקשת. לכן בתוצאה כותבים would have ואחריו את הצורה השלישית, have helped.
 

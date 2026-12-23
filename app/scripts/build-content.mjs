@@ -59,6 +59,15 @@ function checkWriting(x, where) {
   const text = JSON.stringify(x)
   const inside = text.match(/.{0,40}(?<!\.)\.(\*\*)?״/) ?? text.match(/.{0,40}(?<!\.)\.\)(?!\s?[,.;:?!])/)
   if (inside) ruleBroken('period-inside', where, `the full stop comes after the closing quotation mark or bracket: "${inside[0]}"`)
+  // The owner's spelling, 23.12.2026: דו״ח and דו״חות, never דוח.
+  const report = text.match(/.{0,30}(?<![א-ת])[ושכמבלה]{0,4}דוח(ות)?(?![א-ת])/)
+  if (report) ruleBroken('report-spelling', where, `write דו״ח, not דוח: "${report[0]}"`)
+  // A bold word is bold from its first letter: **שמישהו**, not ש**מישהו**.
+  const half = text.match(/(?<![א-ת*])[א-ת]{1,3}\*\*(?=[א-ת])[^*]{1,60}\*\*/)
+  if (half) ruleBroken('whole-word-bold', where, `a bold word is bold from its first letter: "${half[0]}"`)
+  // A reference names the thing: "the second question" alone makes the reader recall which one that was.
+  const ordinal = text.match(/.{0,30}השאלה (הראשונה|השנייה|השלישית)(?!,| היא | שואלת|:| \()/)
+  if (ordinal) ruleBroken('ordinal-reference', where, `say what the question is, not only its number: "${ordinal[0]}"`)
 }
 /** An exercise: a quoted sentence ends its paragraph, and in a long paragraph the question starts a new one. */
 function checkExercise(blocks, where) {

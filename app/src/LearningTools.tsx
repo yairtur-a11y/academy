@@ -50,7 +50,7 @@ const TITLES: Record<ToolKind, string> = {
   case: 'מקרה בשלבים',
   simulate: 'סימולטור',
   read: 'קריאה מהירה',
-  effect: 'פעולה אחת, כמה דוחות',
+  effect: 'פעולה אחת, כמה דו״חות',
   game: 'משחק מול יריב',
   argument: 'מפת טיעון',
 }

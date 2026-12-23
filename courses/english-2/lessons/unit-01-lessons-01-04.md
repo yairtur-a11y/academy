@@ -382,7 +382,7 @@ My sister ___ in Haifa, but my parents ___ in Tel Aviv.
 באיזה משפט יש טעות בפועל?
 
 - א׳. The CEO, together with two directors, have signed the letter.
-- ב׳.The CEO and two directors have signed the letter to the new lender.
+- ב׳. The CEO and two directors have signed the letter to the new lender.
 - ג׳. The terms of the lease are unclear.
 
 <details>
@@ -459,7 +459,7 @@ The manager who approves the invoices works in London.
 
 - א׳. The opinion of the two experts supports our position.
 - ב׳. The reports that the expert prepared for the court supports our position.
-- ג׳.The expert who prepared the two reports for the court supports our position.
+- ג׳. The expert who prepared the two reports for the court supports our position.
 
 <details>
 <summary>פתח משוב</summary>
@@ -467,7 +467,7 @@ The manager who approves the invoices works in London.
 **תשובה נכונה - ב׳**
 
 - **א׳.** המשפט תקין. מה שתומך בעמדה שלנו הוא חוות הדעת, ולא המומחים. כשמכסים את of the two experts נשאר The opinion, חוות דעת אחת, נושא ביחיד, ולכן supports.
-- **ב׳.** נכון, במשפט הזה יש טעות. מה שתומך בעמדה שלנו הם הדוחות, נושא ברבים. כשמכסים את התוספת שמתחילה ב-that נשאר The reports, ולכן צריך support, בלי s. המילים expert ו-court קרובות לפועל, ואולי בגללן נכתבה כאן s, אבל הן חלק מהתוספת.
+- **ב׳.** נכון, במשפט הזה יש טעות. מה שתומך בעמדה שלנו הם הדו״חות, נושא ברבים. כשמכסים את התוספת שמתחילה ב-that נשאר The reports, ולכן צריך support, בלי s. המילים expert ו-court קרובות לפועל, ואולי בגללן נכתבה כאן s, אבל הן חלק מהתוספת.
 - **ג׳.** המשפט תקין. הפועל prepared שייך לתוספת שמתחילה ב-who. כשמכסים אותה נשאר The expert, מומחה אחד, נושא ביחיד, ולכן supports.
 
 העיקרון: בכל משפט מכסים את התוספת, ושואלים על מי או על מה המשפט מדבר. התשובה היא הנושא, והנושא קובע את צורת הפועל, ולא המילה שבאה מיד לפניו.
@@ -635,7 +635,7 @@ The assistant to the partners who handle the merger is on vacation.
 
 **מיומנות** · משפט ארוך: מי הנושא
 
-השלם את שני המקומות במשפט מתוך דוח ללקוח:
+השלם את שני המקומות במשפט מתוך דו״ח ללקוח:
 
 The delay in the payments to our suppliers ___ a serious problem, and the suppliers ___ worried.
 
@@ -679,7 +679,7 @@ The delay in the payments to our suppliers ___ a serious problem, and the suppli
 
 ### פתיחה
 
-בשיעור 1 ראית שהפועל מתאים לנושא: כשהנושא ביחיד, הפועל מקבל s, וכשהנושא ברבים, הוא לא מקבל s. בשיעור הזה נעסוק במילים שבהן קשה לדעת אם הנושא ביחיד או ברבים: ״כל אחד מהצדדים״, ״כמה לקוחות״, ״הדירקטוריון״. המילים האלה מופיעות כמעט בכל חוזה ובכל דוח ללקוח.
+בשיעור 1 ראית שהפועל מתאים לנושא: כשהנושא ביחיד, הפועל מקבל s, וכשהנושא ברבים, הוא לא מקבל s. בשיעור הזה נעסוק במילים שבהן קשה לדעת אם הנושא ביחיד או ברבים: ״כל אחד מהצדדים״, ״כמה לקוחות״, ״הדירקטוריון״. המילים האלה מופיעות כמעט בכל חוזה ובכל דו״ח ללקוח.
 
 נסה עכשיו. איזו צורה מתאימה כאן, has או have? רק אחרי שתחליט, פתח את התשובה.
 
@@ -849,7 +849,7 @@ The delay in the payments to our suppliers ___ a serious problem, and the suppli
 #### נסה בעצמך - איזו שורה שגויה?
 
 ```fix
-פסקה מתוך דוח ללקוח. באחת השורות יש טעות. בחר את התיקון שמשאיר את המשמעות כמו שהיא.
+פסקה מתוך דו״ח ללקוח. באחת השורות יש טעות. בחר את התיקון שמשאיר את המשמעות כמו שהיא.
 
 - [x] The number of claims against the company have doubled since 2024.
 - [ ] A number of clients have asked for a meeting.
@@ -921,7 +921,7 @@ A number of clients ___ complained about the new fees, and the number of complai
 
 **תשובה נכונה - א׳**
 
-- **א׳.** נכון. הוועדה פרסמה את הדוח שלה. המשפט מתייחס אליה כנושא ביחיד גם בפועל וגם במילה ״שלה״, ולכן has ו-its.
+- **א׳.** נכון. הוועדה פרסמה את הדו״ח שלה. המשפט מתייחס אליה כנושא ביחיד גם בפועל וגם במילה ״שלה״, ולכן has ו-its.
 - **ב׳.** במשפט הזה יש ערבוב. הפועל has מתייחס לוועדה כנושא ביחיד, והמילה their מתייחסת אליה כאילו היא ברבים.
 - **ג׳.** גם במשפט הזה יש ערבוב, בכיוון ההפוך. הפועל have מתייחס לוועדה כאילו היא ברבים, והמילה its מתייחסת אליה כנושא ביחיד.
 
@@ -1052,7 +1052,7 @@ Each of the partners has a separate office.
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 מה שמכיל טעויות הוא הדוח. כשמכסים את that the auditors prepared for us נשאר The report, דוח אחד, נושא ביחיד, ולכן contains. המילה auditors קרובה לפועל, אבל היא לא הנושא.
+בשורה 1 מה שמכיל טעויות הוא הדו״ח. כשמכסים את that the auditors prepared for us נשאר The report, דו״ח אחד, נושא ביחיד, ולכן contains. המילה auditors קרובה לפועל, אבל היא לא הנושא.
 
 בשורה 2 מה שנמצא בתיק הם המיילים. כשמכסים את that the client sent last week נשאר The emails, נושא ברבים, ולכן are. המילה client קרובה לפועל, אבל היא לא הנושא. הצורה be לא באה בהווה מיד אחרי הנושא.
 
@@ -1118,7 +1118,7 @@ Our litigation team, which includes six lawyers, ___ ready to file the claim.
 
 **מיומנות** · מילים וצירופים כמו each ו-a number of
 
-בדוח רבעוני ללקוח יש שלושה משפטים. באיזה מהם יש טעות בפועל?
+בדו״ח רבעוני ללקוח יש שלושה משפטים. באיזה מהם יש טעות בפועל?
 
 - א׳. One of our main suppliers have raised its prices.
 - ב׳. The number of employees has dropped since January.
@@ -1278,7 +1278,7 @@ Neither partner has approved the budget.
 
 **מיומנות** · מילים וצירופים כמו each ו-a number of
 
-בדוח כתוב:
+בדו״ח כתוב:
 
 Every tenant has received a notice.
 
@@ -1295,7 +1295,7 @@ Every tenant has received a notice.
 
 - **א׳.** נכון. גם כאן כל דייר קיבל הודעה. הצירוף each of פירושו ״כל אחד מ-״, ולכן הפועל ביחיד, has, אף שהמילה tenants ברבים.
 - **ב׳.** המשמעות נשמרה, אבל הפועל הותאם למילה tenants. המשפט מדבר על כל דייר לחוד, ולכן צריך has.
-- **ג׳.** המשפט הזה כתוב נכון, אבל הוא אומר שרק דייר אחד קיבל הודעה. בדוח נאמר שכל הדיירים קיבלו.
+- **ג׳.** המשפט הזה כתוב נכון, אבל הוא אומר שרק דייר אחד קיבל הודעה. בדו״ח נאמר שכל הדיירים קיבלו.
 
 העיקרון: המילה every והצירוף each of אומרים שהדבר נכון לגבי כל אחד בקבוצה. אחרי שניהם הפועל ביחיד, גם כשהשם שאחרי each of הוא ברבים.
 
@@ -1606,7 +1606,7 @@ We believe the company ___ appoint an independent auditor.
 
 - א׳. We will send you the signed copy tomorrow.
 - ב׳. The tenant must pays the rent by the fifth of each month.
-- ג׳.The Seller shall deliver the goods to the Buyer's office by June 1.
+- ג׳. The Seller shall deliver the goods to the Buyer's office by June 1.
 
 <details>
 <summary>פתח משוב</summary>
@@ -2047,9 +2047,9 @@ In our view, the company shall allow one day at home each week.
 
 Clause 7 of the lease states: "The Tenant shall pay the rent on the first day of each month."
 
-- א׳.צריך should, כי זה מייל ללקוח, ובמייל ללקוח לא כותבים shall.
+- א׳. צריך should, כי זה מייל ללקוח, ובמייל ללקוח לא כותבים shall.
 - ב׳. השורה תקינה: זה ציטוט של סעיף בחוזה, שמטיל חובה על השוכר.
-- ג׳.צריך pays, כי השוכר הוא נושא ביחיד, ולכן הפועל מקבל s.
+- ג׳. צריך pays, כי השוכר הוא נושא ביחיד, ולכן הפועל מקבל s.
 
 #### שאלה 7
 
