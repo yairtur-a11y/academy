@@ -135,7 +135,7 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
     </button>
   )
   const nextButton = isLast ? (
-    <button className="btn primary" onClick={finish}>
+    <button className="btn primary" disabled={!!blockNext} onClick={finish} aria-describedby={blockNext ? 'next-hint' : undefined}>
       סיום השיעור <span aria-hidden="true">✓</span>
     </button>
   ) : (
@@ -667,15 +667,18 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
 function QuizQuestion({ q, n, total }: { q: Question; n: number; total: number }) {
   const p = useProgress()
   // Learning memory (off by default): the question is offered when shown; the answers are saved at submission.
-  useAttempt(p.submitted[activeLessonId() ?? ''] ? null : { item: q.id, mode: 'quiz', queue: null })
+  // After the quiz is submitted the answers are locked and shown with their feedback, as on the results screen.
+  // Otherwise a changed answer would change the score shown there, while the saved score stays as submitted.
+  const submitted = !!p.submitted[activeLessonId() ?? '']
+  useAttempt(submitted ? null : { item: q.id, mode: 'quiz', queue: null })
   if (q.type !== 'choice')
     return (
       <div className="card question tt-question">
-        <QuizTable q={q} />
-        <p className="meta">המשוב יוצג אחרי הגשת המבדק.</p>
+        <QuizTable q={q} reveal={submitted} />
+        {!submitted && <p className="meta">המשוב יוצג אחרי הגשת המבדק.</p>}
       </div>
     )
-  return <QuestionCard q={q} n={n} total={total} mode="quiz" />
+  return <QuestionCard q={q} n={n} total={total} mode={submitted ? 'reveal' : 'quiz'} />
 }
 
 function QuizSubmit({ lesson, screens, goTo }: { lesson: Lesson; screens: Screen[]; goTo: (i: number) => void }) {
