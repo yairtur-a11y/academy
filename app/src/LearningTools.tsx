@@ -116,7 +116,8 @@ function Explanation({ blocks, title = 'הסבר' }: { blocks: Block[]; title?: 
   )
 }
 
-const Again = ({ onClick, children = 'נסה שוב' }: { onClick: () => void; children?: ReactNode }) => (
+/** Starts the tool over. After a success it must not read as "try again", which sounds like a miss (Yair, 23.12.2026). */
+const Again = ({ onClick, ok = false, children = ok ? 'תרגול חוזר' : 'נסה שוב' }: { onClick: () => void; ok?: boolean; children?: ReactNode }) => (
   <button className="link" onClick={onClick}>
     {children}
   </button>
@@ -169,14 +170,14 @@ function EvidenceTool({ id, d }: { id: string; d: Evidence }) {
           <div className={`verdict ${found === needed && !extra ? 'right' : 'wrong'}`}>
             <p className="verdict-line">
               {found === needed && !extra
-                ? 'מצאת בדיוק את המשפטים שתומכים בקביעה.'
+                ? 'נכון! מצאת בדיוק את המשפטים שתומכים בקביעה.'
                 : `סימנת ${found} מתוך ${needed} המשפטים התומכים${
                     extra === 1 ? ', ועוד משפט אחד שאינו תומך' : extra ? `, ועוד ${extra} משפטים שאינם תומכים` : ''
                   }.`}
             </p>
           </div>
           <Explanation blocks={d.explain} />
-          <Again onClick={() => set({ sel: [], checked: false })} />
+          <Again ok={found === needed && !extra} onClick={() => set({ sel: [], checked: false })} />
         </>
       )}
     </>
@@ -245,11 +246,11 @@ function RolesTool({ id, d }: { id: string; d: Roles }) {
         <>
           <div className={`verdict ${right === d.items.length ? 'right' : 'wrong'}`}>
             <p className="verdict-line">
-              {right === d.items.length ? 'כל התפקידים נכונים.' : `${right} מתוך ${d.items.length} נכונים.`}
+              {right === d.items.length ? 'נכון! כל התפקידים מתאימים.' : `${right} מתוך ${d.items.length} נכונים.`}
             </p>
           </div>
           <Explanation blocks={d.explain} />
-          <Again onClick={() => set({ roles: {}, checked: false })} />
+          <Again ok={right === d.items.length} onClick={() => set({ roles: {}, checked: false })} />
         </>
       )}
     </>
@@ -493,7 +494,7 @@ function OrderTool({ id, d }: { id: string; d: Order }) {
       ) : (
         <>
           <div className={`verdict ${ok ? 'right' : 'wrong'}`}>
-            <p className="verdict-line">{ok ? 'הסדר תקין.' : 'הסדר לא תקין.'}</p>
+            <p className="verdict-line">{ok ? 'נכון! הסדר תקין.' : 'הסדר לא תקין.'}</p>
             {broken.map(([a, b]) => (
               <p key={`${a}-${b}`} className="meta">
                 ״{d.items[a].replace(/\*\*/g, '')}״ צריך לבוא אחרי ״{d.items[b].replace(/\*\*/g, '')}״.
@@ -513,7 +514,7 @@ function OrderTool({ id, d }: { id: string; d: Order }) {
             </>
           )}
           <Explanation blocks={d.explain} />
-          <Again onClick={() => set({ seq: [], checked: false })} />
+          <Again ok={ok} onClick={() => set({ seq: [], checked: false })} />
         </>
       )}
     </>

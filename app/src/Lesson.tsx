@@ -773,7 +773,7 @@ function QuizSubmit({ lesson, screens, goTo }: { lesson: Lesson; screens: Screen
           goTo(screenOf(0))
         }}
       >
-        ניסיון חדש
+        {score === total ? 'תרגול חוזר' : 'ניסיון חדש'}
       </button>
     </section>
   )
