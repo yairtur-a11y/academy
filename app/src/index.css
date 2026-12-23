@@ -616,6 +616,11 @@ bdi { unicode-bidi: isolate; }
 .link.center { align-self: center; }
 
 .settings-h { font-size: 0.85rem; color: var(--accent); margin-block: 28px 4px; letter-spacing: 0.02em; }
+.version-now { margin: 0; }
+.app-version {
+  display: block; inline-size: fit-content; margin: 20px auto 0; padding: 10px 16px;
+  font-size: 0.85rem; color: var(--ink-2); text-decoration: none;
+}
 .setting { border: 0; padding: 0; margin: 14px 0 0; min-inline-size: 0; }
 .setting legend { font-weight: 700; padding: 0; margin-block-end: 6px; }
 .setting .segmented { margin-block: 0; }

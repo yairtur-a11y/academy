@@ -21,6 +21,8 @@ import { BookControls, ViewChoices } from './Book'
 import { exportLog, logCount, sendKey, sendLog, setSendKey } from './log'
 import { lastSync, syncProgress } from './sync'
 import { BackBar } from './ui'
+import { APP_VERSION, installUpdate, publishedVersion } from './version'
+import { builtLabel, compareVersions, type Version } from './version-core'
 import { interludesOn, setInterludes } from './interlude'
 import { evidenceRemoteAvailable, evidenceState, evidenceSyncOn, evidenceWords, onEvidenceState, setEvidenceSync, syncEvidenceNow } from './evidence-sync.ts'
 import { memoryEnabled } from './memory'
@@ -222,6 +224,7 @@ export function SettingsPage() {
   return (
     <main className="page tool settings">
       <BackBar title="הגדרות" settings={false} />
+      <VersionRow />
 
       <section aria-labelledby="s-display">
         <h2 id="s-display" className="settings-h">תצוגה</h2>
@@ -496,6 +499,58 @@ export function SettingsPage() {
         </button>
       </section>
     </main>
+  )
+}
+
+/** The version on this device, and whether it is the one published now. */
+function VersionRow() {
+  const [published, setPublished] = useState<Version | null | 'checking'>('checking')
+  const [updating, setUpdating] = useState<'no' | 'busy' | 'failed'>('no')
+  const look = () => {
+    setPublished('checking')
+    void publishedVersion().then(setPublished)
+  }
+  useEffect(() => {
+    void publishedVersion().then(setPublished)
+  }, [])
+  const state = published === 'checking' ? 'checking' : compareVersions(APP_VERSION, published)
+  return (
+    <section aria-labelledby="s-version">
+      <h2 id="s-version" className="settings-h">גרסת האפליקציה</h2>
+      <p className="version-now">
+        <strong>גרסה {APP_VERSION.number}</strong> <span className="meta">מ-{builtLabel(APP_VERSION)}</span>
+      </p>
+      <p className="meta" role="status">
+        {state === 'checking'
+          ? 'בודק אם יש גרסה חדשה יותר…'
+          : state === 'latest'
+            ? '✓ זו הגרסה האחרונה שפורסמה.'
+            : state === 'old'
+              ? `פורסמה גרסה חדשה יותר: גרסה ${(published as Version).number}.`
+              : 'אי אפשר לבדוק כרגע אם יש גרסה חדשה יותר, כי אין חיבור לאתר.'}
+      </p>
+      {state === 'old' ? (
+        <button
+          className="btn primary"
+          disabled={updating === 'busy'}
+          onClick={async () => {
+            setUpdating('busy')
+            if (!(await installUpdate())) setUpdating('failed')
+          }}
+        >
+          {updating === 'busy' ? 'מעדכן…' : 'עדכון עכשיו'}
+        </button>
+      ) : (
+        <button className="btn" disabled={state === 'checking'} onClick={look}>
+          בדיקה חוזרת
+        </button>
+      )}
+      {updating === 'failed' && (
+        <p className="meta" role="status">
+          העדכון לא הצליח כרגע. סגור את האפליקציה, פתח אותה שוב ונסה עוד פעם.
+        </p>
+      )}
+    </section>
   )
 }
 

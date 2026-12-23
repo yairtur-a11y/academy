@@ -1,12 +1,27 @@
+import { execFileSync } from 'node:child_process'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// The version number is the count of commits: it goes up by itself with every change. A shallow clone would
+// count 1, so the publishing workflow fetches the whole history, and a build without it stops here.
+const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8' }).trim()
+if (git('rev-parse', '--is-shallow-repository') === 'true') throw new Error('The version number needs the full Git history (fetch-depth: 0).')
+const version = { number: Number(git('rev-list', '--count', 'HEAD')), builtAt: new Date().toISOString() }
+
 // Relative base so the build works from any static host path (e.g. GitHub Pages).
 export default defineConfig({
   base: './',
+  define: { __APP_VERSION__: JSON.stringify(version) },
   plugins: [
     react(),
+    {
+      // The published number, beside the app and outside its offline cache, so an old copy can see it is old.
+      name: 'version-json',
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify(version) })
+      },
+    },
     VitePWA({
       // Ask before switching to a new version, so a lesson in progress is never reloaded under you.
       registerType: 'prompt',
