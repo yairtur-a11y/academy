@@ -83,7 +83,7 @@ export function GameTool({ id, d }: { id: string; d: Game }) {
               <p className="eyebrow">מה קרה</p>
               {s.guess && (
                 <p>
-                  <strong>שיערת לפני המשחק:</strong> <Inline text={s.guess} />
+                  <strong>שיערת לפני המשחק</strong>: <Inline text={s.guess} />
                 </p>
               )}
               {view.result}
@@ -466,7 +466,7 @@ function movesView({ d, s, move }: Play<MovesGame>): View {
     ),
     result: pay && (
       <p>
-        <strong>התוצאה:</strong> {pile ? (pay[0] ? 'ניצחת, כי לקחת את האחרון.' : `${d.names[1]} לקח את האחרון וניצח.`) : <Both names={d.names} pay={pay} />}
+        <strong>התוצאה</strong>: {pile ? (pay[0] ? 'ניצחת, כי לקחת את האחרון.' : `${d.names[1]} לקח את האחרון וניצח.`) : <Both names={d.names} pay={pay} />}
       </p>
     ),
     rule: d.tree.computed ? `${d.names[1]} מחושב: לפני כל מהלך נבדק מה יקרה עד סוף המשחק, ונבחר המהלך שמביא לו את התוצאה הטובה ביותר.` : null,
@@ -750,7 +750,7 @@ function packView({ d, s, move }: Play<Extract<OfferGame, { pack: Pack }>>): Vie
     rule: null,
     compare: top && (
       <p>
-        <strong>החבילה הטובה ביותר בשבילך שהייתה מתקבלת:</strong> {name(top.levels)}. <Both names={d.names} pay={top.pay} unit={d.unit} />
+        <strong>החבילה הטובה ביותר בשבילך שהייתה מתקבלת</strong>: {name(top.levels)}. <Both names={d.names} pay={top.pay} unit={d.unit} />
       </p>
     ),
   }

@@ -5,7 +5,7 @@
 import { AnswerFields } from './AnswerFields'
 import { numberedTail } from './answer-fields'
 import { paragraphs } from './paragraphs.ts'
-import { useEffect, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { VerdictOwl } from './Owl'
 import { Inline, ltr } from './Text'
 import { chooseAfter, fresh, grade, nextOf, shownOrder, type SeqState, type Sequence, type Step } from './socratic-core.ts'
@@ -13,6 +13,15 @@ import { draftOf, isFinished, lessonSequences, saveDraft, useAlreadyReasoned, us
 import { currentCourseId } from './progress'
 import { answersReachReview, recordOpenAnswer, updateTicks } from './review-channel'
 import { CardFeedback } from './Feedback'
+
+/** Where the lesson goes after this question, given by the lesson view: the last button of a card that follows a
+ *  question moves on there, so the learner is not left at the end of a folded card looking for the way out. */
+export const Onward = createContext<{ label: string; go: () => void } | null>(null)
+/** A step back before the second try returns to its question, and a prediction to the reading; neither moves on. */
+const useOnward = (seq: Sequence) => {
+  const onward = useContext(Onward)
+  return 'on' in seq.at && seq.at.on !== 'wrong' ? onward : null
+}
 
 const LABEL: Record<Sequence['purpose'], string> = {
   predict: 'לפני שקוראים',
@@ -74,6 +83,7 @@ export function SocraticCard({ seq }: { seq: Sequence }) {
   const state: SeqState = saved ?? fresh(seq)
   const ended = isFinished(saved)
   const [open, setOpen] = useState(!ended)
+  const onward = useOnward(seq)
   const current = seq.steps.find((s) => s.id === state.step)
   const attempt = useStepAttempt(seq, current, !ended && !!current && !(current.id in state.answers))
   const top = useRef<HTMLElement>(null)
@@ -159,6 +169,11 @@ export function SocraticCard({ seq }: { seq: Sequence }) {
       {ended && !state.skipped && (
         <p className="meta socratic-end">סיימת את שאלות ההמשך. אפשר להמשיך בשיעור.</p>
       )}
+      {ended && onward && (
+        <button className="btn primary socratic-next" onClick={onward.go}>
+          {onward.label}
+        </button>
+      )}
       {ended && (
         <button className="btn ghost small" onClick={() => setOpen(false)}>
           סגור
@@ -242,6 +257,7 @@ function CurrentStep({
   onState: (s: Partial<SeqState>) => void
 }) {
   const answered = step.id in state.answers
+  const onward = useOnward(seq)
   const hints = state.hints[step.id] ?? 0
   const [typed, setTyped] = useState('')
   /** A number written in another unit: the learner is asked to write it again; nothing is counted. */
@@ -421,8 +437,14 @@ function CurrentStep({
         {answered && <Verdict seq={seq} step={step} value={value} state={state} onState={onState} />}
       </div>
       {answered && (
-        <button className="btn primary socratic-next" onClick={() => onState({ step: to })}>
-          {to === 'end' ? 'סיום' : 'המשך'}
+        <button
+          className="btn primary socratic-next"
+          onClick={() => {
+            onState({ step: to })
+            if (to === 'end') onward?.go()
+          }}
+        >
+          {to === 'end' ? (onward?.label ?? 'סיום') : 'המשך'}
         </button>
       )}
     </div>
@@ -526,7 +548,7 @@ function Verdict({
       )}
       {step.escalate && (
         <p className="socratic-escalate">
-          <strong>כאן כדאי בדיקה מקצועית נוספת: </strong>
+          <strong>כאן כדאי בדיקה מקצועית נוספת</strong>:{' '}
           <Inline text={step.escalate} />
         </p>
       )}

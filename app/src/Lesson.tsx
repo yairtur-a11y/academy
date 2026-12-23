@@ -37,13 +37,21 @@ import { PracticeTable, QuizTable, logTableAnswer, slipWords, tableCorrect } fro
 import { autoSendLog, logChoice, type SendState } from './log'
 import { sendForReview } from './review-channel'
 import { recordQuiz, useAttempt } from './memory'
-import { SocraticAfter, SocraticBefore } from './SocraticCard'
+import { Onward, SocraticAfter, SocraticBefore } from './SocraticCard'
 import { useStepBackPending } from './socratic'
 import { Interlude } from './InterludeCard'
 import { interludeAt, type Offered } from './interlude'
 import { syncProgress } from './sync'
 import { BookBlocks, ViewMenu, bookPages, captureReadPos, explainParts, readPos, restoreReadPos, usePageTurn, useSaveReadPos } from './Book'
 import { HomeButton, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go } from './ui'
+
+/** What the last button of a follow-up card says and does: on to the next question, the next part, or the end. */
+function onwardFrom(screens: Screen[], step: number, blocked: string | null, move: () => void) {
+  if (blocked) return null
+  const after = screens[step + 1]
+  const label = !after ? 'סיום השיעור' : after.kind === 'practice' ? 'המשך לשאלה הבאה' : `המשך לחלק הבא: ${STEP_LABEL[screenStep(after)]}`
+  return { label, go: move }
+}
 
 export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'done' }) {
   const p = useProgress()
@@ -237,7 +245,9 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
                 }}
               />
             ) : (
-              <ScreenBody lesson={lesson} screen={screen} goTo={goTo} screens={screens} />
+              <Onward.Provider value={onwardFrom(screens, step as number, blockNext, isLast ? finish : goNext)}>
+                <ScreenBody lesson={lesson} screen={screen} goTo={goTo} screens={screens} />
+              </Onward.Provider>
             )}
           </>
         )}
@@ -974,7 +984,7 @@ function PracticeScore({ lesson }: { lesson: Lesson }) {
       </p>
       {weak.length > 0 && (
         <p>
-          <strong>כדאי לחזור על:</strong> <Inline text={weak.join(' · ')} />
+          <strong>כדאי לחזור על</strong>: <Inline text={weak.join(' · ')} />
         </p>
       )}
     </div>
@@ -1040,7 +1050,7 @@ function Done({ lesson }: { lesson: Lesson }) {
             {unitDone} מתוך {unit!.lessonIds.length} שיעורים ביחידה הושלמו.
           </p>
           <p>
-            <strong>מה תרגלת ביחידה:</strong> <Inline text={unit!.finalTask} />
+            <strong>מה תרגלת ביחידה</strong>: <Inline text={unit!.finalTask} />
           </p>
         </div>
       )}
@@ -1251,13 +1261,15 @@ export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: n
                 }}
               />
             ) : (
-              <ScreenBody
-                lesson={lesson}
-                screen={screen}
-                screens={screens}
-                goTo={(i) => go(`lesson/${lesson.id}/${i}.0`)}
-                part={page.part}
-              />
+              <Onward.Provider value={onwardFrom(screens, page.step, blockNext, next)}>
+                <ScreenBody
+                  lesson={lesson}
+                  screen={screen}
+                  screens={screens}
+                  goTo={(i) => go(`lesson/${lesson.id}/${i}.0`)}
+                  part={page.part}
+                />
+              </Onward.Provider>
             )}
           </>
         )}

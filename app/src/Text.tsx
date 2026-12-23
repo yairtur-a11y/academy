@@ -1,3 +1,4 @@
+import { boldColon } from './lead-in.ts'
 import { Fragment, type ReactNode } from 'react'
 import { glossary, type Block } from './content'
 import { ToolBlock } from './LearningTools'
@@ -237,7 +238,10 @@ export function Inline({ text: raw }: { text: string }) {
     <>
       {parts.map((part, i) =>
         i % 2 === 1 ? (
-          <strong key={i}>{withMarks(part, `b${i}`, bad)}</strong>
+          <Fragment key={i}>
+            <strong>{withMarks(boldColon(part)[0], `b${i}`, bad)}</strong>
+            {boldColon(part)[1]}
+          </Fragment>
         ) : (
           <Fragment key={i}>{withMarks(part, `t${i}`, bad)}</Fragment>
         ),

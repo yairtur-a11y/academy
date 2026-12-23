@@ -1,6 +1,7 @@
 // "מצב ספר": the lesson read as pages, one topic per page, turned with buttons, arrow keys or a swipe.
 // A page is a unit of meaning, not a screenful: a long page scrolls. The split follows the lesson's own
 // structure (see explainParts), so an example stays with its explanation and a question with its feedback.
+import { splitLeadIn } from './lead-in.ts'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { lessonScreens, type Block, type Lesson } from './content'
 import { art } from './Owl'
@@ -400,6 +401,8 @@ type Unit =
 const TRY_P = /^\*\*(נסה (?:עכשיו|בעצמך))[.:]?\*\*\s*/
 const isAnswer = (b: Block) => b.t === 'details' && b.summary.trim().startsWith('הצג')
 const isExtra = (b: Block) => b.t === 'details' && b.summary.trim().startsWith('להעמקה')
+/** Quoted text with no Hebrew in it: an example sentence in the studied language. */
+const inLatin = (blocks: Block[]) => !/[א-ת]/.test(JSON.stringify(blocks))
 const isTryHead = (b: Block) => b.t === 'h' && /^נסה (עכשיו|בעצמך)/.test(b.text.trim())
 
 function units(blocks: Block[], worked: string | null): Unit[] {
@@ -451,7 +454,17 @@ function units(blocks: Block[], worked: string | null): Unit[] {
     if (b.t === 'quote') {
       let j = i
       while (j < blocks.length && blocks[j].t === 'quote') j++
-      out.push({ k: 'example', blocks: blocks.slice(i, j) })
+      const run = blocks.slice(i, j)
+      // The sentence that introduces it ("נניח שהמזכירה הייתה כותבת:") goes into the card with it. Before sentences
+      // in the studied language that line is usually the rule itself, so there it stays in the explanation.
+      const prev = out.at(-1)
+      const split = prev?.k === 'plain' && prev.b.t === 'p' && !inLatin(run) ? splitLeadIn(prev.b.text) : null
+      if (split && prev?.k === 'plain' && prev.b.t === 'p') {
+        out.pop()
+        if (split.before) out.push({ k: 'plain', b: { ...prev.b, text: split.before } })
+        run.unshift({ ...prev.b, text: split.lead })
+      }
+      out.push({ k: 'example', blocks: run })
       i = j
       continue
     }

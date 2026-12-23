@@ -600,7 +600,7 @@ function ObjectionStep({
             </p>
           )}
           <p className="arg-reply">
-            <strong>תשובה אפשרית:</strong> <Inline text={o.reply} />
+            <strong>תשובה אפשרית</strong>: <Inline text={o.reply} />
           </p>
         </>
       )}

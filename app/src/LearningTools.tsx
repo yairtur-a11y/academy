@@ -134,7 +134,7 @@ function EvidenceTool({ id, d }: { id: string; d: Evidence }) {
     <>
       <Prompt blocks={d.prompt} />
       <p className="tool-claim">
-        <strong>הקביעה:</strong> <Inline text={d.claim} />
+        <strong>הקביעה</strong>: <Inline text={d.claim} />
       </p>
       <p className="meta">{s.checked ? 'הסימון שלך והתשובה:' : 'הקש על כל משפט שתומך בקביעה, ואז ״בדיקה״.'}</p>
       <ul className="pick-list">

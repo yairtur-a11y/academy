@@ -91,12 +91,12 @@ function PersonCard({ person: x, back, onBack, onGo }: { person: Person; back?: 
       <div className="prose">
         {x.question && (
           <p>
-            <strong>השאלה:</strong> <Inline text={x.question} />
+            <strong>השאלה</strong>: <Inline text={x.question} />
           </p>
         )}
         {x.claim && (
           <p>
-            <strong>הטענה:</strong> <Inline text={x.claim} />
+            <strong>הטענה</strong>: <Inline text={x.claim} />
           </p>
         )}
         {x.note && (
