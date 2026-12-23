@@ -1997,7 +1997,7 @@ A number of clients ___ complained about the new fees, and the number of complai
 מה נכון לגבי שורה 5?
 
 - א׳. צריך provides, כי מדובר בלווה אחד, ולכן s.
-- ב׳. צריך require, כי בשורה יש that, ואחריו אין s.
+- ב׳. צריך require, כי בשורה יש that של דרישה, ובמשפט כזה גם הפועל של הבנק בא בלי s.
 - ג׳. השורה תקינה: הפועל שמתאים לבנק מקבל s, והפועל שבא אחרי that של דרישה בא בלי s.
 
 #### שאלה 3

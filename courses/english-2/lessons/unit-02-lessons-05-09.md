@@ -844,7 +844,7 @@ When it comes to ___ contracts, she is very careful.
 
 באיזה משפט יש טעות?
 
-- א׳. She used to work for the bank.
+- א׳.She used to work for the bank before she joined our firm.
 - ב׳. We are used to get detailed comments from this client.
 - ג׳. I'm slowly getting used to the new system.
 
@@ -2132,7 +2132,7 @@ My manager suggested that I ___ a day off.
 
 מה אומרת שורה 7 על בעל הבית?
 
-- א׳. הוא רגיל להעלות את שכר הדירה כל שנה.
+- א׳.הוא רגיל להעלות את שכר הדירה כל שנה, וכך הוא עושה גם היום.
 - ב׳. הוא מתרגל להעלות את שכר הדירה כל שנה.
 - ג׳. פעם הוא העלה את שכר הדירה כל שנה, והיום כבר לא.
 

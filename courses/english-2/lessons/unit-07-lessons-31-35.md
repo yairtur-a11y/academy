@@ -2493,7 +2493,7 @@ We wish she will agree to a lower fee.
 We look forward to receive your comments.
 
 - א׳. צריך receiving במקום receive.
-- ב׳. צריך למחוק את to.
+- ב׳.צריך למחוק את to לפני receive.
 - ג׳. כלום. השורה תקינה.
 
 #### שאלה 12

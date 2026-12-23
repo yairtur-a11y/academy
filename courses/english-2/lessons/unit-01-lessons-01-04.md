@@ -382,7 +382,7 @@ My sister ___ in Haifa, but my parents ___ in Tel Aviv.
 באיזה משפט יש טעות בפועל?
 
 - א׳. The CEO, together with two directors, have signed the letter.
-- ב׳. The CEO and two directors have signed the letter.
+- ב׳.The CEO and two directors have signed the letter to the new lender.
 - ג׳. The terms of the lease are unclear.
 
 <details>
@@ -459,7 +459,7 @@ The manager who approves the invoices works in London.
 
 - א׳. The opinion of the two experts supports our position.
 - ב׳. The reports that the expert prepared for the court supports our position.
-- ג׳. The expert who prepared the reports supports our position.
+- ג׳.The expert who prepared the two reports for the court supports our position.
 
 <details>
 <summary>פתח משוב</summary>
@@ -1367,7 +1367,7 @@ We believe the company ___ appoint an independent auditor.
 
 - א׳. We will send you the signed copy tomorrow.
 - ב׳. The tenant must pays the rent by the fifth of each month.
-- ג׳. The Seller shall deliver the goods by June 1.
+- ג׳.The Seller shall deliver the goods to the Buyer's office by June 1.
 
 <details>
 <summary>פתח משוב</summary>
@@ -1679,9 +1679,9 @@ In our view, the company shall allow one day at home each week.
 
 Clause 7 of the lease states: "The Tenant shall pay the rent on the first day of each month."
 
-- א׳. צריך should, כי במייל ללקוח לא כותבים shall.
+- א׳.צריך should, כי זה מייל ללקוח, ובמייל ללקוח לא כותבים shall.
 - ב׳. השורה תקינה: זה ציטוט של סעיף בחוזה, שמטיל חובה על השוכר.
-- ג׳. צריך pays, כי השוכר הוא נושא ביחיד.
+- ג׳.צריך pays, כי השוכר הוא נושא ביחיד, ולכן הפועל מקבל s.
 
 #### שאלה 7
 

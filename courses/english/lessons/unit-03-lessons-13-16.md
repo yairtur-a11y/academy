@@ -2535,7 +2535,7 @@ In our view, the tenant shall exercise the renewal option before May.
 Clause 12 states: "The Landlord shall repair any structural damage within 14 days."
 
 - א׳. צריך should, כי במייל ללקוח לא כותבים shall.
-- ב׳. צריך will, כי הסעיף מדבר על מה שיקרה בעתיד.
+- ב׳. צריך will, כי הסעיף מדבר על מה שהמשכיר יעשה בעתיד, אחרי שיתגלה נזק.
 - ג׳. השורה תקינה: זה ציטוט של סעיף בחוזה, שמטיל חובה על המשכיר.
 
 #### שאלה 7

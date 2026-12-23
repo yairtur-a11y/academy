@@ -1389,7 +1389,7 @@ We recommend that the company ___ the bank guarantee before June.
 
 - א׳. I hope the meeting went well.
 - ב׳. I wish we didn't sign that lease last year.
-- ג׳. I wish I knew the answer.
+- ג׳.I wish I knew the answer to this question.
 
 <details>
 <summary>פתח משוב</summary>

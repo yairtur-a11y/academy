@@ -18,6 +18,7 @@ import { parseTimeline } from './timeline.mjs'
 import { compilePlan } from './pathways.mjs'
 import { compileInterludes } from './interludes.mjs'
 import { compileSocratic } from './socratic.mjs'
+import { standsOut } from './option-length.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 // courses/<id>/course.md (title, status), syllabus.md (unit titles), glossary.md, lessons/*.md
@@ -895,6 +896,7 @@ function parseLesson(title, blocks, unitNo, file) {
     if (q.options.length < 2) fail(q.id, 'fewer than two options')
     if (q.answerId && !ids.includes(q.answerId)) fail(q.id, `answer ${q.answerId} is not an option`)
     for (const o of ids) if (!q.feedback?.[o]) fail(q.id, `option ${o} has no feedback`)
+    if (standsOut(q.options, q.answerId)) ruleBroken('option-length', where, `${q.id}: the right option is much longer than the others`)
   }
   checkWriting(lesson, where)
   for (const q of [...lesson.questions, ...lesson.reviewQuestions]) checkExercise(q.prompt, where)
