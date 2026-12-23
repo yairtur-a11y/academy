@@ -27,6 +27,7 @@ import {
   setCompleted,
   useProgress,
 } from './progress'
+import { roundLabel } from './review-select'
 import { BookLessonView, LessonView } from './Lesson'
 import { ErrorBoundary } from './ErrorBoundary'
 import { ViewMenu } from './Book'
@@ -379,17 +380,20 @@ function SyncNotice() {
 
 /** The review waiting today in every course, in one place; nothing when there is none. */
 function Today({ courses }: { courses: CourseMeta[] }) {
-  const due = courses.map((c) => ({ c, n: dueQuestionIds(progressIn(c.id)).length })).filter((x) => x.n > 0)
+  const { reviewSize } = useProgress()
+  const due = courses.map((c) => ({ c, ...roundLabel(dueQuestionIds(progressIn(c.id)).length, reviewSize) })).filter((x) => x.now > 0)
   if (!due.length) return null
   return (
     <section className="today" aria-labelledby="today-h">
       <h2 id="today-h">החזרה להיום</h2>
       <ul>
-        {due.map(({ c, n }) => (
+        {due.map(({ c, round, more }) => (
           <li key={c.id}>
             <a href={`#/${c.id}/review`}>
               <span>{c.title}</span>
-              <span className="today-n">{n === 1 ? 'שאלה אחת' : `${n} שאלות`} ←</span>
+              <span className="today-n">
+                {round} ←{more && <small>{more}</small>}
+              </span>
             </a>
           </li>
         ))}
@@ -438,7 +442,7 @@ function Home() {
   const p = useProgress()
   const done = p.completed.length
   const pct = Math.round((done / lessons.length) * 100)
-  const due = dueQuestionIds(p).length
+  const due = roundLabel(dueQuestionIds(p).length, p.reviewSize)
   const notes = Object.values(p.notes).filter((t) => t.trim()).length
 
   return (
@@ -478,8 +482,9 @@ function Home() {
         <a href={href('review')} className="tool-tile">
           <span className="tool-icon" aria-hidden="true">↻</span>
           <span className="tool-name">חזרה</span>
-          <span className="meta">{due > 0 ? `${due} שאלות להיום` : 'אין חזרה להיום'}</span>
-          {due > 0 && <span className="badge" aria-hidden="true">{due}</span>}
+          <span className="meta">{due.now > 0 ? due.round : 'אין חזרה להיום'}</span>
+          {due.more && <span className="meta more">{due.more}</span>}
+          {due.now > 0 && <span className="badge" aria-hidden="true">{due.now}</span>}
         </a>
         <a href={href('glossary')} className="tool-tile">
           {/* no icon here; the empty slot keeps the text aligned with the other tiles */}

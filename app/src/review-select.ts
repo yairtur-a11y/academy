@@ -143,3 +143,16 @@ export function assignShows(
   for (const [key, q] of show) if (q && taken.has(q)) show.set(key, null)
   return show
 }
+
+// ---------- how the waiting reviews are announced ----------
+
+/**
+ * What the screens say about `due` waiting items: the next round first, and what waits after it on its own.
+ * One big number reads as a debt to pay today, while a round is all that a session asks for.
+ */
+export function roundLabel(due: number, size: number): { now: number; round: string; more: string } {
+  const now = Math.min(due, size)
+  return { now, round: now === 1 ? 'שאלה אחת' : `סבב של ${now} שאלות`, more: moreLabel(due - now) }
+}
+
+export const moreLabel = (n: number) => (n <= 0 ? '' : n === 1 ? 'עוד אחת ממתינה' : `עוד ${n} ממתינות`)

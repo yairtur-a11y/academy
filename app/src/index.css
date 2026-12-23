@@ -1617,6 +1617,8 @@ html[data-reading='book'] .book-shell .page.lesson { padding-block-end: calc(110
 .today li + li { border-block-start: 1px solid var(--line); }
 .today a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-block-size: 44px; color: var(--ink); text-decoration: none; }
 .today-n { flex: none; color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+.today-n small { display: block; color: var(--ink-2); font-weight: 400; font-size: 0.78rem; }
+.tool-tile .meta.more { font-size: 0.75rem; }
 .feedback-page .card { margin-block: 10px; }
 .review-report p { margin-block: 6px; }
 .feedback-item .prose p { margin-block: 6px; }

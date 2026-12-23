@@ -18,7 +18,7 @@ import { ReviewSpelling, ReviewTable, spellingItem } from './TruthTable'
 import { logChoice } from './log'
 import { useAttempt } from './memory'
 import { features } from './features'
-import { assignShows, pickVersion, reviewContext, reviewVersions, type ReviewState } from './review-select'
+import { assignShows, moreLabel, pickVersion, reviewContext, reviewVersions, type ReviewState } from './review-select'
 import { BackBar, Sheet, go, href, openTerm, useOpenTerm } from './ui'
 
 const formatDate = (iso: string) => {
@@ -361,15 +361,17 @@ export function ReviewPage() {
 
   const right = Object.values(results).filter(Boolean).length
   if (i >= queue.length) {
+    const waiting = moreLabel(reviewItems(dueQuestionIds(p), p).length)
     return (
       <main className="page tool">
         <BackBar title="חזרה מרווחת" />
         <div className="done">
           <Owl mood="review" size={140} line={owlLine('Nice work!', 'עבודה יפה!')} />
-          <h1>סיימת את החזרה להיום</h1>
+          <h1>{waiting ? 'סיימת את הסבב' : 'סיימת את החזרה להיום'}</h1>
           <p className="lede">
             {right} מתוך {queue.length} נכונות
           </p>
+          {waiting && <p className="meta">{waiting}. אפשר להמשיך בסבב נוסף, היום או ביום אחר.</p>}
           <div className="done-actions">
             <button className="btn primary block" onClick={() => go('')}>
               לבית
