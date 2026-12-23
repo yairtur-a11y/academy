@@ -498,6 +498,14 @@ const schedule = (box: number) => {
   return { box: b, due: today(INTERVALS[b]) }
 }
 
+/**
+ * An item answered right in the last box has been remembered over about two months, and leaves review.
+ * It keeps its place with a date that never comes, so the saved structure, the sync between devices and
+ * older versions of the app read it as they always did.
+ */
+const RETIRED = '9999-12-31'
+export const isRetired = (s: { due: string }) => s.due === RETIRED
+
 export const dueQuestionIds = (p: Pick<Progress, 'srs'>) =>
   Object.entries(p.srs)
     .filter(([, s]) => s.due <= today())
@@ -506,15 +514,18 @@ export const dueQuestionIds = (p: Pick<Progress, 'srs'>) =>
 
 export const nextReviewDate = (p: Progress) =>
   Object.values(p.srs)
+    .filter((s) => !isRetired(s))
     .map((s) => s.due)
     .sort()[0] ?? null
 
-/** A review answer moves the item up a box, or back to the first box when wrong. */
+/** A review answer moves the item up a box, out of review after the last box, or back to the first box when wrong. */
 export function reviewAnswer(key: string, correct: boolean) {
   update((p) => {
     const prev = p.srs[key]
     const box = prev?.box ?? 0
-    return { ...p, srs: { ...p.srs, [key]: { ...schedule(correct ? box + 1 : 0), n: (prev?.n ?? 0) + 1 } } }
+    const last = INTERVALS.length - 1
+    const next = correct && box >= last ? { box: last, due: RETIRED } : schedule(correct ? box + 1 : 0)
+    return { ...p, srs: { ...p.srs, [key]: { ...next, n: (prev?.n ?? 0) + 1 } } }
   })
 }
 

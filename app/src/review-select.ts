@@ -104,43 +104,64 @@ export function reviewVersions(
   return [key, ...others]
 }
 
-/** The question shown for a due item reviewed `n` times before, or null to skip it. */
-export function pickVersion(versions: string[], n: number): string | null {
-  return versions.length ? versions[n % versions.length] : null
+/** When a question was last answered here (ISO time), or '' when there is no record of it. */
+export type LastSeen = (id: string) => string
+
+/**
+ * The versions of a due question in the order review prefers them: what the learner has not seen for the longest
+ * comes first, so the answer comes from the idea and not from the memory of one question.
+ * - a review-only question never answered comes before everything: it is new;
+ * - then by the day last answered, the oldest first. A practice or quiz question with no record was answered
+ *   long ago, or on another device, and counts as the oldest;
+ * - on the same day, the due question itself comes last: right after its lesson it is the one remembered best.
+ */
+export function byLeastSeen(versions: string[], seen: LastSeen, isNew: (id: string) => boolean): string[] {
+  const own = versions[0]
+  const day = (id: string) => (seen(id) ? seen(id).slice(0, 10) : isNew(id) ? '' : '0')
+  return versions
+    .map((id, i) => ({ id, i, day: day(id), own: id === own ? 1 : 0, at: seen(id) }))
+    .sort((a, b) => cmp(a.day, b.day) || a.own - b.own || cmp(a.at, b.at) || a.i - b.i)
+    .map((x) => x.id)
 }
+const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
+
+/** True for a question written for review only, which the learner meets first in review. */
+export const isReviewOnly = (x: Located | undefined) => !!x && isDedicated(x)
 
 /**
  * The questions one review session shows, each at most once (package ד, a finding of Codex: two due items
- * could both show the same parallel question). `items` are the session's due questions in queue order, with
- * their versions (reviewVersions) and review counts. Each first gets its turn as pickVersion gives it; where
- * several items would show one question, those showing it as a parallel question go back to their own
- * question, and this repeats until nothing is shown twice. An item's own question always comes first in its
- * versions, and keys are unique, so own questions never collide. An item whose versions are empty (its quiz is
- * open) stays out. `taken` are questions already shown in this session: an item that could only show one of
- * them is left for a later session, with no change to its date and no credit (null).
+ * could both show the same parallel question). `items` are the session's due questions in queue order, each with
+ * its versions in the order preferred (byLeastSeen). Each takes the first version still free; an item left with
+ * none asks the items before it to move to another of theirs. Every item has its own question among its versions
+ * and keys are unique, so everyone gets one. An item whose versions are empty (its quiz is open) stays out (null).
+ * `taken` are questions already shown in this session: an item that could only show one of them waits for a
+ * later session, with no change to its date and no credit (null).
  */
 export function assignShows(
-  items: { key: string; versions: string[]; n: number }[],
+  items: { key: string; versions: string[] }[],
   taken: ReadonlySet<string> = new Set(),
 ): Map<string, string | null> {
-  const show = new Map(items.map((i) => [i.key, pickVersion(i.versions, i.n)]))
-  const own = new Map(items.map((i) => [i.key, i.versions[0] ?? null]))
-  for (let round = 0; round <= items.length; round++) {
-    const holders = new Map<string, string[]>()
-    for (const [key, q] of show) if (q) holders.set(q, [...(holders.get(q) ?? []), key])
-    let changed = false
-    for (const [q, keys] of holders) {
-      const clash = keys.length > 1 || taken.has(q)
-      if (!clash) continue
-      for (const key of keys)
-        if (show.get(key) !== own.get(key)) {
-          show.set(key, own.get(key)!)
-          changed = true
-        }
+  const holder = new Map<string, number>()
+  const free = items.map((i) => i.versions.filter((q) => !taken.has(q)))
+  const place = (i: number, tried: Set<string>): boolean => {
+    const open = free[i].find((q) => !holder.has(q) && !tried.has(q))
+    if (open) {
+      holder.set(open, i)
+      return true
     }
-    if (!changed) break
+    for (const q of free[i]) {
+      if (tried.has(q)) continue
+      tried.add(q)
+      if (place(holder.get(q)!, tried)) {
+        holder.set(q, i)
+        return true
+      }
+    }
+    return false
   }
-  for (const [key, q] of show) if (q && taken.has(q)) show.set(key, null)
+  items.forEach((_, i) => place(i, new Set()))
+  const show = new Map<string, string | null>(items.map((i) => [i.key, null]))
+  for (const [q, i] of holder) show.set(items[i].key, q)
   return show
 }
 

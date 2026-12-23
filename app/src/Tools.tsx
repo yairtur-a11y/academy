@@ -11,14 +11,14 @@ import {
   type Lesson,
   type Question,
 } from './content'
-import { dueQuestionIds, nextReviewDate, reviewAnswer, setNote, useProgress } from './progress'
+import { dueQuestionIds, isRetired, nextReviewDate, reviewAnswer, setNote, useProgress } from './progress'
 import { Blocks, Inline, OptionWhy, Principle, ltr } from './Text'
 import { Owl, owlLine } from './Owl'
 import { ReviewSpelling, ReviewTable, spellingItem } from './TruthTable'
-import { logChoice } from './log'
+import { lastAnswered, logChoice } from './log'
 import { useAttempt } from './memory'
 import { features } from './features'
-import { assignShows, moreLabel, pickVersion, reviewContext, reviewVersions, type ReviewState } from './review-select'
+import { assignShows, byLeastSeen, isReviewOnly, moreLabel, reviewContext, reviewVersions, type ReviewState } from './review-select'
 import { BackBar, Sheet, go, href, openTerm, useOpenTerm } from './ui'
 
 const formatDate = (iso: string) => {
@@ -288,43 +288,46 @@ type ReviewItem = { key: string; kind: 'q'; show: string } | { key: string; kind
 
 const spelling = (key: string) => spellingItem(key, (id) => findQuestion(id)?.question)
 
-function reviewItem(key: string, n: number, s: ReviewState): ReviewItem | null {
-  if (key.startsWith('term:')) return getTerm(key.slice(5)) ? { key, kind: 'term', term: key.slice(5) } : null
-  if (key.startsWith('sec:')) return findSection(key.slice(4)) ? { key, kind: 'sec' } : null
-  if (key.startsWith('spell:')) return spelling(key) ? { key, kind: 'spell' } : null
-  // Questions with the same skill take turns, so review tests the idea and not the memory of one question.
-  // Only questions the learner has already met take part (review-select.ts). `key` is the queue item
-  // that the answer schedules; `show` is the question on screen.
-  const show = pickVersion(reviewVersions(key, findQuestion, courseQuestions(), s, { alternates: features().reviewAlternates }), n)
-  return show ? { key, kind: 'q', show } : null
+/** The due items that can be shown now, in queue order: an item gone from the course, or in an open quiz, is left out. */
+function readyItems(keys: string[], s: ReviewState) {
+  const alternates = features().reviewAlternates
+  return keys.flatMap((key): { key: string; card?: ReviewItem; versions: string[] }[] => {
+    if (key.startsWith('term:')) return getTerm(key.slice(5)) ? [{ key, card: { key, kind: 'term', term: key.slice(5) }, versions: [] }] : []
+    if (key.startsWith('sec:')) return findSection(key.slice(4)) ? [{ key, card: { key, kind: 'sec' }, versions: [] }] : []
+    if (key.startsWith('spell:')) return spelling(key) ? [{ key, card: { key, kind: 'spell' }, versions: [] }] : []
+    // Only questions the learner has already met take part (review-select.ts).
+    const versions = reviewVersions(key, findQuestion, courseQuestions(), s, { alternates })
+    return versions.length ? [{ key, versions }] : []
+  })
 }
 
 /**
- * The session's items, in queue order, each as reviewItem gives it, except that no question is shown twice in
- * one session (package ד, assignShows): where two items would show the same question, they show their own.
+ * One session: the first `size` items ready. Each question item shows, among the questions with the same skill,
+ * the one not seen for the longest, and no question is shown twice. `key` is the queue item that the answer
+ * schedules; `show` is the question on screen.
  */
-function reviewItems(keys: string[], p: ReviewState & { srs: Record<string, { n?: number } | undefined> }): ReviewItem[] {
-  const alternates = features().reviewAlternates
-  const questions = keys.filter((k) => !/^(term|sec|spell):/.test(k))
+function reviewSession(keys: string[], s: ReviewState, size: number): ReviewItem[] {
+  const items = readyItems(keys, s).slice(0, size)
+  const answered = lastAnswered()
   const shows = assignShows(
-    questions.map((key) => ({
-      key,
-      versions: reviewVersions(key, findQuestion, courseQuestions(), p, { alternates }),
-      n: p.srs[key]?.n ?? 0,
-    })),
+    items
+      .filter((x) => !x.card)
+      .map((x) => ({
+        key: x.key,
+        versions: byLeastSeen(x.versions, (id) => answered.get(id) ?? '', (id) => isReviewOnly(findQuestion(id))),
+      })),
   )
-  return keys.flatMap((key): ReviewItem[] => {
-    const one = reviewItem(key, p.srs[key]?.n ?? 0, p)
-    if (!one || one.kind !== 'q') return one ? [one] : []
-    const show = shows.get(key)
-    return show ? [{ ...one, show }] : []
+  return items.flatMap((x): ReviewItem[] => {
+    if (x.card) return [x.card]
+    const show = shows.get(x.key)
+    return show ? [{ key: x.key, kind: 'q', show }] : []
   })
 }
 
 export function ReviewPage() {
   const p = useProgress()
   // The session's items are fixed when it starts, so answering doesn't reshuffle the queue.
-  const [queue] = useState(() => reviewItems(dueQuestionIds(p), p).slice(0, p.reviewSize ?? SESSION_SIZE))
+  const [queue] = useState(() => reviewSession(dueQuestionIds(p), p, p.reviewSize ?? SESSION_SIZE))
   // An answer moves its queue item once: a second tap before the screen updates does nothing.
   const answeredKeys = useRef(new Set<string>())
   const [i, setI] = useState(0)
@@ -348,7 +351,7 @@ export function ReviewPage() {
           {total === 0 ? (
             <p>
               שאלות שענית עליהן בתרגול ובמבדקים נכנסות לכאן, וחוזרות במרווחים שהולכים וגדלים: אחרי יום, שלושה ימים,
-              שבוע ועוד. שאלה שטעית בה חוזרת מהר יותר.
+              שבוע ועוד. שאלה שטעית בה חוזרת מהר יותר, ושאלה שזכרת לאורך כחודשיים יוצאת מהמחזור.
             </p>
           ) : (
             <p>אין פריטים לחזרה היום.{next ? ` החזרה הבאה: ${formatDate(next)}.` : ''}</p>
@@ -361,7 +364,7 @@ export function ReviewPage() {
 
   const right = Object.values(results).filter(Boolean).length
   if (i >= queue.length) {
-    const waiting = moreLabel(reviewItems(dueQuestionIds(p), p).length)
+    const waiting = moreLabel(readyItems(dueQuestionIds(p), p).length)
     return (
       <main className="page tool">
         <BackBar title="חזרה מרווחת" />
@@ -614,13 +617,15 @@ function RecallCard({
 
 function ReviewStats() {
   const p = useProgress()
-  const boxes = useMemo(() => {
+  const { boxes, retired } = useMemo(() => {
     const b = [0, 0, 0, 0, 0]
-    Object.values(p.srs).forEach((s) => b[Math.min(s.box, 4)]++)
-    return b
+    const items = Object.values(p.srs)
+    const inReview = items.filter((s) => !isRetired(s))
+    inReview.forEach((s) => b[Math.min(s.box, 4)]++)
+    return { boxes: b, retired: items.length - inReview.length }
   }, [p.srs])
   const total = boxes.reduce((a, b) => a + b, 0)
-  if (!total) return null
+  if (!total && !retired) return null
   const labels = ['חדשות', 'בתרגול', 'מתבססות', 'יציבות', 'שולטות']
   return (
     <section className="card" aria-label="מצב השאלות בחזרה">
@@ -633,6 +638,7 @@ function ReviewStats() {
           </li>
         ))}
       </ul>
+      {retired > 0 && <p className="meta">{retired === 1 ? 'פריט אחד סיים' : `${retired} פריטים סיימו`} את מחזור החזרות.</p>}
     </section>
   )
 }

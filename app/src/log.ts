@@ -128,6 +128,14 @@ export function logTool(toolId: string, kind: LogKind, answer: string, correct: 
   })
 }
 
+/** When each question of the open course was last answered on this device (ISO time), in practice, a quiz or review. */
+export function lastAnswered(): Map<string, string> {
+  const course = currentCourseId()
+  const out = new Map<string, string>()
+  for (const e of read()) if (e.course === course && e.t > (out.get(e.q) ?? '')) out.set(e.q, e.t)
+  return out
+}
+
 export const logCount = () => read().length
 
 export async function exportLog() {

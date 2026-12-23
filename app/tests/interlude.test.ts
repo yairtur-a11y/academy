@@ -371,29 +371,27 @@ test('an interlude never repeats the text of a quiz question', () => {
 
 // ---------- review: no question twice in one session (Codex's finding, PACKAGE_D_HANDOFF.md) ----------
 
-test('review: two due items that would both show one parallel question each show their own', () => {
-  // Codex's case in english-2: q5 (reviewed once) would show q6 as its parallel question, and q6 is due too.
+test('review: two due items that would both show one parallel question show two different ones', () => {
+  // Codex's case in english-2: q5 would show q6 as its parallel question, and q6 is due too.
   const shows = assignShows([
-    { key: 'u02-l05-q5', versions: ['u02-l05-q5', 'u02-l07-q6'], n: 1 },
-    { key: 'u02-l07-q6', versions: ['u02-l07-q6', 'u02-l05-q5'], n: 0 },
+    { key: 'u02-l05-q5', versions: ['u02-l07-q6', 'u02-l05-q5'] },
+    { key: 'u02-l07-q6', versions: ['u02-l07-q6', 'u02-l05-q5'] },
   ])
-  assert.deepEqual([...shows], [['u02-l05-q5', 'u02-l05-q5'], ['u02-l07-q6', 'u02-l07-q6']])
+  assert.deepEqual([...shows], [['u02-l05-q5', 'u02-l07-q6'], ['u02-l07-q6', 'u02-l05-q5']])
 })
 
-test('review: a chain of clashes is undone step by step; turns without a clash keep their parallel question', () => {
+test('review: a chain of clashes is settled, and an item in an open quiz stays out', () => {
   const shows = assignShows([
-    { key: 'a', versions: ['a', 'x'], n: 1 },
-    { key: 'b', versions: ['b', 'x'], n: 1 },
-    { key: 'c', versions: ['c', 'a'], n: 1 },
-    { key: 'd', versions: ['d', 'y'], n: 1 },
-    { key: 'e', versions: [], n: 0 },
+    { key: 'a', versions: ['x', 'a'] },
+    { key: 'b', versions: ['x', 'b'] },
+    { key: 'c', versions: ['a', 'c'] },
+    { key: 'd', versions: ['y', 'd'] },
+    { key: 'e', versions: [] },
   ])
-  assert.deepEqual(Object.fromEntries(shows), { a: 'a', b: 'b', c: 'c', d: 'y', e: null })
-  const values = [...shows.values()].filter(Boolean)
-  assert.equal(new Set(values).size, values.length)
+  assert.deepEqual(Object.fromEntries(shows), { a: 'x', b: 'b', c: 'a', d: 'y', e: null })
 })
 
 test('review: an item whose only question was shown already in the session waits, with no change', () => {
-  const shows = assignShows([{ key: 'a', versions: ['a', 'x'], n: 0 }], new Set(['a']))
-  assert.equal(shows.get('a'), null)
+  const shows = assignShows([{ key: 'a', versions: ['a'] }, { key: 'b', versions: ['a', 'x', 'b'] }], new Set(['a']))
+  assert.deepEqual(Object.fromEntries(shows), { a: null, b: 'x' })
 })

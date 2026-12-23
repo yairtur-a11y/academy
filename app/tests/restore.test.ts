@@ -13,7 +13,7 @@ const source = stripTypeScriptTypes(
     .replace(/^import .*$/gm, '')
     .replace(/^export /gm, ''),
 )
-const NAMES = 'readBackup,applyBackup,importProgress,coursesKept,currentSettings,syncPayload,mergeRemote,openCourseProgress,useProgress,getStorageProblem,setNote,progressIn,lastCourseId,resetProgress,unreadableText,progressWritable,releaseUnreadable,setSetting,progressInaccessible,exportProgress'
+const NAMES = 'readBackup,applyBackup,importProgress,coursesKept,currentSettings,syncPayload,mergeRemote,openCourseProgress,useProgress,getStorageProblem,setNote,progressIn,lastCourseId,resetProgress,unreadableText,progressWritable,releaseUnreadable,setSetting,progressInaccessible,exportProgress,reviewAnswer,dueQuestionIds,nextReviewDate'
 
 type Api = Record<string, (...a: any[]) => any> // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -521,4 +521,25 @@ test('the copy of unreadable progress cannot be checked: nothing is saved over t
   d.api.openCourseProgress('logic')
   d.api.setNote('a', 'new')
   assert.equal(d.disk(), '{broken')
+})
+
+test('spaced review: a right answer in the last box takes the item out, in a file every version can read', () => {
+  const day = '2026-01-01'
+  const t = boot({ schemaVersion: 2, courses: { logic: course({ srs: { q1: { box: 4, due: day, n: 3 }, q2: { box: 4, due: day, n: 3 }, q3: { box: 3, due: day, n: 2 } } }) } })
+  t.api.openCourseProgress('logic')
+  t.api.reviewAnswer('q1', true)
+  t.api.reviewAnswer('q2', false)
+  t.api.reviewAnswer('q3', true)
+  const p = t.api.progressIn('logic')
+  assert.deepEqual(p.srs.q1, { box: 4, due: '9999-12-31', n: 4 })
+  assert.equal(p.srs.q2.box, 0) // wrong: back to the first box
+  assert.equal(p.srs.q3.box, 4) // one more review to go
+  assert.notEqual(p.srs.q3.due, '9999-12-31')
+  assert.deepEqual(t.api.dueQuestionIds(p), [])
+  assert.equal(t.api.nextReviewDate(p), p.srs.q2.due)
+  assert.equal(t.api.nextReviewDate({ srs: { q1: p.srs.q1 } }), null)
+  assert.ok(isKnownProgressFile(JSON.parse(JSON.stringify(t.api.syncPayload()))))
+  // An older copy from another device does not bring it back.
+  t.api.mergeRemote({ schemaVersion: 2, courses: { logic: course({ srs: { q1: { box: 4, due: day, n: 3 } } }) } })
+  assert.equal(t.api.progressIn('logic').srs.q1.due, '9999-12-31')
 })

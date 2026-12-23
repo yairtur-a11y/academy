@@ -5,8 +5,9 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import type { Lesson } from '../src/content.ts'
 import {
+  assignShows,
+  byLeastSeen,
   contextRevealsAnswer,
-  pickVersion,
   reviewContext,
   reviewVersions,
   roundLabel,
@@ -28,6 +29,8 @@ function load(id: string) {
 }
 
 type Course = ReturnType<typeof load>
+/** Goes round the versions, so a scan reaches each of them. */
+const pickVersion = (versions: string[], n: number) => (versions.length ? versions[n % versions.length] : null)
 const empty = (): ReviewState => ({ completed: [], tries: {}, submitted: {} })
 
 /** Completes the given lessons the way the app does: quizzes submitted, practice answered right. */
@@ -265,3 +268,33 @@ test('waiting reviews are announced as one round, with the rest apart', () => {
   assert.deepEqual(roundLabel(1, 10), { now: 1, round: 'שאלה אחת', more: '' })
   assert.equal(roundLabel(0, 10).now, 0)
 })
+
+// ---------- which version comes first, and that nothing repeats in a session ----------
+
+test('the version not seen for the longest comes first; right after the lesson, not the due question itself', () => {
+  const at: Record<string, string> = { own: '2026-12-20T10:00:00.000Z', mate: '2026-12-20T10:05:00.000Z', older: '2026-12-01T08:00:00.000Z', used: '2026-12-22T08:00:00.000Z' }
+  const fresh = new Set(['new1', 'used'])
+  const order = (v: string[]) => byLeastSeen(v, (id) => at[id] ?? '', (id) => fresh.has(id))
+  assert.deepEqual(order(['own', 'used', 'new1', 'mate', 'older', 'unrecorded']), ['new1', 'unrecorded', 'older', 'mate', 'own', 'used'])
+  assert.deepEqual(order(['own']), ['own'])
+})
+
+test('a session shows each question once, and an item left without one makes an earlier item move', () => {
+  assert.deepEqual(Object.fromEntries(assignShows([
+    { key: 'a', versions: ['x', 'a'] },
+    { key: 'b', versions: ['x', 'b'] },
+    { key: 'x', versions: ['x'] },
+  ])), { a: 'a', b: 'b', x: 'x' })
+})
+
+for (const course of ['english-2', 'mergers-acquisitions', 'philosophy', 'financial-statements', 'game-theory', 'logic']) {
+  test(`${course}: with everything due, every item gets a question and none is shown twice`, () => {
+    const c = load(course)
+    const s = doneWith(c, c.lessons.map((l) => l.number))
+    const keys = c.lessons.flatMap((l) => l.questions.map((q) => q.id))
+    const shows = assignShows(keys.map((key) => ({ key, versions: byLeastSeen(reviewVersions(key, c.find, c.all, s), () => '', () => false) })))
+    const shown = [...shows.values()]
+    assert.ok(shown.every(Boolean))
+    assert.equal(new Set(shown).size, keys.length)
+  })
+}
