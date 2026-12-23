@@ -28,6 +28,7 @@ import {
   useProgress,
 } from './progress'
 import { BookLessonView, LessonView } from './Lesson'
+import { ErrorBoundary } from './ErrorBoundary'
 import { ViewMenu } from './Book'
 import { Owl, owlLine } from './Owl'
 import { SettingsPage } from './Settings'
@@ -171,7 +172,8 @@ export default function App() {
         lessonId={!isAcademy && !isSettings && rest[0] === 'lesson' && getLesson(rest[1]) ? rest[1] : null}
         noteHere={rest[2] !== 'done'}
       />}
-      {view}
+      {/* A screen that fails to draw shows a message instead of an empty page; moving to another screen tries again. */}
+      <ErrorBoundary resetKey={location.hash}>{view}</ErrorBoundary>
       <TermSheet />
       <UpdatePrompt />
     </>

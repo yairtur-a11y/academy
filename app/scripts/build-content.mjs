@@ -255,6 +255,8 @@ function normalizeCell(v) {
 function parseTableQuestion(blocks, where) {
   const idx = blocks.findIndex(isFillTable)
   const t = blocks[idx]
+  // Only one table can be filled. A second one would be shown as raw text ("[{a / b}]"), with no way to answer it.
+  if (blocks.slice(idx + 1).some(isFillTable)) fail(where, 'a question can have only one table to fill')
   const values = t.rows.flatMap((r) => r.map((c) => c.match(BLANK)?.[1].trim()).filter((v) => v !== undefined))
   const truth = values.every((v) => v === 'א' || v === 'ש')
   let n = 0
