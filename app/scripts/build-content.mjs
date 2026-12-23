@@ -893,6 +893,11 @@ function parseLesson(title, blocks, unitNo, file) {
   if (!lesson.objective) fail(where, 'missing objective (מטרת השיעור)')
   if (!lesson.opening.length && !lesson.explain.length) fail(where, 'missing opening (פתיחה)')
   if (lesson.mode === 'practice' && !lesson.explain.length) fail(where, 'missing explanation sections')
+  // The heading of an explanation section is short; its conclusion is in the text (docs/teaching-standard.md, סעיף 3).
+  const words = (h) => h.split(/\s+/).filter((w) => /[א-תA-Za-z0-9]/.test(w)).length
+  const heads = lesson.explain.flatMap((s) => [s.heading, ...s.blocks.filter((b) => b.t === 'h').map((b) => b.text)])
+  const long = heads.find((h) => words(h) > 8)
+  if (long) ruleBroken('long-heading', where, `a section heading has at most 8 words: "${long}"`)
   if (lesson.mode === 'check' && !lesson.caseText.length) fail(where, 'quiz missing case (המקרה)')
   if (!lesson.questions.length) fail(where, 'no questions')
   // The transfer task (משימת יישום) is optional: a course may leave it out.
