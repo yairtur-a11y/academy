@@ -11,7 +11,7 @@
 
 ## שיעור 5 - שם הפועל או סיומת ing? | Infinitives & Gerunds
 
-**משך משוער** · 14 דקות
+**משך משוער** · 24 דקות
 
 **רמת קושי** · בסיסי
 
@@ -561,7 +561,7 @@ When it comes to ___ contracts, she is very careful.
 
 ## שיעור 6 - הרגלים בעבר ובהווה | Used to · Be used to · Get used to
 
-**משך משוער** · 15 דקות
+**משך משוער** · 24 דקות
 
 **רמת קושי** · בסיסי
 
@@ -1029,7 +1029,7 @@ I used to work in Haifa.
 
 ## שיעור 7 - הצעות והמלצות | Suggest · Recommend · Advise
 
-**משך משוער** · 15 דקות
+**משך משוער** · 22 דקות
 
 **רמת קושי** · בסיסי
 
@@ -1497,7 +1497,7 @@ The comments that our team sent to the bank last week ___ attached.
 
 ## שיעור 8 - צורת הפועל בהמלצות ובדרישות | The Subjunctive
 
-**משך משוער** · 15 דקות
+**משך משוער** · 24 דקות
 
 **רמת קושי** · בינוני
 
@@ -2067,7 +2067,7 @@ My manager suggested that I ___ a day off.
 
 ## שיעור 9 - מבדק - צורות הפועל | Unit Review
 
-**משך משוער** · 17 דקות
+**משך משוער** · 19 דקות
 
 **רמת קושי** · מאתגר
 

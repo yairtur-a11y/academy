@@ -8,7 +8,7 @@
 
 ## שיעור 31 - ההבדל בין Make ל-Do | Make & Do
 
-**משך משוער** · 15 דקות
+**משך משוער** · 21 דקות
 
 **רמת קושי** · בינוני
 
@@ -456,7 +456,7 @@ Could you ___ me a favor and send me the file?
 
 ## שיעור 32 - צירופי מילים קבועים | Collocations
 
-**משך משוער** · 18 דקות
+**משך משוער** · 26 דקות
 
 **רמת קושי** · בינוני
 
@@ -1062,7 +1062,7 @@ The manager must ___ responsibility for the reporting error.
 
 ## שיעור 33 - הכפלת אותיות וכללי איות | Spelling Rules
 
-**משך משוער** · 18 דקות
+**משך משוער** · 27 דקות
 
 **רמת קושי** · בסיסי
 
@@ -1629,7 +1629,7 @@ I wish I ___ more time to review the draft.
 
 ## שיעור 34 - איות אמריקאי וטעויות נפוצות | American Spelling & Common Errors
 
-**משך משוער** · 18 דקות
+**משך משוער** · 30 דקות
 
 **רמת קושי** · בסיסי
 
@@ -2327,7 +2327,7 @@ If the deadline passes, the buyer will ___ the deposit.
 
 ## שיעור 35 - מבדק מסכם - הגהת מייל ללקוח | Final Assessment
 
-**משך משוער** · 21 דקות
+**משך משוער** · 25 דקות
 
 **רמת קושי** · מאתגר
 

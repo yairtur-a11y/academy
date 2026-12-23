@@ -11,7 +11,7 @@
 
 ## שיעור 1 - התאמה בין הנושא לפועל | Subject-Verb Agreement
 
-**משך משוער** · 18 דקות
+**משך משוער** · 28 דקות
 
 **רמת קושי** · בסיסי
 
@@ -561,7 +561,7 @@ The seller and the guarantor have agreed to the new closing date.
 
 ## שיעור 2 - כמויות וקבוצות ביחיד וברבים | Quantifiers & Collective Nouns
 
-**משך משוער** · 16 דקות
+**משך משוער** · 25 דקות
 
 **רמת קושי** · בינוני
 
@@ -1074,7 +1074,7 @@ Our litigation team, which includes six lawyers, ___ ready to file the claim.
 
 ## שיעור 3 - פועלי עזר | Will · Must · Shall
 
-**משך משוער** · 14 דקות
+**משך משוער** · 23 דקות
 
 **רמת קושי** · בינוני
 
@@ -1569,7 +1569,7 @@ The Distributor must to notify the Company of any defect.
 
 ## שיעור 4 - מבדק - יסודות המשפט | Unit Review
 
-**משך משוער** · 15 דקות
+**משך משוער** · 18 דקות
 
 **רמת קושי** · מאתגר
 

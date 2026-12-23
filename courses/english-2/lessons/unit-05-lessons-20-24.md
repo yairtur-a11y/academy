@@ -11,7 +11,7 @@
 
 ## שיעור 20 - תנאי דמיוני בהווה | Second Conditional
 
-**משך משוער** · 14 דקות
+**משך משוער** · 26 דקות
 
 **רמת קושי** · בינוני
 
@@ -453,7 +453,7 @@ We can't transfer the funds until the buyer ___ the deed.
 
 ## שיעור 21 - תנאי שלא התקיים בעבר | Third & Mixed Conditionals
 
-**משך משוער** · 16 דקות
+**משך משוער** · 27 דקות
 
 **רמת קושי** · בינוני
 
@@ -937,7 +937,7 @@ If we ___ earlier, we would have caught the flight.
 
 ## שיעור 22 - משאלות ותקוות | Wish · Hope
 
-**משך משוער** · 14 דקות
+**משך משוער** · 28 דקות
 
 **רמת קושי** · מאתגר
 
@@ -1416,7 +1416,7 @@ We recommend that the company ___ the bank guarantee before June.
 
 ## שיעור 23 - העדפות ובקשות מנומסות | Would rather · It's time · Would like
 
-**משך משוער** · 17 דקות
+**משך משוער** · 28 דקות
 
 **רמת קושי** · מאתגר
 
@@ -2033,7 +2033,7 @@ I was wondering whether ___ free for a call on Thursday.
 
 ## שיעור 24 - מבדק - תנאים ומשאלות | Unit Review
 
-**משך משוער** · 18 דקות
+**משך משוער** · 21 דקות
 
 **רמת קושי** · מאתגר
 

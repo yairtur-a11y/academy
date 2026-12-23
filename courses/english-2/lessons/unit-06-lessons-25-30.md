@@ -12,7 +12,7 @@
 
 ## שיעור 25 - משפטי זיקה | Who · Which · That
 
-**משך משוער** · 15 דקות
+**משך משוער** · 25 דקות
 
 **רמת קושי** · בינוני
 
@@ -526,7 +526,7 @@ The company ___ supplies our software has raised its prices.
 
 ## שיעור 26 - פסיקים במשפטי זיקה | Defining & Non-defining Clauses
 
-**משך משוער** · 18 דקות
+**משך משוער** · 28 דקות
 
 **רמת קושי** · מאתגר
 
@@ -1009,7 +1009,7 @@ Our main office, ___ is in Tel Aviv, employs 40 lawyers.
 
 ## שיעור 27 - מילות יחס אחרי פעלים ותארים | Prepositions
 
-**משך משוער** · 18 דקות
+**משך משוער** · 29 דקות
 
 **רמת קושי** · בינוני
 
@@ -1616,7 +1616,7 @@ The decision is ___ appeal within 30 days.
 
 ## שיעור 28 - מילות קישור בין רעיונות | Linking Words
 
-**משך משוער** · 18 דקות
+**משך משוער** · 29 דקות
 
 **רמת קושי** · בינוני
 
@@ -2112,7 +2112,7 @@ If the bank ___ the guarantee by Friday, we will sign the agreement.
 
 ## שיעור 29 - מבנים מקבילים וצמדי מילות קישור | Parallel Structures
 
-**משך משוער** · 15 דקות
+**משך משוער** · 26 דקות
 
 **רמת קושי** · בינוני
 
@@ -2536,7 +2536,7 @@ The rule applies to both the buyer and to the seller.
 
 ## שיעור 30 - מבדק - מבנה המשפט ומילות קישור | Unit Review
 
-**משך משוער** · 18 דקות
+**משך משוער** · 21 דקות
 
 **רמת קושי** · מאתגר
 
