@@ -41,7 +41,7 @@
         ]
       },
       "hint": "המילה who מתייחסת למילה שבאה מיד לפניה. ומה נשאר לפני הפועל העיקרי כשמכסים את כל החלק שמתחיל ב-who?",
-      "explanation": "שני הפעלים מתאימים לשוכרים, שהם כמה אנשים.\n\nהפועל rent בא מיד אחרי who, ולכן הוא מתאים למילה שלפני who, השוכרים. זה נושא ברבים, ולכן הפועל בא בלי s.\n\nאת הנושא של הפועל העיקרי מוצאים בבדיקת הכיסוי. אלה המילים שמכסים:\n\nwho rent the top floor\n\nאחרי שמכסים אותן, נשאר המשפט הזה:\n\nThe tenants have asked for a new lock. ✓\n\nהשוכרים הם נושא ברבים, ולכן have. זה המשפט המתוקן:\n\nThe tenants who rent the top floor have asked for a new lock. ✓",
+      "explanation": "שני הפעלים מתאימים לשוכרים, שהם כמה אנשים.\n\nהפועל rent בא מיד אחרי who, ולכן הוא מתאים למילה שלפני who, השוכרים. זה נושא ברבים, ולכן הפועל בא בלי s.\n\nאת הנושא של הפועל העיקרי מוצאים בבדיקת הכיסוי. אלה המילים שמכסים:\n\nwho rent the top floor\n\nאחרי שמכסים אותן, נשאר המשפט הזה:\n\nThe tenants have asked for a new lock. ✓\n\nהשוכרים הם נושא ברבים, ולכן הפועל העיקרי הוא have. זה המשפט המתוקן:\n\nThe tenants who rent the top floor have asked for a new lock. ✓",
       "followUp": {
         "question": "ועכשיו אותו משפט, עם שוכר אחד בלבד. איזו צורה מתאימה כאן, בזמן הווה?",
         "prompt": "The tenant who ___ the top floor has asked for a new lock. (rent)",
@@ -64,7 +64,7 @@
           "wants"
         ]
       },
-      "explanation": "התשובה היא wants. במשפט יש שני פעלים. הפועל owns בא מיד אחרי who, ולכן הוא מתאים למילה שלפני who, הלקוח.\n\nאת הנושא של הפועל החסר מוצאים בבדיקת הכיסוי. אלה המילים שמכסים:\n\nwho owns the two warehouses\n\nאחרי שמכסים אותן, נשאר המשפט הזה:\n\nThe client wants to sell them by the end of the year. ✓\n\nהמילה them מתייחסת כאן למחסנים, שהוזכרו בתוספת.\n\nהלקוח הוא אדם אחד, נושא ביחיד, ולכן wants, עם s. המילה warehouses, ברבים, באה ממש לפני המקום הריק, אבל היא רק חלק מהתיאור של הלקוח."
+      "explanation": "התשובה היא wants. במשפט יש שני פעלים. הפועל owns בא מיד אחרי who, ולכן הוא מתאים למילה שלפני who, הלקוח.\n\nאת הנושא של הפועל החסר מוצאים בבדיקת הכיסוי. אלה המילים שמכסים:\n\nwho owns the two warehouses\n\nאחרי שמכסים אותן, נשאר המשפט הזה:\n\nThe client wants to sell them by the end of the year. ✓\n\nהמילה them מתייחסת כאן למחסנים, שהוזכרו בתוספת.\n\nהלקוח הוא אדם אחד, כלומר נושא ביחיד, ולכן הפועל הוא wants, עם s. המילה warehouses, ברבים, באה ממש לפני המקום הריק, אבל היא רק חלק מהתיאור של הלקוח."
     }
   ]
 }
@@ -101,7 +101,7 @@
         ]
       },
       "hint": "האם הצירוף a number of פירושו ״המספר של״, או ״כמה״?",
-      "explanation": "התשובה היא have. הצירוף a number of פירושו ״כמה״, ולכן המשפט מדבר על בעלי המניות עצמם: כמה בעלי מניות הצביעו נגד המיזוג. בעלי המניות הם נושא ברבים, ולכן have.\n\nביחידה הראשונה למדת את בדיקת הכיסוי: מכסים את המילים שבין הנושא לבין הפועל, ומתאימים את הפועל למה שנשאר. בצירוף a number of הבדיקה הזאת מטעה. אם מכסים את of shareholders, נשאר A number, שנראה כמו נושא ביחיד. לכן זוכרים את a number of כצירוף אחד, שפירושו ״כמה״, ומתאימים את הפועל למילה שבאה אחריו.",
+      "explanation": "התשובה היא have. הצירוף a number of פירושו ״כמה״, ולכן המשפט מדבר על בעלי המניות עצמם: כמה בעלי מניות הצביעו נגד המיזוג. בעלי המניות הם נושא ברבים, ולכן כותבים have.\n\nביחידה הראשונה למדת את בדיקת הכיסוי: מכסים את המילים שבין הנושא לבין הפועל, ומתאימים את הפועל למה שנשאר. בצירוף a number of הבדיקה הזאת מטעה. אם מכסים את of shareholders, נשאר A number, שנראה כמו נושא ביחיד. לכן זוכרים את a number of כצירוף אחד, שפירושו ״כמה״, ומתאימים את הפועל למילה שבאה אחריו.",
       "followUp": {
         "question": "ועכשיו הצירוף השני, שמתחיל במילה the. איזו צורה של הפועל מתאימה כאן, בזמן הווה?",
         "prompt": "The number of shareholders who voted against the merger ___ higher than we expected. (be)",
@@ -127,7 +127,7 @@
           "המשמעות של כל משפט מתאימה לצירוף שלו: בראשון מספר שגדל או קטן, ובשני האנשים או הדברים עצמם."
         ]
       },
-      "explanation": "בצירוף the number of, ״המספר של״, המשפט מדבר על המספר, ולכן has:\n\nThe number of new clients has grown this year. ✓\n\nבצירוף a number of, ״כמה״, המשפט מדבר על הלקוחות עצמם, ולכן have:\n\nA number of new clients have asked about our fees. ✓\n\nהמילה שבאה לפני number קובעת אם הפועל ביחיד או ברבים."
+      "explanation": "בצירוף the number of, ״המספר של״, המשפט מדבר על המספר, ולכן כותבים has:\n\nThe number of new clients has grown this year. ✓\n\nבצירוף a number of, ״כמה״, המשפט מדבר על הלקוחות עצמם, ולכן כותבים have:\n\nA number of new clients have asked about our fees. ✓\n\nהמילה שבאה לפני number קובעת אם הפועל ביחיד או ברבים."
     }
   ]
 }

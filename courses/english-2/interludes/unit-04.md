@@ -43,7 +43,7 @@
           "הבקשה מסתיימת בסימן שאלה, כי הפתיחה Could you tell me היא שאלה."
         ]
       },
-      "explanation": "השאלה ״מתי המשרד נסגר?״ נמצאת בתוך הבקשה, אחרי Could you tell me. כשמכסים את הפתיחה ואת when, נשאר חלק שנשמע כמו שאלה:\n\nwhen does the office close ✗\n\nבתוך משפט השאלה בנויה כמו משפט רגיל. לכן does נמחק, וה-s שלו עוברת אל הפועל:\n\nCould you tell me when the office closes on Fridays? ✓\n\nהמשרד הוא דבר אחד, ולכן closes, עם s, כמו במשפט רגיל בהווה.",
+      "explanation": "השאלה ״מתי המשרד נסגר?״ נמצאת בתוך הבקשה, אחרי Could you tell me. כשמכסים את הפתיחה ואת when, נשאר חלק שנשמע כמו שאלה:\n\nwhen does the office close ✗\n\nבתוך משפט השאלה בנויה כמו משפט רגיל. לכן does נמחק, וה-s שלו עוברת אל הפועל:\n\nCould you tell me when the office closes on Fridays? ✓\n\nהמשרד הוא דבר אחד, ולכן כותבים closes, עם s, כמו במשפט רגיל בהווה.",
       "followUp": {
         "question": "ועכשיו אותה בקשה בעבר. זו השאלה הישירה:\n\nWhen did the courier deliver the documents?\n\nהשלם את הבקשה בשלוש מילים:",
         "prompt": "Could you tell me when ___ the documents? (the courier / deliver)",
@@ -59,14 +59,14 @@
       "family": "embedded-do",
       "intro": "לפני התרגול של השיעור, נחזור רגע למשהו שלמדת בשיעור 15: שאלה שנכנסת לתוך בקשה. בתרגול של השיעור הזה תפגוש גם בקשה כזאת.",
       "task": "השלם את הבקשה לפי השאלה הישירה, בשלוש מילים. המילים שבסוגריים הן המילים שמהן בונים את ההשלמה.",
-      "prompt": "How much did the expert charge? → Do you know how much ___? (the expert / charge)",
+      "prompt": "How long did the meeting last? → Do you know how long ___? (the meeting / last)",
       "answer": {
         "kind": "typed",
         "accept": [
-          "the expert charged"
+          "the meeting lasted"
         ]
       },
-      "explanation": "התשובה היא the expert charged. השאלה נמצאת בתוך בקשה, אחרי Do you know, ולכן היא בנויה כמו משפט רגיל: קודם the expert, ואחריו הפועל. המילה did נעלמת, והעבר עובר אל הפועל עצמו:\n\nDo you know how much the expert charged? ✓\n\nהמילה Do שבתחילת הבקשה שייכת לפתיחה Do you know, ולא לשאלה שבתוכה."
+      "explanation": "התשובה היא the meeting lasted. השאלה נמצאת בתוך בקשה, אחרי Do you know, ולכן היא בנויה כמו משפט רגיל: קודם the meeting, ואחריו הפועל. המילה did נעלמת, והעבר עובר אל הפועל עצמו:\n\nDo you know how long the meeting lasted? ✓\n\nהמילה Do שבתחילת הבקשה שייכת לפתיחה Do you know, ולא לשאלה שבתוכה."
     }
   ]
 }
@@ -149,7 +149,7 @@
       "id": "en.if-when.landlord",
       "purpose": "teach",
       "family": "if-whether",
-      "intro": "בשיעור הזה ראית את if אחרי was wondering, ושם היא פותחת שאלה בתוך משפט, ולא תנאי. אחריה בא שם פועל בעבר, כי העבר רק מרכך את הבקשה. לפני התרגול, נחזור למה שלמדת בשיעור 17: כש-if פירושה ״האם״ והשאלה עוסקת בעתיד, כותבים אחריה will.",
+      "intro": "בשיעור הזה ראית את if אחרי was wondering, ושם היא פותחת שאלה בתוך משפט, ולא תנאי. הפועל שאחריה בא במקרה כזה בעבר, כי העבר רק מרכך את הבקשה. לפני התרגול, נחזור למה שלמדת בשיעור 17: כש-if פירושה ״האם״ והשאלה עוסקת בעתיד, כותבים אחריה will.",
       "task": "תרגם את המשפט לאנגלית, עם if, ואז השווה לתשובה ולרשימת הבדיקה.",
       "prompt": "״אנחנו עוד לא יודעים האם המשכיר יאריך את החוזה״.\n\n(not know yet / if / the landlord / extend the lease)",
       "hint": "שים ״האם״ במקום if, ובדוק אם יוצא משפט הגיוני. אם כן, זו שאלה בתוך משפט, ולא תנאי.",
@@ -178,7 +178,7 @@
           "is approving"
         ]
       },
-      "explanation": "התשובה היא will approve. ״אני לא בטוח האם הדירקטוריון יאשר את התקציב״ הוא משפט הגיוני, ולכן if פירושה כאן ״האם״. זו שאלה בתוך משפט, ולא תנאי, ובשאלה על העתיד כותבים will:\n\nI'm not sure if the board will approve the budget at next week's meeting. ✓\n\nגם is approving מתקבל, כי ההווה המתמשך יכול לתאר החלטה שכבר נקבעה לעתיד, והוא בא בסדר של משפט רגיל. הצורה approves מתאימה רק כש-if פותחת תנאי, כמו במשפט ״אם״ על משהו שבאמת יכול לקרות."
+      "explanation": "התשובה היא will approve. ״אני לא בטוח האם הדירקטוריון יאשר את התקציב״ הוא משפט הגיוני, ולכן if פירושה כאן ״האם״. זו שאלה בתוך משפט, ולא תנאי, ובשאלה על העתיד כותבים will:\n\nI'm not sure if the board will approve the budget at next week's meeting. ✓\n\nגם is approving מתקבל, כי כך מדברים לפעמים על משהו שמתוכנן לעתיד. אבל כאן איש לא יודע מה הדירקטוריון יחליט, ולכן will approve טבעי יותר. הצורה approves מתאימה רק כש-if פותחת תנאי, כמו במשפט ״אם״ על משהו שבאמת יכול לקרות."
     }
   ]
 }
@@ -205,7 +205,7 @@
       "id": "en.tag-questions.partners",
       "purpose": "teach",
       "family": "tag-no-aux",
-      "intro": "לפני התרגול של השיעור, נחזור רגע ל״נכון?״ שבסוף משפט, משיעור 18. כזכור, בונים אותו מהמשפט שלפניו: מוצאים את המילה הקטנה, הופכים את השלילה, ומוסיפים את מי שמדובר בו.",
+      "intro": "לפני התרגול של השיעור, נחזור רגע ל״נכון?״ שבסוף משפט, משיעור 18. כזכור, בונים אותו מהמשפט שלפניו: מוצאים את המילה הקטנה שלפני הפועל, כמו is או have, ואם אין כזאת, משתמשים ב-do, ב-does או ב-did. אחר כך מוסיפים שלילה או מורידים אותה, ומוסיפים את מי שמדובר בו.",
       "task": "הקלד את ה״נכון?״ המתאים, בשתי מילים.",
       "prompt": "The partners met the client yesterday, ___?",
       "hint": "האם יש מילה קטנה לפני met? אם אין, איזו צורה של do מתאימה לפועל בעבר?",
@@ -217,7 +217,7 @@
           "didn’t they"
         ]
       },
-      "explanation": "התשובה היא didn't they. לפני met אין מילה קטנה, והפועל בעבר, ולכן did. המשפט חיובי, ולכן מוסיפים שלילה: didn't. השותפים הם כמה אנשים, ולכן they:\n\nThe partners met the client yesterday, didn't they? ✓\n\nהצירוף isn't it מתאים רק כשבמשפט יש is ומי שמדובר בו הוא it.",
+      "explanation": "התשובה היא didn't they. לפני met אין מילה קטנה, והפועל בעבר, ולכן משתמשים ב-did. המשפט חיובי, ולכן מוסיפים שלילה: didn't. השותפים הם כמה אנשים, ולכן כותבים they:\n\nThe partners met the client yesterday, didn't they? ✓\n\nהצירוף isn't it מתאים רק כשבמשפט יש is ומי שמדובר בו הוא it.",
       "followUp": {
         "question": "ועכשיו משפט על גוף, ולא על אנשים. הקלד את ה״נכון?״:",
         "prompt": "The bank sent the letter last week, ___?",
@@ -244,7 +244,7 @@
           "doesn’t it"
         ]
       },
-      "explanation": "התשובה היא doesn't it. לפני handles אין מילה קטנה. הפועל בהווה ומקבל s, ולכן does. המשפט חיובי, ולכן doesn't. המשרד הוא גוף, ולא אדם, ולכן it:\n\nThe firm handles cases like this one, doesn't it? ✓"
+      "explanation": "התשובה היא doesn't it. לפני handles אין מילה קטנה. הפועל בהווה ומקבל s, ולכן משתמשים ב-does. המשפט חיובי, ולכן מוסיפים שלילה: doesn't. המשרד הוא גוף, ולא אדם, ולכן כותבים it:\n\nThe firm handles cases like this one, doesn't it? ✓"
     }
   ]
 }

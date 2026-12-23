@@ -33,7 +33,7 @@
       "id": "en.infinitive-ing.work",
       "purpose": "teach",
       "family": "look-forward",
-      "intro": "לפני התרגול של השיעור, נחזור רגע למשהו שלמדת בשיעור 5: באיזו צורה בא הפועל אחרי המילה to. כזכור, כשלא בטוחים, שמים דבר במקום הפועל, ובודקים אם המשפט עדיין תקין.",
+      "intro": "לפני התרגול של השיעור, נחזור רגע למשהו שלמדת בשיעור 5: באיזו צורה בא הפועל אחרי המילה to. כזכור, כשלא בטוחים, שמים דבר במקום הפועל ובמקום המילים שבאות אחריו, ובודקים אם המשפט עדיין תקין.",
       "task": "הקלד את הצורה הנכונה של הפועל שבסוגריים. התשובה היא מילה אחת.",
       "prompt": "Thank you for your help on this deal. We look forward to ___ with you again. (work)",
       "answer": {
@@ -42,7 +42,7 @@
           "working"
         ]
       },
-      "hint": "נסה לשים במקום הפועל דבר, למשל the next deal. האם המשפט עדיין תקין?",
+      "hint": "נסה למחוק את הפועל ואת המילים שאחריו, ולשים במקומם דבר, למשל the next deal. האם המשפט עדיין תקין?",
       "explanation": "התשובה היא working. אפשר לשים כאן דבר במקום הפועל:\n\nWe look forward to the next deal. ✓\n\nהמשפט תקין, ולכן ה-to באה כאן לפני דבר, ופועל שבא אחריה מקבל ing:\n\nWe look forward to working with you again. ✓\n\nבעברית ״מצפים לעבוד״ בנוי כמו ״רוצים לעבוד״, ולכן קל לכתוב את הפועל כמו שהוא. אבל מה שקובע הוא הצירוף שבא לפני to, ולא העברית.",
       "followUp": {
         "question": "ועכשיו משפט שבו ה-to באה אחרי פועל אחר. איזו צורה מתאימה כאן?",
@@ -66,7 +66,7 @@
           "keeping"
         ]
       },
-      "explanation": "התשובה היא keeping. אפשר לשים כאן דבר במקום הפועל:\n\nOur firm is committed to its clients. ✓\n\nלכן ה-to באה לפני דבר, והפועל שאחריה מקבל ing:\n\nOur firm is committed to keeping clients informed at every stage. ✓\n\nהצירוף be committed to, ״מחויב ל-״, נשמע כמו חובה, אבל הוא לא אחת מארבע המילים של הסכמה, זכות וחובה. אחרי obligation, לעומת זאת, הפועל היה בא כמו שהוא:\n\nOur firm has an obligation to keep clients informed. ✓"
+      "explanation": "התשובה היא keeping. אפשר לשים כאן דבר במקום הפועל:\n\nOur firm is committed to its clients. ✓\n\nלכן ה-to באה לפני דבר, והפועל שאחריה מקבל ing:\n\nOur firm is committed to keeping clients informed at every stage. ✓\n\nהצירוף be committed to, ״מחויב ל-״, נשמע כמו חובה, אבל הוא לא אחד מארבעת הביטויים משיעור 5 שאחריהם הפועל בא כמו שהוא: המילה agree, המילה right, המילה obligation והצירוף be entitled to. אחרי obligation, לעומת זאת, הפועל היה בא כמו שהוא:\n\nOur firm has an obligation to keep clients informed. ✓"
     }
   ]
 }
@@ -190,7 +190,7 @@
           "open"
         ]
       },
-      "explanation": "התשובה היא open. במשפט כתוב מי יפתח את החשבון: הלקוח שלנו. לכן אחרי suggest בא that, ואחריו מי שיעשה והפועל. הפועל בא כמו שהוא, בלי to, וגם בלי s, אף שמדובר בלקוח אחד, כי המשפט אומר מה צריך לקרות:\n\nThe bank suggested that our client open a separate account for the deposit. ✓"
+      "explanation": "התשובה היא open. במשפט כתוב מי יפתח את החשבון: הלקוח שלנו. לכן אחרי suggest בא that, אחריו כתוב מי יעשה את הפעולה, ואחר כך בא הפועל. הפועל בא כמו שהוא, בלי to, וגם בלי s, אף שמדובר בלקוח אחד, כי המשפט אומר מה צריך לקרות:\n\nThe bank suggested that our client open a separate account for the deposit. ✓"
     }
   ]
 }
