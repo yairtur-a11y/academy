@@ -38,6 +38,7 @@ import { TimelinePage } from './Timeline'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
 import { useSyncStopped } from './sync'
 import { APP_VERSION } from './version'
+import { versionName } from './version-core'
 import { HomeButton, HomeOwl, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go, goApp, href } from './ui'
 
 // Hash routes: #/ (academy home) · #/settings, and inside a course (#/<course>/…):
@@ -360,7 +361,7 @@ function AcademyHome() {
         ))}
       </ul>
       <a className="app-version" href="#/settings">
-        גרסה {APP_VERSION.number}
+        גרסה {versionName(APP_VERSION)}
       </a>
     </main>
   )

@@ -1480,6 +1480,12 @@ html[data-reading='book'][data-paper='night'] .bu-extra,
 /* sentences inside a unit sit on the tint itself: no second box */
 .bu blockquote { margin: 4px 0; padding: 0; border: 0; background: none; border-radius: 0; }
 .bu blockquote p { margin-block: 2px; }
+/* What a person said or wrote, in Hebrew, stands apart from the lesson's own words. English example sentences stay as they are. */
+.bu blockquote:not(.clause):not(:has(> p[dir='ltr'])) {
+  margin: 10px 0 14px; padding: 10px 14px; border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 65%, transparent);
+  border-inline-start: 4px solid var(--k-ink);
+}
 .bu .card, .bu .tool { box-shadow: none; }
 .bu-answer > summary {
   list-style: none; cursor: pointer; color: var(--k-ink); min-block-size: 42px; padding: 10px 0;

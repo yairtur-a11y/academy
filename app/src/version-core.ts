@@ -13,6 +13,9 @@ export function parseVersion(raw: unknown): Version | null {
   return { number: v.number as number, builtAt: v.builtAt }
 }
 
+/** The number as the learner sees it: 281 is 2.8.1, 300 is 3.0.0, 1000 is 10.0.0. */
+export const versionName = (v: Version) => `${Math.floor(v.number / 100)}.${Math.floor(v.number / 10) % 10}.${v.number % 10}`
+
 export type VersionState = 'latest' | 'old' | 'unknown'
 
 /** Is the installed version the published one? A build of the same number at another time has the same content. */

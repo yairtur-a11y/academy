@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { builtLabel, compareVersions, parseVersion } from '../src/version-core.ts'
+import { builtLabel, compareVersions, parseVersion, versionName } from '../src/version-core.ts'
 
 const v = (number: number) => ({ number, builtAt: '2026-12-23T13:29:00.000Z' })
 
@@ -15,6 +15,10 @@ test('the app says it is old only when a higher number is published', () => {
   assert.equal(compareVersions(v(281), v(281)), 'latest')
   assert.equal(compareVersions(v(282), v(281)), 'latest')
   assert.equal(compareVersions(v(281), null), 'unknown')
+})
+
+test('the number is shown in three parts', () => {
+  assert.deepEqual([281, 290, 300, 1000].map((n) => versionName(v(n))), ['2.8.1', '2.9.0', '3.0.0', '10.0.0'])
 })
 
 test('the build time is shown in Israel time', () => {

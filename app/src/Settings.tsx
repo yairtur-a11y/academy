@@ -22,7 +22,7 @@ import { exportLog, logCount, sendKey, sendLog, setSendKey } from './log'
 import { lastSync, syncProgress } from './sync'
 import { BackBar } from './ui'
 import { APP_VERSION, installUpdate, publishedVersion } from './version'
-import { builtLabel, compareVersions, type Version } from './version-core'
+import { builtLabel, compareVersions, versionName, type Version } from './version-core'
 import { interludesOn, setInterludes } from './interlude'
 import { evidenceRemoteAvailable, evidenceState, evidenceSyncOn, evidenceWords, onEvidenceState, setEvidenceSync, syncEvidenceNow } from './evidence-sync.ts'
 import { memoryEnabled } from './memory'
@@ -518,7 +518,7 @@ function VersionRow() {
     <section aria-labelledby="s-version">
       <h2 id="s-version" className="settings-h">גרסת האפליקציה</h2>
       <p className="version-now">
-        <strong>גרסה {APP_VERSION.number}</strong> <span className="meta">מ-{builtLabel(APP_VERSION)}</span>
+        <strong>גרסה {versionName(APP_VERSION)}</strong> <span className="meta">מ-{builtLabel(APP_VERSION)}</span>
       </p>
       <p className="meta" role="status">
         {state === 'checking'
@@ -526,7 +526,7 @@ function VersionRow() {
           : state === 'latest'
             ? '✓ זו הגרסה האחרונה שפורסמה.'
             : state === 'old'
-              ? `פורסמה גרסה חדשה יותר: גרסה ${(published as Version).number}.`
+              ? `פורסמה גרסה חדשה יותר: גרסה ${versionName(published as Version)}.`
               : 'אי אפשר לבדוק כרגע אם יש גרסה חדשה יותר, כי אין חיבור לאתר.'}
       </p>
       {state === 'old' ? (
