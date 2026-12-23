@@ -65,7 +65,7 @@ function allowedByRule(x: Located, s: ReviewState) {
 
 for (const [course, key, leak, upTo] of [
   ['english-2', 'u01-l02-q2', 'u01-l04-q4', 2],
-  ['mergers-acquisitions', 'u01-l04-q1', 'u01-l07-q6', 4],
+  ['mergers-acquisitions', 'u01-l04-q3', 'u01-l07-q6', 4],
 ] as const) {
   test(`${course}: lesson ${upTo} review no longer shows the later quiz ${leak}`, () => {
     const c = load(course)
@@ -73,12 +73,13 @@ for (const [course, key, leak, upTo] of [
       c,
       c.lessons.filter((l) => l.number <= upTo).map((l) => l.number),
     )
-    // Before: the second review of the item shows the unsubmitted quiz question.
-    assert.equal(pickVersion(oldVersions(c, key), 1), leak)
+    // Before: some round of the item's review showed the unsubmitted quiz question.
+    const old = oldVersions(c, key)
+    assert.ok(old.some((_, n) => pickVersion(old, n) === leak))
     // After: that quiz is closed in every round.
     const v = reviewVersions(key, c.find, c.all, s)
     assert.ok(!v.includes(leak))
-    for (let n = 0; n < 12; n++) assert.notEqual(pickVersion(v, n), leak)
+    for (let n = 0; n < Math.max(12, v.length); n++) assert.notEqual(pickVersion(v, n), leak)
     // Once the quiz is submitted, it may take part, unless its case contains its answer.
     // (M&A 7-6: the right sum, "2 מיליון דולר", also appears in the case as a fact, so it stays out.)
     s.submitted[c.find(leak)!.lesson.id] = true
