@@ -205,7 +205,7 @@ export const BOOK_WIDTHS: [Settings['bookWidth'], string][] = [
   [720, 'רחב'],
 ]
 
-/** Paper, font, size, line spacing and column width. Used in the lesson's "Aa" panel and in the settings page. */
+/** Paper, font, size, line spacing and column width. Used in the lesson's display menu and in the settings page. */
 export function BookControls() {
   const p = useProgress()
   const i = BOOK_SIZES.indexOf(p.bookSize as (typeof BOOK_SIZES)[number])
@@ -331,8 +331,9 @@ export function ViewChoices() {
   )
 }
 
-/** A compact button that opens the lesson's display menu. "pill" shows a word; "icon" only the glyph. */
-export function ViewMenu({ variant = 'icon' }: { variant?: 'icon' | 'pill' | 'bar' }) {
+/** The "תצוגה" button that opens the lesson's display menu: in the computer's top bar ("bar") and in the book look's
+ *  header ("pill"). The regular look on a phone has none: the same choices are in the settings page (Yair, 23.12.2026). */
+export function ViewMenu({ variant }: { variant: 'pill' | 'bar' }) {
   const p = useProgress()
   const [open, setOpen] = useState(reopen)
   const btn = useRef<HTMLButtonElement>(null)
@@ -359,14 +360,7 @@ export function ViewMenu({ variant = 'icon' }: { variant?: 'icon' | 'pill' | 'ba
         title="תצוגה"
         onClick={() => setOpen((x) => !x)}
       >
-        {/* the glyph only where there is no room for the word (the phone's tabs row) */}
-        {variant === 'icon' ? (
-          <span className="view-glyph" aria-hidden="true">
-            <span className="aa-small">א</span>א
-          </span>
-        ) : (
-          <span className={variant === 'bar' ? 'icon-text' : undefined}>תצוגה</span>
-        )}
+        <span className={variant === 'bar' ? 'icon-text' : undefined}>תצוגה</span>
       </button>
       {open && (
         <>

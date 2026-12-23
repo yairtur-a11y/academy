@@ -176,12 +176,6 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
                   </li>
                 )
               })}
-              {/* phone: the display menu sits at the end of the tabs (the top bar has no room); a computer has it in the top bar */}
-              {!look && (
-                <li className="book-li">
-                  <ViewMenu />
-                </li>
-              )}
             </ol>
             <div className="step-side">{nextButton}</div>
             {blockNext && <p className="nav-hint step-side-hint">{blockNext}</p>}
@@ -1169,11 +1163,6 @@ export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: n
                   </li>
                 )
               })}
-              {!look && (
-                <li className="book-li">
-                  <ViewMenu />
-                </li>
-              )}
             </ol>
           </nav>
         </div>

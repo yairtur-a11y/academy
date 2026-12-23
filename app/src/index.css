@@ -1346,8 +1346,6 @@ html[data-reading='book'] h2, html[data-reading='book'] .reading h2 { font-size:
 .book-title { margin: 0; text-align: center; overflow: hidden; }
 .book-kicker { display: block; font-size: 12px; letter-spacing: 0.02em; }
 .book-name { display: block; font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.view-glyph { font-family: 'Frank Ruhl Libre', 'Times New Roman', serif; font-size: 20px; line-height: 1; font-weight: 700; }
-.view-glyph .aa-small { font-size: 0.72em; margin-inline-end: 1px; }
 
 .book-page { padding-block: 8px calc(110px + env(safe-area-inset-bottom)); }
 .book-page .lesson-head { padding-block-start: 12px; }
@@ -1418,9 +1416,6 @@ html[data-reading='book'] .desk-bar, html[data-reading='book'] .read-progress { 
 /* the book's own header keeps its small icon buttons on a computer too (the desk bar's rules hide header buttons there) */
 html .book-top .icon-btn { display: inline-grid; place-items: center; min-block-size: 40px; min-inline-size: 40px; padding: 0 6px; border: 0; }
 html .book-top .icon-btn svg { inline-size: 20px; block-size: 20px; }
-.stepper .book-li { margin-inline-start: auto; }
-.stepper .book-li .book-toggle { min-block-size: 36px; min-inline-size: 40px; border-radius: 99px; color: var(--ink-2); }
-@media (min-width: 900px) and (hover: hover) { .stepper .book-li { display: none; } }
 
 /* ---------- book mode: the kinds of content (design approved 15.12.2026, docs/design/academy-owl/book-sections) ----------
    Each kind has a title colour and a tint; they are mixed with the chosen paper: the background takes 54% of
@@ -1520,7 +1515,6 @@ html[data-reading='book'] .book-stepper .step-chip.current { background: var(--i
 
 /* ---------- the "תצוגה" menu (layout and look, 15.12.2026) ---------- */
 .view-btn.book-exit { display: inline-flex; align-items: center; gap: 6px; }
-.view-btn.book-exit .view-glyph { font-size: 16px; }
 .view-scrim { position: fixed; inset: 0; z-index: 29; }
 .view-pop.book-panel { position: fixed; inset-block-start: calc(env(safe-area-inset-top, 0px) + 58px); max-block-size: calc(100dvh - 140px); overflow-y: auto; }
 .view-sub { margin: 12px 0 6px; font-size: 13px; color: var(--ink-2); }
