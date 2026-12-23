@@ -2,6 +2,8 @@
 // of the explanation, for a prediction). Its steps are written in advance; the card says plainly which steps
 // the app checks and which the learner checks alone against a model answer. It can always be skipped, and
 // the lesson never waits for it: the lesson's own buttons stay where they are.
+import { AnswerFields } from './AnswerFields'
+import { numberedTail } from './answer-fields'
 import { paragraphs } from './paragraphs.ts'
 import { useEffect, useRef, useState } from 'react'
 import { VerdictOwl } from './Owl'
@@ -265,11 +267,14 @@ function CurrentStep({
     value === 'right' ? true : value === 'wrong' ? false : step.kind === 'choice' ? (step.options.find((o) => o.id === value)?.valid ?? null) : null
   const to = answered ? nextOf(seq, step, value, right) : 'end'
 
+  // An open step that ends with numbered questions gets an answer field per question.
+  const asked = step.kind === 'open' ? numberedTail(step.prompt) : { lead: step.prompt, items: [] }
+
   return (
     <div className="socratic-step">
       {step.change && <Change text={step.change} />}
       <div className="prose q-prompt">
-        <Paras text={step.prompt} />
+        <Paras text={asked.items.length ? asked.lead : step.prompt} />
       </div>
 
       {step.kind === 'choice' && (
@@ -344,17 +349,30 @@ function CurrentStep({
 
       {step.kind === 'open' && (
         <>
-          <textarea
-            className="interlude-write"
-            rows={5}
-            aria-label="התשובה שלך"
-            value={written}
-            readOnly={answered}
-            onChange={(e) => {
-              setWritten(e.target.value)
-              setKept(saveDraft(currentCourseId() ?? '', `${seq.id}:${step.id}`, e.target.value))
-            }}
-          />
+          {asked.items.length ? (
+            <AnswerFields
+              questions={asked.items}
+              className="interlude-write"
+              value={written}
+              readOnly={answered}
+              onChange={(v) => {
+                setWritten(v)
+                setKept(saveDraft(currentCourseId() ?? '', `${seq.id}:${step.id}`, v))
+              }}
+            />
+          ) : (
+            <textarea
+              className="interlude-write"
+              rows={5}
+              aria-label="התשובה שלך"
+              value={written}
+              readOnly={answered}
+              onChange={(e) => {
+                setWritten(e.target.value)
+                setKept(saveDraft(currentCourseId() ?? '', `${seq.id}:${step.id}`, e.target.value))
+              }}
+            />
+          )}
           {!answered && (
             <>
               <p className="meta">

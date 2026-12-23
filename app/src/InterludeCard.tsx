@@ -4,6 +4,8 @@
 // What the learner types stays in this card: only right, wrong or "compared alone" is saved. An open answer is
 // also kept for the weekly review when sending to it is on (package ח, review-channel.ts), and its feedback
 // shows here later.
+import { AnswerFields } from './AnswerFields'
+import { numberedTail } from './answer-fields'
 import { paragraphs } from './paragraphs.ts'
 import { useRef, useState } from 'react'
 import { VerdictOwl } from './Owl'
@@ -58,6 +60,9 @@ export function Interlude({ offered, onDone }: { offered: Offered; onDone: () =>
   const typedAnswer = it.answer.kind === 'typed' ? it.answer : null
   const openAnswer = it.answer.kind === 'open' ? it.answer : null
 
+  // An open task that ends with numbered questions gets an answer field per question.
+  const asked = openAnswer ? numberedTail(it.task) : { lead: it.task, items: [] }
+
   return (
     <section className="card question interlude" aria-label="תרגיל קצר לפני התרגול">
       <p className="interlude-intro">
@@ -65,7 +70,7 @@ export function Interlude({ offered, onDone }: { offered: Offered; onDone: () =>
       </p>
       <div className="prose q-prompt">
         <Paras text={it.prompt} />
-        <Paras text={it.task} />
+        <Paras text={asked.items.length ? asked.lead : it.task} />
       </div>
 
       {typedAnswer && (
@@ -97,14 +102,18 @@ export function Interlude({ offered, onDone }: { offered: Offered; onDone: () =>
 
       {openAnswer && (
         <>
-          <textarea
-            className="interlude-write"
-            rows={4}
-            aria-label="התשובה שלך"
-            value={written}
-            readOnly={!!result}
-            onChange={(e) => setWritten(e.target.value)}
-          />
+          {asked.items.length ? (
+            <AnswerFields questions={asked.items} className="interlude-write" value={written} readOnly={!!result} onChange={setWritten} />
+          ) : (
+            <textarea
+              className="interlude-write"
+              rows={4}
+              aria-label="התשובה שלך"
+              value={written}
+              readOnly={!!result}
+              onChange={(e) => setWritten(e.target.value)}
+            />
+          )}
           {!result && (
             <>
               <p className="meta">

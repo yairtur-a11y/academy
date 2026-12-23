@@ -1,3 +1,4 @@
+import { AnswerFields } from './AnswerFields'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { NoteSheet, SummaryCard } from './Tools'
 import { Owl, VerdictOwl, owlLine } from './Owl'
@@ -412,7 +413,7 @@ function ScreenBody({
           {screen.q === 0 && lesson.mode === 'practice' && (
             <Owl mood="thinking" size={72} start line={owlLine('Your turn!', 'עכשיו תורך!')} />
           )}
-          <QuestionProgress lesson={lesson} current={screen.q} />
+          <QuestionProgress lesson={lesson} current={screen.q} screens={screens} goTo={goTo} />
           {/* Book mode: the case is a page of its own, so each question can open it in place. */}
           {part !== undefined && lesson.caseText.length > 0 && (
             <details className="disclosure case-peek">
@@ -529,23 +530,53 @@ function Explain({ lesson, part }: { lesson: Lesson; part?: number }) {
   )
 }
 
-/** Row of dots, one per question: answered/settled questions are filled. */
-function QuestionProgress({ lesson, current }: { lesson: Lesson; current: number }) {
+/**
+ * Row of dots, one per question: answered/settled questions are filled. A dot opens its question.
+ * Practice opens questions up to the first one not settled yet, like the next button; a quiz opens them all.
+ */
+function QuestionProgress({
+  lesson,
+  current,
+  screens,
+  goTo,
+}: {
+  lesson: Lesson
+  current: number
+  screens: Screen[]
+  goTo: (i: number) => void
+}) {
   const p = useProgress()
+  const firstOpen =
+    lesson.mode === 'check' ? -1 : lesson.questions.findIndex((q) => !practiceState(p.tries[q.id] ?? [], q.answerId).done)
+  const reach = firstOpen < 0 ? lesson.questions.length - 1 : firstOpen
   return (
     <div className="q-progress">
       <p className="eyebrow">
         {lesson.mode === 'check' ? 'שאלות המבדק' : 'תרגול'} · שאלה {current + 1} מתוך {lesson.questions.length}
       </p>
-      <ol className="dots" aria-hidden="true">
+      <ol className="dots">
         {lesson.questions.map((q, i) => {
           let cls = ''
-          if (lesson.mode === 'check') cls = isAnswered(q, p.choices[q.id]) ? 'filled' : ''
-          else {
+          let state = ''
+          if (lesson.mode === 'check') {
+            cls = isAnswered(q, p.choices[q.id]) ? 'filled' : ''
+            state = cls ? 'נענתה' : 'עוד לא נענתה'
+          } else {
             const s = practiceState(p.tries[q.id] ?? [], q.answerId)
             cls = s.solved ? 'right' : s.failed ? 'wrong' : ''
+            state = s.solved ? 'תשובה נכונה' : s.failed ? 'תשובה שגויה' : 'עוד לא נענתה'
           }
-          return <li key={q.id} className={`${cls}${i === current ? ' current' : ''}`} />
+          return (
+            <li key={q.id} className={`${cls}${i === current ? ' current' : ''}`}>
+              <button
+                type="button"
+                disabled={i > reach}
+                aria-current={i === current ? 'step' : undefined}
+                aria-label={`שאלה ${i + 1}, ${state}`}
+                onClick={() => i !== current && goTo(screens.findIndex((x) => x.kind === 'practice' && x.q === i))}
+              />
+            </li>
+          )
         })}
       </ol>
     </div>
@@ -846,24 +877,33 @@ function Transfer({ lesson }: { lesson: Lesson }) {
   const ticks = p.criteria[lesson.id] ?? []
   const t = lesson.transfer
   if (!t) return null
+  // A task that ends with a numbered list of questions gets an answer field per question.
+  const last = t.prompt[t.prompt.length - 1]
+  const asked = last && last.t === 'ol' && last.items.length >= 2 ? last.items : null
   return (
     <section aria-label="משימת יישום">
       <h2 className="step-title">משימת יישום</h2>
       <div className="prose">
-        <Blocks blocks={t.prompt} />
+        <Blocks blocks={asked ? t.prompt.slice(0, -1) : t.prompt} />
       </div>
-      <label className="write-label" htmlFor="writing">
-        התשובה שלך
-      </label>
-      <textarea
-        id="writing"
-        className="writing"
-        dir="rtl"
-        rows={8}
-        value={text}
-        placeholder="כתוב כאן. הטקסט נשמר במכשיר תוך כדי כתיבה."
-        onChange={(e) => setWriting(lesson.id, e.target.value)}
-      />
+      {asked ? (
+        <AnswerFields key={lesson.id} questions={asked} value={text} onChange={(v) => setWriting(lesson.id, v)} />
+      ) : (
+        <>
+          <label className="write-label" htmlFor="writing">
+            התשובה שלך
+          </label>
+          <textarea
+            id="writing"
+            className="writing"
+            dir="rtl"
+            rows={8}
+            value={text}
+            placeholder="כתוב כאן. הטקסט נשמר במכשיר תוך כדי כתיבה."
+            onChange={(e) => setWriting(lesson.id, e.target.value)}
+          />
+        </>
+      )}
       <p className="meta">{text.trim() ? 'נשמר במכשיר' : 'אפשר גם לחשוב על התשובה בלי לכתוב'}</p>
 
       <details className="disclosure solution">
