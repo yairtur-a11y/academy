@@ -78,20 +78,25 @@ test('writing: an unchecked answer leaves its part out, ticks give a score for n
   assert.deepEqual([grade(writingMarks(w, '  ')).score, writingMarks(w, '').final], [60, true], 'an empty answer waits for nobody')
 })
 
-test('the built logic exams: written questions, and no text of a question that a lesson already shows', () => {
-  const course = JSON.parse(readFileSync(new URL('../src/content/courses/logic.json', import.meta.url), 'utf8'))
-  const exams = course.exams as Exam[]
-  assert.ok(exams.length)
-  const taught = JSON.stringify([course.lessons, course.interludePlans, course.interludes, course.socratic])
-  const texts: string[] = []
-  for (const s of exams.flatMap((e) => e.sittings)) {
-    assert.equal(s.parts.flatMap((p) => p.questions).filter((q) => q.type === 'writing').length, 2)
-    for (const p of s.parts) {
-      texts.push(...p.intro.flatMap((b) => (b.t === 'quote' ? b.blocks.flatMap((x) => ('text' in x ? [x.text] : 'items' in x ? x.items : [])) : [])))
-      for (const q of p.questions) texts.push(...q.prompt.flatMap((b) => (b.t === 'quote' ? b.blocks.flatMap((x) => ('text' in x ? [x.text] : 'items' in x ? x.items : [])) : [])))
+/** Every text a question shows as a quote: a case, a message, a passage. */
+const quoted = (blocks: ExamPart['intro']) => blocks.flatMap((b) => (b.t === 'quote' ? b.blocks.flatMap((x) => ('text' in x ? [x.text] : 'items' in x ? x.items : [])) : []))
+
+for (const [id, exams] of [['logic', 3], ['financial-statements', 1], ['game-theory', 2], ['philosophy', 3]] as const)
+  test(`the built exams of ${id}: two written questions in a sitting, and no case that repeats or that a lesson already shows`, () => {
+    const course = JSON.parse(readFileSync(new URL(`../src/content/courses/${id}.json`, import.meta.url), 'utf8'))
+    const built = course.exams as Exam[]
+    assert.equal(built.length, exams)
+    const taught = JSON.stringify([course.lessons, course.interludePlans, course.interludes, course.socratic])
+    const texts: string[] = []
+    const prompts: string[] = []
+    for (const s of built.flatMap((e) => e.sittings)) {
+      const questions = s.parts.flatMap((p) => p.questions)
+      assert.equal(questions.filter((q) => q.type === 'writing').length, 2)
+      texts.push(...s.parts.flatMap((p) => quoted(p.intro)), ...questions.flatMap((q) => quoted(q.prompt)))
+      prompts.push(...questions.map((q) => JSON.stringify([q.prompt, q.type === 'writing' ? [] : q.options.map((o) => o.text)])))
     }
-  }
-  assert.ok(texts.length >= 6 * exams.length)
-  assert.equal(new Set(texts).size, texts.length)
-  assert.deepEqual(texts.filter((t) => taught.includes(JSON.stringify(t).slice(1, -1))), [])
-})
+    assert.ok(texts.length)
+    assert.equal(new Set(texts).size, texts.length)
+    assert.equal(new Set(prompts).size, prompts.length)
+    assert.deepEqual(texts.filter((t) => taught.includes(JSON.stringify(t).slice(1, -1))), [])
+  })

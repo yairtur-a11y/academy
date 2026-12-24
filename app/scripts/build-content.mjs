@@ -1219,7 +1219,7 @@ function buildCourse(dir) {
   // Optional exams (exams/<id>.md).
   const examDir = join(dir, 'exams')
   const exams = existsSync(examDir)
-    ? readdirSync(examDir).filter((f) => /^[a-z][a-z0-9-]*\.md$/.test(f)).sort().map((f) => parseExam(f.slice(0, -3), readFileSync(join(examDir, f), 'utf8'), lessons, units))
+    ? readdirSync(examDir).filter((f) => /^[a-z][a-z0-9-]*\.md$/.test(f)).sort().map((f) => parseExam(f.slice(0, -3), readFileSync(join(examDir, f), 'utf8'), lessons, units)).sort((a, b) => a.afterUnit - b.afterUnit)
     : []
   if (interludePlans ?? interludes) checkWriting(interludePlans ?? interludes, 'interludes.md › interludes')
   if (socratic) checkWriting(socratic, 'socratic.md › socratic')
