@@ -1,6 +1,6 @@
 import { AnswerFields } from './AnswerFields'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { NoteSheet, SummaryCard } from './Tools'
+import { NoteSheet, RecallSummary, SummaryCard } from './Tools'
 import { Owl, VerdictOwl, owlLine } from './Owl'
 import {
   STEP_LABEL,
@@ -1042,7 +1042,8 @@ function Done({ lesson }: { lesson: Lesson }) {
       )}
       {lesson.mode === 'practice' && <PracticeScore lesson={lesson} />}
       <AutoSend />
-      <SummaryCard lesson={lesson} />
+      {/* A test is already recall, so only a practice lesson asks for a summary. */}
+      {lesson.mode === 'practice' ? <RecallSummary key={lesson.id} lesson={lesson} /> : <SummaryCard lesson={lesson} />}
       {unitEnd && (
         <div className="card unit-summary">
           <p className="eyebrow">{unit!.title}</p>

@@ -19,7 +19,7 @@ import { DIGEST_FIELDS, buildDigest } from '../src/review-digest.ts'
 import { reviewDraft, weeklyReview } from '../src/review-signals.ts'
 import { checkBatch, merge } from '../src/memory-core.ts'
 import { dayOf } from '../src/interlude-core.ts'
-import { checkAnswer, checkResult, isDevice, recentFile } from '../src/review-channel-core.ts'
+import { checkAnswer, checkResult, isDevice, recentFile, RECALL_PROMPT, recallItem } from '../src/review-channel-core.ts'
 import { courseNames } from './course-names.mjs'
 
 const fail = (m) => {
@@ -204,6 +204,23 @@ function contextOf(a) {
       rubric: step.rubric,
       alternatives: step.alternatives ?? [],
       escalate: step.escalate ?? null,
+    }
+  }
+  if (a.source === 'summary') {
+    const l = a.lesson ? lessonOf(c, a.lesson) : null
+    if (!l || a.item !== recallItem(l.id)) return { found: false }
+    const points = l.summary.length ? l.summary : [...new Set(l.questions.map((q) => q.principle).filter(Boolean))]
+    if (!points.length) return { found: false }
+    return {
+      found: true,
+      lesson: l.id,
+      lessonTitle: `שיעור ${l.number} - ${l.title}`,
+      intro: 'סיכום מהזיכרון, לפני שהלומד ראה את עיקרי השיעור.',
+      prompt: `${RECALL_PROMPT}\n\nשיעור ${l.number} - ${l.title}`,
+      model: points.map((x) => `- ${x}`).join('\n'),
+      rubric: [],
+      alternatives: [],
+      escalate: null,
     }
   }
   const it = (c.interludePlans ?? (c.interludes ? [c.interludes] : [])).flatMap((p) => p.items).find((x) => x.id === a.item)

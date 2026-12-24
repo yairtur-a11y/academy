@@ -19,12 +19,17 @@ const only = (o: Record<string, unknown>, keys: string[]) => Object.keys(o).ever
 
 // ---------- the open answers ----------
 
+/** The one question at the end of a lesson: the card shows it, and the weekly run reads the answer against it. */
+export const RECALL_PROMPT = 'מה הרעיון המרכזי של השיעור? כתוב משפט או שניים במילים שלך, בלי להציץ.'
+export const recallItem = (lessonId: string) => `summary:${lessonId}`
+
 export type OpenAnswer = {
   /** Random and stable: the feedback names it. */
   id: string
   course: string
-  /** 'socratic': a step of a sequence (item is "<sequence>:<step>"); 'interlude': a package ד item. */
-  source: 'socratic' | 'interlude'
+  /** 'socratic': a step of a sequence (item is "<sequence>:<step>"); 'interlude': a package ד item;
+   *  'summary': the lesson summed up from memory (item is "summary:<lesson>"). */
+  source: 'socratic' | 'interlude' | 'summary'
   item: string
   lesson: string | null
   at: string
@@ -38,7 +43,7 @@ export const MAX_ANSWER = 4000
 export function checkAnswer(a: unknown): a is OpenAnswer {
   if (!isObj(a) || !only(a, ['id', 'course', 'source', 'item', 'lesson', 'at', 'text', 'ticked'])) return false
   if (!isId(a.id) || !isId(a.course) || !isId(a.item) || !isTime(a.at)) return false
-  if (a.source !== 'socratic' && a.source !== 'interlude') return false
+  if (a.source !== 'socratic' && a.source !== 'interlude' && a.source !== 'summary') return false
   if (a.lesson !== null && !isId(a.lesson)) return false
   if (!text(a.text, MAX_ANSWER)) return false
   if (a.ticked !== null && !(Array.isArray(a.ticked) && a.ticked.every((i) => Number.isInteger(i) && i >= 0 && i < 10))) return false

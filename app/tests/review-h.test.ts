@@ -24,6 +24,8 @@ import {
   takeIn,
   readRecent,
   recentFile,
+  RECALL_PROMPT,
+  recallItem,
   toBase64,
   unread,
   type OpenAnswer,
@@ -312,4 +314,23 @@ test('weekly run: the same week run twice gives the same digest and review', asy
   const r = spawnSync(process.execPath, [RUN, 'prepare', repo, '2027-01-10'], { encoding: 'utf8' })
   assert.equal(r.status, 0, r.stderr)
   assert.equal(read(join(repo, 'review/runs/2027-01-09/status.json')).partial, true)
+})
+
+test('weekly run: a summary from memory waits for feedback, read against the key points of its lesson', () => {
+  const repo = mkdtempSync(join(tmpdir(), 'academy-recall-'))
+  const dir = join(repo, 'review/inbox/phone')
+  mkdirSync(dir, { recursive: true })
+  const own = answer({ id: 'sum1', source: 'summary', item: recallItem('u02-l06'), ticked: null })
+  const strange = answer({ id: 'sum2', source: 'summary', item: recallItem('u02-l07'), ticked: null })
+  assert.ok(checkAnswer(own))
+  writeFileSync(join(dir, 'answers.json'), JSON.stringify(answersFile('phone', [own, strange], at('2027-01-09'))))
+  const r = spawnSync(process.execPath, [RUN, 'prepare', repo, '2027-01-10'], { encoding: 'utf8' })
+  assert.equal(r.status, 0, r.stdout + r.stderr)
+  const pending = JSON.parse(readFileSync(join(repo, 'review/runs/2027-01-09/answers.json'), 'utf8')) as { id: string; context: { found: boolean; prompt: string; model: string } }[]
+  const of = (id: string) => pending.find((a) => a.id === id)!.context
+  assert.equal(of('sum1').found, true)
+  assert.ok(of('sum1').prompt.startsWith(RECALL_PROMPT))
+  const lesson = LOGIC.lessons.find((l: { id: string }) => l.id === 'u02-l06')
+  for (const point of lesson.summary) assert.ok(of('sum1').model.includes(point))
+  assert.equal(of('sum2').found, false, 'an item that names another lesson')
 })

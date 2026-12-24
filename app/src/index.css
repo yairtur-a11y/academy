@@ -948,6 +948,7 @@ span.fill-cell.spell .fill-was { color: var(--ink-2); }
 /* summary from memory, recall cards in review */
 .recall-summary { text-align: start; }
 .recall-prompt { font-weight: 600; margin: 4px 0 8px; }
+.recall-summary .writing { min-block-size: 96px; }
 .recall-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-block-start: 8px; }
 .recall-summary .summary { margin-block-end: 6px; }
 .my-summary { margin-block-start: 10px; padding: 10px 12px; border-radius: 10px; background: var(--quote); }

@@ -11,13 +11,16 @@ import {
   type Lesson,
   type Question,
 } from './content'
-import { dueQuestionIds, isRetired, nextReviewDate, reviewAnswer, setNote, useProgress } from './progress'
+import { dueQuestionIds, isRetired, nextReviewDate, reviewAnswer, setNote, setSummary, useProgress, currentCourseId } from './progress'
 import { Blocks, Inline, OptionWhy, Principle, ltr } from './Text'
 import { Owl, owlLine } from './Owl'
 import { ReviewSpelling, ReviewTable, spellingItem } from './TruthTable'
 import { lastAnswered, logChoice } from './log'
 import { useAttempt } from './memory'
 import { features } from './features'
+import { answersReachReview, recordOpenAnswer } from './review-channel'
+import { RECALL_PROMPT, recallItem } from './review-channel-core.ts'
+import { CardFeedback } from './Feedback'
 import { assignShows, byLeastSeen, isReviewOnly, moreLabel, reviewContext, reviewVersions, type ReviewState } from './review-select'
 import { BackBar, Sheet, go, href, openTerm, useOpenTerm } from './ui'
 
@@ -160,6 +163,58 @@ export function SummaryCard({ lesson, title = 'עיקרי השיעור' }: { les
           </li>
         ))}
       </ul>
+    </div>
+  )
+}
+
+/**
+ * End of a practice lesson: the main idea in a sentence or two from memory, and only then the key points.
+ * Writing before seeing them is the point, so they stay hidden until the learner wrote or skipped. What was
+ * written is kept with the progress, and goes to the weekly review like every open answer.
+ */
+export function RecallSummary({ lesson }: { lesson: Lesson }) {
+  const p = useProgress()
+  const course = currentCourseId()
+  const kept = p.summaries[lesson.id]?.trim() ?? ''
+  const [text, setText] = useState('')
+  const [skipped, setSkipped] = useState(false)
+  if (!lessonSummary(lesson).length) return null
+  if (skipped) return <SummaryCard lesson={lesson} />
+  if (kept)
+    return (
+      <>
+        <div className="card recall-summary">
+          <p className="eyebrow">הסיכום שלך</p>
+          <p className="note-text">{kept}</p>
+          <CardFeedback course={course} item={recallItem(lesson.id)} />
+        </div>
+        <SummaryCard lesson={lesson} />
+      </>
+    )
+  const submit = () => {
+    const written = text.trim()
+    if (!written) return
+    setSummary(lesson.id, written)
+    if (course) recordOpenAnswer({ course, source: 'summary', item: recallItem(lesson.id), lesson: lesson.id, text: written })
+  }
+  return (
+    <div className="card recall-summary">
+      <p className="eyebrow">סיכום מהזיכרון</p>
+      <p>{RECALL_PROMPT}</p>
+      <textarea className="writing" dir="auto" rows={3} maxLength={4000} value={text} aria-label="הסיכום שלך" onChange={(e) => setText(e.target.value)} />
+      <p className="meta">
+        {answersReachReview()
+          ? 'אחרי שתכתוב יוצגו עיקרי השיעור. הסיכום יישלח גם לסקירה השבועית, ותקבל עליו משוב.'
+          : 'אחרי שתכתוב יוצגו עיקרי השיעור. הסיכום יישמר, אבל לא יישלח לסקירה השבועית.'}
+      </p>
+      <div className="recall-actions">
+        <button className="btn primary" disabled={!text.trim()} onClick={submit}>
+          כתבתי, הצג את עיקרי השיעור
+        </button>
+        <button className="link" onClick={() => setSkipped(true)}>
+          דלג והצג
+        </button>
+      </div>
     </div>
   )
 }
