@@ -28,8 +28,9 @@ export type OpenAnswer = {
   id: string
   course: string
   /** 'socratic': a step of a sequence (item is "<sequence>:<step>"); 'interlude': a package ד item;
-   *  'summary': the lesson summed up from memory (item is "summary:<lesson>"). */
-  source: 'socratic' | 'interlude' | 'summary'
+   *  'summary': the lesson summed up from memory (item is "summary:<lesson>");
+   *  'exam': a written question of an exam (item is its question id). */
+  source: 'socratic' | 'interlude' | 'summary' | 'exam'
   item: string
   lesson: string | null
   at: string
@@ -43,7 +44,7 @@ export const MAX_ANSWER = 4000
 export function checkAnswer(a: unknown): a is OpenAnswer {
   if (!isObj(a) || !only(a, ['id', 'course', 'source', 'item', 'lesson', 'at', 'text', 'ticked'])) return false
   if (!isId(a.id) || !isId(a.course) || !isId(a.item) || !isTime(a.at)) return false
-  if (a.source !== 'socratic' && a.source !== 'interlude' && a.source !== 'summary') return false
+  if (a.source !== 'socratic' && a.source !== 'interlude' && a.source !== 'summary' && a.source !== 'exam') return false
   if (a.lesson !== null && !isId(a.lesson)) return false
   if (!text(a.text, MAX_ANSWER)) return false
   if (a.ticked !== null && !(Array.isArray(a.ticked) && a.ticked.every((i) => Number.isInteger(i) && i >= 0 && i < 10))) return false
@@ -185,8 +186,11 @@ export const MAX_FEEDBACK = 40
 export const MAX_PACKS = 3
 
 export type Verdict = 'good' | 'partial' | 'revisit'
-/** `prompt` is the question as the learner saw it, so the feedback screen needs no course loaded. */
-export type Feedback = { answer: string; course: string; item: string; lesson: string | null; prompt: string; verdict: Verdict; text: string }
+/**
+ * `prompt` is the question as the learner saw it, so the feedback screen needs no course loaded.
+ * `met` comes only with an exam answer: the rubric lines the review found in it. They set the exam's final score.
+ */
+export type Feedback = { answer: string; course: string; item: string; lesson: string | null; prompt: string; verdict: Verdict; text: string; met?: number[] }
 export type CourseReport = { course: string; lines: string[] }
 export type ReviewResult = {
   schema: typeof RESULT_SCHEMA
@@ -220,7 +224,8 @@ export function checkResult(raw: unknown, now: string): ResultCheck {
   if (!Array.isArray(raw.feedback) || raw.feedback.length > MAX_FEEDBACK) return no('bad feedback list')
   const answers = new Set<string>()
   for (const f of raw.feedback) {
-    if (!isObj(f) || !only(f, ['answer', 'course', 'item', 'lesson', 'prompt', 'verdict', 'text'])) return no('bad feedback')
+    if (!isObj(f) || !only(f, ['answer', 'course', 'item', 'lesson', 'prompt', 'verdict', 'text', 'met'])) return no('bad feedback')
+    if (f.met !== undefined && !(Array.isArray(f.met) && f.met.every((i) => Number.isInteger(i) && i >= 0 && i < 10))) return no('bad feedback met')
     if (f.lesson !== null && !isId(f.lesson)) return no('bad feedback lesson')
     if (!text(f.prompt, 1500)) return no('feedback prompt')
     if (!isId(f.answer) || !isId(f.course) || !isId(f.item) || answers.has(f.answer)) return no('bad feedback ids')

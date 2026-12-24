@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { clock, examState, gradeExam, nextSitting, openSitting, secondsLeft, type Exam, type ExamPart } from '../src/exam-core.ts'
+import { clock, examState, gradeExam, nextSitting, openSitting, secondsLeft, writingMarks, type Exam, type ExamPart, type WritingQuestion } from '../src/exam-core.ts'
 
 const start = '2026-12-24T10:00:00.000Z'
 const at = (min: number) => Date.parse(start) + min * 60_000
@@ -55,4 +55,41 @@ test('the built English midterm: two sittings, no sentence twice, and not one th
   assert.equal(new Set(long).size, long.length)
   const taught = JSON.stringify([course.lessons, course.glossary])
   assert.deepEqual(long.filter((s) => taught.includes(s)), [])
+})
+
+test('writing: an unchecked answer leaves its part out, ticks give a score for now, and the review decides', () => {
+  const w = { id: 'w1', type: 'writing', prompt: [], solution: [], criteria: ['א', 'ב', 'ג', 'ד'], lessons: [3, 4, 4, 2] } as WritingQuestion
+  const closed = { id: 'c1', type: 'choice', lessons: [1] } as unknown as ExamPart['questions'][number]
+  const parts: ExamPart[] = [
+    { title: 'סגור', points: 60, intro: [], questions: [closed] },
+    { title: 'כתיבה', points: 40, intro: [], questions: [w] },
+  ]
+  const grade = (m: ReturnType<typeof writingMarks>) => gradeExam(parts, (q) => (q.type === 'writing' ? m.marks : [true]))
+  const waiting = writingMarks(w, 'תשובה')
+  assert.deepEqual(waiting, { marks: null, final: false })
+  assert.deepEqual([grade(waiting).score, grade(waiting).max, grade(waiting).parts[1].right], [60, 60, null])
+  assert.deepEqual(grade(waiting).lessons, [], 'nothing is a mistake before it was checked')
+  const own = writingMarks(w, 'תשובה', undefined, [true, true, true, true])
+  assert.deepEqual([grade(own).score, grade(own).max, own.final], [100, 100, false])
+  const reviewed = writingMarks(w, 'תשובה', [0, 3], [true, true, true, true])
+  assert.deepEqual([grade(reviewed).score, reviewed.final], [80, true])
+  assert.deepEqual(grade(reviewed).lessons, [{ number: 4, missed: 2 }])
+  assert.deepEqual([grade(writingMarks(w, '  ')).score, writingMarks(w, '').final], [60, true], 'an empty answer waits for nobody')
+})
+
+test('the built logic midterm: written questions, and no text of a question that a lesson already shows', () => {
+  const course = JSON.parse(readFileSync(new URL('../src/content/courses/logic.json', import.meta.url), 'utf8'))
+  const exam = course.exams.find((e: Exam) => e.id === 'midterm-1') as Exam
+  const taught = JSON.stringify([course.lessons, course.interludePlans, course.interludes, course.socratic])
+  const texts: string[] = []
+  for (const s of exam.sittings) {
+    assert.equal(s.parts.flatMap((p) => p.questions).filter((q) => q.type === 'writing').length, 2)
+    for (const p of s.parts) {
+      texts.push(...p.intro.flatMap((b) => (b.t === 'quote' ? b.blocks.map((x) => ('text' in x ? x.text : '')) : [])))
+      for (const q of p.questions) texts.push(...q.prompt.flatMap((b) => (b.t === 'quote' ? b.blocks.map((x) => ('text' in x ? x.text : '')) : [])))
+    }
+  }
+  assert.ok(texts.length >= 6)
+  assert.equal(new Set(texts).size, texts.length)
+  assert.deepEqual(texts.filter((t) => taught.includes(JSON.stringify(t).slice(1, -1))), [])
 })

@@ -184,6 +184,13 @@ function activityStatus(repo, events, to, progress, resets, problems, partial) {
   return out
 }
 
+/** The text of course blocks, one paragraph or list item after another. */
+const plain = (blocks) =>
+  blocks
+    .map((b) => (b.blocks ? plain(b.blocks) : b.items ? b.items.map((x, i) => (b.t === 'ol' ? `${i + 1}. ${x}` : `- ${x}`)).join('\n') : b.rows ? [b.head, ...b.rows].map((r) => r.join(' | ')).join('\n') : (b.text ?? '')))
+    .filter(Boolean)
+    .join('\n\n')
+
 /** The question an answer was written to, with its model answer and rubric, from the built course. */
 function contextOf(a) {
   const c = course(a.course)
@@ -222,6 +229,26 @@ function contextOf(a) {
       alternatives: [],
       escalate: null,
     }
+  }
+  if (a.source === 'exam') {
+    for (const e of c.exams ?? [])
+      for (const s of e.sittings)
+        for (const part of s.parts) {
+          const q = part.questions.find((x) => x.id === a.item && x.type === 'writing')
+          if (!q) continue
+          return {
+            found: true,
+            lesson: null,
+            lessonTitle: `${e.title}, מועד ${s.id === 'a' ? 'א׳' : 'ב׳'}`,
+            intro: plain(part.intro),
+            prompt: plain(q.prompt),
+            model: plain(q.solution),
+            rubric: q.criteria,
+            alternatives: [],
+            escalate: null,
+          }
+        }
+    return { found: false }
   }
   const it = (c.interludePlans ?? (c.interludes ? [c.interludes] : [])).flatMap((p) => p.items).find((x) => x.id === a.item)
   if (!it || it.answer?.kind !== 'open') return { found: false }
@@ -357,8 +384,11 @@ function finish(repo, date) {
     const a = pending.get(f.answer)
     if (!a) fail(`feedback on ${f.answer}: no such answer waiting in this run`)
     if (!a.context.found) fail(`feedback on ${f.answer}: its question is no longer in the course`)
-    for (const k of Object.keys(f)) if (!['answer', 'verdict', 'text'].includes(k)) fail(`feedback ${f.answer}: unknown field ${k}`)
-    return { answer: a.id, course: a.course, item: a.item, lesson: a.context.lesson ?? null, prompt: a.context.prompt, verdict: f.verdict, text: f.text }
+    for (const k of Object.keys(f)) if (!['answer', 'verdict', 'text', 'met'].includes(k)) fail(`feedback ${f.answer}: unknown field ${k}`)
+    const lines = a.context.rubric.length
+    if (a.source === 'exam' ? !Array.isArray(f.met) || !f.met.every((i) => Number.isInteger(i) && i >= 0 && i < lines) : f.met !== undefined)
+      fail(`feedback ${f.answer}: "met" lists the rubric lines found in an exam answer (0 to ${lines - 1}), and only there`)
+    return { answer: a.id, course: a.course, item: a.item, lesson: a.context.lesson ?? null, prompt: a.context.prompt, verdict: f.verdict, text: f.text, ...(a.source === 'exam' ? { met: [...new Set(f.met)].sort((x, y) => x - y) } : {}) }
   })
 
   // Every pack draft goes through scripts/pack.mjs: the course's checks and the app's import check, then the stamp.

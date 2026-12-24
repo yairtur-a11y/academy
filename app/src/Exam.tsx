@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { QuestionCard } from './Lesson'
+import { CardFeedback } from './Feedback'
 import { exams, isAnswered, lessons, type Lesson } from './content'
 import {
   PASS,
@@ -8,26 +9,45 @@ import {
   deadline,
   examState,
   gradeExam,
+  hasWriting,
   nextSitting,
   openSitting,
   ranOut,
   secondsLeft,
+  writingMarks,
+  type ClosedQuestion,
   type Exam,
   type ExamPart,
   type ExamQuestion,
   type SittingId,
+  type WritingQuestion,
 } from './exam-core.ts'
 import { autoSendLog, logChoice } from './log'
-import { startSitting, submitSitting, useProgress, type Progress } from './progress'
+import { choose, currentCourseId, startSitting, submitSitting, toggleCriterion, useProgress, type Progress } from './progress'
+import { answersReachReview, feedbackFor, recordOpenAnswer, updateTicks, useReviewInbox } from './review-channel'
+import { MAX_ANSWER, type ReviewInbox } from './review-channel-core.ts'
 import { syncProgress } from './sync'
-import { Blocks } from './Text'
+import { Blocks, Inline } from './Text'
 import { QuizTable, logTableAnswer, tableMarks } from './TruthTable'
 import { BackBar, go, href } from './ui'
 
 const partsOf = (exam: Exam, id: SittingId) => exam.sittings.find((s) => s.id === id)!.parts
 const covered = (exam: Exam) => lessons.filter((l) => l.number >= exam.from && l.number <= exam.to)
-const marksOf = (p: Pick<Progress, 'choices'>) => (q: ExamQuestion) =>
-  q.type === 'choice' ? [p.choices[q.id] === q.answerId] : tableMarks(q, p.choices[q.id])
+const closedMarks = (p: Progress, q: ClosedQuestion) => (q.type === 'choice' ? [p.choices[q.id] === q.answerId] : tableMarks(q, p.choices[q.id]))
+const written = (p: Progress, inbox: ReviewInbox, q: WritingQuestion) =>
+  writingMarks(q, p.choices[q.id], feedbackFor(inbox, currentCourseId() ?? '', q.id)?.met, p.criteria[q.id])
+const isDone = (p: Progress, q: ExamQuestion) => (q.type === 'writing' ? !!p.choices[q.id]?.trim() : isAnswered(q, p.choices[q.id]))
+
+/** The result of a sitting that was handed in. `final` is false while a written answer waits for the weekly review. */
+function resultOf(exam: Exam, id: SittingId, p: Progress, inbox: ReviewInbox) {
+  const parts = partsOf(exam, id)
+  const r = gradeExam(parts, (q) => (q.type === 'writing' ? written(p, inbox, q).marks : closedMarks(p, q)))
+  const final = parts.every((x) => x.questions.every((q) => q.type !== 'writing' || written(p, inbox, q).final))
+  // Without writing, the score is the one that was given when the exam was handed in.
+  return { ...r, final, score: hasWriting(parts) ? r.score : (examState(p.tools, exam.id)[id]?.score ?? r.score) }
+}
+/** "82", "82 (זמני)", or "45 מתוך 60 בשאלות הסגורות" while the writing was not checked at all. */
+const scoreText = (r: ReturnType<typeof resultOf>) => (r.max < 100 ? `${r.score} מתוך ${r.max} בשאלות הסגורות` : `${r.score}${r.final ? '' : ' (זמני)'}`)
 
 /** Mistakes so far in a lesson: practice questions not right the first time, and wrong answers in a submitted quiz. */
 function mistakesIn(l: Lesson, p: Progress) {
@@ -38,12 +58,23 @@ function mistakesIn(l: Lesson, p: Progress) {
   }).length
 }
 
-/** Hands the sitting in, once: saves the score, and logs the answers for the weekly review. */
+/** The points of one line to check in a part of written questions; undefined when it is not a whole number above one. */
+function linePoints(part: ExamPart) {
+  const each = part.points / part.questions.reduce((n, q) => n + (q.type === 'writing' ? q.criteria.length : 1), 0)
+  return Number.isInteger(each) && each > 1 ? each : undefined
+}
+
+/** Hands the sitting in, once: saves the score of the closed questions, logs them, and sends what was written to the weekly review. */
 function handIn(exam: Exam, id: SittingId, p: Progress, end: Date) {
   const parts = partsOf(exam, id)
-  if (!submitSitting(exam.id, id, end.toISOString(), gradeExam(parts, marksOf(p)).score)) return
+  const closed = gradeExam(parts, (q) => (q.type === 'writing' ? null : closedMarks(p, q))).score
+  if (!submitSitting(exam.id, id, end.toISOString(), closed)) return
+  const course = currentCourseId()
   for (const q of parts.flatMap((x) => x.questions)) {
-    if (q.type === 'choice') logChoice(q, 'exam', p.choices[q.id] ?? '')
+    if (q.type === 'writing') {
+      const text = p.choices[q.id]?.trim()
+      if (course && text) recordOpenAnswer({ course, source: 'exam', item: q.id, lesson: null, text })
+    } else if (q.type === 'choice') logChoice(q, 'exam', p.choices[q.id] ?? '')
     else logTableAnswer(q, 'exam', p.choices[q.id])
   }
   void autoSendLog()
@@ -64,6 +95,7 @@ export function ExamPage({ exam, sitting, part }: { exam: Exam; sitting?: string
 
 function Preparation({ exam }: { exam: Exam }) {
   const p = useProgress()
+  const inbox = useReviewInbox()
   const state = examState(p.tools, exam.id)
   const open = openSitting(state)
   const next = nextSitting(state)
@@ -76,18 +108,20 @@ function Preparation({ exam }: { exam: Exam }) {
     .slice(0, 5)
   const done = exam.sittings.filter((x) => state[x.id]?.end)
   const parts = partsOf(exam, next ?? open ?? 'a')
+  const writing = hasWriting(parts)
+  const typed = parts.some((x) => x.questions.some((q) => q.type === 'fillTable'))
 
   return (
     <main className="page exam">
       <BackBar title={exam.title} />
       <p className="lede">
-        המבחן בודק את מה שלמדת בשיעורים {exam.from}-{exam.to}, במשפטים חדשים.
+        המבחן בודק את מה שלמדת בשיעורים {exam.from}-{exam.to}, בשאלות חדשות.
       </p>
 
       {done.map((x) => (
         <a key={x.id} className="card exam-done" href={href(`exam/${exam.id}/${x.id}`)}>
           <strong>
-            {SITTING_LABEL[x.id]}: ציון {state[x.id]!.score}
+            {SITTING_LABEL[x.id]}: ציון {scoreText(resultOf(exam, x.id, p, inbox))}
           </strong>
           <span className="meta">לצפייה בתשובות ובהסברים</span>
         </a>
@@ -118,11 +152,21 @@ function Preparation({ exam }: { exam: Exam }) {
               <li>המבחן נמשך {exam.minutes} דקות. השעון ממשיך לרוץ גם אם יוצאים מהאפליקציה, ולכן כדאי להתחיל רק כשיש לך זמן פנוי.</li>
               <li>במהלך המבחן אפשר לעבור בין החלקים ולשנות תשובות. ההסברים מוצגים רק אחרי ההגשה.</li>
               <li>כשהזמן נגמר, המבחן מוגש אוטומטית, עם התשובות שכבר מילאת.</li>
-              <li>שגיאת כתיב קטנה בדרך כלל לא נחשבת טעות.</li>
-              <li>
-                הציון מוצג מיד, וציון עובר הוא {PASS}. אם יהיו לך טעויות, תקבל רשימה של שיעורים שכדאי לחזור אליהם.{' '}
-                {next === 'a' ? 'אחרי מועד א׳ אפשר לגשת גם למועד ב׳, עם שאלות אחרות.' : 'זה המועד האחרון של המבחן.'} אפשר להמשיך ללמוד בכל מקרה.
-              </li>
+              {typed && <li>שגיאת כתיב קטנה בדרך כלל לא נחשבת טעות.</li>}
+              {writing ? (
+                <>
+                  <li>אחרי ההגשה מוצג מיד הציון של השאלות הסגורות.</li>
+                  <li>
+                    את שאלות הכתיבה תבדוק בעצמך מול תשובה לדוגמה, ותקבל ציון זמני.
+                    {answersReachReview() ? ' הציון הסופי נקבע אחרי שהסקירה השבועית קוראת את מה שכתבת.' : ''}
+                  </li>
+                  <li>ציון עובר הוא {PASS}.</li>
+                </>
+              ) : (
+                <li>הציון מוצג מיד, וציון עובר הוא {PASS}.</li>
+              )}
+              <li>אם יהיו לך טעויות, תקבל רשימה של שיעורים שכדאי לחזור אליהם. אפשר להמשיך ללמוד בכל מקרה.</li>
+              <li>{next === 'a' ? 'אחרי מועד א׳ אפשר לגשת גם למועד ב׳, עם שאלות אחרות.' : 'זה המועד האחרון של המבחן.'}</li>
             </ul>
           </section>
 
@@ -188,7 +232,7 @@ function LessonLinks({ items }: { items: { l: Lesson; note?: string }[] }) {
   )
 }
 
-function Sample({ q, n, total }: { q: ExamQuestion; n: number; total: number }) {
+function Sample({ q, n, total }: { q: ClosedQuestion; n: number; total: number }) {
   const p = useProgress()
   const [shown, setShown] = useState(false)
   return (
@@ -203,12 +247,86 @@ function Sample({ q, n, total }: { q: ExamQuestion; n: number; total: number }) 
   )
 }
 
-function ExamCard({ q, n, total, reveal }: { q: ExamQuestion; n: number; total: number; reveal: boolean }) {
+function ExamCard({ q, n, total, reveal, each }: { q: ExamQuestion; n: number; total: number; reveal: boolean; each?: number }) {
+  if (q.type === 'writing') return reveal ? <WrittenAnswer q={q} n={n} each={each} /> : <WritingCard q={q} n={n} />
   if (q.type === 'choice') return <QuestionCard q={q} n={n} total={total} mode={reveal ? 'reveal' : 'exam'} />
   return (
     <div className="card question tt-question">
       <p className="q-num">שאלה {n}</p>
       <QuizTable q={q} reveal={reveal} />
+    </div>
+  )
+}
+
+function WritingCard({ q, n }: { q: WritingQuestion; n: number }) {
+  const p = useProgress()
+  return (
+    <div className="card question">
+      <p className="q-num">שאלה {n}</p>
+      <div className="prose">
+        <Blocks blocks={q.prompt} />
+      </div>
+      <textarea
+        className="writing"
+        dir="auto"
+        rows={9}
+        maxLength={MAX_ANSWER}
+        aria-label={`התשובה שלך לשאלה ${n}`}
+        value={p.choices[q.id] ?? ''}
+        onChange={(e) => choose(q.id, e.target.value)}
+      />
+    </div>
+  )
+}
+
+/** A written answer after the exam: what was written, a model answer, and the lines to look for in it. */
+function WrittenAnswer({ q, n, each }: { q: WritingQuestion; n: number; each?: number }) {
+  const p = useProgress()
+  const inbox = useReviewInbox()
+  const course = currentCourseId() ?? ''
+  const text = p.choices[q.id]?.trim()
+  const { marks, final } = written(p, inbox, q)
+  const tick = (i: number) => {
+    const next = q.criteria.map((_, k) => (k === i ? !marks?.[k] : !!marks?.[k]))
+    toggleCriterion(q.id, i, q.criteria.length)
+    updateTicks(course, q.id, next.flatMap((on, k) => (on ? [k] : [])))
+  }
+  return (
+    <div className="card question">
+      <p className="q-num">שאלה {n}</p>
+      <div className="prose">
+        <Blocks blocks={q.prompt} />
+      </div>
+      <p className="eyebrow">מה שכתבת</p>
+      <p className="note-text">{text || 'לא כתבת תשובה לשאלה הזאת.'}</p>
+      <p className="eyebrow">תשובה לדוגמה</p>
+      <div className="prose">
+        <Blocks blocks={q.solution} />
+      </div>
+      {text && (
+        <>
+          <p className="eyebrow">{final ? 'מה הסקירה מצאה בתשובה שלך' : 'בדיקה עצמית'}</p>
+          {!final && (
+            <p className="meta">
+              סמן שורה רק אם כל מה שכתוב בה נכון לגבי התשובה שלך. גם ניסוח שונה מזה שבתשובה לדוגמה נחשב, אם הרעיון זהה.
+              {each ? ` כל שורה שווה ${each} נקודות.` : ''}
+            </p>
+          )}
+          <ul className="criteria">
+            {q.criteria.map((c, i) => (
+              <li key={i}>
+                <label>
+                  <input type="checkbox" checked={!!marks?.[i]} disabled={final} onChange={() => tick(i)} />
+                  <span>
+                    <Inline text={c} />
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ul>
+          <CardFeedback course={course} item={q.id} />
+        </>
+      )}
     </div>
   )
 }
@@ -239,7 +357,7 @@ function Sitting({ exam, id, start, index }: { exam: Exam; id: SittingId; start:
     setAsking(false)
   }, [index])
 
-  const open = (x: ExamPart) => x.questions.filter((q) => !isAnswered(q, p.choices[q.id])).length
+  const open = (x: ExamPart) => x.questions.filter((q) => !isDone(p, q)).length
   const missing = parts.reduce((n, x) => n + open(x), 0)
   const before = parts.slice(0, index).reduce((n, x) => n + x.questions.length, 0)
   const total = parts.reduce((n, x) => n + x.questions.length, 0)
@@ -309,10 +427,12 @@ function Sitting({ exam, id, start, index }: { exam: Exam; id: SittingId; start:
 
 function Results({ exam, id }: { exam: Exam; id: SittingId }) {
   const p = useProgress()
+  const inbox = useReviewInbox()
   const state = examState(p.tools, exam.id)
   const parts = partsOf(exam, id)
-  const result = gradeExam(parts, marksOf(p))
-  const score = state[id]!.score ?? result.score
+  const result = resultOf(exam, id, p, inbox)
+  const { score, max, final } = result
+  const waiting = max < 100
   const passed = score >= PASS
   const again = nextSitting(state)
   const review = result.lessons.flatMap(({ number, missed }) => {
@@ -327,17 +447,27 @@ function Results({ exam, id }: { exam: Exam; id: SittingId }) {
   return (
     <main className="page exam">
       <BackBar title={`${exam.title} · ${SITTING_LABEL[id]}`} />
-      <div className={`card score ${passed ? 'good' : 'warn'}`} role="status">
+      <div className={`card score ${passed ? 'good' : waiting ? '' : 'warn'}`} role="status">
         {ranOut(state[id]!, exam.minutes) && <p>הזמן נגמר, והמבחן הוגש עם התשובות שכבר מילאת.</p>}
-        <p className="score-num">{score}</p>
-        <p>{passed ? 'עברת את המבחן.' : `הציון נמוך מ-${PASS}. כדאי לחזור לשיעורים שברשימה${again ? ', ואחרי כמה ימים לגשת למועד ב׳' : ''}. אפשר להמשיך ללמוד בכל מקרה.`}</p>
+        {hasWriting(parts) && <p>{waiting ? 'השאלות הסגורות' : final ? 'הציון הסופי' : 'ציון זמני'}</p>}
+        <p className="score-num">{waiting ? `${score} מתוך ${max}` : score}</p>
+        {waiting ? (
+          <p>כדי לקבל ציון זמני למבחן כולו, בדוק בהמשך העמוד את מה שכתבת מול התשובה לדוגמה.</p>
+        ) : (
+          !final && answersReachReview() && <p>הציון הסופי ייקבע אחרי שהסקירה השבועית תקרא את מה שכתבת.</p>
+        )}
+        <p hidden={waiting}>{passed ? 'עברת את המבחן.' : `הציון נמוך מ-${PASS}. כדאי לחזור לשיעורים שברשימה${again ? ', ואחרי כמה ימים לגשת למועד ב׳' : ''}. אפשר להמשיך ללמוד בכל מקרה.`}</p>
       </div>
       <ul className="exam-parts">
-        {result.parts.map((x) => (
+        {result.parts.map((x, i) => (
           <li key={x.title}>
             <span>{x.title}</span>
             <span className="meta">
-              תשובות נכונות: {x.right} מתוך {x.total}
+              {x.right === null
+                ? 'עוד לא נבדק'
+                : parts[i].questions[0].type === 'writing'
+                  ? `${Math.round((x.points * x.right) / x.total)} מתוך ${x.points} נקודות`
+                  : `תשובות נכונות: ${x.right} מתוך ${x.total}`}
             </span>
           </li>
         ))}
@@ -357,8 +487,14 @@ function Results({ exam, id }: { exam: Exam; id: SittingId }) {
       {parts.map((part) => (
         <section key={part.title} aria-label={part.title}>
           <h3>{part.title}</h3>
+          {/* The case the questions are about, when the part has one. */}
+          {part.intro.some((b) => b.t === 'quote') && (
+            <div className="prose">
+              <Blocks blocks={part.intro} />
+            </div>
+          )}
           {part.questions.map((q) => (
-            <ExamCard key={q.id} q={q} n={all.indexOf(q) + 1} total={all.length} reveal />
+            <ExamCard key={q.id} q={q} n={all.indexOf(q) + 1} total={all.length} reveal each={linePoints(part)} />
           ))}
         </section>
       ))}
@@ -369,13 +505,18 @@ function Results({ exam, id }: { exam: Exam; id: SittingId }) {
 /** The exam's row in the lesson list, after the last unit it covers. */
 export function ExamRow({ exam }: { exam: Exam }) {
   const p = useProgress()
+  const inbox = useReviewInbox()
   const s = examState(p.tools, exam.id)
-  const scores = [s.a, s.b].flatMap((x) => (x?.end ? [x.score ?? 0] : []))
+  // The best sitting: a whole score before one whose writing was not checked yet.
+  const best = (['a', 'b'] as const)
+    .filter((id) => s[id]?.end)
+    .map((id) => resultOf(exam, id, p, inbox))
+    .sort((x, y) => y.max - x.max || y.score - x.score)[0]
   return (
     <a className="exam-row" href={href(`exam/${exam.id}`)}>
       <span className="row-title">{exam.title}</span>
       <span className="meta">
-        {openSitting(s) ? 'בתהליך' : scores.length ? `ציון ${Math.max(...scores)}` : `שיעורים ${exam.from}-${exam.to}, ${exam.minutes} דקות`}
+        {openSitting(s) ? 'בתהליך' : best ? `ציון ${scoreText(best)}` : `שיעורים ${exam.from}-${exam.to}, ${exam.minutes} דקות`}
       </span>
     </a>
   )

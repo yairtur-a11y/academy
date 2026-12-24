@@ -790,6 +790,17 @@ function parseExam(id, md, lessons, units) {
     const at = `${where} › ${qid}`
     const line = q.blocks.find((b) => b.t === 'p' && EXAM_LESSONS.test(b.text))
     const details = q.blocks.find((b) => b.t === 'details')
+    // A written question: its <details> holds a model answer and then "**בדיקה עצמית**" with the lines to look for.
+    if (details?.blocks.some((b) => b.t === 'p' && stripBold(b.text).startsWith('בדיקה עצמית'))) {
+      const { prompt, solution, criteria } = parseTransfer(q.blocks.filter((b) => b !== line), at)
+      const own = line ? line.text.match(EXAM_LESSONS)[1].split(',').map(Number) : []
+      if (criteria.length > 10) fail(at, 'a written question has at most 10 lines to check')
+      if (!solution.length) fail(at, 'a written question needs a model answer')
+      if (own.length !== 1 && own.length !== criteria.length) fail(at, `"**שיעורים** ·" needs one lesson, or one for each of the ${criteria.length} lines to check`)
+      for (const n of own) if (!known.has(n)) fail(at, `lesson ${n} is not one the exam covers`)
+      checkExercise(prompt, at)
+      return { id: qid, type: 'writing', prompt, solution, criteria, lessons: own }
+    }
     const body = parseQuestionBody(q.blocks.filter((b) => b !== details && b !== line), at)
     const out = { id: qid, ...body, ...(details ? feedbackFor(body, details.blocks, at) : (fail(at, 'no feedback'), {})) }
     out.lessons = line ? line.text.match(EXAM_LESSONS)[1].split(',').map(Number) : []
@@ -811,16 +822,18 @@ function parseExam(id, md, lessons, units) {
         const [intro, qs] = splitAt(part.blocks, 4)
         return { title: m?.[1] ?? part.heading, points: Number(m?.[2]), intro, questions: qs.map((q) => question(q, `exam-${id}-${sid}-q${++n}`)) }
       })
+      for (const x of parts) if (new Set(x.questions.map((q) => q.type === 'writing')).size > 1) fail(where, `"${x.title}": written questions go in a part of their own`)
       const sum = parts.reduce((t, x) => t + x.points, 0)
       if (sum !== 100) fail(where, `${s.heading}: the parts add up to ${sum} points, not 100`)
       exam.sittings.push({ id: sid, parts })
     } else fail(where, `unknown section "${s.heading}"`)
   }
+  if (exam.samples.some((q) => q.type === 'writing')) fail(where, 'a sample question cannot be a written one')
   if (!exam.prep.length) fail(where, 'missing "## הכנה"')
   if (exam.sittings.map((s) => s.id).join('') !== 'ab') fail(where, 'an exam has two sittings, "## מועד א׳" and "## מועד ב׳", in this order')
   else {
     // The two sittings are the same exam with other questions: the same parts, points and number of answers.
-    const shape = (s) => JSON.stringify(s.parts.map((x) => [x.title, x.points, x.questions.map((q) => q.table?.rows.flat().filter((c) => c.blank).length ?? 1)]))
+    const shape = (s) => JSON.stringify(s.parts.map((x) => [x.title, x.points, x.questions.map((q) => q.criteria?.length ?? q.table?.rows.flat().filter((c) => c.blank).length ?? 1)]))
     if (shape(exam.sittings[0]) !== shape(exam.sittings[1])) fail(where, 'the two sittings differ in parts, points or number of answers')
   }
   checkWriting(exam, where)
