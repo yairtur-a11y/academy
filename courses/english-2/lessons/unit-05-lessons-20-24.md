@@ -300,18 +300,18 @@
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| We still don't have the bank's answer. If we ___ it, we would book the closing today. (have) | [{had / have / would have}] |
-| If the bank ___ by Friday, we will book the closing for next week. (answer) | [{answers / answered / would answer}] |
-| If our team ___ bigger, we would review the documents faster. (be) | [{were / is / would be}] |
-| If I ___ in town next week, I would attend the closing myself. Unfortunately, I'll be abroad. (be) | [{were / am / will be}] |
+| We still don't have the bank's answer. If we ___ it, we would book the closing today. (have) | [{had / have / would have / will have}] |
+| If the bank ___ by Friday, we will book the closing for next week. (answer) | [{answers / answered / would answer / will answer}] |
+| If our team ___ bigger, we would review the documents faster. (be) | [{were / is / would be / will be}] |
+| If I ___ in town next week, I would attend the closing myself. Unfortunately, I'll be abroad. (be) | [{were / am / will be / would be}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-- בשורה 1, על התשובה של הבנק, התשובה עוד לא הגיעה, ואנחנו רק מדמיינים שהיא אצלנו. בתוצאה יש would, ולכן בתנאי כותבים עבר, had. הצורה would have לא מתאימה, כי במשפט ״אילו״ would לא בא בחלק שמתחיל ב-if.
-- בשורה 2, על המועד שבו הבנק יענה, הבנק באמת עשוי לענות עד יום שישי, ובתוצאה יש will. לכן בתנאי כותבים הווה, answers. הצורה answered לא מתאימה, כי בשורה 1 כתוב שהתשובה של הבנק עוד לא הגיעה, ולכן התנאי לא מדבר על משהו שכבר קרה.
-- בשורה 3, על גודל הצוות, הצוות לא גדול, ואנחנו רק מדמיינים שהוא גדול יותר. בתוצאה יש would, ולכן בתנאי כותבים עבר. כשהפועל הוא be, כותבים were, גם כשמדובר בדבר אחד, כמו הצוות.
-- בשורה 4, על הנוכחות בשבוע הבא, הכותב יודע שהוא יהיה בחו״ל, ולכן הוא רק מדמיין שהוא בעיר. בתוצאה יש would, ולכן בתנאי כותבים were, גם אחרי I. הצורות am ו-will be לא מתאימות, כי הן לא מראות שזה לא המצב.
+- בשורה 1, על התשובה של הבנק, התשובה עוד לא הגיעה, ואנחנו רק מדמיינים שהיא אצלנו. בתוצאה יש would, ולכן בתנאי כותבים עבר, had. הצורה have היא הווה, והיא מתאימה לתנאי שבאמת יכול לקרות. הצורות would have ו-will have לא מתאימות, כי במשפט ״אם״ כזה לא כותבים would או will בחלק שמתחיל ב-if.
+- בשורה 2, על המועד שבו הבנק יענה, הבנק באמת עשוי לענות עד יום שישי, ובתוצאה יש will. לכן בתנאי כותבים הווה, answers. הצורה answered לא מתאימה, כי בשורה 1 כתוב שהתשובה של הבנק עוד לא הגיעה, ולכן התנאי לא מדבר על משהו שכבר קרה. הצורה will answer מתרגמת את ״אם הבנק יענה״, אבל באנגלית לא כותבים עתיד בתנאי. גם would answer לא מתאים, כי would לא בא בתנאי הזה.
+- בשורה 3, על גודל הצוות, הצוות לא גדול, ואנחנו רק מדמיינים שהוא גדול יותר. בתוצאה יש would, ולכן בתנאי כותבים עבר. כשהפועל הוא be, כותבים were, גם כשמדובר בדבר אחד, כמו הצוות. הצורה is היא הווה, ולא מראה שזה לא המצב. הצורות would be ו-will be לא באות בחלק שמתחיל ב-if.
+- בשורה 4, על הנוכחות בשבוע הבא, הכותב יודע שהוא יהיה בחו״ל, ולכן הוא רק מדמיין שהוא בעיר. בתוצאה יש would, ולכן בתנאי כותבים were, גם אחרי I. הצורות am ו-will be לא מתאימות, כי הן לא מראות שזה לא המצב. הצורה would be לא מתאימה, כי would כבר נמצא בתוצאה, ובתנאי כותבים עבר.
 
 </details>
 
@@ -326,6 +326,7 @@ If I ___ you, I would accept the offer.
 - א׳. would be
 - ב׳. were
 - ג׳. am
+- ד׳. had been
 
 <details>
 <summary>פתח משוב</summary>
@@ -335,6 +336,7 @@ If I ___ you, I would accept the offer.
 - **א׳.** במשפט ״אילו״, המילה would באה רק בתוצאה, ולא בחלק שמתחיל ב-if. בתוצאה היא כבר כתובה: would accept.
 - **ב׳.** נכון. זה הביטוי ״אילו הייתי במקומך״: אני לא באמת הלקוח, ולכן בתנאי כותבים עבר. במשפט ״אילו״ כותבים were, גם אחרי I.
 - **ג׳.** הצורה am היא הווה. הווה מתאים לתנאי שבאמת יכול לקרות, עם will בתוצאה. אבל אני לא יכול באמת להיות הלקוח, ובתוצאה יש would.
+- **ד׳.** הצורה had been מחזירה את המשפט אל העבר. אבל הלקוח מתלבט עכשיו, והעצה מדברת על ההחלטה שהוא צריך לקבל עכשיו.
 
 העיקרון: כשנותנים עצה בביטוי ״אילו הייתי במקומך״, כותבים If I were you, ובתוצאה would.
 
@@ -346,20 +348,22 @@ If I ___ you, I would accept the offer.
 
 באיזה משפט צריך לתקן משהו?
 
-- א׳. If I were you, I would call the client today.
-- ב׳. If the seller would agree, we would sign today.
-- ג׳. If I lived closer to the office, I would walk to work.
+- א׳. If the seller lowered the price next month, we would sign the deal then.
+- ב׳. If we would have a larger team, we would finish the review this week.
+- ג׳. If you would like to see the draft, I will send it today.
+- ד׳. If you received this letter by mistake, please call our office.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - ב׳**
 
-- **א׳.** המשפט תקין. אני לא באמת אתה, ולכן בתנאי כתוב were, ובתוצאה would.
-- **ב׳.** נכון, במשפט הזה צריך לתקן. בתוצאה כתוב would sign, ומכאן שהמוכר לא מסכים, ואנחנו רק מדמיינים שהוא מסכים. במשפט ״אילו״ המילה would באה רק בתוצאה, ולכן כותבים בתנאי את הפועל בעבר, agreed, במקום would agree.
-- **ג׳.** המשפט תקין. אני לא גר קרוב למשרד, ולכן בתנאי כתוב הפועל בעבר, lived, ובתוצאה כתוב would walk.
+- **א׳.** המשפט תקין. הצורה lowered היא עבר, אף שמדובר בחודש הבא, כי הכותב רק מעלה אפשרות שהוא לא מצפה לה. בתוצאה כתוב would sign, כמו שצריך במשפט ״אילו״.
+- **ב׳.** נכון, במשפט הזה צריך לתקן. אין לנו צוות גדול יותר, ואנחנו רק מדמיינים שיש לנו. לכן בתנאי כותבים עבר, had, והמילה would נשארת רק בתוצאה. כך נראה המשפט אחרי התיקון: If we had a larger team, we would finish the review this week.
+- **ג׳.** המשפט תקין. המילה would באה בו אחרי if, אבל היא חלק מהצירוף would like, שפירושו ״רוצה״. זו פנייה מנומסת, ולא מצב דמיוני.
+- **ד׳.** המשפט תקין. ייתכן שהמכתב באמת הגיע לנמען בטעות, ולכן received הוא עבר רגיל, שמספר על משהו שאולי כבר קרה.
 
-העיקרון: במשפט ״אילו״ על עכשיו, בתנאי כותבים עבר, והמילה would באה רק בתוצאה.
+העיקרון: במשפט ״אילו״ על עכשיו, בתנאי כותבים עבר, והמילה would באה רק בתוצאה. לפני שמתקנים, בודקים שהמשפט באמת מדמיין מצב, ואינו פנייה מנומסת או שאלה על משהו שכבר קרה.
 
 </details>
 
@@ -367,22 +371,26 @@ If I ___ you, I would accept the offer.
 
 **מיומנות** · תנאי: will, would או would have
 
-הלקוח לא יודע על העיכוב, ואנחנו מדמיינים מה היה קורה אילו ידע. מה צריך לתקן במשפט?
+הלקוח לא יודע על העיכוב. כוונת הכותב היא לומר איך הלקוח היה מגיב, אילו ידע עליו עכשיו.
 
 If the client knew about the delay, he will be upset.
+
+מה צריך לתקן במשפט?
 
 - א׳. להחליף את knew ב-knows.
 - ב׳. להחליף את will be ב-would be.
 - ג׳. להחליף את knew ב-would know.
+- ד׳. להחליף את knew ב-had known.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - ב׳**
 
-- **א׳.** עם knows ו-will המשפט תקין, אבל הוא אומר משהו אחר: אולי הלקוח יודע, ואם כן, הוא יתרגז. אבל לפי השאלה הלקוח לא יודע על העיכוב, ואנחנו רק מדמיינים שהוא יודע.
-- **ב׳.** נכון. בתנאי כתוב הפועל בעבר, knew, כי הלקוח לא יודע על העיכוב, ואנחנו רק מדמיינים שהוא יודע. לכן בתוצאה כותבים would be, ולא will be.
+- **א׳.** עם knows ו-will המשפט תקין, אבל הוא אומר משהו אחר: אולי הלקוח יודע, ואם כן, הוא יתרגז. אבל הלקוח לא יודע על העיכוב, והכותב רק מדמיין שהוא יודע.
+- **ב׳.** נכון. בתנאי כתוב הפועל בעבר, knew, כי הלקוח לא יודע על העיכוב, ואנחנו רק מדמיינים שהוא יודע. לכן בתוצאה כותבים would be, ולא will be. כך נראה המשפט אחרי התיקון: If the client knew about the delay, he would be upset.
 - **ג׳.** במשפט ״אילו״, המילה would באה רק בתוצאה, ולא בחלק שמתחיל ב-if. התנאי knew כבר נכון, והטעות היא בתוצאה.
+- **ד׳.** הצורה had known מדברת על מה שהלקוח לא ידע בעבר, אבל הכותב מדבר על עכשיו. וגם אחרי ההחלפה הזאת היה נשאר בתוצאה will, שלא מתאים למצב דמיוני.
 
 העיקרון: כשבתנאי יש עבר כי מדמיינים משהו שאינו המצב, כותבים בתוצאה would, ולא will.
 
@@ -392,20 +400,20 @@ If the client knew about the delay, he will be upset.
 
 **מיומנות** · תנאי: will, would או would have
 
-הקלד בכל תא את הצורה של הפועל שבסוגריים שמתאימה למשפט. לפעמים זו מילה אחת, ולפעמים שתיים, כשלפני הפועל צריכה לבוא עוד מילה.
+השורות לקוחות ממיילים רשמיים. הקלד בכל תא את הצורה המתאימה של הפועל שבסוגריים. בכל שורה חסרות מילה אחת או שתיים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| If we ___ more staff, we would finish on time. (have) | [had] |
-| If I ___ the answer, I would tell you. (know) | [knew] |
+| Only two lawyers work on this file. If we ___ more staff, we would finish on time. (have) | [had] |
+| The seller's office is two hours away. If it ___ closer, we would meet there. (be) | [were] |
 | The client still says no. If the client agreed, we ___ the deal today. (close) | [would close / could close / might close] |
 | If the bank ___ the loan by Friday, we will sign on Monday. (approve) | [approves / has approved / should approve] |
 
 <details>
 <summary>פתח משוב</summary>
 
-- בשורה 1, על מספר העובדים, בתוצאה יש would. מכאן שאין לנו מספיק עובדים, ואנחנו רק מדמיינים שיש לנו. לכן בתנאי כותבים עבר, had.
-- בשורה 2, על התשובה שאני לא יודע, בתוצאה יש would. מכאן שאני רק מדמיין שאני יודע אותה. לכן בתנאי כותבים עבר, knew.
+- בשורה 1, על מספר העובדים, רק שני עורכי דין עובדים על התיק, ואנחנו מדמיינים שיש לנו יותר. בתוצאה יש would, ולכן בתנאי כותבים עבר, had.
+- בשורה 2, על המשרד של המוכר, המשרד רחוק, ואנחנו מדמיינים שהוא קרוב יותר. לכן בתנאי כותבים עבר. כשהפועל הוא be, כותבים were, גם אחרי it. בדיבור שומעים לפעמים was, אבל בכתיבה רשמית כותבים were.
 - בשורה 3, על סגירת העסקה, חסרה התוצאה, ולכן מסתכלים על התנאי. הפועל בו כתוב בעבר, agreed: הלקוח לא מסכים, ואנחנו מדמיינים שהוא מסכים. לכן בתוצאה כותבים would close. גם could close תקין, ופירושו ״היינו יכולים לסגור״. גם might close תקין, ופירושו ״אולי היינו סוגרים״.
 - בשורה 4, על אישור ההלוואה, בתוצאה יש will. מכאן שהבנק באמת עשוי לאשר אותה, ולכן בתנאי כותבים הווה, approves. גם has approved תקין, והוא מדגיש שהאישור יהיה גמור לפני החתימה. גם should approve תקין. אחרי if, המילה should לא אומרת ״צריך״, אלא ״אם במקרה״: אם במקרה הבנק יאשר.
 
@@ -420,17 +428,19 @@ If the client knew about the delay, he will be upset.
 We can't transfer the funds until the buyer ___ the deed.
 
 - א׳. will sign
-- ב׳. signs
-- ג׳. would sign
+- ב׳. would sign
+- ג׳. signed
+- ד׳. signs
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ד׳**
 
 - **א׳.** בעברית אומרים ״עד שהקונה יחתום״, בעתיד, ולכן קל לכתוב will. אבל אחרי until, שפירושה ״עד ש-״, כותבים את הפועל בהווה, בלי will.
-- **ב׳.** נכון. הקונה יחתום בעתיד, אבל אחרי until כותבים את הפועל בהווה, ולכן signs.
-- **ג׳.** המילה would באה בתוצאה של משפט ״אילו״, שמדמיין משהו שאינו המצב. המשפט הזה לא מדמיין: הקונה באמת עשוי לחתום, ואנחנו מחכים לחתימה שלו.
+- **ב׳.** המילה would באה בתוצאה של משפט ״אילו״, שמדמיין משהו שאינו המצב. המשפט הזה לא מדמיין: הקונה באמת עשוי לחתום, ואנחנו מחכים לחתימה שלו.
+- **ג׳.** צורת העבר signed מתאימה לתנאי דמיוני, או לסיפור על העבר. אבל אנחנו מחכים עכשיו לחתימה שבאמת עשויה לבוא, ולכן אין סיבה לכתוב עבר.
+- **ד׳.** נכון. הקונה יחתום בעתיד, אבל אחרי until כותבים את הפועל בהווה, ולכן signs.
 
 העיקרון: כשמדברים על משהו שבאמת יכול לקרות בעתיד, כותבים את הפועל בהווה אחרי until, כמו אחרי if.
 
@@ -442,18 +452,20 @@ We can't transfer the funds until the buyer ___ the deed.
 
 איזה משפט כתוב נכון?
 
-- א׳. Could you tell me when will the hearing start?
-- ב׳. Could you tell me when does the hearing start?
-- ג׳. Could you tell me when the hearing will start?
+- א׳. Could you tell me when the hearing will start?
+- ב׳. Could you tell me when will the hearing start?
+- ג׳. Could you tell me when does the hearing start?
+- ד׳. Could you tell me when starts the hearing?
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** המילה will נכונה במשפט הזה, אבל היא באה לפני the hearing, כמו בשאלה שעומדת לבד. בשאלה שנמצאת בתוך משפט, קודם כותבים the hearing, ורק אחריו will.
-- **ב׳.** המילה does מתאימה לשאלה שעומדת לבד, ושם היא באה לפני the hearing. בשאלה שנמצאת בתוך משפט לא מוסיפים does, והמילים באות בסדר של משפט רגיל: קודם the hearing, ואחריו הפועל.
-- **ג׳.** נכון. השאלה ״מתי יתחיל הדיון״ נמצאת בתוך בקשה, ולכן המילים באות בסדר של משפט רגיל: קודם the hearing, ואחריו will start.
+- **א׳.** נכון. השאלה ״מתי יתחיל הדיון״ נמצאת בתוך בקשה, ולכן המילים באות בסדר של משפט רגיל: קודם the hearing, ואחריו will start.
+- **ב׳.** המילה will נכונה במשפט הזה, אבל היא באה לפני the hearing, כמו בשאלה שעומדת לבד. בשאלה שנמצאת בתוך משפט, קודם כותבים the hearing, ורק אחריו will.
+- **ג׳.** המילה does מתאימה לשאלה שעומדת לבד, ושם היא באה לפני the hearing. בשאלה שנמצאת בתוך משפט לא מוסיפים does, והמילים באות בסדר של משפט רגיל: קודם the hearing, ואחריו הפועל.
+- **ד׳.** הסדר הזה מתרגם מילה במילה את ״מתי מתחיל הדיון״. בעברית הפועל יכול לבוא לפני הנושא, אבל באנגלית כותבים קודם את הנושא, the hearing, ורק אחריו את הפועל.
 
 העיקרון: בשאלה שנמצאת בתוך משפט, המילים באות בסדר של משפט רגיל, ובלי צורה של do.
 
@@ -469,18 +481,18 @@ We can't transfer the funds until the buyer ___ the deed.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| If the firm ___ more lawyers, it would not miss deadlines. (have) | [{had / has / would have}] |
-| If we had more staff, we ___ faster. (work) | [{would work / will work / had worked}] |
-| If the deadline ___ later, we would prepare a full opinion. (be) | [{were / is / would be}] |
-| If the client ___ us more time, we will prepare a full opinion. (give) | [{gives / will give / would give}] |
+| The firm has only two lawyers. If it ___ more, it would not miss deadlines. (have) | [{had / has / would have / will have}] |
+| If we had more staff, we ___ faster. (work) | [{would work / will work / had worked / worked}] |
+| If the deadline ___ later, we would prepare a full opinion. (be) | [{were / is / would be / will be}] |
+| If the client ___ us more time tomorrow, we will prepare a full opinion. (give) | [{gives / will give / would give / gave}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-- בשורה 1, על מספר עורכי הדין, בתוצאה יש would, ומדובר בעכשיו: אין למשרד מספיק עורכי דין. לכן בתנאי כותבים עבר, had, כלומר הפועל have בעבר.
-- בשורה 2, על קצב העבודה, חסרה התוצאה, ולכן התנאי הוא שמראה מה לכתוב בה. בתנאי כתוב had, כלומר הפועל have בעבר: ״אילו היו לנו יותר עובדים״. אין לנו מספיק עובדים, ואנחנו רק מדמיינים שיש לנו. לכן בתוצאה כותבים would work, ולא will work.
-- בשורה 3, על המועד, בתוצאה יש would, ומדובר בעכשיו: המועד קרוב, ואנחנו מדמיינים שהוא מאוחר יותר. לכן בתנאי כותבים עבר. כשהפועל הוא be, כותבים were, גם כשמדובר בדבר אחד, כמו המועד.
-- בשורה 4, על הזמן שהלקוח ייתן, בתוצאה יש will: הלקוח באמת עשוי לתת לנו עוד זמן. לכן בתנאי כותבים הווה, gives.
+- בשורה 1, על מספר עורכי הדין, בתוצאה יש would, ומדובר בעכשיו: יש במשרד רק שני עורכי דין. לכן בתנאי כותבים עבר, had. הצורה has היא הווה, והיא לא מראה שזה לא המצב. הצורות would have ו-will have לא באות בחלק שמתחיל ב-if.
+- בשורה 2, על קצב העבודה, חסרה התוצאה, ולכן התנאי הוא שמראה מה לכתוב בה. בתנאי כתוב had: אין לנו מספיק עובדים, ואנחנו רק מדמיינים שיש לנו. לכן בתוצאה כותבים would work, ולא will work. הצורות worked ו-had worked הן צורות עבר בלי would, ובתוצאה של משפט ״אילו״ חייבים לכתוב would או מילה שבאה במקומה.
+- בשורה 3, על המועד, בתוצאה יש would, ומדובר בעכשיו: המועד קרוב, ואנחנו מדמיינים שהוא מאוחר יותר. לכן בתנאי כותבים עבר. כשהפועל הוא be, כותבים were, גם כשמדובר בדבר אחד, כמו המועד. הצורה is היא הווה, והצורות would be ו-will be לא באות בתנאי.
+- בשורה 4, על הזמן שהלקוח ייתן, בתוצאה יש will: הלקוח באמת עשוי לתת לנו עוד זמן מחר. לכן בתנאי כותבים הווה, gives. הצורה gave היא עבר, והיא הייתה מתאימה אילו היה בתוצאה would. הצורות will give ו-would give לא באות בחלק שמתחיל ב-if.
 
 </details>
 
@@ -494,18 +506,20 @@ If we had a branch in London, we would handle the case there.
 
 מה הלקוח לומד מהמשפט על המשרד?
 
-- א׳. למשרד יש סניף בלונדון, והתיק יטופל בו.
-- ב׳. למשרד היה בעבר סניף בלונדון, והוא נסגר.
-- ג׳. למשרד אין היום סניף בלונדון.
+- א׳. למשרד אין סניף בלונדון, ולכן התיק לא יטופל שם.
+- ב׳. למשרד יש סניף בלונדון, והתיק יטופל שם.
+- ג׳. למשרד היה בעבר סניף בלונדון, והתיק טופל בו.
+- ד׳. עוד לא ברור אם יהיה סניף בלונדון. אם ייפתח, התיק יטופל שם.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** אילו היה למשרד סניף בלונדון, השותפה לא הייתה כותבת משפט ״אילו״. הצורות had ו-would מראות שהיא רק מדמיינת סניף כזה.
-- **ב׳.** הצורה had היא אמנם צורת עבר, אבל אחרי if, כשבתוצאה כתוב would, היא לא מספרת על העבר. היא מראה שהמצב דמיוני.
-- **ג׳.** נכון. הצורות had ו-would יחד מתארות מצב דמיוני בהווה. אין סניף, ולכן התיק לא יטופל שם.
+- **א׳.** נכון. הצורות had ו-would יחד מתארות מצב דמיוני בהווה. אין סניף, ולכן התיק לא יטופל שם.
+- **ב׳.** אילו היה למשרד סניף בלונדון, השותפה לא הייתה כותבת משפט ״אילו״. הצורות had ו-would מראות שהיא רק מדמיינת סניף כזה.
+- **ג׳.** הצורה had היא אמנם צורת עבר, אבל אחרי if, כשבתוצאה כתוב would, היא לא מספרת על העבר. היא מראה שהמצב דמיוני.
+- **ד׳.** כך היה אפשר להבין משפט עם הווה בתנאי ועם will בתוצאה, למשל: If we open a branch in London, we will handle the case there. אבל השותפה כתבה had ו-would, ולכן היא לא מדברת על תכנית שעוד יכולה לקרות.
 
 העיקרון: כשבתנאי כתוב עבר ובתוצאה כתוב would, מדמיינים משהו שאינו המצב, עכשיו או בהמשך. העבר לא מספר על משהו שקרה.
 
@@ -825,6 +839,7 @@ If we had a branch in London, we would handle the case there.
 - א׳. If we had known about the lien, we would have warned the client.
 - ב׳. If we knew about the lien, we would warn the client.
 - ג׳. If we would have known about the lien, we would have warned the client.
+- ד׳. If we had known about the lien, we had warned the client.
 
 <details>
 <summary>פתח משוב</summary>
@@ -834,6 +849,7 @@ If we had a branch in London, we would handle the case there.
 - **א׳.** נכון. לא ידענו על השעבוד, ולכן לא הזהרנו. זה משהו שלא קרה בעבר, ולכן בתנאי כותבים had ואחריו את הצורה השלישית, had known. בתוצאה כותבים would have warned.
 - **ב׳.** עבר אחרי if ו-would בתוצאה מתארים משהו שלא קורה עכשיו: ״אילו ידענו היום, היינו מזהירים״. אבל בשאלה מדובר באזהרה שלא ניתנה בעבר, וההזדמנות לתת אותה כבר עברה.
 - **ג׳.** המילה would באה רק בתוצאה. בתנאי לא כותבים אותה, גם כשבעברית אומרים ״אילו היינו יודעים״. בדיבור שומעים לפעמים would have גם בתנאי, אבל בכתיבה זו טעות.
+- **ד׳.** התנאי כתוב נכון, אבל בתוצאה חזרה אותה צורה, had warned. בעברית המילה ״היינו״ מופיעה בשני החלקים, ובאנגלית כל חלק מקבל צורה אחרת: בתוצאה כותבים would have warned.
 
 העיקרון: כשמדברים על משהו שלא קרה בעבר, כותבים בתנאי had ואחריו הצורה השלישית, ובתוצאה כותבים would have.
 
@@ -843,22 +859,22 @@ If we had a branch in London, we would handle the case there.
 
 **מיומנות** · if על משהו שלא קרה: איזו צורה
 
-בכל המשפטים התנאי מדבר על משהו שלא קרה בעבר. בחר את הצורה המתאימה.
+בחר את הצורה המתאימה בכל שורה.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| If the seller ___ the defect, the buyer would not have signed. (disclose) | [{had disclosed / would have disclosed / disclosed}] |
-| If she ___ the train, she would have arrived on time. (catch) | [{had caught / caught / would have caught}] |
-| If we ___ the email earlier, we would have answered on time. (see) | [{had seen / would have seen / saw}] |
-| If the deal ___ in March, we would be in a better position today. (close) | [{had closed / closed / would have closed}] |
+| If the seller ___ the defect, the buyer would not have signed. (disclose) | [{had disclosed / would have disclosed / disclosed / has disclosed}] |
+| Our accountant is ill. If she ___ here, she would explain the figures herself. (be) | [{were / would be / will be / is}] |
+| If we ___ the email earlier, we would have answered on time. (see) | [{had seen / would have seen / saw / have seen}] |
+| If the deal ___ last March, we would be in a better position today. (close) | [{had closed / closed / would have closed / has closed}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-- בשורה 1, על הפגם, המשפט מתאר משהו שלא קרה בעבר: המוכר לא גילה את הפגם, והקונה חתם. לכן בתוצאה כתוב would not have signed, ובתנאי כותבים had disclosed.
-- בשורה 2, על הרכבת, מדובר במישהי שלא תפסה את הרכבת, ולכן לא הגיעה בזמן. שני הדברים לא קרו בעבר. לכן בתוצאה כתוב would have arrived, ובתנאי כותבים had ואחריו את הצורה השלישית, had caught.
-- בשורה 3, על המייל, מדובר במייל שלא ראינו מוקדם יותר, ולכן לא ענינו עליו בזמן. שני הדברים לא קרו בעבר. לכן בתוצאה כתוב would have answered, ובתנאי כותבים had seen. הצורה would have seen שגויה, כי would לא בא בחלק שמתחיל ב-if.
-- בשורה 4, על העסקה, בתוצאה כתוב would be, כי היא מדברת על היום. אבל התנאי מדבר על מרץ, כלומר על העבר: העסקה לא נסגרה אז. כשהחלקים מדברים על זמנים שונים, בוחרים לכל חלק את הצורה לפי הזמן שלו, ולכן בתנאי כותבים had closed. במשפט ״אילו״, עבר פשוט כמו closed מתאר משהו שאינו המצב עכשיו או בהמשך, ולא משהו שלא קרה במרץ.
+- בשורה 1, על הפגם, המשפט מתאר משהו שלא קרה בעבר: המוכר לא גילה את הפגם, והקונה חתם. לכן בתוצאה כתוב would not have signed, ובתנאי כותבים had disclosed. הצורה disclosed מתארת משהו שאינו המצב עכשיו. הצורה has disclosed מחברת את העבר להווה, ולא מתארת עבר דמיוני. הצורה would have disclosed לא באה בחלק שמתחיל ב-if.
+- בשורה 2, על רואת החשבון, היא חולה עכשיו, ואנחנו מדמיינים שהיא נמצאת איתנו. בתוצאה כתוב would explain, ושני החלקים מדברים על עכשיו. לכן בתנאי כותבים were, כמו בשיעור 20. הצורה is לא מראה שזה לא המצב, והצורות would be ו-will be לא באות בתנאי.
+- בשורה 3, על המייל, מדובר במייל שלא ראינו מוקדם יותר, ולכן לא ענינו עליו בזמן. שני הדברים לא קרו בעבר. לכן בתוצאה כתוב would have answered, ובתנאי כותבים had seen. הצורה saw מתאימה לתנאי דמיוני על עכשיו, והצורה have seen לא מתארת עבר דמיוני. הצורה would have seen שגויה, כי would לא בא בחלק שמתחיל ב-if.
+- בשורה 4, על העסקה, בתוצאה כתוב would be, כי היא מדברת על היום. אבל התנאי מדבר על מרץ שעבר: העסקה לא נסגרה אז. כשהחלקים מדברים על זמנים שונים, בוחרים לכל חלק את הצורה לפי הזמן שלו, ולכן בתנאי כותבים had closed. עבר פשוט, closed, היה מתאר משהו שאינו המצב עכשיו, ולא משהו שלא קרה במרץ. הצורה has closed לא באה יחד עם מועד שכבר נגמר, והצורה would have closed לא באה בתנאי.
 
 </details>
 
@@ -868,18 +884,20 @@ If we had a branch in London, we would handle the case there.
 
 באיזה משפט צריך לתקן משהו?
 
-- א׳. If we had read the report, we would have warned you.
-- ב׳. If you would have called me, I would have come.
-- ג׳. If we had signed last year, we would be in a better position now.
+- א׳. If the seller were more honest, he would have told us about the defect.
+- ב׳. If the client would have called us earlier, we would have come with her.
+- ג׳. If we had signed the lease last year, we would pay less rent now.
+- ד׳. If the report had not arrived on time, we would have missed the deadline.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - ב׳**
 
-- **א׳.** המשפט תקין. לא קראנו את הדו״ח ולא הזהרנו, ולכן כותבים had read בתנאי, ו-would have warned בתוצאה.
-- **ב׳.** נכון, במשפט הזה צריך לתקן. לא התקשרת, ולכן לא באתי, ושני הדברים לא קרו בעבר. התוצאה כתובה נכון: would have come. אבל בתנאי would לא מתאים, ולכן מחליפים את would have called ב-had called.
-- **ג׳.** המשפט תקין. התנאי מדבר על שנה שעברה, ולכן כותבים בו had signed. התוצאה מדברת על היום, ולכן כותבים בה would be.
+- **א׳.** המשפט תקין. התנאי מתאר איזה אדם המוכר הוא, גם היום, ולכן כתוב בו were. התוצאה מדברת על העבר: הוא לא סיפר לנו על הפגם. לכן כתוב בה would have told.
+- **ב׳.** נכון, במשפט הזה צריך לתקן. הלקוחה לא התקשרה מוקדם יותר, ולכן לא באנו איתה, ושני הדברים לא קרו בעבר. התוצאה כתובה נכון, אבל בתנאי לא כותבים would. כך נראה המשפט אחרי התיקון: If the client had called us earlier, we would have come with her.
+- **ג׳.** המשפט תקין. התנאי מדבר על שנה שעברה, ולכן כתוב בו had signed. התוצאה מדברת על שכר הדירה היום, ולכן כתוב בה would pay.
+- **ד׳.** המשפט תקין. הדו״ח כן הגיע בזמן, ולכן לא פספסנו את המועד. המשפט מדמיין את ההפך, ולכן כתוב בתנאי had not arrived, ובתוצאה would have missed.
 
 העיקרון: בתנאי של משפט ״אילו״ לא כותבים would. כשהתנאי מדבר על משהו שלא קרה בעבר, כותבים בו had ואחריו הצורה השלישית.
 
@@ -889,22 +907,22 @@ If we had a branch in London, we would handle the case there.
 
 **מיומנות** · if על משהו שלא קרה: איזו צורה
 
-הקלד בכל תא את הצורה של הפועל שבסוגריים שמתאימה למשפט. בכל תא צריך שתי מילים.
+הקלד בכל תא את הצורה המתאימה של הפועל שבסוגריים. בכל שורה חסרות מילה אחת או שתיים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
 | If we ___ the report earlier, we would have advised you differently. (see) | [had seen] |
 | If you had asked me last week, I would ___ you then. (help) | [have helped] |
-| If we ___ the lease last year, we would pay less rent now. (sign) | [had signed] |
-| If the client ___ the risk at the time, she would not have signed. (understand) | [had understood] |
+| We didn't sign the lease last year. If we ___ it then, we would pay less rent now. (sign) | [had signed] |
+| The client still doesn't understand the risk. If she ___ it, she would not sign tomorrow. (understand) | [understood] |
 
 <details>
 <summary>פתח משוב</summary>
 
 - בשורה 1, על הדו״ח, המשפט מתאר משהו שלא קרה בעבר: לא ראינו את הדו״ח מוקדם יותר, ולכן לא ייעצנו אחרת. לכן בתנאי כותבים had ואחריו את הצורה השלישית של see, כלומר had seen.
 - בשורה 2, על העזרה, בתנאי כתוב had asked, כי מדובר במשהו שלא קרה בעבר: לא ביקשת. גם התוצאה מדברת על העבר: לא עזרתי. לכן אחרי would, שכבר כתוב במשפט, מוסיפים have ואת הצורה השלישית, have helped.
-- בשורה 3, על שכר הדירה, התנאי מדבר על שנה שעברה: לא חתמנו אז על חוזה השכירות. לכן כותבים בו had signed. התוצאה מדברת על היום, now, ולכן כתוב בה would pay.
-- בשורה 4, על הסיכון, המשפט מתאר משהו שלא קרה בעבר: הלקוחה לא הבינה את הסיכון, וחתמה. לכן בתנאי כותבים had ואחריו את הצורה השלישית, had understood.
+- בשורה 3, על שכר הדירה, התנאי מדבר על שנה שעברה: לא חתמנו אז על חוזה השכירות. לכן כותבים בו had signed. התוצאה מדברת על היום, ולכן כתוב בה would pay.
+- בשורה 4, על הסיכון, הלקוחה לא מבינה את הסיכון גם עכשיו, והחתימה תהיה מחר. זה מצב דמיוני על עכשיו, ולא משהו שלא קרה בעבר. לכן בתנאי כותבים עבר פשוט, understood, בלי had.
 
 </details>
 
@@ -912,22 +930,24 @@ If we had a branch in London, we would handle the case there.
 
 **מיומנות** · תנאי: will, would או would have
 
-אין לנו מספיק עורכי דין בתיק הזה. השלם את המשפט:
+השלם את המשפט:
 
-If we ___ more lawyers on this file, we would meet the deadline.
+The seller lives abroad, and that delays every meeting. If he ___ here, we would meet every week.
 
-- א׳. have
-- ב׳. had
-- ג׳. would have
+- א׳. had lived
+- ב׳. would live
+- ג׳. lived
+- ד׳. lives
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ג׳**
 
-- **א׳.** הווה בתנאי מתאים כשמשהו באמת יכול לקרות, ואז בתוצאה כותבים will. אבל לפי השאלה אין לנו מספיק עורכי דין בתיק, ובתוצאה כתוב would.
-- **ב׳.** נכון. אין לנו עכשיו מספיק עורכי דין, ואנחנו מדמיינים שיש לנו. בתוצאה יש would, ולכן בתנאי כותבים עבר, had.
-- **ג׳.** המילה would באה רק בתוצאה, ולא בחלק שמתחיל ב-if.
+- **א׳.** הצורה had lived מדברת על משהו שלא קרה בעבר. אבל המוכר גר בחו״ל עכשיו, והפגישות מתעכבות עכשיו, ולכן שני החלקים מדברים על ההווה.
+- **ב׳.** המילה would באה רק בתוצאה, ולא בחלק שמתחיל ב-if. בתוצאה היא כבר כתובה: would meet.
+- **ג׳.** נכון. המוכר לא גר כאן, ואנחנו מדמיינים שהוא גר כאן. בתוצאה יש would, ושני החלקים מדברים על עכשיו, ולכן בתנאי כותבים עבר פשוט, lived.
+- **ד׳.** הווה בתנאי מתאים כשמשהו באמת יכול לקרות, ואז בתוצאה כותבים will. אבל ידוע שהמוכר גר בחו״ל, ובתוצאה כתוב would.
 
 העיקרון: כשבתוצאה יש would, והתנאי מדמיין משהו שאינו המצב עכשיו, כותבים בתנאי עבר.
 
@@ -937,22 +957,24 @@ If we ___ more lawyers on this file, we would meet the deadline.
 
 **מיומנות** · past perfect: מה קרה קודם
 
-כשבדקנו את הרישום, ההעברה כבר הייתה גמורה. השלם את המשפט:
+השלם את המשפט:
 
-When we checked the register, the seller ___ already transferred the shares.
+When we checked the register last week, the seller ___ the shares, and it was too late to object.
 
-- א׳. has
-- ב׳. would have
-- ג׳. had
+- א׳. has already transferred
+- ב׳. would have already transferred
+- ג׳. was already transferred
+- ד׳. had already transferred
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** הצורה has מחברת את מה שקרה לעכשיו. אבל המשפט הזה מספר על העבר: הבדיקה הייתה בעבר, והעברת המניות הייתה עוד לפניה.
+- **א׳.** הצורה has transferred מחברת את מה שקרה לעכשיו. אבל המשפט הזה מספר על העבר: הבדיקה הייתה בשבוע שעבר, והעברת המניות הייתה עוד לפניה.
 - **ב׳.** הצורה would have מתאימה לתוצאה של משפט ״אילו״, על משהו שלא קרה. אבל העברת המניות באמת קרתה.
-- **ג׳.** נכון. ההעברה הייתה גמורה עוד לפני הבדיקה, ולכן כותבים had ואחריו את הצורה השלישית.
+- **ג׳.** הצורה was transferred היא סביל, והיא מתאימה כשהנושא הוא מה שהועבר. אבל המוכר הוא זה שהעביר את המניות, ולכן צריך פועל פעיל.
+- **ד׳.** נכון. ההעברה הייתה גמורה עוד לפני הבדיקה, ולכן כותבים had ואחריו את הצורה השלישית.
 
 העיקרון: כשרוצים להראות שמשהו קרה לפני משהו אחר בעבר, כותבים had ואחריו את הצורה השלישית.
 
@@ -964,22 +986,22 @@ When we checked the register, the seller ___ already transferred the shares.
 
 **מיומנות** · תנאי: will, would או would have
 
-הפעם חסרה התוצאה. בחר את הצורה המתאימה.
+בחר את הצורה המתאימה.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| If the court rejects the appeal, we ___ a new claim. (file) | [{will file / would have filed / had filed}] |
-| If I had more time, I ___ the draft again tomorrow. (read) | [{would read / will read / would have read}] |
-| If she had left earlier, she ___ the flight yesterday. (catch) | [{would have caught / would catch / will catch}] |
+| If the court rejects the appeal, we ___ a new claim. (file) | [{will file / would have filed / had filed / filed}] |
+| If I had more time, I ___ the draft again tomorrow. (read) | [{would read / will read / would have read / had read}] |
+| If she had left earlier, she ___ the flight yesterday. (catch) | [{would have caught / would catch / will catch / had caught}] |
 
 <details>
 <summary>פתח משוב</summary>
 
 כשהתנאי כבר כתוב, הצורה שלו עוזרת לבחור מה לכתוב בתוצאה.
 
-- בשורה 1, על הערעור, בתנאי כתוב rejects, הווה: בית המשפט באמת עשוי לדחות את הערעור. לכן בתוצאה כותבים will file. הצורה would have filed מדברת על משהו שלא קרה בעבר, והצורה had filed לא באה בתוצאה.
-- בשורה 2, על קריאת הטיוטה, בתנאי כתוב had, שהוא הפועל have בעבר, ומדובר במצב של עכשיו: אין לי מספיק זמן. לכן בתוצאה כותבים would read. הצורה would have read לא מתאימה, כי היא מדברת על העבר, והמשפט מדבר על קריאה מחר, tomorrow.
-- בשורה 3, על הטיסה, בתנאי כתוב had left, כי מדובר במשהו שלא קרה בעבר: היא לא יצאה מוקדם. גם התוצאה מדברת על אתמול, ולכן כותבים would have caught.
+- בשורה 1, על הערעור, בתנאי כתוב rejects, הווה: בית המשפט באמת עשוי לדחות את הערעור. לכן בתוצאה כותבים will file. הצורה would have filed מדברת על משהו שלא קרה בעבר. הצורות filed ו-had filed הן צורות עבר, אבל התביעה החדשה תוגש רק בעתיד.
+- בשורה 2, על קריאת הטיוטה, בתנאי כתוב had, שהוא הפועל have בעבר, ומדובר במצב של עכשיו: אין לי מספיק זמן. לכן בתוצאה כותבים would read. הצורה would have read מדברת על העבר, והמשפט מדבר על קריאה מחר. הצורה will read מתאימה לתנאי שבאמת יכול לקרות, והצורה had read לא באה בתוצאה.
+- בשורה 3, על הטיסה, בתנאי כתוב had left, כי מדובר במשהו שלא קרה בעבר: היא לא יצאה מוקדם. גם התוצאה מדברת על אתמול, ולכן כותבים would have caught. הצורות would catch ו-will catch לא מדברות על אתמול. הצורה had caught מתאימה לתנאי, ולא לתוצאה.
 
 </details>
 
@@ -987,24 +1009,28 @@ When we checked the register, the seller ___ already transferred the shares.
 
 **מיומנות** · if על משהו שלא קרה: איזו צורה
 
-לא ידענו על הדיון, ולכן לא השתתפנו בו. מה נכון לגבי המשפט?
+לא ידענו על הדיון בשבוע שעבר, ולכן לא הגענו אליו. כך כתבנו ללקוח:
 
-If we had known about the hearing, we would have attended.
+If we had known about the hearing, we would attend it.
+
+מה נכון לגבי המשפט?
 
 - א׳. המשפט תקין.
-- ב׳. צריך להחליף את would have attended ב-would attend.
+- ב׳. צריך להחליף את had known ב-knew.
 - ג׳. צריך להחליף את had known ב-would have known.
+- ד׳. צריך להחליף את would attend ב-would have attended.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** נכון. לא ידענו ולא השתתפנו, כלומר שני החלקים מדברים על משהו שלא קרה בעבר. לכן בתנאי כותבים had known, ובתוצאה would have attended.
-- **ב׳.** הצורה would attend מדברת על עכשיו. הדיון כבר היה, ולכן בתוצאה צריך לכתוב would have ואחריו את הצורה השלישית.
+- **א׳.** התנאי תקין, אבל התוצאה לא. הדיון היה בשבוע שעבר, והצורה would attend מדברת על עכשיו או על ההמשך.
+- **ב׳.** עם knew ועם would attend המשפט היה מדבר על עכשיו: ״אילו ידענו היום, היינו מגיעים״. אבל לא ידענו אז, והדיון כבר היה.
 - **ג׳.** במשפט ״אילו״, המילה would באה רק בתוצאה, ולא בחלק שמתחיל ב-if. התנאי had known כבר כתוב נכון.
+- **ד׳.** נכון. גם ההגעה לדיון היא משהו שלא קרה בעבר, ולכן בתוצאה כותבים would have ואחריו הצורה השלישית. כך נראה המשפט אחרי התיקון: If we had known about the hearing, we would have attended it.
 
-העיקרון: כששני החלקים מדברים על משהו שלא קרה בעבר, המשפט בנוי נכון אם בתנאי יש had ואחריו הצורה השלישית, ובתוצאה יש would have ואחריו הצורה השלישית.
+העיקרון: כששני החלקים מדברים על משהו שלא קרה בעבר, כותבים בתנאי had ואחריו הצורה השלישית, ובתוצאה would have ואחריו הצורה השלישית.
 
 </details>
 
@@ -1012,24 +1038,22 @@ If we had known about the hearing, we would have attended.
 
 **מיומנות** · if על משהו שלא קרה: איזו צורה
 
-פספסנו את הטיסה, כי לא יצאנו מוקדם. השלם את המשפט:
+הקלד בכל תא את הצורה המתאימה של הפועל שבסוגריים. בכל שורה חסרות מילה אחת או שתיים.
 
-If we ___ earlier, we would have caught the flight.
-
-- א׳. left
-- ב׳. had left
-- ג׳. would leave
+| משפט | הצורה הנכונה |
+| --- | --- |
+| We missed the flight. If we ___ earlier, we would have caught it. (leave) | [had left] |
+| Our lease ends in 2030. If it ___ this year, we would move to a bigger office. (end) | [ended / were ending] |
+| If the seller ___ the documents in May, the client would own the shares today. (send) | [had sent] |
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+- בשורה 1, על הטיסה, לא יצאנו מוקדם, ולכן פספסנו אותה. זה משהו שלא קרה בעבר, ובתוצאה כתוב would have caught. לכן בתנאי כותבים had ואחריו את הצורה השלישית, had left. עבר פשוט, left, היה מתאר משהו שאינו המצב עכשיו.
+- בשורה 2, על חוזה השכירות, ידוע שהחוזה לא מסתיים השנה, ואנחנו רק מדמיינים שהוא מסתיים. לא מדובר במשהו שלא קרה בעבר, ובתוצאה כתוב would move. לכן בתנאי כותבים עבר פשוט, ended. גם were ending תקין, והוא מדגיש שהחוזה עומד להסתיים.
+- בשורה 3, על המסמכים, התוצאה מדברת על היום, ולכן כתוב בה would own. אבל התנאי מדבר על מאי: המוכר לא שלח אז את המסמכים. כל חלק מקבל את הצורה לפי הזמן שלו, ולכן בתנאי כותבים had sent.
 
-- **א׳.** עבר פשוט אחרי if מתאר משהו שלא קורה עכשיו, כמו ״אילו היה לנו זמן״. אבל בתוצאה יש would have caught, כלומר מדובר ביציאה שלא קרתה בעבר.
-- **ב׳.** נכון. לא יצאנו מוקדם, כלומר זה משהו שלא קרה בעבר. לכן בתנאי כותבים had ואחריו את הצורה השלישית, had left. זו אותה צורה שלמדנו בשיעור 11, אבל אחרי if יש לה משמעות של ״אילו״.
-- **ג׳.** במשפט ״אילו״, המילה would באה רק בתוצאה, ולא בחלק שמתחיל ב-if.
-
-העיקרון: כשבתוצאה יש would have, וגם התנאי מדבר על משהו שלא קרה בעבר, כותבים בתנאי had ואחריו הצורה השלישית של הפועל.
+העיקרון: לפני שמשלימים תנאי, שואלים על איזה זמן הוא מדבר. על משהו שלא קרה בעבר כותבים had ואחריו הצורה השלישית, ועל משהו שאינו המצב עכשיו כותבים עבר פשוט.
 
 </details>
 
@@ -1037,24 +1061,24 @@ If we ___ earlier, we would have caught the flight.
 
 **מיומנות** · תנאי: will, would או would have
 
-השוכר לא שילם את דמי הניהול במרץ, ובגלל זה הוא חייב כסף עד היום.
+השלם את המשפט:
 
-If the tenant had paid the fees in March, he ___ in debt today.
+The tenant did not pay the fees in March, and he still owes us the money. If he had paid on time, he ___ in debt today.
 
-מה חסר במשפט?
-
-- א׳. would not be
-- ב׳. will not be
-- ג׳. had not been
+- א׳. was not
+- ב׳. would not be
+- ג׳. will not be
+- ד׳. had not been
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ב׳**
 
-- **א׳.** נכון. התנאי מדבר על מרץ, על תשלום שלא נעשה, ולכן כתוב בו had paid. אבל התוצאה מדברת על היום, ולכן כותבים בה would ואחריו את הפועל בצורה הבסיסית, would not be.
-- **ב׳.** המילה will מתאימה לתוצאה שבאמת יכולה לקרות. אבל השוכר לא שילם במרץ, והוא חייב כסף עד היום. לכן מצב שבו אין לו חוב הוא דמיוני, וכותבים would.
-- **ג׳.** הצורה had מתאימה לחלק של התנאי, אחרי if, והיא כבר כתובה שם. בתוצאה צריך would.
+- **א׳.** הצורה was not מספרת על העבר. אבל התוצאה מדברת על החוב היום, ובתוצאה של משפט ״אילו״ צריך would.
+- **ב׳.** נכון. התנאי מדבר על מרץ, על תשלום שלא נעשה, ולכן כתוב בו had paid. אבל התוצאה מדברת על היום, ולכן כותבים בה would ואחריו את הפועל בצורה הבסיסית, would not be.
+- **ג׳.** המילה will מתאימה לתוצאה שבאמת יכולה לקרות. אבל השוכר לא שילם במרץ, והוא חייב כסף עד היום. לכן מצב שבו אין לו חוב הוא דמיוני, וכותבים would.
+- **ד׳.** הצורה had מתאימה לחלק של התנאי, אחרי if, והיא כבר כתובה שם. בתוצאה צריך would.
 
 העיקרון: כשהתנאי מדבר על העבר והתוצאה מדברת על היום, כותבים בתנאי had ואחריו הצורה השלישית, ובתוצאה כותבים would ואחריו הפועל בצורה הבסיסית.
 
@@ -1071,17 +1095,19 @@ If the expert had not reviewed the figures, the company would have signed.
 מה קרה בפועל?
 
 - א׳. המומחה לא בדק את הנתונים, והחברה חתמה.
-- ב׳. המומחה בדק את הנתונים, והחברה לא חתמה.
-- ג׳. המומחה לא בדק את הנתונים, והחברה לא חתמה.
+- ב׳. המומחה בדק את הנתונים, והחברה חתמה.
+- ג׳. המומחה בדק את הנתונים, והחברה לא חתמה.
+- ד׳. המומחה לא בדק את הנתונים, והחברה לא חתמה.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ג׳**
 
 - **א׳.** אלה הדברים שהמשפט מתאר כדמיוניים. הצורות had not reviewed ו-would have signed מתארות מה היה קורה במצב אחר, ולא מה שקרה.
-- **ב׳.** נכון. המשפט מתאר את ההפך ממה שקרה, בשני החלקים. במציאות הייתה בדיקה, ולא הייתה חתימה.
-- **ג׳.** נכון שהחברה לא חתמה, אבל לא נכון שהמומחה לא בדק את הנתונים. אחרי if כתוב had not reviewed, והצורה הזאת מתארת מצב דמיוני. לכן במציאות המומחה כן בדק את הנתונים.
+- **ב׳.** נכון שהמומחה בדק את הנתונים, אבל החברה לא חתמה. הצורה would have signed נראית כמו עבר, אבל היא מתארת חתימה שלא הייתה.
+- **ג׳.** נכון. המשפט מתאר את ההפך ממה שקרה, בשני החלקים. במציאות הייתה בדיקה, ולא הייתה חתימה.
+- **ד׳.** נכון שהחברה לא חתמה, אבל לא נכון שהמומחה לא בדק את הנתונים. אחרי if כתוב had not reviewed, והצורה הזאת מתארת מצב דמיוני. לכן במציאות המומחה כן בדק את הנתונים.
 
 העיקרון: משפט עם had אחרי if ועם would have בתוצאה מתאר עבר דמיוני. כדי לדעת מה קרה בפועל, אומרים את ההפך של כל אחד משני החלקים.
 
@@ -1366,25 +1392,25 @@ If the expert had not reviewed the figures, the company would have signed.
 
 **מיומנות** · wish: איזו צורה
 
-בחר בכל שורה את הצורה המתאימה של הפועל שבסוגריים. הצורה הנכונה משתנה משורה לשורה.
+בחר בכל שורה את הצורה המתאימה של הפועל שבסוגריים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| I wish I ___ more time to review the draft, but I don't. (have) | [{had / have / would have}] |
-| I wish we ___ that email yesterday. It caused a lot of damage. (not / send) | [{hadn't sent / didn't send / wouldn't send}] |
-| I hope the client ___ the offer tomorrow. (accept) | [{accepts / accepted / would accept}] |
-| I wish the deadline ___ later. It's tomorrow. (be) | [{were / is / will be}] |
+| I wish I ___ more time to review the draft, but I don't. (have) | [{had / have / would have / will have}] |
+| I wish we ___ that email yesterday. It caused a lot of damage. (not / send) | [{hadn't sent / didn't send / wouldn't send / haven't sent}] |
+| I hope the client ___ the offer tomorrow. (accept) | [{accepts / accepted / would accept / accept}] |
+| I wish the deadline ___ later. It's tomorrow. (be) | [{were / is / will be / be}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1, על הזמן לעבור על הטיוטה, מדובר במשאלה על המצב עכשיו: אין לי מספיק זמן. לכן אחרי wish בא הפועל בעבר פשוט, had. הצורה would have לא מתאימה, כי אחרי wish כותבים would רק כשרוצים שמישהו אחר, או משהו אחר, ישנה את מה שהוא עושה. במשפט הזה מדובר במה שחסר לי.
+בשורה 1, על הזמן לעבור על הטיוטה, מדובר במשאלה על המצב עכשיו: אין לי מספיק זמן. לכן אחרי wish בא הפועל בעבר פשוט, had. הצורות have ו-will have הן הווה ועתיד, והן לא אומרות שזה לא המצב. הצורה would have לא מתאימה, כי אחרי wish כותבים would רק כשרוצים שמישהו אחר, או משהו אחר, ישנה את מה שהוא עושה. במשפט הזה מדובר במה שחסר לי.
 
-בשורה 2, על המייל, מדובר בחרטה על משהו שכבר קרה: שלחנו אותו אתמול, וחבל. לכן אחרי wish באים had והצורה השלישית, ובשלילה כותבים hadn't sent. עבר פשוט, didn't send, מתאים רק למשאלה על המצב עכשיו, ולא לחרטה על אתמול. גם wouldn't send לא מתאים, כי would אחרי wish לא מדבר על מה שכבר קרה.
+בשורה 2, על המייל, מדובר בחרטה על משהו שכבר קרה: שלחנו אותו אתמול, וחבל. לכן אחרי wish באים had והצורה השלישית, ובשלילה כותבים hadn't sent. עבר פשוט, didn't send, מתאים רק למשאלה על המצב עכשיו, ולא לחרטה על אתמול. הצורה haven't sent מחברת את העבר להווה, והיא לא באה בחרטה עם wish. גם wouldn't send לא מתאים, כי would אחרי wish לא מדבר על מה שכבר קרה.
 
-בשורה 3, על ההצעה, המשפט מתחיל ב-hope, כי הלקוח עוד יכול לקבל אותה מחר. אחרי hope כותבים את הפועל בזמן האמיתי שלו, ועל העתיד אפשר לכתוב הווה, accepts. עבר, כמו accepted, מתאים אחרי hope רק כשמדובר במשהו שכבר היה ועוד לא ידוע איך הוא נגמר, אבל הלקוח יחליט רק מחר. גם would accept לא מתאים, כי כשמדובר בעתיד, הפועל שאחרי hope בא בהווה או עם will.
+בשורה 3, על ההצעה, המשפט מתחיל ב-hope, כי הלקוח עוד יכול לקבל אותה מחר. אחרי hope כותבים את הפועל בזמן האמיתי שלו, ועל העתיד אפשר לכתוב הווה, accepts. עבר, כמו accepted, מתאים אחרי hope רק כשמדובר במשהו שכבר היה, אבל הלקוח יחליט רק מחר. הצורה accept, בלי s, מתאימה אחרי recommend that, ולא אחרי hope. גם would accept לא מתאים, כי כשמדובר בעתיד, הפועל שאחרי hope בא בהווה או עם will.
 
-בשורה 4, על המועד, מדובר במשאלה על המצב עכשיו: המועד הוא מחר, והייתי רוצה שיהיה מאוחר יותר. לכן אחרי wish בא עבר פשוט. כשהפועל הוא be, כותבים were, גם כשמדובר בדבר אחד, כמו המועד. הצורות is ו-will be הן הווה ועתיד. הן לא אומרות שזה לא המצב, ולכן הן שגויות במשאלה.
+בשורה 4, על המועד, מדובר במשאלה על המצב עכשיו: המועד הוא מחר, והייתי רוצה שיהיה מאוחר יותר. לכן אחרי wish בא עבר פשוט. כשהפועל הוא be, כותבים were, גם כשמדובר בדבר אחד, כמו המועד. הצורות is ו-will be הן הווה ועתיד. הן לא אומרות שזה לא המצב, ולכן הן שגויות במשאלה. גם הצורה הבסיסית, be, לא באה אחרי wish.
 
 </details>
 
@@ -1397,6 +1423,7 @@ If the expert had not reviewed the figures, the company would have signed.
 - א׳. I wish the client signed earlier.
 - ב׳. I wish the client had signed earlier.
 - ג׳. I hope the client had signed earlier.
+- ד׳. I wish the client would have signed earlier.
 
 <details>
 <summary>פתח משוב</summary>
@@ -1406,6 +1433,7 @@ If the expert had not reviewed the figures, the company would have signed.
 - **א׳.** בתשובה הזו בא אחרי wish עבר פשוט, signed, שמדבר על המצב עכשיו. אבל החתימה המאוחרת כבר קרתה, והעסקה כבר נפלה, ולכן צריך צורה שמדברת על העבר.
 - **ב׳.** נכון. הלקוח כבר חתם מאוחר מדי, וזו חרטה על משהו שקרה בעבר. לכן אחרי wish באים had והצורה השלישית.
 - **ג׳.** המילה hope מתאימה למשהו שעוד יכול לקרות, או למשהו שכבר קרה ועוד לא ידוע לך איך הוא נגמר. אבל כבר ידוע שהלקוח חתם מאוחר מדי ושהעסקה נפלה, ולכן אין למה לקוות. זו חרטה, ובחרטה כותבים wish.
+- **ד׳.** בעברית אומרים ״הלוואי שהלקוח היה חותם״, ולכן קל לכתוב would have. אבל הצורה would have מתאימה לתוצאה של משפט ״אילו״. בחרטה עם wish כותבים had ואחריו הצורה השלישית.
 
 העיקרון:
 
@@ -1426,6 +1454,7 @@ ___ I passed the exam.
 - א׳. I hope
 - ב׳. I wish
 - ג׳. I hoped
+- ד׳. I want
 
 <details>
 <summary>פתח משוב</summary>
@@ -1435,6 +1464,7 @@ ___ I passed the exam.
 - **א׳.** נכון. התוצאות יפורסמו רק מחר, ועוד לא ידוע אם עברתי, ולכן כותבים hope. אחרי hope כותבים את הפועל בזמן האמיתי שלו. המבחן כבר היה, ולכן passed הוא עבר אמיתי, שמספר מה קרה, ולא עבר שאומר ״זה לא המצב״.
 - **ב׳.** המילה wish אומרת ״זה לא המצב״, כאילו כבר ברור שלא עברתי. אבל התוצאות עוד לא פורסמו. וגם אילו ידעתי שנכשלתי, הייתי כותב חרטה על העבר, עם had ואחריו הצורה השלישית, כמו בדוגמה שמתחת לרשימה הזאת.
 - **ג׳.** הצורה hoped היא עבר, והיא מספרת על תקווה שהייתה פעם. אבל אתה מקווה עכשיו, לפני שהתוצאות מתפרסמות, ולכן כותבים hope.
+- **ד׳.** בעברית אומרים ״אני רוצה ש-״, אבל באנגלית לא כותבים אחרי want משפט שלם עם נושא ופועל בעבר. כשמדובר במבחן שכבר היה, ורק התוצאה לא ידועה, כותבים hope.
 
 אם כבר ידוע שנכשלתי במבחן, כותבים את החרטה כך:
 
@@ -1451,28 +1481,33 @@ ___ I passed the exam.
 
 **מיומנות** · wish: איזו צורה
 
-כרטיס ברכה ללקוח לפני החג. מה נכון לגבי המשפט?
+שני המשפטים לקוחים ממכתב ללקוחות לפני החג.
 
-We wish you and your family a happy new year.
+1. We wish you and your family a happy new year.
+2. We wish to inform you that our office will be closed on Monday.
 
-- א׳. צריך להחליף את wish ב-wished.
-- ב׳. צריך להחליף את wish ב-hope.
-- ג׳. המשפט תקין.
+מה נכון לגבי המשפטים?
+
+- א׳. בשורה 1 צריך להחליף את wish ב-hope.
+- ב׳. בשורה 2 צריך להחליף את to inform ב-informed.
+- ג׳. שני המשפטים תקינים.
+- ד׳. בשורה 2 צריך להחליף את will be ב-were.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - ג׳**
 
-- **א׳.** הצורה wished היא עבר, והיא מספרת על ברכה שכבר נאמרה פעם. אבל בכרטיס מאחלים ללקוח עכשיו, ולכן כותבים wish בהווה.
-- **ב׳.** אחרי hope לא בא אדם ואחריו הדבר שמאחלים לו. אחרי hope כותבים משפט שלם, עם נושא ופועל, כמו בדוגמה שמתחת לרשימה הזאת.
-- **ג׳.** נכון. במשפט הזה wish היא ברכה, ולא משאלה: אחריה בא מי שמברכים, הלקוח ומשפחתו, ואחריו הדבר שמאחלים להם, שנה טובה. בברכה אין עבר אחרי wish, כי מי שמברך לא מתכוון לומר ״זה לא המצב״.
+- **א׳.** אחרי hope לא בא אדם ואחריו הדבר שמאחלים לו. אחרי hope כותבים משפט שלם, עם נושא ופועל, כמו בדוגמה שמתחת לרשימה הזאת.
+- **ב׳.** עבר בא אחרי wish במשאלה או בחרטה. בשורה 2 המילה wish פירושה ״מבקש״, בניסוח רשמי, ולכן אחריה באים to ופועל.
+- **ג׳.** נכון. בשורה 1 המילה wish היא ברכה: אחריה בא מי שמברכים, ואחריו הדבר שמאחלים לו. בשורה 2 היא פותחת הודעה רשמית, ואחריה באים to ופועל. בשני המקרים הכותב לא אומר ״זה לא המצב״, ולכן אין עבר.
+- **ד׳.** הצורה were מתאימה למשאלה על משהו שאינו המצב. אבל שורה 2 מודיעה על סגירה שבאמת תהיה ביום שני, ולכן נשאר העתיד, will be.
 
 כשמשתמשים ב-hope, כותבים את אותה ברכה במשפט שלם:
 
 > I hope you have a happy new year. ✓
 
-העיקרון: כש-wish היא ברכה, אחריה בא אדם ואחריו הדבר שמאחלים לו, בלי עבר.
+העיקרון: בברכה, ובצירוף של wish עם to ופועל, אין עבר אחרי wish. העבר בא רק במשאלה ובחרטה.
 
 </details>
 
@@ -1480,13 +1515,14 @@ We wish you and your family a happy new year.
 
 **מיומנות** · wish: איזו צורה
 
-הקלד בכל תא את הצורה של הפועל שבסוגריים שמתאימה למשפט. לפעמים זו מילה אחת, ולפעמים שתיים, כשלפני הפועל צריכה לבוא עוד מילה.
+הקלד בכל תא את הצורה המתאימה של הפועל שבסוגריים. בכל שורה חסרות מילה אחת או שתיים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
 | I wish I ___ more about tax law. It would help with this client. (know) | [knew] |
 | I wish I ___ the contract more carefully last week. (read) | [had read] |
 | The bank will decide next week. I hope it ___ with us. (agree) | [agrees / will agree] |
+| The hearing was yesterday, but I wasn't there. I hope it ___ well. (go) | [went] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -1497,28 +1533,32 @@ We wish you and your family a happy new year.
 
 בשורה 3, על הבנק, ההחלטה תתקבל רק בשבוע הבא. הבנק עוד יכול להסכים, ולכן כתוב hope, ואחריו בא הפועל בזמן האמיתי שלו. על העתיד אפשר לכתוב אחרי hope גם הווה, agrees, וגם עתיד, will agree. שתי הצורות נכונות.
 
+בשורה 4, על הדיון, הדיון כבר היה אתמול, אבל אני עוד לא יודע איך הוא עבר. גם כאן בא אחרי hope הפועל בזמן האמיתי שלו, וזה עבר פשוט, went. אין צורך ב-had, כי זו תקווה ולא חרטה.
+
 </details>
 
 #### שאלה 6
 
 **מיומנות** · if על משהו שלא קרה: איזו צורה
 
-לא ידענו על השעבוד, ולכן לא התנגדנו. השלם את המשפט:
+השלם את המשפט:
 
-If we ___ about the lien, we would have objected.
+The bank did not tell us about the new condition. If it ___ us, we would have sent another guarantee.
 
-- א׳. would have known
-- ב׳. knew
-- ג׳. had known
+- א׳. has told
+- ב׳. told
+- ג׳. would have told
+- ד׳. had told
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** המילה would באה רק בתוצאה. בחלק שמתחיל ב-if לא כותבים אותה, גם כשבעברית אומרים ״אילו היינו יודעים״.
-- **ב׳.** עבר פשוט אחרי if מתאר משהו שאינו המצב עכשיו. אבל המשפט מדבר על מה שלא ידענו אז, כשעוד אפשר היה להתנגד, ולכן צריך צורה שמדברת על העבר.
-- **ג׳.** נכון. לא ידענו על השעבוד, וההזדמנות להתנגד כבר עברה. לכן בתנאי כותבים had ואחריו את הצורה השלישית, had known.
+- **א׳.** הצורה has told מחברת את מה שקרה לעכשיו. היא לא מתארת עבר דמיוני, ולכן היא לא מתאימה למשהו שהבנק לא עשה.
+- **ב׳.** עבר פשוט אחרי if מתאר משהו שאינו המצב עכשיו. אבל המשפט מדבר על מה שהבנק לא סיפר לנו אז, כשעוד אפשר היה לשלוח ערבות אחרת.
+- **ג׳.** המילה would באה רק בתוצאה. בחלק שמתחיל ב-if לא כותבים אותה, גם כשבעברית אומרים ״אילו היה מספר״.
+- **ד׳.** נכון. הבנק לא סיפר לנו על התנאי החדש, ולכן לא שלחנו ערבות אחרת. שני הדברים לא קרו בעבר, ולכן בתנאי כותבים had ואחריו את הצורה השלישית, had told.
 
 העיקרון: כשהתנאי מדבר על משהו שלא קרה בעבר, כותבים בו had ואחריו את הצורה השלישית.
 
@@ -1532,18 +1572,20 @@ If we ___ about the lien, we would have objected.
 
 We recommend that the company ___ the bank guarantee before June.
 
-- א׳. renews
-- ב׳. renew
+- א׳. renew
+- ב׳. renewed
 - ג׳. will renew
+- ד׳. renews
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** החברה היא דבר אחד, ולכן מפתה להוסיף s, כמו במשפט רגיל. אבל אחרי recommend that הפועל בא כמו שהוא, בלי s.
-- **ב׳.** נכון. ממליצים על פעולה שצריכה לקרות, ולכן אחרי recommend that בא הפועל כמו שהוא, renew, גם כשמדובר בחברה אחת.
-- **ג׳.** אחרי recommend that לא כותבים will. הפועל בא כמו שהוא.
+- **א׳.** נכון. ממליצים על פעולה שצריכה לקרות, ולכן אחרי recommend that בא הפועל כמו שהוא, renew, גם כשמדובר בחברה אחת.
+- **ב׳.** עבר מתאים אחרי wish, כשרוצים לומר שמשהו אינו המצב. אבל המשפט הזה הוא המלצה, ואחרי recommend that הפועל לא בא בעבר.
+- **ג׳.** אחרי recommend that לא כותבים will, גם כשהפעולה תקרה בעתיד. הפועל בא כמו שהוא.
+- **ד׳.** החברה היא דבר אחד, ולכן מפתה להוסיף s, כמו במשפט רגיל. אבל אחרי recommend that הפועל בא כמו שהוא, בלי s.
 
 העיקרון: כשממליצים שמישהו יעשה משהו, אחרי recommend that הפועל בא כמו שהוא, בלי s ובלי will.
 
@@ -1555,22 +1597,25 @@ We recommend that the company ___ the bank guarantee before June.
 
 **מיומנות** · wish: איזו צורה
 
-בחר את הצורה המתאימה של המילה שבסוגריים.
+הקלד בכל תא את הצורה המתאימה של הפועל שבסוגריים. בכל שורה חסרות מילה אחת או שתיים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| We lost the case. I wish we ___ more evidence. (submit) | [{had submitted / submitted / would submit}] |
-| I wish I ___ the answer, but I don't. (know) | [{knew / know / would know}] |
-| It's Friday afternoon. I hope you ___ a good weekend. (have) | [{have / had / would have}] |
+| We lost the case last month. I wish we ___ more evidence. (submit) | [had submitted] |
+| There is no name on the envelope. I wish I ___ who sent it. (know) | [knew] |
+| It's Friday afternoon. I hope you ___ a good weekend. (have) | [have / will have] |
+| It's Monday morning. I hope you ___ a good weekend. (have) | [had / have had] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1, על הראיות, כבר הפסדנו בתיק, וזו חרטה על משהו שכבר קרה. לכן אחרי wish באים had והצורה השלישית, had submitted. עבר פשוט, submitted, היה מדבר על המצב עכשיו, ולא על מה שקרה בתיק. גם would submit לא מתאים, כי would אחרי wish לא מדבר על מה שכבר קרה.
+בשורה 1, על הראיות, כבר הפסדנו בתיק, וזו חרטה על משהו שכבר קרה. לכן אחרי wish באים had והצורה השלישית, had submitted. עבר פשוט, submitted, היה מדבר על המצב עכשיו, ולא על מה שקרה בתיק.
 
-בשורה 2, על התשובה, מדובר במשאלה על המצב עכשיו: אני לא יודע אותה. לכן אחרי wish בא עבר פשוט, knew. הצורה know היא הווה, והיא לא אומרת שזה לא המצב. הצורה would know לא מתאימה, כי אחרי wish כותבים would רק כשרוצים שמישהו אחר, או משהו אחר, ישנה את מה שהוא עושה. במשפט הזה מדובר במה שאני עצמי לא יודע.
+בשורה 2, על המעטפה, מדובר במשאלה על המצב עכשיו: אני לא יודע מי שלח אותה. לכן אחרי wish בא עבר פשוט, knew. המשלוח אמנם היה בעבר, אבל מה שחסר לי הוא הידיעה עכשיו.
 
-בשורה 3, על סוף השבוע, מדובר ביום שישי אחר הצהריים. סוף השבוע עוד לפנינו, והוא יכול להיות טוב. לכן כתוב hope, ואחריו בא הפועל בזמן האמיתי שלו, have. עבר, כמו had, היה מתאים רק אחרי שסוף השבוע נגמר, למשל במייל ביום שני. גם would have לא מתאים, כי כשמדובר בעתיד, הפועל שאחרי hope בא בהווה או עם will.
+בשורה 3 היום הוא יום שישי, וסוף השבוע עוד לפנינו. אחרי hope בא הפועל בזמן האמיתי שלו, ועל העתיד אפשר לכתוב הווה, have, או עתיד, will have.
+
+בשורה 4 היום הוא יום שני, וסוף השבוע כבר נגמר. אני עוד לא יודע איך הוא עבר עליך, ולכן כתוב hope, ואחריו עבר, had. גם have had תקין.
 
 </details>
 
@@ -1580,18 +1625,20 @@ We recommend that the company ___ the bank guarantee before June.
 
 באיזה משפט צריך לתקן משהו?
 
-- א׳. I hope the meeting went well.
-- ב׳. I wish we didn't sign that lease last year.
-- ג׳. I wish I knew the answer to this question.
+- א׳. I hope the hearing went well for your client yesterday.
+- ב׳. We wish to thank you for your patience.
+- ג׳. I wish we didn't accept that offer last month.
+- ד׳. I wish the landlord would answer our emails.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ג׳**
 
-- **א׳.** המשפט תקין. הפגישה כבר הייתה, אבל עוד לא ידוע לי איך עברה. לכן כותבים hope, ואחריו עבר פשוט.
-- **ב׳.** נכון, את המשפט הזה צריך לתקן. חתמנו על חוזה השכירות בשנה שעברה, וזו חרטה על משהו שכבר קרה. לכן אחרי wish כותבים had ואחריו את הצורה השלישית, ובשלילה hadn't signed.
-- **ג׳.** המשפט תקין. אני לא יודע את התשובה עכשיו, ולכן אחרי wish בא עבר פשוט, knew.
+- **א׳.** המשפט תקין. הדיון כבר היה, אבל הכותב עוד לא יודע איך הוא עבר. לכן כתוב hope, ואחריו עבר פשוט, went.
+- **ב׳.** המשפט תקין. מיד אחרי wish בא to ופועל, ואז פירוש המילה הוא ״מבקש״, בניסוח רשמי. זו לא משאלה, ולכן אין עבר.
+- **ג׳.** נכון, את המשפט הזה צריך לתקן. קיבלנו את ההצעה בחודש שעבר, וזו חרטה על משהו שכבר קרה. לכן אחרי wish כותבים had ואחריו את הצורה השלישית, ובשלילה hadn't. כך נראה המשפט אחרי התיקון: I wish we hadn't accepted that offer last month.
+- **ד׳.** המשפט תקין. הכותב מתלונן על כך שבעל הנכס לא עונה, ורוצה שהוא ישנה את מה שהוא עושה. במקרה כזה כותבים would אחרי wish.
 
 העיקרון: עבר פשוט אחרי wish מדבר על המצב עכשיו. בחרטה על משהו שכבר קרה כותבים אחרי wish את had, ואחריו את הצורה השלישית.
 
@@ -1607,20 +1654,49 @@ I wish our insurance covered this kind of damage.
 
 מה אפשר להבין מהמשפט?
 
-- א׳. הביטוח לא מכסה נזק כזה, והלקוח מצטער על כך.
-- ב׳. הביטוח כיסה נזק כזה בעבר, והיום הוא כבר לא מכסה.
-- ג׳. הלקוח עוד לא יודע אם הביטוח מכסה נזק כזה.
+- א׳. הביטוח כיסה נזק כזה בעבר, והיום הוא כבר לא מכסה.
+- ב׳. הלקוח עוד לא יודע אם הביטוח מכסה נזק כזה.
+- ג׳. הלקוח מבקש לכתוב לחברת הביטוח, ולדרוש שתכסה את הנזק.
+- ד׳. הביטוח לא מכסה נזק כזה, והלקוח מצטער על כך.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** נכון. אחרי wish כתוב covered, צורה של עבר, והיא מתארת מצב שונה מהמצב היום. היום אין כיסוי לנזק כזה.
-- **ב׳.** הצורה covered נראית כמו עבר, אבל אחרי wish היא לא מספרת על העבר. היא מראה שהמצב היום שונה ממה שהלקוח רוצה.
-- **ג׳.** כשעוד לא יודעים ומקווים, כותבים hope. מי שכותב wish עם צורה של עבר יודע שהמצב היום לא כמו שהוא רוצה.
+- **א׳.** הצורה covered נראית כמו עבר, אבל אחרי wish היא לא מספרת על העבר. היא מראה שהמצב היום שונה ממה שהלקוח רוצה.
+- **ב׳.** כשעוד לא יודעים ומקווים, כותבים hope. מי שכותב wish עם צורה של עבר יודע שהמצב היום לא כמו שהוא רוצה.
+- **ג׳.** המילה wish פירושה ״מבקש״ רק כשמיד אחריה בא to ופועל. במשפט הזה באים אחריה נושא ופועל בעבר, ולכן זו משאלה, ולא בקשה לעשות משהו.
+- **ד׳.** נכון. אחרי wish כתוב covered, צורה של עבר, והיא מתארת מצב שונה מהמצב היום. היום אין כיסוי לנזק כזה.
 
 העיקרון: אחרי wish, צורה של עבר פשוט מתארת מצב שהיינו רוצים שיהיה היום, אבל הוא לא קיים.
+
+</details>
+
+#### שאלה 4
+
+**מיומנות** · wish: איזו צורה
+
+הלקוח ביקש מהבנק עוד זמן לפרוע את ההלוואה, והבנק עוד לא החליט. כוונת הכותב היא לומר ללקוח שיש סיכוי שהבנק יסכים, ושהוא מקווה שכך יהיה.
+
+איזה משפט מתאים למייל?
+
+- א׳. I wish the bank granted the extension.
+- ב׳. I hope the bank grants the extension.
+- ג׳. I wish the bank will grant the extension.
+- ד׳. I hope the bank granted the extension.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ב׳**
+
+- **א׳.** המשפט תקין מבחינת הצורה, אבל הוא אומר משהו אחר: עבר פשוט אחרי wish אומר ״זה לא המצב״. הלקוח היה מבין שהעניין אבוד, כשבעצם הבנק עוד לא החליט.
+- **ב׳.** נכון. הבנק עוד יכול להסכים, ולכן זו תקווה, hope. אחרי hope כותבים את הפועל בזמן האמיתי שלו, ועל החלטה שעוד תבוא אפשר לכתוב הווה, grants.
+- **ג׳.** אחרי wish לא כותבים will, כי will לא אומר ״זה לא המצב״. וחוץ מזה, הבנק עוד יכול להסכים, ולכן כותבים hope.
+- **ד׳.** המשפט תקין מבחינת הצורה, אבל עבר פשוט אחרי hope אומר שההחלטה כבר התקבלה, ורק הכותב עוד לא יודע מה היא. לפי המצב, הבנק עוד לא החליט.
+
+העיקרון: כשמשהו עוד יכול לקרות, כותבים hope, ואחריו את הפועל בזמן שמתאים לאירוע. עבר אחרי hope מתאים רק לאירוע שכבר היה.
 
 </details>
 
@@ -1939,6 +2015,7 @@ It's high time the parties ___ the dispute.
 - א׳. settle
 - ב׳. will settle
 - ג׳. settled
+- ד׳. to settle
 
 <details>
 <summary>פתח משוב</summary>
@@ -1948,6 +2025,7 @@ It's high time the parties ___ the dispute.
 - **א׳.** בתשובה הזו הפועל בא כמו שהוא, אולי כי המשפט מזכיר את המבנה של suggest that משיעור 8, שבו הפועל באמת בא כמו שהוא. אבל מיד אחרי הביטוי באים הצדדים, הנושא, ולכן הפועל צריך להיות בעבר פשוט.
 - **ב׳.** המילה will היא עתיד. כשמיד אחרי הביטוי בא הנושא, לא כותבים עתיד אלא עבר פשוט, גם כשהסכסוך עוד לא הוסדר.
 - **ג׳.** נכון. מיד אחרי הביטוי באים הצדדים, שהם מי שצריכים להסדיר את הסכסוך, ולכן הפועל בעבר פשוט, settled. המילה high מוסיפה ״כבר מזמן״: הסכסוך היה צריך להיות מוסדר מזמן.
+- **ד׳.** הצורה to settle מתאימה כשיש for לפני הצדדים, או כשלא בא אף אחד אחרי הביטוי. במשפט הזה הצדדים באים מיד אחרי הביטוי, בלי for.
 
 העיקרון:
 
@@ -1960,27 +2038,27 @@ It's high time the parties ___ the dispute.
 
 **מיומנות** · it's time ו-would rather: איזו צורה
 
-הצורה משתנה ממשפט למשפט. בחר את הצורה המתאימה.
+בחר את הצורה המתאימה בכל שורה.
 
 | משפט | השלמה |
 | --- | --- |
-| It's time we ___ a decision on the appeal. (make) | [{made / will make / to make}] |
-| It's time ___ a decision on the appeal. (make) | [{to make / made / making}] |
-| I'd rather ___ the client myself. (call) | [{call / to call / called}] |
-| I'd rather you ___ the client yet. (not / call) | [{didn't call / won't call / not to call}] |
+| It's time we ___ a decision on the appeal. (make) | [{made / will make / to make / have made}] |
+| It's time ___ a decision on the appeal. (make) | [{to make / made / making / make}] |
+| I'd rather ___ the client myself. (call) | [{call / to call / called / calling}] |
+| I'd rather you ___ the client yet. (not / call) | [{didn't call / won't call / not to call / not calling}] |
 
 <details>
 <summary>פתח משוב</summary>
 
 כדי לבחור את הצורה בכל שורה, שואלים מה בא מיד אחרי it's time או would rather.
 
-בשורה 1, על ההחלטה שאנחנו צריכים לקבל, בא מיד אחרי הביטוי we, והוא הנושא. לכן הפועל בעבר פשוט, made. הצורה will make היא עתיד, ובמבנה הזה לא כותבים עתיד. הצורה to make מתאימה רק כשאין אף אחד מיד אחרי הביטוי, או כשיש for לפני הנושא.
+בשורה 1, על ההחלטה שאנחנו צריכים לקבל, בא מיד אחרי הביטוי we, והוא הנושא. לכן הפועל בעבר פשוט, made. הצורה will make היא עתיד, ובמבנה הזה לא כותבים עתיד. הצורה have made אומרת שההחלטה כבר התקבלה, אבל היא עוד לא התקבלה. הצורה to make מתאימה רק כשאין אף אחד מיד אחרי הביטוי, או כשיש for לפני הנושא.
 
-בשורה 2, על אותה החלטה, לא כתוב מי צריך לקבל אותה. לא בא אף אחד מיד אחרי הביטוי, ולכן כותבים to ופועל, to make. עבר פשוט בא רק כשמיד אחרי הביטוי בא הנושא. הצורה making לא באה אחרי it's time.
+בשורה 2, על אותה החלטה, לא כתוב מי צריך לקבל אותה. לא בא אף אחד מיד אחרי הביטוי, ולכן כותבים to ופועל, to make. עבר פשוט בא רק כשמיד אחרי הביטוי בא הנושא. הצורות make ו-making לא באות ישר אחרי it's time.
 
-בשורה 3 אני מעדיף להתקשר ללקוח בעצמי, כלומר מי שמעדיף הוא גם מי שיתקשר. לכן לא כותבים אותו שוב אחרי הביטוי, והפועל בא בלי to, call. הצורה to call שגויה, כי אחרי would rather לא כותבים to. עבר פשוט, כמו called, בא רק כשמיד אחרי הביטוי בא הנושא, כמו you.
+בשורה 3 אני מעדיף להתקשר ללקוח בעצמי, כלומר מי שמעדיף הוא גם מי שיתקשר. לכן לא כותבים אותו שוב אחרי הביטוי, והפועל בא בלי to, call. הצורות to call ו-calling שגויות, כי אחרי would rather הפועל בא כמו שהוא. עבר פשוט, כמו called, בא רק כשמיד אחרי הביטוי בא הנושא, כמו you.
 
-בשורה 4 אני מעדיף שעוד לא תתקשר ללקוח. מיד אחרי הביטוי בא you, והוא הנושא. לכן הפועל בעבר פשוט, ובשלילה כותבים didn't call. הצורה not to call שגויה, כי אחרי would rather לא בא to. הצורה won't call היא עתיד, ובמבנה הזה לא כותבים עתיד.
+בשורה 4 אני מעדיף שעוד לא תתקשר ללקוח. מיד אחרי הביטוי בא you, והוא הנושא. לכן הפועל בעבר פשוט, ובשלילה כותבים didn't call. הצורה not to call שגויה, כי אחרי would rather לא בא to. הצורה won't call היא עתיד, ובמבנה הזה לא כותבים עתיד. הצורה not calling שגויה, כי הנושא צריך אחריו פועל בעבר, ולא ing.
 
 </details>
 
@@ -1990,20 +2068,22 @@ It's high time the parties ___ the dispute.
 
 באיזה משפט צריך לתקן משהו?
 
-- א׳. I was wondering if you had time for a call.
-- ב׳. We would be grateful if you could confirm receipt.
-- ג׳. I was wondering if could you call me tomorrow.
+- א׳. I was wondering whether could we move the call to Monday.
+- ב׳. We would be grateful if you would confirm receipt.
+- ג׳. I was wondering if you were free this afternoon.
+- ד׳. We would like the accountant to join the meeting on Thursday.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** המשפט תקין. צורת העבר had רק מרככת את הבקשה, ואחרי if המילים באות בסדר של משפט רגיל: קודם you, ואחריו had.
-- **ב׳.** המשפט תקין. המילה could מרככת את הבקשה לאשר שהמסמך התקבל.
-- **ג׳.** נכון, במשפט הזה צריך לתקן. המילה could באה בו לפני you, בסדר של שאלה. אבל אחרי was wondering if המילים באות בסדר של משפט רגיל, ולכן צריך לכתוב קודם you, ואחריו could.
+- **א׳.** נכון, במשפט הזה צריך לתקן. המילה could באה בו לפני we, בסדר של שאלה. אבל אחרי was wondering באה שאלה בתוך משפט אחר, ולכן המילים באות בסדר של משפט רגיל. כך נראה המשפט אחרי התיקון: I was wondering whether we could move the call to Monday.
+- **ב׳.** המשפט תקין. בבקשה מנומסת המילה would יכולה לבוא גם אחרי if, כי פירושה כאן ״תואיל״. זה לא מצב דמיוני.
+- **ג׳.** המשפט תקין. צורת העבר were רק מרככת את השאלה, אף שמדובר באחר הצהריים של היום. סדר המילים רגיל: קודם you, ואחריו were.
+- **ד׳.** המשפט תקין. אחרי would like כתוב מי צריך להצטרף, ואחריו to ופועל, to join.
 
-העיקרון: אחרי was wondering if כותבים בסדר של משפט רגיל, ולא של שאלה: קודם you, ואחריו הפועל.
+העיקרון: אחרי was wondering, גם עם if וגם עם whether, כותבים בסדר של משפט רגיל, ולא של שאלה: קודם הנושא, ואחריו הפועל.
 
 </details>
 
@@ -2013,22 +2093,24 @@ It's high time the parties ___ the dispute.
 
 באיזה משפט צריך לתקן משהו?
 
-- א׳. I would like to speak to you about the draft.
-- ב׳. I'd rather review the draft myself.
-- ג׳. I would like speak to you about the draft.
+- א׳. I'd rather review the draft myself.
+- ב׳. We would like a copy of the signed lease.
+- ג׳. Would you like to join the call tomorrow?
+- ד׳. I would like that you review the draft.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** המשפט תקין. אחרי would like, ״הייתי רוצה״, בא to ופועל, to speak.
-- **ב׳.** המשפט תקין. מי שמעדיף הוא גם מי שיעבור על הטיוטה, ולכן אחרי would rather בא הפועל בלי to, review.
-- **ג׳.** נכון, במשפט הזה צריך לתקן, כי חסר בו to. אחרי would like בא to ופועל, ולכן כותבים to speak.
+- **א׳.** המשפט תקין. מי שמעדיף הוא גם מי שיעבור על הטיוטה, ולכן אחרי would rather בא הפועל בלי to, review.
+- **ב׳.** המשפט תקין. אחרי would like יכול לבוא גם דבר שמבקשים, בלי פועל. במשפט הזה מבקשים עותק של חוזה השכירות.
+- **ג׳.** המשפט תקין. זו שאלה מנומסת על מה שהנמען רוצה, ואחרי like בא to ופועל, to join.
+- **ד׳.** נכון, במשפט הזה צריך לתקן. הוא מתרגם מילה במילה את ״הייתי רוצה שתעבור״. באנגלית לא כותבים that אחרי would like, אלא את מי שיעשה את הפעולה, ואחריו to ופועל. כך נראה המשפט אחרי התיקון: I would like you to review the draft.
 
 העיקרון:
 
-- אחרי would like כותבים to ופועל.
+- אחרי would like כותבים to ופועל, או דבר שמבקשים. כשרוצים שמישהו אחר יעשה את הפעולה, כותבים אותו לפני to.
 - אחרי would rather, כשלא בא אחריו אף אחד, כותבים את הפועל בלי to.
 
 </details>
@@ -2037,14 +2119,14 @@ It's high time the parties ___ the dispute.
 
 **מיומנות** · it's time ו-would rather: איזו צורה
 
-הקלד בכל תא את הצורה של הפועל שבסוגריים שמתאימה למשפט. לפעמים זו מילה אחת, ולפעמים שתיים, כשלפני הפועל צריכה לבוא עוד מילה.
+הקלד בכל תא את הצורה המתאימה של הפועל שבסוגריים. בכל שורה חסרות מילה אחת או שתיים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
 | It's time we ___ the client about the delay. (tell) | [told] |
 | The case is over. It's time for us ___ the file. (close) | [to close] |
 | I would like ___ a call with you this week. (schedule) | [to schedule] |
-| It's high time the other side ___ our letter. (answer) | [answered] |
+| Please don't send the letter yet. I'd rather ___ it again myself first. (check) | [check] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -2055,7 +2137,7 @@ It's high time the parties ___ the dispute.
 
 בשורה 3, על קביעת השיחה, כתוב would like, ״הייתי רוצה״. אחריו בא to ופועל, to schedule.
 
-בשורה 4, על המכתב, בא מיד אחרי הביטוי הצד השני, והוא הנושא. לכן הפועל בעבר פשוט, answered, אף שהצד השני עוד לא ענה. המילה high רק מוסיפה ״כבר מזמן״, ולא משנה את צורת הפועל.
+בשורה 4, על המכתב, מי שמעדיף הוא גם מי שיבדוק. לא בא אף אחד מיד אחרי would rather, ולכן הפועל בא כמו שהוא, check, בלי to ובלי עבר. בשורה הזאת צריך להבחין בין would rather לבין would like, שאחריו כן כותבים to.
 
 </details>
 
@@ -2065,22 +2147,24 @@ It's high time the parties ___ the dispute.
 
 השלם את המשפט:
 
-I suggest that she ___ the client first.
+She hasn't spoken to the client yet. I suggest that she ___ him before the meeting.
 
 - א׳. called
 - ב׳. calls
-- ג׳. call
+- ג׳. to call
+- ד׳. call
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** עבר פשוט בא אחרי it's time ו-would rather, כשמיד אחריהם בא הנושא. אחרי suggest that לא כותבים את הפועל בעבר.
+- **א׳.** עבר פשוט בא אחרי it's time ו-would rather, כשמיד אחריהם בא הנושא. אחרי suggest that, כשמציעים פעולה, לא כותבים את הפועל בעבר.
 - **ב׳.** במשפט רגיל כותבים she calls, עם s. אבל אחרי suggest that הפועל בא כמו שהוא, בלי s.
-- **ג׳.** נכון. מציעים שהיא תעשה משהו, ולכן אחרי suggest that בא הפועל כמו שהוא, call, גם כשמדובר באדם אחד.
+- **ג׳.** אחרי suggest that והנושא לא כותבים to. המבנה עם to מתאים אחרי it's time, כשיש for לפני מי שיעשה את הפעולה.
+- **ד׳.** נכון. מציעים שהיא תעשה משהו, ולכן אחרי suggest that בא הפועל כמו שהוא, call, גם כשמדובר באדם אחד.
 
-העיקרון: אחרי suggest that הפועל בא כמו שהוא, בלי s ובלי עבר.
+העיקרון: אחרי suggest that הפועל בא כמו שהוא, בלי s, בלי to ובלי עבר.
 
 </details>
 
@@ -2088,22 +2172,24 @@ I suggest that she ___ the client first.
 
 **מיומנות** · wish: איזו צורה
 
-הפגישה עם הלקוח הלכה רע, כי לא התכוננתי מספיק. השלם את המשפט:
+השלם את המשפט:
 
-I wish I ___ more carefully for the meeting.
+The meeting with the client went badly. I wish I ___ for it more carefully.
 
-- א׳. had prepared
+- א׳. have prepared
 - ב׳. prepared
-- ג׳. would prepare
+- ג׳. had prepared
+- ד׳. would prepare
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ג׳**
 
-- **א׳.** נכון. הפגישה כבר הייתה, וזו חרטה על משהו שקרה. לכן אחרי wish כותבים had ואחריו את הצורה השלישית, had prepared.
+- **א׳.** הצורה have prepared מחברת את העבר להווה, והיא לא באה בחרטה עם wish. במקום have כותבים had.
 - **ב׳.** עבר פשוט אחרי wish מדבר על המצב עכשיו, אבל הפגישה עם הלקוח כבר הייתה.
-- **ג׳.** אחרי wish כותבים would רק כשרוצים שמישהו אחר, או משהו אחר, ישנה את מה שהוא עושה. במשפט הזה אני מתחרט על משהו שאני עצמי לא עשיתי, והוא כבר קרה.
+- **ג׳.** נכון. הפגישה כבר הייתה, וזו חרטה על משהו שלא עשיתי לפניה. לכן אחרי wish כותבים had ואחריו את הצורה השלישית, had prepared.
+- **ד׳.** אחרי wish כותבים would רק כשרוצים שמישהו אחר, או משהו אחר, ישנה את מה שהוא עושה. במשפט הזה אני מתחרט על משהו שאני עצמי לא עשיתי, וההזדמנות כבר עברה.
 
 העיקרון: בחרטה על משהו שכבר קרה, כותבים אחרי wish את had ואחריו את הצורה השלישית.
 
@@ -2115,27 +2201,28 @@ I wish I ___ more carefully for the meeting.
 
 **מיומנות** · it's time ו-would rather: איזו צורה
 
-השלם את המשפט:
+הקלד בכל תא את הצורה המתאימה של הפועל שבסוגריים. בכל שורה חסרות מילה אחת או שתיים.
 
-It's time for the team ___ a break.
-
-- א׳. took
-- ב׳. to take
-- ג׳. take
+| משפט | הצורה הנכונה |
+| --- | --- |
+| It's time for the team ___ a break. (take) | [to take] |
+| It's time the team ___ a break. (take) | [took] |
+| The buyer would rather ___ in cash. (pay) | [pay] |
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+בשורה 1 הצוות הוא מי שייקח הפסקה, ולפניו בא for. במבנה הזה כותבים to ופועל, to take.
 
-- **א׳.** עבר פשוט בא רק כשהנושא בא מיד אחרי הביטוי. במשפט הזה יש for לפני הצוות.
-- **ב׳.** נכון. הצוות הוא מי שייקח הפסקה, ולפניו בא for. במבנה הזה כותבים to ופועל, to take.
-- **ג׳.** בתשובה הזו חסר to. אחרי for והצוות כותבים to לפני הפועל.
+בשורה 2 המשמעות דומה, אבל אין for, והצוות בא מיד אחרי הביטוי. לכן הוא הנושא של הפועל, והפועל בא בעבר פשוט, took. העבר לא אומר שההפסקה כבר הייתה, אלא שזה עדיין לא המצב.
+
+בשורה 3 הקונה הוא גם מי שמעדיף וגם מי שישלם. לא בא אף אחד מיד אחרי would rather, ולכן הפועל בא כמו שהוא, pay, בלי to.
 
 העיקרון:
 
 - אם הנושא בא מיד אחרי it's time, כותבים את הפועל בעבר פשוט.
 - אם בא for לפני מי שיעשה את הפעולה, כותבים to ופועל.
+- אם לא בא אף אחד אחרי would rather, כותבים את הפועל בלי to.
 
 </details>
 
@@ -2143,24 +2230,24 @@ It's time for the team ___ a break.
 
 **מיומנות** · it's time ו-would rather: איזו צורה
 
-המשפט הבא נכתב במייל לעמית במשרד. השלם אותו:
+הלקוח ביקש שהמשרד שלנו לא יחשוף את ההצעה. איך תכתוב את זה לעמית במשרד?
 
-The client would rather we ___ the settlement offer to the press.
-
-- א׳. didn't disclose
-- ב׳. don't disclose
-- ג׳. not to disclose
+- א׳. The client would rather we didn't disclose the offer.
+- ב׳. The client would rather not disclose the offer.
+- ג׳. The client would rather we won't disclose the offer.
+- ד׳. The client would rather us not to disclose the offer.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - א׳**
 
-- **א׳.** נכון. הלקוח מעדיף שלא נחשוף את ההצעה לעיתונות. מיד אחרי הביטוי בא we, הנושא. לכן הפועל בעבר פשוט, ובשלילה כותבים didn't disclose.
-- **ב׳.** בתשובה הזו הפועל בהווה. אבל כשמיד אחרי would rather בא הנושא, כותבים את הפועל בעבר פשוט. בדיבור לא פורמלי שומעים לפעמים הווה, אבל במייל ובמסמך כותבים עבר.
-- **ג׳.** בתשובה הזו בא to. אחרי would rather לא כותבים to, וכשמיד אחריו בא הנושא, הפועל בעבר פשוט.
+- **א׳.** נכון. הלקוח מעדיף שאנחנו לא נחשוף את ההצעה. מיד אחרי הביטוי בא we, הנושא. לכן הפועל בעבר פשוט, ובשלילה כותבים didn't disclose.
+- **ב׳.** המשפט תקין, אבל הוא אומר משהו אחר. לא בא בו אף אחד אחרי would rather, ולכן מי שמעדיף הוא גם מי שלא יחשוף: הלקוח עצמו. לפי המצב, הבקשה היא שהמשרד שלנו לא יחשוף.
+- **ג׳.** המילה won't היא עתיד, כמו בעברית ״שלא נחשוף״. כשמיד אחרי would rather בא הנושא, כותבים את הפועל בעבר פשוט.
+- **ד׳.** אחרי would rather לא כותבים to. מי שיעשה את הפעולה בא כנושא, we, ואחריו הפועל בעבר פשוט.
 
-העיקרון: אם מיד אחרי would rather בא הנושא, כותבים את הפועל בעבר פשוט.
+העיקרון: אם מיד אחרי would rather בא הנושא, כותבים את הפועל בעבר פשוט. אם לא בא אף אחד, מי שמעדיף הוא גם מי שעושה את הפעולה.
 
 </details>
 
@@ -2168,27 +2255,28 @@ The client would rather we ___ the settlement offer to the press.
 
 **מיומנות** · בקשה מנומסת: איזו צורה
 
-השלם את הבקשה:
+ביום שני קיבלת את המשפט הזה במייל:
 
-I was wondering whether ___ free for a call on Thursday.
+I was wondering whether you were free for a call this Thursday.
 
-- א׳. were you
-- ב׳. are you
-- ג׳. you were
+מה הכותב אומר לך?
+
+- א׳. הוא שואל אם היית פנוי לשיחה ביום חמישי שעבר.
+- ב׳. הוא שואל אם תהיה פנוי לשיחה ביום חמישי הקרוב.
+- ג׳. הוא מצטער על כך שלא תהיה פנוי ביום חמישי הקרוב.
+- ד׳. הוא מספר שפעם רצה לקבוע שיחה, והיום כבר לא.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ב׳**
 
-- **א׳.** בתשובה הזו הפועל בא לפני you, בסדר של שאלה. אבל המשפט שאחרי whether הוא שאלה בתוך משפט אחר, ולכן המילים באות בסדר של משפט רגיל: קודם you, ואחריו הפועל.
-- **ב׳.** גם בתשובה הזו הפועל בא לפני you, בסדר של שאלה. אחרי whether כותבים קודם you, ואחריו הפועל.
-- **ג׳.** נכון. אתה מבקש לקבוע שיחה ליום חמישי הקרוב, כלומר מדובר בעתיד. צורת העבר were רק מרככת את הבקשה. אחרי whether, שפירושו ״האם״, המילים באות בסדר של משפט רגיל: קודם you, ואחריו were.
+- **א׳.** הצורה were נראית כמו עבר, אבל בבקשה מנומסת היא לא מספרת על העבר. המשפט נכתב ביום שני, ומדבר על יום חמישי של אותו שבוע.
+- **ב׳.** נכון. הכותב רוצה לקבוע שיחה ליום חמישי הקרוב. צורות העבר was wondering ו-were רק מרככות את הבקשה.
+- **ג׳.** צער על משהו שאינו המצב כותבים עם wish. הצירוף was wondering פירושו ״תהיתי״, והוא פותח שאלה.
+- **ד׳.** הצירוף was wondering כתוב בעבר, אבל הכותב רוצה לקבוע את השיחה עכשיו. גם בעברית כותבים ״רציתי לשאול״ כששואלים עכשיו.
 
-העיקרון:
-
-- כשמבקשים משהו בנימוס, הצירוף was wondering והעבר שאחריו רק מרככים את הבקשה. הם לא מדברים על העבר.
-- אחרי whether או if כותבים בסדר של משפט רגיל, ולא של שאלה: קודם you, ואחריו הפועל.
+העיקרון: כשמבקשים משהו בנימוס, הצירוף was wondering והעבר שאחריו רק מרככים את הבקשה. הם לא מדברים על העבר.
 
 </details>
 
@@ -2196,25 +2284,25 @@ I was wondering whether ___ free for a call on Thursday.
 
 **מיומנות** · it's time ו-would rather: איזו צורה
 
-בכל משפט יש ביטוי שמדבר על מה שצריך לקרות. בחר את הצורה המתאימה של check.
+בחר את הצורה המתאימה של check בכל שורה.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| I suggest that he ___ the contract first. (check) | [{check / checked / checks}] |
-| I'd rather he ___ the contract first. (check) | [{checked / checks / will check}] |
-| It's time he ___ the contract. (check) | [{checked / check / checks}] |
-| I recommend ___ the contract first. (check) | [{checking / to check / checked}] |
+| I suggest that he ___ the contract first. (check) | [{check / checked / checks / to check}] |
+| I'd rather he ___ the contract first. (check) | [{checked / to check / will check / has checked}] |
+| It's time he ___ the contract. (check) | [{checked / to check / will check / has checked}] |
+| I recommend ___ the contract first. (check) | [{checking / to check / checked / check}] |
 
 <details>
 <summary>פתח משוב</summary>
 
 כל המשפטים מדברים על בדיקה של חוזה שצריכה לקרות, אבל כל ביטוי בא עם צורה משלו. שורות 1 ו-4 חוזרות לשיעורים 7 ו-8, שעסקו בהצעה ובהמלצה.
 
-בשורה 1, על ההצעה, בא אחרי suggest that הנושא, he. בשיעור 8 למדנו שבמבנה הזה הפועל בא כמו שהוא, בלי s בסוף, גם כשמדובר באדם אחד. לכן כותבים check, ולא checks. הצורה checked היא עבר, והיא לא באה אחרי suggest that.
+בשורה 1, על ההצעה, בא אחרי suggest that הנושא, he. בשיעור 8 למדנו שבמבנה הזה הפועל בא כמו שהוא, בלי s בסוף, גם כשמדובר באדם אחד. לכן כותבים check, ולא checks. הצורות checked ו-to check לא באות במבנה הזה כשמציעים פעולה.
 
-בשורה 2, על ההעדפה, ובשורה 3, עם ״הגיע הזמן״, בא מיד אחרי הביטוי הנושא, he. לכן הפועל בעבר פשוט, checked. הצורות checks ו-will check הן הווה ועתיד, ובמבנה הזה לא כותבים אותן. גם check שגוי בשורה 3. הצורה בלי s מתאימה אחרי suggest that, אבל כשהנושא בא מיד אחרי it's time כותבים עבר פשוט.
+בשורה 2, על ההעדפה, ובשורה 3, עם ״הגיע הזמן״, בא מיד אחרי הביטוי הנושא, he. לכן הפועל בעבר פשוט, checked. הצורה will check היא עתיד, ובמבנה הזה לא כותבים אותה. הצורה has checked מספרת על בדיקה שכבר נעשתה, אבל הבדיקה עוד לא נעשתה. הצורה to check מתאימה אחרי it's time רק כשיש for לפני מי שיבדוק, ואחרי would rather היא לא באה בכלל.
 
-בשורה 4, על ההמלצה, לא כתוב מי יבדוק את החוזה. בשיעור 7 למדנו שאחרי recommend, כשלא כתוב מי יעשה את הפעולה, בא הפועל עם ing. לכן כותבים checking. אחרי recommend לא כותבים to ופועל, ולכן to check שגוי. הצורה checked היא עבר, והיא לא באה אחרי recommend.
+בשורה 4, על ההמלצה, לא כתוב מי יבדוק את החוזה. בשיעור 7 למדנו שאחרי recommend, כשלא כתוב מי יעשה את הפעולה, בא הפועל עם ing. לכן כותבים checking. אחרי recommend לא כותבים to ופועל, ולכן to check שגוי. גם הצורות check ו-checked לא באות ישר אחרי recommend.
 
 </details>
 
@@ -2225,23 +2313,25 @@ I was wondering whether ___ free for a call on Thursday.
 בקשה במייל ללקוח. איזה משפט כתוב נכון?
 
 - א׳. I was wondering if could you send me the signed copy by Friday.
-- ב׳. I was wondering if you could send me the signed copy by Friday.
-- ג׳. I was wondering if you could to send me the signed copy by Friday.
+- ב׳. I would like you send me the signed copy by Friday.
+- ג׳. I would be grateful if you could to send me the signed copy by Friday.
+- ד׳. I was wondering if you could send me the signed copy by Friday.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** בתשובה הזו could בא לפני you, כמו בשאלה. אבל המשפט שאחרי if הוא שאלה בתוך משפט אחר, ולכן המילים באות בסדר של משפט רגיל, ולא בסדר של שאלה. קודם בא you, ואחריו could.
-- **ב׳.** נכון. אתה מבקש מהלקוח לשלוח עותק חתום עד יום שישי, כלומר הבקשה היא על העתיד. הצירוף was wondering והמילה could רק מרככים אותה. אחרי if המילים באות בסדר של משפט רגיל: קודם you, ואחריו could.
-- **ג׳.** בתשובה הזו סדר המילים נכון, אבל אחרי could בא to. אחרי could כותבים את הפועל בלי to, send.
+- **א׳.** בתשובה הזו could בא לפני you, כמו בשאלה. אבל המשפט שאחרי if הוא שאלה בתוך משפט אחר, ולכן המילים באות בסדר של משפט רגיל: קודם you, ואחריו could.
+- **ב׳.** בתשובה הזו חסר to. כשרוצים שמישהו אחר יעשה משהו, כותבים אחרי would like את האדם, ואחריו to ופועל: I would like you to send me the signed copy by Friday.
+- **ג׳.** הפתיחה מנומסת ונכונה, וגם סדר המילים נכון, אבל אחרי could בא to. אחרי could כותבים את הפועל בלי to, send.
+- **ד׳.** נכון. אתה מבקש מהלקוח לשלוח עותק חתום עד יום שישי. הצירוף was wondering והמילה could רק מרככים את הבקשה, ואחרי if המילים באות בסדר של משפט רגיל: קודם you, ואחריו could.
 
 העיקרון:
 
-- כשמבקשים משהו בנימוס, הצירוף was wondering והמילה could רק מרככים את הבקשה. הם לא מדברים על העבר.
-- אחרי if כותבים בסדר של משפט רגיל, ולא של שאלה: קודם you, ואחריו הפועל.
+- אחרי was wondering if כותבים בסדר של משפט רגיל, ולא של שאלה.
 - אחרי could בא הפועל בלי to.
+- אחרי would like, כשמבקשים ממישהו אחר, כותבים אותו ואחריו to ופועל.
 
 </details>
 
@@ -2249,27 +2339,27 @@ I was wondering whether ___ free for a call on Thursday.
 
 **מיומנות** · wish: איזו צורה
 
-הצורה משתנה ממשפט למשפט. בחר את הצורה המתאימה.
+בחר את הצורה המתאימה בכל שורה.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| I wish I ___ Spanish. It would help with this client. (speak) | [{spoke / speak / will speak}] |
-| It's late. It's time the kids ___ to bed. (go) | [{went / will go / to go}] |
-| I'd rather we ___ by train. It's cheaper. (travel) | [{traveled / will travel / are traveling}] |
-| I hope it ___ sunny on Saturday. (be) | [{is / were / would be}] |
+| I wish I ___ Spanish. It would help with this client. (speak) | [{spoke / speak / will speak / would speak}] |
+| It's late. It's time the kids ___ to bed. (go) | [{went / will go / to go / have gone}] |
+| I'd rather we ___ by train. It's cheaper. (travel) | [{traveled / will travel / are traveling / to travel}] |
+| I hope it ___ sunny on Saturday. (be) | [{is / were / would be / be}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1, על הספרדית, מדובר במשאלה על המצב עכשיו: אני לא מדבר ספרדית. לכן אחרי wish בא עבר פשוט, spoke. הצורה speak היא הווה, והצורה will speak היא עתיד, ואף אחת מהן לא אומרת שזה לא המצב.
+בשורה 1, על הספרדית, מדובר במשאלה על המצב עכשיו: אני לא מדבר ספרדית. לכן אחרי wish בא עבר פשוט, spoke. הצורה speak היא הווה, והצורה will speak היא עתיד, ואף אחת מהן לא אומרת שזה לא המצב. גם would speak לא מתאים, כי על עצמנו לא כותבים would אחרי wish.
 
-בשורה 2, על השינה, באים מיד אחרי it's time הילדים, והם הנושא. לכן הפועל בעבר פשוט, went. הצורה will go היא עתיד, ובמבנה הזה לא כותבים עתיד. הצורה to go מתאימה רק כשיש for לפני הילדים:
+בשורה 2, על השינה, באים מיד אחרי it's time הילדים, והם הנושא. לכן הפועל בעבר פשוט, went. הצורה will go היא עתיד, ובמבנה הזה לא כותבים עתיד. הצורה have gone אומרת שהילדים כבר הלכו לישון. הצורה to go מתאימה רק כשיש for לפני הילדים:
 
 > It's time for the kids to go to bed. ✓
 
-בשורה 3, על הנסיעה ברכבת, בא מיד אחרי would rather הנושא, we. לכן הפועל בעבר פשוט, traveled. במבנה הזה לא כותבים עתיד או הווה, ולכן will travel ו-are traveling שגויות.
+בשורה 3, על הנסיעה ברכבת, בא מיד אחרי would rather הנושא, we. לכן הפועל בעבר פשוט, traveled. במבנה הזה לא כותבים עתיד או הווה, ולכן will travel ו-are traveling שגויות. גם to travel שגוי, כי אחרי would rather לא בא to.
 
-בשורה 4, על מזג האוויר, כתוב hope, כי עוד יכול להיות שבשבת יהיה שמשי. לכן לא כותבים כאן את הפועל בעבר, בשונה ממשאלה עם wish. כשהתקווה היא על העתיד, כותבים אחרי hope הווה או will, ומבין האפשרויות מתאים ההווה, is. אפשר היה לכתוב גם will be, אבל הצורה הזו לא מופיעה בין האפשרויות. הצורה were אומרת שזה לא המצב, ולכן היא מתאימה למשאלה עם wish, ולא לתקווה. גם would be לא מתאים, כי כשהתקווה היא על העתיד, כותבים אחרי hope הווה או will.
+בשורה 4, על מזג האוויר, כתוב hope, כי עוד יכול להיות שבשבת יהיה שמשי. כשהתקווה היא על העתיד, כותבים אחרי hope הווה או will, ומבין האפשרויות מתאים ההווה, is. הצורה were אומרת שזה לא המצב, ולכן היא מתאימה למשאלה עם wish. הצורות would be ו-be לא באות אחרי hope בתקווה על העתיד.
 
 </details>
 
@@ -2283,18 +2373,20 @@ I wish we had recorded that call.
 
 מה אפשר להבין מההודעה שלה?
 
-- א׳. השיחה הוקלטה, והעמיתה שמחה שיש הוכחה.
-- ב׳. העמיתה מבקשת להקליט את השיחה הבאה.
-- ג׳. השיחה לא הוקלטה, והעמיתה מצטערת על כך.
+- א׳. השיחה לא הוקלטה, והעמיתה מצטערת על כך.
+- ב׳. השיחה הוקלטה, והעמיתה שמחה שיש הוכחה.
+- ג׳. העמיתה מבקשת להקליט את השיחה הבאה.
+- ד׳. העמיתה לא זוכרת אם השיחה הוקלטה, ומקווה שכן.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** בגלל הצורה had recorded נדמה שההקלטה כבר נעשתה. אבל אחרי wish הצורה הזאת מתארת את ההפך ממה שקרה, ולכן אין הקלטה.
-- **ב׳.** ההודעה לא מדברת על העתיד. הצורה had recorded אחרי wish מתייחסת לשיחה שכבר הייתה.
-- **ג׳.** נכון. אחרי wish, הצורה had recorded מתארת דבר שלא קרה בעבר. העמיתה הייתה רוצה שהשיחה תוקלט, אבל את העבר כבר אי אפשר לשנות.
+- **א׳.** נכון. אחרי wish, הצורה had recorded מתארת דבר שלא קרה בעבר. העמיתה הייתה רוצה שהשיחה תוקלט, אבל את העבר כבר אי אפשר לשנות.
+- **ב׳.** בגלל הצורה had recorded נדמה שההקלטה כבר נעשתה. אבל אחרי wish הצורה הזאת מתארת את ההפך ממה שקרה, ולכן אין הקלטה.
+- **ג׳.** ההודעה לא מדברת על העתיד. הצורה had recorded אחרי wish מתייחסת לשיחה שכבר הייתה.
+- **ד׳.** כשעוד לא יודעים מה קרה ומקווים, כותבים hope, ולכן הייתה כתובה בהודעה תקווה כזאת: I hope we recorded that call. העמיתה כתבה wish, ולכן היא יודעת שאין הקלטה.
 
 העיקרון: כשאחרי wish באות had והצורה השלישית, המשפט מביע צער על העבר. מה שכתוב אחרי wish הוא ההפך ממה שקרה.
 
@@ -2364,19 +2456,20 @@ I wish we had recorded that call.
 
 מה נכון לגבי שורות 2 ו-13?
 
-- א׳. שתיהן תקינות.
-- ב׳. בשורה 13 צריך would have been במקום would be.
-- ג׳. בשורה 2 צריך would close במקום would have closed.
+- א׳. בשורה 13 צריך would have been במקום would be.
+- ב׳. בשורה 2 צריך would close במקום would have closed.
+- ג׳. שתיהן תקינות.
+- ד׳. בשורה 13 צריך signed במקום had signed.
 
 #### שאלה 2
 
 **מיומנות** · if על משהו שלא קרה: איזו צורה
 
-מה צריך לכתוב בשורה 3 במקום would have disclosed?
+בשורה 3 יש טעות אחת. הקלד את הצורה המתאימה של הפועל שבסוגריים. חסרות מילה אחת או שתיים.
 
-- א׳. disclosed
-- ב׳. would disclose
-- ג׳. had disclosed
+| שורה | התיקון |
+| --- | --- |
+| 3. If the buyer ___ its financing problems earlier, we would have accepted the second offer. (disclose) | [had disclosed] |
 
 #### שאלה 3
 
@@ -2386,8 +2479,8 @@ I wish we had recorded that call.
 
 | שורה | התיקון |
 | --- | --- |
-| 4. I wish we ___ on a larger deposit. (insist) | [{had insisted / insisted / would insist}] |
-| 7. I ___ the new buyer will agree to the same price. | [{hope / wish / would rather}] |
+| 4. I wish we ___ on a larger deposit. (insist) | [{had insisted / have insisted / would insist / would have insisted}] |
+| 7. I ___ the new buyer will agree to the same price. | [{hope / wish / would rather / want}] |
 
 #### שאלה 4
 
@@ -2395,19 +2488,21 @@ I wish we had recorded that call.
 
 מה נכון לגבי שורות 5 ו-6?
 
-- א׳. בשורה 5 צריך would have looked במקום would look.
-- ב׳. שתיהן תקינות.
-- ג׳. בשורה 6 צריך was במקום were.
+- א׳. שתיהן תקינות.
+- ב׳. בשורה 5 צריך would have looked במקום would look.
+- ג׳. בשורה 5 צריך have במקום had.
+- ד׳. בשורה 6 צריך am במקום were.
 
 #### שאלה 5
 
 **מיומנות** · it's time ו-would rather: איזו צורה
 
-מה צריך לכתוב בשורה 9 במקום doesn't contact?
+מה נכון לגבי שורה 9?
 
-- א׳. won't contact
-- ב׳. didn't contact
-- ג׳. not to contact
+- א׳. השורה תקינה.
+- ב׳. צריך won't contact במקום doesn't contact.
+- ג׳. צריך not to contact במקום doesn't contact.
+- ד׳. צריך didn't contact במקום doesn't contact.
 
 #### שאלה 6
 
@@ -2417,7 +2512,8 @@ I wish we had recorded that call.
 
 - א׳. צריך if you could send במקום if could you send.
 - ב׳. השורה תקינה.
-- ג׳. צריך if can you send במקום if could you send, כי הבקשה היא על העתיד.
+- ג׳. צריך if can you send במקום if could you send.
+- ד׳. צריך I am wondering במקום I was wondering.
 
 #### שאלה 7
 
@@ -2425,9 +2521,10 @@ I wish we had recorded that call.
 
 מה נכון לגבי שורה 11?
 
-- א׳. צריך will agree, כי הקונה עוד לא הסכים.
-- ב׳. צריך agreed, כמו בשורה 5.
+- א׳. צריך will agree במקום agrees.
+- ב׳. צריך agreed במקום agrees.
 - ג׳. השורה תקינה.
+- ד׳. צריך would sign במקום will sign.
 
 #### שאלה 8
 
@@ -2446,9 +2543,10 @@ I wish we had recorded that call.
 
 מה צריך לכתוב בשורה 14?
 
-- א׳. Could you tell me when the bank will release the deposit?
+- א׳. אין צורך לשנות. השורה תקינה.
 - ב׳. Could you tell me when does the bank release the deposit?
-- ג׳. אין צורך לשנות. השורה תקינה.
+- ג׳. Could you tell me when is the bank going to release the deposit?
+- ד׳. Could you tell me when the bank will release the deposit?
 
 #### שאלה 10
 
@@ -2457,19 +2555,21 @@ I wish we had recorded that call.
 מה נכון לגבי שורה 15?
 
 - א׳. צריך If you liked במקום If you would like.
-- ב׳. צריך If you will like במקום If you would like.
-- ג׳. השורה תקינה.
+- ב׳. השורה תקינה.
+- ג׳. צריך If you will like במקום If you would like.
+- ד׳. צריך If you like במקום If you would like, כי would לא בא אחרי if.
 
 <details>
 <summary>פתח תשובות ומשוב אחרי שענית על כל השאלות</summary>
 
 #### שאלה 1
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ג׳**
 
-- **א׳.** נכון. שורה 2 עוסקת באישור הבנק: הוא לא התקבל במרץ, ולכן העסקה לא נסגרה באפריל. גם התנאי וגם התוצאה מדברים על העבר, ולכן כותבים had received בתנאי ו-would have closed בתוצאה. בשורה 13, על החתימה בשנה שעברה, התנאי מדבר על העבר, ולכן כותבים בו had signed. אבל התוצאה מדברת על המצב היום, ולכן כותבים בה would be.
-- **ב׳.** בשורה 13 התוצאה מדברת על היום, כמו שאומרת המילה today בסוף השורה. הצורה would have been הייתה מדברת על העבר. כשהתנאי והתוצאה מדברים על זמנים שונים, בוחרים לכל אחד מהם את הצורה לפי הזמן שלו, ולכן בתוצאה נשאר would be.
-- **ג׳.** בשורה 2 העסקה לא נסגרה באפריל, ואפריל כבר עבר. לכן בתוצאה כותבים would have closed, ולא would close.
+- **א׳.** בשורה 13 התוצאה מדברת על היום, כמו שאומרת המילה today בסוף השורה. הצורה would have been הייתה מדברת על העבר. כשהתנאי והתוצאה מדברים על זמנים שונים, בוחרים לכל אחד מהם את הצורה לפי הזמן שלו, ולכן בתוצאה נשאר would be.
+- **ב׳.** בשורה 2 העסקה לא נסגרה באפריל, ואפריל כבר עבר. לכן בתוצאה כותבים would have closed, ולא would close.
+- **ג׳.** נכון. שורה 2 עוסקת באישור הבנק: הוא לא התקבל במרץ, ולכן העסקה לא נסגרה באפריל. גם התנאי וגם התוצאה מדברים על העבר, ולכן כותבים had received בתנאי ו-would have closed בתוצאה. בשורה 13, על החתימה בשנה שעברה, התנאי מדבר על העבר, ולכן כותבים בו had signed. אבל התוצאה מדברת על המצב היום, ולכן כותבים בה would be.
+- **ד׳.** בתוצאה של שורה 13 כתוב would be, ולכן קל לחשוב שבתנאי צריך עבר פשוט. אבל התנאי מדבר על חתימה שלא קרתה בשנה שעברה, ועל משהו שלא קרה בעבר כותבים had signed.
 
 שתי השורות נראות חשודות, כי יש בהן had ו-would, אבל שתיהן בנויות נכון.
 
@@ -2477,15 +2577,17 @@ I wish we had recorded that call.
 
 #### שאלה 2
 
-**תשובה נכונה - ג׳**
-
-- **א׳.** עבר פשוט בתנאי מתאר משהו שאינו המצב עכשיו. אבל שורה 3 מדברת על מה שהקונה לא סיפר לנו בעבר, וגם הצורה would have accepted שבתוצאה מראה שמדובר בעבר.
-- **ב׳.** המילה would באה בתוצאה, ולא בחלק שמתחיל ב-if. היא מתאימה אחרי if רק בפנייה מנומסת, כמו בקשה או הצעה, ושורה 3 אינה פנייה כזאת.
-- **ג׳.** נכון. הקונה לא סיפר לנו בזמן שיש לו בעיות מימון, ולכן לא קיבלנו את ההצעה השנייה. כל זה כבר קרה. לכן בתנאי כותבים had ואחריו את הצורה השלישית, had disclosed.
+הקונה לא סיפר לנו בזמן שיש לו בעיות מימון, ולכן לא קיבלנו את ההצעה השנייה. כל זה כבר קרה. לכן בתנאי כותבים had ואחריו את הצורה השלישית, had disclosed.
 
 כך נראית שורה 3 אחרי התיקון:
 
 > If the buyer ==had disclosed== its financing problems earlier, we would have accepted the second offer. ✓
+
+צורות אחרות לא מתאימות:
+
+- בטיוטה היה כתוב would have disclosed. המילה would באה בתוצאה, ולא בחלק שמתחיל ב-if. היא מתאימה אחרי if רק בפנייה מנומסת, ושורה 3 אינה פנייה כזאת.
+- עבר פשוט, disclosed, מתאר בתנאי משהו שאינו המצב עכשיו. אבל שורה 3 מדברת על העבר, וגם הצורה would have accepted שבתוצאה מראה זאת.
+- הצורה has disclosed מחברת את העבר להווה, ולא מתארת עבר דמיוני.
 
 #### שאלה 3
 
@@ -2493,32 +2595,41 @@ I wish we had recorded that call.
 
 > I wish we ==had insisted== on a larger deposit. ✓
 
-שתי הצורות האחרות לא מתאימות:
+הצורות האחרות לא מתאימות:
 
-- הצורה insisted היא עבר פשוט, ואחרי wish היא הייתה מדברת על המצב עכשיו.
+- הצורה have insisted מחברת את העבר להווה, והיא לא באה בחרטה עם wish.
 - הצורה would insist לא מתאימה, כי אחרי wish כותבים would רק כשרוצים שמישהו אחר, או משהו אחר, ישנה את מה שהוא עושה. בשורה 4 אנחנו מתחרטים על משהו שאנחנו עצמנו לא עשינו, והוא כבר קרה.
+- הצורה would have insisted מתאימה לתוצאה של משפט ״אילו״, ולא לחרטה עם wish.
+
+גם הצורה insisted, שהייתה כתובה בטיוטה, לא מתאימה. היא עבר פשוט, ואחרי wish היא מדברת על המצב עכשיו.
 
 בשורה 7, על הקונה החדש, הדבר עוד לא הוכרע: הקונה עוד יכול להסכים למחיר. זו תקווה, ולא משאלה על משהו שאינו המצב, ולכן כותבים hope. אחרי hope כותבים את הפועל בזמן האמיתי שלו, ולכן will agree נשאר:
 
 > I ==hope== the new buyer will agree to the same price. ✓
 
-גם would rather לא מתאים בשורה 7. הביטוי מביע העדפה, וכשבא אחריו הנושא, הפועל צריך לבוא בעבר פשוט, ולא עם will.
+המילים האחרות לא מתאימות בשורה 7:
+
+- אחרי wish לא כותבים will, והמילה הזאת הייתה אומרת שכבר ברור שהקונה לא יסכים.
+- הביטוי would rather מביע העדפה, וכשבא אחריו הנושא, הפועל צריך לבוא בעבר פשוט, ולא עם will.
+- אחרי want לא כותבים משפט שלם, כמו בעברית ״אני רוצה שהקונה יסכים״.
 
 #### שאלה 4
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** שורה 5 עוסקת בצוות: אין לנו עכשיו מספיק אנשים בתיק, ואנחנו מדמיינים מצב אחר. גם החיפוש אחרי קונה הוא חלק מהמצב הדמיוני הזה, ולכן בתוצאה כותבים would look. הצורה would have looked הייתה מדברת על העבר.
-- **ב׳.** נכון. בשורה 5 הפועל בתנאי בא בעבר, had, ובתוצאה כתוב would, כמו שצריך כשמדמיינים מצב עכשיו. בשורה 6, על חתימת הסכם חדש, מופיע הביטוי ״אילו הייתי במקומך״. במשפט ״אילו״ על עכשיו כותבים were, גם אחרי I.
-- **ג׳.** בדיבור שומעים לפעמים was, אבל בכתיבה כותבים were במשפט ״אילו״ על עכשיו. לכן שורה 6 תקינה כמו שהיא.
+- **א׳.** נכון. בשורה 5 הפועל בתנאי בא בעבר, had, ובתוצאה כתוב would, כמו שצריך כשמדמיינים מצב עכשיו. בשורה 6, על חתימת הסכם חדש, מופיע הביטוי ״אילו הייתי במקומך״. במשפט ״אילו״ על עכשיו כותבים were, גם אחרי I.
+- **ב׳.** שורה 5 עוסקת בצוות: אין לנו עכשיו מספיק אנשים בתיק, ואנחנו מדמיינים מצב אחר. גם החיפוש אחרי קונה הוא חלק מהמצב הדמיוני הזה, ולכן בתוצאה כותבים would look. הצורה would have looked הייתה מדברת על העבר.
+- **ג׳.** הצורה had בשורה 5 נראית חשודה, כי מדובר בעכשיו. אבל העבר אומר שאין לנו מספיק אנשים בתיק. הצורה have מתאימה לתנאי שבאמת יכול לקרות, ואז בתוצאה כותבים will.
+- **ד׳.** הצורה am היא הווה, והיא מתאימה לתנאי שבאמת יכול לקרות. בשורה 6 הכותב לא יכול באמת להיות הלקוחה, ולכן כתוב were.
 
 #### שאלה 5
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** הצורה won't contact היא עתיד, כמו בעברית ״שלא יפנה״. אבל כשהנושא בא מיד אחרי would rather, לא כותבים עתיד אלא עבר פשוט.
-- **ב׳.** נכון. מיד אחרי would rather בא רואה החשבון, והוא הנושא, כי הוא זה שאנחנו מעדיפים שלא יפנה לקונה. לכן הפועל שאחריו בא בעבר פשוט, ובשלילה כותבים didn't contact.
+- **א׳.** השורה לא תקינה. מיד אחרי would rather בא רואה החשבון, והוא הנושא. במייל ובמסמך כותבים אחריו עבר פשוט, ולא הווה כמו doesn't.
+- **ב׳.** הצורה won't contact היא עתיד, כמו בעברית ״שלא יפנה״. אבל כשהנושא בא מיד אחרי would rather, לא כותבים עתיד אלא עבר פשוט.
 - **ג׳.** בתשובה הזו יש to, ואחרי would rather לא כותבים to. כשהנושא בא מיד אחריו, הפועל בא בעבר פשוט.
+- **ד׳.** נכון. רואה החשבון הוא זה שאנחנו מעדיפים שלא יפנה לקונה, והוא בא מיד אחרי would rather. לכן הפועל שאחריו בא בעבר פשוט, ובשלילה כותבים didn't contact.
 
 כך נראית שורה 9 אחרי התיקון:
 
@@ -2530,7 +2641,8 @@ I wish we had recorded that call.
 
 - **א׳.** נכון. המשפט שאחרי was wondering if הוא שאלה בתוך משפט אחר, ולכן המילים באות בסדר של משפט רגיל: קודם you, ואחריו could.
 - **ב׳.** בשורה 10 המילה could באה לפני you, בסדר של שאלה שעומדת לבד. אבל השאלה נמצאת בתוך משפט אחר, ולכן צריך לתקן את הסדר.
-- **ג׳.** המילה could לא מספרת על העבר. היא רק מרככת את הבקשה, ולכן היא מתאימה גם לבקשה על העתיד. אבל בתיקון המוצע can בא לפני you, בסדר של שאלה, ולכן גם הוא שגוי.
+- **ג׳.** המילה could לא מספרת על העבר. היא רק מרככת את הבקשה, ולכן אין סיבה להחליף אותה. חוץ מזה, בתיקון המוצע can בא לפני you, בסדר של שאלה, ולכן גם הוא שגוי.
+- **ד׳.** הצירוף was wondering הוא דרך מנומסת לפתוח בקשה, והעבר שבו רק מרכך אותה. לכן אין צורך לשנות אותו. הטעות בשורה היא בסדר המילים שאחרי if, והתיקון הזה לא נוגע בה.
 
 כך נראית שורה 10 אחרי התיקון:
 
@@ -2541,8 +2653,9 @@ I wish we had recorded that call.
 **תשובה נכונה - ג׳**
 
 - **א׳.** הקונה החדש אכן עוד לא הסכים, אבל בתנאי על העתיד כותבים את הפועל בהווה, בלי will. המילה will באה רק בתוצאה.
-- **ב׳.** בשורה 5, על הצוות, מדמיינים מצב שאינו המצב האמיתי, ולכן התנאי בא בעבר ובתוצאה יש would. בשורה 11, לעומת זאת, הקונה באמת עשוי להסכים, ובתוצאה יש will. לכן בתנאי שלה כותבים הווה.
+- **ב׳.** הצורה agreed מתאימה למצב שרק מדמיינים, כמו בשורה 5, ואז בתוצאה יש would. בשורה 11, לעומת זאת, הקונה באמת עשוי להסכים, ובתוצאה יש will. לכן בתנאי שלה כותבים הווה.
 - **ג׳.** נכון. הקונה באמת יכול להסכים למחיר, ובתוצאה יש will. לכן בתנאי כותבים את הפועל בהווה, agrees.
+- **ד׳.** המילה would מתאימה לתוצאה של מצב דמיוני. אבל התנאי בשורה 11 כתוב בהווה, agrees, כי ההסכמה באמת יכולה לבוא. לכן בתוצאה נשאר will sign.
 
 #### שאלה 8
 
@@ -2560,11 +2673,12 @@ I wish we had recorded that call.
 
 #### שאלה 9
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** נכון. השאלה ״מתי הבנק ישחרר את הפיקדון״ נמצאת בתוך בקשה, ולכן המילים באות בסדר של משפט רגיל: קודם הבנק, ואחריו will release. המילה will נשארת במשפט, ורק המקום שלה משתנה. בשיעור 17 למדת שכותבים הווה אחרי when רק כשפירושה ״כאשר״. בשורה 14 פירושה ״מתי״, והשאלה עוסקת בעתיד, ולכן כותבים אחריה will.
+- **א׳.** בשורה 14 המילה will באה לפני הבנק, כמו בשאלה שעומדת לבד. אבל השאלה נמצאת בתוך בקשה, ולכן צריך לתקן את הסדר.
 - **ב׳.** בשאלה שעומדת לבד מוסיפים does כדי לשאול. בשאלה שנמצאת בתוך משפט לא מוסיפים does, והמילים באות בסדר של משפט רגיל.
-- **ג׳.** בשורה 14 המילה will באה לפני הבנק, כמו בשאלה שעומדת לבד. אבל השאלה נמצאת בתוך בקשה, ולכן צריך לתקן את הסדר.
+- **ג׳.** הצירוף going to מתאים לעתיד, אבל המילה is באה בו לפני הבנק, בסדר של שאלה. בשאלה שנמצאת בתוך משפט הבנק בא קודם, ורק אחריו is.
+- **ד׳.** נכון. השאלה ״מתי הבנק ישחרר את הפיקדון״ נמצאת בתוך בקשה, ולכן המילים באות בסדר של משפט רגיל: קודם הבנק, ואחריו will release. המילה will נשארת במשפט, ורק המקום שלה משתנה. בשיעור 17 למדת שכותבים הווה אחרי when רק כשפירושה ״כאשר״. בשורה 14 פירושה ״מתי״, והשאלה עוסקת בעתיד, ולכן כותבים אחריה will.
 
 כך נראית שורה 14 אחרי התיקון:
 
@@ -2572,11 +2686,12 @@ I wish we had recorded that call.
 
 #### שאלה 10
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ב׳**
 
 - **א׳.** פירוש הצירוף would like הוא ״רוצה״, בלשון מנומסת. הלקוחה באמת עשויה לרצות לשוחח, ולכן שורה 15 לא מתארת מצב דמיוני, ואין סיבה לכתוב בה עבר.
-- **ב׳.** הצירוף will like לא משמש לבקשה מנומסת. כדי לומר ״רוצה״ בנימוס כותבים would like.
-- **ג׳.** נכון. בדרך כלל לא כותבים would בחלק שמתחיל ב-if. אבל בשורה 15 המילה would לא אומרת ״היה״. היא חלק מהצירוף would like, שפירושו ״רוצה״, ולכן היא נשארת גם אחרי if.
+- **ב׳.** נכון. בדרך כלל לא כותבים would בחלק שמתחיל ב-if. אבל בשורה 15 המילה would לא אומרת ״היה״. היא חלק מהצירוף would like, שפירושו ״רוצה״, ולכן היא נשארת גם אחרי if.
+- **ג׳.** הצירוף will like לא משמש לבקשה מנומסת. כדי לומר ״רוצה״ בנימוס כותבים would like.
+- **ד׳.** הכלל שלפיו would לא בא אחרי if נכון למשפט ״אילו״, שמדמיין משהו שאינו המצב. שורה 15 היא פנייה מנומסת, ולכן הכלל לא חל עליה, ואין צורך לתקן.
 
 </details>
 

@@ -41,6 +41,9 @@ export type SeqState = {
   skipped?: boolean
 }
 export const fresh = (seq: Sequence): SeqState => ({ step: seq.steps[0].id, answers: {}, hints: {}, self: {} })
+/** A saved state whose current step was since taken out of the sequence counts as ended, so its card is never empty. */
+export const stillThere = (seq: Sequence, s: SeqState | undefined): SeqState | undefined =>
+  s && s.step !== 'end' && !seq.steps.some((x) => x.id === s.step) ? { ...s, step: 'end' } : s
 export const finished = (s: SeqState | undefined) => !!s && (s.step === 'end' || !!s.skipped)
 
 /** Does the sequence open now, given the tries on its question (practice: up to two)? */

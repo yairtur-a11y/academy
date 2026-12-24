@@ -41,16 +41,43 @@ export function hasMet(x: Located, s: ReviewState): boolean {
 const POINTS_AT_EXAMPLE = /דוגמ|מקרה|לעיל|למעלה|שלפניך|בטבלה/
 
 /**
- * Context shown with a question in review. Quiz questions need their case: it holds the facts.
+ * Context shown with a question in review. Quiz questions need their case: it holds the facts. A question about
+ * numbered lines of the case gets only those lines, in view, and nothing when it already quotes them.
  * The worked example of a practice lesson often shows the rule being tested, so it is a hint,
  * and is shown only when the question refers to it. The lesson title and the skill label are not shown.
  */
-export function reviewContext(x: Located): { label: string; blocks: Block[] } | null {
+export function reviewContext(x: Located): { label: string; blocks: Block[]; lines?: true } | null {
   const { lesson, question } = x
-  if (lesson.mode === 'check') return lesson.caseText.length ? { label: 'המקרה מהמבדק', blocks: lesson.caseText } : null
+  if (lesson.mode === 'check') {
+    const lines = citedLines(lesson.caseText, question)
+    if (lines) return lines.length ? { label: lines.length === 1 ? 'השורה מהמקרה' : 'השורות מהמקרה', blocks: lines, lines: true } : null
+    return lesson.caseText.length ? { label: 'המקרה מהמבדק', blocks: lesson.caseText } : null
+  }
   const blocks = lesson.example?.blocks ?? []
   if (!blocks.length || !POINTS_AT_EXAMPLE.test(plain(question.prompt))) return null
   return { label: 'הדוגמה מהשיעור', blocks }
+}
+
+/**
+ * The numbered lines of the case that a question is about ("שורה 7", "שורות 2, 4 ו-5", or table rows that start
+ * with "12."), without lines the question quotes in full. Null when it names no line: it then needs the whole case.
+ */
+function citedLines(caseText: Block[], q: Question): Block[] | null {
+  const lists = caseText.flatMap((b) => (b.t === 'quote' ? b.blocks : [b])).filter((b) => b.t === 'ol')
+  if (lists.length !== 1) return null
+  const items = lists.flatMap((b) => (b.t === 'ol' ? b.items : []))
+  const texts = [...q.prompt, ...(q.after ?? [])].flatMap((b) => ('text' in b ? [b.text] : 'items' in b ? b.items : []))
+  texts.push(...q.options.map((o) => o.text))
+  const named = new Set<number>()
+  for (const t of texts) for (const m of t.matchAll(/שור(?:ה|ות) (\d+(?:(?:, | ו-)\d+)*)/g)) for (const n of m[1].match(/\d+/g)!) named.add(Number(n))
+  for (const r of q.table?.rows ?? []) {
+    const n = r[0]?.text.match(/^(\d+)\. /)
+    if (n) named.add(Number(n[1]))
+  }
+  const cited = [...named].filter((n) => n >= 1 && n <= items.length).sort((a, b) => a - b)
+  if (!cited.length) return null
+  const shown = plain(texts)
+  return cited.filter((n) => !shown.includes(plain(items[n - 1]).slice(1, -1))).map((n) => ({ t: 'p', text: `${n}. ${items[n - 1]}` }))
 }
 
 const plain = (b: unknown) => JSON.stringify(b).replace(/\*\*/g, '').toLowerCase()

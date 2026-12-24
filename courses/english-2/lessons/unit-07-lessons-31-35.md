@@ -241,6 +241,7 @@ Our client wants to ___ business with suppliers in Germany.
 - א׳. make
 - ב׳. do
 - ג׳. take
+- ד׳. run
 
 <details>
 <summary>פתח משוב</summary>
@@ -250,6 +251,7 @@ Our client wants to ___ business with suppliers in Germany.
 - **א׳.** אולי חשבת שעסקים ״יוצרים״, כמו שיוצרים תוכנית. אבל הלקוח רוצה לנהל פעילות עסקית עם הספקים, ופעילות באה עם do.
 - **ב׳.** נכון. הלקוח רוצה לעשות עסקים עם ספקים בגרמניה. עסקים הם פעילות, ולכן באנגלית הם באים עם do.
 - **ג׳.** גם take הוא פועל כללי שבא עם הרבה מילים, אבל הוא לא בא עם עסקים. עסקים הם פעילות, ופעילות באה עם do.
+- **ד׳.** אולי חשבת על ״לנהל עסק״, שהוא run a business. אבל שם מדובר בעסק אחד שמישהו מנהל. כאן מדובר בקשרים עסקיים עם ספקים, ו״לעשות עסקים עם מישהו״ הוא do business with.
 
 העיקרון:
 
@@ -266,10 +268,10 @@ Our client wants to ___ business with suppliers in Germany.
 
 | משפט | השלמה |
 | --- | --- |
-| The buyer ___ the final payment on July 1. | [{made / did / make}] |
-| Our trainee ___ some research on the new regulations yesterday. | [{did / made / do}] |
-| The client must ___ a decision about the offer by Friday. | [{make / do / made}] |
-| Before the merger, the bank ___ extensive due diligence on both companies. | [{did / made / done}] |
+| The buyer ___ the final payment on July 1. | [{made / did / make / done}] |
+| Our trainee ___ some research on the new regulations yesterday. | [{did / made / do / done}] |
+| The client must ___ a decision about the offer by Friday. | [{make / do / made / done}] |
+| Before the merger, the bank ___ extensive due diligence on both companies. | [{did / made / done / make}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -279,7 +281,9 @@ Our client wants to ___ business with suppliers in Germany.
 - בשורה 1, על התשלום האחרון, הקונה שילם. תשלום הוא משהו שנוצר בפעולה ונשאר אחריה, ולכן הוא בא עם make. הקונה שילם ב-1 ביולי, כלומר הפעולה כבר קרתה, ולכן כותבים את העבר, made.
 - בשורה 2, על המחקר, המתמחה ביצע עבודה, ולכן כותבים do. המחקר נעשה אתמול, ולכן כותבים את העבר, did.
 - בשורה 3, על ההחלטה של הלקוח, אחרי הפעולה תהיה החלטה, ולכן כותבים make. לפני הפועל כתוב must, ואחרי must בא הפועל בצורה הבסיסית, כלומר כמו שהוא מופיע במילון, כמו בשיעור 3. לכן כותבים make, ולא made.
-- בשורה 4, על בדיקת הנאותות, הבנק ביצע עבודה, ולכן כותבים do. הבדיקה נעשתה לפני המיזוג, ולכן כותבים את העבר, did. הצורה done לא מתאימה: זו הצורה השלישית של do, כלומר הצורה שבאה אחרי have או had, כמו signed בצירוף have signed. בשורה הזאת אין לפני הפועל have או had.
+- בשורה 4, על בדיקת הנאותות, הבנק ביצע עבודה, ולכן כותבים do. הבדיקה נעשתה לפני המיזוג, ולכן כותבים את העבר, did.
+
+הצורה done לא מתאימה באף שורה. זו הצורה השלישית של do, כלומר הצורה שבאה אחרי have או had, כמו signed בצירוף have signed. באף אחת מהשורות אין מילה כזאת לפני הפועל.
 
 </details>
 
@@ -290,21 +294,23 @@ Our client wants to ___ business with suppliers in Germany.
 באיזה משפט צריך לתקן את הפועל?
 
 - א׳. The client did a payment of $5,000 yesterday.
-- ב׳. We made a decision to appeal.
-- ג׳. The firm does business in three countries.
+- ב׳. We received the court's decision last week.
+- ג׳. The firm did a lot of business with the bank last year.
+- ד׳. The seller has made us a better offer.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - א׳**
 
-- **א׳.** נכון, במשפט הזה צריך לתקן. הלקוח שילם $5,000. תשלום הוא משהו שנוצר בפעולה ונשאר אחריה, ולכן הוא בא עם make, ובעבר כותבים made.
-- **ב׳.** המשפט הזה תקין. קיבלנו החלטה לערער, והחלטה באה עם make.
-- **ג׳.** המשפט הזה תקין. המשרד עושה עסקים בשלוש מדינות, ועסקים באים עם do.
+- **א׳.** נכון, במשפט הזה צריך לתקן. הלקוח שילם $5,000. תשלום הוא משהו שנוצר בפעולה ונשאר אחריה, ולכן הוא בא עם make, ובעבר כותבים made. כך נראה המשפט אחרי התיקון: The client made a payment of $5,000 yesterday.
+- **ב׳.** המשפט הזה תקין. אמנם החלטה באה עם make, אבל רק כשמספרים מי החליט. כאן בית המשפט החליט, ואנחנו קיבלנו ממנו את ההחלטה, ולכן received נכון.
+- **ג׳.** המשפט הזה תקין. המשרד עשה הרבה עסקים עם הבנק, ועסקים באים עם do. המילים a lot of לא משנות את הבחירה, כי הפועל נבחר לפי המילה business.
+- **ד׳.** המשפט הזה תקין. המוכר הציע לנו הצעה טובה יותר, והצעה באה עם make. גם כשכתוב אחרי הפועל למי הציעו, המילה שקובעת היא offer.
 
 העיקרון:
 
-- אם המילה שאחרי הפועל היא משהו שנוצר בפעולה ונשאר אחריה, כמו תשלום או החלטה, כותבים בדרך כלל make.
+- אם המילה שאחרי הפועל היא משהו שנוצר בפעולה ונשאר אחריה, כמו תשלום או הצעה, כותבים בדרך כלל make.
 - אם המילה שאחרי הפועל היא עבודה או פעילות, כמו עסקים או מחקר, כותבים do.
 
 </details>
@@ -318,17 +324,19 @@ Our client wants to ___ business with suppliers in Germany.
 Each of the partners ___ a different view on the offer.
 
 - א׳. have
-- ב׳. having
-- ג׳. has
+- ב׳. have had
+- ג׳. is having
+- ד׳. has
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ד׳**
 
 - **א׳.** המילה partners באה מיד לפני המקום החסר, אבל היא לא הנושא. הנושא הוא each, ״כל אחד״, ולכן צריך לכתוב את הפועל ביחיד, has.
-- **ב׳.** הצורה having היא לא פועל שיכול לעמוד לבד אחרי הנושא. אם נכתוב אותה, יחסר במשפט פועל, והוא לא יהיה שלם.
-- **ג׳.** נכון. לכל אחד מהשותפים יש דעה אחרת על ההצעה. הנושא הוא each, כלומר כל אחד לחוד. זה נושא ביחיד, ולכן כותבים has.
+- **ב׳.** גם כאן הפועל have כתוב ברבים, כאילו הנושא הוא השותפים. הנושא הוא each, ״כל אחד״, והוא ביחיד.
+- **ג׳.** הפועל is אכן ביחיד, אבל הצורה עם ing מתארת פעולה שנמצאת באמצע. דעה היא לא פעולה, אלא משהו שיש לאדם, ולכן כותבים הווה פשוט, has.
+- **ד׳.** נכון. לכל אחד מהשותפים יש דעה אחרת על ההצעה. הנושא הוא each, כלומר כל אחד לחוד. זה נושא ביחיד, ולכן כותבים has.
 
 העיקרון: כשהנושא מתחיל ב-each of, הפועל מתאים למילה each, ״כל אחד״, ולכן הוא ביחיד, גם כשלפני הפועל באה מילה ברבים.
 
@@ -338,22 +346,22 @@ Each of the partners ___ a different view on the offer.
 
 **מיומנות** · make או do
 
-הקלד מילה אחת, את הצורה הנכונה של make או do. שים לב לזמן של כל משפט.
+הקלד מילה אחת בכל שורה: את הצורה של make או do שמתאימה למשפט.
 
 | משפט | השלמה |
 | --- | --- |
-| The board must ___ a decision on the merger this week. (make / do) | [make] |
+| The board has not yet ___ a decision on the merger. (make / do) | [made] |
 | Last month our team ___ due diligence on the target. (make / do) | [did] |
-| She has ___ a lot of work on this file. (make / do) | [done] |
-| The seller ___ an offer of $2M yesterday. (make / do) | [made] |
+| The paperwork must be ___ by Friday. (make / do) | [done] |
+| The two sides are ___ good progress in the talks this week. (make / do) | [making] |
 
 <details>
 <summary>פתח משוב</summary>
 
-- בשורה 1, על המיזוג, הדירקטוריון צריך לקבל החלטה, והחלטה באה עם make. אחרי must בא הפועל בצורה הבסיסית, ולכן כותבים make.
+- בשורה 1, על המיזוג, הדירקטוריון עוד לא קיבל החלטה, והחלטה באה עם make. לפני המקום החסר כתוב has, ואחרי has באה הצורה השלישית של הפועל, ולכן כותבים made.
 - בשורה 2, על בדיקת הנאותות, הצוות ביצע עבודה, ועבודה באה עם do. הבדיקה נעשתה בחודש שעבר, ולכן כותבים את העבר, did.
-- בשורה 3, על העבודה בתיק, היא עשתה הרבה עבודה, ועבודה באה עם do. לפני המקום החסר כתוב has, ואחרי has באה הצורה השלישית של הפועל, ולכן כותבים done.
-- בשורה 4, על ההצעה של המוכר, אחרי הפעולה יש הצעה, והצעה באה עם make. המוכר הציע אותה אתמול, ולכן כותבים את העבר, made.
+- בשורה 3, על הניירת, המילה paperwork כתובה הפעם לפני הפועל, כי המשפט סביל: מישהו צריך לטפל בה. גם במשפט כזה היא קובעת את הפועל. ניירת היא שם של משימה, ולכן היא באה עם do. אחרי be באה הצורה השלישית, כמו בשיעור 10, ולכן כותבים done.
+- בשורה 4, על השיחות, שני הצדדים מתקדמים. ״להתקדם״ הוא make progress, וזה צירוף שזוכרים בשלמותו. לפני המקום החסר כתוב are, וההתקדמות קורית עכשיו, השבוע, ולכן כותבים making.
 
 </details>
 
@@ -363,18 +371,20 @@ Each of the partners ___ a different view on the offer.
 
 באיזה משפט צריך לתקן את הפועל?
 
-- א׳. The storm did serious damage to the roof.
-- ב׳. We did a lot of progress on the deal this month.
-- ג׳. I'll make a quick call and come back.
+- א׳. The flood did a lot of damage to our archive.
+- ב׳. I made three calls to the bank this morning.
+- ג׳. We have done a lot of progress on the deal this month.
+- ד׳. She took a photo of the signed page.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ג׳**
 
-- **א׳.** המשפט הזה תקין. הסערה גרמה נזק כבד לגג, ונזק בא עם do. זה אחד הצירופים שהבדיקה ״מה נשאר אחרי הפעולה?״ לא מסבירה, ואותם זוכרים כצירוף שלם.
-- **ב׳.** נכון, במשפט הזה צריך לתקן. התקדמנו הרבה בעסקה, ו״להתקדם״ באנגלית הוא make progress, ולכן הפועל do לא מתאים. המשפט מדבר על מה שכבר קרה החודש, ולכן כותבים את העבר של make, כלומר made.
-- **ג׳.** המשפט הזה תקין. אני עומד להתקשר למישהו, ו״להתקשר״ הוא make a call.
+- **א׳.** המשפט הזה תקין. ההצפה גרמה נזק רב לארכיון, ונזק בא עם do, אף שהוא נשאר אחרי הפעולה. זה אחד הצירופים שהבדיקה ״מה נשאר אחרי הפעולה?״ לא מסבירה, ואותם זוכרים כצירוף שלם.
+- **ב׳.** המשפט הזה תקין. התקשרתי לבנק שלוש פעמים, ו״להתקשר״ הוא make a call, אף שאחרי השיחה לא נשאר דבר.
+- **ג׳.** נכון, במשפט הזה צריך לתקן. התקדמנו הרבה בעסקה, ו״להתקדם״ באנגלית הוא make progress, ולכן הפועל do לא מתאים. אחרי have כותבים את הצורה השלישית של make, כלומר made. כך נראה המשפט אחרי התיקון: We have made a lot of progress on the deal this month.
+- **ד׳.** המשפט הזה תקין. אמנם אחרי הפעולה יש תמונה, אבל תמונה באה באנגלית עם take, ולא עם make.
 
 העיקרון: יש צירופים שהבדיקה ״מה נשאר אחרי הפעולה?״ לא מסבירה, כמו make progress ו-do damage. אותם זוכרים כצירוף שלם.
 
@@ -389,19 +399,21 @@ Each of the partners ___ a different view on the offer.
 ___ the bank's delay, we made the payment on time.
 
 - א׳. Although
-- ב׳. However
-- ג׳. Despite
+- ב׳. Despite of
+- ג׳. However
+- ד׳. Despite
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ד׳**
 
 - **א׳.** אחרי Although בא משפט שלם, כלומר מישהו או משהו, ואחריו פועל. במשפט הזה אחרי המקום החסר בא רק דבר, ״העיכוב של הבנק״, בלי פועל.
-- **ב׳.** המילה However מחברת שני משפטים נפרדים, ובא אחריה פסיק. אבל ״העיכוב של הבנק״ הוא לא משפט, ולכן However לא יכולה לבוא לפניו.
-- **ג׳.** נכון. למרות העיכוב של הבנק, שילמנו בזמן. אחרי Despite בא דבר, ובמשפט הזה הדבר הוא the bank's delay.
+- **ב׳.** המילה Despite מתאימה, אבל המילה of מיותרת. אחרי Despite הדבר בא מיד.
+- **ג׳.** המילה However מתייחסת למשפט שלפניה, ובא אחריה פסיק ואז משפט שלם. כאן אין משפט קודם, ואחרי המקום החסר בא רק דבר.
+- **ד׳.** נכון. למרות העיכוב של הבנק, שילמנו בזמן. אחרי Despite בא דבר, ובמשפט הזה הדבר הוא the bank's delay.
 
-העיקרון: אחרי Despite בא דבר, ואחרי Although בא משפט שלם.
+העיקרון: אחרי Despite בא דבר, בלי of, ואחרי Although בא משפט שלם.
 
 </details>
 
@@ -411,33 +423,33 @@ ___ the bank's delay, we made the payment on time.
 
 **מיומנות** · make או do
 
-בכל משפט יש had, כי הפעולה הייתה גמורה לפני משהו אחר בעבר. בחר את המילה המתאימה.
+בחר את המילה המתאימה לכל משפט.
 
 | משפט | השלמה |
 | --- | --- |
-| By the time we called, the client had already ___ a decision. | [{made / done / did}] |
-| Before the merger, the bank had ___ months of due diligence. | [{done / made / did}] |
-| When I arrived, they had already ___ the dishes and gone to bed. | [{done / made / did}] |
-| She had ___ the same mistake twice before. | [{made / done / make}] |
+| By the time we called, the client had already ___ a decision. | [{made / done / make / did}] |
+| Before the merger, the bank had ___ months of due diligence. | [{done / made / did / do}] |
+| When I got home, all the homework had already been ___. | [{done / made / did / do}] |
+| She had ___ the same mistake twice before. | [{made / done / make / did}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בכל שורה צריך להחליט שני דברים: איזה פועל בא עם המילה שאחריו, ואיזו צורה של הפועל באה אחרי had.
+בכל שורה צריך להחליט שני דברים: איזה פועל בא עם שם העצם, ואיזו צורה של הפועל מתאימה למילה שלפניו.
 
-את הפועל בוחרים לפי המילה שאחריו:
+את הפועל בוחרים לפי שם העצם:
 
 - בשורה 1, על הלקוח, מדובר בהחלטה. אחרי הפעולה יש החלטה, ולכן כותבים make.
 - בשורה 2, על הבנק, מדובר בחודשים של בדיקת נאותות. זו עבודה, ולכן כותבים do.
-- בשורה 3, על הכלים, מדובר באנשים שכבר שטפו את הכלים לפני שהדובר הגיע. שטיפת כלים היא עבודה, ולכן כותבים do.
+- בשורה 3 מדובר בשיעורי בית, והם כתובים לפני הפועל כי המשפט סביל. שיעורי בית הם משימה, ולכן כותבים do.
 - בשורה 4, על הטעות שחזרה, הטעות נשארת אחרי שעשו אותה, ולכן כותבים make.
 
-את הצורה קובעת המילה had. אחרי had כותבים את הצורה השלישית של הפועל, כמו בשיעור 11. זו הצורה שבאה גם אחרי have, כמו ב-have signed. אלה הצורות השלישיות של שני הפעלים:
+את הצורה קובעת המילה שלפני המקום החסר. אחרי had, וגם אחרי had been, כותבים את הצורה השלישית של הפועל, כמו signed בצירוף had signed. אלה הצורות השלישיות של שני הפעלים:
 
 - make - made
 - do - done
 
-הצורה did היא עבר פשוט, והיא לא באה אחרי had. גם הצורה make לא באה אחרי had, כי היא הצורה הבסיסית של הפועל, ולא הצורה השלישית.
+הצורה did היא עבר פשוט, והיא לא באה אחרי had. גם הצורות make ו-do לא באות אחרי had, כי הן צורות הבסיס.
 
 </details>
 
@@ -445,22 +457,24 @@ ___ the bank's delay, we made the payment on time.
 
 **מיומנות** · make או do
 
-הודעה לחבר לעבודה. השלם את המשפט:
+השלם את המשפט:
 
-Could you ___ me a favor and send me the file?
+My colleague ___ me a big favor last week: she covered my meeting with the bank.
 
-- א׳. do
-- ב׳. make
-- ג׳. give
+- א׳. made
+- ב׳. gave
+- ג׳. did
+- ד׳. asked
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ג׳**
 
-- **א׳.** נכון. מבקשים מהחבר לעבודה לעשות טובה ולשלוח את הקובץ. בעברית אומרים ״תעשה לי טובה״, ובמשפט הזה התרגום המילולי של ״עושים״ נכון, כי גם באנגלית טובה באה עם do.
-- **ב׳.** אולי חשבת שטובה ״יוצרים״, כמו החלטה או טעות. אבל טובה היא פעולה שמבצעים בשביל מישהו, ולא דבר חדש שנשאר אחרי הפעולה, ולכן כותבים do.
-- **ג׳.** אולי חשבת על ״תן לי טובה״. אבל באנגלית לא כותבים give עם favor במשפט כזה. טובה באה עם do.
+- **א׳.** אולי חשבת שטובה ״יוצרים״, כמו החלטה או טעות. אבל טובה היא פעולה שמבצעים בשביל מישהו, ולא דבר חדש שנשאר אחרי הפעולה, ולכן כותבים do.
+- **ב׳.** אולי חשבת שטובה ״נותנים״ למישהו. אבל באנגלית לא כותבים give עם favor במשפט כזה. טובה באה עם do.
+- **ג׳.** נכון. העמיתה החליפה אותי בפגישה עם הבנק, כלומר היא עשתה לי טובה. בעברית ״עושים״ טובה, ובמקרה הזה התרגום המילולי נכון, כי גם באנגלית טובה באה עם do.
+- **ד׳.** אפשר לכתוב ask עם favor, אבל אז המשמעות הפוכה: מישהו מבקש טובה. כאן העמיתה לא ביקשה טובה, אלא עשתה אותה, כי היא זו שהחליפה אותי בפגישה.
 
 העיקרון: טובה, שיעורי בית ושטיפת כלים באים עם do, כי הם עבודה שמבצעים.
 
@@ -470,24 +484,80 @@ Could you ___ me a favor and send me the file?
 
 **מיומנות** · make או do
 
-אלה שלושה משפטים ממיילים שונים. באחד מהם הפועל לא מתאים למילה שבאה אחריו.
+אלה ארבעה משפטים ממיילים שונים. באחד מהם הפועל לא מתאים למילה שבאה אחריו.
 
 איזה משפט צריך לתקן?
 
-- א׳. We made two changes to the closing schedule.
-- ב׳. My assistant does the paperwork for every closing.
-- ג׳. The tenant did a complaint about the noise.
+- א׳. The tenant did a complaint about the noise.
+- ב׳. We made two changes to the closing schedule.
+- ג׳. My assistant does the paperwork for every closing.
+- ד׳. The contractors did their best to finish on time.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** המשפט תקין. שינוי הוא משהו שנוצר בפעולה ונשאר אחריה, ולכן הוא בא עם make.
-- **ב׳.** המשפט תקין. ניירת היא עבודה שמבצעים, ולכן היא באה עם do.
-- **ג׳.** נכון, את המשפט הזה צריך לתקן. השוכר התלונן על הרעש, ואחרי הפעולה יש תלונה. תלונה היא משהו שנוצר בפעולה ונשאר אחריה, ולכן כותבים made a complaint.
+- **א׳.** נכון, את המשפט הזה צריך לתקן. השוכר התלונן על הרעש, ואחרי הפעולה יש תלונה. תלונה היא משהו שנוצר בפעולה ונשאר אחריה, ולכן היא באה עם make. כך נראה המשפט אחרי התיקון: The tenant made a complaint about the noise.
+- **ב׳.** המשפט תקין. שינוי הוא משהו שנוצר בפעולה ונשאר אחריה, ולכן הוא בא עם make.
+- **ג׳.** המשפט תקין. ניירת היא עבודה שמבצעים, ולכן היא באה עם do.
+- **ד׳.** המשפט תקין. הקבלנים עשו כמיטב יכולתם, והצירוף הזה באנגלית הוא do your best. כאן כתוב their, כי מדובר בקבלנים.
 
 העיקרון: הפועל make בא בדרך כלל עם משהו שנוצר בפעולה ונשאר אחריה, כמו שינוי או תלונה. הפועל do בא עם עבודה שמבצעים, כמו ניירת.
+
+</details>
+
+#### שאלה 4
+
+**מיומנות** · make או do
+
+במייל ללקוח ששוכר משרד צריך משפט אחד על נזילה ועל התגובה של בעל הנכס.
+
+איזה נוסח כתוב נכון?
+
+- א׳. The leak made serious damage to the files, and the landlord made no effort to repair it.
+- ב׳. The leak did serious damage to the files, and the landlord did no effort to repair it.
+- ג׳. The leak made serious damage to the files, and the landlord did no effort to repair it.
+- ד׳. The leak did serious damage to the files, and the landlord made no effort to repair it.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ד׳**
+
+- **א׳.** החלק על בעל הנכס תקין, אבל בחלק על הנזילה יש טעות. נזק אכן נשאר אחרי הפעולה, ולכן מתפתים לכתוב make. אבל עם המילה damage כותבים do.
+- **ב׳.** החלק על הנזילה תקין, אבל בחלק על בעל הנכס יש טעות. ממאמץ לא נשאר דבר שאפשר להצביע עליו, ולכן מתפתים לכתוב do. אבל עם המילה effort כותבים make.
+- **ג׳.** בשני החלקים יש טעות. מי שבוחר רק לפי השאלה מה נשאר אחרי הפעולה מגיע לנוסח הזה, אבל שני הצירופים האלה יוצאי דופן: נזק בא עם do, ומאמץ בא עם make.
+- **ד׳.** נכון. הנזילה גרמה נזק כבד לתיקים, ובעל הנכס לא התאמץ לתקן אותה. את שני הצירופים, do damage וגם make an effort, זוכרים כצירוף שלם.
+
+העיקרון: הבדיקה ״מה נשאר אחרי הפעולה?״ לא מתאימה לנזק ולמאמץ. נזק בא עם do, ומאמץ בא עם make.
+
+</details>
+
+#### שאלה 5
+
+**מיומנות** · make או do
+
+כוונת הכותב היא לומר שהדירקטוריון עצמו החליט למכור את הבניין.
+
+איזה משפט אומר את זה באנגלית תקינה?
+
+- א׳. The board received a decision to sell the building.
+- ב׳. The board made a decision to sell the building.
+- ג׳. The board did a decision to sell the building.
+- ד׳. The board was made a decision to sell the building.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ב׳**
+
+- **א׳.** בעברית הדירקטוריון ״קיבל״ החלטה, אבל הפועל received אומר שמשהו הגיע ממישהו אחר. הקורא יבין שמישהו אחר החליט, ושלח לדירקטוריון את ההחלטה.
+- **ב׳.** נכון. הדירקטוריון עצמו החליט, ואחרי הפעולה יש החלטה. לכן כותבים make, ובעבר made.
+- **ג׳.** הדירקטוריון אכן זה שפועל כאן, אבל החלטה לא באה עם do. היא נשארת אחרי הפעולה, ולכן היא באה עם make.
+- **ד׳.** הפועל make נכון, אבל המילה was הופכת את המשפט לסביל, כאילו הפעולה נעשית על הדירקטוריון. כאן הדירקטוריון הוא שמחליט, ולכן המשפט פעיל, בלי was.
+
+העיקרון: כשמי שמחליט הוא הנושא, כותבים make a decision. כשההחלטה הגיעה לנושא ממישהו אחר, כותבים receive a decision.
 
 </details>
 
@@ -831,8 +901,9 @@ Could you ___ me a favor and send me the file?
 After a long night of talks, the parties finally ___ an agreement.
 
 - א׳. arrived
-- ב׳. took
+- ב׳. came
 - ג׳. reached
+- ד׳. reached to
 
 <details>
 <summary>פתח משוב</summary>
@@ -840,8 +911,9 @@ After a long night of talks, the parties finally ___ an agreement.
 **תשובה נכונה - ג׳**
 
 - **א׳.** אולי חשבת על ״הגיעו״, שבאנגלית הוא arrived. אבל אחרי הפועל הזה צריך לכתוב את המילה at, והיא חסרה במשפט. עם המילה at הצירוף תקין, אבל הוא פחות נפוץ. עם הסכם משתמשים בדרך כלל בפועל reach.
-- **ב׳.** אולי חשבת על פועל כללי, כמו ״לקחת״. אבל הפועל take לא בא עם הסכם. הוא בא עם צעדים, אחריות, הפסקה ואמצעי תחבורה.
-- **ג׳.** נכון. אחרי לילה ארוך של משא ומתן הצדדים הגיעו סוף סוף להסכם, ולהסכם מגיעים באנגלית עם reach. אחרי reached לא כותבים to.
+- **ב׳.** גם came יכול לבוא עם הסכם, אבל רק כשאחריו באה המילה to, והיא חסרה במשפט. צריך פועל שאחריו בא ההסכם ישר.
+- **ג׳.** נכון. אחרי לילה ארוך של משא ומתן הצדדים הגיעו סוף סוף להסכם, ולהסכם מגיעים באנגלית עם reach. ההסכם בא ישר אחרי הפועל.
+- **ד׳.** הפועל reach נכון, אבל המילה to מיותרת. היא תרגום של האות למ״ד במילה ״להסכם״, ובאנגלית לא כותבים אותה בצירוף הזה.
 
 העיקרון: כשרוצים לומר באנגלית ״להגיע להסכם״, כותבים reach, ומיד אחריו את ההסכם. לא מתרגמים מילה במילה את ״הגיעו ל-״.
 
@@ -851,22 +923,22 @@ After a long night of talks, the parties finally ___ an agreement.
 
 **מיומנות** · take או have
 
-בחר את הפועל המתאים, בצורה הנכונה.
+בחר את ההשלמה המתאימה לכל משפט.
 
 | משפט | השלמה |
 | --- | --- |
-| Let's ___ a taxi to the airport. | [{take / have / make}] |
-| We ___ a long conversation with the new client yesterday. | [{had / did / made}] |
-| Did you ___ a good time at the party? | [{have / take / make}] |
-| The wedding will ___ place in June. | [{take / have / make}] |
+| We need to ___ a taxi to the airport. | [{take / have / make / do}] |
+| We ___ a long conversation with the new client yesterday. | [{had / did / made / took}] |
+| Did you ___ a good time at the party? | [{have / had / make / do}] |
+| The wedding will ___ place in June. | [{take / be taken / have / make}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-- בשורה 1, על שדה התעופה, נוסעים במונית. מונית היא אמצעי תחבורה, ואמצעי תחבורה באים עם take.
-- בשורה 2 כתוב שהייתה לנו שיחה ארוכה עם הלקוח החדש. בשיחה משתתפים, ולכן היא באה עם have, ולא עם do או עם make. השיחה הייתה אתמול, ולכן כותבים את העבר, had.
-- בשורה 3, על המסיבה, שואלים אם נהנית. בילוי הוא משהו שחווים, ולכן כותבים have.
-- בשורה 4 כתוב שהחתונה תתקיים ביוני. הצירוף take place פירושו ״מתקיים״, והאירוע עצמו הוא הנושא של המשפט.
+- בשורה 1, על שדה התעופה, צריך לנסוע במונית. מונית היא אמצעי תחבורה, ואמצעי תחבורה באים עם take, ולא עם אחד הפעלים הכלליים האחרים.
+- בשורה 2 כתוב שהייתה לנו שיחה ארוכה עם הלקוח החדש. בשיחה משתתפים, ולכן היא באה עם have. השיחה הייתה אתמול, ולכן כותבים את העבר, had.
+- בשורה 3, על המסיבה, שואלים אם נהנית. בילוי הוא משהו שחווים, ולכן כותבים have. המילה Did כבר מראה שמדובר בעבר, ולכן הפועל שאחריה בא בצורת הבסיס, have ולא had.
+- בשורה 4 כתוב שהחתונה תתקיים ביוני. הצירוף take place פירושו ״מתקיים״, והאירוע עצמו הוא הנושא של המשפט. הצירוף הזה לא מופיע בסביל, ולכן לא כותבים be taken.
 
 </details>
 
@@ -877,17 +949,19 @@ After a long night of talks, the parties finally ___ an agreement.
 באיזה משפט צריך לתקן את הפועל?
 
 - א׳. The report puts doubt on his version of events.
-- ב׳. Please pay attention to the dates in the invoice.
+- ב׳. The board paid no attention to our warning.
 - ג׳. We drew the wrong conclusion from the numbers.
+- ד׳. The buyer raised an objection to the new date.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - א׳**
 
-- **א׳.** נכון, במשפט הזה צריך לתקן. הדו״ח מטיל ספק בגרסה שמישהו מסר, וספק ״מטילים״ באנגלית עם cast. לכן צריך לכתוב casts במקום puts.
-- **ב׳.** המשפט הזה תקין. מבקשים לשים לב לתאריכים בחשבונית, ותשומת לב ״משלמים״ באנגלית עם pay.
+- **א׳.** נכון, במשפט הזה צריך לתקן. הדו״ח מטיל ספק בגרסה שמישהו מסר, וספק ״מטילים״ באנגלית עם cast. כך נראה המשפט אחרי התיקון: The report casts doubt on his version of events.
+- **ב׳.** המשפט הזה תקין. הדירקטוריון לא שם לב לאזהרה שלנו, ותשומת לב ״משלמים״ באנגלית עם pay. העבר של pay הוא paid.
 - **ג׳.** המשפט הזה תקין. הסקנו מסקנה שגויה מהמספרים, ומסקנה ״מסיקים״ באנגלית עם draw. העבר של draw הוא drew.
+- **ד׳.** המשפט הזה תקין. הקונה העלה התנגדות לתאריך החדש, והתנגדות ״מעלים״ באנגלית עם raise.
 
 העיקרון:
 
@@ -907,17 +981,19 @@ After a long night of talks, the parties finally ___ an agreement.
 We will sign the agreement as soon as the bank ___ the guarantee.
 
 - א׳. will approve
-- ב׳. approves
-- ג׳. approve
+- ב׳. approve
+- ג׳. approves
+- ד׳. approved
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ג׳**
 
 - **א׳.** המשפט מדבר על העתיד, אבל בחלק שמתחיל ב-as soon as לא כותבים will. המילה will באה רק בחלק האחר של המשפט, החלק שבא לפני as soon as.
-- **ב׳.** נכון. נחתום ברגע שהבנק יאשר את הערבות. בחלק שמתחיל ב-as soon as כותבים הווה, גם כשמדברים על העתיד. הבנק הוא נושא ביחיד, ולכן כותבים approves, עם s.
-- **ג׳.** ההווה מתאים אחרי as soon as, אבל בפועל חסרה s. הבנק הוא נושא ביחיד, ולכן כותבים approves.
+- **ב׳.** ההווה מתאים אחרי as soon as, אבל בפועל חסרה s. הבנק הוא נושא ביחיד, ולכן כותבים approves.
+- **ג׳.** נכון. נחתום ברגע שהבנק יאשר את הערבות. בחלק שמתחיל ב-as soon as כותבים הווה, גם כשמדברים על העתיד. הבנק הוא נושא ביחיד, ולכן כותבים approves, עם s.
+- **ד׳.** צורת העבר מתאימה כשמספרים על משהו שכבר קרה. כאן כתוב will sign, כלומר האישור והחתימה עוד לפנינו, ולכן כותבים הווה.
 
 העיקרון: בחלק שמתחיל ב-if או ב-as soon as כותבים הווה, גם כשמדברים על העתיד, והפועל מתאים לנושא שלו כרגיל.
 
@@ -927,21 +1003,21 @@ We will sign the agreement as soon as the bank ___ the guarantee.
 
 **מיומנות** · צירופים: איזה פועל
 
-בכל שורה בחר את הפועל המתאים מבין השניים שבסוגריים, והקלד אותו בצורה שמתאימה לזמן של המשפט.
+בכל שורה בחר את הפועל המתאים מבין השניים שבסוגריים, והקלד אותו בצורה שמתאימה למשפט. בכל שורה מקלידים מילה אחת.
 
 | משפט | השלמה |
 | --- | --- |
 | The landlord has not yet ___ any steps to fix the leak. (take / have) | [taken] |
-| We ___ a long meeting with the bank yesterday. (take / have) | [had] |
-| The parties ___ an agreement late last night. (reach / arrive) | [reached] |
+| Our guests were ___ a great time when the music stopped. (take / have) | [having] |
+| An agreement was finally ___ late last night. (reach / arrive) | [reached] |
 | Yesterday we ___ the wrong conclusion from the report. (draw / take) | [drew] |
 
 <details>
 <summary>פתח משוב</summary>
 
 - בשורה 1, על הנזילה, המשכיר עדיין לא נקט צעדים, וצעדים באים עם take. לפני המקום החסר כתוב has, ואחרי has באה הצורה השלישית של הפועל, ולכן כותבים taken.
-- בשורה 2, על הבנק, הייתה לנו פגישה ארוכה. בפגישה משתתפים, ולכן היא באה עם have. הפגישה הייתה אתמול, ולכן כותבים את העבר, had.
-- בשורה 3 כתוב שהצדדים הגיעו להסכם אתמול בלילה. להסכם מגיעים עם reach, ובעבר כותבים reached. הפועל arrive לא מתאים, כי אחריו צריך לכתוב at, והמילה הזאת חסרה במשפט.
+- בשורה 2, על המוזיקה, האורחים נהנו מאוד. בילוי הוא משהו שחווים, ולכן הוא בא עם have. לפני המקום החסר כתוב were, והבילוי היה באמצע כשהמוזיקה נפסקה, ולכן כותבים having.
+- בשורה 3 כתוב שסוף סוף הגיעו להסכם. להסכם מגיעים עם reach. המשפט סביל, כי הנושא הוא ההסכם ולא מי שהגיע אליו, ולכן אחרי was באה הצורה השלישית, reached. הפועל arrive לא מתאים, כי הוא צריך את המילה at, והיא חסרה במשפט.
 - בשורה 4 כתוב שהסקנו מהדו״ח מסקנה שגויה, ומסקנה ״מסיקים״ באנגלית עם draw. זה קרה אתמול, ולכן כותבים את העבר, drew.
 
 </details>
@@ -952,18 +1028,20 @@ We will sign the agreement as soon as the bank ___ the guarantee.
 
 באיזה משפט צריך לתקן את הפועל?
 
-- א׳. The hearing will take place on Monday.
-- ב׳. Let's do a short break before the vote.
+- א׳. The signing took place at the bank's main office.
+- ב׳. We did a short break before the vote.
 - ג׳. We had a long call with the client this morning.
+- ד׳. Someone has to take responsibility for the error.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - ב׳**
 
-- **א׳.** המשפט הזה תקין. הדיון יתקיים ביום שני, ו״מתקיים״ הוא take place. האירוע, the hearing, כתוב לפני הצירוף.
-- **ב׳.** נכון, במשפט הזה צריך לתקן. בעברית ״עושים״ הפסקה, אבל באנגלית הפסקה באה עם take. לכן צריך לכתוב take במקום do.
+- **א׳.** המשפט הזה תקין. החתימה התקיימה במשרד הראשי של הבנק, ו״התקיימה״ הוא took place. האירוע, the signing, כתוב לפני הצירוף.
+- **ב׳.** נכון, במשפט הזה צריך לתקן. בעברית ״עושים״ הפסקה, אבל באנגלית הפסקה באה עם take. ההפסקה כבר הייתה, ולכן כותבים את העבר, took. כך נראה המשפט אחרי התיקון: We took a short break before the vote.
 - **ג׳.** המשפט הזה תקין. השתתפנו בשיחה ארוכה עם הלקוח, ועם שיחה שמשתתפים בה כותבים have, ובעבר had.
+- **ד׳.** המשפט הזה תקין. מישהו צריך לקחת אחריות על הטעות, ואחריות ״לוקחים״ גם באנגלית. המילה has שייכת לצירוף has to, ״צריך״, והיא לא הפועל שבא עם האחריות.
 
 העיקרון: הפסקה באה עם take, ושיחה או פגישה שמשתתפים בהן באות עם have. גם כשבעברית ״עושים״ הפסקה או פגישה, לא כותבים איתן do.
 
@@ -977,18 +1055,20 @@ We will sign the agreement as soon as the bank ___ the guarantee.
 
 The lawyer ___ firm represents the seller called us this morning.
 
-- א׳. whose
-- ב׳. who
-- ג׳. which
+- א׳. who's
+- ב׳. which
+- ג׳. that his
+- ד׳. whose
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** נכון. עורך הדין שהמשרד שלו מייצג את המוכר התקשר אלינו. המשרד שייך לעורך הדין, ולכן כותבים whose, שפירושו ״ש... שלו״.
-- **ב׳.** המילה who מתאימה רק כשעורך הדין עצמו מייצג את המוכר. במשפט הזה מי שמייצג את המוכר הוא המשרד שלו.
-- **ג׳.** המילה which מתייחסת לדבר, ולא לאדם. מלבד זאת, היא לא אומרת שהמשרד שייך לעורך הדין.
+- **א׳.** הצורה who's נשמעת כמו whose, אבל היא קיצור של who is או של who has. אם קוראים אותה במלואה, יוצא ״עורך הדין שהוא משרד״, וזה לא הגיוני.
+- **ב׳.** המילה which מתייחסת לדבר, ולא לאדם. מלבד זאת, היא לא אומרת שהמשרד שייך לעורך הדין.
+- **ג׳.** זה תרגום מילה במילה של ״שהמשרד שלו״. באנגלית מילה אחת, whose, כוללת גם את ״ש-״ וגם את ״שלו״.
+- **ד׳.** נכון. עורך הדין שהמשרד שלו מייצג את המוכר התקשר אלינו. המשרד שייך לעורך הדין, ולכן כותבים whose.
 
 העיקרון: כשמה שבא אחרי המילה שייך לאדם או לדבר שלפניה, כותבים whose.
 
@@ -1000,24 +1080,24 @@ The lawyer ___ firm represents the seller called us this morning.
 
 **מיומנות** · צירופים: איזה פועל
 
-בחר את הפועל המתאים, בצורה הנכונה.
+בחר את ההשלמה המתאימה לכל משפט.
 
 | משפט | השלמה |
 | --- | --- |
-| The contractor failed to ___ the deadline for the second stage. | [{meet / stand / do}] |
-| Our client ___ an objection to the expert's appointment yesterday. | [{raised / rose / did}] |
-| The two companies ___ into a joint venture agreement last year. | [{entered / came / reached}] |
-| We should not ___ any conclusions until we see the bank statements. | [{draw / take / put}] |
-| Both sides hope to ___ an agreement before the hearing. | [{reach / arrive / take}] |
+| The contractor failed to ___ the deadline for the second stage. | [{meet / stand / stand in / do}] |
+| Our client ___ an objection to the expert's appointment yesterday. | [{raised / rose / arose / did}] |
+| The two companies ___ into a joint venture agreement last year. | [{entered / reached / signed / arrived}] |
+| We should not ___ any conclusions until we see the bank statements. | [{draw / take / put / raise}] |
+| Both sides hope to ___ an agreement before the hearing. | [{reach / reach to / arrive / come}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-- בשורה 1 כתוב שהקבלן לא עמד במועד של השלב השני. הפועל stand הוא תרגום מילה במילה של ״לעמוד״, אבל באנגלית מועד בא עם meet. גם do לא מתאים, כי מועד הוא לא עבודה שמבצעים.
-- בשורה 2, על המומחה, הלקוח העלה התנגדות למינוי המומחה, והתנגדות ״מעלים״ עם raise. המילה rose היא העבר של rise, שפירושו שמשהו עולה בעצמו, כמו מחיר שעולה. לכן אחרי rose לא בא דבר שמישהו מעלה, כמו התנגדות. כשמישהו מעלה משהו, כותבים raise. גם do לא מתאים, כי התנגדות היא לא עבודה שמבצעים.
-- בשורה 3, על המיזם המשותף, שתי החברות התקשרו בהסכם, ובהסכם ״מתקשרים״ עם enter into. המילה into כבר כתובה במשפט, ולכן צריך פועל שבא איתה. הפועל came יכול לבוא עם הסכם רק כשאחריו בא to, במשמעות ״הגיעו להסכם״, ולא כשאחריו בא into. גם הפועל reach לא בא עם into, כי אחריו בא ישר ההסכם.
-- בשורה 4 כתוב שלא כדאי להסיק מסקנות לפני שנראה את דפי הבנק, ומסקנות ״מסיקים״ עם draw. הפעלים take ו-put הם ניחוש של פועל נפוץ, והם לא באים עם מסקנה.
-- בשורה 5 כתוב ששני הצדדים מקווים להגיע להסכם לפני הדיון, ולהסכם ״מגיעים״ עם reach. הפועל arrive לא מתאים, כי אחריו צריך לכתוב at, והמילה הזאת חסרה בשורה. גם הפועל take לא בא עם הסכם.
+- בשורה 1 כתוב שהקבלן לא עמד במועד של השלב השני. הפועל stand הוא תרגום מילה במילה של ״לעמוד״, וגם התוספת in לא עוזרת, כי היא תרגום של האות בי״ת. באנגלית מועד בא עם meet. גם do לא מתאים, כי מועד הוא לא עבודה שמבצעים.
+- בשורה 2, על המומחה, הלקוח העלה התנגדות למינוי המומחה, והתנגדות ״מעלים״ עם raise. המילה rose היא העבר של rise, שפירושו שמשהו עולה בעצמו, כמו מחיר שעולה. המילה arose פירושה שמשהו התעורר מעצמו, כמו בעיה. אחרי שתיהן לא בא דבר שמישהו מעלה. גם do לא מתאים, כי התנגדות היא לא עבודה שמבצעים.
+- בשורה 3, על המיזם המשותף, שתי החברות התקשרו בהסכם, ובהסכם ״מתקשרים״ עם enter into. המילה into כבר כתובה במשפט, ולכן צריך פועל שבא איתה. אחרי reached ואחרי signed ההסכם בא ישר, בלי into, ואחרי arrived באה המילה at.
+- בשורה 4 כתוב שלא כדאי להסיק מסקנות לפני שנראה את דפי הבנק, ומסקנות ״מסיקים״ עם draw. הפעלים take ו-put הם ניחוש של פועל נפוץ. הפועל raise בא עם התנגדות או עם חשש, ולא עם מסקנה.
+- בשורה 5 כתוב ששני הצדדים מקווים להגיע להסכם לפני הדיון, ולהסכם ״מגיעים״ עם reach, בלי to. הפועל arrive צריך אחריו at, והפועל come צריך אחריו to, והמילים האלה חסרות בשורה.
 
 </details>
 
@@ -1030,17 +1110,19 @@ The lawyer ___ firm represents the seller called us this morning.
 My colleague suggested ___ a short break before the call.
 
 - א׳. to take
-- ב׳. making
-- ג׳. taking
+- ב׳. taking
+- ג׳. making
+- ד׳. to make
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ב׳**
 
 - **א׳.** הפועל take מתאים להפסקה, אבל הצורה שלו לא מתאימה. אחרי suggest לא כותבים to ופועל, אלא פועל עם ing, כמו בשיעור 7.
-- **ב׳.** הצורה עם ing נכונה אחרי suggest. אבל הפסקה באה עם take, ולא עם make.
-- **ג׳.** נכון. עמית לעבודה הציע לעשות הפסקה קצרה לפני השיחה. אחרי suggest בא פועל עם ing, כמו בשיעור 7, והפסקה ״לוקחים״ באנגלית עם take. לכן כותבים taking.
+- **ב׳.** נכון. עמית לעבודה הציע לעשות הפסקה קצרה לפני השיחה. אחרי suggest בא פועל עם ing, והפסקה ״לוקחים״ באנגלית עם take. לכן כותבים taking.
+- **ג׳.** הצורה עם ing נכונה אחרי suggest. אבל הפסקה באה עם take, ולא עם make.
+- **ד׳.** כאן יש שתי טעויות. הפסקה באה עם take, ולא עם make. וגם הצורה לא מתאימה, כי אחרי suggest בא פועל עם ing, ולא to ופועל.
 
 העיקרון: כשבודקים צירוף, בודקים גם את המילה שלפניו. במשפט הזה המילה suggest קובעת שהפועל שאחריה יקבל ing, והמילה break קובעת שהפועל יהיה take.
 
@@ -1050,20 +1132,20 @@ My colleague suggested ___ a short break before the call.
 
 **מיומנות** · take או have
 
-בכל שורה בחר את הפועל המתאים, בצורה הנכונה.
+בחר את ההשלמה המתאימה לכל משפט.
 
 | משפט | השלמה |
 | --- | --- |
-| We will ___ a short meeting with the bank on Monday. | [{have / make / had}] |
-| The company must ___ steps to recover the funds. | [{take / make / do}] |
-| The final hearing will ___ place in Jerusalem. | [{take / have / make}] |
+| We will ___ a short meeting with the bank on Monday. | [{have / had / having / make}] |
+| The company has already ___ steps to recover the funds. | [{taken / took / made / done}] |
+| The final hearing ___ place in Jerusalem last week. | [{took / was taken / had / made}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-- בשורה 1, על הבנק, תהיה לנו פגישה קצרה. פגישה היא משהו שמשתתפים בו, ולכן היא באה עם have. אחרי will בא הפועל כמו שהוא, בלי סימן של עבר, ולכן הצורה had לא מתאימה.
-- בשורה 2 כתוב שהחברה צריכה לנקוט צעדים כדי להחזיר את הכספים, וצעדים באים עם take. הפעלים make ו-do לא באים עם צעדים.
-- בשורה 3 כתוב שהדיון האחרון יתקיים בירושלים. הצירוף take place פירושו ״מתקיים״, והאירוע עצמו הוא הנושא של המשפט.
+- בשורה 1, על הבנק, תהיה לנו פגישה קצרה. פגישה היא משהו שמשתתפים בו, ולכן היא באה עם have. אחרי will בא הפועל כמו שהוא, בצורת הבסיס, ולכן הצורות had ו-having לא מתאימות.
+- בשורה 2 כתוב שהחברה כבר נקטה צעדים כדי להחזיר את הכספים, וצעדים באים עם take. לפני המקום החסר כתוב has, ואחריו באה הצורה השלישית, taken. הצורה took היא עבר פשוט, והיא לא באה אחרי has. הפעלים make ו-do לא באים עם צעדים.
+- בשורה 3 כתוב שהדיון האחרון התקיים בירושלים. הצירוף take place פירושו ״מתקיים״, ובעבר כותבים took place. הוא לא מופיע בסביל, ולכן was taken לא מתאים.
 
 </details>
 
@@ -1076,19 +1158,21 @@ My colleague suggested ___ a short break before the call.
 The bank statements ___ doubt on the director's testimony.
 
 - א׳. put
-- ב׳. cast
+- ב׳. casted
 - ג׳. made
+- ד׳. cast
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ד׳**
 
 - **א׳.** אולי בחרת פועל נפוץ שמתאים להרבה מילים, כמו שעושים כשלא בטוחים. אבל הפועל put לא בא עם ספק. ספק ״מטילים״, כלומר זורקים, ולכן כותבים cast.
-- **ב׳.** נכון. דפי הבנק מטילים ספק בעדות של הדירקטור, וספק מטילים באנגלית עם cast.
+- **ב׳.** בחרת בפועל הנכון, אבל הצורה שגויה. העבר של cast נכתב בדיוק כמו ההווה, בלי ed.
 - **ג׳.** אולי בחרת בפועל נפוץ אחר, כמו make. אבל make לא בא עם ספק, וגם בעברית לא ״עושים״ ספק. ספק מטילים עם cast.
+- **ד׳.** נכון. דפי הבנק מטילים ספק בעדות של הדירקטור, וספק מטילים באנגלית עם cast. הצורה cast מתאימה גם להווה וגם לעבר.
 
-העיקרון: ספק ״מטילים״ באנגלית עם cast, ולא עם פועל נפוץ כמו put או make.
+העיקרון: ספק ״מטילים״ באנגלית עם cast, ולא עם פועל נפוץ כמו put או make. גם העבר של הפועל הזה הוא cast.
 
 </details>
 
@@ -1098,22 +1182,51 @@ The bank statements ___ doubt on the director's testimony.
 
 השלם את המשפט:
 
-The manager must ___ responsibility for the reporting error.
+So far, nobody has ___ responsibility for the reporting error.
 
-- א׳. do
-- ב׳. give
-- ג׳. take
+- א׳. taken
+- ב׳. took
+- ג׳. given
+- ד׳. made
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - א׳**
+
+- **א׳.** נכון. עד עכשיו אף אחד לא לקח אחריות על הטעות בדיווח. בדיוק כמו בעברית, אחריות ״לוקחים״, וגם באנגלית כותבים take. אחרי has באה הצורה השלישית, taken.
+- **ב׳.** הפועל take נכון, אבל הצורה took היא עבר פשוט. אחרי has באה הצורה השלישית, taken.
+- **ג׳.** הפועל give אומר שמישהו נותן אחריות לאדם אחר. במשפט הזה מדובר במי שמקבל את האחריות על עצמו, ולכן צריך take.
+- **ד׳.** אחריות היא לא דבר חדש שנוצר בפעולה, והפועל make לא בא איתה. אחריות ״לוקחים״, ולכן כותבים take.
+
+העיקרון: צעדים, אחריות, הפסקה ואמצעי תחבורה באים באנגלית עם take.
+
+</details>
+
+#### שאלה 6
+
+**מיומנות** · take או have
+
+כוונת הכותבת היא לומר שבשבוע הבא היא והלקוח ישתתפו יחד בשיחת טלפון שכבר נקבעה.
+
+כל המשפטים תקינים, אבל רק אחד מהם אומר את זה. איזה?
+
+- א׳. I will make a call to the client next week.
+- ב׳. I will return the client's call next week.
+- ג׳. I will have a call with the client next week.
+- ד׳. I will wait for a call from the client next week.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - ג׳**
 
-- **א׳.** אולי חשבת על ״לעשות״ כפועל כללי שמתאים להכול. אבל אחריות היא לא עבודה שמבצעים, ולכן הפועל do לא בא איתה.
-- **ב׳.** עם הפועל give המשפט היה אומר שהמנהל נותן אחריות למישהו אחר. במשפט הזה המנהל עצמו צריך לשאת באחריות, ולכן הפועל הזה לא מתאים.
-- **ג׳.** נכון. המנהל צריך לקבל על עצמו את האחריות לטעות בדיווח. בדיוק כמו בעברית, אחריות ״לוקחים״, וגם באנגלית כותבים take.
+- **א׳.** הצירוף make a call פירושו ״להתקשר״. המשפט אומר שהכותבת תתקשר ללקוח, ולא ששניהם ישתתפו בשיחה שכבר נקבעה.
+- **ב׳.** הצירוף return a call פירושו ״להתקשר בחזרה״. המשפט אומר שהלקוח כבר התקשר, ושהכותבת תתקשר אליו בחזרה. הוא לא אומר שנקבעה שיחה לשניהם.
+- **ג׳.** נכון. כשמדברים על שיחה שמשתתפים בה, כמו פגישה בטלפון, כותבים have a call. גם המילה with מראה ששניהם משתתפים.
+- **ד׳.** המשפט אומר שהכותבת תחכה שהלקוח יתקשר אליה. כאן השיחה כבר נקבעה, ושניהם משתתפים בה.
 
-העיקרון: צעדים, אחריות, הפסקה ואמצעי תחבורה באים באנגלית עם take.
+העיקרון: כשמתקשרים למישהו, כותבים make a call. כשמשתתפים בשיחה, כמו בפגישה, כותבים have a call.
 
 </details>
 
@@ -1476,18 +1589,20 @@ The manager must ___ responsibility for the reporting error.
 
 באיזה משפט כל המילים כתובות נכון?
 
-- א׳. We have received a sufficient guarantee from the buyer.
-- ב׳. We have recieved a sufficient guarantee from the buyer.
-- ג׳. We have received a sufficeint guarantee from the buyer.
+- א׳. We have recieved a sufficient guarantee from the buyer.
+- ב׳. We have received a sufficeint guarantee from the buyer.
+- ג׳. We have received a sufficent guarantee from the buyer.
+- ד׳. We have received a sufficient guarantee from the buyer.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** נכון. במילה receive ה-c נשמעת ׳ס׳, ולכן כותבים ei. במילה sufficient היא נשמעת ׳ש׳, ולכן כותבים ie.
-- **ב׳.** במילה received ה-c נשמעת ׳ס׳, ואחרי c כזאת כותבים ei, ולא ie.
-- **ג׳.** במילה sufficient ה-c נשמעת ׳ש׳, והמילה נגמרת בצליל ׳שֶׁנְט׳. בסוף הזה כותבים תמיד ie, ולא ei.
+- **א׳.** במילה received ה-c נשמעת ׳ס׳, ואחרי c כזאת כותבים ei, ולא ie.
+- **ב׳.** במילה sufficient ה-c נשמעת ׳ש׳, והמילה נגמרת בצליל ׳שֶׁנְט׳. בסוף הזה כותבים תמיד ie, ולא ei.
+- **ג׳.** במילה sufficient חסרה האות i. הצליל ׳ש׳ בסוף הזה נכתב בעזרת c ואחריה i, ולכן כותבים cient.
+- **ד׳.** נכון. במילה receive ה-c נשמעת ׳ס׳, ולכן כותבים ei. במילה sufficient היא נשמעת ׳ש׳, ולכן כותבים ie.
 
 העיקרון:
 
@@ -1505,6 +1620,7 @@ The manager must ___ responsibility for the reporting error.
 - א׳. The meeting was canceled because two of the partners were traveling.
 - ב׳. The court refered the case to a mediator last week.
 - ג׳. The client admitted that he had signed the letter before the meeting.
+- ד׳. Nobody remembered exactly what had happened at the closing.
 
 <details>
 <summary>פתח משוב</summary>
@@ -1512,8 +1628,9 @@ The manager must ___ responsibility for the reporting error.
 **תשובה נכונה - ב׳**
 
 - **א׳.** המשפט תקין. במילים cancel ו-travel ההברה החזקה היא הראשונה, ולכן canceled ו-traveling נכתבות עם l אחת.
-- **ב׳.** נכון, כאן הטעות. במילה refer ההברה החזקה היא האחרונה, re-FER, ולכן מכפילים את ה-r וכותבים referred.
+- **ב׳.** נכון, כאן הטעות. במילה refer ההברה החזקה היא האחרונה, re-FER, ולכן מכפילים את ה-r. כך נראה המשפט אחרי התיקון: The court referred the case to a mediator last week.
 - **ג׳.** המשפט תקין. במילה admit ההברה החזקה היא האחרונה, ולכן כותבים admitted. גם had signed נכון, כי הלקוח חתם על המכתב לפני שהודה בזה. כך מתארים פעולה שקרתה לפני פעולה אחרת בעבר, כמו בשיעור 11.
+- **ד׳.** המשפט תקין. במילה remember ההברה החזקה היא האמצעית, re-MEM-ber, ובמילה happen היא הראשונה. בשתיהן הדגש לא בסוף, ולכן לא מכפילים.
 
 העיקרון:
 
@@ -1526,20 +1643,22 @@ The manager must ___ responsibility for the reporting error.
 
 **מיומנות** · איות: ie או ei
 
-מתחת לכל משפט מופיעה מילה אחת מתוכו. בחר את האיות הנכון שלה. ייתכן שהיא כבר כתובה נכון.
+ליד כל משפט מופיעה מילה אחת מתוכו. בחר את האיות הנכון שלה. ייתכן שהיא כבר כתובה נכון.
 
 | משפט | המילה | האיות הנכון |
 | --- | --- | --- |
-| We still beleive that the claim is strong. | beleive | [{believe / beleive / beleave}] |
-| Please send us a reciept for the payment. | reciept | [{receipt / reciept / receit}] |
-| We have received the signed lease. | received | [{received / recieved / receeved}] |
+| We still beleive that the claim is strong. | beleive | [{believe / beleive / beleave / belive}] |
+| Please send us a reciept for the payment. | reciept | [{receipt / reciept / receit / recipt}] |
+| The police seized all the files. | seized | [{seized / siezed / seazed / ceized}] |
 
 <details>
 <summary>פתח משוב</summary>
 
 בשורה 1, במילה שפירושה ״מאמינים״, האותיות i ו-e נשמעות ׳אִיי׳, ואין לפניהן c. לכן כותבים ie, ונכון לכתוב believe.
 
-בשורה 2, על הקבלה, ובשורה 3, על חוזה השכירות החתום, האותיות באות אחרי c שנשמעת ׳ס׳, ולכן כותבים ei. בשורה 2 נכון לכתוב receipt. המילה received, בשורה 3, כבר כתובה נכון.
+בשורה 2, על הקבלה, האותיות באות אחרי c שנשמעת ׳ס׳, ולכן כותבים ei. לפני ה-t יש גם p שלא שומעים. לכן נכון לכתוב receipt.
+
+בשורה 3 המשטרה תפסה את התיקים. המילה seized כבר כתובה נכון. היא אחת המילים שזוכרים בעל פה: היא נכתבת ei, אף שאין לפני האותיות האלה c.
 
 </details>
 
@@ -1551,11 +1670,11 @@ The manager must ___ responsibility for the reporting error.
 
 | משפט | המילה |
 | --- | --- |
-| The matter was ___ to arbitration last month. (refer) | [referred] |
+| The matter will be ___ to arbitration next week. (refer) | [referred] |
 | Last week the seller ___ a discount, but the buyer refused. (offer) | [offered] |
 | We are ___ the review this week. (begin) | [beginning] |
-| The hearing was ___ because the judge was sick. (cancel) | [canceled] |
-| The goods were ___ on time. (deliver) | [delivered] |
+| The bank has already ___ the full amount to your account. (credit) | [credited] |
+| The witness was ___ to testify. (compel) | [compelled] |
 | Our ___ to the deadline is firm. (במשמעות ״המחויבות״: commit + ment) | [commitment] |
 
 <details>
@@ -1569,16 +1688,16 @@ The manager must ___ responsibility for the reporting error.
 
 בשורה 2, על ההנחה, ההברה החזקה בפועל offer היא הראשונה, OF-fer, ולכן לא מכפילים, וכותבים offered.
 
-בשורה 4, על הדיון שבוטל, ההברה החזקה בפועל cancel היא הראשונה, CAN-cel, ולכן המילה canceled נכתבת עם l אחת. גם את האות l מכפילים רק כשהדגש בסוף.
+בשורה 4 הבנק זיכה את החשבון. ההברה החזקה בפועל credit היא הראשונה, CRED-it. הדגש לא בסוף, ולכן המילה credited נכתבת עם t אחת.
 
-בשורה 5, על הסחורה, ההברה החזקה בפועל deliver היא האמצעית, de-LIV-er. הדגש לא בסוף, ולכן לא מכפילים, והמילה delivered נכתבת עם r אחת.
+בשורה 5 חייבו את העד להעיד. ההברה החזקה בפועל compel היא האחרונה, com-PEL, והוא נגמר בתנועה אחת ועיצור אחד. לכן כותבים compelled, עם ll.
 
 בשורה 6, על המחויבות למועד, הסיומת ment מתחילה בעיצור, ולפני סיומת כזאת לא מכפילים. לכן המילה commitment נכתבת עם t אחת לפני ment.
 
 העיקרון:
 
 - אם המילה נגמרת בתנועה אחת ועיצור אחד, וההברה האחרונה נשמעת חזק, מכפילים את האות האחרונה לפני ed או ing.
-- אם הדגש לא בסוף, כותבים אות אחת, גם כשהאות היא l.
+- אם הדגש לא בסוף, כותבים אות אחת.
 - לפני הסיומת ment לא מכפילים.
 
 </details>
@@ -1587,22 +1706,26 @@ The manager must ___ responsibility for the reporting error.
 
 **מיומנות** · used to מול be used to
 
+כוונת הדובר היא לומר שאחרי עשר שנים במשרד הוא כבר רגיל לקרוא חוזים ארוכים.
+
 השלם את המשפט:
 
-After ten years in the firm, I am used to ___ long contracts.
+After ten years in the firm, I ___ long contracts.
 
-- א׳. read
-- ב׳. have read
-- ג׳. reading
+- א׳. am used to reading
+- ב׳. used to read
+- ג׳. am used to read
+- ד׳. used to reading
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** הצורה read, בלי ing, מתאימה אחרי used to במשמעות ״פעם״. כאן כתוב am used to, במשמעות ״רגיל ל-״, ואחריו בא פועל עם ing.
-- **ב׳.** אחרי am used to לא בא have read. אחרי הצירוף הזה בא דבר, או פועל עם ing.
-- **ג׳.** נכון. אחרי עשר שנים במשרד, אני רגיל לקרוא חוזים ארוכים. בצירוף be used to, ״רגיל ל-״, ה-to באה לפני דבר, כמו בשיעורים 5 ו-6. לכן פועל שבא אחריה מקבל ing.
+- **א׳.** נכון. כשרוצים לומר ״רגיל ל-״, כותבים be used to, ובמשפט הזה am used to. בצירוף הזה ה-to באה לפני דבר, כמו בשיעורים 5 ו-6, ולכן פועל שבא אחריה מקבל ing.
+- **ב׳.** המבנה הזה תקין, אבל הוא אומר משהו אחר: שפעם הדובר קרא חוזים ארוכים, והיום כבר לא. הדובר רוצה לומר שהוא רגיל לזה היום.
+- **ג׳.** המילה am מתאימה ל״רגיל ל-״, אבל אחרי be used to בא פועל עם ing, ולא הפועל כמו שהוא.
+- **ד׳.** הפועל עם ing מתאים ל״רגיל ל-״, אבל חסרה המילה am לפני used.
 
 העיקרון: אחרי used to, במשמעות ״פעם״, בא הפועל כמו שהוא. אחרי be used to, במשמעות ״רגיל ל-״, בא פועל עם ing.
 
@@ -1614,20 +1737,22 @@ After ten years in the firm, I am used to ___ long contracts.
 
 באיזה משפט יש טעות איות?
 
-- א׳. We still believe that the claim is strong.
-- ב׳. The partners traveled to Chicago for the closing.
-- ג׳. The bank has finally recieved the signed lease.
+- א׳. Neither side seized the opportunity to settle.
+- ב׳. Our chief financial officer runs an efficient team.
+- ג׳. The seller was accused of decieving the buyer.
+- ד׳. We achieved our goal and kept every receipt.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - ג׳**
 
-- **א׳.** המשפט תקין. במילה believe אין c לפני i ו-e, ולכן כותבים ie.
-- **ב׳.** המשפט תקין. במילה travel ההברה החזקה היא הראשונה, TRAV-el, ולכן כותבים traveled עם l אחת.
-- **ג׳.** נכון, כאן הטעות. במילה received יש לפני i ו-e אות c שנשמעת ׳ס׳, ולכן כותבים ei.
+- **א׳.** המשפט תקין. המילים neither ו-seize נכתבות ei, אף שאין לפני האותיות האלה c. את שתיהן זוכרים בעל פה.
+- **ב׳.** המשפט תקין. במילה chief האות שבאה מיד לפני ה-i היא h, ולא c. במילה efficient ה-c נשמעת ׳ש׳, ולכן כותבים ie גם אחריה.
+- **ג׳.** נכון, כאן הטעות. במילה deceiving האותיות נשמעות ׳אִיי׳, ולפניהן c שנשמעת ׳ס׳, ולכן כותבים ei. כך נראה המשפט אחרי התיקון: The seller was accused of deceiving the buyer.
+- **ד׳.** המשפט תקין. במילה achieved אין c מיד לפני האותיות, ולכן כותבים ie. במילה receipt יש לפניהן c שנשמעת ׳ס׳, ולכן כותבים ei.
 
-העיקרון: כשהאותיות נשמעות ׳אִיי׳, כותבים ei אחרי c שנשמעת ׳ס׳. בלי c כזאת כותבים בדרך כלל ie.
+העיקרון: כשהאותיות נשמעות ׳אִיי׳, כותבים ei אחרי c שנשמעת ׳ס׳. בלי c כזאת כותבים בדרך כלל ie, ואת יוצאי הדופן, כמו seize ו-neither, זוכרים בעל פה.
 
 </details>
 
@@ -1635,22 +1760,24 @@ After ten years in the firm, I am used to ___ long contracts.
 
 **מיומנות** · wish: איזו צורה
 
-השלם את המשפט:
+השלם את המשפט השני:
 
-I wish I ___ more time to review the draft.
+The meeting starts in ten minutes, and I have read only half of the draft. I wish I ___ more time.
 
-- א׳. had
-- ב׳. have
+- א׳. have
+- ב׳. had
 - ג׳. would have
+- ד׳. will have
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ב׳**
 
-- **א׳.** נכון. אין לי עכשיו מספיק זמן לעבור על הטיוטה, ואני מצטער על כך. כשרוצים שהמצב עכשיו יהיה אחר, כותבים אחרי wish צורה של עבר: had.
-- **ב׳.** הצורה have מתאימה למשפט רגיל על המצב עכשיו. כשרוצים שהמצב עכשיו יהיה שונה ממה שהוא, כותבים אחרי wish צורה של עבר.
-- **ג׳.** אחרי wish כותבים would כשרוצים שמישהו אחר ישנה את מה שהוא עושה, למשל שהבנק יענה סוף סוף. כאן אתה מדבר על עצמך ועל המצב שלך: אין לך עכשיו מספיק זמן. לכן כותבים אחרי wish עבר פשוט, had, כמו בשיעור 22.
+- **א׳.** הצורה have מתאימה למשפט רגיל על המצב עכשיו. כשרוצים שהמצב עכשיו יהיה שונה ממה שהוא, כותבים אחרי wish צורה של עבר.
+- **ב׳.** נכון. הפגישה מתחילה עוד מעט, ואין לי עכשיו מספיק זמן לקרוא את שאר הטיוטה. כשרוצים שהמצב עכשיו יהיה אחר, כותבים אחרי wish צורה של עבר: had.
+- **ג׳.** אחרי wish כותבים would כשרוצים שמישהו אחר ישנה את מה שהוא עושה, למשל שהבנק יענה סוף סוף. כאן הדובר מדבר על עצמו ועל המצב שלו, ולכן כותבים עבר פשוט, had, כמו בשיעור 22.
+- **ד׳.** אחרי wish לא כותבים will. הדובר גם לא מדבר על זמן שיהיה לו בעתיד, אלא על הזמן שחסר לו עכשיו.
 
 העיקרון: כשמדברים על מצב עכשיו שהיית רוצה שיהיה אחר, כותבים אחרי wish צורה של עבר, כמו had.
 
@@ -1662,22 +1789,22 @@ I wish I ___ more time to review the draft.
 
 **מיומנות** · איות: מתי כותבים אות כפולה
 
-בחר את הצורה של המילה שבסוגריים שמתאימה למשפט.
+הקלד את הפועל שבסוגריים בצורה שמתאימה למשפט. בכל שורה מקלידים מילה אחת.
 
 | משפט | המילה |
 | --- | --- |
-| The tenant ___ to pay in installments. (prefer) | [{preferred / prefered / preffered}] |
-| The two experts ___ on the value of the shares. (differ) | [{differed / differred / diferred}] |
-| The boxes were ___ by date. (label) | [{labeled / labbeled / labled}] |
+| At yesterday's meeting, the board ___ the vote to next month. (defer) | [deferred] |
+| At last week's hearing, the two experts ___ on the value of the shares. (differ) | [differed] |
+| The inspector ___ the building twice last month. (visit) | [visited] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1, על השוכר, ההברה החזקה במילה prefer היא האחרונה, pre-FER, והיא נגמרת בתנועה אחת ועיצור אחד. לכן מכפילים את ה-r, וכותבים preferred.
+בשורה 1 הדירקטוריון דחה את ההצבעה לחודש הבא. ההברה החזקה במילה defer היא האחרונה, de-FER, והיא נגמרת בתנועה אחת ועיצור אחד. לכן מכפילים את ה-r, וכותבים deferred.
 
-בשורה 2, על המומחים, ההברה החזקה במילה differ היא הראשונה, DIF-fer. הדגש לא בסוף, ולכן לא מכפילים את ה-r, וכותבים differed.
+בשורה 2 המומחים היו חלוקים. ההברה החזקה במילה differ היא הראשונה, DIF-fer. הדגש לא בסוף, ולכן לא מכפילים את ה-r, וכותבים differed.
 
-בשורה 3, על הקופסאות, ההברה החזקה במילה label היא הראשונה, LA-bel. לכן לא מכפילים, והמילה labeled נכתבת עם l אחת, כמו canceled.
+בשורה 3 המפקח ביקר בבניין. ההברה החזקה במילה visit היא הראשונה, VIS-it, ולכן כותבים visited, עם t אחת.
 
 </details>
 
@@ -1689,14 +1816,14 @@ I wish I ___ more time to review the draft.
 
 | משפט | המילה |
 | --- | --- |
-| Last year the director ___ a breach of duty. (commit) | [{committed / commited / comitted}] |
-| We ___ the documents to the court last night. (submit) | [{submitted / submited / submmited}] |
-| The bank ___ the transfer until Monday. (delay) | [{delayed / delayyed / delaied}] |
+| Last year the director ___ a breach of duty. (commit) | [{committed / commited / comitted / comited}] |
+| We ___ the documents to the court last night. (submit) | [{submitted / submited / submmited / submmitted}] |
+| The bank ___ the transfer until Monday. (delay) | [{delayed / delayyed / delaied / delaid}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1, על הדירקטור, ובשורה 2, על המסמכים, הפועל נגמר בתנועה אחת ועיצור אחד, וההברה החזקה בו היא האחרונה, com-MIT ו-sub-MIT. לכן מכפילים את ה-t, וכותבים committed ו-submitted.
+בשורה 1, על הדירקטור, ובשורה 2, על המסמכים, הפועל נגמר בתנועה אחת ועיצור אחד, וההברה החזקה בו היא האחרונה, com-MIT ו-sub-MIT. לכן מכפילים את ה-t. את האותיות שלפניה משאירים כמו בפועל עצמו: שתי m במילה committed, ו-m אחת במילה submitted.
 
 בשורה 3, על ההעברה של הבנק, הפועל delay נגמר באות y, ואת האות הזאת אף פעם לא מכפילים. היא גם לא מתחלפת ב-i, כי לפניה באה תנועה, a. לכן כותבים delayed.
 
@@ -1706,22 +1833,24 @@ I wish I ___ more time to review the draft.
 
 **מיומנות** · איות: מתי כותבים אות כפולה
 
-איזו מילה כתובה נכון?
+באיזה משפט כל המילים כתובות נכון?
 
-- א׳. controled
-- ב׳. controlled
-- ג׳. controlld
+- א׳. The company controled its budget and planned every payment.
+- ב׳. The seller admitted the breach and canceled the meeting.
+- ג׳. The chair limitted the discussion and stopped it at noon.
+- ד׳. The default occured after the lender had visited the site.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - ב׳**
 
-- **א׳.** במילה control ההברה החזקה היא האחרונה, con-TROL, והיא נגמרת בתנועה אחת, o, ועיצור אחד, l. לכן מכפילים את ה-l.
-- **ב׳.** נכון. ההברה החזקה היא האחרונה, ולכן כותבים ll לפני ed. האות l מוכפלת כמו כל אות אחרת, כשהדגש בסוף.
-- **ג׳.** האות l הוכפלה, אבל חסרה האות e של הסיומת ed.
+- **א׳.** המילה planned נכונה, אבל במילה control ההברה החזקה היא האחרונה, con-TROL, והיא נגמרת בתנועה אחת ועיצור אחד. לכן מכפילים את ה-l וכותבים controlled.
+- **ב׳.** נכון. במילה admit ההברה החזקה היא האחרונה, ולכן כותבים admitted. במילה cancel ההברה החזקה היא הראשונה, ולכן כותבים canceled, עם l אחת.
+- **ג׳.** המילה stopped נכונה, אבל במילה limit ההברה החזקה היא הראשונה, LIM-it. לכן לא מכפילים את ה-t, וכותבים limited.
+- **ד׳.** המילה visited נכונה, אבל במילה occur ההברה החזקה היא האחרונה, oc-CUR. לכן מכפילים את ה-r וכותבים occurred.
 
-העיקרון: האות l מוכפלת רק כשההברה האחרונה נשמעת חזק, כמו ב-controlled. כשהדגש בהתחלה, כמו ב-canceled, כותבים l אחת.
+העיקרון: אומרים את המילה בקול. אם הדגש בסוף, והמילה נגמרת בתנועה אחת ועיצור אחד, מכפילים. אם הדגש לא בסוף, כותבים אות אחת.
 
 </details>
 
@@ -1729,22 +1858,24 @@ I wish I ___ more time to review the draft.
 
 **מיומנות** · איות: ie או ei
 
-אלה שלושה משפטים מתוך דו״ח על תאונה שקרתה בבניין. באחד מהם יש טעות איות.
+אלה ארבעה משפטים מתוך דו״ח על תאונה שקרתה בבניין. באחד מהם יש טעות איות.
 
 איזה משפט צריך לתקן?
 
-- א׳. The witness gave a breif statement to the police.
-- ב׳. The chief engineer signed the report on Sunday.
-- ג׳. The ceiling in the lobby needs urgent repair.
+- א׳. The chief engineer signed the report on Sunday.
+- ב׳. The ceiling in the lobby needs urgent repair.
+- ג׳. Neither of the guards noticed anything weird that night.
+- ד׳. The witness gave a breif statement to the police.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** נכון, כאן הטעות. האותיות נשמעות ׳אִיי׳, ולפניהן r ולא c. לכן הסדר הוא ie, וכותבים brief.
-- **ב׳.** המשפט תקין. במילה chief יש אמנם c, אבל האות שבאה מיד לפני ה-i היא h. לכן כותבים ie.
-- **ג׳.** המשפט תקין. במילה ceiling האותיות נשמעות ׳אִיי׳, ולפניהן c שנשמעת ׳ס׳. לכן כותבים ei.
+- **א׳.** המשפט תקין. במילה chief יש אמנם c, אבל האות שבאה מיד לפני ה-i היא h. לכן כותבים ie.
+- **ב׳.** המשפט תקין. במילה ceiling האותיות נשמעות ׳אִיי׳, ולפניהן c שנשמעת ׳ס׳. לכן כותבים ei.
+- **ג׳.** המשפט תקין. המילים neither ו-weird נכתבות ei, אף שאין לפני האותיות האלה c. אלה שתיים מהמילים שזוכרים בעל פה.
+- **ד׳.** נכון, כאן הטעות. האותיות נשמעות ׳אִיי׳, ולפניהן r ולא c. לכן הסדר הוא ie. כך נראה המשפט אחרי התיקון: The witness gave a brief statement to the police.
 
 העיקרון: כשהאותיות נשמעות ׳אִיי׳, מסתכלים על האות שבאה מיד לפניהן. אחרי c שנשמעת ׳ס׳ כותבים ei, ואחרי אותיות אחרות, כמו r או h, כותבים בדרך כלל ie.
 
@@ -1761,17 +1892,19 @@ These bonds y___ld a small profit, but many investors perc___ve them as risky.
 אילו אותיות חסרות?
 
 - א׳. בשתי המילים חסרות האותיות ie.
-- ב׳. בראשונה חסרות ie, ובשנייה ei.
-- ג׳. בראשונה חסרות ei, ובשנייה ie.
+- ב׳. בשתי המילים חסרות האותיות ei.
+- ג׳. בראשונה חסרות ie, ובשנייה ei.
+- ד׳. בראשונה חסרות ei, ובשנייה ie.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ג׳**
 
 - **א׳.** זה נכון במילה yield. אבל במילה perceive יש לפני האותיות החסרות c שנשמעת ׳ס׳, ולכן הסדר מתהפך, וכותבים ei.
-- **ב׳.** נכון. במילה yield אין c לפני האותיות, ולכן כותבים ie. במילה perceive יש לפניהן c שנשמעת ׳ס׳, ולכן כותבים ei.
-- **ג׳.** זה בדיוק הפוך. הסדר ei בא אחרי c שנשמעת ׳ס׳, והיא נמצאת במילה perceive, ולא במילה yield.
+- **ב׳.** זה נכון במילה perceive, כי יש בה c לפני האותיות. אבל במילה yield באה לפניהן y, ולכן כותבים ie.
+- **ג׳.** נכון. במילה yield אין c לפני האותיות, ולכן כותבים ie. במילה perceive יש לפניהן c שנשמעת ׳ס׳, ולכן כותבים ei. כך נראה המשפט המלא: These bonds yield a small profit, but many investors perceive them as risky.
+- **ד׳.** זה בדיוק הפוך. הסדר ei בא אחרי c שנשמעת ׳ס׳, והיא נמצאת במילה perceive, ולא במילה yield.
 
 העיקרון: כשהאותיות נשמעות ׳אִיי׳, כותבים בדרך כלל ie. אחרי c שנשמעת ׳ס׳ כותבים ei.
 
@@ -2200,28 +2333,32 @@ These bonds y___ld a small profit, but many investors perc___ve them as risky.
 
 **מיומנות** · איות: מילים דומות
 
-בטיוטה יש שלוש מילים שגויות:
+בטיוטה יש ארבע מילים שגויות:
 
 > We have recieved
 
+> the principle amount of the loan
+
 > the payment occured
 
-> the principle amount of the loan
+> an acceptible solution
 
 את איזו מהן בודק איות לא יסמן?
 
 - א׳. recieved
-- ב׳. occured
-- ג׳. principle
+- ב׳. principle
+- ג׳. occured
+- ד׳. acceptible
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ב׳**
 
-- **א׳.** המילה recieved לא קיימת באנגלית, ולכן בודק איות יסמן אותה.
-- **ב׳.** גם המילה occured לא קיימת באנגלית, ולכן גם אותה בודק האיות יסמן.
-- **ג׳.** נכון. המילה principle היא מילה אמיתית, ״עיקרון״, ולכן בודק האיות לא יסמן אותה. אבל בטיוטה מדובר בקרן ההלוואה, ושם צריך principal. כך קורה גם כשכותבים loose במקום lose.
+- **א׳.** המילה recieved לא קיימת באנגלית, ולכן בודק איות יסמן אותה. האיות הנכון הוא received.
+- **ב׳.** נכון. המילה principle היא מילה אמיתית, ״עיקרון״, ולכן בודק האיות לא יסמן אותה. אבל בטיוטה מדובר בקרן ההלוואה, ושם צריך principal. כך נראה הצירוף אחרי התיקון: The principal amount of the loan.
+- **ג׳.** גם המילה occured לא קיימת באנגלית, ולכן גם אותה בודק האיות יסמן. האיות הנכון הוא occurred.
+- **ד׳.** גם המילה acceptible לא קיימת באנגלית, ולכן בודק האיות יסמן אותה. האיות הנכון הוא acceptable, כי accept היא מילה שלמה.
 
 העיקרון:
 
@@ -2234,22 +2371,22 @@ These bonds y___ld a small profit, but many investors perc___ve them as risky.
 
 **מיומנות** · איות: מילים דומות
 
-בחר את המילה הנכונה. בסוגריים מופיעות שתי המילים שמתבלבלים ביניהן.
+בחר את המילה שמתאימה לכל משפט.
 
 | משפט | המילה הנכונה |
 | --- | --- |
-| The company and ___ subsidiaries are bound by the agreement. (its / it's) | [{its / it's / its'}] |
-| We accept the proposal in ___, but not the amount. (principal / principle) | [{principle / principal / principel}] |
-| The ___ amount of the loan is $2M. (principal / principle) | [{principal / principle / principel}] |
+| The company and ___ subsidiaries are bound by the agreement. | [{its / it's / its' / her}] |
+| We accept the proposal in ___, but not the amount. | [{principle / principal / principles / principals}] |
+| The ___ amount of the loan is $2M. | [{principal / principle / principals / principles}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 החברות הבנות שייכות לחברה. אם מחליפים את המילה החסרה ב-it is או ב-it has, המשפט לא הגיוני. לכן המילה אומרת של מי החברות הבנות, וכותבים its.
+בשורה 1 החברות הבנות שייכות לחברה. אם מחליפים את המילה החסרה ב-it is או ב-it has, המשפט לא הגיוני. לכן המילה אומרת של מי החברות הבנות, וכותבים its. הצורה its', עם גרש בסוף, לא קיימת. המילה her היא תרגום של ״שלה״, אבל באנגלית חברה היא דבר, ולכן לא כותבים עליה her.
 
-בשורה 2 מקבלים את ההצעה עקרונית, והצירוף in principle פירושו ״עקרונית״. לכן כותבים principle.
+בשורה 2 מקבלים את ההצעה עקרונית, והצירוף in principle פירושו ״עקרונית״. זה צירוף קבוע, ולכן כותבים principle ביחיד.
 
-בשורה 3 מדובר בסכום העיקרי של ההלוואה, הקרן, ולכן כותבים principal.
+בשורה 3 מדובר בסכום העיקרי של ההלוואה, הקרן, ולכן כותבים principal. המילה מתארת כאן את amount, ולכן לא מוסיפים לה s.
 
 </details>
 
@@ -2257,15 +2394,15 @@ These bonds y___ld a small profit, but many investors perc___ve them as risky.
 
 **מיומנות** · איות: סיומות ומילים נפוצות
 
-המילה שבסוגריים כתובה באיות שגוי. הקלד את אותה מילה באיות הנכון.
+בסוגריים מופיעה המילה החסרה כמו שהיא נכתבה בטיוטה. הקלד אותה באיות הנכון. אם היא כבר כתובה נכון, הקלד אותה כמו שהיא.
 
 | משפט | המילה |
 | --- | --- |
 | Timing is ___ in this transaction. (crutial) | [crucial] |
-| The current approval process is ___. (inefficiant) | [inefficient] |
+| There is a ___ difference between the two drafts. (noticable) | [noticeable] |
 | We need more ___ in the approval process. (efficiancy) | [efficiency] |
-| The terms of the offer are ___. (acceptible) | [acceptable] |
-| Only ___ employees may join the plan. (eligable) | [eligible] |
+| The seller is ___ for the defect. (responsable) | [responsible] |
+| Only ___ employees may join the plan. (eligible) | [eligible] |
 | The board will ___ the results next week. (analize) | [analyze] |
 
 <details>
@@ -2273,13 +2410,13 @@ These bonds y___ld a small profit, but many investors perc___ve them as risky.
 
 בשורה 1 מופיעה מילה מהחיבור שלך. המילה crucial נכתבת cial, כמו special. את זה צריך לזכור, כי את הסוף ׳שֶׁל׳ כותבים לפעמים tial, כמו במילה essential, ואי אפשר לדעת לפי הצליל.
 
-בשורה 2 מופיעה עוד מילה מהחיבור שלך, שבו כתבת inefficiante. המילה inefficient נכתבת cient, כמו sufficient, עם e לפני nt ולא עם a.
+בשורה 2 המילה באה מ-notice, מילה שלמה, ולכן כותבים able. ה-e של notice נשארת, כי לפניה באה c, והצליל של ה-c צריך להישאר ׳ס׳. לכן כותבים noticeable.
 
 בשורה 3 צריך את שם העצם של efficient, כלומר ״יעילות״. הסוף ent הופך ל-ency, וה-e נשארת, ולכן כותבים efficiency.
 
-בשורה 4, כשמורידים את הסיומת מהמילה acceptable נשארת accept, מילה שלמה, ולכן כותבים able.
+בשורה 4 המילה responsible היא יוצאת דופן שזוכרים בעל פה. היא קשורה למילה שלמה, response, ובכל זאת היא נכתבת ible.
 
-בשורה 5, כשמורידים את הסיומת נשאר elig, שאינה מילה. לכן המילה eligible נכתבת ible.
+בשורה 5 המילה eligible כבר כתובה נכון. כשמורידים את הסיומת נשאר elig, שאינה מילה, ולכן כותבים ible.
 
 בשורה 6 המילה analyze היא אחת המילים הנפוצות שנכתבות yze, יחד עם paralyze.
 
@@ -2292,17 +2429,19 @@ These bonds y___ld a small profit, but many investors perc___ve them as risky.
 באיזה משפט יש טעות איות?
 
 - א׳. Our counsel will attend the hearing on Monday.
-- ב׳. Its not clear whether the clause still applies.
-- ג׳. The statute sets a seven-year limitation period.
+- ב׳. The statute sets a seven-year limitation period.
+- ג׳. It's been a difficult year for the firm and its clients.
+- ד׳. The board has not published it's decision yet.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ד׳**
 
 - **א׳.** המשפט תקין. המילה counsel היא עורך הדין שיגיע לדיון, והמילה council היא מועצה.
-- **ב׳.** נכון, כאן הטעות. אם מחליפים את המילה הראשונה ב-it is, המשפט הגיוני: ״זה לא ברור״. לכן צריך It's, עם גרש.
-- **ג׳.** המשפט תקין. המילה statute היא החוק שקובע את תקופת ההתיישנות, והמילה statue היא פסל.
+- **ב׳.** המשפט תקין. המילה statute היא החוק שקובע את תקופת ההתיישנות, והמילה statue היא פסל.
+- **ג׳.** המשפט תקין. בתחילת המשפט אפשר לקרוא It has been, ולכן כותבים It's עם גרש. הלקוחות הם של המשרד, ״שלו״, ולכן לפני clients כותבים its בלי גרש.
+- **ד׳.** נכון, כאן הטעות. ההחלטה היא של הדירקטוריון, ״ההחלטה שלו״. אם מחליפים את המילה ב-it is או ב-it has, המשפט לא הגיוני. לכן כותבים its, בלי גרש. כך נראה המשפט אחרי התיקון: The board has not published its decision yet.
 
 העיקרון:
 
@@ -2322,6 +2461,7 @@ If the deadline passes, the buyer will ___ the deposit.
 - א׳. lose
 - ב׳. loose
 - ג׳. loss
+- ד׳. lost
 
 <details>
 <summary>פתח משוב</summary>
@@ -2331,6 +2471,7 @@ If the deadline passes, the buyer will ___ the deposit.
 - **א׳.** נכון. אם המועד יעבור, הקונה יאבד את הפיקדון. ״לאבד״ הוא lose.
 - **ב׳.** המילה loose פירושה ״רופף״. היא מילה אמיתית, ולכן בודק האיות לא יסמן אותה, אבל הקונה לא נעשה רופף. הוא מאבד את הפיקדון.
 - **ג׳.** המילה loss היא דבר, ״הפסד״. אחרי will צריך פועל, ולכן כותבים lose.
+- **ד׳.** המילה lost היא צורת העבר של lose. אחרי will בא הפועל בצורת הבסיס, ולכן כותבים lose.
 
 העיקרון: ״לאבד״ הוא lose, עם o אחת. המילה loose, עם שתי o, פירושה ״רופף״.
 
@@ -2345,6 +2486,7 @@ If the deadline passes, the buyer will ___ the deposit.
 - א׳. The new policy effects each of the employees.
 - ב׳. The new policy affect each of the employees.
 - ג׳. The new policy affects each of the employees.
+- ד׳. The new policy has an affect on each of the employees.
 
 <details>
 <summary>פתח משוב</summary>
@@ -2354,6 +2496,7 @@ If the deadline passes, the buyer will ___ the deposit.
 - **א׳.** הפועל מקבל s כמו שצריך, אבל המדיניות משפיעה על העובדים, וזו פעולה. הפעולה היא affect, והמילה effect היא הדבר, ״ההשפעה״.
 - **ב׳.** הבחירה ב-affect נכונה, כי צריך פעולה, אבל חסרה בסוף המילה האות s. הנושא הוא the policy, מדיניות אחת, כלומר נושא ביחיד, כמו שלמדת בשיעור 1. הצירוף each of the employees בא אחרי הפועל, ולא משנה אותו.
 - **ג׳.** נכון. המדיניות משפיעה על העובדים, וזו פעולה, ולכן בוחרים ב-affect. הנושא הוא מדיניות אחת, כלומר נושא ביחיד, ולכן מוסיפים s וכותבים affects.
+- **ד׳.** במשפט הזה הפועל הוא has, ואחרי an בא דבר, ״השפעה״. הדבר נכתב effect, עם e.
 
 העיקרון:
 
@@ -2368,18 +2511,20 @@ If the deadline passes, the buyer will ___ the deposit.
 
 איזה משפט כתוב נכון?
 
-- א׳. We recommend analyzing the data before we give our advice.
-- ב׳. We recommend to analyze the data before we give our advice.
-- ג׳. We recommend analyzing the data before we give our advise.
+- א׳. We recommend to analyze the data before we give our advice.
+- ב׳. We recommend analyzing the data before we give our advise.
+- ג׳. We recommend analizing the data before we give our advice.
+- ד׳. We recommend analyzing the data before we give our advice.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** נכון. המשפט לא אומר מי ינתח את הנתונים, ולכן אחרי recommend בא פועל עם הסיומת ing. המילה analyze נכתבת yze. והמילה advice, עם c, היא הדבר, ״עצה״, כמו שצריך אחרי our.
-- **ב׳.** האיות נכון, אבל אחרי recommend לא כותבים to ופועל. כשהמשפט לא אומר מי יעשה את הפעולה, כותבים אחרי recommend פועל עם ing, כמו בשיעור 7.
-- **ג׳.** המבנה נכון, אבל אחרי our בא דבר, ״העצה שלנו״. הדבר נכתב advice, עם c. המילה advise, עם s, היא הפעולה, ״לייעץ״.
+- **א׳.** האיות נכון, אבל אחרי recommend לא כותבים to ופועל. כשהמשפט לא אומר מי יעשה את הפעולה, כותבים אחרי recommend פועל עם ing, כמו בשיעור 7.
+- **ב׳.** המבנה נכון, אבל אחרי our בא דבר, ״העצה שלנו״. הדבר נכתב advice, עם c. המילה advise, עם s, היא הפעולה, ״לייעץ״.
+- **ג׳.** המבנה נכון, וגם advice נכון. אבל המילה analyze נכתבת עם y, ולכן גם עם הסיומת ing כותבים analyzing.
+- **ד׳.** נכון. המשפט לא אומר מי ינתח את הנתונים, ולכן אחרי recommend בא פועל עם הסיומת ing. המילה analyze נכתבת yze. והמילה advice, עם c, היא הדבר, ״עצה״, כמו שצריך אחרי our.
 
 העיקרון:
 
@@ -2394,29 +2539,29 @@ If the deadline passes, the buyer will ___ the deposit.
 
 **מיומנות** · איות: סיומות ומילים נפוצות
 
-מתחת לכל משפט מופיעה מילה אחת מתוכו. בחר את האיות הנכון שלה. ייתכן שהיא כבר כתובה נכון.
+ליד כל משפט מופיעה מילה אחת מתוכו. בחר את האיות הנכון שלה. ייתכן שהיא כבר כתובה נכון.
 
 | משפט | המילה | האיות הנכון |
 | --- | --- | --- |
-| The revised terms are acceptible to us. | acceptible | [{acceptable / acceptible / aceptable}] |
-| The court held that the evidence was admissable. | admissable | [{admissible / admissable / admisible}] |
-| In our view, the delay was avoidible. | avoidible | [{avoidable / avoidible / avoidabel}] |
-| Speed is crutial for the client. | crutial | [{crucial / crutial / crushial}] |
-| The old filing system was inefficiant. | inefficiant | [{inefficient / inefficiant / ineficient}] |
-| The deposit is payable on signing. | payable | [{payable / payible / paiable}] |
+| The revised terms are acceptible to us. | acceptible | [{acceptable / acceptible / aceptable / acceptabel}] |
+| The court held that the evidence was admissable. | admissable | [{admissible / admissable / admisible / admissibel}] |
+| In our view, the delay was avoidible. | avoidible | [{avoidable / avoidible / avoidabel / avoideable}] |
+| Speed is crutial for the client. | crutial | [{crucial / crutial / crushial / cruical}] |
+| The old filing system was inefficiant. | inefficiant | [{inefficient / inefficiant / ineficient / inefficiente}] |
+| The files are accessible to the whole team. | accessible | [{accessible / accessable / accesible / acessible}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1, כשמורידים את הסיומת מהמילה acceptable נשארת accept, מילה שלמה, ולכן כותבים able. כך גם בשורה 3: מהמילה avoidable נשארת avoid, ולכן כותבים able.
+בשורה 1, כשמורידים את הסיומת מהמילה acceptable נשארת accept, מילה שלמה, ולכן כותבים able. כך גם בשורה 3: מהמילה avoidable נשארת avoid, ולכן כותבים able. המילה avoid לא נגמרת ב-e, ולכן אין מה להוסיף לפני הסיומת.
 
 בשורה 2, כשמורידים את הסיומת נשאר admiss, שאינה מילה. לכן המילה admissible נכתבת ible.
 
 בשורה 4 מופיעה מילה מהחיבור שלך. המילה crucial נכתבת cial, כמו special. את זה צריך לזכור, כי את הסוף ׳שֶׁל׳ כותבים לפעמים tial, כמו במילה essential, ואי אפשר לדעת לפי הצליל.
 
-בשורה 5 מופיעה עוד מילה מהחיבור שלך, שבו כתבת inefficiante. המילה inefficient נכתבת cient, כמו sufficient, עם e לפני nt ולא עם a.
+בשורה 5 מופיעה עוד מילה מהחיבור שלך, שבו כתבת inefficiante. המילה inefficient נכתבת cient, כמו sufficient, עם e לפני nt ולא עם a, ובלי e בסוף.
 
-בשורה 6 המילה payable כבר נכונה, כי pay היא מילה שלמה, ולכן כותבים able.
+בשורה 6 המילה accessible כבר כתובה נכון. היא יוצאת דופן: אף ש-access היא מילה שלמה, כותבים ible, וזוכרים את זה בעל פה.
 
 </details>
 
@@ -2428,12 +2573,12 @@ If the deadline passes, the buyer will ___ the deposit.
 
 | משפט | המילה |
 | --- | --- |
-| We ___ all our clients to read the contract carefully. (מייעצים) | [{advise / advize / advice}] |
-| Please ___ the documents by date before the meeting. (לסדר) | [{organize / organaize / orgenize}] |
-| Our team will ___ the figures tomorrow. (לנתח) | [{analyze / analize / annalyze}] |
-| His ___ at the meeting was unacceptable. (התנהגות) | [{behavior / behaviur / behavier}] |
-| She ___ law at a small firm in Haifa. (עוסקת ב-) | [{practices / practizes / practeces}] |
-| The new office is in the city ___. (מרכז) | [{center / senter / centar}] |
+| We ___ all our clients to read the contract carefully. (מייעצים) | [{advise / advize / advice / advis}] |
+| Please ___ the documents by date before the meeting. (לסדר) | [{organize / organaize / orgenize / organiz}] |
+| Our team will ___ the figures tomorrow. (לנתח) | [{analyze / analize / annalyze / analyz}] |
+| His ___ at the meeting was unacceptable. (התנהגות) | [{behavior / behaviur / behavier / behaivor}] |
+| She ___ law at a small firm in Haifa. (עוסקת ב-) | [{practices / practizes / practeces / practicies}] |
+| We must sign today. ___, the offer will expire. (אחרת) | [{Otherwise / Otherwize / Othervise / Otherways}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -2448,7 +2593,7 @@ If the deadline passes, the buyer will ___ the deposit.
 
 בשורה 5 מדובר באישה שעוסקת בעריכת דין, והמילה practice משמשת גם לפעולה, באותו איות. הנושא הוא she, אישה אחת, כלומר נושא ביחיד. לכן בהווה מוסיפים s, וכותבים practices.
 
-בשורה 6 המילה center נגמרת ב-er, כמו theater.
+בשורה 6 סוף המילה נשמע ׳אַייז׳, אבל otherwise היא אחת המילים שנכתבות תמיד ise, ולא ize.
 
 </details>
 
@@ -2456,26 +2601,26 @@ If the deadline passes, the buyer will ___ the deposit.
 
 **מיומנות** · איות: מילים דומות
 
-בחר את המילה הנכונה. בסוגריים מופיעות שתי המילים שמתבלבלים ביניהן.
+בחר את המילה שמתאימה לכל משפט.
 
 | משפט | המילה הנכונה |
 | --- | --- |
-| Don't ___ your keys again. (lose / loose) | [{lose / loose / loss}] |
-| These pants are too ___ for me. (lose / loose) | [{loose / lose / luse}] |
-| When you are ready, please ___ to the next step. (proceed / precede) | [{proceed / precede / procede}] |
-| ___ been a long week. (Its / It's) | [{It's / Its / Its'}] |
-| The new manager had a big ___ on the team. (affect / effect) | [{effect / affect / efect}] |
+| Don't ___ your keys again. | [{lose / loose / loss / lost}] |
+| These pants are too ___ for me. | [{loose / lose / loss / lost}] |
+| When you are ready, please ___ to the next step. | [{proceed / precede / procede / preceed}] |
+| ___ been a long week. | [{It's / Its / Its' / It}] |
+| The new manager had a big ___ on the team. | [{effect / affect / efect / affects}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 מבקשים לא לאבד שוב את המפתחות. ״לאבד״ הוא lose.
+בשורה 1 מבקשים לא לאבד שוב את המפתחות. ״לאבד״ הוא lose. המילה loss היא הדבר, ״אובדן״, והמילה lost היא צורת העבר, שלא באה אחרי Don't.
 
 בשורה 2 המכנסיים רחבים מדי, ״רופפים״, ולכן כותבים loose.
 
-בשורה 3 מבקשים להמשיך לשלב הבא, ו״להמשיך״ הוא proceed, עם ee באמצע. המילה precede פירושה ״לבוא לפני״, והמילה procede לא קיימת.
+בשורה 3 מבקשים להמשיך לשלב הבא, ו״להמשיך״ הוא proceed, עם ee בסוף. המילה precede פירושה ״לבוא לפני״. המילים procede ו-preceed לא קיימות.
 
-בשורה 4, אם מחליפים את המילה החסרה ב-it has, המשפט הגיוני. לכן כותבים It's, כמו במשפט הזה:
+בשורה 4, אם מחליפים את המילה החסרה ב-it has, המשפט הגיוני. לכן כותבים It's. המילה It לבדה לא מספיקה, כי לפני been צריך has:
 
 > It has been a long week. ✓
 
@@ -2487,19 +2632,22 @@ If the deadline passes, the buyer will ___ the deposit.
 
 **מיומנות** · איות: מילים דומות
 
-בחר את המילה הנכונה. בסוגריים מופיעות שתי המילים שמתבלבלים ביניהן.
+בחר את המילה שמתאימה לכל משפט.
 
 | משפט | המילה הנכונה |
 | --- | --- |
-| The new rule will not ___ existing leases. (affect / effect) | [{affect / effect / afect}] |
-| The ___ of the new rule is still unclear. (affect / effect) | [{effect / affect / efect}] |
+| The new rule will not ___ existing leases. | [{affect / effect / affects / effects}] |
+| The ___ of the new rule is still unclear. | [{effect / affect / effects / affects}] |
+| The new rule will take ___ in May. | [{effect / affect / affects / efect}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 הכלל החדש לא ישפיע על חוזי שכירות קיימים. המילה החסרה באה אחרי will not, ולכן צריך פועל, ״להשפיע״. לכן כותבים affect.
+בשורה 1 הכלל החדש לא ישפיע על חוזי שכירות קיימים. המילה החסרה באה אחרי will not, ולכן צריך פועל בצורת הבסיס, ״להשפיע״. לכן כותבים affect, בלי s.
 
-בשורה 2 המילה החסרה באה אחרי the, ולכן צריך דבר, ״ההשפעה״. לכן כותבים effect.
+בשורה 2 המילה החסרה באה אחרי the, ולכן צריך דבר, ״ההשפעה״. הפועל במשפט הוא is, ביחיד, ולכן כותבים effect ולא effects.
+
+בשורה 3 הכלל החדש ייכנס לתוקף במאי. הצירוף הוא take effect, והמילה effect פירושה בו ״תוקף״. אמנם will כתובה לפני כן, אבל הפועל שבא אחריה הוא take, ואחריו בא דבר.
 
 </details>
 
@@ -2510,17 +2658,19 @@ If the deadline passes, the buyer will ___ the deposit.
 באיזה משפט יש טעות איות?
 
 - א׳. We advise all our clients to read the contract carefully.
-- ב׳. Thank you for your advise on the new lease.
-- ג׳. She practices law at a small firm in Haifa.
+- ב׳. She practices law at a small firm in Haifa.
+- ג׳. Thank you for your advise on the new lease.
+- ד׳. The advice you gave us was very useful.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ג׳**
 
 - **א׳.** המשפט תקין. אנחנו מייעצים ללקוחות, וזו פעולה. הפעולה ״לייעץ״ היא advise, עם s.
-- **ב׳.** נכון, כאן הטעות. מודים על העצה, וזה דבר. הדבר ״עצה״ הוא advice, עם c.
-- **ג׳.** המשפט תקין. המילה practice משמשת גם לפעולה, ״לעסוק במקצוע״, באותו איות. הנושא הוא she, ולכן כותבים practices עם s.
+- **ב׳.** המשפט תקין. המילה practice משמשת גם לפעולה, ״לעסוק במקצוע״, באותו איות. הנושא הוא she, ולכן כותבים practices עם s.
+- **ג׳.** נכון, כאן הטעות. מודים על העצה, וזה דבר. הדבר ״עצה״ הוא advice, עם c. כך נראה המשפט אחרי התיקון: Thank you for your advice on the new lease.
+- **ד׳.** המשפט תקין. אחרי the בא דבר, ״העצה״, ולכן כותבים advice, עם c.
 
 העיקרון: המילה advise היא הפעולה, ״לייעץ״, והמילה advice היא הדבר, ״עצה״.
 
@@ -2530,22 +2680,24 @@ If the deadline passes, the buyer will ___ the deposit.
 
 **מיומנות** · איות: מילים דומות
 
-בודק האיות לא סימן אף מילה בשלושת המשפטים האלה. ובכל זאת, באחד מהם כתובה מילה אמיתית במקום מילה אחרת שנשמעת דומה.
+בודק האיות לא סימן אף מילה בארבעת המשפטים האלה. ובכל זאת, באחד מהם כתובה מילה אמיתית במקום מילה אחרת שנשמעת דומה.
 
 איזה משפט צריך לתקן?
 
-- א׳. The city council approved the building permit.
-- ב׳. A short meeting will precede the signing.
-- ג׳. The statue requires the landlord to give notice.
+- א׳. The statue requires the landlord to give notice.
+- ב׳. The city council approved the building permit.
+- ג׳. A short meeting will precede the signing.
+- ד׳. The board agreed to the plan in principle.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** המשפט תקין. המילה council היא מועצה, והמועצה של העיר היא שאישרה את ההיתר. המילה הדומה counsel פירושה עורך דין או ייעוץ.
-- **ב׳.** המשפט תקין. המילה precede פירושה ״לבוא לפני״, והפגישה תהיה לפני החתימה. המילה הדומה proceed פירושה ״להמשיך״.
-- **ג׳.** נכון, כאן הטעות. המילה statue פירושה ״פסל״, ופסל לא דורש דבר ממשכיר. מי שדורש הוא החוק, statute.
+- **א׳.** נכון, כאן הטעות. המילה statue פירושה ״פסל״, ופסל לא דורש דבר ממשכיר. מי שדורש הוא החוק, statute. כך נראה המשפט אחרי התיקון: The statute requires the landlord to give notice.
+- **ב׳.** המשפט תקין. המילה council היא מועצה, והמועצה של העיר היא שאישרה את ההיתר. המילה הדומה counsel פירושה עורך דין או ייעוץ.
+- **ג׳.** המשפט תקין. המילה precede פירושה ״לבוא לפני״, והפגישה תהיה לפני החתימה. המילה הדומה proceed פירושה ״להמשיך״.
+- **ד׳.** המשפט תקין. הדירקטוריון הסכים לתוכנית עקרונית, ו״עקרונית״ הוא in principle. המילה הדומה principal פירושה ״קרן״ או ״עיקרי״.
 
 העיקרון: המילה statute היא חוק, והמילה statue היא פסל. בודק האיות לא מבדיל ביניהן, כי שתיהן מילים אמיתיות, ולכן בודקים את המשמעות.
 
@@ -2610,33 +2762,36 @@ If the deadline passes, the buyer will ___ the deposit.
 
 **מיומנות** · make או do
 
-באיזו מהשורות 2, 11 ו-12 יש טעות?
+באילו מהשורות 2, 11 ו-12 צריך לתקן את הפועל?
 
-- א׳. שורה 11
-- ב׳. שורה 12
-- ג׳. שורה 2
+- א׳. רק בשורה 2.
+- ב׳. רק בשורה 12.
+- ג׳. בשורות 2 ו-11.
+- ד׳. בשורות 2 ו-12.
 
 #### שאלה 2
 
 **מיומנות** · משפט ארוך: מי הנושא
 
-באיזו מהשורות 3, 4 ו-8 יש טעות?
+באילו מהשורות 3, 4 ו-8 צריך לתקן את הפועל?
 
-- א׳. שורה 4
-- ב׳. שורה 3
-- ג׳. שורה 8
+- א׳. רק בשורה 4.
+- ב׳. רק בשורה 3.
+- ג׳. בשורות 3 ו-4.
+- ד׳. בשורות 3 ו-8.
 
 #### שאלה 3
 
 **מיומנות** · איות: מילים דומות
 
-מתחת לכל שורה מופיעה מילה אחת מתוכה. בחר את האיות שמתאים למשמעות של המילה במשפט.
+בכל שורה חסרה מילה אחת, ובסוגריים היא מופיעה כמו בטיוטה. אם היא לא מתאימה למשמעות, הקלד את המילה הדומה לה שמתאימה. אם היא מתאימה, הקלד אותה כמו שהיא.
 
-| שורה | המילה | האיות הנכון |
-| --- | --- | --- |
-| 7. …it will loose the right to draw the second tranche. | loose | [{lose / loose / loss}] |
-| 9. The new interest rate will not effect… | effect | [{affect / effect / afect}] |
-| 10. However, the principle amount… | principle | [{principal / principle / principel}] |
+| שורה | המילה המתאימה |
+| --- | --- |
+| 3. …the bank attached to ___ offer… (its) | [its] |
+| 7. …it will ___ the right to draw the second tranche. (loose) | [lose] |
+| 9. The new interest rate will not ___ the repayment schedule. (effect) | [affect] |
+| 10. However, the ___ amount is now payable… (principle) | [principal] |
 
 #### שאלה 4
 
@@ -2653,13 +2808,12 @@ If the deadline passes, the buyer will ___ the deposit.
 
 **מיומנות** · take או have
 
-מה צריך לתקן בשורה 13?
+מה נכון לגבי הפועל do בשורה 13?
 
-We will do a conversation with the bank's lawyer next week.
-
-- א׳. צריך have במקום do.
-- ב׳. צריך take במקום do.
-- ג׳. כלום. השורה תקינה.
+- א׳. צריך take במקום do.
+- ב׳. צריך make במקום do.
+- ג׳. הפועל תקין כמו שהוא.
+- ד׳. צריך have במקום do.
 
 #### שאלה 6
 
@@ -2667,11 +2821,10 @@ We will do a conversation with the bank's lawyer next week.
 
 מה נכון לגבי הפועל accept בשורה 5?
 
-We recommend that the company accept the offer.
-
 - א׳. צריך accepts, כי the company היא אחת.
 - ב׳. צריך to accept, כי הפועל בא אחרי recommend.
 - ג׳. הפועל תקין כמו שהוא.
+- ד׳. צריך accepting, כי הפועל בא אחרי recommend.
 
 #### שאלה 7
 
@@ -2679,23 +2832,21 @@ We recommend that the company accept the offer.
 
 מה נכון לגבי הפועל breaches בשורה 7?
 
-If the company breaches a covenant, it will…
-
 - א׳. הפועל תקין כמו שהוא.
 - ב׳. צריך will breach, כי ההפרה תקרה בעתיד.
 - ג׳. צריך breach, כי הפועל בא אחרי if.
+- ד׳. צריך breached, כי ההפרה היא מצב דמיוני.
 
 #### שאלה 8
 
 **מיומנות** · מילים שמחברות רעיונות: איזו מילה מתאימה
 
-מה נכון לגבי שורה 11?
-
-Despite the bank's delays, we have met every deadline so far.
+מה נכון לגבי המילה Despite בשורה 11?
 
 - א׳. צריך Although במקום Despite.
-- ב׳. השורה תקינה.
+- ב׳. המילה תקינה כמו שהיא.
 - ג׳. צריך However במקום Despite.
+- ד׳. צריך Despite of במקום Despite.
 
 #### שאלה 9
 
@@ -2703,58 +2854,57 @@ Despite the bank's delays, we have met every deadline so far.
 
 מה נכון לגבי הפועל will sign בשורה 6?
 
-The agreement will sign as soon as the bank sends its final draft.
-
 - א׳. הפועל תקין כמו שהוא.
-- ב׳. צריך will be signed.
-- ג׳. צריך will have signed.
+- ב׳. צריך will have signed.
+- ג׳. צריך will be signing.
+- ד׳. צריך will be signed.
 
 #### שאלה 10
 
 **מיומנות** · wish: איזו צורה
 
+בשורה 14 מדובר בעורכת הדין של הבנק. היא עוד לא ענתה על הבקשה להוריד את העמלה.
+
 מה נכון לגבי שורה 14?
 
-We wish she will agree to a lower fee.
-
-- א׳. השורה תקינה.
-- ב׳. צריך agrees במקום will agree.
-- ג׳. צריך hope במקום wish.
+- א׳. צריך hope במקום wish.
+- ב׳. השורה תקינה.
+- ג׳. צריך agrees במקום will agree.
+- ד׳. צריך had agreed במקום will agree.
 
 #### שאלה 11
 
 **מיומנות** · to: לפני פעולה או לפני דבר
 
-מה צריך לתקן בשורה 15?
+מה נכון לגבי הצירוף to receive בשורה 15?
 
-We look forward to receive your comments.
-
-- א׳. צריך receiving במקום receive.
-- ב׳. צריך למחוק את to לפני receive.
-- ג׳. כלום. השורה תקינה.
+- א׳. צריך receive, בלי to.
+- ב׳. צריך to receiving.
+- ג׳. צריך for receiving.
+- ד׳. הצירוף תקין כמו שהוא.
 
 #### שאלה 12
 
 **מיומנות** · שאלה בתוך משפט: סדר המילים
 
-מה צריך לתקן בשורה 16?
+מה נכון לגבי החלק שמתחיל במילה when בשורה 16?
 
-Could you tell us when will the board approve the loan?
-
-- א׳. כלום. השורה תקינה.
-- ב׳. צריך when the board will approve the loan.
-- ג׳. צריך when does the board approve the loan.
+- א׳. החלק הזה תקין כמו שהוא.
+- ב׳. צריך when does the board approve the loan.
+- ג׳. צריך when the board will approve the loan.
+- ד׳. צריך when will approve the board the loan.
 
 <details>
 <summary>פתח תשובות ומשוב אחרי שענית על כל השאלות</summary>
 
 #### שאלה 1
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** שורה 11, על העמידה במועדים, תקינה. בעברית ״עומדים״ במועד, ובאנגלית הפועל שמתאים למועד הוא meet. אחרי have כותבים את הצורה השלישית שלו, met.
+- **א׳.** נכון, רק בשורה 2 יש טעות. במהלך השבוע עשינו מחקר על ההלוואות של הבנק. מחקר הוא עבודה שמבצעים, ולכן כותבים did ולא made.
 - **ב׳.** שורה 12, על הצעדים של הבנק, תקינה. בעברית ״נוקטים״ צעדים, ובאנגלית הפועל שמתאים לצעדים הוא take. גם מבנה התנאי נכון. כשמדברים על מצב דמיוני עכשיו, כותבים בחלק שמתחיל ב-if פועל בזמן עבר, took, ובחלק של התוצאה כותבים would.
-- **ג׳.** נכון, הטעות בשורה 2. במהלך השבוע עשינו מחקר על ההלוואות של הבנק. מחקר הוא עבודה שמבצעים, ולכן כותבים did ולא made.
+- **ג׳.** בשורה 2 אכן יש טעות, אבל שורה 11, על העמידה במועדים, תקינה. בעברית ״עומדים״ במועד, ובאנגלית הפועל שמתאים למועד הוא meet. אחרי have כותבים את הצורה השלישית שלו, met.
+- **ד׳.** בשורה 2 אכן יש טעות, אבל שורה 12 תקינה. צעדים באים עם take, והעבר took מתאים למצב דמיוני אחרי if.
 
 > Over the past week, we ==did== some research on the bank's recent loans to the company. ✓
 
@@ -2765,34 +2915,48 @@ Could you tell us when will the board approve the loan?
 **תשובה נכונה - ב׳**
 
 - **א׳.** שורה 4, על בעלי המניות, תקינה. הנושא הוא each, ״כל אחד״, כלומר נושא ביחיד, ולכן הפועל הוא has. התיאור שמתחיל ב-who רק מוסיף מידע על בעלי המניות, ולכן הוא בין פסיקים. הפועל were שבתוכו מתאים ל-shareholders, ברבים.
-- **ב׳.** נכון, הטעות בשורה 3. מה שארוך מהרגיל הוא הרשימה, ולא התנאים שכתובים בה. אם מכסים בדמיון את המילים שבין הנושא לבין הפועל, נשארים רק the list והפועל are. רשימה אחת היא נושא ביחיד, ולכן צריך is.
-- **ג׳.** שורה 8, על הכשל בשנה שעברה, תקינה. הכשל תוקן לפני שהבנק שלח את ההודעה, כלומר לפני אירוע אחר בעבר, ולכן כותבים had been cured, כמו בשיעור 11.
+- **ב׳.** נכון, רק בשורה 3 יש טעות. מה שארוך מהרגיל הוא הרשימה, ולא התנאים שכתובים בה. אם מכסים בדמיון את המילים שבין הנושא לבין הפועל, נשארים רק the list והפועל are. רשימה אחת היא נושא ביחיד, ולכן צריך is.
+- **ג׳.** בשורה 3 אכן יש טעות, אבל שורה 4 תקינה. הפועל has מתאים ל-each, ״כל אחד״, גם כשבאה לפניו מילה ברבים.
+- **ד׳.** בשורה 3 אכן יש טעות, אבל שורה 8, על הכשל בשנה שעברה, תקינה. הכשל תוקן לפני שהבנק שלח את ההודעה, כלומר לפני אירוע אחר בעבר, ולכן כותבים had been cured, כמו בשיעור 11.
 
 > The list of conditions that the bank attached to its offer ==is== longer than usual. ✓
 
 #### שאלה 3
 
-בשורה 7 כתוב שהחברה תאבד את הזכות. הפועל ״לאבד״ באנגלית הוא lose. המילה loose פירושה ״רופף״. המילה loss פירושה ״הפסד״, כלומר דבר ולא פעולה, ואחרי will צריך פועל.
+בשורה 3 המילה its מתאימה. ההצעה היא של הבנק, ״ההצעה שלו״. אם מחליפים את המילה ב-it is או ב-it has, המשפט לא הגיוני, ולכן אין בה גרש.
 
-בשורה 9 הריבית החדשה לא תשפיע על לוח התשלומים. המילה באה אחרי will not, ולכן צריך פועל, ״להשפיע״, וכותבים affect. המילה effect פירושה ״השפעה״, כלומר דבר ולא פעולה.
+בשורה 7 כתוב שהחברה תאבד את הזכות. הפועל ״לאבד״ באנגלית הוא lose. המילה loose פירושה ״רופף״:
 
-בשורה 10 מדובר בקרן ההלוואה, הסכום העיקרי, ולכן כותבים principal. המילה principle פירושה ״עיקרון״.
+> If the company breaches a covenant, it will ==lose== the right to draw the second tranche. ✓
+
+בשורה 9 הריבית החדשה לא תשפיע על לוח התשלומים. המילה באה אחרי will not, ולכן צריך פועל, ״להשפיע״, וכותבים affect. המילה effect פירושה ״השפעה״, כלומר דבר ולא פעולה:
+
+> The new interest rate will not ==affect== the repayment schedule. ✓
+
+בשורה 10 מדובר בקרן ההלוואה, הסכום העיקרי, ולכן כותבים principal. המילה principle פירושה ״עיקרון״:
+
+> However, the ==principal== amount is now payable in four installments. ✓
 
 בודק איות רגיל לא היה מסמן את loose, את effect או את principle, כי כולן מילים אמיתיות. לכן את המילים הדומות צריך לחפש בעצמך.
 
 #### שאלה 4
 
-בשורה 1, על ההערות שהתקבלו הבוקר, צריך לכתוב received. האותיות i ו-e נשמעות ׳אִיי׳, ולפניהן באה האות c, שנשמעת ׳ס׳. אחרי c כזאת כותבים ei.
+בשורה 1, על ההערות שהתקבלו הבוקר, צריך לכתוב received. האותיות i ו-e נשמעות ׳אִיי׳, ולפניהן באה האות c, שנשמעת ׳ס׳. אחרי c כזאת כותבים ei:
 
-בשורה 5, על התנאים של ההצעה, צריך לבחור בין able לבין ible. כשמורידים את הסיומת, נשארת המילה accept, שהיא מילה שלמה, ולכן כותבים acceptable.
+> Thank you for your comments on the draft loan agreement, which we ==received== this morning. ✓
+
+בשורה 5, על התנאים של ההצעה, צריך לבחור בין able לבין ible. כשמורידים את הסיומת, נשארת המילה accept, שהיא מילה שלמה, ולכן כותבים acceptable:
+
+> We recommend that the company accept the offer, since the terms are ==acceptable==. ✓
 
 #### שאלה 5
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** נכון. בשבוע הבא נשוחח עם עורכת הדין של הבנק. בשיחה משתתפים, ולכן כותבים have, ולא do. השימוש ב-do הוא תרגום של ״לעשות שיחה״.
-- **ב׳.** הפועל take בא עם צעדים, אחריות, הפסקה ואמצעי תחבורה. הוא לא בא עם שיחה.
-- **ג׳.** השורה לא תקינה. הפועל do לא בא עם conversation.
+- **א׳.** הפועל take בא עם צעדים, אחריות, הפסקה ואמצעי תחבורה. הוא לא בא עם שיחה כזאת.
+- **ב׳.** אולי חשבת על make a call, שפירושו ״להתקשר״. אבל כאן המילה היא conversation, שיחה שמשתתפים בה, והיא באה עם have.
+- **ג׳.** הפועל לא תקין. השימוש ב-do הוא תרגום של ״לעשות שיחה״, והוא לא בא עם conversation.
+- **ד׳.** נכון. בשבוע הבא נשוחח עם עורכת הדין של הבנק. בשיחה משתתפים, ולכן כותבים have, ולא do.
 
 > We will ==have== a conversation with the bank's lawyer next week. ✓
 
@@ -2805,6 +2969,7 @@ Could you tell us when will the board approve the loan?
 - **א׳.** החברה אכן אחת, אבל המשפט לא מספר מה החברה עושה, אלא מה אנחנו ממליצים שהיא תעשה. אחרי that במשפט של המלצה הפועל בא בצורת הבסיס, בלי s, גם כשהנושא ביחיד.
 - **ב׳.** כשאחרי recommend בא that ואחריו מי שיעשה את הפעולה, כותבים את הפועל בצורת הבסיס, בלי to.
 - **ג׳.** נכון. אנחנו ממליצים שהחברה תקבל את ההצעה. הפועל accept בא אחרי that במשפט של המלצה, ולכן הוא בא בצורת הבסיס, כמו בשיעור 8.
+- **ד׳.** פועל עם ing בא מיד אחרי recommend, כשהמשפט לא אומר מי יעשה את הפעולה. כאן כתוב that ואחריו החברה, שהיא זו שתקבל את ההצעה, ולכן כותבים את צורת הבסיס.
 
 אחרי recommend that כותבים את מי שיעשה את הפעולה, ואחריו את הפועל בצורת הבסיס, בלי s ובלי to.
 
@@ -2813,8 +2978,9 @@ Could you tell us when will the board approve the loan?
 **תשובה נכונה - א׳**
 
 - **א׳.** נכון. אם החברה תפר התחייבות שבהסכם, היא תאבד את הזכות. כשהתנאי עוסק בעתיד, בחלק שמתחיל ב-if כותבים הווה. החברה היא נושא ביחיד, ולכן כותבים breaches עם s.
-- **ב׳.** ההפרה אכן תקרה בעתיד, אבל בתנאי כזה לא כותבים will בחלק שמתחיל ב-if. המילה will באה רק בחלק של התוצאה, it will lose.
+- **ב׳.** ההפרה אכן תקרה בעתיד, אבל בתנאי כזה לא כותבים will בחלק שמתחיל ב-if. המילה will באה רק בחלק של התוצאה.
 - **ג׳.** בחלק שמתחיל ב-if הפועל מתאים לנושא שלו כרגיל. הנושא הוא the company, נושא ביחיד, ולכן כותבים breaches עם s.
+- **ד׳.** עבר אחרי if מתאים למצב דמיוני, ואז בחלק של התוצאה כותבים would, כמו בשורה 12. בשורה 7 כתוב will בחלק של התוצאה, כלומר מדובר במשהו שיכול לקרות בעתיד, ולכן כותבים הווה.
 
 כשהתנאי עוסק בעתיד, בחלק שמתחיל ב-if כותבים הווה, והפועל מתאים לנושא כרגיל.
 
@@ -2825,26 +2991,29 @@ Could you tell us when will the board approve the loan?
 - **א׳.** אחרי Although בא משפט שלם, כלומר משהו ואחריו פועל. בשורה 11, אחרי המילה שפותחת את המשפט, בא רק דבר, ״העיכובים של הבנק״, בלי פועל.
 - **ב׳.** נכון. למרות העיכובים של הבנק, עמדנו בכל המועדים. אחרי Despite בא דבר, וכאן הדבר הוא the bank's delays.
 - **ג׳.** המילה However לא באה לפני דבר. היא פותחת משפט שלם שמוסיף צד אחר למשפט שלפניו.
+- **ד׳.** אחרי Despite הדבר בא מיד, בלי of.
 
 אחרי Despite בא דבר, ואחרי Although בא משפט שלם.
 
 #### שאלה 9
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ד׳**
 
 - **א׳.** ההסכם לא חותם על שום דבר, אלא אנשים חותמים עליו. כשהנושא הוא הדבר שהפעולה נעשית עליו, כותבים צורה של be ואחריה את הצורה השלישית.
-- **ב׳.** נכון. ההסכם ייחתם ברגע שהבנק ישלח את הטיוטה הסופית. הנושא, the agreement, הוא הדבר שעליו חותמים, ולכן כותבים will be signed, כמו בשיעור 10.
-- **ג׳.** הצורה will have signed אומרת שמישהו יסיים לחתום עד מועד מסוים. גם בצורה הזאת הנושא הוא מי שחותם, ולכן המשפט היה אומר שההסכם הוא זה שחותם, ולא שחותמים עליו.
+- **ב׳.** הצורה will have signed אומרת שמישהו יסיים לחתום עד מועד מסוים. גם בצורה הזאת הנושא הוא מי שחותם, ולכן המשפט היה אומר שההסכם הוא זה שחותם, ולא שחותמים עליו.
+- **ג׳.** יש כאן be, אבל אחריו בא פועל עם ing, ולא הצורה השלישית. גם כך המשפט אומר שההסכם הוא זה שחותם.
+- **ד׳.** נכון. ההסכם ייחתם ברגע שהבנק ישלח את הטיוטה הסופית. הנושא, the agreement, הוא הדבר שעליו חותמים, ולכן כותבים will be signed, כמו בשיעור 10.
 
 > The agreement ==will be signed== as soon as the bank sends its final draft. ✓
 
 #### שאלה 10
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** השורה לא תקינה. כשרוצים שמשהו יהיה אחר, לא כותבים will אחרי wish, אלא פועל בזמן עבר או would. וחוץ מזה, בשורה 14 מדובר במשהו שעוד יכול לקרות, ולכן המילה wish עצמה לא מתאימה.
-- **ב׳.** גם פועל בהווה, כמו agrees, לא בא אחרי wish שפירושה ״הלוואי״, כי ההווה לא מראה שהמצב שונה ממה שרוצים. וחוץ מזה, גם אחרי התיקון הזה נשארת בשורה 14 המילה wish, שלא מתאימה למשהו שעוד יכול לקרות.
-- **ג׳.** נכון. המילה she מתייחסת לעורכת הדין של הבנק, שמוזכרת בשורה 13. לפי שורה 13, השיחה איתה תהיה רק בשבוע הבא, ולכן עוד לא ידוע אם היא תסכים. על משהו שעוד יכול לקרות כותבים hope, ואחריו את הפועל בזמן שמתאים למה שמקווים לו. ההסכמה תהיה בעתיד, ולכן will agree נשאר, כמו בשיעור 22.
+- **א׳.** נכון. עורכת הדין עוד לא ענתה, ולכן היא עדיין יכולה להסכים. על משהו שעוד יכול לקרות כותבים hope, ואחריו את הפועל בזמן שמתאים למה שמקווים לו. ההסכמה תהיה בעתיד, ולכן will agree נשאר, כמו בשיעור 22.
+- **ב׳.** השורה לא תקינה. כשרוצים שמשהו יהיה אחר, לא כותבים will אחרי wish, אלא פועל בזמן עבר או would. וחוץ מזה, בשורה 14 מדובר במשהו שעוד יכול לקרות, ולכן המילה wish עצמה לא מתאימה.
+- **ג׳.** גם פועל בהווה, כמו agrees, לא בא אחרי wish שפירושה ״הלוואי״, כי ההווה לא מראה שהמצב שונה ממה שרוצים. וחוץ מזה, גם אחרי התיקון הזה נשארת בשורה 14 המילה wish, שלא מתאימה למשהו שעוד יכול לקרות.
+- **ד׳.** הצורה had agreed אחרי wish מביעה חרטה על העבר: חבל שהיא לא הסכימה. אבל היא עוד לא ענתה, ולכן אין על מה להתחרט.
 
 > We ==hope== she will agree to a lower fee. ✓
 
@@ -2856,21 +3025,23 @@ Could you tell us when will the board approve the loan?
 
 #### שאלה 11
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ב׳**
 
-- **א׳.** נכון. בצירוף look forward to, המילה to באה לפני דבר, והיא לא חלק מהפועל receive, כמו בשיעור 5. אפשר לשים אחריה דבר, כמו your comments, ולכן הפועל שבא אחריה מקבל ing, וכותבים receiving.
-- **ב׳.** הצירוף הוא look forward to, והמילה to היא חלק ממנו. בלי to הצירוף לא שלם.
-- **ג׳.** השורה לא תקינה. כשהמילה to באה לפני דבר, לא כותבים אחריה את הפועל כמו שהוא, אלא מוסיפים לו ing.
+- **א׳.** הצירוף הוא look forward to, והמילה to היא חלק ממנו. בלי to הצירוף לא שלם.
+- **ב׳.** נכון. בצירוף look forward to, המילה to באה לפני דבר, והיא לא חלק מהפועל receive, כמו בשיעור 5. אפשר לשים אחריה דבר, כמו your comments, ולכן הפועל שבא אחריה מקבל ing, וכותבים receiving.
+- **ג׳.** הפועל עם ing נכון, אבל המילה הקטנה לא. אחרי look forward באה to, ולא for.
+- **ד׳.** הצירוף לא תקין. כשהמילה to באה לפני דבר, לא כותבים אחריה את הפועל כמו שהוא, אלא מוסיפים לו ing.
 
 > We look forward to ==receiving== your comments. ✓
 
 #### שאלה 12
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ג׳**
 
-- **א׳.** השורה לא תקינה. השאלה האמיתית היא Could you tell us. החלק שאחרי when הוא שאלה בתוך משפט, ובו סדר המילים כמו במשפט רגיל: קודם הנושא, ואחריו הפועל.
-- **ב׳.** נכון. מבקשים מהלקוח לומר מתי הדירקטוריון יאשר את ההלוואה. בשאלה בתוך משפט כותבים קודם את הנושא, the board, ואחריו את הפועל, will approve. המילה when פירושה כאן ״מתי״, ולא ״כאשר״, ולכן כותבים אחריה will, כמו בשיעור 17. סימן השאלה בסוף נשאר, כי כל המשפט הוא שאלה.
-- **ג׳.** גם כשכותבים does לפני הנושא יוצא סדר של שאלה, ולא סדר של משפט רגיל. וחוץ מזה, האישור יינתן בעתיד, ולכן צריך will.
+- **א׳.** החלק הזה לא תקין. השאלה האמיתית היא Could you tell us. החלק שאחרי when הוא שאלה בתוך משפט, ובו סדר המילים כמו במשפט רגיל: קודם הנושא, ואחריו הפועל.
+- **ב׳.** גם כשכותבים does לפני הנושא יוצא סדר של שאלה, ולא סדר של משפט רגיל. וחוץ מזה, האישור יינתן בעתיד, ולכן צריך will.
+- **ג׳.** נכון. מבקשים מהלקוח לומר מתי הדירקטוריון יאשר את ההלוואה. בשאלה בתוך משפט כותבים קודם את הנושא, the board, ואחריו את הפועל, will approve. המילה when פירושה כאן ״מתי״, ולא ״כאשר״, ולכן כותבים אחריה will, כמו בשיעור 17. סימן השאלה בסוף נשאר, כי כל המשפט הוא שאלה.
+- **ד׳.** זה הסדר של ״מתי יאשר הדירקטוריון את ההלוואה״ בעברית. באנגלית הנושא, the board, בא לפני הפועל כולו.
 
 > Could you tell us when ==the board will== approve the loan? ✓
 

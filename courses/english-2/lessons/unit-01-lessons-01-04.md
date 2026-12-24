@@ -340,6 +340,7 @@ My sister ___ in Haifa, but my parents ___ in Tel Aviv.
 - א׳. live / lives
 - ב׳. lives / live
 - ג׳. lives / lives
+- ד׳. live / live
 
 <details>
 <summary>פתח משוב</summary>
@@ -349,6 +350,7 @@ My sister ___ in Haifa, but my parents ___ in Tel Aviv.
 - **א׳.** באפשרות הזאת האות s נוספה לפועל הלא נכון. אחותי היא אדם אחד, נושא ביחיד, ולכן צריך lives. ההורים הם שני אנשים, נושא ברבים, ולכן צריך live.
 - **ב׳.** נכון. אחותי היא נושא ביחיד, ולכן lives עם s. ההורים הם נושא ברבים, ולכן live בלי s.
 - **ג׳.** החלק הראשון נכון, אבל ההורים הם נושא ברבים, ולכן הפועל שלהם בא בלי s.
+- **ד׳.** החלק השני נכון, אבל בחלק הראשון חסרה s. אחותי היא אדם אחד, נושא ביחיד, ולכן צריך lives.
 
 העיקרון: בהווה, כשהנושא ביחיד, הפועל מקבל s. כשהנושא ברבים, הפועל בא בלי s.
 
@@ -363,6 +365,7 @@ My sister ___ in Haifa, but my parents ___ in Tel Aviv.
 - א׳. The list of documents that you sent us is incomplete.
 - ב׳. The terms of the agreement that the parties signed is unclear.
 - ג׳. The list of documents that you sent us are incomplete.
+- ד׳. The documents on the list that you sent us is incomplete.
 
 <details>
 <summary>פתח משוב</summary>
@@ -372,6 +375,7 @@ My sister ___ in Haifa, but my parents ___ in Tel Aviv.
 - **א׳.** נכון. מה שלא שלם הוא הרשימה, ולא המסמכים. כשמכסים את המילים שבאמצע נשאר The list, רשימה אחת, נושא ביחיד, ולכן is.
 - **ב׳.** מה שלא ברור במשפט הזה הם התנאים, terms, נושא ברבים, ולכן צריך are. המילים agreement ו-parties הן רק תוספת באמצע, והן לא הנושא.
 - **ג׳.** במשפט הזה הפועל הותאם למילה documents, כי היא המילה הקרובה אליו. אבל מה שלא שלם הוא הרשימה, נושא ביחיד, ולכן צריך is.
+- **ד׳.** במשפט הזה הנושא התחלף: הוא מדבר על המסמכים שברשימה, ולא על הרשימה. כשמכסים את התוספת שמתחילה ב-on נשאר The documents, נושא ברבים, ולכן צריך are.
 
 העיקרון:
 
@@ -389,6 +393,7 @@ My sister ___ in Haifa, but my parents ___ in Tel Aviv.
 - א׳. The lawyers who work on the file has asked for more time.
 - ב׳. The lawyer who work on the file has asked for more time.
 - ג׳. The lawyers who work on the file have asked for more time.
+- ד׳. The lawyers who works on the file have asked for more time.
 
 <details>
 <summary>פתח משוב</summary>
@@ -398,6 +403,7 @@ My sister ___ in Haifa, but my parents ___ in Tel Aviv.
 - **א׳.** הפועל work מתאים, כי המילה who מתייחסת לעורכי הדין. אבל במשפט יש פועל נוסף, has. הנושא שלו הוא עורכי הדין, נושא ברבים, ולכן צריך have.
 - **ב׳.** במשפט הזה המילה who מתייחסת לעורך דין אחד, ולכן הפועל שאחריה צריך להיות works, עם s. הפועל has דווקא תקין.
 - **ג׳.** נכון. במשפט יש שני פעלים, ושניהם מתאימים לעורכי הדין, נושא ברבים. עורכי הדין ביקשו עוד זמן, ולכן have. המילה who מתייחסת אליהם, ולכן גם work בלי s.
+- **ד׳.** הפועל have מתאים לעורכי הדין. אבל גם המילה who מתייחסת אליהם, והם כמה אנשים, ולכן הפועל שאחריה צריך להיות work, בלי s.
 
 העיקרון:
 
@@ -410,27 +416,25 @@ My sister ___ in Haifa, but my parents ___ in Tel Aviv.
 
 **מיומנות** · משפט ארוך: מי הנושא
 
-בחר את הצורה המתאימה של הפועל שבסוגריים.
+כל המשפטים מתארים את המצב היום. בחר בכל שורה את הצורה המתאימה של הפועל שבסוגריים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| The tenant has not paid rent since May, which ___ why the landlord is now threatening to sue. (explain) | [{explains / explain / explaining}] |
-| The cost of the repairs that the tenants carried out ___ currently disputed. (be) | [{is / are / be}] |
-| The buyer, together with her two business partners, ___ signed the offer, so we can send it today. (have) | [{has / have / is}] |
-| The terms of the new lease that we received yesterday ___ still unclear. (be) | [{are / is / be}] |
+| The tenant has not paid rent since May, which ___ why the landlord is now threatening to sue. (explain) | [{explains / explain / is explain / are explaining}] |
+| The cost of the repairs that the tenants carried out ___ currently disputed. (be) | [{is / are / was / were}] |
+| The buyer, together with her two business partners, ___ signed the offer, so we can send it today. (have) | [{has / have / is / are}] |
+| The terms of the new lease that we received yesterday ___ still unclear. (be) | [{are / is / was / were}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 השוכר לא שילם מאז מאי, והמצב הזה מסביר למה בעל הבית מאיים לתבוע. המילה which מתייחסת לכל מה שבא לפניה, כלומר למצב שלם. מצב הוא דבר אחד, נושא ביחיד, ולכן explains, עם s, כמו harms בנוסח המתוקן של המשפט מהחיבור שלך. הצורה explaining לא יכולה לבוא לבד במקום הפועל.
+בשורה 1 השוכר לא שילם מאז מאי, והמצב הזה מסביר למה בעל הבית מאיים לתבוע. המילה which מתייחסת לכל מה שבא לפניה, כלומר למצב שלם. מצב הוא דבר אחד, נושא ביחיד, ולכן explains, עם s, כמו harms בנוסח המתוקן של המשפט מהחיבור שלך. הצורה is explain לא קיימת באנגלית, כי explain לא בא כך אחרי is. הצורה are explaining מתאימה לנושא ברבים, ולא למצב אחד.
 
-בשורה 2 מה שבמחלוקת הוא העלות, cost, נושא ביחיד, ולכן is. התיקונים והשוכרים הם רק תוספת באמצע.
+בשורה 2 מה שבמחלוקת הוא העלות, cost, נושא ביחיד, ולכן is. התיקונים והשוכרים הם רק תוספת באמצע. הצורות was ו-were מספרות על העבר, אבל המחלוקת קיימת עכשיו, כמו שאומרת המילה currently.
 
-בשורה 3 גם השותפים העסקיים חתמו, אבל הצירוף together with לא הופך אותם לחלק מהנושא. הנושא הוא הקונה לבדה, נושא ביחיד, ולכן has. הצורה is לא מתאימה, כי הקונה היא שחתמה על ההצעה. כשמישהו עשה את הפעולה בעצמו, לפני signed כותבים has, ולא is.
+בשורה 3 גם השותפים העסקיים חתמו, אבל הצירוף together with לא הופך אותם לחלק מהנושא. הנושא הוא הקונה לבדה, נושא ביחיד, ולכן has. הצורות is ו-are לא מתאימות, כי הקונה היא שחתמה על ההצעה. כשמישהו עשה את הפעולה בעצמו, לפני signed כותבים has או have.
 
-בשורה 4 מה שעדיין לא ברור הם התנאים, terms, נושא ברבים, ולכן are.
-
-בשורות 2 ו-4 הצורה be לא מתאימה. בהווה לא כותבים be מיד אחרי הנושא. אחרי נושא ביחיד כותבים is, ואחרי נושא ברבים כותבים are.
+בשורה 4 מה שעדיין לא ברור הם התנאים, terms, נושא ברבים, ולכן are. גם כאן was ו-were מספרות על העבר, אבל התנאים עדיין לא ברורים היום.
 
 </details>
 
@@ -442,16 +446,18 @@ My sister ___ in Haifa, but my parents ___ in Tel Aviv.
 
 - א׳. The CEO, together with two directors, have signed the letter.
 - ב׳. The CEO and two directors have signed the letter to the new lender.
-- ג׳. The terms of the lease are unclear.
+- ג׳. The terms of the lease that the landlord sent us are unclear.
+- ד׳. The partner who represents the two lenders has signed the letter.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - א׳**
 
-- **א׳.** נכון, במשפט הזה יש טעות. הצירוף together with, ״יחד עם״, לא מוסיף נושא. כשמכסים את כל התוספת שמתחילה בצירוף הזה, נשאר The CEO, אדם אחד, נושא ביחיד, ולכן צריך has.
+- **א׳.** נכון, במשפט הזה יש טעות. הצירוף together with, ״יחד עם״, לא מוסיף נושא. כשמכסים את כל התוספת שמתחילה בצירוף הזה, נשאר The CEO, אדם אחד, נושא ביחיד, ולכן צריך has. כך נראה המשפט אחרי התיקון: The CEO, together with two directors, has signed the letter.
 - **ב׳.** המשפט תקין. המילה and מחברת שני נושאים, ה-CEO והדירקטורים, ולכן הנושא ברבים והפועל have.
-- **ג׳.** המשפט תקין. כשמכסים את of the lease נשאר The terms, נושא ברבים, ולכן are.
+- **ג׳.** המשפט תקין. מה שלא ברור הם התנאים, ולא החוזה או בעל הבית. כשמכסים את התוספת שמתחילה ב-of נשאר The terms, נושא ברבים, ולכן are.
+- **ד׳.** המשפט תקין. השותף מייצג שני מלווים, אבל מי שחתם הוא השותף לבדו. כשמכסים את התוספת שמתחילה ב-who נשאר The partner, נושא ביחיד, ולכן has.
 
 העיקרון: המילה and מחברת שני נושאים לנושא אחד ברבים. הצירוף together with לא מוסיף נושא, ומכסים אותו כמו כל תוספת.
 
@@ -468,6 +474,7 @@ The manager who approves the invoices works in London.
 - א׳. צריך approve, כי המילה invoices היא ברבים.
 - ב׳. צריך work, כי המילה הקרובה לפועל, invoices, היא ברבים.
 - ג׳. המשפט תקין.
+- ד׳. צריך approve, כי אחרי המילה who הפועל בא בלי s.
 
 <details>
 <summary>פתח משוב</summary>
@@ -477,6 +484,7 @@ The manager who approves the invoices works in London.
 - **א׳.** הפועל approves בא מיד אחרי who, ולכן הוא מתאים למילה שלפני who, המנהל. מנהל אחד הוא נושא ביחיד, ולכן approves עם s. החשבוניות הן מה שהמנהל מאשר, ולא הנושא.
 - **ב׳.** זו בדיוק הטעות שבה מתאימים את הפועל למילה הקרובה אליו, ולא לנושא. כשמכסים את who approves the invoices נשאר The manager, נושא ביחיד, ולכן works עם s.
 - **ג׳.** נכון. שני הפעלים מתאימים למנהל, אדם אחד. הוא מאשר את החשבוניות, ולכן approves, והוא עובד בלונדון, ולכן works.
+- **ד׳.** אין כלל כזה. המילה who לא קובעת לבדה את צורת הפועל. הפועל מתאים למי ש-who מתייחסת אליו. כאן היא מתייחסת למנהל אחד, ולכן approves. אילו היה כתוב managers, ברבים, היה צריך approve.
 
 העיקרון: לכל פועל מוצאים את הנושא שלו. הפועל שאחרי who מתאים למילה שלפני who, והפועל העיקרי מתאים למה שנשאר אחרי הכיסוי.
 
@@ -514,20 +522,22 @@ The manager who approves the invoices works in London.
 
 **מיומנות** · משפט ארוך: מי הנושא
 
-בטיוטה של סיכומים לבית המשפט יש שלושה משפטים. באיזה מהם יש טעות בפועל?
+בטיוטה של סיכומים לבית המשפט יש ארבעה משפטים. באיזה מהם יש טעות בפועל?
 
 - א׳. The opinion of the two experts supports our position.
-- ב׳. The reports that the expert prepared for the court supports our position.
-- ג׳. The expert who prepared the two reports for the court supports our position.
+- ב׳. The expert who prepared the two reports for the court supports our position.
+- ג׳. The expert and the accountant who prepared the report support our position.
+- ד׳. The reports that the expert prepared for the court supports our position.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ד׳**
 
 - **א׳.** המשפט תקין. מה שתומך בעמדה שלנו הוא חוות הדעת, ולא המומחים. כשמכסים את of the two experts נשאר The opinion, חוות דעת אחת, נושא ביחיד, ולכן supports.
-- **ב׳.** נכון, במשפט הזה יש טעות. מה שתומך בעמדה שלנו הם הדו״חות, נושא ברבים. כשמכסים את התוספת שמתחילה ב-that נשאר The reports, ולכן צריך support, בלי s. המילים expert ו-court קרובות לפועל, ואולי בגללן נכתבה כאן s, אבל הן חלק מהתוספת.
-- **ג׳.** המשפט תקין. הפועל prepared שייך לתוספת שמתחילה ב-who. כשמכסים אותה נשאר The expert, מומחה אחד, נושא ביחיד, ולכן supports.
+- **ב׳.** המשפט תקין. הפועל prepared שייך לתוספת שמתחילה ב-who. כשמכסים אותה נשאר The expert, מומחה אחד, נושא ביחיד, ולכן supports.
+- **ג׳.** המשפט תקין. המילה and מחברת את המומחה ואת רואה החשבון לנושא אחד ברבים, ולכן support בלי s. המילה report קרובה לפועל, אבל היא חלק מהתוספת.
+- **ד׳.** נכון, במשפט הזה יש טעות. מה שתומך בעמדה שלנו הם הדו״חות, נושא ברבים. כשמכסים את התוספת שמתחילה ב-that נשאר The reports, ולכן צריך support, בלי s. המילים expert ו-court קרובות לפועל, ואולי בגללן נכתבה כאן s, אבל הן חלק מהתוספת. כך נראה המשפט אחרי התיקון: The reports that the expert prepared for the court support our position.
 
 העיקרון: בכל משפט מכסים את התוספת, ושואלים על מי או על מה המשפט מדבר. התשובה היא הנושא, והנושא קובע את צורת הפועל, ולא המילה שבאה מיד לפניו.
 
@@ -542,17 +552,19 @@ The manager who approves the invoices works in London.
 The seller sent us two draft agreements, which ___ several new clauses.
 
 - א׳. contains
-- ב׳. containing
-- ג׳. contain
+- ב׳. contain
+- ג׳. are contain
+- ד׳. is containing
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ב׳**
 
 - **א׳.** הפועל קיבל s, כאילו which מתייחסת לכל הרעיון שלפניה, כלומר לעובדה שהמוכר שלח טיוטות. אבל מה שמכיל סעיפים חדשים הוא לא המשלוח, אלא הטיוטות עצמן. הן כמה דברים, נושא ברבים, ולכן contain, בלי s.
-- **ב׳.** אחרי which צריך כאן פועל בהווה, והצורה שנגמרת ב-ing לא יכולה לבוא לבד במקומו.
-- **ג׳.** נכון. מה מכיל כמה סעיפים חדשים? שתי טיוטות ההסכם. המילה which מתייחסת כאן לדבר מסוים שהוזכר לפניה, הטיוטות, ולכן הפועל מתאים להן. שתי טיוטות הן נושא ברבים, ולכן contain.
+- **ב׳.** נכון. מה מכיל כמה סעיפים חדשים? שתי טיוטות ההסכם. המילה which מתייחסת כאן לדבר מסוים שהוזכר לפניה, הטיוטות, ולכן הפועל מתאים להן. שתי טיוטות הן נושא ברבים, ולכן contain.
+- **ג׳.** הצורה are אכן מתאימה לשתי טיוטות, אבל אין צורך בה. הפועל contain עומד לבדו, ולא כותבים לפניו are.
+- **ד׳.** הצורה is מתאימה לדבר אחד, ואילו הטיוטות הן שתיים. חוץ מזה, הטיוטות מכילות את הסעיפים דרך קבע, ולכן כותבים את הפועל בהווה פשוט, בלי ing.
 
 העיקרון: כשיש פסיק לפני which, שואלים מה עושה את הפעולה שבאה אחריה. אם זה כל הרעיון שבא לפני which, הפועל מקבל s. אם זה דבר מסוים שהוזכר לפניה, הפועל מתאים לדבר הזה.
 
@@ -564,22 +576,24 @@ The seller sent us two draft agreements, which ___ several new clauses.
 
 מה נכון לגבי המשפט הזה, שנכתב במייל לעורך הדין של הצד השני?
 
-The seller and the guarantor have agreed to the new closing date.
+The seller and the guarantor, together with their lawyer, have agreed to the new closing date.
 
-- א׳. המשפט תקין.
-- ב׳. צריך has, כי המשפט מתחיל בנושא ביחיד, המוכר.
-- ג׳. צריך has, כי המילה guarantor, שקרובה לפועל, היא ביחיד.
+- א׳. צריך has, כי המילה lawyer, שקרובה לפועל, היא ביחיד.
+- ב׳. צריך has, כי אחרי together with הפועל בא תמיד ביחיד.
+- ג׳. המשפט תקין, אף שיש בו together with.
+- ד׳. צריך has, כי המשפט נפתח במוכר, שהוא אדם אחד.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ג׳**
 
-- **א׳.** נכון. שני אנשים הסכימו למועד החדש: המוכר והערב. המילה and מחברת שני נושאים לנושא אחד ברבים, ולכן have.
-- **ב׳.** המשפט אכן מתחיל במוכר, אבל המילה and מחברת אליו נושא נוסף, הערב. המוכר והערב יחד הם נושא ברבים, ולכן have.
-- **ג׳.** הערב אכן קרוב לפועל, אבל הוא לא הנושא לבדו. המילה and מחברת אותו למוכר, ושניהם יחד הם הנושא.
+- **א׳.** עורך הדין אכן קרוב לפועל, אבל הוא חלק מהתוספת שמתחילה ב-together with. כשמכסים אותה, נשארים המוכר והערב.
+- **ב׳.** אין כלל כזה. הצירוף together with לא מוסיף נושא, אבל הוא גם לא משנה את הנושא שכבר כתוב לפניו. כאן כתובים לפניו שני אנשים, ולכן הנושא ברבים.
+- **ג׳.** נכון. מכסים את together with their lawyer, ונשארים המוכר והערב. המילה and מחברת אותם לנושא אחד ברבים, ולכן have.
+- **ד׳.** המשפט אכן נפתח במוכר, אבל המילה and מחברת אליו נושא נוסף, הערב. המוכר והערב יחד הם נושא ברבים, ולכן have.
 
-העיקרון: המילה and מחברת שני נושאים לנושא אחד ברבים. לעומת זאת, צירוף כמו together with הוא תוספת, שמכסים אותה.
+העיקרון: המילה and מחברת שני נושאים לנושא אחד ברבים. לעומת זאת, צירוף כמו together with הוא תוספת. מכסים אותה, ומתאימים את הפועל לנושא שנשאר, ביחיד או ברבים.
 
 </details>
 
@@ -591,17 +605,17 @@ The seller and the guarantor have agreed to the new closing date.
 
 | משפט | הפועל |
 | --- | --- |
-| Our client ___ two offices in Haifa. (have) | [has] |
-| The partner who ___ the case is away this week. (handle) | [handles] |
+| The lawyer for the two buyers ___ an office in Haifa. (have) | [has] |
+| The letters that our client ___ every month are in the file. (send) | [sends] |
 | The signed copies of the agreement ___ attached. (be) | [are] |
 | The address of the new offices ___ on the letterhead. (appear) | [appears] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 הנושא הוא הלקוח שלנו, לקוח אחד, נושא ביחיד. הפועל have משתנה לפי הנושא בצורה משלו, ולכן has.
+בשורה 1 מי שיש לו משרד הוא עורך הדין, ולא הקונים. כשמכסים את for the two buyers נשאר The lawyer, אדם אחד, נושא ביחיד. הפועל have משתנה לפי הנושא בצורה משלו, ולכן has.
 
-בשורה 2 הפועל בא מיד אחרי who, ולכן הוא מתאים למילה שלפני who, השותף. שותף אחד הוא נושא ביחיד, ולכן handles.
+בשורה 2 יש שני פעלים. מי ששולח בכל חודש הוא הלקוח שלנו, אדם אחד, ולכן sends עם s. המכתבים הם מה שנשלח, והם הנושא של הפועל are שבהמשך המשפט.
 
 בשורה 3 מה שמצורף הם העותקים החתומים, ולא ההסכם. כשמכסים את of the agreement נשאר The signed copies, נושא ברבים, ולכן are.
 
@@ -619,20 +633,22 @@ ___ want to sign the lease before the end of the month.
 
 איזה נושא מתאים למקום הריק?
 
-- א׳. My partner
-- ב׳. The buyer
-- ג׳. My clients
+- א׳. My client and his partner
+- ב׳. The buyer of the two offices
+- ג׳. My partner, together with two buyers,
+- ד׳. The lawyer who represents the buyers
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** שותף אחד הוא נושא ביחיד, ואחריו היה צריך לכתוב wants, עם s. במשפט כתוב want, בלי s.
-- **ב׳.** גם הקונה הוא אדם אחד, כלומר נושא ביחיד. אחרי נושא ביחיד הפועל בהווה מקבל s, ובמשפט הזה אין s.
-- **ג׳.** נכון. הפועל want כתוב בלי s, ולכן מי שרוצה לחתום הוא יותר מאדם אחד. מבין שלוש האפשרויות, רק הלקוחות הם נושא ברבים.
+- **א׳.** נכון. הפועל want כתוב בלי s, ולכן הנושא ברבים. המילה and מחברת את הלקוח ואת השותף שלו לנושא אחד ברבים.
+- **ב׳.** מי שרוצה לחתום כאן הוא קונה אחד. המילה offices היא ברבים, אבל היא חלק מהתוספת. אחרי נושא ביחיד היה צריך לכתוב wants, עם s.
+- **ג׳.** הצירוף together with לא מוסיף נושא. כשמכסים אותו נשאר שותף אחד, נושא ביחיד, ואחריו היה צריך wants.
+- **ד׳.** הקונים הם מי שעורך הדין מייצג, אבל מי שרוצה לחתום הוא עורך הדין. הוא אדם אחד, ולכן היה צריך wants.
 
-העיקרון: צורת הפועל בהווה מגלה אם הנושא ביחיד או ברבים. אחרי שם של אדם אחד הפועל מקבל s, ואחרי שם ברבים הוא בא בלי s.
+העיקרון: צורת הפועל בהווה מגלה אם הנושא ביחיד או ברבים. פועל בלי s מתאים לנושא ברבים, ולכן מחפשים את האפשרות שנשארת ברבים גם אחרי הכיסוי.
 
 </details>
 
@@ -649,6 +665,7 @@ The landlord keeps rejecting our proposals, which worries the client.
 - א׳. ההצעות עצמן, שנשלחו לבעל הבית
 - ב׳. העובדה שבעל הבית דוחה אותן
 - ג׳. בעל הבית עצמו, שאיתו מתווכחים
+- ד׳. גם ההצעות וגם בעל הבית שדוחה אותן
 
 <details>
 <summary>פתח משוב</summary>
@@ -658,6 +675,7 @@ The landlord keeps rejecting our proposals, which worries the client.
 - **א׳.** יש כמה הצעות, ולכן הן נושא ברבים. אילו הן היו מדאיגות את הלקוחה, היה כתוב worry, בלי s.
 - **ב׳.** נכון. הפועל worries כתוב עם s, ולכן המילה which מתייחסת לכל מה שנאמר לפניה: בעל הבית דוחה את ההצעות שוב ושוב. זה מצב אחד, ולכן הפועל ביחיד.
 - **ג׳.** בעל הבית אכן ביחיד, אבל על אדם כותבים who, ולא which. המשפט אומר שמה שמדאיג הוא מה שבעל הבית עושה.
+- **ד׳.** ההצעות ובעל הבית יחד הם יותר מדבר אחד, כלומר נושא ברבים, ואז היה כתוב worry. הפועל worries מראה שמדובר בדבר אחד, במצב שנוצר.
 
 העיקרון: אחרי פסיק, המילה which יכולה להתייחס לדבר מסוים או לכל הרעיון שלפניה. כשהדבר שהוזכר לפניה הוא ברבים, והפועל שאחריה מקבל s, היא מתייחסת לרעיון כולו.
 
@@ -673,18 +691,20 @@ The assistant to the partners who handle the merger is on vacation.
 
 מי מטפל במיזוג, לפי ההודעה?
 
-- א׳. רק השותפים
-- ב׳. רק העוזר
-- ג׳. העוזר והשותפים יחד
+- א׳. רק העוזר
+- ב׳. העוזר והשותפים יחד
+- ג׳. אי אפשר לדעת לפי המשפט
+- ד׳. רק השותפים
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** נכון. הפועל handle בא מיד אחרי who, והוא כתוב בלי s. לכן הוא מתאים לשותפים, שהם נושא ברבים. העוזר הוא מי שנמצא בחופשה.
-- **ב׳.** אילו העוזר היה מטפל במיזוג, היה כתוב handles, עם s, כי הוא אדם אחד. מה שנאמר עליו הוא שהוא בחופשה, ולכן כתוב is.
-- **ג׳.** המשפט לא מחבר בין העוזר לבין השותפים במילה and. הפועל handle מתאר רק את השותפים, שבאים מיד לפני who.
+- **א׳.** אילו העוזר היה מטפל במיזוג, היה כתוב handles, עם s, כי הוא אדם אחד. מה שנאמר עליו הוא שהוא בחופשה, ולכן כתוב is.
+- **ב׳.** המשפט לא מחבר בין העוזר לבין השותפים במילה and. הפועל handle מתאר רק את השותפים, שבאים מיד לפני who.
+- **ג׳.** לפי סדר המילים לבדו, המילה who הייתה יכולה להתייחס גם לעוזר. אבל הפועל handle כתוב בלי s, וכך יודעים שהיא מתייחסת לשותפים.
+- **ד׳.** נכון. הפועל handle בא מיד אחרי who, והוא כתוב בלי s. לכן הוא מתאים לשותפים, שהם נושא ברבים. העוזר הוא מי שנמצא בחופשה.
 
 העיקרון: הפועל שבא מיד אחרי who מתאים לשם שהמילה who מתייחסת אליו. הפועל העיקרי מתאים לנושא של המשפט כולו. כך הקורא יודע מי עושה מה.
 
@@ -701,6 +721,7 @@ The delay in the payments to our suppliers ___ a serious problem, and the suppli
 - א׳. are / are
 - ב׳. is / is
 - ג׳. is / are
+- ד׳. are / is
 
 <details>
 <summary>פתח משוב</summary>
@@ -710,6 +731,7 @@ The delay in the payments to our suppliers ___ a serious problem, and the suppli
 - **א׳.** המקום השני נכון, אבל במקום הראשון הפועל הותאם למילה suppliers, שקרובה אליו. מה שמהווה בעיה הוא העיכוב, ועיכוב אחד הוא נושא ביחיד.
 - **ב׳.** המקום הראשון נכון, אבל בחלק השני הספקים עצמם הם המודאגים. הם נושא ברבים, ולכן צריך are.
 - **ג׳.** נכון. בחלק הראשון הבעיה היא העיכוב. העיכוב הוא נושא ביחיד, ולכן כותבים is. התשלומים והספקים רק מתארים את העיכוב. בחלק השני, לעומת זאת, הספקים עצמם הם הנושא, ולכן כותבים are.
+- **ד׳.** שני המקומות התהפכו. הבעיה היא העיכוב, דבר אחד, ולכן במקום הראשון צריך is. המודאגים הם הספקים, כמה גופים, ולכן במקום השני צריך are.
 
 העיקרון: אותה מילה, כמו suppliers במשפט הזה, יכולה להיות חלק מתוספת במקום אחד במשפט, והנושא במקום אחר. לכן לפני כל פועל שואלים מחדש על מי או על מה המשפט מדבר.
 
@@ -979,6 +1001,7 @@ A number of clients ___ complained about the new fees, and the number of complai
 - א׳. has / is
 - ב׳. have / are
 - ג׳. have / is
+- ד׳. has / are
 
 <details>
 <summary>פתח משוב</summary>
@@ -988,6 +1011,7 @@ A number of clients ___ complained about the new fees, and the number of complai
 - **א׳.** החלק הראשון שגוי. הצירוף a number of פירושו ״כמה״, והמשפט מדבר על הלקוחות שהתלוננו. הלקוחות הם נושא ברבים, ולכן צריך לכתוב have ולא has.
 - **ב׳.** החלק הראשון נכון, אבל בחלק השני הצירוף the number פירושו ״המספר״, והמספר הוא נושא ביחיד. לכן צריך is ולא are.
 - **ג׳.** נכון. כמה לקוחות התלוננו, והלקוחות הם נושא ברבים, ולכן have. מספר התלונות, שהוא מספר אחד, ממשיך לגדול, ולכן is.
+- **ד׳.** שני הצירופים התחלפו. בחלק הראשון מדובר בכמה לקוחות, נושא ברבים, ולכן צריך have. בחלק השני מדובר במספר התלונות, מספר אחד, ולכן צריך is.
 
 העיקרון:
 
@@ -1000,11 +1024,12 @@ A number of clients ___ complained about the new fees, and the number of complai
 
 **מיומנות** · קבוצה כמו the board או the company
 
-איזה משפט כתוב נכון ועקבי?
+איזה משפט כתוב נכון ועקבי, לפי המקובל באנגלית אמריקאית?
 
 - א׳. The committee has published its report on the merger.
 - ב׳. The committee has published their report on the merger.
 - ג׳. The committee have published its report on the merger.
+- ד׳. The committee have published their report on the merger.
 
 <details>
 <summary>פתח משוב</summary>
@@ -1014,8 +1039,9 @@ A number of clients ___ complained about the new fees, and the number of complai
 - **א׳.** נכון. הוועדה פרסמה את הדו״ח שלה. המשפט מתייחס אליה כנושא ביחיד גם בפועל וגם במילה ״שלה״, ולכן has ו-its.
 - **ב׳.** במשפט הזה יש ערבוב. הפועל has מתייחס לוועדה כנושא ביחיד, והמילה their מתייחסת אליה כאילו היא ברבים.
 - **ג׳.** גם במשפט הזה יש ערבוב, בכיוון ההפוך. הפועל have מתייחס לוועדה כאילו היא ברבים, והמילה its מתייחסת אליה כנושא ביחיד.
+- **ד׳.** המשפט הזה עקבי, אבל הוא מתייחס לוועדה כאל רבים בשני המקומות. באנגלית אמריקאית ועדה היא גוף אחד, נושא ביחיד, ולכן צריך has ו-its.
 
-העיקרון: קבוצה של אנשים היא נושא ביחיד. לכן גם הפועל וגם המילה ״שלה״ או ״שלו״ מתאימים ליחיד: has ו-its.
+העיקרון: באנגלית אמריקאית קבוצה של אנשים היא נושא ביחיד. לכן גם הפועל וגם המילה ״שלה״ או ״שלו״ מתאימים ליחיד: has ו-its.
 
 </details>
 
@@ -1027,28 +1053,26 @@ A number of clients ___ complained about the new fees, and the number of complai
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| One of my neighbors ___ a dog that barks all night. (have) | [{has / have / having}] |
-| A number of my friends ___ to move abroad. (want) | [{want / wants / wanting}] |
-| The number of tourists ___ every summer. (grow) | [{grows / grow / growing}] |
-| Neither option ___ perfect. (be) | [{is / are / be}] |
+| One of my neighbors ___ a dog that barks all night. (have) | [{has / have / is having / are having}] |
+| A number of my friends ___ to move abroad. (want) | [{want / wants / has wanted / are want}] |
+| The number of tourists ___ every summer. (grow) | [{grows / grow / are growing / is grow}] |
+| Neither option ___ perfect. (be) | [{is / are / isn't / aren't}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 אחד מהשכנים מחזיק כלב. הצירוף one of פירושו ״אחד מ-״, ולכן הנושא ביחיד והפועל has.
+בשורה 1 לאחד מהשכנים יש כלב. הצירוף one of פירושו ״אחד מ-״, ולכן הנושא ביחיד והפועל has. הצורות is having ו-are having לא מתאימות, כי כשהפועל have פירושו ״יש לו״, לא כותבים אותו עם ing.
 
-בשורה 2 הצירוף a number of פירושו ״כמה״, והמשפט מדבר על החברים שרוצים לעבור לחו״ל. החברים הם נושא ברבים, ולכן כותבים want, בלי s. בשורה הזאת בדיקת הכיסוי מטעה: אם מכסים את המילים שאחרי number, נשאר A number, שנראה כמו נושא ביחיד.
+בשורה 2 הצירוף a number of פירושו ״כמה״, והמשפט מדבר על החברים שרוצים לעבור לחו״ל. החברים הם נושא ברבים, ולכן כותבים want, בלי s. הצורות wants ו-has wanted מתאימות לנושא ביחיד. בשורה הזאת בדיקת הכיסוי מטעה: אם מכסים את המילים שאחרי number, נשאר A number, שנראה כמו נושא ביחיד. הצורה are want לא קיימת באנגלית, כי הפועל want עומד לבדו, בלי are לפניו.
 
-בשורה 3 הצירוף the number פירושו ״המספר״ של התיירים. המספר הוא נושא ביחיד, ולכן grows.
+בשורה 3 הצירוף the number פירושו ״המספר״ של התיירים. המספר הוא נושא ביחיד, ולכן grows. הצורות grow ו-are growing הותאמו לתיירים, שהם רק חלק מהתוספת. הצורה is grow לא קיימת, כי הפועל grow לא בא כך אחרי is.
 
-בשורה 4 המשפט אומר שאף אחת משתי האפשרויות אינה מושלמת. המילה neither באה לפני שם ביחיד, option, ולכן הפועל ביחיד, is. גם הצורה be לא מתאימה: בהווה לא כותבים be מיד אחרי הנושא. אחרי נושא ביחיד כותבים is, ואחרי נושא ברבים כותבים are.
-
-בשורות 1 עד 3, הצורה שנגמרת ב-ing לא יכולה לבוא לבד במקום הפועל. היא צריכה לפניה פועל כמו is.
+בשורה 4 המשפט אומר שאף אחת משתי האפשרויות אינה מושלמת. המילה neither באה לפני שם ביחיד, option, ולכן הפועל ביחיד, is. בעברית אומרים ״אף אפשרות לא מושלמת״, עם ״לא״, ולכן קל לכתוב בטעות isn't או aren't. אבל המילה neither כבר שוללת בעצמה, ולא מוסיפים אחריה not.
 
 העיקרון:
 
 - המילים each ו-every, והצירוף one of, באים עם פועל ביחיד.
-- כשהמילה neither באה לפני שם ביחיד, כמו option, הפועל תמיד ביחיד.
+- כשהמילה neither באה לפני שם ביחיד, כמו option, הפועל תמיד ביחיד, ובלי not.
 - הצירוף a number of פירושו ״כמה״, ולכן הפועל אחריו ברבים, בלי s.
 - הצירוף the number of מדבר על המספר עצמו, ולכן הפועל אחריו ביחיד.
 
@@ -1063,6 +1087,7 @@ A number of clients ___ complained about the new fees, and the number of complai
 - א׳. Neither party has the right to assign the agreement.
 - ב׳. Each of the sellers have signed the sale agreement.
 - ג׳. The audit committee has approved the budget.
+- ד׳. A large number of tenants have signed the petition.
 
 <details>
 <summary>פתח משוב</summary>
@@ -1070,8 +1095,9 @@ A number of clients ___ complained about the new fees, and the number of complai
 **תשובה נכונה - ב׳**
 
 - **א׳.** המשפט תקין. המילה neither באה לפני שם ביחיד, ״צד״, ולכן הפועל has.
-- **ב׳.** נכון, במשפט הזה יש טעות. המשפט מדבר על כל אחד מהמוכרים לחוד. לכן הנושא ביחיד, וצריך לכתוב has. המילה sellers קרובה לפועל, אבל היא לא הנושא.
+- **ב׳.** נכון, במשפט הזה יש טעות. המשפט מדבר על כל אחד מהמוכרים לחוד. לכן הנושא ביחיד, וצריך לכתוב has. המילה sellers קרובה לפועל, אבל היא לא הנושא. כך נראה המשפט אחרי התיקון: Each of the sellers has signed the sale agreement.
 - **ג׳.** המשפט תקין. ועדת הביקורת היא קבוצה של אנשים, ובאנגלית קבוצה היא נושא ביחיד, ולכן has.
+- **ד׳.** המשפט תקין. גם כשיש לפני number מילת תיאור כמו large, הצירוף מתחיל ב-a ופירושו ״הרבה״. מי שחתמו הם הדיירים, נושא ברבים, ולכן have.
 
 העיקרון: אחרי הצירוף each of הפועל ביחיד, וכך גם אחרי המילה neither כשהיא באה לפני שם ביחיד. גם קבוצה, כמו ועדה או דירקטוריון, באה עם פועל ביחיד.
 
@@ -1088,6 +1114,7 @@ Each of the partners has a separate office.
 - א׳. צריך have, כי המילה partners היא ברבים.
 - ב׳. המשפט תקין.
 - ג׳. צריך have, כי השותפים הם קבוצה של אנשים.
+- ד׳. צריך have, כי מדובר בכמה משרדים, אחד לכל שותף.
 
 <details>
 <summary>פתח משוב</summary>
@@ -1097,6 +1124,7 @@ Each of the partners has a separate office.
 - **א׳.** המילה partners באה אחרי each of, אבל היא לא הנושא. המשפט מדבר על כל שותף לחוד, ולכן הפועל ביחיד.
 - **ב׳.** נכון. לכל אחד מהשותפים יש משרד משלו. הצירוף each of פירושו ״כל אחד מ-״, ולכן הנושא ביחיד והפועל has.
 - **ג׳.** הנימוק הזה שגוי. באנגלית קבוצה של אנשים, כמו הדירקטוריון, היא דווקא נושא ביחיד. ובכל מקרה, המשפט מדבר על כל שותף לחוד, ולא על הקבוצה.
+- **ד׳.** בסך הכול יש אכן כמה משרדים, אבל הם לא הנושא. הפועל מתאים למי שיש לו משרד, כלומר לכל שותף לחוד, ולכן has.
 
 העיקרון: הצירוף each of פירושו ״כל אחד מ-״, ולכן הפועל ביחיד, גם כשאחריו בא שם ברבים.
 
@@ -1136,15 +1164,15 @@ Each of the partners has a separate office.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| The report that the auditors prepared for us ___ several errors. (contain) | [{contains / contain / containing}] |
-| The emails that the client sent last week ___ in the file. (be) | [{are / is / be}] |
+| The report that the auditors prepared for us ___ several errors. (contain) | [{contains / contain / are containing / is contain}] |
+| The emails that the client sent last week ___ in the file. (be) | [{are / is / was / has been}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 מה שמכיל טעויות הוא הדו״ח. כשמכסים את that the auditors prepared for us נשאר The report. זה דו״ח אחד, כלומר נושא ביחיד, ולכן כותבים contains. המילה auditors קרובה לפועל, אבל היא לא הנושא. הצורה containing לא יכולה לבוא לבד במקום הפועל. היא צריכה לפניה פועל כמו is.
+בשורה 1 מה שמכיל טעויות הוא הדו״ח. כשמכסים את that the auditors prepared for us נשאר The report. זה דו״ח אחד, כלומר נושא ביחיד, ולכן כותבים contains. המילה auditors קרובה לפועל, אבל היא לא הנושא, ולכן contain ו-are containing לא מתאימות. הצורה is contain לא קיימת, כי הפועל contain עומד לבדו, בלי is לפניו.
 
-בשורה 2 מה שנמצא בתיק הם המיילים. כשמכסים את that the client sent last week נשאר The emails, נושא ברבים, ולכן are. המילה client קרובה לפועל, אבל היא לא הנושא. הצורה be לא באה בהווה מיד אחרי הנושא.
+בשורה 2 מה שנמצא בתיק הם המיילים. כשמכסים את that the client sent last week נשאר The emails, נושא ברבים, ולכן are. המילה client קרובה לפועל, אבל היא לא הנושא. שלוש הצורות האחרות מתאימות לנושא ביחיד, ולא לכמה מיילים.
 
 </details>
 
@@ -1163,6 +1191,7 @@ Neither of the parties are entitled to damages.
 - א׳. זו טעות דקדוקית. אחרי neither of אפשר לכתוב רק is.
 - ב׳. זו לא טעות דקדוקית, אבל בחוות דעת עדיף לכתוב is.
 - ג׳. זו לא טעות, וגם בחוות דעת אין סיבה להעדיף is.
+- ד׳. זו הצורה העדיפה בחוות דעת, כי parties היא ברבים.
 
 <details>
 <summary>פתח משוב</summary>
@@ -1172,6 +1201,7 @@ Neither of the parties are entitled to damages.
 - **א׳.** פועל ברבים אחרי neither of אינו טעות. הוא נפוץ בדיבור ובכתיבה לא רשמית, וכך כתוב גם במילון Cambridge ובספר הדקדוק של Michael Swan. הבעיה במשפט הזה איננה דקדוקית. פועל ברבים פחות מתאים למסמך רשמי כמו חוות דעת.
 - **ב׳.** נכון. המשפט אומר שאף אחד משני הצדדים אינו זכאי לפיצויים, כלומר הוא מדבר על כל צד לחוד. פועל ברבים מקובל בשפה לא רשמית, אבל בחוות דעת, בחוזה ובמייל מקצועי עדיף פועל ביחיד.
 - **ג׳.** אכן אין כאן טעות דקדוקית, אבל יש סיבה להעדיף is. המשפט מדבר על כל צד לחוד, ופועל ברבים אחרי neither of מתאים בעיקר לדיבור ולכתיבה לא רשמית. בחוות דעת, בחוזה ובמייל מקצועי עדיף פועל ביחיד.
+- **ד׳.** המילה parties אכן ברבים, אבל המשפט מדבר על כל צד לחוד. לכן בכתיבה מקצועית המצב הפוך: הצורה העדיפה היא is.
 
 העיקרון: אחרי neither of פועל ברבים אינו טעות, אבל בכתיבה מקצועית עדיף פועל ביחיד:
 
@@ -1183,24 +1213,24 @@ Neither of the parties are entitled to damages.
 
 **מיומנות** · משפט ארוך: מי הנושא
 
-השלם את המשפט ממייל ללקוח:
+איזה משפט ממייל ללקוח כתוב נכון, לפי המקובל באנגלית אמריקאית?
 
-Our litigation team, which includes six lawyers, ___ ready to file the claim.
-
-- א׳. is
-- ב׳. are
-- ג׳. be
+- א׳. Our litigation team, which includes six lawyers, are ready to file the claim.
+- ב׳. Our litigation team, which include six lawyers, is ready to file the claim.
+- ג׳. Our litigation team, which includes six lawyers, is ready to file the claim.
+- ד׳. Our litigation team, which include six lawyers, are ready to file the claim.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ג׳**
 
-- **א׳.** נכון. כשמכסים את התוספת שמתחילה ב-which נשאר Our litigation team, צוות אחד. מי שמוכן להגיש את התביעה הוא הצוות, וקבוצה של אנשים היא נושא ביחיד, ולכן is.
-- **ב׳.** הפועל are הותאם לעורכי הדין שבתוספת, או למספר האנשים בצוות. אבל מי שמוכן להגיש את התביעה הוא הצוות, וצוות הוא קבוצה של אנשים, נושא ביחיד.
-- **ג׳.** בהווה לא כותבים be מיד אחרי הנושא. אחרי נושא ביחיד כותבים is, ואחרי נושא ברבים כותבים are.
+- **א׳.** הפועל includes נכון, אבל are הותאם לעורכי הדין שבתוספת, או למספר האנשים בצוות. מי שמוכן להגיש את התביעה הוא הצוות, קבוצה אחת, ולכן צריך is.
+- **ב׳.** הפועל is נכון, אבל המילה which מתייחסת לצוות, ולא לעורכי הדין שבאים אחריה. צוות אחד כולל שישה אנשים, ולכן צריך includes, עם s.
+- **ג׳.** נכון. המילה which מתייחסת לצוות, ולכן includes. כשמכסים את כל התוספת שמתחילה ב-which נשאר Our litigation team, קבוצה של אנשים שהיא נושא ביחיד, ולכן is.
+- **ד׳.** שני הפעלים הותאמו לעורכי הדין. אבל מי שכולל שישה עורכי דין הוא הצוות, וגם מי שמוכן להגיש את התביעה הוא הצוות. לכן צריך includes ו-is.
 
-העיקרון: כשיש תוספת בין הנושא לבין הפועל, מכסים אותה, כמו בשיעור 1. במשפט הזה, אחרי הכיסוי נשאר הצוות, וקבוצה של אנשים היא נושא ביחיד, גם כשהתוספת מזכירה כמה אנשים.
+העיקרון: קבוצה של אנשים היא נושא ביחיד, גם כשהמשפט מזכיר כמה אנשים יש בה. זה נכון גם לפועל שאחרי which וגם לפועל העיקרי.
 
 </details>
 
@@ -1208,20 +1238,22 @@ Our litigation team, which includes six lawyers, ___ ready to file the claim.
 
 **מיומנות** · מילים וצירופים כמו each ו-a number of
 
-בדו״ח רבעוני ללקוח יש שלושה משפטים. באיזה מהם יש טעות בפועל?
+בדו״ח רבעוני ללקוח יש ארבעה משפטים. באיזה מהם יש טעות בפועל?
 
 - א׳. One of our main suppliers have raised its prices.
 - ב׳. The number of employees has dropped since January.
 - ג׳. A number of suppliers have raised their prices.
+- ד׳. Neither supplier has agreed to lower its prices.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - א׳**
 
-- **א׳.** נכון, במשפט הזה יש טעות. הצירוף one of פירושו ״אחד מ-״, ולכן המשפט מדבר על ספק אחד. ספק אחד הוא נושא ביחיד, ולכן צריך לכתוב has. המילה suppliers קרובה לפועל, אבל היא לא הנושא. גם המילה its, ״שלו״, מראה שהכותב חשב על ספק אחד.
+- **א׳.** נכון, במשפט הזה יש טעות. הצירוף one of פירושו ״אחד מ-״, ולכן המשפט מדבר על ספק אחד. ספק אחד הוא נושא ביחיד, ולכן צריך לכתוב has. המילה suppliers קרובה לפועל, אבל היא לא הנושא. גם המילה its, ״שלו״, מראה שהכותב חשב על ספק אחד. כך נראה המשפט אחרי התיקון: One of our main suppliers has raised its prices.
 - **ב׳.** המשפט תקין. הצירוף the number of פירושו ״המספר של״. מה שירד הוא מספר העובדים, מספר אחד, ולכן has.
 - **ג׳.** המשפט תקין. הצירוף a number of פירושו ״כמה״, והמשפט מדבר על הספקים עצמם. הספקים הם נושא ברבים, ולכן כותבים have ו-their.
+- **ד׳.** המשפט תקין. המילה neither, ״אף אחד מהשניים״, באה לפני שם ביחיד, supplier. לכן גם הפועל has וגם המילה its הם ביחיד.
 
 העיקרון:
 
@@ -1234,14 +1266,14 @@ Our litigation team, which includes six lawyers, ___ ready to file the claim.
 
 **מיומנות** · מילים וצירופים כמו each ו-a number of
 
-בחר את הצורה המתאימה של הפועל שבסוגריים.
+בכל שורה הקלד מילה אחת, את הפועל שבסוגריים בצורת ההווה המתאימה.
 
-| משפט | הצורה הנכונה |
+| משפט | הפועל |
 | --- | --- |
-| Every shareholder ___ the right to vote at the meeting. (have) | [{has / have / having}] |
-| A number of shareholders ___ opposed to the proposal. (be) | [{are / is / be}] |
-| The number of objections ___ still small. (be) | [{is / are / be}] |
-| The board ___ its decisions in writing. (issue) | [{issues / issue / issuing}] |
+| Every shareholder ___ the right to vote at the meeting. (have) | [has] |
+| A number of shareholders ___ opposed to the proposal. (be) | [are] |
+| The number of objections from shareholders ___ still small. (be) | [is] |
+| The board ___ its decisions in writing. (issue) | [issues] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -1250,11 +1282,9 @@ Our litigation team, which includes six lawyers, ___ ready to file the claim.
 
 בשורה 2 הצירוף a number of פירושו ״כמה״, והמשפט מדבר על בעלי המניות עצמם. הם נושא ברבים, ולכן כותבים are.
 
-בשורה 3 הצירוף the number of פירושו ״המספר של״. המשפט מדבר על מספר ההתנגדויות, מספר אחד, ולכן is.
+בשורה 3 הצירוף the number of פירושו ״המספר של״. המשפט מדבר על מספר ההתנגדויות, מספר אחד, ולכן is. ההתנגדויות ובעלי המניות הם ברבים, אבל הם רק חלק מהתוספת.
 
 בשורה 4 הדירקטוריון הוא קבוצה של אנשים, נושא ביחיד, ולכן issues. גם המילה its, ״שלו״, מתאימה ליחיד.
-
-בשורות 1 ו-4, הצורה שנגמרת ב-ing לא יכולה לבוא לבד במקום הפועל. בשורות 2 ו-3, הצורה be לא באה בהווה מיד אחרי הנושא.
 
 </details>
 
@@ -1267,17 +1297,19 @@ Our litigation team, which includes six lawyers, ___ ready to file the claim.
 The directors ___ different opinions, but the board ___ one official position.
 
 - א׳. have / have
-- ב׳. have / has
-- ג׳. has / has
+- ב׳. has / has
+- ג׳. has / have
+- ד׳. have / has
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ד׳**
 
 - **א׳.** המקום הראשון נכון, כי הדירקטורים הם נושא ברבים. אבל בחלק השני המשפט מדבר על הדירקטוריון, שהוא קבוצה אחת, ולכן צריך has.
-- **ב׳.** נכון. הדירקטורים הם כמה אנשים שיש להם דעות שונות, ולכן כותבים have. הדירקטוריון הוא קבוצה אחת שיש לה עמדה רשמית אחת, ולכן כותבים has.
-- **ג׳.** המקום השני נכון, אבל המילה directors היא ברבים. כשמדברים על האנשים עצמם, הם נושא ברבים, ולכן צריך have.
+- **ב׳.** המקום השני נכון, אבל המילה directors היא ברבים. כשמדברים על האנשים עצמם, הם נושא ברבים, ולכן צריך have.
+- **ג׳.** שני המקומות התהפכו. הדירקטורים הם כמה אנשים, ולכן צריך have. הדירקטוריון הוא קבוצה אחת, ולכן צריך has.
+- **ד׳.** נכון. הדירקטורים הם כמה אנשים שיש להם דעות שונות, ולכן כותבים have. הדירקטוריון הוא קבוצה אחת שיש לה עמדה רשמית אחת, ולכן כותבים has.
 
 העיקרון: באנגלית אמריקאית שם של קבוצה, כמו board, הוא נושא ביחיד. כשמזכירים את חברי הקבוצה בשם ברבים, כמו directors, הנושא ברבים.
 
@@ -1296,6 +1328,7 @@ The management team is pleased with the results.
 - א׳. אין צורך בשינוי, כי הצוות הוא קבוצה אחת.
 - ב׳. השינוי נחוץ, כי בצוות יש כמה מנהלים.
 - ג׳. השינוי נחוץ, כי המילה results היא ברבים.
+- ד׳. אין הבדל, כי שתי הצורות מקובלות שם באותה מידה.
 
 <details>
 <summary>פתח משוב</summary>
@@ -1305,6 +1338,7 @@ The management team is pleased with the results.
 - **א׳.** נכון. ההודעה מדברת על צוות ההנהלה כגוף אחד. באנגלית אמריקאית קבוצה כזאת היא נושא ביחיד, ולכן כותבים is.
 - **ב׳.** בצוות אכן יש כמה אנשים, אבל המשפט מדבר על הצוות כקבוצה. באנגלית אמריקאית הפועל שאחרי team בא ביחיד.
 - **ג׳.** התוצאות באות אחרי הפועל, והן לא הנושא. מי שמרוצה הוא הצוות, והפועל מתאים לו.
+- **ד׳.** יש הבדל. בהודעה של חברה אמריקאית הצורה המקובלת אחרי שם של קבוצה היא is. קורא אמריקאי יראה ב-are טעות.
 
 העיקרון: באנגלית אמריקאית הפועל מתאים לשם של הקבוצה, ולא למספר האנשים שיש בה.
 
@@ -1314,26 +1348,26 @@ The management team is pleased with the results.
 
 **מיומנות** · מילים וצירופים כמו each ו-a number of
 
-בעלת בניין מקבלת עדכון מחברת הניהול:
+בעלת בניין כותבת לשותף שלה. כוונת הכותבת היא לומר שכמה דיירים עזבו את הבניין מאז יוני.
 
-A number of tenants have left the building since June.
+איזה משפט אומר את זה, וכתוב נכון?
 
-מה נאמר בעדכון?
-
-- א׳. רוב הדיירים עזבו את הבניין מאז יוני.
-- ב׳. מספר העוזבים גדל בכל חודש מאז יוני.
-- ג׳. כמה דיירים עזבו את הבניין מאז יוני.
+- א׳. The number of tenants in the building has changed since June.
+- ב׳. A number of tenants has left the building since June.
+- ג׳. The number of tenants have left the building since June.
+- ד׳. A number of tenants have left the building since June.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** הצירוף a number of פירושו ״כמה״. הוא לא אומר שעזבו יותר ממחצית הדיירים.
-- **ב׳.** כדי לדבר על המספר עצמו היה צריך לכתוב the number. המשפט שבעדכון מדבר על הדיירים שעזבו, ולא אומר שבכל חודש עוזבים יותר דיירים.
-- **ג׳.** נכון. הצירוף a number of פירושו ״כמה״, והמשפט מדבר על הדיירים עצמם. לכן גם הפועל ברבים, have.
+- **א׳.** המשפט הזה כתוב נכון, אבל הוא אומר דבר אחר: מספר הדיירים השתנה. לפי המשפט, ייתכן גם שהמספר גדל, ולא נאמר בו שמישהו עזב.
+- **ב׳.** הצירוף a number of מתאים למה שהכותבת רוצה לומר, אבל הפועל שגוי. מי שעזבו הם הדיירים, נושא ברבים, ולכן צריך have.
+- **ג׳.** הצירוף the number of פירושו ״המספר של״, והמספר הוא לא מי שעזב את הבניין. כדי לומר ״כמה דיירים״ צריך להתחיל ב-a.
+- **ד׳.** נכון. הצירוף a number of פירושו ״כמה״, והמשפט מדבר על הדיירים עצמם. לכן גם הפועל ברבים, have.
 
-העיקרון: הצירוף a number of פירושו ״כמה״. הוא מדבר על האנשים או על הדברים עצמם, ולכן הפועל שאחריו ברבים.
+העיקרון: הצירוף a number of פירושו ״כמה״. הוא מדבר על האנשים או על הדברים עצמם, ולכן הפועל שאחריו ברבים. הצירוף the number of מדבר על המספר.
 
 </details>
 
@@ -1341,26 +1375,26 @@ A number of tenants have left the building since June.
 
 **מיומנות** · מילים וצירופים כמו each ו-a number of
 
-במשרד יש שני שותפים. מנהלת הכספים כותבת:
+במשרד יש שני שותפים. מנהלת הכספים כותבת מייל למנכ״ל. כוונת הכותבת היא לומר ששני השותפים עוד לא אישרו את התקציב.
 
-Neither partner has approved the budget.
+איזה משפט אומר את זה, וכתוב נכון?
 
-מה מצב האישורים?
-
-- א׳. רק אחד משני השותפים אישר את התקציב.
-- ב׳. אף אחד מהשותפים עוד לא אישר את התקציב.
-- ג׳. שני השותפים כבר אישרו את התקציב.
+- א׳. Neither partner hasn't approved the budget.
+- ב׳. Neither partner has approved the budget.
+- ג׳. Neither partners has approved the budget.
+- ד׳. One of the partners hasn't approved the budget.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - ב׳**
 
-- **א׳.** כדי לומר שאחד מהשניים אישר, היה אפשר לכתוב one of. המילה neither שוללת את שניהם.
+- **א׳.** בעברית אומרים ״אף אחד לא אישר״, עם ״לא״, ולכן קל להוסיף גם באנגלית not. אבל המילה neither כבר שוללת בעצמה, ולכן כותבים אחריה has בלי not.
 - **ב׳.** נכון. המילה neither פירושה ״אף אחד מהשניים״. לכן המשפט אומר שגם השותף האחד וגם השותף השני לא אישרו את התקציב עד עכשיו.
-- **ג׳.** במשפט אין המילה not, ולכן קל להבין אותו כמשפט חיובי. אבל השלילה כבר נמצאת בתוך המילה neither.
+- **ג׳.** אחרי המילה neither, כשאין אחריה of, השם בא ביחיד. לכן צריך partner, בלי s.
+- **ד׳.** המשפט הזה כתוב נכון, אבל הוא אומר ששותף אחד לא אישר את התקציב. הוא לא אומר ששניהם לא אישרו.
 
-העיקרון: המילה neither פירושה ״אף אחד מהשניים״, והיא שוללת בעצמה. כשאחריה בא שם ביחיד, גם הפועל ביחיד, כמו has.
+העיקרון: המילה neither פירושה ״אף אחד מהשניים״, והיא שוללת בעצמה, בלי not. אחריה בא שם ביחיד, וגם הפועל ביחיד, כמו has.
 
 </details>
 
@@ -1374,18 +1408,20 @@ Every tenant has received a notice.
 
 איזה משפט אומר אותו דבר, וכתוב נכון?
 
-- א׳. Each of the tenants has received a notice.
-- ב׳. Each of the tenants have received a notice.
-- ג׳. One of the tenants has received a notice.
+- א׳. Each of the tenants have received a notice.
+- ב׳. One of the tenants has received a notice.
+- ג׳. Each of the tenants has received a notice.
+- ד׳. A number of tenants have received a notice.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ג׳**
 
-- **א׳.** נכון. גם כאן כל דייר קיבל הודעה. הצירוף each of פירושו ״כל אחד מ-״, ולכן הפועל ביחיד, has, אף שהמילה tenants ברבים.
-- **ב׳.** המשמעות נשמרה, אבל הפועל הותאם למילה tenants. המשפט מדבר על כל דייר לחוד, ולכן צריך has.
-- **ג׳.** המשפט הזה כתוב נכון, אבל הוא אומר שרק דייר אחד קיבל הודעה. בדו״ח נאמר שכל הדיירים קיבלו.
+- **א׳.** המשמעות נשמרה, אבל הפועל הותאם למילה tenants. המשפט מדבר על כל דייר לחוד, ולכן צריך has.
+- **ב׳.** המשפט הזה כתוב נכון, אבל הוא מדבר על דייר אחד שקיבל הודעה. בדו״ח נאמר שכל הדיירים קיבלו.
+- **ג׳.** נכון. גם כאן כל דייר קיבל הודעה. הצירוף each of פירושו ״כל אחד מ-״, ולכן הפועל ביחיד, has, אף שהמילה tenants ברבים.
+- **ד׳.** גם המשפט הזה כתוב נכון, אבל הצירוף a number of פירושו ״כמה״. הוא אומר שכמה דיירים קיבלו הודעה, ולא שכולם קיבלו.
 
 העיקרון: המילה every והצירוף each of אומרים שהדבר נכון לגבי כל אחד בקבוצה. אחרי שניהם הפועל ביחיד, גם כשהשם שאחרי each of הוא ברבים.
 
@@ -1647,6 +1683,7 @@ We believe the company ___ appoint an independent auditor.
 - א׳. shall
 - ב׳. will
 - ג׳. should
+- ד׳. needs
 
 <details>
 <summary>פתח משוב</summary>
@@ -1656,6 +1693,7 @@ We believe the company ___ appoint an independent auditor.
 - **א׳.** המילה shall מטילה חובה, כמו בסעיף בחוזה. במזכר שרק ממליץ לדירקטוריון, היא תישמע כמו הוראה.
 - **ב׳.** המילה will הופכת את המשפט לתחזית, כלומר ״אנחנו מאמינים שהחברה תמנה״. אבל במזכר אתה רוצה להמליץ, ולא לנחש מה יקרה.
 - **ג׳.** נכון. במזכר אתה ממליץ לדירקטוריון למנות מבקר חיצוני, ולהמלצה או לדעה כותבים should.
+- **ד׳.** גם needs פירושה ״צריכה״, ולכן המשמעות קרובה. אבל זה פועל רגיל, ולא פועל עזר, ואחריו חייבים לכתוב to לפני הפועל הבא. במשפט אין to לפני appoint, ולכן המילה הזאת לא מתאימה.
 
 העיקרון:
 
@@ -1673,15 +1711,17 @@ We believe the company ___ appoint an independent auditor.
 - א׳. Shall I book a table for Thursday?
 - ב׳. I think you shall call the bank first.
 - ג׳. The weather shall be nice tomorrow.
+- ד׳. Shall you send me the file today?
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - א׳**
 
-- **א׳.** נכון. הכותב מציע להזמין שולחן ליום חמישי, ושאלה שמתחילה ב-Shall I מציעה לעשות משהו, כמו ״שאזמין שולחן?״. מבין שלושת המשפטים, רק בשאלה הזאת המילה shall במקומה. במייל יומיומי אפשר לכתוב באותו מקום גם Should I.
+- **א׳.** נכון. הכותב מציע להזמין שולחן ליום חמישי, ושאלה שמתחילה ב-Shall I מציעה לעשות משהו, כמו ״שאזמין שולחן?״. מבין המשפטים, רק בשאלה הזאת המילה shall במקומה. במייל יומיומי אפשר לכתוב באותו מקום גם Should I.
 - **ב׳.** הכותב מייעץ להתקשר קודם לבנק, ולעצה כותבים should. הנוסח הנכון מופיע אחרי העיקרון.
 - **ג׳.** הכותב מנבא איזה מזג אוויר יהיה מחר, ולתחזית לעתיד כותבים will. הנוסח הנכון מופיע אחרי העיקרון.
+- **ד׳.** זו אכן שאלה, אבל הכותב לא מציע לעשות משהו בעצמו. הוא מבקש משהו מאדם אחר, עם you. בשאלה כזאת shall לא טבעית היום, ולבקשה כותבים למשל can. הנוסח הנכון מופיע אחרי העיקרון.
 
 העיקרון:
 
@@ -1689,11 +1729,13 @@ We believe the company ___ appoint an independent auditor.
 - אם נותנים עצה, כותבים should.
 - אם מדברים על העתיד, כותבים will.
 
-הנוסח הנכון של המשפטים ב׳ ו-ג׳:
+הנוסח הנכון של המשפטים ב׳, ג׳ ו-ד׳:
 
 > I think you should call the bank first. ✓
 
 > The weather will be nice tomorrow. ✓
+
+> Can you send me the file today? ✓
 
 </details>
 
@@ -1701,25 +1743,25 @@ We believe the company ___ appoint an independent auditor.
 
 **מיומנות** · shall או should
 
-מעל כל משפט כתוב בעברית מה הוא אמור להביע. בחר את המילה שמתאימה למשמעות הזו.
+ליד כל משפט כתוב בעברית מה הוא אמור להביע. בחר את המילה שמתאימה למשמעות הזו.
 
 | משפט | מה המשפט מביע | השלמה |
 | --- | --- | --- |
-| The Buyer ___ pay the price within 30 days of signing. | חובה בחוזה | [{shall / should / can}] |
-| I think you ___ ask for a second opinion. | המלצה | [{should / shall / will}] |
-| The Employee ___ not work for a competitor. | איסור בחוזה | [{shall / should / would}] |
-| ___ I send you the slides before the meeting? | הצעה בשאלה | [{Shall / Would / Will}] |
+| The Buyer ___ pay the price within 30 days of signing. | חובה בחוזה | [{shall / should / can / may}] |
+| I think you ___ ask for a second opinion. | המלצה | [{should / shall / will / may}] |
+| The Employee ___ not work for a competitor. | איסור בחוזה | [{shall / should / would / does}] |
+| ___ I send you the slides before the meeting? | הצעה בשאלה | [{Shall / Would / Will / Do}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 הקונה חייב לשלם את המחיר תוך 30 יום, ובחוזה כותבים חובה עם shall. המילה should הייתה הופכת את החובה להמלצה. המילה can פירושה ״יכול״, ולכן היא מביעה אפשרות, ולא חובה.
+בשורה 1 הקונה חייב לשלם את המחיר תוך 30 יום, ובחוזה כותבים חובה עם shall. המילה should הייתה הופכת את החובה להמלצה. המילה can פירושה ״יכול״, והמילה may פירושה ״רשאי״. שתיהן מביעות אפשרות או רשות, ולא חובה.
 
-בשורה 2 אתה ממליץ לבקש חוות דעת נוספת, ולעצה כותבים should. המילה shall הייתה הופכת את העצה להוראה. המילה will מביעה תחזית של מה שיקרה בעתיד, ולא המלצה.
+בשורה 2 אתה ממליץ לבקש חוות דעת נוספת, ולעצה כותבים should. המילה shall הייתה הופכת את העצה להוראה. המילה will מביעה תחזית של מה שיקרה בעתיד. המילה may אומרת שמותר לבקש חוות דעת, או שייתכן שזה יקרה, ולא שכדאי לעשות את זה.
 
-בשורה 3 אסור לעובד לעבוד אצל מתחרה, ובחוזה כותבים איסור עם shall not. המילה should הייתה הופכת את האיסור להמלצה. המילה would לא מבטאת חובה או איסור.
+בשורה 3 אסור לעובד לעבוד אצל מתחרה, ובחוזה כותבים איסור עם shall not. המילה should הייתה הופכת את האיסור להמלצה. המילה would לא מבטאת חובה או איסור. עם does המשפט תקין מבחינה דקדוקית, אבל הוא רק מוסר עובדה: העובד לא עובד אצל מתחרה. הוא לא אוסר עליו דבר.
 
-בשורה 4 אתה מציע לשלוח את המצגת לפני הפגישה. שאלה עם I שמציעה לעשות משהו נפתחת ב-Shall. שאלה שנפתחת ב-Will I שואלת מה יקרה בעתיד, ולא מציעה כלום. גם שאלה שנפתחת ב-Would I לא מציעה לעשות משהו.
+בשורה 4 אתה מציע לשלוח את המצגת לפני הפגישה. שאלה עם I שמציעה לעשות משהו נפתחת ב-Shall. שאלה שנפתחת ב-Will I שואלת מה יקרה בעתיד, ולא מציעה כלום. גם שאלה שנפתחת ב-Would I לא מציעה לעשות משהו. שאלה שנפתחת ב-Do I שואלת מה נהוג לעשות, ולכן גם היא לא הצעה.
 
 </details>
 
@@ -1732,6 +1774,7 @@ We believe the company ___ appoint an independent auditor.
 - א׳. We will send you the signed copy tomorrow.
 - ב׳. The tenant must pays the rent by the fifth of each month.
 - ג׳. The Seller shall deliver the goods to the Buyer's office by June 1.
+- ד׳. The board may approve the budget at its next meeting.
 
 <details>
 <summary>פתח משוב</summary>
@@ -1739,8 +1782,9 @@ We believe the company ___ appoint an independent auditor.
 **תשובה נכונה - ב׳**
 
 - **א׳.** המשפט תקין. הפועל send בא אחרי will, ולכן הוא בצורת הבסיס.
-- **ב׳.** נכון, במשפט הזה יש טעות. השוכר הוא נושא ביחיד, אבל הפועל בא אחרי must. אחרי must הפועל בא בצורת הבסיס, בלי s, ולכן צריך לכתוב pay.
+- **ב׳.** נכון, במשפט הזה יש טעות. השוכר הוא נושא ביחיד, אבל הפועל בא אחרי must. אחרי must הפועל בא בצורת הבסיס, בלי s, ולכן צריך לכתוב pay. כך נראה המשפט אחרי התיקון: The tenant must pay the rent by the fifth of each month.
 - **ג׳.** המשפט תקין. זה סעיף בחוזה שמחייב את המוכר, ולכן המילה shall במקומה. הפועל deliver בא אחריה בצורת הבסיס.
+- **ד׳.** המשפט תקין. הדירקטוריון הוא קבוצה, נושא ביחיד, ולכן אולי נראה שחסרה s בפועל approve. אבל הפועל בא אחרי may, ולכן הוא בצורת הבסיס.
 
 העיקרון: אחרי פועל עזר, כמו must או will, הפועל בא בצורת הבסיס, גם כשהנושא ביחיד.
 
@@ -1757,6 +1801,7 @@ The lawyer who ___ our contracts, together with two assistants, ___ the files ev
 - א׳. draft / review
 - ב׳. drafts / reviews
 - ג׳. drafts / review
+- ד׳. draft / reviews
 
 <details>
 <summary>פתח משוב</summary>
@@ -1766,6 +1811,7 @@ The lawyer who ___ our contracts, together with two assistants, ___ the files ev
 - **א׳.** שני הפעלים שגויים. הפועל הראשון בא מיד אחרי who, ולכן הוא מתאים לעורך הדין, שהוא אדם אחד, וצריך לכתוב drafts. גם הפועל השני מתאים לעורך הדין, כי הצירוף שמתחיל ב-together with הוא רק תוספת. לכן צריך לכתוב reviews.
 - **ב׳.** נכון. עורך הדין הוא זה שמנסח את החוזים, ולכן הפועל שאחרי who מקבל s, וכותבים drafts. כשמכסים את שתי התוספות, את הצירוף שמתחיל ב-who ואת הצירוף שמתחיל ב-together with, נשאר עורך הדין, שהוא אדם אחד. לכן גם הפועל השני מקבל s, וכותבים reviews.
 - **ג׳.** הפועל הראשון נכון, אבל הפועל השני הותאם לעוזרים. הצירוף together with לא מוסיף נושא, ולכן הנושא הוא עורך הדין לבדו, וצריך reviews.
+- **ד׳.** הפועל השני נכון, אבל בראשון חסרה s. המילה who מתייחסת לעורך דין אחד, ולכן הפועל שאחריה הוא drafts.
 
 העיקרון: הפועל שאחרי who מתאים למילה שלפני who. את הנושא של הפועל העיקרי מוצאים כשמכסים את כל התוספות, גם את הצירוף שמתחיל ב-together with.
 
@@ -1805,17 +1851,15 @@ The lawyer who ___ our contracts, together with two assistants, ___ the files ev
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| Each of the new associates ___ a mentor. (have) | [{has / have / having}] |
-| A number of witnesses ___ seen the accident. (have) | [{have / has / having}] |
+| Each of the new associates ___ a mentor. (have) | [{has / have / is having / are having}] |
+| A number of witnesses ___ seen the accident. (have) | [{have / has / is / are}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 לכל אחד מעורכי הדין החדשים יש חונך משלו. הצירוף each of פירושו ״כל אחד מ-״, ולכן הנושא ביחיד וכותבים has. המילה associates קרובה לפועל, אבל היא לא הנושא.
+בשורה 1 לכל אחד מעורכי הדין החדשים יש חונך משלו. הצירוף each of פירושו ״כל אחד מ-״, ולכן הנושא ביחיד וכותבים has. המילה associates קרובה לפועל, אבל היא לא הנושא. הצורות is having ו-are having לא מתאימות, כי כשהפועל have פירושו ״יש לו״, לא כותבים אותו עם ing.
 
-בשורה 2 הצירוף a number of פירושו ״כמה״. המשפט מדבר על העדים שראו את התאונה, כלומר על נושא ברבים, ולכן כותבים have.
-
-בשתי השורות, הצורה having לא יכולה לבוא לבד במקום הפועל.
+בשורה 2 הצירוף a number of פירושו ״כמה״. המשפט מדבר על העדים שראו את התאונה, כלומר על נושא ברבים, ולכן כותבים have. הצורות is ו-are לא מתאימות, כי העדים ראו בעצמם את התאונה. כשמישהו עשה את הפעולה בעצמו, לפני צורה כמו seen כותבים has או have.
 
 </details>
 
@@ -1830,6 +1874,7 @@ The lawyer who ___ our contracts, together with two assistants, ___ the files ev
 - א׳. The Licensee shall not sublicense the software.
 - ב׳. In our opinion, the client shall reject the offer.
 - ג׳. Shall we meet at the client's office on Monday?
+- ד׳. This Agreement shall be governed by the laws of Israel.
 
 <details>
 <summary>פתח משוב</summary>
@@ -1839,6 +1884,7 @@ The lawyer who ___ our contracts, together with two assistants, ___ the files ev
 - **א׳.** המשפט תקין. זה סעיף בהסכם רישיון, שאוסר על בעל הרישיון לתת לאחרים רישיון משנה. בחוזה כותבים איסור עם shall not.
 - **ב׳.** נכון. המשפט נפתח במילים שפירושן ״לדעתנו״, ולכן הוא ממליץ ללקוח לדחות את ההצעה. המילה shall הופכת את ההמלצה להוראה, ולכן צריך להחליף אותה במילה should.
 - **ג׳.** המשפט תקין. זו שאלה עם we שמציעה להיפגש, ובשאלה כזו shall במקומה. באותו מקום אפשר לכתוב גם Should we, כמו בשאלות עם I.
+- **ד׳.** המשפט תקין. הסעיף קובע שדיני ישראל חלים על ההסכם. הוא לא מטיל חובה על אף צד, ולכן shall נראית בו חשודה, אבל זה נוסח מקובל בחוזים, ואין צורך לתקן אותו.
 
 העיקרון: לפני שכותבים shall, שואלים אם זו חובה מתוך חוזה, תקנון או חוק, או שאלה עם I או we שמציעה לעשות משהו. בהמלצה כותבים should:
 
@@ -1881,17 +1927,19 @@ The lawyer who ___ our contracts, together with two assistants, ___ the files ev
 The Distributor must to notify the Company of any defect.
 
 - א׳. צריך notifies, כי המפיץ הוא נושא ביחיד.
-- ב׳. הסעיף תקין.
-- ג׳. צריך למחוק את המילה to.
+- ב׳. הסעיף תקין, כי ״חייב להודיע״ הוא must to notify.
+- ג׳. צריך shall במקום must, כי רק shall מטילה חובה.
+- ד׳. צריך למחוק את המילה to, ולהשאיר את שאר המילים.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ד׳**
 
 - **א׳.** המפיץ הוא אכן נושא ביחיד, אבל הפועל בא אחרי must. אחרי פועל עזר הנושא לא קובע את צורת הפועל, ולכן לא מוסיפים לו s.
 - **ב׳.** הסעיף נשמע תקין למי שמתרגם מהעברית, כי בעברית אומרים ״חייב להודיע״, עם למ״ד. אבל באנגלית לא כותבים to בין must לבין הפועל.
-- **ג׳.** נכון. המפיץ חייב להודיע לחברה על כל פגם. אחרי must הפועל בא בצורת הבסיס, בלי to לפניו.
+- **ג׳.** גם must מטילה חובה, והיא מקובלת בחוזים חדשים. ובכל מקרה, החלפה כזאת לא פותרת את הבעיה: גם אחרי shall לא כותבים to.
+- **ד׳.** נכון. המפיץ חייב להודיע לחברה על כל פגם. אחרי must הפועל בא בצורת הבסיס, בלי to לפניו.
 
 העיקרון: אחרי פועל עזר, כמו must, הפועל בא בצורת הבסיס, בלי s ובלי to:
 
@@ -1903,11 +1951,12 @@ The Distributor must to notify the Company of any defect.
 
 **מיומנות** · shall או should
 
-אתה רוצה להציע לשותף שלך שאתה תסכם את הפגישה במייל. איזו שאלה מתאימה?
+אתה רוצה להציע לשותף שלך שאתה תסכם את הפגישה במייל. איזו שאלה מתאימה, וכתובה נכון?
 
 - א׳. Shall I summarize the meeting in an email?
 - ב׳. Shall you summarize the meeting in an email?
 - ג׳. Will I summarize the meeting in an email?
+- ד׳. Shall I to summarize the meeting in an email?
 
 <details>
 <summary>פתח משוב</summary>
@@ -1917,8 +1966,9 @@ The Distributor must to notify the Company of any defect.
 - **א׳.** נכון. אתה מציע לעשות משהו בעצמך, כמו ״שאסכם את הפגישה במייל?״. בשאלה עם I שמציעה לעשות משהו, המילה shall מתאימה. אפשר לכתוב באותו מקום גם Should I.
 - **ב׳.** השאלה הזאת שואלת את השותף אם הוא יסכם את הפגישה, ולא מציעה שאתה תסכם אותה. נוסף על כך, בשאלה עם you המילה shall לא טבעית באנגלית של היום.
 - **ג׳.** שאלה שמתחילה ב-Will I שואלת מה יקרה בעתיד, ולא מציעה לעשות משהו. לכן היא לא מתאימה כשאתה רוצה להציע לשותף שתסכם את הפגישה.
+- **ד׳.** הפתיחה מתאימה להצעה, אבל המילה to מיותרת. גם בשאלה, שבה המילה I עומדת בין shall לבין הפועל, הפועל בא בצורת הבסיס, בלי to.
 
-העיקרון: כשמציעים לעשות משהו, פותחים את השאלה ב-Shall I או ב-Shall we. במקום Shall I אפשר לכתוב גם Should I.
+העיקרון: כשמציעים לעשות משהו, פותחים את השאלה ב-Shall I או ב-Shall we, ואחריהן הפועל בא בצורת הבסיס. במקום Shall I אפשר לכתוב גם Should I.
 
 </details>
 
@@ -1933,6 +1983,7 @@ ___ of the offers has expired, so we need to act quickly.
 - א׳. Both
 - ב׳. A number
 - ג׳. One
+- ד׳. All
 
 <details>
 <summary>פתח משוב</summary>
@@ -1942,6 +1993,7 @@ ___ of the offers has expired, so we need to act quickly.
 - **א׳.** המילה both פירושה ״שני״ או ״שתי״. שתי הצעות הן נושא ברבים, ואיתן היה צריך לכתוב have. אבל במשפט כתוב has.
 - **ב׳.** הצירוף a number of פירושו ״כמה״. כמה הצעות הן נושא ברבים, ואיתן היה צריך לכתוב have. אבל במשפט כתוב has.
 - **ג׳.** נכון. הפועל has הוא ביחיד, ולכן המשפט מדבר על הצעה אחת שתוקפה פג. הצירוף one of בא עם פועל ביחיד, אף שהמילה offers ברבים.
+- **ד׳.** המילה all פירושה ״כל״, וכאן היא מדברת על כל ההצעות יחד. זה נושא ברבים, ואיתו היה צריך לכתוב have. אבל במשפט כתוב has.
 
 העיקרון: אחרי one of הפועל ביחיד, ואחרי a number of הוא ברבים. לכן צורת הפועל עוזרת להבין כמה דברים המשפט מתאר.
 
@@ -1957,9 +2009,10 @@ The Supplier should deliver the goods within ten days.
 
 מה כדאי לעשות?
 
-- א׳. להשאיר את should, כי היא מביעה חובה בנימוס.
-- ב׳. לכתוב shall, כי should נשמעת כמו המלצה.
-- ג׳. לכתוב may, כי היא מתאימה לשפה של חוזים.
+- א׳. להשאיר את should, כי היא מביעה חובה בנימוס, וחוזה צריך להיות מנומס.
+- ב׳. לכתוב shall, ולהשאיר את deliver בלי s, אף שהספק הוא נושא ביחיד.
+- ג׳. לכתוב shall, ולשנות את deliver ל-delivers, כי הספק הוא נושא ביחיד.
+- ד׳. לכתוב may, ולהשאיר את deliver בלי s, כי המילה may מתאימה לשפה של חוזים.
 
 <details>
 <summary>פתח משוב</summary>
@@ -1967,10 +2020,11 @@ The Supplier should deliver the goods within ten days.
 **תשובה נכונה - ב׳**
 
 - **א׳.** המילה should לא מטילה חובה מנומסת. היא אומרת מה כדאי או מה רצוי, והספק יוכל לטעון שלא התחייב.
-- **ב׳.** נכון. הלקוחה רוצה חובה, ובסעיף של חוזה כותבים חובה עם shall. המילה should מחלישה את הסעיף, כאילו רק מומלץ לספק בזמן.
-- **ג׳.** המילה may אכן מופיעה בחוזים, אבל היא נותנת רשות. הסעיף היה אומר שהספק רשאי לספק, ולא שהוא חייב.
+- **ב׳.** נכון. הלקוחה רוצה חובה, ובסעיף של חוזה כותבים חובה עם shall. הפועל שאחרי shall בא בצורת הבסיס, ולכן deliver לא משתנה. כך נראה הסעיף אחרי התיקון: The Supplier shall deliver the goods within ten days.
+- **ג׳.** הבחירה ב-shall נכונה, אבל השינוי בפועל יוצר טעות חדשה. אחרי shall הנושא לא קובע את צורת הפועל, ולכן לא מוסיפים s.
+- **ד׳.** המילה may אכן מופיעה בחוזים, אבל היא נותנת רשות. הסעיף היה אומר שהספק רשאי לספק, ולא שהוא חייב.
 
-העיקרון: בחוזה, המילה shall מטילה חובה. המילה should מביעה המלצה, ולכן היא לא מתאימה לסעיף שצריך לחייב.
+העיקרון: בחוזה, המילה shall מטילה חובה, והפועל שאחריה בא בצורת הבסיס. המילה should מביעה המלצה, ולכן היא לא מתאימה לסעיף שצריך לחייב.
 
 </details>
 
@@ -1987,6 +2041,7 @@ Shall we move the meeting to Monday?
 - א׳. מציעה להעביר את הפגישה, ומחכה לתשובה שלך.
 - ב׳. מודיעה לך שהפגישה כבר הועברה ליום שני.
 - ג׳. דורשת ממך להעביר את הפגישה ליום שני.
+- ד׳. שואלת אותך אם הפגישה כבר נקבעה ליום שני.
 
 <details>
 <summary>פתח משוב</summary>
@@ -1996,6 +2051,7 @@ Shall we move the meeting to Monday?
 - **א׳.** נכון. שאלה שמתחילה ב-Shall we מציעה לעשות משהו יחד, כמו ״שנעביר את הפגישה ליום שני?״. עוד לא נקבע דבר, ואפשר להסכים או לסרב.
 - **ב׳.** כדי להודיע על שינוי היא הייתה כותבת משפט רגיל, ולא שאלה. במשפט הזה היא שואלת אם להעביר את הפגישה, ולכן הפגישה עוד לא הועברה.
 - **ג׳.** המילה shall מטילה חובה בסעיף של חוזה. בשאלה עם we היא לא דורשת, אלא מציעה.
+- **ד׳.** היא אכן שואלת, אבל לא על מועד שכבר נקבע. המילים Shall we פותחות הצעה לעשות משהו מעכשיו, ולא בירור של עובדה.
 
 העיקרון: בסעיף של חוזה המילה shall מטילה חובה. בשאלה עם I או עם we היא מציעה לעשות משהו.
 
@@ -2012,6 +2068,7 @@ The bank ___ approve the loan next week.
 - א׳. has
 - ב׳. is
 - ג׳. may
+- ד׳. will be
 
 <details>
 <summary>פתח משוב</summary>
@@ -2021,8 +2078,9 @@ The bank ___ approve the loan next week.
 - **א׳.** אחרי has לא באה צורת הבסיס, אלא צורה כמו approved. גם אם היינו כותבים approved, המשפט היה מדבר על אישור שכבר ניתן, ולא על מה שיקרה בשבוע הבא.
 - **ב׳.** אחרי is לא יכולה לבוא צורת הבסיס approve. לכן המשפט לא תקין.
 - **ג׳.** נכון. המשפט אומר שייתכן שהבנק יאשר את ההלוואה. הפועל approve כתוב בצורת הבסיס, וצורה כזאת באה אחרי may, גם כשהנושא ביחיד.
+- **ד׳.** המילה will אכן מתאימה לעתיד, אבל המילה be מיותרת. אחרי will בא מיד הפועל עצמו בצורת הבסיס: The bank will approve the loan next week.
 
-העיקרון: צורת הבסיס באה אחרי מילים כמו may או must, וגם אחרי will. היא לא באה מיד אחרי has או אחרי is.
+העיקרון: צורת הבסיס באה אחרי מילים כמו may או must, וגם אחרי will. היא לא באה מיד אחרי has, אחרי is או אחרי be.
 
 </details>
 
@@ -2035,19 +2093,50 @@ The bank ___ approve the loan next week.
 The invoices that our accountant will send tomorrow ___ the new tax rate.
 
 - א׳. includes
-- ב׳. include
-- ג׳. including
+- ב׳. is including
+- ג׳. are include
+- ד׳. include
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ד׳**
 
 - **א׳.** הפועל קיבל s בגלל רואה החשבון, שהוא אדם אחד. אבל רואה החשבון רק שולח את החשבוניות, והן אלה שכוללות את שיעור המס החדש.
-- **ב׳.** נכון. מה כולל את שיעור המס החדש? החשבוניות. הן נושא ברבים, ולכן הפועל בלי s. המילים שבאמצע רק אומרות מי ישלח אותן ומתי.
-- **ג׳.** הצורה שנגמרת ב-ing לא יכולה לבוא לבד במקום הפועל. בלי פועל אחר, המשפט לא שלם.
+- **ב׳.** גם כאן הפועל is הותאם לרואה החשבון, ולא לחשבוניות. חוץ מזה, כשמתארים מה כתוב במסמך, כותבים את הפועל include בהווה פשוט, בלי ing.
+- **ג׳.** הצורה are מתאימה לחשבוניות, אבל אין צורך בה. הפועל include עומד לבדו, ולא כותבים לפניו are.
+- **ד׳.** נכון. מה כולל את שיעור המס החדש? החשבוניות. הן נושא ברבים, ולכן הפועל בלי s. המילים שבאמצע רק אומרות מי ישלח אותן ומתי.
 
 העיקרון: במשפט ארוך מכסים את התוספת שבין הנושא לבין הפועל. גם כשיש בתוספת אדם ופועל משלו, הפועל העיקרי מתאים לנושא של המשפט כולו.
+
+</details>
+
+#### שאלה 10
+
+**מיומנות** · shall או should
+
+בטיוטה של מייל ללקוחה, שהיא הקונה בעסקה, כתוב:
+
+Under clause 9, the Seller shall deliver the documents by May 15, so I think you shall contact the Seller this week.
+
+מה נכון לגבי המילה shall, שמופיעה במשפט פעמיים?
+
+- א׳. בפעם הראשונה היא במקומה, כי זו חובה מהחוזה. בפעם השנייה צריך should, כי זו המלצה.
+- ב׳. בשתי הפעמים היא במקומה, כי המייל עוסק בחוזה, ולכן אפשר לכתוב אותו בסגנון רשמי.
+- ג׳. בשתי הפעמים צריך should, כי זה מייל ללקוחה, ו-shall כותבים רק בתוך החוזה עצמו.
+- ד׳. בפעם הראשונה צריך will, כי המסירה תהיה בעתיד. בפעם השנייה היא במקומה, כי זו הוראה.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - א׳**
+
+- **א׳.** נכון. החלק הראשון מוסר את מה שהסעיף בחוזה מחייב את המוכר לעשות, ולכן shall במקומה. בחלק השני אתה ממליץ ללקוחה לפנות למוכר השבוע, ולהמלצה כותבים should. כך נראה המשפט אחרי התיקון: Under clause 9, the Seller shall deliver the documents by May 15, so I think you should contact the Seller this week.
+- **ב׳.** המייל אכן עוסק בחוזה, אבל לא כל משפט בו הוא סעיף מהחוזה. החלק השני הוא המלצה שלך ללקוחה, ואם כותבים בו shall, ההמלצה נשמעת כמו הוראה. ההבדל בין shall לבין should הוא במשמעות, ולא ברמת הרשמיות.
+- **ג׳.** החלק הראשון מוסר חובה מסעיף בחוזה, ולכן shall במקומה גם בתוך מייל. אם כותבים שם should, החובה של המוכר נשמעת כמו עצה. רק בחלק השני, שבו אתה ממליץ, צריך should.
+- **ד׳.** המסירה אכן תהיה בעתיד, אבל החלק הראשון לא מנבא מה יקרה. הוא מוסר חובה מהחוזה, ולכן shall במקומה. החלק השני נפתח במילים I think, ולכן הוא המלצה ולא הוראה, ולהמלצה כותבים should.
+
+העיקרון: אותה מילה, shall, יכולה להיות נכונה בחלק אחד של המשפט ושגויה בחלק אחר. בכל פעם שואלים אם המשפט מוסר חובה מהחוזה, או ממליץ.
 
 </details>
 
@@ -2113,11 +2202,12 @@ The invoices that our accountant will send tomorrow ___ the new tax rate.
 
 **מיומנות** · מילים וצירופים כמו each ו-a number of
 
-באיזו מהשורות 2, 4 ו-5 יש טעות?
+באיזו מהשורות 1, 2, 4 ו-5 יש טעות?
 
 - א׳. שורה 2
 - ב׳. שורה 5
 - ג׳. שורה 4
+- ד׳. שורה 1
 
 #### שאלה 2
 
@@ -2127,10 +2217,10 @@ The invoices that our accountant will send tomorrow ___ the new tax rate.
 
 | שורה | הצורה הנכונה |
 | --- | --- |
-| 3. The list of conditions… ___ longer than usual. (be) | [{is / are / be}] |
-| 9. The fees that the landlord charges for parking ___ high. (seem) | [{seem / seems / seeming}] |
-| 10. One of the new managers ___ three languages. (speak) | [{speaks / speak / speaking}] |
-| 14. The office manager, together with two assistants, ___ the new site every week. (visit) | [{visits / visit / visiting}] |
+| 3. The list of conditions… ___ longer than usual. (be) | [{is / are / was / were}] |
+| 9. The fees that the landlord charges for parking ___ high. (seem) | [{seem / seems / is seeming / are seem}] |
+| 10. One of the new managers ___ three languages. (speak) | [{speaks / speak / are speaking / is speak}] |
+| 14. The office manager, together with two assistants, ___ the new site every week. (visit) | [{visits / visit / are visiting / is visit}] |
 
 #### שאלה 3
 
@@ -2141,6 +2231,7 @@ The invoices that our accountant will send tomorrow ___ the new tax rate.
 - א׳. צריך has במקום have, כי a number נראה כמו ״אחד״.
 - ב׳. השורה תקינה.
 - ג׳. צריך are במקום is, כי מדובר בהרבה בקשות.
+- ד׳. צריך גם has במקום have וגם are במקום is, כי שני הפעלים התחלפו.
 
 #### שאלה 4
 
@@ -2151,6 +2242,7 @@ The invoices that our accountant will send tomorrow ___ the new tax rate.
 - א׳. השורה תקינה, כי בחברה עובדים הרבה אנשים.
 - ב׳. צריך have במקום has, כדי שהפועל יתאים ל-their.
 - ג׳. צריך its, כי החברה היא נושא ביחיד.
+- ד׳. צריך it's, כי כך כותבים ״שלה״ על חברה.
 
 #### שאלה 5
 
@@ -2163,6 +2255,7 @@ In our view, the company shall allow one day at home each week.
 - א׳. צריך should, כי זו המלצה, והמילה shall מטילה חובה, כמו בסעיף בחוזה.
 - ב׳. השורה תקינה, כי המילה shall רשמית יותר מ-should, ולכן היא מתאימה למייל ללקוח.
 - ג׳. צריך will, כי כך כותבים עתיד במייל רשמי.
+- ד׳. צריך allows במקום allow, כי החברה היא נושא ביחיד, ולכן הפועל מקבל s.
 
 #### שאלה 6
 
@@ -2175,6 +2268,7 @@ Clause 7 of the lease states: "The Tenant shall pay the rent on the first day of
 - א׳. צריך should, כי זה מייל ללקוח, ובמייל ללקוח לא כותבים shall.
 - ב׳. השורה תקינה: זה ציטוט של סעיף בחוזה, שמטיל חובה על השוכר.
 - ג׳. צריך pays, כי השוכר הוא נושא ביחיד, ולכן הפועל מקבל s.
+- ד׳. צריך will, כי השוכר ישלם את דמי השכירות בעתיד, בכל חודש.
 
 #### שאלה 7
 
@@ -2199,6 +2293,7 @@ Shall we schedule a call for Thursday?
 - א׳. צריך Will we, כי השיחה תהיה בעתיד.
 - ב׳. צריך Should we, כי את shall כותבים רק בחוזה.
 - ג׳. השורה תקינה.
+- ד׳. צריך Would we, כי זו הצעה מנומסת.
 
 <details>
 <summary>פתח תשובות ומשוב אחרי שענית על כל השאלות</summary>
@@ -2210,6 +2305,7 @@ Shall we schedule a call for Thursday?
 - **א׳.** שורה 2 תקינה. כתוב בה שהדירקטוריון אישר את המעבר. הדירקטוריון הוא קבוצה של אנשים, ובאנגלית קבוצה היא נושא ביחיד, ולכן has.
 - **ב׳.** שורה 5 תקינה. כתוב בה שאף אחד משני הדירקטורים לא העלה התנגדות. הצירוף neither of פירושו ״אף אחד מהשניים״, ובכתיבה מקצועית הפועל שאחריו ביחיד, ולכן has.
 - **ג׳.** נכון. כל אחד מראשי הצוותים קיבל עותק, וכל אחד לחוד הוא נושא ביחיד, ולכן צריך has. המילה leaders באה מיד לפני הפועל, אבל היא לא הנושא.
+- **ד׳.** שורה 1 תקינה. היא מזכירה את החברה ואת הצוות, אבל מה שמוצג בה הוא עדכון אחד, update, ולכן is. במשפט שנפתח ב-Here הנושא בא אחרי הפועל.
 
 בשורות 2, 4 ו-5 מדובר בכמה אנשים: חברי הדירקטוריון, שני דירקטורים וראשי הצוותים. לכן קל לחשוב שהנושא ברבים. אבל כששואלים ״מי הנושא?״, מגלים שהפועל בכל אחת מהן צריך להיות ביחיד. אחרי each of ואחרי קבוצה כמו הדירקטוריון זה הכלל הרגיל, ואחרי neither of כך מקובל בכתיבה מקצועית. בשורות 2 ו-5 באמת כתוב has, ורק בשורה 4 כתוב have. כך נראית שורה 4 אחרי התיקון:
 
@@ -2221,7 +2317,7 @@ Shall we schedule a call for Thursday?
 
 > The list is longer than usual. ✓
 
-רשימה אחת היא נושא ביחיד, ולכן is.
+רשימה אחת היא נושא ביחיד, ולכן is. הצורות was ו-were משנות את הזמן, אבל המייל מתאר את הרשימה כמו שהיא עכשיו.
 
 בשורה 9 מה שנראה גבוה הם התשלומים שבעל הבית גובה על החניה. המילה fees, ״תשלומים״, היא נושא ברבים, ולכן כותבים seem בלי s. המילים שבאמצע, מ-that ועד parking, רק מסבירות באילו תשלומים מדובר, ולכן הן לא משנות את הפועל.
 
@@ -2229,7 +2325,7 @@ Shall we schedule a call for Thursday?
 
 בשורה 14 מנהל המשרד מבקר באתר יחד עם שני עוזרים, אבל הצירוף together with, ״יחד עם״, לא מוסיף אותם לנושא. הנושא הוא רק מנהל המשרד, נושא ביחיד, ולכן visits.
 
-בכל אחת מארבע השורות יש גם אפשרות ששגויה מסיבה אחרת, בלי קשר לשאלה אם הנושא ביחיד או ברבים. בשורות 9, 10 ו-14 זו הצורה שנגמרת ב-ing, שלא יכולה לבוא לבד במקום הפועל. בשורה 3 זו הצורה be, שבהווה לא באה מיד אחרי הנושא.
+בשורות 9, 10 ו-14 יש עוד שני סוגים של אפשרויות שגויות. צורות כמו is speak או are seem לא קיימות באנגלית, כי בהווה הפועל עומד לבדו, בלי is או are לפניו. צורות כמו are speaking או are visiting מתאימות לנושא ברבים, ולא לאדם אחד. הצורה is seeming לא מתאימה לתשלומים, שהם נושא ברבים, וגם לא כותבים כך את הפועל seem.
 
 #### שאלה 3
 
@@ -2238,6 +2334,7 @@ Shall we schedule a call for Thursday?
 - **א׳.** במשפט ארוך מכסים בדמיון את המילים שבין הנושא לבין הפועל, אבל בשורה 6 הבדיקה הזו מטעה. אם מכסים את of employees, נשאר רק a number, שנראה כמו נושא ביחיד. אבל הצירוף a number of פירושו ״כמה״, והמשפט מדבר על העובדים שביקשו. לכן הפועל מתאים לעובדים, נושא ברבים, וכותבים have.
 - **ב׳.** נכון. בחלק הראשון של השורה כתוב שכמה עובדים ביקשו לעבוד מהבית. העובדים הם נושא ברבים, ולכן have. בחלק השני כתוב שמספר הבקשות עדיין קטן. המספר הוא נושא ביחיד, ולכן is.
 - **ג׳.** הצירוף the number פירושו ״המספר״, ובשורה 6 זה המספר של הבקשות. מה שעדיין קטן הוא המספר, ולא הבקשות עצמן. מספר אחד הוא נושא ביחיד, ולכן is.
+- **ד׳.** שני הפעלים כבר במקומם, והחלפה הייתה יוצרת שתי טעויות. מי שביקשו הם כמה עובדים, ולכן have. מה שקטן הוא מספר הבקשות, מספר אחד, ולכן is.
 
 המילה שבאה לפני number קובעת את צורת הפועל. אחרי הצירוף a number of הפועל בא ברבים, ואחרי הצירוף the number of הוא בא ביחיד.
 
@@ -2248,6 +2345,7 @@ Shall we schedule a call for Thursday?
 - **א׳.** בחברה עובדים הרבה אנשים, אבל באנגלית קבוצה היא נושא ביחיד. הפועל has כבר מתייחס לחברה כנושא ביחיד, והמילה their מתייחסת אליה כאילו היא ברבים. כך יוצא שבאותה שורה החברה היא גם יחיד וגם רבים.
 - **ב׳.** אם כותבים have, הפועל והמילה their, ״שלהם״, אכן מתאימים זה לזה, אבל שניהם ברבים. באנגלית קבוצה היא נושא ביחיד, ולכן has ו-its.
 - **ג׳.** נכון. החברה עדכנה את המדיניות שלה. היא נושא ביחיד, ולכן גם הפועל has וגם המילה ״שלה״, its, מתאימים ליחיד.
+- **ד׳.** הכיוון נכון, כי החברה היא נושא ביחיד, אבל הכתיב שגוי. הצורה it's, עם גרש, היא קיצור של it is. כשרוצים לומר ״שלה״ כותבים its, בלי גרש.
 
 כך נראית שורה 7 אחרי התיקון:
 
@@ -2260,6 +2358,7 @@ Shall we schedule a call for Thursday?
 - **א׳.** נכון. השורה נפתחת במילים שפירושן ״לדעתנו״, ולכן זו המלצה. עורך הדין כותב לחברת האם שלדעתו כדאי שהחברה הבת תאפשר יום עבודה מהבית בכל שבוע, וכשממליצים כותבים should.
 - **ב׳.** המילה shall אכן נשמעת רשמית יותר, אבל ההבדל החשוב בינה לבין should הוא במשמעות. המילה shall מטילה חובה, כמו סעיף בחוזה, ולכן במייל ללקוח היא נשמעת כמו הוראה, ולא כמו המלצה. חוץ מזה, מי שכותב shall במייל רק כדי להישמע רשמי, נשמע מיושן ורשמי מדי.
 - **ג׳.** המילה will הייתה הופכת את ההמלצה לתחזית, כלומר ״לדעתנו החברה תאפשר״. אבל הכותב רצה להמליץ, ולא לנחש מה החברה תעשה.
+- **ד׳.** החברה אכן נושא ביחיד, אבל לפני הפועל כתוב פועל עזר. אחרי shall, וגם אחרי should, הפועל בא בצורת הבסיס, ולכן allow כתוב נכון. מה שצריך לתקן הוא המילה shall.
 
 כך נראית שורה 8 אחרי התיקון:
 
@@ -2272,14 +2371,19 @@ Shall we schedule a call for Thursday?
 - **א׳.** אמנם במייל ללקוח לא כותבים shall כשממליצים או מביעים דעה, אבל שורה 11 מצטטת סעיף מהחוזה, ובציטוט לא משנים אף מילה.
 - **ב׳.** נכון. בשורה 11 מצוטט סעיף שמחייב את השוכר לשלם את דמי השכירות בכל ראשון לחודש. זו חובה בחוזה, ולכן המילה shall במקומה. וחוץ מזה, אסור לשנות ציטוט.
 - **ג׳.** השוכר אכן נושא ביחיד, אבל הפועל בא אחרי shall. אחרי shall הפועל בא בצורת הבסיס, בלי s, ולכן pay תקין.
+- **ד׳.** התשלומים אכן יהיו בעתיד, אבל הסעיף לא מנבא מה יקרה. הוא מחייב את השוכר לשלם, ולכן shall במקומה. ובכל מקרה, זה ציטוט, ואת המילים שבו לא משנים.
 
 המילה shall יכולה להיות נכונה בשורה אחת ושגויה בשורה אחרת באותו מייל. בשורה 8 הכותב ממליץ שהחברה תאפשר יום עבודה מהבית, ולכן המילה shall לא במקומה. לעומת זאת, בשורה 11 סעיף בחוזה מטיל על השוכר חובה לשלם, ולכן היא במקומה.
 
 #### שאלה 7
 
-בשורה 12 החברה חייבת למסור לבעל הבית הודעה בכתב, והפועל בא אחרי must. אחרי פועל עזר כמו must הפועל בא בצורת הבסיס, בלי s, ולכן give.
+בשורה 12 החברה חייבת למסור לבעל הבית הודעה בכתב, והפועל בא אחרי must. אחרי פועל עזר כמו must הפועל בא בצורת הבסיס, בלי s, ולכן give. כך נראית השורה אחרי התיקון:
 
-בשורה 13 צוות הפרויקט הוא קבוצה של אנשים. באנגלית קבוצה היא נושא ביחיד, ולכן meets.
+> The company must give the landlord written notice before the move. ✓
+
+בשורה 13 צוות הפרויקט הוא קבוצה של אנשים. באנגלית קבוצה היא נושא ביחיד, ולכן meets. כך נראית השורה אחרי התיקון:
+
+> The project team meets every Monday at nine. ✓
 
 בשורה 15 הפועל בא אחרי will, שגם הוא פועל עזר, ולכן כותבים send בצורת הבסיס. כך הוא כתוב גם במייל, ולכן השורה תקינה כמו שהיא.
 
@@ -2290,6 +2394,7 @@ Shall we schedule a call for Thursday?
 - **א׳.** שאלה שמתחילה ב-Will we שואלת מה יקרה בעתיד, ולא מציעה כלום. אבל הכותב לא שואל אם תהיה שיחה, אלא מציע לקבוע אותה.
 - **ב׳.** מחוץ לחוזה יש ל-shall עוד מקום אחד: שאלה עם I או we שמציעה לעשות משהו. שורה 16 היא שאלה כזו. אפשר לכתוב בה גם Should we, אבל היא תקינה גם כמו שהיא, ולכן אין צורך לתקן אותה.
 - **ג׳.** נכון. הכותב מציע לקבוע שיחה ליום חמישי, כמו ״שנקבע שיחה?״. בשאלה עם we שמציעה לעשות משהו, shall במקומה.
+- **ד׳.** המילה would אכן מופיעה בהרבה בקשות מנומסות, למשל עם you. אבל שאלה שמתחילה ב-Would we לא מציעה לעשות משהו. ההצעה כבר מנומסת עם shall.
 
 </details>
 

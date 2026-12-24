@@ -373,6 +373,11 @@ td.num { font-variant-numeric: tabular-nums; }
 .criteria label { display: flex; gap: 10px; align-items: flex-start; min-block-size: 44px; padding-block: 8px; cursor: pointer; }
 .criteria input { inline-size: 22px; block-size: 22px; flex: none; margin-block-start: 3px; accent-color: var(--accent); }
 
+/* review: the lines of the case a question is about, and the topic, shown after the answer */
+.cited-lines { padding-block: 12px 4px; }
+.cited-lines .eyebrow { margin-block-start: 0; }
+.review-topic { margin-block: 12px 0; }
+
 /* step navigation, thumb-reachable */
 .step-nav {
   position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 6;
@@ -1170,12 +1175,12 @@ h2 { font-weight: 700; }
   .stepper { transition: none; }
 }
 
-/* Computer: on the question screens, previous and next also sit under the question, not only in the top bar. */
+/* Computer: on the question screens, previous and next also sit at the bottom, not only in the top bar. The bar stays
+   in place, as on a phone: an explanation that opens after the answer must not push it down (24.12.2026). */
 @media (min-width: 900px) and (hover: hover) {
   .step-nav.at-questions {
-    display: flex; position: static; z-index: auto; inline-size: auto; max-inline-size: calc(var(--measure) + 32px);
-    margin: -64px auto 40px; padding: 0 16px; background: none; border: 0;
-    backdrop-filter: none; -webkit-backdrop-filter: none;
+    display: flex; padding-block: 10px;
+    padding-inline: max(16px, calc((100% - var(--measure)) / 2 + 16px));
   }
 }
 

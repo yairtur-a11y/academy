@@ -331,6 +331,7 @@
 - א׳. We look forward hearing from you.
 - ב׳. We are looking forward to hear from you.
 - ג׳. We look forward to hearing from you.
+- ד׳. We look forward for hearing from you.
 
 <details>
 <summary>פתח משוב</summary>
@@ -339,7 +340,8 @@
 
 - **א׳.** במשפט הזה נמחקה המילה to, והביטוי look forward לא שלם בלעדיה.
 - **ב׳.** במשפט הזה השתנה רק הזמן, והטעות נשארה. ה-to ב-look forward to באה לפני דבר, ולכן הפועל שאחריה צריך לקבל ing.
-- **ג׳.** נכון. אחרי look forward to אפשר לשים דבר, כמו your reply. מכאן שה-to באה לפני דבר, ולכן הפועל מקבל ing, וכותבים hearing.
+- **ג׳.** נכון. אחרי look forward to אפשר לשים דבר, כמו your reply. מכאן שה-to באה לפני דבר, ולכן הפועל מקבל ing, וכותבים hearing. כך נראה המשפט אחרי התיקון: We look forward to hearing from you.
+- **ד׳.** הפועל hearing כתוב נכון, אבל המילה for לא מתאימה. בעברית אומרים ״מצפים ל-״, ואת האות למ״ד אפשר לתרגם גם ל-for, אבל הצירוף באנגלית הוא look forward to.
 
 העיקרון: כשאחרי look forward to בא פועל, הוא מקבל ing.
 
@@ -353,21 +355,21 @@
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| The client objected to ___ the extra fee. (pay) | [{paying / to pay / pay}] |
-| The buyer has the right to ___ the agreement. (terminate) | [{terminate / terminating / to terminate}] |
-| We are committed to ___ the deadline. (meet) | [{meeting / meet / to meet}] |
-| The board decided to ___ the offer. (reject) | [{reject / rejecting / rejected}] |
+| The client objected to ___ the extra fee. (pay) | [{paying / pay / payment / paid}] |
+| The buyer has the right to ___ the agreement. (terminate) | [{terminate / terminating / termination / terminated}] |
+| We are committed to ___ the deadline. (meet) | [{meeting / meet / be meeting}] |
+| The board decided to ___ the offer. (reject) | [{reject / rejecting / rejection / rejected}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 הלקוח התנגד לתשלום של העמלה. אפשר לכתוב objected to the fee, ולכן ה-to באה לפני דבר, והפועל מקבל ing. לכן כותבים paying.
+בשורה 1 הלקוח התנגד לתשלום של העמלה. אפשר לכתוב objected to the fee, ולכן ה-to באה לפני דבר, והפועל מקבל ing. לכן כותבים paying. המילה payment היא אמנם שם של דבר, ״תשלום״, אבל אי אפשר לכתוב מיד אחריה על מה משלמים.
 
-בשורה 2 לקונה יש זכות לבטל את ההסכם. אחרי right אפשר לשים דבר, כמו a refund, אבל היא אחת מארבע המילים של הסכמה, זכות וחובה. לכן הפועל שאחריה בא כמו שהוא: terminate.
+בשורה 2 לקונה יש זכות לבטל את ההסכם. אחרי right אפשר לשים דבר, כמו a refund, אבל היא אחת מארבע המילים של הסכמה, זכות וחובה. לכן הפועל שאחריה בא כמו שהוא: terminate. גם אחרי המילה termination, ״ביטול״, אי אפשר לכתוב מיד מה מבטלים.
 
-בשורה 3 אנחנו מחויבים לעמוד במועד. גם אחרי committed to אפשר לשים דבר, כמו the deadline, ולכן כותבים meeting.
+בשורה 3 אנחנו מחויבים לעמוד במועד. גם אחרי committed to אפשר לשים דבר, כמו the deadline, ולכן כותבים meeting. הסיומת ing באה מיד אחרי to, ולא מוסיפים לפניה be.
 
-בשורה 4 הדירקטוריון החליט לדחות את ההצעה. אחרי decided to אי אפשר לשים דבר, כמו the offer. מכאן שה-to היא חלק מהפועל, ולכן הפועל בא כמו שהוא: reject.
+בשורה 4 הדירקטוריון החליט לדחות את ההצעה. אחרי decided to אי אפשר לשים דבר, כמו the offer. מכאן שה-to היא חלק מהפועל, ולכן הפועל בא כמו שהוא: reject. המילה rejection, ״דחייה״, היא שם ולא פועל, והצורה rejected היא עבר. שתיהן לא יכולות לבוא אחרי decided to.
 
 </details>
 
@@ -379,7 +381,8 @@
 
 - א׳. When it comes to cooking, my brother is the best.
 - ב׳. We object to pay for the extra hours.
-- ג׳. I want to finish early today.
+- ג׳. She has the right to cancel the order.
+- ד׳. I'm writing to confirm our meeting on Monday.
 
 <details>
 <summary>פתח משוב</summary>
@@ -387,8 +390,9 @@
 **תשובה נכונה - ב׳**
 
 - **א׳.** המשפט תקין. אחי הכי טוב כשמדובר בבישול. אפשר לכתוב גם when it comes to food, ולכן הצורה cooking נכונה.
-- **ב׳.** במשפט הזה יש טעות. אפשר לכתוב object to the extra hours, ולכן ה-to באה לפני דבר, והפועל צריך לקבל ing. לכן כותבים paying, ולא pay.
-- **ג׳.** המשפט תקין. אחרי want ה-to היא חלק מהפועל, ולכן הפועל בא כמו שהוא: finish.
+- **ב׳.** במשפט הזה יש טעות. אפשר לכתוב object to the extra hours, ולכן ה-to באה לפני דבר, והפועל צריך לקבל ing. לכן כותבים paying, ולא pay. כך נראה המשפט אחרי התיקון: We object to paying for the extra hours.
+- **ג׳.** המשפט תקין. אחרי right אפשר אמנם לשים דבר, כמו a refund, אבל היא אחת מארבע המילים של הסכמה, זכות וחובה. לכן הפועל שאחריה בא כמו שהוא: cancel.
+- **ד׳.** המשפט תקין. אחרי writing to אפשר אמנם לשים דבר, כמו the client, אבל כאן ה-to אומרת למה כותבים: כדי לאשר את הפגישה. אחרי to שפירושה ״כדי״ הפועל בא כמו שהוא: confirm.
 
 העיקרון: אחרי object to, כמו אחרי look forward to, פועל מקבל ing.
 
@@ -431,6 +435,7 @@ The schedule of payments in both loan agreements ___ on page 4.
 - א׳. appear
 - ב׳. appears
 - ג׳. appearing
+- ד׳. are appearing
 
 <details>
 <summary>פתח משוב</summary>
@@ -440,6 +445,7 @@ The schedule of payments in both loan agreements ___ on page 4.
 - **א׳.** המילה agreements, ברבים, באה מיד לפני הפועל, אבל היא לא הנושא. כשמכסים בדמיון את המילים שבין schedule לבין הפועל, נשאר משפט על לוח אחד. לוח אחד הוא נושא ביחיד, ולכן הפועל צריך לקבל s.
 - **ב׳.** נכון. המשפט מדבר על לוח התשלומים. זה לוח אחד, כלומר נושא ביחיד, ולכן הפועל מקבל s. המילים שבאות אחרי schedule רק מתארות באיזה לוח מדובר.
 - **ג׳.** הצורה appearing לא יכולה לבוא לבד במקום הפועל. היא צריכה לפניה פועל כמו is.
+- **ד׳.** הצורה are מתאימה לנושא ברבים, כאילו המשפט מדבר על ההסכמים. אבל מה שמופיע בעמוד 4 הוא הלוח, לוח אחד, ולכן הפועל צריך לבוא ביחיד.
 
 העיקרון: במשפט ארוך מכסים את המילים שבין הנושא לבין הפועל, ומתאימים את הפועל למה שנשאר.
 
@@ -456,6 +462,7 @@ Under clause 5, the tenant shall ___ the apartment in good condition.
 - א׳. keeps
 - ב׳. to keep
 - ג׳. keep
+- ד׳. keeping
 
 <details>
 <summary>פתח משוב</summary>
@@ -465,6 +472,7 @@ Under clause 5, the tenant shall ___ the apartment in good condition.
 - **א׳.** השוכר הוא נושא ביחיד, אבל הפועל בא אחרי shall, ולכן הוא לא מקבל s.
 - **ב׳.** אחרי shall לא כותבים to. הפועל בא מיד אחריו.
 - **ג׳.** נכון. הסעיף קובע מה השוכר חייב לעשות, והפועל בא אחרי shall. לכן הוא בצורת הבסיס: keep.
+- **ד׳.** הסיומת ing לא באה אחרי shall. גם כשהסעיף מדבר על חובה שנמשכת לאורך כל השכירות, הפועל שאחרי shall בא בצורת הבסיס.
 
 העיקרון: אחרי shall, must או will, הפועל בא בצורת הבסיס, בלי s ובלי to.
 
@@ -476,25 +484,27 @@ Under clause 5, the tenant shall ___ the apartment in good condition.
 
 **מיומנות** · to: לפני פעולה או לפני דבר
 
-באיזה משפט צריך להוסיף ing לפועל שבסוגריים?
+באיזה משפט הפועל שבסוגריים צריך לקבל ing?
 
-- א׳. We decided to ___ the deadline. (extend)
-- ב׳. We are committed to ___ the deadline. (meet)
-- ג׳. We need to ___ the deadline. (check)
+- א׳. The tenant has an obligation to ___ the landlord in writing. (notify)
+- ב׳. The guarantor agreed to ___ the loan by June. (repay)
+- ג׳. We are writing to ___ the date of the closing. (confirm)
+- ד׳. Both sides are committed to ___ a fair solution. (find)
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** אחרי decided to אי אפשר לשים דבר, כמו the deadline. מכאן שה-to היא חלק מהפועל, ולכן הפועל בא כמו שהוא: extend.
-- **ב׳.** נכון. אפשר לכתוב committed to the deadline. מכאן שה-to באה לפני דבר, ולכן הפועל מקבל ing, וכותבים meeting.
-- **ג׳.** גם אחרי need to אי אפשר לשים דבר, ולכן הפועל בא כמו שהוא: check.
+- **א׳.** השוכר חייב להודיע לבעל הבית בכתב. אחרי obligation to אפשר לשים דבר, אבל זו אחת מארבע המילים של הסכמה, זכות וחובה. לכן הפועל בא כמו שהוא: notify.
+- **ב׳.** הערב הסכים לפרוע את ההלוואה. גם agree היא אחת מארבע המילים, ולכן הפועל בא כמו שהוא: repay.
+- **ג׳.** המילה to אומרת כאן למה כותבים: כדי לאשר את התאריך. אחרי to שפירושה ״כדי״ הפועל בא כמו שהוא: confirm.
+- **ד׳.** נכון. שני הצדדים מחויבים למציאת פתרון. הצירוף committed to נשמע כמו חובה, אבל הוא לא אחת מארבע המילים, וה-to שבו באה לפני דבר. לכן הפועל מקבל ing, וכך נראה המשפט: Both sides are committed to finding a fair solution.
 
 העיקרון:
 
-- אם אי אפשר לשים דבר במקום הפועל, ה-to היא חלק מהפועל, והפועל בא כמו שהוא.
-- אם אפשר לשים דבר במקום הפועל, הפועל מקבל בדרך כלל ing. בשני מקרים עיקריים הוא בא בכל זאת כמו שהוא: אחרי ארבע המילים של הסכמה, זכות וחובה, וכשה-to פירושה ״כדי״.
+- אם אפשר לשים דבר במקום הפועל, הפועל מקבל בדרך כלל ing.
+- בשני מקרים עיקריים הוא בא בכל זאת כמו שהוא: אחרי ארבע המילים של הסכמה, זכות וחובה, וכשה-to פירושה ״כדי״.
 
 </details>
 
@@ -502,25 +512,25 @@ Under clause 5, the tenant shall ___ the apartment in good condition.
 
 **מיומנות** · to: לפני פעולה או לפני דבר
 
-בחר את הצורה המתאימה של הפועל שבסוגריים.
+השלם כל משפט בצורה המתאימה של הפועל שבסוגריים. בשורות שבהן מקלידים, הקלד מילה אחת.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| I need to ___ the dentist tomorrow. (call) | [{call / calling / called}] |
-| She is committed to ___ her Spanish this year. (improve) | [{improving / improve / improved}] |
-| He agreed to ___ us at the airport. (meet) | [{meet / meeting / met}] |
-| Thanks again. I look forward to ___ you next week. (see) | [{seeing / see / saw}] |
+| The partners agreed to ___ the meeting. (postpone) | [postpone] |
+| She is committed to ___ her Spanish this year. (improve) | [{improving / improve / improvement / improved}] |
+| Her advice contributed to ___ the dispute. (resolve) | [resolving] |
+| I called to ___ you for the documents. (thank) | [{thank / thanking / thanked}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 אני צריך להתקשר לרופא השיניים. אחרי need to אי אפשר לשים דבר, כמו the dentist. מכאן שה-to היא חלק מהפועל, ולכן הפועל בא כמו שהוא: call.
+בשורה 1 השותפים הסכימו לדחות את הפגישה. אחרי agreed to אפשר לשים דבר, כמו the price, אבל agree היא אחת מארבע המילים של הסכמה, זכות וחובה. לכן הפועל שאחריה בא כמו שהוא: postpone.
 
-בשורה 2 היא מחויבת לשיפור הספרדית שלה. אחרי committed to אפשר לשים דבר, כמו the project. לכן הפועל מקבל ing, וכותבים improving.
+בשורה 2 היא מחויבת לשיפור הספרדית שלה. אחרי committed to אפשר לשים דבר, כמו the project, ולכן כותבים improving. המילה improvement היא שם, ״שיפור״, ואי אפשר לכתוב מיד אחריה מה משפרים.
 
-בשורה 3 הוא הסכים לפגוש אותנו בשדה התעופה. אחרי agreed to אפשר לשים דבר, כמו the price, אבל agree היא אחת מארבע המילים של הסכמה, זכות וחובה. לכן הפועל שאחריה בא כמו שהוא: meet.
+בשורה 3 העצה שלה תרמה לפתרון המחלוקת. אפשר לכתוב contributed to the solution, ולכן ה-to באה לפני דבר, והפועל מקבל ing. לכן כותבים resolving.
 
-בשורה 4 אני מצפה לראות אותך בשבוע הבא. אחרי look forward to פועל מקבל ing, ולכן כותבים seeing.
+בשורה 4 התקשרתי כדי להודות לך על המסמכים. ה-to אומרת למה התקשרתי, כלומר פירושה ״כדי״, ולכן הפועל בא כמו שהוא: thank. העבר כבר כתוב בפועל called, ולכן אין צורך ב-thanked.
 
 </details>
 
@@ -530,22 +540,24 @@ Under clause 5, the tenant shall ___ the apartment in good condition.
 
 השלם את המשפט:
 
-In addition to ___ the kids to school, she runs her own business.
+In addition to ___ the contract, the buyer paid a deposit.
 
-- א׳. driving
-- ב׳. drive
-- ג׳. to drive
+- א׳. sign
+- ב׳. signing
+- ג׳. signed
+- ד׳. signature
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ב׳**
 
-- **א׳.** נכון. היא מסיעה את הילדים לבית הספר, ובנוסף מנהלת עסק משלה. אחרי in addition to אפשר לשים דבר, כמו her job. לכן הפועל מקבל ing, וכותבים driving.
-- **ב׳.** המילה to מזכירה את האות למ״ד שבמילה ״להסיע״, אבל בצירוף in addition to היא באה לפני דבר, כמו her job. לכן הפועל לא יכול לבוא אחריה כמו שהוא.
-- **ג׳.** המילה to כבר כתובה במשפט, ולא כותבים אותה פעמיים.
+- **א׳.** המילה to מזכירה את האות למ״ד שבמילה ״לחתום״, אבל בצירוף in addition to היא באה לפני דבר, כמו the price. לכן הפועל לא יכול לבוא אחריה כמו שהוא.
+- **ב׳.** נכון. הקונה חתם על החוזה, ובנוסף שילם פיקדון. אחרי in addition to אפשר לשים דבר, ולכן הפועל מקבל ing. כך נראה המשפט: In addition to signing the contract, the buyer paid a deposit.
+- **ג׳.** החתימה אמנם כבר הייתה, אבל את זמן העבר מראה הפועל paid. אחרי to לא בא פועל בעבר.
+- **ד׳.** המילה signature היא באמת שם של דבר, ״חתימה״, אבל אי אפשר לכתוב מיד אחריה על מה חתמו.
 
-העיקרון: כשאחרי in addition to בא פועל, הוא מקבל ing.
+העיקרון: כשאחרי in addition to בא פועל, הוא מקבל ing, גם כשהמשפט מדבר על העבר.
 
 </details>
 
@@ -555,23 +567,22 @@ In addition to ___ the kids to school, she runs her own business.
 
 איזה משפט כתוב נכון?
 
-- א׳. The tenant has an obligation to paying the rent monthly.
-- ב׳. The tenant is committed to pay the rent monthly.
-- ג׳. The tenant has an obligation to pay the rent monthly.
+- א׳. The tenant has an obligation to paying the rent in advance.
+- ב׳. The tenant is committed to pay the rent in advance.
+- ג׳. The tenant objected to paying the rent in advance.
+- ד׳. The tenant refused to paying the rent in advance.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - ג׳**
 
-- **א׳.** אחרי obligation to אפשר לשים דבר, כמו the landlord, אבל obligation היא אחת מארבע המילים של הסכמה, זכות וחובה. לכן הפועל שאחריה בא כמו שהוא: כותבים pay, ולא paying.
-- **ב׳.** הצירוף committed to נשמע כמו obligation, אבל הוא לא אחת מארבע המילים של הסכמה, זכות וחובה. אפשר לכתוב committed to the lease, ולכן הפועל מקבל ing: כותבים paying, ולא pay.
-- **ג׳.** נכון. על השוכר מוטלת חובה לשלם את דמי השכירות, ואחרי obligation הפועל בא כמו שהוא: pay.
+- **א׳.** המילה obligation היא אחת מארבע המילים של הסכמה, זכות וחובה. לכן הפועל שאחריה בא כמו שהוא, ובמשפט הזה צריך pay.
+- **ב׳.** הצירוף committed to נשמע כמו obligation, אבל הוא לא אחת מארבע המילים. אפשר לכתוב committed to the lease, ולכן הפועל מקבל ing, ובמשפט הזה צריך paying.
+- **ג׳.** נכון. השוכר התנגד לתשלום מראש. אפשר לכתוב objected to the rent, ולכן ה-to באה לפני דבר, והפועל מקבל ing.
+- **ד׳.** השוכר סירב לשלם מראש. אחרי refused to אי אפשר לשים דבר, ולכן ה-to היא חלק מהפועל, ובמשפט הזה צריך pay.
 
-העיקרון:
-
-- אחרי committed to, הפועל מקבל ing.
-- אחרי obligation ו-right, הפועל בא כמו שהוא.
+העיקרון: המילה שלפני to קובעת את הצורה. שני משפטים יכולים לומר דברים דומים, כמו ״התנגד לשלם״ ו״סירב לשלם״, ובכל זאת הפועל בא בהם בצורות שונות.
 
 </details>
 
@@ -579,24 +590,55 @@ In addition to ___ the kids to school, she runs her own business.
 
 **מיומנות** · to: לפני פעולה או לפני דבר
 
-השלם את המשפט:
+במשפט הבא חסרים שני פעלים:
 
-When it comes to ___ contracts, she is very careful.
+We are writing to ___ you that our client objects to ___ the extra fee.
 
-- א׳. draft
-- ב׳. to draft
-- ג׳. drafting
+איזה זוג משלים אותו נכון?
+
+- א׳. inform / paying
+- ב׳. inform / pay
+- ג׳. informing / paying
+- ד׳. informing / pay
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** אחרי when it comes to אפשר לשים דבר, כמו contracts. מכאן שה-to באה לפני דבר, והפועל לא יכול לבוא כמו שהוא.
-- **ב׳.** המילה to כבר כתובה במשפט, ולא כותבים אותה פעמיים.
-- **ג׳.** נכון. כשמדובר בניסוח חוזים היא זהירה מאוד, ואחרי when it comes to הפועל מקבל ing. לכן כותבים drafting.
+- **א׳.** נכון. ה-to הראשונה אומרת למה כותבים, ״כדי ליידע״, ולכן inform בא כמו שהוא. ה-to השנייה באה לפני דבר, כי אפשר לכתוב objects to the fee, ולכן כותבים paying.
+- **ב׳.** הפועל inform נכון, אבל אחרי objects to הפועל צריך לקבל ing, כי ה-to הזו באה לפני דבר.
+- **ג׳.** הפועל paying נכון, אבל informing לא מתאים. אנחנו כותבים כדי ליידע, ואחרי to שפירושה ״כדי״ הפועל בא כמו שהוא.
+- **ד׳.** שתי הצורות הפוכות. הפועל הראשון צריך לבוא כמו שהוא, כי הוא אומר למה כותבים. הפועל השני צריך לקבל ing, כי הוא בא אחרי objects to.
 
-העיקרון: כשאחרי when it comes to בא פועל, הוא מקבל ing.
+העיקרון: באותו משפט יכולים להופיע שני הסוגים של to, ולכן בודקים כל to בנפרד.
+
+</details>
+
+#### שאלה 6
+
+**מיומנות** · to: לפני פעולה או לפני דבר
+
+השלם את הסעיף בצורה הנכונה של הפועל receive:
+
+If the seller does not deliver the goods, the buyer is entitled to ___ a full refund.
+
+- א׳. receiving
+- ב׳. receive
+- ג׳. received
+- ד׳. receipt
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ב׳**
+
+- **א׳.** אחרי entitled to אפשר אמנם לשים דבר, כמו a refund. אבל הצירוף הזה, ״זכאי ל-״, הוא אחת מארבע המילים של הסכמה, זכות וחובה. אחריהן הפועל בא כמו שהוא, גם כשאפשר לשים דבר.
+- **ב׳.** נכון. הסעיף אומר שהקונה זכאי לקבל החזר מלא. אחרי be entitled to הפועל בא כמו שהוא: receive.
+- **ג׳.** אחרי to לא בא פועל בעבר. וחוץ מזה, הסעיף מדבר על מה שהקונה יהיה זכאי לעשות אם הסחורה לא תגיע, ולא על משהו שכבר קרה.
+- **ד׳.** המילה receipt היא שם, ״קבלה״. אי אפשר לכתוב מיד אחריה מה מקבלים, ולכן היא לא מתאימה לפני a full refund.
+
+העיקרון: אחרי agree, אחרי right, אחרי obligation ואחרי be entitled to, הפועל בא כמו שהוא.
 
 </details>
 
@@ -886,15 +928,17 @@ When it comes to ___ contracts, she is very careful.
 - א׳. I'm used to driving in this city.
 - ב׳. I used to drive in this city.
 - ג׳. I'm getting used to drive in this city.
+- ד׳. I used to driving in this city.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - א׳**
 
-- **א׳.** נכון. החבר רצה לומר שהוא כבר רגיל לנהוג בעיר הזאת, ולכן כותבים am לפני used, ואחרי to בא הפועל עם ing, כלומר driving.
+- **א׳.** נכון. החבר רצה לומר שהוא כבר רגיל לנהוג בעיר הזאת, ולכן כותבים am לפני used, ואחרי to בא הפועל עם ing, כלומר driving. כך נראה המשפט אחרי התיקון: I'm used to driving in this city.
 - **ב׳.** בלי am לפני used, המשפט אומר ״פעם נהגתי בעיר הזאת, והיום כבר לא״, וזה ההפך ממה שהחבר רצה לומר.
 - **ג׳.** המשפט הזה אומר ״אני מתרגל״, ולא ״אני כבר רגיל״. וחוץ מזה, גם אחרי getting used to הפועל צריך לקבל ing.
+- **ד׳.** הפועל driving כתוב נכון, אבל לפני used חסרה המילה am. בלי am הצירוף אומר ״פעם״, ואחרי used to במובן הזה לא בא פועל עם ing.
 
 העיקרון: כדי לומר ״רגיל ל-״, כותבים צורה של ״להיות״, כמו am או is, אחריה used to, ואחריו את הפועל עם ing.
 
@@ -904,7 +948,7 @@ When it comes to ___ contracts, she is very careful.
 
 **מיומנות** · used to מול be used to
 
-בחר את הצורה המתאימה. בכל משפט בדוק אם יש לפני used צורה של ״להיות״.
+בחר את הצורה המתאימה של הפועל שבסוגריים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
@@ -936,6 +980,7 @@ When it comes to ___ contracts, she is very careful.
 - א׳. She used to work for the bank before she joined our firm.
 - ב׳. We are used to get detailed comments from this client.
 - ג׳. I'm slowly getting used to the new system.
+- ד׳. The money was used to pay for the new office.
 
 <details>
 <summary>פתח משוב</summary>
@@ -943,10 +988,11 @@ When it comes to ___ contracts, she is very careful.
 **תשובה נכונה - ב׳**
 
 - **א׳.** המשפט תקין. אין לפני used צורה של ״להיות״, ולכן הפירוש הוא ״פעם היא עבדה בבנק״, והפועל work בא כמו שהוא.
-- **ב׳.** במשפט הזה יש טעות. לפני used יש are, ולכן הפירוש הוא ״אנחנו רגילים לקבל״. בצירוף ״רגיל ל-״ ה-to באה לפני דבר, ולכן הפועל צריך לקבל ing: כותבים getting, ולא get.
+- **ב׳.** במשפט הזה יש טעות. לפני used יש are, ולכן הפירוש הוא ״אנחנו רגילים לקבל״. בצירוף ״רגיל ל-״ ה-to באה לפני דבר, ולכן הפועל צריך לקבל ing: כותבים getting, ולא get. כך נראה המשפט אחרי התיקון: We are used to getting detailed comments from this client.
 - **ג׳.** המשפט תקין. הפירוש הוא ״אני מתרגל למערכת החדשה״. בצירוף ״מתרגל ל-״ ה-to באה לפני דבר, ובמשפט הזה באמת בא אחריה דבר: the system.
+- **ד׳.** המשפט תקין. יש לפני used צורה של ״להיות״, was, אבל כסף לא יכול להיות רגיל לשלם. המשפט אומר שהכסף שימש כדי לשלם על המשרד החדש, ולכן הפועל pay בא כמו שהוא.
 
-העיקרון: אחרי be used to ואחרי get used to בא דבר, או פועל עם ing.
+העיקרון: אחרי be used to ואחרי get used to בא דבר, או פועל עם ing. כשהמשפט אומר ״שימש כדי״, הפועל בא כמו שהוא.
 
 </details>
 
@@ -987,6 +1033,7 @@ The seller has the right to ___ the agreement if the buyer does not pay.
 - א׳. canceling
 - ב׳. cancel
 - ג׳. canceled
+- ד׳. cancellation
 
 <details>
 <summary>פתח משוב</summary>
@@ -996,6 +1043,7 @@ The seller has the right to ___ the agreement if the buyer does not pay.
 - **א׳.** אחרי right אפשר לשים דבר, כמו a refund. לכן מי שבודק רק את זה עלול לחשוב שהפועל צריך לקבל ing. אבל right היא אחת מארבע המילים של הסכמה, זכות וחובה משיעור 5, ואחריהן הפועל בא כמו שהוא.
 - **ב׳.** נכון. למוכר יש זכות לבטל את ההסכם. אחרי right הפועל בא כמו שהוא: cancel.
 - **ג׳.** הצורה canceled היא עבר. אחרי to לא בא פועל בעבר.
+- **ד׳.** המילה cancellation היא שם, ״ביטול״. אי אפשר לכתוב מיד אחריה מה מבטלים, ולכן היא לא מתאימה לפני the agreement.
 
 העיקרון:
 
@@ -1015,6 +1063,7 @@ Each of the partners ___ a copy of the agreement.
 - א׳. have
 - ב׳. having
 - ג׳. has
+- ד׳. are having
 
 <details>
 <summary>פתח משוב</summary>
@@ -1024,6 +1073,7 @@ Each of the partners ___ a copy of the agreement.
 - **א׳.** המילה partners, ברבים, באה מיד לפני הפועל, אבל היא לא הנושא. הנושא הוא each, ״כל אחד״.
 - **ב׳.** הצורה having לא יכולה לבוא לבד במקום הפועל. היא צריכה לפניה פועל כמו is.
 - **ג׳.** נכון. המשפט אומר שלכל אחד מהשותפים יש עותק, והוא מדבר על כל אחד מהם לחוד. לכן הנושא הוא ביחיד, וכותבים has.
+- **ד׳.** הצורה are מתאימה לרבים, אבל הנושא הוא each, ״כל אחד״, והוא ביחיד. וחוץ מזה, כדי לומר שיש למישהו משהו כותבים has, ולא is having.
 
 העיקרון: כשהנושא הוא each of ואחריו שם ברבים, כמו partners, הפועל בא ביחיד.
 
@@ -1035,27 +1085,28 @@ Each of the partners ___ a copy of the agreement.
 
 **מיומנות** · used to מול be used to
 
-מה המשמעות של המשפט הזה?
+עמית מספר על דנה:
 
-I used to work in Haifa.
+After two years in London, Dana was used to driving on the left.
 
-- א׳. אני רגיל לעבוד בחיפה.
-- ב׳. אני עובד בחיפה בדרך כלל.
-- ג׳. פעם עבדתי בחיפה, והיום כבר לא.
+מה אפשר להבין מהמשפט?
+
+- א׳. דנה נהגה פעם בצד שמאל, ואחרי שנתיים הפסיקה.
+- ב׳. אחרי שנתיים דנה עוד התקשתה לנהוג בצד שמאל.
+- ג׳. דנה נהגה בצד שמאל רק בשנתיים הראשונות שלה בלונדון.
+- ד׳. אחרי שנתיים דנה כבר הייתה רגילה לנהוג בצד שמאל.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** כדי לומר ״אני רגיל לעבוד בחיפה״ היה צריך לכתוב am לפני used, ו-working אחרי to. במשפט אין am, והפועל work בא כמו שהוא.
-- **ב׳.** על הרגל של היום כותבים בזמן הווה, למשל עם usually, ולא עם used to.
-- **ג׳.** נכון. במשפט אין am או was לפני used, ולכן used to פירושו ״פעם״: הכותב עבד בחיפה בעבר, והיום כבר לא. אחרי used to במובן ״פעם״ בא הפועל כמו שהוא.
+- **א׳.** המשמעות ״פעם, והיום כבר לא״ באה כשאין לפני used צורה של ״להיות״. במשפט על דנה כתוב לפניו was, והפועל שאחרי to בא עם ing.
+- **ב׳.** אילו דנה עוד הייתה מתרגלת, היה כתוב לפני used גם getting. במשפט כתוב רק was, ולכן ההרגל כבר היה קיים.
+- **ג׳.** המילים After two years אומרות מתי ההרגל כבר היה קיים, ולא מתי הוא נגמר. המשפט לא אומר שדנה הפסיקה לנהוג בצד שמאל.
+- **ד׳.** נכון. לפני used יש צורה של ״להיות״, was, והפועל driving בא עם ing. לכן הפירוש הוא ״הייתה רגילה ל-״.
 
-העיקרון:
-
-- כשאין לפני used צורה של ״להיות״ או של get, הפירוש הוא ״פעם״, והפועל שאחרי to בא כמו שהוא.
-- כשיש לפני used צורה של ״להיות״, כמו am, והמשפט אומר ״רגיל ל-״, הפועל שאחרי to מקבל ing.
+העיקרון: גם בעבר, צורה של ״להיות״ לפני used אומרת ״היה רגיל ל-״, ולא ״פעם, והיום כבר לא״.
 
 </details>
 
@@ -1063,20 +1114,25 @@ I used to work in Haifa.
 
 **מיומנות** · used to מול be used to
 
-בחר את הצורה המתאימה של הפועל שבסוגריים.
+השלם כל משפט בצורה המתאימה של הפועל שבסוגריים. בשורות שבהן מקלידים, הקלד מילה אחת.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| I'm still not used to ___ in the dark. (drive) | [{driving / drive / drove}] |
-| Our team is used to ___ under pressure. (work) | [{working / work / worked}] |
-| She used to ___ for a large firm. (work) | [{work / working / worked}] |
+| I'm still not used to ___ in the dark. (drive) | [driving] |
+| The deposit was used to ___ the damaged floor. (repair) | [{repair / repairing / repaired}] |
+| When the children were small, we used to ___ dinner at six. (have) | [{have / having / had}] |
+| Is the new team used to ___ under pressure? (work) | [working] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 אני עדיין לא רגיל לנהוג בחושך, ובשורה 2 הצוות רגיל לעבוד תחת לחץ. בשתי השורות יש לפני used צורה של ״להיות״, am או is, ולכן הפירוש הוא ״רגיל ל-״. בצירוף הזה הפועל שאחרי to מקבל ing, ולכן כותבים driving ו-working.
+בשורה 1 אני עדיין לא רגיל לנהוג בחושך. לפני used יש am, בתוך הקיצור I'm, והמילים still ו-not לא משנות את הפירוש ״רגיל ל-״. לכן כותבים driving.
 
-בשורה 3 אין לפני used צורה של ״להיות״, ולכן used to פירושו ״פעם״: פעם היא עבדה במשרד גדול. אחריו בא הפועל כמו שהוא: work.
+בשורה 2 כתוב was לפני used, אבל פיקדון לא יכול להיות רגיל לתקן. הוא שימש כדי לתקן את הרצפה. אחרי to שפירושה ״כדי״ הפועל בא כמו שהוא: repair.
+
+בשורה 3 המילה were שייכת לחלק שאומר מתי זה היה, כשהילדים היו קטנים. בין we לבין used אין שום מילה, ולכן הפירוש הוא ״פעם״, והפועל בא כמו שהוא: have.
+
+בשורה 4 שואלים אם הצוות החדש רגיל לעבוד תחת לחץ. בשאלה הצורה של ״להיות״ עוברת לתחילת המשפט, ולכן המילה is נמצאת שם. הפירוש הוא ״רגיל ל-״, וכותבים working.
 
 </details>
 
@@ -1084,26 +1140,28 @@ I used to work in Haifa.
 
 **מיומנות** · to: לפני פעולה או לפני דבר
 
-הצורה משתנה ממשפט למשפט. בחר את הצורה המתאימה.
+השלם כל משפט בצורה המתאימה של הפועל שבסוגריים. בשורות שבהן מקלידים, הקלד מילה אחת.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| I want to ___ you before the hearing. (meet) | [{meet / meeting / met}] |
 | I look forward to ___ you before the hearing. (meet) | [{meeting / meet / met}] |
 | I used to ___ in Boston, but I moved. (live) | [{live / living / lived}] |
-| In addition to ___ the deal, he handled the tax issues. (negotiate) | [{negotiating / negotiate / negotiated}] |
-| She agreed to ___ the meeting to Monday. (move) | [{move / moving / moved}] |
+| In addition to ___ the deal, he handled the tax issues. (negotiate) | [{negotiating / negotiate / negotiation / negotiated}] |
+| She agreed to ___ the meeting to Monday. (move) | [move] |
+| We never got used to ___ reports on weekends. (write) | [writing] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 אני רוצה לפגוש אותך. אחרי want ה-to היא חלק מהפועל, ולכן הפועל בא כמו שהוא: meet.
+בשורה 1 אני מצפה לפגוש אותך. אחרי look forward to אפשר לכתוב דבר, כמו the hearing, ולכן הפועל מקבל ing, וכותבים meeting.
 
-בשורה 2 אני מצפה לפגוש אותך, ובשורה 4 הוא ניהל משא ומתן, ובנוסף טיפל במיסים. בשתי השורות ה-to באה לפני דבר, כמו האות למ״ד שבמילה ׳לפגישה׳: אחרי look forward to אפשר לכתוב the hearing, ואחרי in addition to אפשר לכתוב the deal. לכן כותבים meeting ו-negotiating, עם ing.
+בשורה 2 אין am או was לפני used, ולכן used to פירושו ״פעם״: פעם גרתי בבוסטון. אחריו בא הפועל כמו שהוא: live.
 
-בשורה 3 אין am או was לפני used, ולכן used to פירושו ״פעם״: פעם גרתי בבוסטון. אחריו בא הפועל כמו שהוא: live.
+בשורה 3 הוא ניהל את המשא ומתן, ובנוסף טיפל במיסים. אחרי in addition to אפשר לכתוב דבר, כמו the deal, ולכן כותבים negotiating. המילה negotiation היא שם, ״משא ומתן״, ואי אפשר לכתוב מיד אחריה על מה מנהלים אותו.
 
-בשורה 5 היא הסכימה להעביר את הפגישה. אחרי agree אפשר לכתוב דבר, כמו the plan. אבל agree היא אחת מארבע המילים של הסכמה, זכות וחובה משיעור 5, ואחריהן הפועל בא כמו שהוא. לכן כותבים move.
+בשורה 4 היא הסכימה להעביר את הפגישה. אחרי agree אפשר לכתוב דבר, כמו the plan, אבל היא אחת מארבע המילים של הסכמה, זכות וחובה משיעור 5. לכן הפועל בא כמו שהוא: move.
+
+בשורה 5 אף פעם לא התרגלנו לכתוב דו״חות בסופי שבוע. לפני used כתוב got, ולכן הפירוש הוא ״התרגל ל-״, והפועל מקבל ing. לכן כותבים writing.
 
 </details>
 
@@ -1118,8 +1176,9 @@ The settlement money was used to repair the roof.
 מה נאמר בדיווח?
 
 - א׳. הוועד היה רגיל לתקן את הגג בכספי הפשרה.
-- ב׳. פעם תיקנו את הגג בכספי הפשרה, והיום לא.
+- ב׳. פעם תיקנו את הגג בכספי הפשרה, והיום כבר לא.
 - ג׳. כספי הפשרה שימשו כדי לתקן את הגג.
+- ד׳. כספי הפשרה מיועדים לגג, אבל הוא עוד לא תוקן.
 
 <details>
 <summary>פתח משוב</summary>
@@ -1129,6 +1188,7 @@ The settlement money was used to repair the roof.
 - **א׳.** המשפט לא מדבר על הוועד, אלא על הכסף, וכסף לא יכול להיות רגיל לתקן. חוץ מזה, אחרי ״רגיל ל-״ היה צריך לכתוב repairing, עם ing.
 - **ב׳.** המשמעות ״פעם, והיום כבר לא״ באה כשאין לפני used צורה של ״להיות״. במשפט על הגג כתוב לפניו was.
 - **ג׳.** נכון. המשפט אומר מה עשו בכסף. המילה used באה במשפט הזה מהפועל ״להשתמש״, והמילה to פירושה ״כדי״. לכן הפועל repair בא כמו שהוא.
+- **ד׳.** הצורה was used אומרת שכבר השתמשו בכסף. המשפט לא מדבר על תוכנית לעתיד.
 
 העיקרון: כשלפני used באה צורה של ״להיות״, בודקים מה המשפט אומר. אם הפירוש הוא ״שימש כדי״, הפועל שאחרי to בא כמו שהוא. אם הפירוש הוא ״רגיל ל-״, הפועל הזה מקבל ing.
 
@@ -1145,6 +1205,7 @@ The settlement money was used to repair the roof.
 - א׳. We used to send invoices by mail.
 - ב׳. We are used to sending invoices by mail.
 - ג׳. We used to sending invoices by mail.
+- ד׳. We got used to sending invoices by mail.
 
 <details>
 <summary>פתח משוב</summary>
@@ -1154,6 +1215,7 @@ The settlement money was used to repair the roof.
 - **א׳.** נכון. אין לפני used צורה של ״להיות״, ולכן הפירוש הוא ״פעם שלחנו, והיום כבר לא״. הפועל send בא כמו שהוא.
 - **ב׳.** המשפט כתוב נכון, אבל הוא אומר ״אנחנו רגילים לשלוח״. הוא לא אומר שהמשרד הפסיק.
 - **ג׳.** במשפט הזה התערבבו שני צירופים, ״פעם״ ו״רגיל ל-״. אין לפני used צורה של ״להיות״, כמו בצירוף ״פעם״, אבל הפועל כתוב עם ing, כמו בצירוף ״רגיל ל-״. בצירוף ״פעם״ הפועל בא כמו שהוא: send.
+- **ד׳.** המשפט כתוב נכון, אבל המילה got שלפני used משנה את הפירוש ל״התרגלנו לשלוח״. הוא לא אומר שהמשרד הפסיק.
 
 העיקרון: הצירוף used to, בלי צורה של ״להיות״ או של get לפניו, מתאר משהו שהיה בעבר והפסיק. הפועל שאחריו בא כמו שהוא.
 
@@ -1438,15 +1500,17 @@ The settlement money was used to repair the roof.
 - א׳. I suggest that you call him tomorrow.
 - ב׳. I suggest that you to call him tomorrow.
 - ג׳. I suggest to call him tomorrow.
+- ד׳. I suggest you calling him tomorrow.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - א׳**
 
-- **א׳.** נכון. הכותב רוצה לכתוב מי יתקשר: אתה. לכן כותבים that, אחריו את מי שיתקשר, ואחריו את הפועל call, בלי to.
+- **א׳.** נכון. הכותב רוצה לכתוב מי יתקשר: אתה. לכן כותבים that, אחריו את מי שיתקשר, ואחריו את הפועל call, בלי to. כך נראה המשפט אחרי התיקון: I suggest that you call him tomorrow.
 - **ב׳.** המילה that נוספה כמו שצריך, אבל המילה to נשארה לפני הפועל. אחרי that כותבים את מי שיעשה, ומיד אחריו את הפועל עצמו, בלי to.
 - **ג׳.** אחרי suggest אף פעם לא בא to ופועל, גם כשבעברית אומרים ״מציע להתקשר״.
+- **ד׳.** הפועל מקבל ing רק כשהוא בא מיד אחרי suggest, בלי לומר מי יעשה את הפעולה. במשפט הזה כתוב מי יתקשר, you, ולכן הפועל צריך לבוא כמו שהוא: call.
 
 העיקרון:
 
@@ -1464,17 +1528,19 @@ The settlement money was used to repair the roof.
 
 | משפט | השלמה |
 | --- | --- |
-| I advised him ___ a lawyer. (call) | [{to call / calling / call}] |
-| She asked us ___ until Monday. (wait) | [{to wait / waiting / wait}] |
-| We suggest ___ the deadline by a week. (extend) | [{extending / to extend / you to extend}] |
-| They urged him ___ the offer. (accept) | [{to accept / accepting / accept}] |
+| I advised him ___ a lawyer. (call) | [{to call / calling / call / to calling}] |
+| She asked us ___ until Monday. (wait) | [{to wait / waiting / wait / that we wait}] |
+| We suggest ___ the deadline by a week. (extend) | [{extending / to extend / you to extend / to extending}] |
+| They urged him ___ the offer. (accept) | [{to accept / accepting / accept / to accepting}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 יעצתי לו להתקשר לעורך דין, בשורה 2 היא ביקשה מאיתנו לחכות, ובשורה 4 הפצירו בו לקבל את ההצעה. הפועל advise, הפועל ask והפועל urge באים עם אדם ואחריו to, ולכן בשלוש השורות האלה בוחרים בצורה עם to.
+בשורה 1 יעצתי לו להתקשר לעורך דין, בשורה 2 היא ביקשה מאיתנו לחכות, ובשורה 4 הפצירו בו לקבל את ההצעה. הפועל advise, הפועל ask והפועל urge באים עם אדם ואחריו to, ולכן בשלוש השורות האלה בוחרים בצורה עם to. ה-to הזו היא חלק מהפועל, כמו אחרי want, ולכן הפועל שאחריה לא מקבל ing.
 
-בשורה 3 לא כתוב מי יאריך את המועד, ולכן הפועל בא ישר אחרי suggest ומקבל ing, וכותבים extending. אחרי suggest לא בא to ופועל, גם לא כשיש אדם לפני to, ולכן האפשרות you to extend שגויה.
+בשורה 2 גם האפשרות that we wait שגויה. אחרי ask כבר כתוב ממי ביקשו, us, ומיד אחריו באה to.
+
+בשורה 3 לא כתוב מי יאריך את המועד, ולכן הפועל בא ישר אחרי suggest ומקבל ing, וכותבים extending. אחרי suggest לא בא to ופועל, גם לא כשיש אדם לפני to, ולכן האפשרות you to extend שגויה. גם פועל עם ing לא יכול לבוא אחרי to במשפט כזה, כי אחרי suggest אין to לפני הפועל.
 
 </details>
 
@@ -1487,6 +1553,7 @@ The settlement money was used to repair the roof.
 - א׳. She encouraged me to apply for the job.
 - ב׳. I'm used to getting advice from him.
 - ג׳. He recommended me to see a specialist.
+- ד׳. She suggested we meet on Friday.
 
 <details>
 <summary>פתח משוב</summary>
@@ -1495,7 +1562,8 @@ The settlement money was used to repair the roof.
 
 - **א׳.** המשפט תקין. היא עודדה אותי להגיש מועמדות, והפועל encourage בא עם אדם ואחריו to.
 - **ב׳.** המשפט תקין. הדובר רגיל לקבל עצות. זה הצירוף be used to משיעור 6, שפירושו ״רגיל ל-״, והפועל שאחריו מקבל ing. לכן כותבים getting.
-- **ג׳.** נכון, במשפט הזה צריך לתקן. הוא המליץ שאני אלך למומחה, אבל הפועל recommend לא בא עם אדם ואחריו to. לכן כותבים that I see, כלומר that, אחריו את מי שילך, ואחריו את הפועל בלי to.
+- **ג׳.** נכון, במשפט הזה צריך לתקן. הוא המליץ שאני אלך למומחה, אבל הפועל recommend לא בא עם אדם ואחריו to. לכן כותבים that, אחריו את מי שילך, I, ואחריו את הפועל see בלי to. כך נראה המשפט אחרי התיקון: He recommended that I see a specialist.
+- **ד׳.** המשפט תקין. אחרי suggested כתוב מי ייפגש, we, ואחריו בא הפועל meet כמו שהוא, בלי to. המילה that לא כתובה, אבל מותר לוותר עליה.
 
 העיקרון:
 
@@ -1562,6 +1630,7 @@ The comments that our team sent to the bank last week ___ attached.
 - א׳. are
 - ב׳. is
 - ג׳. be
+- ד׳. has been
 
 <details>
 <summary>פתח משוב</summary>
@@ -1571,6 +1640,7 @@ The comments that our team sent to the bank last week ___ attached.
 - **א׳.** נכון. כשמכסים את המילים that our team sent to the bank last week, נשאר לפני המקום הריק רק הנושא, the comments. ההערות הן כמה דברים, ולכן הפועל הוא are.
 - **ב׳.** המילים team ו-bank הן ביחיד, אבל הן רק חלק מהתיאור של ההערות. הנושא הוא the comments.
 - **ג׳.** הצורה be באה אחרי מילה כמו will או must. במשפט הזה אין מילה כזו לפני המקום הריק, ולכן הפועל צריך להתאים לנושא.
+- **ד׳.** הצורה has been אומרת שהצירוף כבר נעשה, וזה היה יכול להתאים, אבל has באה עם נושא ביחיד. ההערות הן כמה דברים, ולכן היה צריך לכתוב have been.
 
 העיקרון: במשפט ארוך מכסים את המילים שבין הנושא לבין הפועל, ומתאימים את הפועל למה שנשאר.
 
@@ -1584,24 +1654,25 @@ The comments that our team sent to the bank last week ___ attached.
 
 איזה משפט כתוב נכון?
 
-- א׳. I suggest you to call him tomorrow.
-- ב׳. I suggest calling him tomorrow.
-- ג׳. I suggest to call him tomorrow.
+- א׳. I suggest you to check the numbers with the accountant.
+- ב׳. I suggest you check the numbers with the accountant.
+- ג׳. I suggest to check the numbers with the accountant.
+- ד׳. I suggest that you checking the numbers with the accountant.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - ב׳**
 
-- **א׳.** אחרי suggest לא בא אדם ואחריו to. אילו היה כתוב you call, בלי to, המשפט היה תקין, כי אפשר לוותר על המילה that.
-- **ב׳.** נכון. המשפט לא אומר מי יתקשר אליו, ולכן הפועל בא ישר אחרי suggest ומקבל ing, וכותבים calling.
-- **ג׳.** אחרי suggest אף פעם לא בא to ופועל, גם כשבעברית אומרים ״מציע להתקשר״.
+- **א׳.** אחרי suggest לא בא אדם ואחריו to. צריך להוריד את to, ולהשאיר את הפועל check כמו שהוא.
+- **ב׳.** נכון. כתוב מי יבדוק את המספרים, you, ואחריו בא הפועל check כמו שהוא. המילה that לא כתובה, אבל מותר לוותר עליה, וזה נפוץ מאוד במייל.
+- **ג׳.** אחרי suggest אף פעם לא בא to ופועל, גם כשבעברית אומרים ״מציע לבדוק״.
+- **ד׳.** אחרי that ואחרי מי שיעשה את הפעולה, הפועל בא כמו שהוא. הסיומת ing מתאימה רק כשהפועל בא מיד אחרי suggest.
 
 העיקרון:
 
 - אם לא כותבים מי יעשה את הפעולה, כותבים אחרי suggest את הפועל עם ing.
-- אם רוצים לכתוב מי יעשה אותה, כותבים that ואחריו את מי שיעשה ואת הפועל.
-- אחרי suggest אף פעם לא כותבים to ופועל.
+- אם כותבים מי יעשה אותה, הפועל שאחריו בא כמו שהוא, בלי to, גם כשמוותרים על that.
 
 </details>
 
@@ -1609,22 +1680,24 @@ The comments that our team sent to the bank last week ___ attached.
 
 **מיומנות** · פעלים שבאים עם אדם ואחריו to
 
-באיזה משפט המבנה ״אדם ואחריו to״ תקין?
+איזה משפט כתוב נכון?
 
 - א׳. We demand the board to approve the deal.
 - ב׳. We suggest the board to approve the deal.
-- ג׳. We urge the board to approve the deal.
+- ג׳. We recommend the board to approve the deal.
+- ד׳. We urge the board to approve the deal.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** כמו suggest, גם demand לא בא עם אדם ואחריו to. כדי לדרוש שהדירקטוריון יאשר את העסקה, כותבים that, אחריו את הדירקטוריון, ואחריו את הפועל בלי to.
-- **ב׳.** הפועל suggest לא בא עם אדם ואחריו to, ולכן אי אפשר לכתוב suggest the board to.
-- **ג׳.** נכון. אנחנו מפצירים בדירקטוריון לאשר את העסקה, והפועל urge, כמו advise, בא עם אדם ואחריו to.
+- **א׳.** הפועל demand לא בא עם אדם ואחריו to. כדי לדרוש שהדירקטוריון יאשר את העסקה, כותבים that, אחריו את הדירקטוריון, ואחריו את הפועל בלי to.
+- **ב׳.** הפועל suggest לא בא עם אדם ואחריו to, אף שבעברית אומרים ״מציעים לדירקטוריון לאשר״.
+- **ג׳.** הפועל recommend מתנהג כמו suggest, ולכן גם הוא לא בא עם אדם ואחריו to, אף שבעברית אומרים ״ממליצים לדירקטוריון לאשר״.
+- **ד׳.** נכון. אנחנו מפצירים בדירקטוריון לאשר את העסקה, והפועל urge, כמו advise, בא עם אדם ואחריו to.
 
-העיקרון: כשרוצים לכתוב אדם ואחריו to, בוחרים פועל כמו advise או urge, ולא suggest או demand.
+העיקרון: כשרוצים לכתוב אדם ואחריו to, בוחרים פועל כמו advise או urge. המשמעות לבדה לא מגלה אם הפועל מתאים למבנה, ולכן צריך לזכור אילו פעלים באים בו.
 
 </details>
 
@@ -1634,23 +1707,25 @@ The comments that our team sent to the bank last week ___ attached.
 
 באיזה משפט צריך לתקן את המבנה?
 
-- א׳. We advised the client to wait.
-- ב׳. We suggested the client to wait.
-- ג׳. We asked the client to wait.
+- א׳. We suggested the client to wait for the bank's answer.
+- ב׳. We advised the client to wait for the bank's answer.
+- ג׳. We suggested the client wait for the bank's answer.
+- ד׳. We told the client to wait for the bank's answer.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** המשפט תקין. יעצנו ללקוח לחכות, והפועל advise בא עם אדם ואחריו to.
-- **ב׳.** נכון, במשפט הזה צריך לתקן. הצענו שהלקוח יחכה, אבל אחרי suggest לא בא אדם ואחריו to. לכן כותבים that, אחריו את מי שיחכה, ואחריו את הפועל בלי to, כלומר that the client wait. שים לב שהפועל wait בא בלי s, אף שמדובר בלקוח אחד, כי המשפט אומר מה צריך לקרות, ולא מה קורה.
-- **ג׳.** המשפט תקין. ביקשנו מהלקוח לחכות, והפועל ask בא עם אדם ואחריו to.
+- **א׳.** נכון, במשפט הזה צריך לתקן. אחרי suggest לא בא אדם ואחריו to. כך נראה המשפט אחרי התיקון: We suggested that the client wait for the bank's answer.
+- **ב׳.** המשפט תקין. יעצנו ללקוח לחכות, והפועל advise בא עם אדם ואחריו to.
+- **ג׳.** המשפט תקין. הוא אומר שהצענו שהלקוח יחכה, והמילה that לא כתובה בו, כי מותר לוותר עליה. הפועל wait בא בלי s, אף שמדובר בלקוח אחד, כי המשפט אומר מה צריך לקרות, ולא מה קורה.
+- **ד׳.** המשפט תקין. אמרנו ללקוח לחכות, והפועל tell בא עם אדם ואחריו to.
 
 העיקרון:
 
-- הפעלים advise ו-ask באים עם אדם ואחריו to.
-- הפועל suggest לא בא עם אדם ואחריו to. כדי לכתוב מי יעשה את הפעולה, כותבים אחריו that.
+- הפעלים advise ו-tell באים עם אדם ואחריו to.
+- הפועל suggest לא בא עם אדם ואחריו to. אחריו כותבים את מי שיעשה את הפעולה ואת הפועל בלי to, עם that או בלעדיה.
 
 </details>
 
@@ -1665,17 +1740,19 @@ My partner suggested hiring an outside expert.
 מה אפשר להבין מהמשפט?
 
 - א׳. השותף כבר שכר מומחה חיצוני.
-- ב׳. השותף הציע לשכור מומחה, ולא נאמר מי יעשה זאת.
-- ג׳. השותף הציע שהעמית עצמו ישכור מומחה חיצוני.
+- ב׳. השותף הציע שהעמית שמספר על השיחה ישכור מומחה חיצוני.
+- ג׳. השותף הציע לשכור מומחה, ולא נאמר מי יעשה זאת.
+- ד׳. השותף הציע למומחה חיצוני לעבוד במשרד.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ג׳**
 
 - **א׳.** המילה suggested אומרת שהשותף הציע לשכור מומחה, אבל המשפט לא אומר שמישהו כבר נשכר.
-- **ב׳.** נכון. הפועל hiring בא מיד אחרי suggested, בלי אדם ביניהם. לכן המשפט מוסר רק את הרעיון: לשכור מומחה.
-- **ג׳.** במשפט לא כתוב מי ישכור את המומחה, ולכן אי אפשר להסיק שזה העמית. כדי לספר שההצעה הייתה שהעמית ישכור אותו, היה צריך לכתוב that, ואחריו את העמית, I, ואת הפועל hire.
+- **ב׳.** במשפט לא כתוב מי ישכור את המומחה, ולכן אי אפשר להסיק שזה העמית. כדי לומר את זה היה צריך לכתוב that, ואחריו את העמית, I, ואת הפועל hire.
+- **ג׳.** נכון. הפועל hiring בא מיד אחרי suggested, בלי אדם ביניהם. לכן המשפט מוסר רק את הרעיון: לשכור מומחה.
+- **ד׳.** בעברית ״הציע״ יכול לומר גם שהציעו למישהו עבודה. הפועל suggest אומר רק שהעלו רעיון, והרעיון כאן הוא לשכור מומחה.
 
 העיקרון: כשפועל עם ing בא מיד אחרי suggest, המשפט מציע פעולה בלי לומר מי יעשה אותה. כדי לכתוב מי יעשה אותה, משתמשים ב-that.
 
@@ -1691,16 +1768,18 @@ Can you suggest ___?
 
 - א׳. me a good mediator
 - ב׳. for a good mediator
-- ג׳. a good mediator
+- ג׳. to find a good mediator
+- ד׳. a good mediator
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ד׳**
 
 - **א׳.** כך אומרים בעברית, ״להציע לי מגשר״. אבל באנגלית לא כותבים את מי שמקבל את ההצעה מיד אחרי suggest, ולכן me לא יכולה לבוא שם.
 - **ב׳.** המילה for מיותרת. הדבר שמציעים בא מיד אחרי suggest, בלי מילה ביניהם.
-- **ג׳.** נכון. אתה מבקש הצעה למגשר, והוא בא מיד אחרי suggest. ברור מהשאלה שההצעה מיועדת לך, ולכן אין צורך לכתוב את זה.
+- **ג׳.** אחרי suggest לא בא to ופועל. וחוץ מזה, אתה מבקש שם של מגשר, ולא רעיון לפעולה.
+- **ד׳.** נכון. אתה מבקש הצעה למגשר, והוא בא מיד אחרי suggest. ברור מהשאלה שההצעה מיועדת לך, ולכן אין צורך לכתוב את זה.
 
 העיקרון: כשמציעים אדם או דבר, הוא בא מיד אחרי suggest. לא מכניסים ביניהם את me, וגם לא את for.
 
@@ -2006,6 +2085,7 @@ Can you suggest ___?
 - א׳. היא נכונה. בהמלצה עם that הפועל בא כמו שהוא.
 - ב׳. צריך accepts, כי מדובר בלקוח אחד.
 - ג׳. צריך to accept, כי זו פעולה שהלקוח צריך לעשות.
+- ד׳. צריך will accept, כי הלקוח עוד לא קיבל את ההצעה.
 
 <details>
 <summary>פתח משוב</summary>
@@ -2015,6 +2095,7 @@ Can you suggest ___?
 - **א׳.** נכון. המשפט לא מתאר מה הלקוח עושה, אלא מה אנחנו ממליצים שיעשה, ולכן הפועל בא כמו שהוא: accept.
 - **ב׳.** במשפט רגיל על לקוח אחד, הצורה accepts הייתה נכונה, אבל המשפט הזה הוא המלצה. בהמלצה עם that לא מוסיפים s לפועל שאחרי that.
 - **ג׳.** אחרי that כותבים את מי שיעשה את הפעולה, the client, ואחריו את הפועל עצמו, בלי to.
+- **ד׳.** נכון שהלקוח עוד לא קיבל את ההצעה, ובעברית באמת אומרים ״שהלקוח יקבל״, בעתיד. אבל באנגלית לא כותבים will אחרי that של המלצה. הפועל בא שם כמו שהוא.
 
 העיקרון: בהמלצה או בדרישה עם that, הפועל בא כמו שהוא, בלי s ובלי to.
 
@@ -2028,21 +2109,21 @@ Can you suggest ___?
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| The bank requires that each borrower ___ a personal guarantee. (provide) | [{provide / provides / to provide}] |
+| The bank requires that each borrower ___ a personal guarantee. (provide) | [{provide / provides / to provide / will provide}] |
 | The bank currently ___ two guarantees from each borrower. (require) | [{requires / require / required}] |
-| The evidence suggests that the seller ___ about the defect. (know) | [{knew / know / to know}] |
-| The landlord ___ that the tenant pay on time. (insist) | [{insists / insist / insisting}] |
+| The evidence suggests that the seller ___ about the defect. (know) | [{knew / know / have known}] |
+| The landlord ___ that the tenant pay on time. (insist) | [{insists / insist / is insist}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 הבנק דורש שכל לווה ייתן ערבות. הפועל בא אחרי that של דרישה, ולכן provide בא בצורת הבסיס, אף שהנושא שלו ביחיד.
+בשורה 1 הבנק דורש שכל לווה ייתן ערבות. הפועל בא אחרי that של דרישה, ולכן provide בא בצורת הבסיס, אף שהנושא שלו ביחיד. גם will provide שגוי, אף שבעברית אומרים ״שכל לווה ייתן״. אחרי that של דרישה לא כותבים will.
 
 בשורה 2 יש רק פועל אחד, והוא הפועל של הדרישה עצמה. הנושא שלו הוא הבנק, נושא ביחיד, ולכן כותבים requires, עם s. הצורה required היא עבר, והמילה currently, ״כרגע״, מראה שמדובר בהווה.
 
-בשורה 3 הראיות לא מציעות למוכר לדעת משהו. הן מעידות שהוא ידע על הפגם. לכן suggest במשפט הזה פירושו ״מעיד״, והפועל שאחרי that נכתב כרגיל, בזמן שמתאים לתוכן: knew. גם knows היה תקין. הצורה know הייתה אומרת שהראיות ממליצות למוכר לדעת, וזה לא הגיוני.
+בשורה 3 הראיות לא מציעות למוכר לדעת משהו. הן מעידות שהוא ידע על הפגם. לכן suggest במשפט הזה פירושו ״מעיד״, והפועל שאחרי that נכתב כרגיל, בזמן שמתאים לתוכן: knew. גם knows היה תקין. הצורה know הייתה אומרת שהראיות ממליצות למוכר לדעת, וזה לא הגיוני. הצורה have known מתאימה לרבים, והמוכר הוא אחד.
 
-בשורה 4 יש שני פעלים. מי שדורש בתוקף הוא בעל הבית, נושא ביחיד, ולכן כותבים insists, עם s. רק הפועל pay, שבא אחרי that של דרישה, בא בצורת הבסיס. הצורה insisting לא יכולה לבוא לבד במקום הפועל.
+בשורה 4 יש שני פעלים. מי שדורש בתוקף הוא בעל הבית, נושא ביחיד, ולכן כותבים insists, עם s. רק הפועל pay, שבא אחרי that של דרישה, בא בצורת הבסיס. הצורה is insist שגויה, כי לא כותבים is לפני פועל שבא כמו שהוא.
 
 העיקרון:
 
@@ -2061,6 +2142,7 @@ Can you suggest ___?
 - א׳. The bank requires that the company submit annual accounts.
 - ב׳. Our client's policy require that two managers sign every invoice.
 - ג׳. The agreement provides that the seller shall deliver the goods.
+- ד׳. The auditor insists that the company owes no tax.
 
 <details>
 <summary>פתח משוב</summary>
@@ -2068,13 +2150,15 @@ Can you suggest ___?
 **תשובה נכונה - ב׳**
 
 - **א׳.** המשפט תקין. יש בו שני פעלים. מי שדורש הוא הבנק, נושא ביחיד, ולכן כותבים requires, עם s. הפועל submit בא אחרי that של דרישה, ולכן הוא בצורת הבסיס.
-- **ב׳.** נכון, במשפט הזה יש טעות. מי שדורשת היא המדיניות של הלקוח. זו מדיניות אחת, כלומר נושא ביחיד, ולכן צריך requires, עם s. החלק שבא אחרי that תקין.
+- **ב׳.** נכון, במשפט הזה יש טעות. מי שדורשת היא המדיניות של הלקוח. זו מדיניות אחת, כלומר נושא ביחיד, ולכן צריך requires, עם s. החלק שבא אחרי that תקין. כך נראה המשפט אחרי התיקון: Our client's policy requires that two managers sign every invoice.
 - **ג׳.** המשפט תקין. ההסכם הוא נושא ביחיד, ולכן כותבים provides, עם s. הפועל deliver בא אחרי shall, ולכן הוא בצורת הבסיס.
+- **ד׳.** המשפט תקין. רואה החשבון לא דורש שמשהו ייעשה. הוא טוען בתוקף שהחברה לא חייבת מס, כלומר מוסר מידע. לכן הפועל שאחרי that נכתב כרגיל: owes, עם s.
 
 העיקרון:
 
 - הפועל הראשון, של הדרישה עצמה, מתאים לנושא שלו, ומקבל s כשהנושא ביחיד.
 - הפועל שבא אחרי that של המלצה או דרישה בא בצורת הבסיס, בלי s.
+- כשהמשפט רק מוסר מידע, הפועל שאחרי that נכתב כרגיל.
 
 </details>
 
@@ -2111,6 +2195,7 @@ Our team is used to ___ with tight deadlines.
 - א׳. working
 - ב׳. work
 - ג׳. worked
+- ד׳. be working
 
 <details>
 <summary>פתח משוב</summary>
@@ -2120,6 +2205,7 @@ Our team is used to ___ with tight deadlines.
 - **א׳.** נכון. הצוות רגיל לעבוד עם לוחות זמנים צפופים. לפני used יש is, ולכן הפירוש הוא ״רגיל ל-״, והמילה to היא מילת יחס. לכן הפועל מקבל ing, וכותבים working.
 - **ב׳.** בעברית ״רגיל לעבוד״ בנוי כמו ״רוצה לעבוד״, ולכן מתפתים לכתוב את הפועל כמו שהוא. אבל אחרי הצירוף be used to הפועל לא בא כמו שהוא.
 - **ג׳.** אחרי to לא בא פועל בעבר, ולכן אי אפשר לכתוב worked.
+- **ד׳.** הסיומת ing נכונה, אבל המילה be מיותרת. הצורה של ״להיות״ כבר כתובה לפני used, ואחרי to בא מיד הפועל עם ing.
 
 העיקרון: כשיש לפני used צורה של ״להיות״, הפירוש הוא ״רגיל ל-״, ואחרי to בא הפועל עם ing.
 
@@ -2136,6 +2222,7 @@ We advised the client ___ the offer.
 - א׳. accepting
 - ב׳. to accept
 - ג׳. that accept
+- ד׳. to accepting
 
 <details>
 <summary>פתח משוב</summary>
@@ -2145,6 +2232,7 @@ We advised the client ___ the offer.
 - **א׳.** אחרי advise והאדם שמקבל את העצה לא בא פועל עם ing. הפועל advise בא עם אדם ואחריו to.
 - **ב׳.** נכון. יעצנו ללקוח לקבל את ההצעה, והפועל advise בא עם אדם ואחריו to.
 - **ג׳.** המילה that באה לפני מי שיעשה את הפעולה, ולא אחריו. במשפט הזה הלקוח, שיעשה את הפעולה, כבר כתוב לפני המקום הריק, ולכן that לא יכולה לבוא שם.
+- **ד׳.** המילה to נכונה, אבל אחרי advise והאדם היא חלק מהפועל, כמו אחרי want. לכן הפועל שאחריה בא כמו שהוא, ולא מקבל ing.
 
 העיקרון: אחרי advise, אחרי ask, אחרי tell ואחרי urge בא אדם, ואחריו to.
 
@@ -2158,22 +2246,24 @@ We advised the client ___ the offer.
 
 השלם את המשפט:
 
-My manager suggested that I ___ a day off.
+The doctor recommended that Dan ___ a week off.
 
-- א׳. to take
+- א׳. takes
 - ב׳. take
-- ג׳. taking
+- ג׳. to take
+- ד׳. will take
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - ב׳**
 
-- **א׳.** אחרי that כותבים את מי שיעשה את הפעולה, I, ואחריו את הפועל עצמו, בלי to.
-- **ב׳.** נכון. כתוב מי ייקח את יום החופש, I, ולכן אחרי that ו-I הפועל בא כמו שהוא: take. זה נכון גם כשההצעה הייתה בעבר, suggested.
-- **ג׳.** פועל עם הסיומת ing בא ישר אחרי suggest כשלא כתוב מי יעשה את הפעולה. במשפט הזה כתוב מי ייקח את יום החופש, I, ולכן taking לא מתאים.
+- **א׳.** דן הוא נושא ביחיד, ובמשפט רגיל היינו כותבים takes. אבל המשפט הזה הוא המלצה, ולכן הפועל שאחרי that בא בלי s.
+- **ב׳.** נכון. הרופא המליץ שדן ייקח שבוע חופש. הפועל בא אחרי that של המלצה, ולכן הוא בצורת הבסיס: take. זה נכון גם כשההמלצה הייתה בעבר.
+- **ג׳.** אחרי that כותבים את מי שיעשה את הפעולה, דן, ואחריו את הפועל עצמו, בלי to.
+- **ד׳.** בעברית אומרים ״המליץ שדן ייקח״, בעתיד, ולכן זה נשמע טבעי. אבל באנגלית לא כותבים will אחרי that של המלצה.
 
-העיקרון: אחרי suggest that כותבים את מי שיעשה את הפעולה, ואחריו הפועל בא כמו שהוא, בלי to ובלי ing.
+העיקרון: אחרי that של המלצה הפועל בא בצורת הבסיס, בלי s, בלי to ובלי will, גם כשההמלצה הייתה בעבר.
 
 </details>
 
@@ -2181,21 +2271,23 @@ My manager suggested that I ___ a day off.
 
 **מיומנות** · הפועל אחרי suggest that ו-recommend that
 
-בחר את הצורה המתאימה של הפועל שבסוגריים.
+השלם כל משפט בצורה המתאימה של הפועל שבסוגריים. בשורה שבה מקלידים, הקלד מילה אחת.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| She suggested ___ the meeting. (postpone) | [{postponing / to postpone / postpone}] |
-| I recommend ___ a doctor about it. (see) | [{seeing / to see / see}] |
-| He suggested that we ___ earlier. (leave) | [{leave / to leave / leaving}] |
-| They recommended that he ___ the contract. (renew) | [{renew / to renew / renewing}] |
+| She suggested ___ the meeting. (postpone) | [{postponing / to postpone / postpone / to postponing}] |
+| I recommend ___ a doctor about it. (see) | [{seeing / to see / see / you to see}] |
+| The board demanded that the CFO ___ the numbers again. (check) | [check / should check] |
+| They recommended that he ___ the contract. (renew) | [{renew / renews / to renew / renewing}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 לא כתוב מי ידחה את הפגישה, ובשורה 2 לא כתוב מי ילך לרופא. לכן בשתיהן הפועל בא ישר אחרי suggest או recommend ומקבל ing, וכותבים postponing ו-seeing.
+בשורה 1 לא כתוב מי ידחה את הפגישה, ובשורה 2 לא כתוב מי ילך לרופא. לכן בשתיהן הפועל בא ישר אחרי suggest או recommend ומקבל ing, וכותבים postponing ו-seeing. אחרי שני הפעלים האלה לא כותבים to לפני הפועל, וגם לא אדם ואחריו to.
 
-בשורה 3 כתוב מי יעזוב מוקדם, we, ובשורה 4 כתוב מי יחדש את החוזה, he. בשתיהן יש that ואחריו מי שיעשה את הפעולה, ולכן הפועל בא כמו שהוא: leave ו-renew, בלי s גם אחרי he.
+בשורה 3 הדירקטוריון דרש שסמנכ״ל הכספים יבדוק שוב את המספרים. גם demand הוא פועל של דרישה, ולכן הפועל שאחרי that בא בצורת הבסיס: check, בלי s, ובלי ed אף שהדרישה הייתה בעבר. גם should לפני הפועל תקין.
+
+בשורה 4 כתוב מי יחדש את החוזה, he. יש במשפט that של המלצה, ולכן כותבים renew, בלי s גם אחרי he.
 
 </details>
 
@@ -2203,20 +2295,22 @@ My manager suggested that I ___ a day off.
 
 **מיומנות** · הפועל אחרי suggest that ו-recommend that
 
-בחר את הצורה המתאימה של הפועל שבסוגריים.
+השלם כל משפט בצורה המתאימה של הפועל שבסוגריים. בשורה שבה מקלידים, הקלד מילה אחת.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| My friend suggested ___ a different route. (try) | [{trying / to try / try}] |
-| We suggest that the buyer ___ a lawyer. (hire) | [{hire / to hire / hiring}] |
-| The mechanic recommended that she ___ the brakes. (replace) | [{replace / to replace / replacing}] |
+| My friend suggested ___ a different route. (try) | [trying] |
+| We suggest that the buyer ___ a lawyer. (hire) | [{hire / hires / to hire / will hire}] |
+| The photos suggest that the road ___ wet that night. (be) | [{was / be / were}] |
 
 <details>
 <summary>פתח משוב</summary>
 
 בשורה 1 החבר הציע לנסות דרך אחרת, ולא כתוב מי ינסה. לכן הפועל בא ישר אחרי suggest ומקבל ing, וכותבים trying.
 
-בשורה 2 כתוב מי ישכור עורך דין, the buyer, ובשורה 3 כתוב מי תחליף את הבלמים, she. בשתיהן יש that ואחריו מי שיעשה את הפעולה, ולכן הפועל בא כמו שהוא: hire ו-replace, בלי s.
+בשורה 2 כתוב מי ישכור עורך דין, the buyer. אנחנו מציעים שהוא יעשה את זה, ולכן הפועל שאחרי that בא בצורת הבסיס: hire, בלי s, בלי to ובלי will.
+
+בשורה 3 התמונות לא מציעות לכביש להיות רטוב. הן מעידות שהוא היה רטוב באותו לילה, כלומר המשפט מוסר מידע. לכן הפועל שאחרי that נכתב כרגיל, בעבר. הכביש הוא אחד, ולכן כותבים was, ולא were.
 
 </details>
 
@@ -2224,23 +2318,23 @@ My manager suggested that I ___ a day off.
 
 **מיומנות** · מה בא אחרי הפועל: to, ing או that
 
-בחר את הצורה המתאימה.
+השלם כל משפט בצורה המתאימה של הפועל שבסוגריים. בשורות שבהן מקלידים, הקלד מילה אחת.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| She suggested ___ a movie tonight. (watch) | [{watching / to watch / watch}] |
-| We look forward to ___ your ideas. (hear) | [{hearing / hear / heard}] |
-| I recommend that she ___ a warm jacket. (bring) | [{bring / brings / to bring}] |
-| They decided to ___ my offer. (accept) | [{accept / accepting / accepted}] |
+| She suggested ___ a movie tonight. (watch) | [{watching / to watch / watch / to watching}] |
+| We look forward to ___ your ideas. (hear) | [hearing] |
+| I recommend that she ___ a warm jacket. (bring) | [{bring / brings / to bring / bringing}] |
+| They decided to ___ my offer. (accept) | [accept] |
 
 <details>
 <summary>פתח משוב</summary>
 
 בשורה 1 לא כתוב מי יצפה בסרט, ולכן הפועל בא ישר אחרי suggest ומקבל ing, וכותבים watching.
 
-שורה 2 היא חזרה על מה שלמדת בשיעור 5. אחרי look forward to הפועל מקבל ing, כי ה-to שם היא מילת יחס. בשורה 1 הסיבה אחרת: בין suggest לבין הפועל אין to בכלל, והסיומת ing באה בגלל הפועל suggest עצמו.
+שורה 2 היא חזרה על מה שלמדת בשיעור 5. אחרי look forward to הפועל מקבל ing, כי ה-to שם היא מילת יחס. לכן כותבים hearing. בשורה 1 הסיבה אחרת: בין suggest לבין הפועל אין to בכלל, והסיומת ing באה בגלל הפועל suggest עצמו.
 
-בשורה 3 כתוב מי תביא את המעיל, she. יש במשפט that ואחריו מי שיעשה את הפעולה, ולכן הפועל בא כמו שהוא: bring, בלי s.
+בשורה 3 כתוב מי תביא את המעיל, she. יש במשפט that של המלצה, ולכן הפועל בא כמו שהוא: bring, בלי s.
 
 גם שורה 4 היא חזרה על שיעור 5. אחרי decide ה-to היא חלק מהפועל, ולכן הפועל בא כמו שהוא: accept.
 
@@ -2254,19 +2348,22 @@ My manager suggested that I ___ a day off.
 
 | משפט | השלמה |
 | --- | --- |
-| The teacher told us ___ quiet. (be) | [{to be / being / be}] |
-| I'd suggest ___ a table in advance. (book) | [{booking / to book / you to book}] |
-| They urged him ___ the offer. (accept) | [{to accept / accepting / accept}] |
-| The school requires that every student ___ a uniform. (wear) | [{wear / wears / to wear}] |
+| The teacher told us ___ quiet. (be) | [{to be / being / be / that we be}] |
+| I'd suggest ___ a table in advance. (book) | [{booking / to book / you to book / to booking}] |
+| They encouraged her ___ for the position. (apply) | [{to apply / applying / apply / to applying}] |
+| The school requires that every student ___ a uniform. (wear) | [{wear / wears / to wear / will wear}] |
+| We hope that the bank ___ the loan. (approve) | [{approves / approve / to approve}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 המורה אמרה לנו לשתוק, ובשורה 3 הפצירו בו לקבל את ההצעה. הפעלים tell ו-urge באים עם אדם ואחריו to, ולכן כותבים to be בשורה 1, ו-to accept בשורה 3.
+בשורה 1 המורה אמרה לנו לשתוק, ובשורה 3 עודדו אותה להגיש מועמדות. הפעלים tell ו-encourage באים עם אדם ואחריו to, ולכן כותבים to be בשורה 1, ו-to apply בשורה 3.
 
 בשורה 2 לא כתוב מי יזמין את השולחן, ולכן הפועל בא ישר אחרי suggest ומקבל ing, וכותבים booking. אחרי suggest לא בא to ואחריו פועל, וגם לא אדם ואחריו to.
 
-בשורה 4 בית הספר דורש שכל תלמיד ילבש מדים. הפועל require הוא פועל של דרישה, ולכן אחרי that כותבים את מי שיעשה את הפעולה, ואחריו הפועל בא כמו שהוא: wear, בלי s גם אחרי every student.
+בשורה 4 בית הספר דורש שכל תלמיד ילבש מדים. הפועל require הוא פועל של דרישה, ולכן הפועל שאחרי that בא כמו שהוא: wear, בלי s ובלי will.
+
+בשורה 5 אנחנו רק מקווים שהבנק יאשר את ההלוואה. הפועל hope אינו פועל של המלצה, הצעה או דרישה, ולכן הפועל שאחרי that נכתב כרגיל. הבנק הוא נושא ביחיד, ולכן כותבים approves, עם s.
 
 </details>
 
@@ -2279,6 +2376,7 @@ My manager suggested that I ___ a day off.
 - א׳. My sister always suggests that he take the train.
 - ב׳. My sister always suggest that he take the train.
 - ג׳. My sister always suggests that he takes the train.
+- ד׳. My sister always suggests him to take the train.
 
 <details>
 <summary>פתח משוב</summary>
@@ -2288,6 +2386,7 @@ My manager suggested that I ___ a day off.
 - **א׳.** נכון. במשפט יש שני פעלים. מי שמציעה היא אחותי, נושא ביחיד, ולכן כותבים suggests, עם s. הפועל take בא אחרי that של הצעה, ולכן הוא בצורת הבסיס.
 - **ב׳.** בפועל של ההצעה עצמה, suggest, חסרה s. אחותי היא נושא ביחיד, ולכן צריך suggests. רק הפועל שבא אחרי that בא בצורת הבסיס.
 - **ג׳.** הפועל suggests תקין, אבל takes שגוי. אחותי מציעה לו לנסוע ברכבת, ולא מתארת עובדה, ולכן הפועל שאחרי that בא בצורת הבסיס, בלי s, גם כשהנושא שלו הוא he.
+- **ד׳.** המשפט הזה הוא תרגום מילולי של ״ממליצה לו לנסוע״, אבל אחרי suggest לא בא אדם ואחריו to.
 
 העיקרון:
 
@@ -2302,23 +2401,25 @@ My manager suggested that I ___ a day off.
 
 איזה משפט כתוב נכון?
 
-- א׳. The lender require that the guarantor signs in person.
-- ב׳. The lender requires that the guarantor sign in person.
-- ג׳. The lender requires that the guarantor signed in person.
+- א׳. The lender require that the guarantor sign in person.
+- ב׳. The lender requires that the guarantor signs in person.
+- ג׳. The lender says that the guarantor always sign in person.
+- ד׳. The lender insists that the guarantor signed in person.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** במשפט הזה שני הפעלים שגויים. לפועל require חסרה s, כי מי שדורש הוא המלווה, נושא ביחיד. לפועל sign נוספה s מיותרת, כי הוא בא אחרי that של דרישה, וצריך לבוא בצורת הבסיס.
-- **ב׳.** נכון. מי שדורש הוא המלווה, נושא ביחיד, ולכן כותבים requires, עם s. הערב הוא שצריך לחתום, אבל הפועל sign בא אחרי that של דרישה, ולכן הוא בצורת הבסיס.
-- **ג׳.** דרישה עוסקת במה שצריך לקרות, ולא במה שכבר קרה, ולכן הצורה signed, בעבר, לא מתאימה. אחרי that של דרישה הפועל בא בצורת הבסיס.
+- **א׳.** מי שדורש הוא המלווה, נושא ביחיד, ולכן הפועל של הדרישה עצמה צריך לקבל s, וצריך לכתוב requires. הפועל sign, שבא אחרי that, דווקא נכון.
+- **ב׳.** הפועל requires נכון, אבל המלווה דורש שהערב יחתום. לכן הפועל שאחרי that צריך לבוא בצורת הבסיס: sign, בלי s.
+- **ג׳.** המלווה רק מספר מה הערב עושה תמיד, ולא דורש דבר. לכן הפועל שאחרי that מתאים לנושא שלו, והיה צריך לכתוב signs, עם s.
+- **ד׳.** נכון. המשפט נראה חשוד, כי insist יכול להביע גם דרישה. אבל כאן המלווה טוען בתוקף שהערב כבר חתם בעצמו. המשפט מוסר מידע על מה שקרה, ולכן הפועל שאחרי that נכתב בעבר: signed.
 
 העיקרון:
 
-- הפועל הראשון, של הדרישה עצמה, מתאים לנושא שלו, ומקבל s כשהנושא ביחיד.
-- הפועל שבא אחרי that של המלצה או דרישה בא בצורת הבסיס.
+- הפועל הראשון תמיד מתאים לנושא שלו.
+- הפועל שאחרי that בא בצורת הבסיס רק כשהמשפט ממליץ, מציע או דורש. כשהמשפט מוסר מידע, הוא נכתב כרגיל.
 
 </details>
 
@@ -2333,19 +2434,21 @@ My manager suggested that I ___ a day off.
 Noa ___ to drafting contracts in English.
 
 - א׳. is used
-- ב׳. is getting used
-- ג׳. used
+- ב׳. used
+- ג׳. is getting used
+- ד׳. has gotten used
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ג׳**
 
 - **א׳.** המשפט היה תקין, אבל הוא היה אומר שנועה כבר רגילה לזה. לפי הנתונים, זה עדיין קשה לה.
-- **ב׳.** נכון. נועה עדיין מתרגלת, וההרגל נבנה בהדרגה. לכן כותבים getting לפני used, והפועל שאחרי to מקבל ing.
-- **ג׳.** כשאין לפני used מילה נוספת, המשפט אומר שמשהו היה נכון פעם, והיום כבר לא. זה לא המצב של נועה, וגם הפועל drafting לא מתאים לצירוף הזה.
+- **ב׳.** כשאין לפני used מילה נוספת, המשפט אומר שמשהו היה נכון פעם, והיום כבר לא. זה לא המצב של נועה, וגם הפועל drafting לא מתאים לצירוף הזה.
+- **ג׳.** נכון. נועה עדיין מתרגלת, וההרגל נבנה בהדרגה. לכן כותבים getting לפני used, והפועל שאחרי to מקבל ing.
+- **ד׳.** המשפט היה תקין, אבל הוא היה אומר שנועה כבר התרגלה, כלומר שההתרגלות הסתיימה. לפי הנתונים, היא עוד באמצע הדרך.
 
-העיקרון: הצירוף be used to אומר שההרגל כבר קיים. הצירוף get used to אומר שהוא עדיין נבנה. אחרי שניהם הפועל מקבל ing.
+העיקרון: הצירוף be used to אומר שההרגל כבר קיים. הצירוף is getting used to אומר שהוא עדיין נבנה. אחרי שניהם הפועל מקבל ing.
 
 </details>
 
@@ -2362,6 +2465,7 @@ The judge requires that every witness ___ present at nine.
 - א׳. be
 - ב׳. is
 - ג׳. to be
+- ד׳. will be
 
 <details>
 <summary>פתח משוב</summary>
@@ -2371,6 +2475,7 @@ The judge requires that every witness ___ present at nine.
 - **א׳.** נכון. השופטת דורשת שכל עד יהיה נוכח בתשע. הפועל בא אחרי that של דרישה, ולכן הוא בצורת הבסיס. צורת הבסיס של ״להיות״ היא be.
 - **ב׳.** הצורה is הייתה מתאימה אילו המשפט רק היה מספר שהעדים נוכחים. אבל השופטת דורשת שהם יהיו נוכחים, ולכן צריך לכתוב את צורת הבסיס.
 - **ג׳.** אחרי that כבר כתוב מי צריך להיות נוכח, וזה הנושא. אחרי הנושא בא הפועל עצמו, בלי to.
+- **ד׳.** בעברית אומרים ״דורשת שכל עד יהיה נוכח״, בעתיד. אבל באנגלית לא כותבים will אחרי that של דרישה.
 
 העיקרון: אחרי that של דרישה או של המלצה הפועל בא בצורת הבסיס. זה נכון גם לגבי הפועל ״להיות״, ולכן כותבים be, ולא is.
 
@@ -2437,6 +2542,7 @@ The judge requires that every witness ___ present at nine.
 - א׳. צריך ending, כי אפשר לכתוב the right to compensation.
 - ב׳. השורה תקינה.
 - ג׳. צריך למחוק את to, ולכתוב the right end.
+- ד׳. צריך לכתוב the right of end, כי אחרי right באה of.
 
 #### שאלה 2
 
@@ -2458,6 +2564,7 @@ The judge requires that every witness ___ present at nine.
 - א׳. הוא רגיל להעלות את שכר הדירה כל שנה, וכך הוא עושה גם היום.
 - ב׳. הוא מתרגל להעלות את שכר הדירה כל שנה.
 - ג׳. פעם הוא העלה את שכר הדירה כל שנה, והיום כבר לא.
+- ד׳. הוא השתמש בזכות שלו להעלות את שכר הדירה כל שנה.
 
 #### שאלה 4
 
@@ -2468,6 +2575,7 @@ The judge requires that every witness ___ present at nine.
 - א׳. We suggest you to ask for a cap on future rent increases.
 - ב׳. We suggest asking for a cap on future rent increases.
 - ג׳. We suggest to asking for a cap on future rent increases.
+- ד׳. We suggest that you to ask for a cap on future rent increases.
 
 #### שאלה 5
 
@@ -2478,6 +2586,7 @@ The judge requires that every witness ___ present at nine.
 - א׳. השורה תקינה.
 - ב׳. צריך keeping במקום to keep.
 - ג׳. צריך suggested במקום advised, כי זו המלצה.
+- ד׳. צריך keep בלי to, כמו inspect בשורה 14.
 
 #### שאלה 6
 
@@ -2487,9 +2596,9 @@ The judge requires that every witness ___ present at nine.
 
 | שורה | הצורה הנכונה |
 | --- | --- |
-| 9. We also recommend that your company ___ for a longer notice period. (ask) | [{ask / asks / to ask}] |
-| 10. The landlord's lawyer says that the building ___ new elevators. (need) | [{needs / need / to need}] |
-| 15. The inspection report suggests that the roof ___. (leak) | [{leaks / leak / to leak}] |
+| 9. We also recommend that your company ___ for a longer notice period. (ask) | [{ask / asks / to ask / will ask}] |
+| 10. The landlord's lawyer says that the building ___ new elevators. (need) | [{needs / need / is need}] |
+| 15. The inspection report suggests that the roof ___. (leak) | [{leaks / leak / leaking}] |
 
 #### שאלה 7
 
@@ -2498,8 +2607,9 @@ The judge requires that every witness ___ present at nine.
 איזו מילה בשורה 14 עלולה להיראות כמו טעות, אבל היא נכונה?
 
 - א׳. recommend
-- ב׳. manager
+- ב׳. move
 - ג׳. inspect
+- ד׳. that
 
 #### שאלה 8
 
@@ -2510,6 +2620,7 @@ The judge requires that every witness ___ present at nine.
 - א׳. צריך have בשורה 5, כי מדובר בשני ערבים.
 - ב׳. שתי השורות תקינות.
 - ג׳. צריך has בשורה 13, כי a number נראה כמו ״מספר אחד״.
+- ד׳. צריך have בשורה 5 ו-has בשורה 13.
 
 #### שאלה 9
 
@@ -2541,6 +2652,7 @@ The judge requires that every witness ___ present at nine.
 - **א׳.** נכון שאחרי the right to אפשר לשים דבר, למשל compensation, ״פיצוי״. בדרך כלל זה סימן שהפועל מקבל ing. אבל right היא אחת מארבע המילים של הסכמה, זכות וחובה שלמדת בשיעור 5, ואחריהן הפועל בא כמו שהוא.
 - **ב׳.** נכון. לבעל הבית יש זכות לסיים את החוזה בהודעה של 60 יום. אחרי the right to הפועל בא כמו שהוא, ולכן כותבים end.
 - **ג׳.** בלי to, הצירוף the right end לא אומר שלבעל הבית יש זכות לסיים את החוזה. אחרי right באה to, ואחריה הפועל.
+- **ד׳.** המילה of לא מתאימה כאן. כשכותבים מה מותר לבעל הבית לעשות, אחרי right באה to, ואחריה הפועל כמו שהוא.
 
 כך גם אחרי שלוש המילים האחרות של הסכמה, זכות וחובה: אחרי agree, אחרי obligation ואחרי be entitled to. אפשר לשים אחריהן דבר, ובכל זאת הפועל בא כמו שהוא.
 
@@ -2548,9 +2660,9 @@ The judge requires that every witness ___ present at nine.
 
 #### שאלה 2
 
-בשורה 2 אנחנו מצפים לדון בנקודות הפתוחות. אחרי הצירוף look forward to אפשר לשים דבר, למשל the meeting. לכן המילה to היא מילת יחס, והפועל שאחריה מקבל ing. כותבים discussing, ולא discuss.
+בשורה 2 אנחנו מצפים לדון בנקודות הפתוחות. אחרי הצירוף look forward to אפשר לשים דבר, למשל the meeting. לכן המילה to היא מילת יחס, והפועל שאחריה מקבל ing. כותבים discussing, ולא discuss. כך נראית השורה אחרי התיקון: We look forward to discussing the open points with you on Monday.
 
-בשורה 6 הצוות רגיל לעבוד מהמשרדים הנוכחיים. לפני used כתוב is, ולכן הפירוש הוא ״רגיל ל-״. גם בצירוף הזה to היא מילת יחס, ולכן הפועל שאחריה מקבל ing. כותבים working, ולא work.
+בשורה 6 הצוות רגיל לעבוד מהמשרדים הנוכחיים. לפני used כתוב is, ולכן הפירוש הוא ״רגיל ל-״. גם בצירוף הזה to היא מילת יחס, ולכן הפועל שאחריה מקבל ing. כותבים working, ולא work. כך נראית השורה אחרי התיקון: Your team is used to working from the current offices, so the move may take some time.
 
 בשתי השורות העברית מטעה. אומרים ״מצפים לדון״ ו״רגיל לעבוד״, עם למ״ד, בדיוק כמו ״רוצה לעבוד״. אחרי want הפועל באמת בא כמו שהוא, ולכן קל לכתוב אותו כך גם בשורות 2 ו-6.
 
@@ -2561,6 +2673,7 @@ The judge requires that every witness ___ present at nine.
 - **א׳.** כדי לומר שבעל הבית רגיל להעלות את שכר הדירה, היה צריך לכתוב לפני used צורה של ״להיות״, כמו is, ואחרי to היה צריך לבוא פועל עם ing. בשורה 7 אין לפני used צורה כזאת, והפועל בא בלי ing.
 - **ב׳.** כדי לומר שבעל הבית מתרגל להעלות את שכר הדירה, היה צריך לכתוב לפני used צורה של get, ואחרי to היה צריך לבוא פועל עם ing. גם get לא כתובה בשורה 7.
 - **ג׳.** נכון. בשורה 7 אין לפני used צורה של ״להיות״ או של get, ולכן הפירוש הוא ״פעם, והיום כבר לא״. אחרי used to במשמעות הזאת הפועל בא כמו שהוא, raise, ולכן השורה תקינה.
+- **ד׳.** מי שקורא את used כעבר של ״להשתמש״ עלול להבין כך. אבל בשורה 7 לא כתוב במה בעל הבית השתמש. אחרי used בא מיד to ופועל, ולכן הפירוש הוא ״פעם״.
 
 שורה 6, על הצוות שרגיל לעבוד מהמשרדים, ושורה 7, על בעל הבית, נראות דומות. אבל רק בשורה 6 כתוב is לפני used, ולכן רק בה הפועל מקבל ing.
 
@@ -2569,8 +2682,9 @@ The judge requires that every witness ___ present at nine.
 **תשובה נכונה - ב׳**
 
 - **א׳.** הפועל suggest לא בא עם אדם ואחריו to, ולכן הצירוף you to ask שגוי.
-- **ב׳.** נכון. המשפט לא אומר מי יבקש, ולכן הפועל בא ישר אחרי suggest ומקבל ing, כלומר asking.
+- **ב׳.** נכון. המשפט לא אומר מי יבקש, ולכן הפועל בא ישר אחרי suggest ומקבל ing, כלומר asking. כך נראית השורה אחרי התיקון: We suggest asking for a cap on future rent increases.
 - **ג׳.** אחרי suggest לא כותבים to לפני הפועל, גם לא לפני פועל עם ing.
+- **ד׳.** המילה that נוספה כמו שצריך, אבל לפני הפועל ask נשארה המילה to. אחרי that כותבים את מי שיבקש, ומיד אחריו את הפועל.
 
 אם רוצים לכתוב מי יבקש את התקרה להעלאות שכר הדירה, אפשר לתקן גם עם that. אחרי that כותבים את מי שיבקש, ואחריו את הפועל בלי to:
 
@@ -2583,10 +2697,11 @@ The judge requires that every witness ___ present at nine.
 - **א׳.** נכון. בשורה 11 יעצנו לסמנכ״ל הכספים לשמור עותק של ההתכתבות. הפועל advise בא עם אדם ואחריו to, ולכן השורה כתובה נכון.
 - **ב׳.** אחרי advise והאדם שמקבל את העצה לא בא פועל עם ing, אלא to ואחריה הפועל.
 - **ג׳.** גם suggest וגם advise מתאימים להצעה או לעצה, אבל suggest לא בא עם אדם ואחריו to. בשורה 11 כתוב אדם ואחריו to, ולכן מתאים בה advise.
+- **ד׳.** בשורה 14 הפועל בא בלי to, כי הוא בא אחרי recommend that. בשורה 11 אין that. אחרי advise כתוב האדם שמקבל את העצה, ולכן אחריו באה to.
 
 #### שאלה 6
 
-בשורה 9 אנחנו ממליצים שהחברה תבקש תקופת הודעה ארוכה יותר. הפועל בא אחרי that של המלצה, ולכן כותבים ask, בצורת הבסיס, בלי s. במייל כתוב asks, ולכן השורה שגויה.
+בשורה 9 אנחנו ממליצים שהחברה תבקש תקופת הודעה ארוכה יותר. הפועל בא אחרי that של המלצה, ולכן כותבים ask, בצורת הבסיס, בלי s. במייל כתוב asks, ולכן השורה שגויה. כך היא נראית אחרי התיקון: We also recommend that your company ask for a longer notice period.
 
 בשורה 10 עורך הדין רק מוסר מידע על הבניין, ולא ממליץ. לכן הפועל שאחרי that מתאים לנושא שלו. הנושא הוא הבניין, והוא ביחיד, ולכן כותבים needs. כך כתוב במייל, והשורה תקינה.
 
@@ -2599,8 +2714,9 @@ The judge requires that every witness ___ present at nine.
 **תשובה נכונה - ג׳**
 
 - **א׳.** המילה recommend מתאימה לנושא שלה, we, ולכן היא בלי s. אין בה שום דבר חשוד.
-- **ב׳.** המילה manager היא שם של תפקיד, ולא פועל. מדובר במנהל משרד אחד, ולכן היא כתובה ביחיד, ואין בה דבר חשוד.
-- **ג׳.** נכון. במשפט רגיל על מנהל משרד אחד היה כתוב inspects. אבל אנחנו ממליצים שהוא יבדוק את המקום, ולכן הפועל שאחרי that בא בצורת הבסיס, בלי s.
+- **ב׳.** המילה move יכולה להיות פועל, אבל כאן כתוב לפניה the, והיא שם: ״המעבר״. לכן אין סיבה לחפש בה סיומת של פועל.
+- **ג׳.** נכון. במשפט רגיל על מנהל משרד אחד היה כתוב inspects. אבל אנחנו ממליצים שהוא יבדוק את המקום, ולכן הפועל שאחרי that בא בצורת הבסיס, בלי s. השורה כולה תקינה: We recommend that your office manager inspect the space before the move.
+- **ד׳.** המילה that מחברת בין ההמלצה לבין מה שממליצים. היא כתובה במקום הרגיל שלה, לפני מי שיעשה את הפעולה, ואין בה דבר חשוד.
 
 גם שורה 9, שבה ממליצים שהחברה תבקש תקופת הודעה ארוכה יותר, בנויה כמו שורה 14. ההבדל הוא שבשורה 9 נוספה לפועל s בטעות, ובשורה 14 הפועל נכתב נכון.
 
@@ -2611,6 +2727,7 @@ The judge requires that every witness ___ present at nine.
 - **א׳.** המילה guarantors, ״ערבים״, כתובה ברבים ובאה מיד לפני הפועל, אבל היא לא הנושא. הנושא הוא each, ״כל אחד״, נושא ביחיד. לכן בשורה 5 צריך has, כמו שכתוב במייל.
 - **ב׳.** נכון. בשורה 5 הנושא הוא ״כל אחד מהערבים״, נושא ביחיד, ולכן כותבים has. בשורה 13 כמה דיירים התלוננו על הרעש. הצירוף a number of פירושו ״כמה״, ולכן הפועל בא ברבים, וכותבים have.
 - **ג׳.** המילים a number אמנם נראות כמו נושא ביחיד, אבל הצירוף a number of פירושו ״כמה״, ולא ״מספר אחד״. לכן בשורה 13 צריך have, כמו שכתוב במייל.
+- **ד׳.** זו החלפה של שתי צורות נכונות. בשורה 5 הנושא הוא ״כל אחד״, נושא ביחיד, ולכן has נכון. בשורה 13 מדובר בכמה דיירים, ולכן have נכון.
 
 #### שאלה 9
 
@@ -2618,11 +2735,11 @@ The judge requires that every witness ___ present at nine.
 
 > The list is attached. ✓
 
-רשימה אחת היא נושא ביחיד, ולכן כותבים is, ולא are. המילים שכיסינו רק מסבירות באיזו רשימה מדובר, ולכן הן לא משנות את הפועל.
+רשימה אחת היא נושא ביחיד, ולכן כותבים is, ולא are. המילים שכיסינו רק מסבירות באיזו רשימה מדובר, ולכן הן לא משנות את הפועל. כך נראית השורה אחרי התיקון: The list of repairs that the landlord promised is attached.
 
 #### שאלה 10
 
-שורה 12 מטילה על השוכר חובה לשלם את החשבונות. השוכר הוא נושא ביחיד, אבל הפועל בא אחרי פועל העזר shall, ולכן הנושא לא קובע את צורתו. כותבים pay, בצורת הבסיס, בלי s. כך גם אחרי must ו-will.
+שורה 12 מטילה על השוכר חובה לשלם את החשבונות. השוכר הוא נושא ביחיד, אבל הפועל בא אחרי פועל העזר shall, ולכן הנושא לא קובע את צורתו. כותבים pay, בצורת הבסיס, בלי s. כך גם אחרי must ו-will. כך נראית השורה אחרי התיקון: Under clause 12, the tenant shall pay all utility bills.
 
 </details>
 

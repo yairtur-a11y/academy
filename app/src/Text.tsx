@@ -438,6 +438,9 @@ function BlockView({ b }: { b: Block }) {
       // the English on the left, the Hebrew on the right. Hebrew cells keep their own direction.
       // A formula in code marks (`P`) is not English: such tables keep the right-to-left order.
       const leftToRight = b.rows.length > 0 && b.rows.every((r) => englishOnly(r[0]) && !/^`[^`]*`$/.test(r[0].trim()))
+      // A column that holds both Hebrew and English cells keeps them all on the right, under each other.
+      const mixed = b.head.map((_, j) => b.rows.some((r) => englishOnly(r[j] ?? '')) && b.rows.some((r) => /[֐-׿]/.test(r[j] ?? '')))
+      const sideOf = (j: number) => (mixed[j] ? { textAlign: 'right' as const } : undefined)
       const dirOf = (c: string) => (englishOnly(c) ? ltr(c) : leftToRight ? ({ dir: 'rtl' } as const) : {})
       return (
         <div className="table-wrap" role="region" aria-label="טבלה" tabIndex={0}>
@@ -449,7 +452,7 @@ function BlockView({ b }: { b: Block }) {
                     key={i}
                     scope="col"
                     {...dirOf(h)}
-                    style={leftToRight && englishOnly(b.rows[0][i] ?? '') ? { textAlign: 'left' } : undefined}
+                    style={leftToRight && !mixed[i] && englishOnly(b.rows[0][i] ?? '') ? { textAlign: 'left' } : undefined}
                   >
                     <Inline text={h} />
                   </th>
@@ -461,11 +464,11 @@ function BlockView({ b }: { b: Block }) {
                 <tr key={i} className={r[0].startsWith('סך הכול') ? 'total' : undefined}>
                   {r.map((c, j) =>
                     j === 0 ? (
-                      <th key={j} scope="row" {...dirOf(c)}>
+                      <th key={j} scope="row" {...dirOf(c)} style={sideOf(j)}>
                         <Inline text={c} />
                       </th>
                     ) : (
-                      <td key={j} className={b.align[j] ? 'num' : undefined} {...dirOf(c)}>
+                      <td key={j} className={b.align[j] ? 'num' : undefined} {...dirOf(c)} style={sideOf(j)}>
                         <Inline text={c} />
                       </td>
                     ),

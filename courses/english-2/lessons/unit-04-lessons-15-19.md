@@ -384,15 +384,17 @@
 - א׳. לכתוב where you keep the original agreement.
 - ב׳. לכתוב where are you keeping the original agreement.
 - ג׳. אין צורך לתקן. המשפט תקין.
+- ד׳. לכתוב where is the original agreement kept.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - א׳**
 
-- **א׳.** נכון. השאלה נמצאת בתוך הבקשה, אחרי Could you tell me, ולכן היא בנויה כמו משפט רגיל: קודם you, ואחריו keep.
+- **א׳.** נכון. השאלה נמצאת בתוך הבקשה, אחרי Could you tell me, ולכן היא בנויה כמו משפט רגיל: קודם you, ואחריו keep. כך נראה המשפט אחרי התיקון: Could you tell me where you keep the original agreement?
 - **ב׳.** הצירוף are you הוא סדר של שאלה שעומדת לבד. בתוך הבקשה you צריך לבוא לפני הפועל, כמו במשפט רגיל.
 - **ג׳.** השאלה נמצאת כאן בתוך הבקשה, ולכן do לא שייך לה. הוא בא רק בשאלה שעומדת לבד.
+- **ד׳.** המילה do אמנם נעלמה, אבל עכשיו is בא לפני the original agreement, וגם זה סדר של שאלה שעומדת לבד. בתוך הבקשה ההסכם צריך לבוא לפני is.
 
 העיקרון: שאלה שנמצאת בתוך משפט בנויה כמו משפט רגיל, כלומר קודם בא מי שמדובר בו ואחריו הפועל, בלי do, does או did.
 
@@ -402,21 +404,25 @@
 
 **מיומנות** · שאלה בתוך משפט: סדר המילים
 
-בחר את ההשלמה המתאימה, לפי המילים שבסוגריים. בחלק מהמשפטים השאלה עומדת לבד, ובחלקם היא נמצאת בתוך משפט אחר.
+בחר את ההשלמה המתאימה, לפי המילים שבסוגריים.
 
 | משפט | השלמה |
 | --- | --- |
-| Do you know where ___? (the file / be) | [{the file is / is the file}] |
-| Where ___? I can't find it. (the file / be) | [{is the file / the file is}] |
-| Could you tell me why ___ the offer yesterday? (the client / reject) | [{the client rejected / did the client reject / did the client rejected}] |
-| Why ___ the offer yesterday? (the client / reject) | [{did the client reject / the client rejected / did the client rejected}] |
+| Do you know where ___? (the hearing / take place) | [{the hearing takes place / does the hearing take place / takes place the hearing / the hearing take place}] |
+| Where ___, in Boston or in New York? (the hearing / take place) | [{does the hearing take place / the hearing takes place / does the hearing takes place / takes place the hearing}] |
+| Could you tell me why ___ the offer yesterday? (the client / reject) | [{the client rejected / did the client reject / did the client rejected / the client reject}] |
+| Why ___ the offer yesterday? (the client / reject) | [{did the client reject / the client rejected / did the client rejected / the client did reject}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 ובשורה 3 השאלה נמצאת בתוך משפט, אחרי Do you know ואחרי Could you tell me, ולכן היא בנויה כמו משפט רגיל: the file is ו-the client rejected. בשורה 3 מדובר בעבר. המילה did לא מופיעה בתוך משפט, ולכן הפועל עצמו מראה את העבר, rejected.
+בשורה 1 השאלה נמצאת בתוך משפט, אחרי Do you know, ולכן היא בנויה כמו משפט רגיל: קודם the hearing, ואחריו takes place. המילה does לא מופיעה, ולכן ה-s באה בפועל עצמו. בעברית אפשר לומר ״איפה מתקיים הדיון״, אבל באנגלית הפועל לא בא לפני הדיון.
 
-בשורה 2 ובשורה 4 השאלה עומדת לבד, בלי פתיחה לפניה, ולכן היא בנויה כשאלה ישירה: is בא לפני the file, ו-did בא לפני the client. אחרי did הפועל בא בצורת הבסיס, reject.
+בשורה 2 השאלה עומדת לבד, בלי פתיחה לפניה, ולכן היא בנויה כשאלה ישירה: does בא לפני the hearing, והפועל שאחריו בצורת הבסיס, take.
+
+בשורה 3 השאלה נמצאת בתוך משפט, אחרי Could you tell me, ומדובר בדחייה שהייתה אתמול. המילה did לא מופיעה בתוך משפט, ולכן הפועל עצמו מראה את העבר, rejected.
+
+בשורה 4 השאלה על אותה דחייה עומדת לבד, ולכן did בא לפני the client. המילה did כבר מראה את העבר, ולכן אחריה בא reject, בלי ed.
 
 </details>
 
@@ -430,18 +436,20 @@
 
 מה נכון לגבי המשפט?
 
-- א׳. צריך לכתוב who did sign the contract.
-- ב׳. צריך לכתוב who the contract signed.
-- ג׳. המשפט תקין כמו שהוא.
+- א׳. צריך לכתוב who did sign the contract, כי זו שאלה על העבר.
+- ב׳. צריך לכתוב who had signed the contract, כי החתימה קדמה לשאלה.
+- ג׳. צריך לכתוב who was signed the contract, כי מישהו חתם עליו.
+- ד׳. המשפט תקין כמו שהוא, ואין צורך לשנות בו דבר.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** בשאלה שנמצאת בתוך משפט did דווקא נעלם, ולא מתווסף. וגם כשהשאלה עומדת לבד אין בה did, כי who הוא מי שחתם.
-- **ב׳.** בסדר הזה יוצא שהחוזה חתם על מישהו. אבל who הוא מי שחתם, ולכן הוא נשאר לפני signed, והחוזה בא אחריו.
-- **ג׳.** נכון. במשפט הזה who הוא מי שחתם על החוזה, כלומר מי שעשה את הפעולה. לכן הוא כבר בא לפני הפועל, והסדר זהה בשאלה ישירה ובתוך משפט.
+- **א׳.** הפועל signed כבר מראה שמדובר בעבר, ולכן אין צורך להוסיף did. גם כשהשאלה עומדת לבד כותבים Who signed, כי who הוא מי שחתם.
+- **ב׳.** החתימה אכן קדמה לשאלה, אבל הפתיחה Do you know היא בהווה. הפועל עובר לזמן מוקדם יותר רק כשמספרים בעבר על שאלה שנשאלה, ולכן כאן נשאר signed.
+- **ג׳.** הצירוף was signed מתאים כשמדברים על החוזה, כי על החוזה חותמים. כאן who הוא האדם שחתם, כלומר מי שעשה את הפעולה, ולכן כותבים signed.
+- **ד׳.** נכון. במשפט הזה who הוא מי שחתם על החוזה, כלומר מי שעשה את הפעולה. לכן הוא כבר בא לפני הפועל, והסדר זהה בשאלה ישירה ובתוך משפט.
 
 העיקרון: כשהמילה who או המילה what היא מי שעשה את הפעולה, היא כבר באה לפני הפועל, ולכן הסדר לא משתנה גם בתוך משפט.
 
@@ -451,23 +459,27 @@
 
 **מיומנות** · דיווח על שאלה: צורת הפועל
 
-בתחילת כל שורה כתובה השאלה הישירה, ואחריה אותה שאלה בתוך משפט שהפתיחה שלו בהווה. הקלד במקום הריק את הצורה הנכונה של הפועל שבסוגריים, במילה אחת.
+בתחילת כל שורה כתובה השאלה הישירה, ואחריה אותה שאלה בתוך משפט אחר. הקלד את הצורה המתאימה של הפועל שבסוגריים. שמור על צורת הפועל שבשאלה הישירה, ושנה בה רק את מה שחייב להשתנות. בכל שורה חסרות מילה אחת או שתיים.
 
 | משפט | הצורה |
 | --- | --- |
 | Why did they leave so early? → I wonder why they ___ so early. (leave) | [left] |
-| When did the bank approve the loan? → Could you tell me when the bank ___ the loan? (approve) | [approved] |
 | What time does the hearing start? → Do you know what time the hearing ___? (start) | [starts] |
-| Where does the client live? → Could you tell me where the client ___? (live) | [lives] |
+| When will you finish the report? → Last month she asked me when I ___ the report, and I sent it to her a week later. (finish) | [would finish] |
+| When did the bank approve the loan? → Yesterday the client asked when the bank ___ the loan. (approve) | [had approved / approved] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בכל השורות הפתיחה בהווה, ולכן הפועל נשאר בזמן שלו. רק did או does נעלמים, כי השאלה נמצאת בתוך משפט.
+בכל השורות השאלה נמצאת בתוך משפט, ולכן did ו-does נעלמים. מה שקובע את זמן הפועל הוא הפתיחה.
 
-בשורה 1, על העזיבה המוקדמת, ובשורה 2, על אישור ההלוואה, did נעלם, והעבר עובר אל הפועל עצמו: left ו-approved.
+בשורה 1, על העזיבה המוקדמת, הפתיחה I wonder היא בהווה, ולכן הזמן לא משתנה. המילה did נעלמה, והעבר עובר אל הפועל עצמו: left.
 
-בשורה 3, על שעת הדיון, ובשורה 4, על מקום המגורים של הלקוח, does נעלם, וה-s עוברת אל הפועל עצמו: starts ו-lives.
+בשורה 2, על שעת הדיון, גם הפתיחה Do you know היא בהווה. המילה does נעלמה, וה-s עוברת אל הפועל עצמו: starts.
+
+בשורה 3, על הדו״ח, הפתיחה she asked היא בעבר, והדו״ח כבר נשלח. לכן will הופך ל-would, וכותבים would finish.
+
+בשורה 4, על אישור ההלוואה, הלקוח שאל אתמול, והאישור ניתן עוד לפני כן. לכן כותבים had approved. גם approved מתקבל, כי ברור שהאישור קדם לשאלה.
 
 </details>
 
@@ -480,6 +492,7 @@
 - א׳. We look forward to hear when your client will sign.
 - ב׳. We look forward to hearing when your client will sign.
 - ג׳. We look forward to hearing when will your client sign.
+- ד׳. We are look forward to hearing when your client will sign.
 
 <details>
 <summary>פתח משוב</summary>
@@ -489,6 +502,7 @@
 - **א׳.** הסדר נכון, אבל ב-look forward to המילה to היא מילת יחס, ולכן אחריה בא ing, כמו בשיעור 5.
 - **ב׳.** נכון. אחרי look forward to בא ing, ולכן כותבים hearing. אחרי when בא סדר רגיל, כלומר קודם your client ואחריו will sign.
 - **ג׳.** הצורה hearing נכונה, אבל will your client הוא סדר של שאלה. השאלה נמצאת בתוך המשפט, ולכן your client בא לפני will.
+- **ד׳.** המשך המשפט נכון, אבל בתחילתו יש are מיותר. הפועל look כבר כתוב בהווה, ולכן מספיק לכתוב We look forward.
 
 העיקרון: המילה will לא נעלמת בשאלה שנמצאת בתוך משפט. היא רק עוברת למקום שאחרי הנושא.
 
@@ -503,6 +517,7 @@
 - א׳. Could you let me know what do you suggest doing?
 - ב׳. Could you let me know what you suggest to do?
 - ג׳. Could you let me know what you suggest doing?
+- ד׳. Could you let me know what you suggest us to do?
 
 <details>
 <summary>פתח משוב</summary>
@@ -512,6 +527,7 @@
 - **א׳.** הצורה doing אחרי suggest נכונה, אבל do שייך לשאלה שעומדת לבד. השאלה מה הלקוח מציע נמצאת בתוך הבקשה, ולכן do נעלם.
 - **ב׳.** הסדר נכון, אבל אחרי suggest לא בא to ופועל. לפי הכלל משיעור 7, אחרי suggest בא ing.
 - **ג׳.** נכון. השאלה נמצאת בתוך הבקשה, ולכן הסדר רגיל: קודם you ואחריו suggest. ואחרי suggest בא ing, כמו בשיעור 7.
+- **ד׳.** בעברית אומרים ״מה אתה מציע לנו לעשות״, אבל אחרי suggest לא כותבים אדם ואחריו to ופועל. המבנה הזה מתאים ל-advise, ולא ל-suggest.
 
 העיקרון: בשאלה שנמצאת בתוך משפט בודקים גם את סדר המילים וגם את מה שבא אחרי כל פועל, כי טעות בסדר וטעות בצורת הפועל יכולות להופיע באותו משפט.
 
@@ -525,18 +541,20 @@
 
 איזה משפט כתוב נכון?
 
-- א׳. Do you know what time does the hearing start?
-- ב׳. Do you know what time starts the hearing?
-- ג׳. Do you know what time the hearing starts?
+- א׳. Do you know what time does the hearing start tomorrow?
+- ב׳. Do you know what time starts the hearing tomorrow?
+- ג׳. Do you know what time is the hearing starting tomorrow?
+- ד׳. Do you know what time the hearing starts tomorrow?
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ד׳**
 
 - **א׳.** המילה does שייכת לשאלה שעומדת לבד. השאלה על שעת הדיון נמצאת אחרי Do you know, ולכן does נעלם, וה-s עוברת אל הפועל, starts.
-- **ב׳.** באפשרות הזאת starts בא לפני the hearing, וזה לא הסדר של משפט רגיל. בתוך משפט the hearing בא קודם, ואחריו starts.
-- **ג׳.** נכון. השאלה נמצאת אחרי Do you know, ולכן היא בנויה כמו משפט רגיל: קודם the hearing, ואחריו starts.
+- **ב׳.** באפשרות הזאת starts בא לפני the hearing. בעברית אפשר לומר ״מתי מתחיל הדיון״, אבל באנגלית the hearing בא קודם, ואחריו starts.
+- **ג׳.** המילה is באה לפני the hearing, וזה סדר של שאלה שעומדת לבד. אחרי Do you know הדיון צריך לבוא לפני הפועל.
+- **ד׳.** נכון. השאלה נמצאת אחרי Do you know, ולכן היא בנויה כמו משפט רגיל: קודם the hearing, ואחריו starts.
 
 העיקרון: שאלה שנמצאת בתוך משפט בנויה כמו משפט רגיל, כלומר קודם בא מי שמדובר בו ואחריו הפועל, בלי do, does או did.
 
@@ -550,19 +568,19 @@
 
 | משפט | השלמה |
 | --- | --- |
-| Could you tell me what time ___? (the meeting / start) | [{the meeting starts / does the meeting start / does the meeting starts}] |
-| I'm not sure when ___ my email. (she / receive) | [{she received / did she receive / did she received}] |
-| Where did you work before you joined the firm? → He asked me where ___ before I joined the firm. (I / work) | [{I had worked / had I worked / did I work}] |
-| She asked when we ___ the report. (finish) | [{would finish / will we finish / would we finish}] |
+| Could you tell me what time ___? (the meeting / start) | [{the meeting starts / does the meeting start / does the meeting starts / the meeting start}] |
+| I'm not sure when ___ my email. (she / receive) | [{she received / did she receive / did she received / she receive}] |
+| Where did you work before you joined the firm? → He asked me where ___ before I joined the firm. (I / work) | [{I had worked / had I worked / did I work / I have worked}] |
+| How can the bank help? → The client asked us how ___ him. (the bank / help) | [{the bank could help / could the bank help / can the bank help / the bank could helped}] |
 
 <details>
 <summary>פתח משוב</summary>
 
 בשורה 1 ובשורה 2 הפתיחה בהווה, Could you tell me ו-I'm not sure, ולכן הפועל נשאר בזמן שלו. רק מחזירים את השאלה לסדר רגיל, בלי does ובלי did. בשורה 1 ה-s עוברת אל הפועל עצמו, starts. בשורה 2 העבר עובר אל הפועל עצמו, received.
 
-בשורה 3 הפתיחה בעבר, והעבודה במקום הקודם הייתה עוד לפני שהשאלה נשאלה, ולכן כותבים had worked, כמו העבר של העבר משיעור 11. האפשרות had I worked שגויה, כי זה סדר של שאלה.
+בשורה 3 הפתיחה בעבר, והעבודה במקום הקודם הייתה עוד לפני שהשאלה נשאלה, ולכן כותבים had worked, כמו העבר של העבר משיעור 11. האפשרות had I worked שגויה, כי זה סדר של שאלה. האפשרות have worked שגויה, כי have מחברת את העבודה להווה, והיא הסתיימה לפני שהצטרפת למשרד.
 
-בשורה 4 הפתיחה בעבר, והשאלה הייתה מתי נסיים את הדו״ח, כלומר שאלה על משהו שעוד לא קרה. לכן will הופך ל-would. בתוך משפט would בא אחרי we, ולא לפניו.
+בשורה 4 הפתיחה בעבר, ולכן can הופך ל-could. בתוך משפט could בא אחרי the bank, ולא לפניו. אחרי could הפועל בא בצורת הבסיס, help, כמו אחרי will.
 
 </details>
 
@@ -577,17 +595,19 @@ How much did the expert charge?
 אתה מעביר את השאלה שלה להנהלת החשבונות. איזה נוסח נכון?
 
 - א׳. Please tell me how much did the expert charge.
-- ב׳. Please tell me how much did the expert charged.
-- ג׳. Please tell me how much the expert charged.
+- ב׳. Please tell me how much the expert charged.
+- ג׳. Please tell me how much did the expert charged.
+- ד׳. Please tell me how much charged the expert.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ב׳**
 
 - **א׳.** זו השאלה המקורית, שהודבקה כמו שהיא אחרי הבקשה. בתוך משפט אחר לא משתמשים בסדר של שאלה, ולכן המילה did לא צריכה לבוא לפני הנושא, the expert.
-- **ב׳.** יש כאן שתי טעויות. המילה did יוצרת סדר של שאלה, שלא מתאים בתוך משפט אחר. וגם בשאלה רגילה כותבים אחרי did את הפועל כמו שהוא, charge, ולא charged.
-- **ג׳.** נכון. אחרי how much בא הנושא, the expert, ואחריו הפועל. המילה did ירדה, ולכן הפועל עצמו מראה שמדובר בעבר: charged.
+- **ב׳.** נכון. אחרי how much בא הנושא, the expert, ואחריו הפועל. המילה did ירדה, ולכן הפועל עצמו מראה שמדובר בעבר: charged.
+- **ג׳.** יש כאן שתי טעויות. המילה did יוצרת סדר של שאלה, שלא מתאים בתוך משפט אחר. וגם בשאלה רגילה כותבים אחרי did את הפועל כמו שהוא, charge, ולא charged.
+- **ד׳.** הצורה charged נכונה, אבל היא באה לפני the expert. כך אומרים בעברית, ״כמה גבה המומחה״. באנגלית המומחה בא קודם, ואחריו הפועל.
 
 העיקרון: כששאלה נכנסת לתוך משפט אחר, המילה did נעלמת, והפועל עצמו מקבל את צורת העבר.
 
@@ -604,6 +624,7 @@ How much did the expert charge?
 - א׳. Do you know who hired Dana?
 - ב׳. Do you know who Dana hired?
 - ג׳. Do you know who did Dana hire?
+- ד׳. Do you know who was hired by Dana?
 
 <details>
 <summary>פתח משוב</summary>
@@ -613,6 +634,7 @@ How much did the expert charge?
 - **א׳.** נכון. המילה who היא מי שעשה את הפעולה, ודנה היא מי שהתקבלה לעבודה. לכן הפועל בא מיד אחרי who, ודנה באה אחריו.
 - **ב׳.** המשפט הזה תקין, אבל הוא שואל דבר אחר: את מי דנה קיבלה לעבודה. כשדנה באה לפני הפועל, היא מי שעשתה את הפעולה.
 - **ג׳.** אחרי who בא באפשרות הזאת סדר של שאלה, עם did, והסדר הזה לא מתאים בתוך משפט אחר. וגם אחרי שמתקנים את הסדר ל-who Dana hired, המשפט שואל את מי דנה קיבלה לעבודה, ולא מי קיבל אותה.
+- **ד׳.** גם המשפט הזה תקין, אבל by Dana אומר שדנה היא מי שקיבלה מישהו אחר לעבודה. אתה רוצה לדעת מי קיבל אותה.
 
 העיקרון: בשאלה בתוך משפט, מי שבא לפני הפועל הוא מי שעושה את הפעולה. כשהמילה who היא מי שעושה את הפעולה, הפועל בא מיד אחריה.
 
@@ -629,17 +651,19 @@ The judge asked when the witness had left the country.
 מה השופט שאל בדיון, במילים שלו?
 
 - א׳. When will the witness leave the country?
-- ב׳. When did the witness leave the country?
-- ג׳. When does the witness leave the country?
+- ב׳. When does the witness leave the country?
+- ג׳. When did the witness leave the country?
+- ד׳. When is the witness leaving the country?
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ג׳**
 
 - **א׳.** בדיווח על שאלה כזאת היו כותבים would leave, כי בדיווח will הופך ל-would. הצורה had left מראה שהעזיבה קרתה לפני שהשופט שאל.
-- **ב׳.** נכון. השופט שאל על עזיבה שכבר קרתה. כשמספרים בעבר מה מישהו שאל, הפועל עובר לזמן אחד מוקדם יותר. לכן did leave שבשאלה של השופט הופך ל-had left.
-- **ג׳.** בדיווח על שאלה בהווה היו כותבים left, כי הפועל עובר לזמן אחד מוקדם יותר. הצורה had left מראה שהעזיבה קרתה לפני שהשופט שאל.
+- **ב׳.** בדיווח על שאלה בהווה היו כותבים left, כי הפועל עובר לזמן אחד מוקדם יותר. הצורה had left מראה שהעזיבה קרתה לפני שהשופט שאל.
+- **ג׳.** נכון. השופט שאל על עזיבה שכבר קרתה. כשמספרים בעבר מה מישהו שאל, הפועל עובר לזמן אחד מוקדם יותר. לכן did leave שבשאלה של השופט הופך ל-had left.
+- **ד׳.** השאלה הזאת עוסקת בעזיבה שמתוכננת לעתיד. בדיווח עליה is הופך ל-was, ולכן היו כותבים was leaving, ולא had left.
 
 העיקרון: הצורה had left בדיווח על שאלה מראה שהפעולה קרתה עוד לפני שהשאלה נשאלה.
 
@@ -850,7 +874,7 @@ The judge asked when the witness had left the country.
 
 כשמדברים על העתיד, גם אחרי unless כותבים את הפועל בהווה, בדיוק כמו אחרי if.
 
-**נסה עכשיו.** הכוונה: אם הלקוח לא יתנגד עד הצהריים, נגיש את הבקשה.
+**נסה עכשיו.** כוונת הכותב היא לומר שאם הלקוח לא יתנגד עד הצהריים, נגיש את הבקשה.
 
 השלם את המשפט בצורה הנכונה של הפועל object, ורק אז פתח את התשובה.
 
@@ -867,7 +891,7 @@ The judge asked when the witness had left the country.
 
 ### דוגמה מודרכת
 
-לפניך טיוטה של מייל ללקוח. במשפט על המוכר הכוונה היא שהסגירה תהיה בשבוע הבא אם המוכר לא יתנגד.
+לפניך טיוטה של מייל ללקוח. במשפט על המוכר כוונת הכותב היא לומר שהסגירה תהיה בשבוע הבא אם המוכר לא יתנגד.
 
 > If the bank ==will approve== the loan by Friday, we will sign on Monday. Unless the seller ==won't object==, the closing will take place next week. We will send you the deed as soon as the bank ==will confirm== the guarantee. If you have any questions, please call me. ✗
 
@@ -930,25 +954,25 @@ The judge asked when the witness had left the country.
 
 **מיומנות** · הפועל אחרי if ו-as soon as
 
-בחר את הצורה המתאימה. בשורה 2 הכוונה: ההצעה תפקע אם הקונה לא יענה עד יום שישי.
+בחר את הצורה המתאימה. בשורה 2 כוונת הדובר היא לומר שההצעה תפקע אם הקונה לא יענה עד יום שישי.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| If the client ___, we will start on Monday. (agree) | [{agrees / will agree / would agree}] |
-| Unless the buyer ___ by Friday, the offer will lapse. (respond) | [{responds / will respond / doesn't respond}] |
-| We'll wait here until the taxi ___. (arrive) | [{arrives / will arrive / would arrive}] |
-| Once the contract ___, the deposit will be released. (sign) | [{is signed / will be signed / signs}] |
+| If the client ___ our email tonight, we will start on Monday. (see) | [{sees / will see / would see / see}] |
+| Unless the buyer ___ by Friday, the offer will lapse. (respond) | [{responds / will respond / doesn't respond / won't respond}] |
+| We'll wait here until the taxi ___. (arrive) | [{arrives / will arrive / would arrive / arrived}] |
+| Once the contract ___, the deposit will be released. (sign) | [{is signed / will be signed / signs / has signed}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 הלקוח עוד לא הסכים, ואולי יסכים. המילה if פותחת תנאי על העתיד, ולכן בתנאי כותבים הווה, agrees.
+בשורה 1 הלקוח עוד לא ראה את המייל, ואולי יראה אותו הערב. המילה if פותחת תנאי על העתיד, ולכן בתנאי כותבים הווה. הלקוח הוא אדם אחד, ולכן הפועל מקבל s, sees.
 
-בשורה 2 המילה unless כבר אומרת ״אם לא״, ולכן doesn't respond היה הופך את המשמעות: ההצעה הייתה פוקעת דווקא אם הקונה כן יענה. הקונה עוד לא ענה, ואחרי unless כותבים את הפועל בהווה, ולכן הצורה הנכונה היא responds.
+בשורה 2 המילה unless כבר אומרת ״אם לא״, ולכן doesn't respond או won't respond היו הופכים את המשמעות: ההצעה הייתה פוקעת דווקא אם הקונה כן יענה. הקונה עוד לא ענה, ואחרי unless כותבים את הפועל בהווה, ולכן הצורה הנכונה היא responds.
 
-בשורה 3 המונית עוד לא הגיעה, אבל היא באמת תגיע. אחרי until כותבים את הפועל בהווה, ולכן הצורה הנכונה היא arrives, בלי will.
+בשורה 3 המונית עוד לא הגיעה. אחרי until כותבים את הפועל בהווה, ולכן הצורה הנכונה היא arrives, בלי will. הצורה arrived היא עבר, והמשפט We'll wait מדבר על העתיד.
 
-בשורה 4 המילה once פירושה ״לאחר ש-״, ואחריה כותבים את הפועל בהווה. אבל החוזה לא חותם על שום דבר, אלא חותמים עליו. לכן כותבים is ואחריו הצורה השלישית, is signed, כלומר ״נחתם״. הצורה will be signed היא עתיד, ולכן היא לא מתאימה אחרי once.
+בשורה 4 המילה once פירושה ״לאחר ש-״, ואחריה כותבים את הפועל בהווה. אבל החוזה לא חותם על שום דבר, אלא חותמים עליו. לכן כותבים is ואחריו הצורה השלישית, is signed, כלומר ״נחתם״. גם has signed וגם signs אומרים שהחוזה עצמו חתם. הצורה will be signed היא עתיד, ולכן היא לא מתאימה אחרי once.
 
 האפשרות עם would, בשורה 1 ובשורה 3, שגויה. המילה would היא צורת העבר של will, כמו בשיעור 15, והיא באה למשל כשמספרים בעבר מה מישהו שאל. בשתי השורות האלה מדברים על העתיד.
 
@@ -958,15 +982,16 @@ The judge asked when the witness had left the country.
 
 **מיומנות** · המשמעות של unless
 
-הכוונה: אם השוכר לא ישלם, המשכיר רשאי לבטל. בטיוטה כתוב:
+כוונת הכותב היא לומר שהמשכיר רשאי לבטל את חוזה השכירות אם השוכר לא ישלם. בטיוטה כתוב:
 
 > Unless the tenant doesn't pay the rent, the landlord may terminate the lease.
 
 מה נכון?
 
 - א׳. המשפט תקין כמו שהוא.
-- ב׳. צריך לכתוב will not pay במקום doesn't pay.
+- ב׳. צריך לכתוב will pay במקום doesn't pay.
 - ג׳. צריך לכתוב pays במקום doesn't pay.
+- ד׳. צריך לכתוב If במקום Unless, ו-pays במקום doesn't pay.
 
 <details>
 <summary>פתח משוב</summary>
@@ -974,8 +999,9 @@ The judge asked when the witness had left the country.
 **תשובה נכונה - ג׳**
 
 - **א׳.** המבנה תקין, אבל המשמעות הפוכה. המילה unless כבר אומרת ״אם לא״, ועם doesn't pay יוצא שהמשכיר רשאי לבטל דווקא אם השוכר כן ישלם.
-- **ב׳.** גם עם will not pay נשארת שלילה כפולה, והמשמעות עדיין הפוכה. ואחרי unless לא כותבים will כשמדברים על העתיד.
-- **ג׳.** נכון. המשכיר רשאי לבטל אם השוכר לא ישלם, והמילה unless כבר אומרת ״אם לא״. לכן כותבים אחריה את הפועל בהווה, בלי שלילה, pays.
+- **ב׳.** השלילה הכפולה אמנם נעלמה, אבל אחרי unless לא כותבים will כשמדברים על העתיד. כותבים את הפועל בהווה, כמו אחרי if.
+- **ג׳.** נכון. המשכיר רשאי לבטל אם השוכר לא ישלם, והמילה unless כבר אומרת ״אם לא״. לכן כותבים אחריה את הפועל בהווה, בלי שלילה. כך נראה המשפט אחרי התיקון: Unless the tenant pays the rent, the landlord may terminate the lease.
+- **ד׳.** בשינוי הזה נעלמות שתי השלילות, ויוצא שהמשכיר רשאי לבטל אם השוכר משלם. זה ההפך ממה שהכותב רוצה לומר. אם כותבים If, צריך להשאיר את doesn't pay.
 
 העיקרון: המילה unless פירושה ״אם לא״. כדי לומר ״אם לא״ על העתיד, כותבים אחריה פועל בהווה, בלי not, כי המילה כבר אומרת את זה.
 
@@ -985,38 +1011,27 @@ The judge asked when the witness had left the country.
 
 **מיומנות** · הפועל אחרי if ו-as soon as
 
-הקלד את הצורה של הפועל שבסוגריים: מילה אחת, או שתיים כשצריך.
+הקלד את הצורה המתאימה של הפועל שבסוגריים. בכל שורה חסרות בין מילה אחת לשלוש מילים.
 
 | משפט | הצורה |
 | --- | --- |
-| If the client ___ the offer, we will close the deal this week. (accept) | [accepts / has accepted] |
-| Unless the court ___ otherwise, the hearing will take place on Monday. (order) | [orders / has ordered] |
-| Before the client ___ the contract, please send me the final draft. (sign) | [signs / has signed] |
 | I'll send you a copy as soon as I ___ the signed version. (receive) | [receive / have received] |
+| Unless the court ___ otherwise, the hearing will take place on Monday. (order) | [orders / has ordered] |
+| The keys will be handed over once the full price ___. (pay) | [is paid / has been paid] |
+| Do you know yet when the final draft ___ ready? (be) | [will be] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בכל השורות מדובר בעתיד: הלקוח עוד לא קיבל את ההצעה, בית המשפט עוד לא הורה, הלקוח עוד לא חתם, והעותק החתום עוד לא הגיע. ובכל זאת, כותבים את הפועל בהווה, בלי will, אחרי המילים האלה:
+בכל השורות מדובר בעתיד, אבל לא בכולן המילה שלפני הפועל אומרת אותו דבר.
 
-- בשורה 1 אחרי if
-- בשורה 2 אחרי unless
-- בשורה 3 אחרי before
-- בשורה 4 אחרי as soon as
+בשורה 1 הצירוף as soon as אומר מתי אשלח את העותק, ולכן כותבים אחריו את הפועל בהווה, receive. אפשר גם have received, כדי להדגיש שהגרסה החתומה כבר תהיה אצלי.
 
-בשורות 1 עד 3 מי שמדובר בו הוא הלקוח או בית המשפט, ולכן לפועל בהווה מתווספת s, כמו בשיעור 1. בשורה 1 כותבים accepts, בשורה 2 כותבים orders, ובשורה 3 כותבים signs. בשורה 4 מי שמדובר בו הוא I, ולכן כותבים receive, בלי s.
+בשורה 2 המילה unless כבר אומרת ״אם לא״, ולכן אחריה בא הווה בלי שלילה, orders, עם s, כי בית המשפט הוא גוף אחד. אפשר גם has ordered, כלומר שעד יום שני כבר תהיה הוראה אחרת.
 
-בשורות 1, 2 ו-4 אפשר לכתוב גם has או have, ואחריהם את הצורה השלישית:
+בשורה 3 המחיר לא משלם, אלא מישהו משלם אותו. לכן כותבים is ואחריו הצורה השלישית, is paid. אחרי once כותבים הווה, ולכן לא כותבים will be paid. אפשר גם has been paid, כדי להדגיש שהתשלום יהיה גמור לפני המסירה.
 
-- בשורה 1 אפשר לכתוב has accepted.
-- בשורה 2 אפשר לכתוב has ordered.
-- בשורה 4 אפשר לכתוב have received.
-
-כך מדגישים שהפעולה תהיה גמורה לפני מה שכתוב בחלק עם will. למשל, בשורה 2 הצורה has ordered אומרת שעד יום שני כבר תהיה הוראה אחרת של בית המשפט.
-
-בשורה 3 גם has signed תקין, אבל הצורה signs טבעית יותר: את הטיוטה שולחים לפני החתימה, ולכן אין סיבה להדגיש שהחתימה תהיה גמורה.
-
-בשורה 2 המילה unless כבר אומרת ״אם לא״, ולכן אחריה בא orders, בלי שלילה.
+בשורה 4 המילה when פירושה ״מתי״. היא פותחת שאלה שנמצאת בתוך משפט: מתי הטיוטה הסופית תהיה מוכנה? בשאלה כזאת על העתיד כותבים will כרגיל, will be.
 
 </details>
 
@@ -1026,18 +1041,20 @@ The judge asked when the witness had left the country.
 
 באיזה משפט יש טעות?
 
-- א׳. If you have any questions, please call me.
+- א׳. I don't know if the buyer will agree to the new price.
 - ב׳. Unless the buyer objects, we will close on June 1.
 - ג׳. We will not sign until the bank will confirm the guarantee.
+- ד׳. The deposit may be released once the lease is signed.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - ג׳**
 
-- **א׳.** המשפט תקין. התנאי באמת יכול לקרות, ולכן אחרי if כתוב הווה, have. התוצאה היא בקשה, please call me, ולא צריך בה will.
-- **ב׳.** המשפט תקין. הכוונה היא שנסגור אם הקונה לא יתנגד. המילה unless כבר אומרת ״אם לא״, ולכן אחריה בא objects, בהווה ובלי שלילה.
-- **ג׳.** נכון, כאן הטעות. הבנק יאשר בעתיד, אבל אחרי until כותבים את הפועל בהווה. הנוסח הנכון הוא until the bank confirms the guarantee.
+- **א׳.** המשפט תקין. המילה if פירושה כאן ״האם״: אני לא יודע האם הקונה יסכים. אין כאן תנאי, ולכן כותבים אחריה will כרגיל.
+- **ב׳.** המשפט תקין. הוא אומר שנסגור אם הקונה לא יתנגד. המילה unless כבר אומרת ״אם לא״, ולכן אחריה בא objects, בהווה ובלי שלילה.
+- **ג׳.** נכון, כאן הטעות. הבנק יאשר בעתיד, אבל אחרי until כותבים את הפועל בהווה. כך נראה המשפט אחרי התיקון: We will not sign until the bank confirms the guarantee.
+- **ד׳.** המשפט תקין. על חוזה השכירות חותמים, ולכן כותבים is signed, ואחרי once זה כתוב בהווה. בתוצאה מותר לכתוב may במקום will.
 
 העיקרון: אחרי if של תנאי כותבים את הפועל בהווה, גם כשמדובר בעתיד. כך כותבים גם אחרי unless ואחרי מילים של זמן, כמו until. את will כותבים רק בתוצאה.
 
@@ -1051,18 +1068,20 @@ The judge asked when the witness had left the country.
 
 By the time the client signs on Wednesday, we ___ all the documents.
 
-- א׳. had reviewed
-- ב׳. will have reviewed
-- ג׳. have reviewed
+- א׳. will have reviewed
+- ב׳. had reviewed
+- ג׳. will have been reviewed
+- ד׳. have reviewed
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** הצורה had reviewed מתארת משהו שקרה לפני משהו אחר בעבר. אבל החתימה, שלפניה הבדיקה צריכה להיות גמורה, תהיה רק בעתיד, ביום רביעי.
-- **ב׳.** נכון. עד יום רביעי הבדיקה כבר תהיה גמורה, ולכן כותבים will have ואחריו הצורה השלישית, כמו בשיעור 12. אחרי by the time כתוב signs, בהווה, כי זה החלק שאומר מתי.
-- **ג׳.** הצורה have reviewed מחברת את הבדיקה להווה, כאילו כבר סיימנו אותה. אבל הבדיקה תהיה גמורה רק עד מועד בעתיד, יום רביעי.
+- **א׳.** נכון. עד יום רביעי הבדיקה כבר תהיה גמורה, ולכן כותבים will have ואחריו הצורה השלישית, כמו בשיעור 12. אחרי by the time כתוב signs, בהווה, כי זה החלק שאומר מתי.
+- **ב׳.** הצורה had reviewed מתארת משהו שקרה לפני משהו אחר בעבר. אבל החתימה, שלפניה הבדיקה צריכה להיות גמורה, תהיה רק בעתיד, ביום רביעי.
+- **ג׳.** הזמן נכון, אבל עם been יוצא שמישהו יבדוק אותנו. אנחנו אלה שבודקים את המסמכים, ולכן כותבים בלי been.
+- **ד׳.** הצורה have reviewed מחברת את הבדיקה להווה, כאילו כבר סיימנו אותה. אבל הבדיקה תהיה גמורה רק עד מועד בעתיד, יום רביעי.
 
 העיקרון: כדי לומר שמשהו יהיה גמור עד מועד בעתיד, כותבים will have ואחריו את הצורה השלישית.
 
@@ -1072,22 +1091,24 @@ By the time the client signs on Wednesday, we ___ all the documents.
 
 **מיומנות** · past perfect: מה קרה קודם
 
-הלקוח סיפר לנו משהו בשבוע שעבר. החתימה קרתה יומיים לפני שסיפר. השלם את המשפט:
+הלקוח סיפר לנו בשבוע שעבר שהוא חתם על החוזה. החתימה הייתה יומיים לפני שסיפר. השלם את המשפט:
 
 Last week the client told us that he ___ the contract two days earlier.
 
-- א׳. had signed
-- ב׳. has signed
-- ג׳. signs
+- א׳. has signed
+- ב׳. had been signed
+- ג׳. would sign
+- ד׳. had signed
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** נכון. הלקוח סיפר בעבר, והחתימה קרתה עוד לפני כן. לכן כותבים had ואחריו הצורה השלישית, had signed.
-- **ב׳.** הצורה has signed מחברת את החתימה להווה. אבל החתימה קרתה לפני רגע אחר בעבר, הרגע שבו הלקוח סיפר עליה.
-- **ג׳.** הצורה signs היא הווה, והחתימה כבר קרתה.
+- **א׳.** הצורה has signed מחברת את החתימה להווה. אבל החתימה קרתה לפני רגע אחר בעבר, הרגע שבו הלקוח סיפר עליה.
+- **ב׳.** הזמן נכון, אבל עם been יוצא שמישהו חתם על הלקוח. הלקוח הוא מי שחתם, ולכן כותבים had signed.
+- **ג׳.** הצורה would sign מתאימה כשמספרים על משהו שהיה אמור לקרות אחר כך. כאן החתימה הייתה יומיים לפני שהלקוח סיפר.
+- **ד׳.** נכון. הלקוח סיפר בעבר, והחתימה קרתה עוד לפני כן. לכן כותבים had ואחריו הצורה השלישית, had signed.
 
 העיקרון: כשמשהו קרה לפני משהו אחר בעבר, והסדר חשוב, כותבים had ואחריו את הצורה השלישית.
 
@@ -1099,30 +1120,24 @@ Last week the client told us that he ___ the contract two days earlier.
 
 **מיומנות** · הפועל אחרי if ו-as soon as
 
-השלם את המשפט:
+הקלד את הצורה המתאימה של הפועל שבסוגריים. בכל שורה חסרות בין מילה אחת לשלוש מילים.
 
-We will send the draft as soon as the client ___ its comments.
-
-- א׳. will send
-- ב׳. would send
-- ג׳. sends
+| משפט | הצורה |
+| --- | --- |
+| We will send the draft as soon as the client ___ us his comments. (send) | [sends / has sent] |
+| If the documents ___ by Thursday, we will have to postpone the signing. (not / arrive) | [don't arrive / do not arrive / haven't arrived / have not arrived] |
+| We will transfer the money when the deed ___. (register) | [is registered / has been registered] |
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+בשורה 1 הלקוח ישלח את ההערות רק בעתיד. בעברית אומרים ״ברגע שהלקוח ישלח״, ולכן קל לכתוב will. אבל אחרי as soon as כותבים את הפועל בהווה, sends. אפשר גם has sent, כדי להדגיש שההערות יגיעו לפני שנשלח את הטיוטה.
 
-- **א׳.** בעברית אומרים ״ברגע שהלקוח ישלח״, בעתיד, ולכן קל לכתוב will. אבל המילים as soon as אומרות מתי משהו יקרה בעתיד, ואחריהן כותבים את הפועל בהווה, בלי will.
-- **ב׳.** המילה would היא צורת העבר של will, כמו בשיעור 15, ובאה למשל כשמספרים בעבר מה מישהו שאל. הלקוח ישלח את ההערות רק בעתיד, ואחרי as soon as כותבים את הפועל בהווה, בלי will ובלי would.
-- **ג׳.** נכון. הלקוח ישלח את ההערות בעתיד, אבל אחרי as soon as כותבים את הפועל בהווה, ולכן sends. אפשר גם has sent, כלומר has ואחריו הצורה השלישית. כך מדגישים שההערות יגיעו לפני שנשלח את הטיוטה.
+בשורה 2 המילה if פותחת תנאי על העתיד: אולי המסמכים לא יגיעו עד יום חמישי. גם בשלילה כותבים בתנאי הווה, don't arrive, ולא won't arrive. אפשר גם haven't arrived, כלומר שביום חמישי המסמכים עוד לא יהיו כאן.
 
-העיקרון: כשמדברים על העתיד, כותבים את הפועל בהווה אחרי המילים האלה:
+בשורה 3 המילה when פירושה ״כאשר״, ולכן כותבים אחריה הווה. השטר לא רושם דבר, אלא מישהו רושם אותו, ולכן כותבים is registered. אפשר גם has been registered.
 
-- אחרי if, כשהיא פותחת תנאי
-- אחרי when, כשפירושה ״כאשר״
-- אחרי as soon as
-- אחרי until
-- אחרי unless
+העיקרון: כשמדברים על העתיד, כותבים את הפועל בהווה אחרי if של תנאי, אחרי when במובן ״כאשר״, ואחרי מילים של זמן כמו as soon as.
 
 </details>
 
@@ -1134,20 +1149,18 @@ We will send the draft as soon as the client ___ its comments.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
-| By the time you ___, we will have finished the meeting. (arrive) | [{arrive / will arrive / would arrive}] |
-| If it ___ tomorrow, the party will move indoors. (rain) | [{rains / will rain / rained}] |
-| We will not sign until the bank ___ the guarantee. (confirm) | [{confirms / will confirm / would confirm}] |
+| By the time you ___, we will have finished the meeting. (arrive) | [{arrive / will arrive / will have arrived / arrived}] |
+| I don't know if the judge ___ the motion next week. (approve) | [{will approve / approves / approve / will be approved}] |
+| If it ___ tomorrow, the party will move indoors. (rain) | [{rains / will rain / would rain / rain}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 המשפט אומר: כשתגיע, הפגישה כבר תהיה גמורה. המילים by the time אומרות מתי משהו יקרה בעתיד, ולכן אחריהן כותבים את הפועל בהווה, arrive.
+בשורה 1 המשפט אומר: כשתגיע, הפגישה כבר תהיה גמורה. המילים by the time אומרות מתי משהו יקרה בעתיד, ולכן אחריהן כותבים את הפועל בהווה, arrive. הצורה will have finished מתאימה רק לחלק השני, שאומר מה כבר יהיה גמור.
 
-בשורה 2 אולי יירד גשם מחר. המילה if פותחת תנאי על העתיד, ולכן כותבים בו הווה, rains. הצורה rained היא עבר, והגשם עוד לפנינו.
+בשורה 2 המילה if פירושה ״האם״: אני לא יודע האם השופט יאשר את הבקשה. אין כאן תנאי, אלא שאלה בתוך משפט, וההחלטה תהיה בשבוע הבא. לכן כותבים will approve. הצורה will be approved לא מתאימה, כי השופט הוא מי שמאשר.
 
-בשורה 3 הבנק עוד לא אישר. אחרי until כותבים את הפועל בהווה, ולכן הצורה הנכונה היא confirms. אפשר גם has confirmed, כדי להדגיש שהאישור יהיה גמור לפני החתימה.
-
-האפשרות עם would, בשורה 1 ובשורה 3, שגויה. המילה would היא צורת העבר של will, כמו בשיעור 15, והיא באה למשל כשמספרים בעבר מה מישהו שאל. בשתי השורות האלה מדברים על העתיד.
+בשורה 3 אולי יירד גשם מחר, ואז המסיבה תעבור פנימה. כאן if פותחת תנאי על העתיד, ולכן כותבים הווה, rains, עם s אחרי it.
 
 </details>
 
@@ -1155,20 +1168,22 @@ We will send the draft as soon as the client ___ its comments.
 
 **מיומנות** · המשמעות של unless
 
-הכוונה: אם הוא לא יתקשר, נצא בלעדיו. איזה משפט אומר את זה?
+כוונת הדובר היא לומר שאם הוא לא יתקשר, נצא בלעדיו. איזה משפט אומר את זה?
 
 - א׳. Unless he doesn't call, we'll leave without him.
 - ב׳. If he calls, we'll leave without him.
-- ג׳. Unless he calls, we'll leave without him.
+- ג׳. We won't leave without him unless he calls.
+- ד׳. Unless he calls, we'll leave without him.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ד׳**
 
 - **א׳.** המילה unless כבר אומרת ״אם לא״. עם doesn't call יוצא שנצא בלעדיו דווקא אם הוא כן יתקשר.
-- **ב׳.** במשפט הזה נצא בלעדיו אם הוא כן יתקשר, וזה ההפך מהכוונה.
-- **ג׳.** נכון. נצא בלעדיו אם הוא לא יתקשר, והמילה unless כבר אומרת ״אם לא״. לכן כותבים אחריה את הפועל בהווה, בלי שלילה, calls.
+- **ב׳.** במשפט הזה נצא בלעדיו אם הוא כן יתקשר, וזה ההפך ממה שהדובר רוצה לומר.
+- **ג׳.** המשפט תקין, אבל won't משנה את המשמעות: אם הוא לא יתקשר, לא נצא בלעדיו. הדובר רוצה לומר שבמקרה כזה כן נצא.
+- **ד׳.** נכון. נצא בלעדיו אם הוא לא יתקשר, והמילה unless כבר אומרת ״אם לא״. לכן כותבים אחריה את הפועל בהווה, בלי שלילה, calls.
 
 העיקרון: המילה unless כבר אומרת ״אם לא״. לכן, כדי לומר ״אם לא״, הפועל שבא אחריה כתוב בלי שלילה.
 
@@ -1185,17 +1200,19 @@ We will release the funds once the registry confirms the transfer.
 מה הלקוחה תבין מהמשפט?
 
 - א׳. המרשם כבר אישר את ההעברה, והכספים ישוחררו בקרוב.
-- ב׳. הכספים ישוחררו רק פעם אחת, ולא בכמה תשלומים.
-- ג׳. המרשם עוד לא אישר, והכספים ישוחררו אחרי שיאשר.
+- ב׳. המרשם עוד לא אישר, והכספים ישוחררו אחרי שיאשר.
+- ג׳. הכספים ישוחררו רק פעם אחת, ולא בכמה תשלומים.
+- ד׳. הכספים ישוחררו קודם, ורק אחר כך המרשם יאשר.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ב׳**
 
 - **א׳.** הפועל confirms אמנם כתוב בהווה, אבל הוא בא אחרי once. אחרי once במובן ״לאחר ש-״ ההווה יכול לתאר משהו שעוד לא קרה, והמילים We will release מראות שמדובר בעתיד. לכן המשפט לא אומר שהאישור כבר ניתן.
-- **ב׳.** המילה once יכולה לומר גם ״פעם אחת״. אבל במכתב ללקוחה בא אחריה משפט שלם, עם המרשם ועם הפועל confirms, ולכן פירושה ״לאחר ש-״.
-- **ג׳.** נכון. המילה once פירושה כאן ״לאחר ש-״. הפועל שאחריה כתוב בהווה, אבל הוא מדבר על אישור שיגיע בעתיד.
+- **ב׳.** נכון. המילה once פירושה כאן ״לאחר ש-״. הפועל שאחריה כתוב בהווה, אבל הוא מדבר על אישור שיגיע בעתיד.
+- **ג׳.** המילה once יכולה לומר גם ״פעם אחת״. אבל במכתב ללקוחה בא אחריה משפט שלם, עם המרשם ועם הפועל confirms, ולכן פירושה ״לאחר ש-״.
+- **ד׳.** שחרור הכספים אמנם כתוב ראשון במשפט, אבל הסדר בזמן נקבע לפי once. הדבר שכתוב אחריה, אישור המרשם, קורה קודם.
 
 העיקרון: אחרי once במובן ״לאחר ש-״ כותבים את הפועל בהווה, גם כשהדבר עוד לא קרה.
 
@@ -1205,24 +1222,26 @@ We will release the funds once the registry confirms the transfer.
 
 **מיומנות** · הפועל אחרי if ו-as soon as
 
-בטיוטה של מכתב ללקוח כתוב:
+הערעור עוד לא הוכרע. בטיוטה של מכתב ללקוח כתוב:
 
 If the appeal will fail, we will pay the costs.
 
-מה צריך לתקן?
+מה נכון לגבי המשפט?
 
 - א׳. צריך לכתוב fails במקום will fail.
 - ב׳. צריך לכתוב pay במקום will pay.
 - ג׳. צריך לכתוב would fail במקום will fail.
+- ד׳. המשפט תקין, כי הערעור יוכרע רק בעתיד.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - א׳**
 
-- **א׳.** נכון. הערעור אולי ייכשל בעתיד, אבל בחלק של התנאי, אחרי if, כותבים את הפועל בהווה. המילה will נשארת רק בתוצאה.
+- **א׳.** נכון. הערעור אולי ייכשל בעתיד, אבל בחלק של התנאי, אחרי if, כותבים את הפועל בהווה. המילה will נשארת רק בתוצאה. כך נראה המשפט אחרי התיקון: If the appeal fails, we will pay the costs.
 - **ב׳.** החלק עם will pay תקין. התשלום הוא התוצאה, והוא יהיה בעתיד, ולכן will נמצאת במקום הנכון. הטעות נמצאת בחלק שאחרי if.
 - **ג׳.** גם would לא מתאימה אחרי if במשפט הזה. הערעור באמת עלול להיכשל, ולכן כותבים בתנאי את הפועל בהווה: fails.
+- **ד׳.** הערעור אכן יוכרע רק בעתיד, אבל זו לא סיבה לכתוב will בתנאי. אחרי if של תנאי כותבים הווה גם כשמדובר בעתיד.
 
 העיקרון: בתנאי על משהו שבאמת יכול לקרות בעתיד, כותבים הווה אחרי if, ואת will כותבים בתוצאה.
 
@@ -1239,17 +1258,19 @@ When the courier ___ tomorrow, please ask him to wait.
 מה חסר במשפט?
 
 - א׳. will arrive
-- ב׳. arrives
-- ג׳. arrived
+- ב׳. arrived
+- ג׳. arrives
+- ד׳. arrive
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ג׳**
 
 - **א׳.** השליח אכן יגיע רק מחר, ולכן קל לכתוב will. אבל כאן when פירושה ״כאשר״, ואחריה כותבים את הפועל בהווה, גם כשמדובר בעתיד.
-- **ב׳.** נכון. השליח יגיע מחר, אבל when פירושה כאן ״כאשר״, ולכן הפועל שאחריה בהווה. השליח הוא אדם אחד, ולכן מוסיפים לפועל את האות s.
-- **ג׳.** הצורה arrived מספרת על הגעה שכבר קרתה. השליח יגיע רק מחר, ולכן כותבים הווה.
+- **ב׳.** הצורה arrived מספרת על הגעה שכבר קרתה. השליח יגיע רק מחר, ולכן כותבים הווה.
+- **ג׳.** נכון. השליח יגיע מחר, אבל when פירושה כאן ״כאשר״, ולכן הפועל שאחריה בהווה. השליח הוא אדם אחד, ולכן מוסיפים לפועל את האות s.
+- **ד׳.** ההווה נכון, אבל השליח הוא אדם אחד, ולכן הפועל צריך s.
 
 העיקרון: כשהמילה when פירושה ״כאשר״ ומדובר בעתיד, כותבים אחריה את הפועל בהווה.
 
@@ -1263,20 +1284,22 @@ When the courier ___ tomorrow, please ask him to wait.
 
 Unless the guarantor objects in writing by Friday, the loan will be extended.
 
-יום שישי עבר, והערב לא כתב לבנק דבר. מה קורה עם ההלוואה?
+יום שישי עבר. הערב התקשר לבנק ביום רביעי ואמר שהוא מתנגד, אבל לא כתב דבר. מה קורה עם ההלוואה לפי המכתב?
 
-- א׳. ההלוואה לא מוארכת, כי הערב לא נתן הסכמה.
-- ב׳. אי אפשר לדעת, עד שהערב יכתוב מה דעתו.
-- ג׳. ההלוואה מוארכת, כי הערב לא התנגד בזמן.
+- א׳. ההלוואה לא מוארכת, כי הערב הודיע לבנק שהוא מתנגד.
+- ב׳. אי אפשר לדעת, עד שהערב יכתוב לבנק מה דעתו.
+- ג׳. ההלוואה לא מוארכת, כי הערב לא נתן לבנק הסכמה.
+- ד׳. ההלוואה מוארכת, כי הערב לא התנגד בכתב בזמן.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** המכתב לא דורש הסכמה. הוא אומר שההלוואה תוארך, אלא אם כן הערב יתנגד בכתב. הערב לא התנגד, ולכן אין דבר שעוצר את ההארכה.
-- **ב׳.** המכתב קובע מה קורה גם כשהערב שותק. רק התנגדות בכתב עד יום שישי עוצרת את ההארכה, והתנגדות כזאת לא הגיעה.
-- **ג׳.** נכון. המילה unless פירושה ״אם לא״. אם הערב לא מתנגד בכתב עד יום שישי, ההלוואה מוארכת. הוא לא התנגד, ולכן היא מוארכת.
+- **א׳.** הערב אכן התנגד, אבל רק בטלפון. לפי המכתב רק התנגדות בכתב, in writing, עוצרת את ההארכה.
+- **ב׳.** המכתב קובע מה קורה גם כשהערב לא כותב. רק התנגדות בכתב עד יום שישי עוצרת את ההארכה, והתנגדות כזאת לא הגיעה.
+- **ג׳.** המכתב לא דורש הסכמה. הוא אומר שההלוואה תוארך, אלא אם כן הערב יתנגד בכתב.
+- **ד׳.** נכון. המילה unless פירושה ״אם לא״. אם הערב לא מתנגד בכתב עד יום שישי, ההלוואה מוארכת. התנגדות בכתב לא הגיעה, ולכן היא מוארכת.
 
 העיקרון: המילה unless פירושה ״אם לא״, או ״אלא אם כן״. התוצאה מתקיימת אם הדבר שכתוב אחרי unless לא קרה.
 
@@ -1551,10 +1574,10 @@ Unless the guarantor objects in writing by Friday, the loan will be extended.
 
 | משפט | השלמה |
 | --- | --- |
-| Is the office open on Sunday? → Do you know ___ open on Sunday? | [{if the office is / is the office / if is the office}] |
-| Did the client pay the deposit? → He asked ___ the deposit. | [{whether the client had paid / had the client paid / whether did the client pay}] |
-| When the contract ___ ready, I'll send you a copy. (be) | [{is / will be / would be}] |
-| Do you know when the contract ___ ready? (be) | [{will be / is being / be}] |
+| Is the office open on Sunday? → Do you know ___ open on Sunday? | [{if the office is / is the office / if is the office / if does the office}] |
+| Did the client pay the deposit? → He asked ___ the deposit. | [{whether the client had paid / had the client paid / whether did the client pay / whether had the client paid}] |
+| When the contract ___ ready, I'll send you a copy. (be) | [{is / will be / would be / will}] |
+| Do you know when the contract ___ ready? (be) | [{will be / will / is being / be}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -1563,9 +1586,9 @@ Unless the guarantor objects in writing by Friday, the loan will be extended.
 
 בשורה 3 אם מתרגמים את when לעברית, יוצא ״כאשר״: כשהחוזה יהיה מוכן, אשלח לך עותק. לכן אחרי when כותבים את הפועל בהווה, is.
 
-בשורה 4 אם מתרגמים את when לעברית, יוצא ״מתי״: האם אתה יודע מתי החוזה יהיה מוכן? זו שאלה בתוך משפט, ולא תנאי, ולכן כותבים will be. הצורה is being מתארת משהו שקורה ממש עכשיו, ולא מה שיקרה בעתיד. והצורה be לבדה לא יכולה לבוא אחרי the contract, כי חסרה לפניה מילה קטנה כמו will.
+בשורה 4 אם מתרגמים את when לעברית, יוצא ״מתי״: האם אתה יודע מתי החוזה יהיה מוכן? זו שאלה בתוך משפט, ולכן כותבים will be. הצורה is being מתארת משהו שקורה ממש עכשיו, ולא מה שיקרה בעתיד. והצורה be לבדה לא יכולה לבוא אחרי the contract, כי חסרה לפניה מילה קטנה כמו will.
 
-האפשרות עם would שגויה בשורה 3. המילה would היא צורת העבר של will, כמו בשיעור 15, והיא באה למשל כשמספרים בעבר מה מישהו שאל. כאן מדברים על העתיד.
+האפשרות will לבדה שגויה בשתי השורות על החוזה. המילה ready היא תואר ולא פועל, ולכן צריך לפניה צורה של be. האפשרות עם would שגויה בשורה 3. המילה would היא צורת העבר של will, כמו בשיעור 15, והיא באה למשל כשמספרים בעבר מה מישהו שאל. כאן מדברים על העתיד.
 
 </details>
 
@@ -1582,6 +1605,7 @@ Unless the guarantor objects in writing by Friday, the loan will be extended.
 - א׳. המשפט תקין, כי אחרי if כותבים הווה.
 - ב׳. צריך לכתוב will accept, כי if פירושה כאן ״האם״.
 - ג׳. צריך לכתוב accepted, כי המשפט נפתח בשלילה, don't know.
+- ד׳. צריך לכתוב would accept, כי ההחלטה עוד לא ודאית.
 
 <details>
 <summary>פתח משוב</summary>
@@ -1589,8 +1613,9 @@ Unless the guarantor objects in writing by Friday, the loan will be extended.
 **תשובה נכונה - ב׳**
 
 - **א׳.** הכלל שאחרי if כותבים הווה חל רק כש-if פותחת תנאי. במשפט הזה if לא פותחת תנאי, אלא שאלה: האם בית המשפט יקבל את הערעור?
-- **ב׳.** נכון. כששמים ״האם״ במקום if, יוצא משפט הגיוני: ״אנחנו עוד לא יודעים האם בית המשפט יקבל את הערעור״. לכן if פותחת כאן שאלה בתוך משפט, ולא תנאי. ההחלטה תהיה בעתיד, ולכן כותבים will accept.
+- **ב׳.** נכון. כששמים ״האם״ במקום if, יוצא משפט הגיוני: ״אנחנו עוד לא יודעים האם בית המשפט יקבל את הערעור״. לכן if פותחת כאן שאלה בתוך משפט, ולא תנאי. ההחלטה תהיה בעתיד. כך נראה המשפט אחרי התיקון: We don't know yet if the court will accept the appeal next month.
 - **ג׳.** השלילה בפתיחה לא משנה את זמן הפועל. ההחלטה עוד לפנינו, ולכן צריך עתיד, ולא עבר.
+- **ד׳.** ההחלטה אכן לא ודאית, אבל את זה כבר אומרות המילים We don't know yet. בשאלה על העתיד, אחרי פתיחה בהווה, כותבים will. המילה would הייתה מתאימה אילו הפתיחה הייתה בעבר.
 
 העיקרון: כש-if פירושה ״האם״, כותבים אחריה will כשמדובר בעתיד. כדי לבדוק, שמים ״האם״ במקום if, ורואים אם יוצא משפט הגיוני.
 
@@ -1600,27 +1625,23 @@ Unless the guarantor objects in writing by Friday, the loan will be extended.
 
 **מיומנות** · ״אם״ או ״האם״, ״כאשר״ או ״מתי״
 
-הקלד את הצורה של הפועל שבסוגריים: מילה אחת, או שתיים כשצריך.
+הקלד את הצורה המתאימה של הפועל שבסוגריים. בכל שורה חסרות מילה אחת או שתיים.
 
 | משפט | הצורה |
 | --- | --- |
 | We don't know yet if the bank ___ the loan next week. (approve) | [will approve / is approving] |
+| If the bank ___ the loan next week, we will sign on Thursday. (approve) | [approves] |
 | I'll send you a copy when the documents ___ ready. (be) | [are] |
-| Is the fee negotiable? → Could you tell me if the fee ___ negotiable? (be) | [is] |
 | Whether or not the client ___, we will file the claim. (agree) | [agrees / has agreed] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 אפשר לשים ״האם״ במקום if: ״אנחנו עוד לא יודעים האם הבנק יאשר את ההלוואה״. לכן if פירושה כאן ״האם״. ההחלטה תהיה בעתיד, ולכן כותבים will approve.
+בשורה 1 אפשר לשים ״האם״ במקום if: ״אנחנו עוד לא יודעים האם הבנק יאשר את ההלוואה״. לכן if פירושה כאן ״האם״. ההחלטה תהיה בעתיד, ולכן כותבים will approve. גם is approving מתקבל, כי באנגלית כותבים כך גם על דבר שכבר מתוכנן לעתיד. כשפשוט לא יודעים מה הבנק יחליט, will approve היא הבחירה הרגילה.
 
-גם is approving מתקבל בשורה 1. באנגלית כותבים כך גם על דבר שכבר מתוכנן לעתיד, למשל כשהבנק מתכנן לאשר את ההלוואה בשבוע הבא, ואנחנו עוד לא יודעים אם זה סופי. כשפשוט לא יודעים מה הבנק יחליט, will approve היא הבחירה הרגילה.
+בשורה 2 המשפט ״האם הבנק יאשר את ההלוואה, נחתום ביום חמישי״ לא הגיוני. לכן if פותחת תנאי, אף שגם כאן מדובר בשבוע הבא. בתנאי על העתיד כותבים הווה, approves.
 
-הצורה approves לא מתאימה בשורה 1. היא הייתה מתאימה אילו if הייתה פותחת תנאי, אבל כאן if פותחת שאלה. היא הייתה מתאימה גם לאירוע שהמועד שלו כבר קבוע בלוח הזמנים, כמו פגישה או דיון, אבל אישור ההלוואה הוא לא אירוע כזה.
-
-בשורה 2 המילה when פירושה ״כאשר״: אשלח עותק כשהמסמכים יהיו מוכנים. לכן כותבים הווה, are.
-
-בשורה 3 יש שאלת כן או לא בתוך בקשה, ולכן if פירושה ״האם״. אחריה בא סדר רגיל: קודם the fee, ואחריו is. המשפט נפתח ב-Could you tell me, שהוא בהווה, ולכן is נשאר בזמן שלו.
+בשורה 3 המילה when פירושה ״כאשר״: אשלח עותק כשהמסמכים יהיו מוכנים. לכן כותבים הווה, are.
 
 בשורה 4 הצירוף whether or not עומד בתחילת המשפט, ופירושו ״בין אם... ובין אם לא״. הוא פותח תנאי, ולכן כותבים אחריו הווה, agrees. גם has agreed נכון, ואז המשפט אומר: ״בין אם הלקוח כבר הסכים ובין אם לא״.
 
@@ -1633,17 +1654,19 @@ Unless the guarantor objects in writing by Friday, the loan will be extended.
 באיזה משפט יש טעות?
 
 - א׳. We will ask the landlord if he will agree to a shorter notice period.
-- ב׳. I'll call you as soon as the judge will decide.
-- ג׳. Do you know when the hearing will start?
+- ב׳. Do you know when the hearing will start?
+- ג׳. Whether or not the tenant pays, the lease will end in June.
+- ד׳. I'll call you as soon as the judge will decide.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ד׳**
 
 - **א׳.** המשפט תקין. אפשר לשים ״האם״ במקום if: ״נשאל את המשכיר האם יסכים לתקופת הודעה קצרה יותר״. לכן if פירושה כאן ״האם״, וכותבים אחריה will.
-- **ב׳.** נכון, כאן הטעות. הצירוף as soon as מציין זמן, ולא פותח שאלה, ולכן אחריו כותבים הווה: as soon as the judge decides.
-- **ג׳.** המשפט תקין. המילה when פירושה כאן ״מתי״, כלומר זו שאלה בתוך משפט, ולכן כותבים will start.
+- **ב׳.** המשפט תקין. המילה when פירושה כאן ״מתי״, כלומר זו שאלה בתוך משפט, ולכן כותבים will start.
+- **ג׳.** המשפט תקין. הצירוף whether or not פירושו כאן ״בין אם... ובין אם לא״. הוא פותח תנאי, ולכן הפועל pays כתוב בהווה.
+- **ד׳.** נכון, כאן הטעות. הצירוף as soon as מציין זמן, ולא פותח שאלה, ולכן אחריו כותבים הווה. כך נראה המשפט אחרי התיקון: I'll call you as soon as the judge decides.
 
 העיקרון: לפני שמוחקים will אחרי if או when, בודקים מה פירוש המילה. אם פירושה ״האם״ או ״מתי״, משאירים את will. אם היא פותחת תנאי, או שפירושה ״כאשר״, כותבים הווה.
 
@@ -1659,7 +1682,8 @@ Do you know whether the new associate ___ to working weekends?
 
 - א׳. is used
 - ב׳. used
-- ג׳. uses
+- ג׳. is using
+- ד׳. does use
 
 <details>
 <summary>פתח משוב</summary>
@@ -1668,7 +1692,8 @@ Do you know whether the new associate ___ to working weekends?
 
 - **א׳.** נכון. שואלים האם הוא רגיל לעבוד בסופי שבוע, ולכן כותבים be used to, כמו בשיעור 6. אחרי to בא working. ואחרי whether בא סדר רגיל: קודם the new associate, ואחריו is used.
 - **ב׳.** הצירוף used to פירושו ״פעם הוא נהג לעבוד״, ואחריו בא הפועל בצורת הבסיס, ולא working.
-- **ג׳.** הצירוף uses to לא קיים באנגלית במשמעות של הרגל.
+- **ג׳.** הצורה is using אומרת שהוא משתמש במשהו עכשיו. הצירוף שאומר ״רגיל ל-״ הוא תמיד used, ולפניו צורה של be.
+- **ד׳.** המילה does לא באה בשאלה שנמצאת בתוך משפט. חוץ מזה, כדי לומר ״רגיל ל-״ צריך צורה של be, ולא של do.
 
 העיקרון: כדי לומר ״רגיל ל-״, כותבים be used to, ואחריו ing.
 
@@ -1685,6 +1710,7 @@ Could you let us know whether you recommend that the client ___ the offer?
 - א׳. accepts
 - ב׳. accept
 - ג׳. to accept
+- ד׳. will accept
 
 <details>
 <summary>פתח משוב</summary>
@@ -1694,6 +1720,7 @@ Could you let us know whether you recommend that the client ___ the offer?
 - **א׳.** אחרי recommend that הפועל בא בצורת הבסיס, בלי s, גם אחרי the client. זו לא הצהרה על מה שהלקוח עושה, אלא המלצה.
 - **ב׳.** נכון. אחרי recommend that בא הפועל בצורת הבסיס, accept, כמו בשיעור 8. ואחרי whether בא סדר רגיל: קודם you, ואחריו recommend.
 - **ג׳.** אחרי recommend that לא בא to. אחרי that בא מי שמדובר בו, ואחריו הפועל בצורת הבסיס.
+- **ד׳.** המילה whether אמנם פותחת כאן שאלה, אבל השאלה היא על ההמלצה, ולא על מה שהלקוח יעשה. אחרי recommend that כותבים את צורת הבסיס, בלי will.
 
 העיקרון: אחרי recommend that הפועל בא בצורת הבסיס, בלי s ובלי to.
 
@@ -1712,17 +1739,19 @@ Is the deposit refundable?
 איך מבקשים את המידע הזה במייל?
 
 - א׳. Could you tell me is the deposit refundable?
-- ב׳. Could you tell me whether is the deposit refundable?
-- ג׳. Could you tell me whether the deposit is refundable?
+- ב׳. Could you tell me whether the deposit is refundable?
+- ג׳. Could you tell me whether is the deposit refundable?
+- ד׳. Could you tell me that the deposit is refundable?
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ב׳**
 
 - **א׳.** הלקוח שאל שאלת כן או לא, ולכן חסרה בתוך הבקשה מילה שפירושה ״האם״, כלומר if או whether. גם סדר המילים נשאר כמו בשאלה, כי is בא לפני the deposit.
-- **ב׳.** המילה whether נמצאת במקומה, אבל אחריה סדר המילים עדיין כמו בשאלה, כי is בא לפני the deposit.
-- **ג׳.** נכון. הלקוח שואל שאלת כן או לא, ולכן מוסיפים whether, שפירושה ״האם״. אחריה בא סדר של משפט רגיל: קודם the deposit, ואחריו is.
+- **ב׳.** נכון. הלקוח שואל שאלת כן או לא, ולכן מוסיפים whether, שפירושה ״האם״. אחריה בא סדר של משפט רגיל: קודם the deposit, ואחריו is.
+- **ג׳.** המילה whether נמצאת במקומה, אבל אחריה סדר המילים עדיין כמו בשאלה, כי is בא לפני the deposit.
+- **ד׳.** סדר המילים נכון, אבל המילה that פירושה ״ש-״, ולא ״האם״. כך יוצא שמבקשים מהנמען לומר שהפיקדון מוחזר, ולא שואלים אותו אם זה נכון.
 
 העיקרון: כששאלת כן או לא נכנסת לתוך משפט, מוסיפים if או whether, ואחריהן כותבים בסדר של משפט רגיל.
 
@@ -1741,6 +1770,7 @@ Has the court approved the settlement?
 - א׳. She asked if the court had approved the settlement.
 - ב׳. She asked had the court approved the settlement.
 - ג׳. She asked if had the court approved the settlement.
+- ד׳. She asked if the court would approve the settlement.
 
 <details>
 <summary>פתח משוב</summary>
@@ -1750,6 +1780,7 @@ Has the court approved the settlement?
 - **א׳.** נכון. השופטת שאלה שאלת כן או לא, ולכן מוסיפים if, שפירושה ״האם״. אחריה בא סדר רגיל: קודם the court, ואחריו had approved. המשפט נפתח ב-She asked, שהוא בעבר, ולכן has הופך ל-had, כמו בשיעור 15.
 - **ב׳.** חסרה מילה שפירושה ״האם״, כלומר if או whether, וסדר המילים נשאר כמו בשאלה, כי had בא לפני the court.
 - **ג׳.** המילה if נמצאת במקומה, אבל אחריה עדיין בא סדר של שאלה, כי had בא לפני the court.
+- **ד׳.** המשפט תקין, אבל הוא מספר על שאלה אחרת: האם בית המשפט יאשר את ההסדר בעתיד. השופטת שאלה אם האישור כבר ניתן, ולכן כותבים had approved.
 
 העיקרון: כששאלת כן או לא נכנסת לתוך משפט, מוסיפים if או whether, ואחריהן כותבים בסדר של משפט רגיל.
 
@@ -1759,21 +1790,21 @@ Has the court approved the settlement?
 
 **מיומנות** · דיווח על שאלה: צורת הפועל
 
-הצורה משתנה ממשפט למשפט. בחר את הצורה המתאימה.
+בתחילת כל שורה כתובה השאלה הישירה, ואחריה אותה שאלה בתוך משפט אחר. הקלד את הצורה המתאימה של הפועל שבסוגריים. שמור על צורת הפועל שבשאלה הישירה, ושנה בה רק את מה שחייב להשתנות. בכל שורה חסרות מילה אחת או שתיים.
 
-| משפט | הצורה הנכונה |
+| משפט | הצורה |
 | --- | --- |
-| Will you sign today? → Yesterday she asked whether I ___ that day. (sign) | [{would sign / would I sign / will sign}] |
-| Will you sign today? → She is asking whether you ___ today. (sign) | [{will sign / will you sign / would you sign}] |
-| Did the bank approve the loan? → He asked whether the bank ___ the loan. (approve) | [{had approved / did approved / would approve}] |
-| Did the bank approve the loan? → Do you know whether the bank ___ the loan? (approve) | [{approved / did approved / approve}] |
+| Will you sign today? → Yesterday she asked whether I ___ that day. (sign) | [would sign] |
+| Will you sign today? → She is asking whether you ___ today. (sign) | [will sign] |
+| Did the bank approve the loan? → He asked whether the bank ___ the loan. (approve) | [had approved / approved] |
+| Did the bank approve the loan? → Do you know whether the bank ___ the loan? (approve) | [approved / has approved] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 ובשורה 3 הפתיחה בעבר, כי מספרים על שאלה שנשאלה קודם. לכן הפועל עובר לזמן אחד מוקדם יותר: will הופך ל-would, ו-did approve הופך ל-had approved. בשורה 1 גם today הופך ל-that day, כי מספרים על יום אחר.
+בשורה 1 ובשורה 3 הפתיחה בעבר, כי מספרים על שאלה שנשאלה קודם. לכן הפועל עובר לזמן אחד מוקדם יותר: will הופך ל-would, ו-did approve הופך ל-had approved. בשורה 1 גם today הופך ל-that day, כי מספרים על יום אחר. בשורה 3 מתקבל גם approved, כי ברור שהאישור קדם לשאלה.
 
-בשורה 2 ובשורה 4 הפתיחה בהווה, is asking ו-Do you know, ולכן הפועל נשאר בזמן של השאלה עצמה. בשורה 2 השאלה על העתיד, ולכן נשאר will sign. בשורה 4 השאלה על העבר, Did the bank approve, ולכן כותבים approved.
+בשורה 2 ובשורה 4 הפתיחה בהווה, is asking ו-Do you know, ולכן הפועל נשאר בזמן של השאלה עצמה. בשורה 2 השאלה על העתיד, ולכן נשאר will sign. בשורה 4 השאלה על העבר, ולכן כותבים approved. מתקבל גם has approved, שמדגיש אם האישור ניתן עד עכשיו.
 
 בכל השורות השאלה נמצאת בתוך משפט, ולכן הסדר רגיל: קודם מי שמדובר בו, ואחריו הפועל. בשורה 3 ובשורה 4 גם did נעלם, והעבר עובר אל הפועל עצמו.
 
@@ -1783,22 +1814,24 @@ Has the court approved the settlement?
 
 **מיומנות** · ״אם״ או ״האם״, ״כאשר״ או ״מתי״
 
-אתה רוצה לדעת האם הלקוח יגיע לפגישה. איזה משפט כתוב נכון?
+אתה מזמין חדר לפגישה, ולכן אתה צריך לדעת כבר עכשיו האם הלקוח יגיע. איזה משפט מתאים?
 
 - א׳. Please let me know if will the client attend the meeting.
-- ב׳. Please let me know if the client will attend the meeting.
-- ג׳. Please let me know whether does the client attend the meeting.
+- ב׳. Please let me know whether does the client attend the meeting.
+- ג׳. Please let me know if the client attends the meeting.
+- ד׳. Please let me know if the client will attend the meeting.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ד׳**
 
 - **א׳.** המילה will נכונה במשפט הזה, אבל היא באה לפני the client, וזה סדר של שאלה שעומדת לבד. שאלה בתוך משפט בנויה כמו משפט רגיל: קודם הלקוח, ואחריו will.
-- **ב׳.** נכון. אתה רוצה לדעת האם הלקוח יגיע, ולכן if פירושה במשפט הזה ״האם״. זו שאלה בתוך משפט ולא תנאי, ולכן כותבים will, אחרי the client.
-- **ג׳.** המילה does באה רק בשאלה שעומדת לבד. בשאלה שנמצאת בתוך משפט לא כותבים אותה. וגם הפגישה בעתיד, ולכן צריך will.
+- **ב׳.** המילה does באה רק בשאלה שעומדת לבד. בשאלה שנמצאת בתוך משפט לא כותבים אותה. וגם הפגישה בעתיד, ולכן צריך will.
+- **ג׳.** המשפט תקין, אבל הוא אומר דבר אחר. עם attends המילה if פותחת תנאי, והבקשה היא להודיע לך רק במקרה שהלקוח מגיע. אתה צריך תשובה כבר עכשיו.
+- **ד׳.** נכון. אתה רוצה לדעת האם הלקוח יגיע, ולכן if פירושה במשפט הזה ״האם״. זו שאלה בתוך משפט ולא תנאי, ולכן כותבים will, אחרי the client.
 
-העיקרון: כש-if פירושה ״האם״, כותבים will כרגיל, והמילים באות בסדר של משפט רגיל: קודם הלקוח, ואחריו will.
+העיקרון: אחרי let me know מה שאתה רוצה לומר מכריע. כש-if פירושה ״האם״ ומדובר בעתיד, כותבים אחריה will, בסדר של משפט רגיל.
 
 </details>
 
@@ -1812,18 +1845,20 @@ Please let me know ___.
 
 מה חסר במשפט?
 
-- א׳. which documents the court has requested
-- ב׳. which documents has the court requested
-- ג׳. which the court has requested documents
+- א׳. which documents has the court requested
+- ב׳. which the court has requested documents
+- ג׳. which documents the court has requested
+- ד׳. which documents has requested the court
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ג׳**
 
-- **א׳.** נכון. המילים which documents פותחות את השאלה. אחריהן בא סדר של משפט רגיל: קודם the court, ואחריו has requested.
-- **ב׳.** זה סדר של שאלה שעומדת לבדה, עם has לפני הנושא, the court. כאן השאלה נמצאת בתוך בקשה, ולכן הנושא בא קודם.
-- **ג׳.** המילה documents שייכת ל-which, ויחד הן אומרות ״אילו מסמכים״. לכן לא מפרידים ביניהן, ושתיהן באות בהתחלה.
+- **א׳.** זה סדר של שאלה שעומדת לבדה, עם has לפני הנושא, the court. כאן השאלה נמצאת בתוך בקשה, ולכן הנושא בא קודם.
+- **ב׳.** המילה documents שייכת ל-which, ויחד הן אומרות ״אילו מסמכים״. לכן לא מפרידים ביניהן, ושתיהן באות בהתחלה.
+- **ג׳.** נכון. המילים which documents פותחות את השאלה. אחריהן בא סדר של משפט רגיל: קודם the court, ואחריו has requested.
+- **ד׳.** בעברית אפשר לומר ״אילו מסמכים ביקש בית המשפט״. באנגלית, כשהפועל בא לפני the court, יוצא שהמסמכים ביקשו משהו מבית המשפט.
 
 העיקרון: שאלה בתוך משפט נפתחת במילת השאלה עם הדבר ששואלים עליו, ואחריהם באים הנושא והפועל, בסדר של משפט רגיל.
 
@@ -1833,13 +1868,12 @@ Please let me know ___.
 
 **מיומנות** · שאלה בתוך משפט: סדר המילים
 
-אלה שלושה משפטים מתוך מייל על דירה שהתפנתה. באחד מהם סדר המילים שגוי.
-
-איזה משפט צריך לתקן?
+אלה ארבעה משפטים מתוך מיילים על דירה שהתפנתה. איזה משפט צריך לתקן?
 
 - א׳. When will the tenant return the keys?
 - ב׳. We need to know why did the tenant leave early.
 - ג׳. I asked the tenant where he was moving.
+- ד׳. Do you know who changed the locks?
 
 <details>
 <summary>פתח משוב</summary>
@@ -1847,8 +1881,9 @@ Please let me know ___.
 **תשובה נכונה - ב׳**
 
 - **א׳.** המשפט תקין. השאלה הזאת עומדת לבדה, ולכן היא נכתבת בסדר של שאלה, ו-will באה לפני הנושא, the tenant.
-- **ב׳.** נכון, כאן הטעות. השאלה נמצאת בתוך משפט שנפתח ב-We need to know. לכן צריך סדר של משפט רגיל: why the tenant left early.
+- **ב׳.** נכון, כאן הטעות. השאלה נמצאת בתוך משפט שנפתח ב-We need to know, ולכן צריך סדר של משפט רגיל. המילה did נעלמת, והפועל עצמו מראה את העבר. כך נראה המשפט אחרי התיקון: We need to know why the tenant left early.
 - **ג׳.** המשפט תקין. השאלה נמצאת בתוך משפט אחר, והיא כתובה בסדר של משפט רגיל: קודם he, ואחריו was moving.
+- **ד׳.** המשפט תקין. המילה who היא מי שהחליף את המנעולים, כלומר מי שעשה את הפעולה. לכן הפועל בא מיד אחריה, גם בתוך משפט.
 
 העיקרון: שאלה שעומדת לבדה נכתבת בסדר של שאלה. שאלה בתוך משפט אחר נכתבת בסדר של משפט רגיל.
 
@@ -1858,24 +1893,53 @@ Please let me know ___.
 
 **מיומנות** · ״אם״ או ״האם״, ״כאשר״ או ״מתי״
 
-את המילה if מתרגמים לפעמים ״אם״ של תנאי, ולפעמים ״האם״. אלה שלושה משפטים על מומחה שאמור להגיע לפגישה.
+את המילה if מתרגמים לפעמים ״אם״ של תנאי, ולפעמים ״האם״. כל ארבעת המשפטים תקינים, והם עוסקים במומחה שכותב חוות דעת.
 
 באיזה משפט פירוש המילה if הוא ״האם״?
 
-- א׳. We will start the meeting if the expert arrives early.
-- ב׳. If the expert arrives early, please offer him coffee.
-- ג׳. We don't know if the expert will arrive early.
+- א׳. Please check if the expert has sent his report.
+- ב׳. Please call the client if the expert cancels the meeting.
+- ג׳. If the expert has finished, please send me his report.
+- ד׳. We will start the meeting if the expert is ready.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** כאן if היא ״אם״ של תנאי. המשפט אומר מה יקרה אם המומחה יקדים. לכן הפועל שאחריה כתוב בהווה, arrives.
-- **ב׳.** כאן if היא ״אם״ של תנאי. מציעים למומחה קפה במקרה שהוא מקדים. לכן הפועל שאחריה כתוב בהווה, arrives.
-- **ג׳.** נכון. הדבר שלא יודעים הוא התשובה לשאלה ״האם המומחה יקדים?״. אין כאן תנאי, והמומחה יגיע בעתיד, ולכן כותבים אחרי if את will.
+- **א׳.** נכון. הדבר שצריך לבדוק הוא התשובה לשאלה ״האם המומחה שלח את חוות הדעת?״. אין כאן תנאי, אלא שאלה בתוך משפט.
+- **ב׳.** כאן if היא ״אם״ של תנאי. מתקשרים ללקוח רק במקרה שהמומחה מבטל את הפגישה. ״התקשר ללקוח האם המומחה מבטל״ הוא לא משפט הגיוני.
+- **ג׳.** כאן if היא ״אם״ של תנאי, אף שכתוב אחריה has finished. שולחים את חוות הדעת רק במקרה שהמומחה כבר סיים.
+- **ד׳.** כאן if היא ״אם״ של תנאי. המשפט אומר מה יקרה אם המומחה יהיה מוכן: הפגישה תתחיל.
 
-העיקרון: כשאפשר להחליף את if ב״האם״, יש כאן שאלה בתוך משפט, וכשמדובר בעתיד כותבים אחריה will. כשהיא ״אם״ של תנאי על העתיד, הפועל שאחריה בהווה.
+העיקרון: כשאפשר להחליף את if ב״האם״ ויוצא משפט הגיוני, יש כאן שאלה בתוך משפט. כשלא יוצא משפט הגיוני, זו ״אם״ של תנאי.
+
+</details>
+
+#### שאלה 8
+
+**מיומנות** · ״אם״ או ״האם״, ״כאשר״ או ״מתי״
+
+אתה לא צריך תשובה עכשיו. אתה רוצה שעמית יודיע לך רק במקרה שבית המשפט יקבל את הערעור, ואם הערעור יידחה, אין צורך להודיע.
+
+איזה משפט אומר את זה?
+
+- א׳. Please let me know whether the court will accept the appeal.
+- ב׳. Please let me know if the court will accept the appeal.
+- ג׳. Please let me know whether or not the court accepts the appeal.
+- ד׳. Please let me know if the court accepts the appeal.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ד׳**
+
+- **א׳.** המילה whether פירושה כאן ״האם״. המשפט מבקש תשובה לשאלה אם בית המשפט יקבל את הערעור, ולא עדכון רק במקרה אחד.
+- **ב׳.** עם will המילה if פירושה ״האם״, והמשפט מבקש תשובה כבר עכשיו. אתה רוצה עדכון רק אם הערעור יתקבל.
+- **ג׳.** הצירוף whether or not מבקש הודעה בכל מקרה, גם אם הערעור יידחה. אתה כתבת שבמקרה כזה אין צורך להודיע.
+- **ד׳.** נכון. אתה מבקש עדכון רק במקרה אחד, ולכן if פותחת כאן תנאי. בתנאי על העתיד כותבים את הפועל בהווה, accepts.
+
+העיקרון: אחרי let me know המילה if יכולה לומר ״האם״, ויכולה גם לפתוח תנאי. הפועל מראה למה התכוונת: will כשמבקשים תשובה, והווה כשמבקשים עדכון רק אם הדבר יקרה.
 
 </details>
 
@@ -2294,17 +2358,19 @@ Please let me know ___.
 The partner in charge of the two files never ___ late, does she?
 
 - א׳. arrive
-- ב׳. arriving
-- ג׳. arrives
+- ב׳. arrived
+- ג׳. is arriving
+- ד׳. arrives
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ד׳**
 
 - **א׳.** הנושא הוא the partner, שותפה אחת. המילים in charge of the two files רק מתארות אותה, ולא משנות את הפועל. לכן הפועל מקבל s, כמו בשיעור 1.
-- **ב׳.** למשפט צריך פועל בהווה. הצורה arriving לבדה אינה פועל של המשפט.
-- **ג׳.** נכון. הנושא הוא the partner, ולכן arrives. ה״נכון?״ does she מתאים. המשפט שלילי בגלל never, והפועל arrives בהווה ומקבל s, ולכן ה״נכון?״ בנוי עם does.
+- **ב׳.** הצורה arrived מתאימה לנושא, אבל היא בעבר. ה״נכון?״ שבסוף המשפט הוא does she, ולכן הפועל בהווה. אחרי arrived היה צריך לכתוב did she.
+- **ג׳.** ה״נכון?״ חוזר על המילה הקטנה שבמשפט. אחרי is arriving היה צריך לכתוב is she, אבל במשפט כתוב does she.
+- **ד׳.** נכון. הנושא הוא the partner, ולכן arrives. ה״נכון?״ does she מתאים. המשפט שלילי בגלל never, והפועל arrives בהווה ומקבל s, ולכן ה״נכון?״ בנוי עם does.
 
 העיקרון: הפועל מתאים לנושא, גם כשבין הנושא לבין הפועל יש מילים אחרות.
 
@@ -2318,10 +2384,10 @@ The partner in charge of the two files never ___ late, does she?
 
 | משפט | ״נכון?״ |
 | --- | --- |
-| Let's sign today, ___? | [{shall we / don't we / do we}] |
-| There's a hearing on Monday, ___? | [{isn't there / isn't it / wasn't there}] |
-| I'm late for the meeting, ___? | [{aren't I / isn't I / don't I}] |
-| I'm not late, ___? | [{am I / aren't I / do I}] |
+| Let's sign today, ___? | [{shall we / don't we / do we / isn't it}] |
+| There's a hearing on Monday, ___? | [{isn't there / isn't it / wasn't there / doesn't it}] |
+| I'm late for the meeting, ___? | [{aren't I / isn't I / don't I / wasn't I}] |
+| I'm not late, ___? | [{am I / aren't I / do I / isn't it}] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -2334,6 +2400,8 @@ The partner in charge of the two files never ___ late, does she?
 
 בשורה 4 המשפט שלילי, כי יש בו not. לכן ה״נכון?״ חיובי, והוא חוזר על המילה הקטנה am, שמסתתרת ב-I'm. כך מקבלים am I. הצירוף aren't I בא רק אחרי משפט חיובי.
 
+הצירוף isn't it שגוי בכל השורות. הוא מתאים רק אחרי משפט חיובי עם is, שמי שמדובר בו הוא it.
+
 </details>
 
 #### שאלה 3
@@ -2343,17 +2411,19 @@ The partner in charge of the two files never ___ late, does she?
 איזה משפט כתוב נכון, כולל סימן הפיסוק בסוף?
 
 - א׳. We would like to know whether the payment has been made?
-- ב׳. Could you confirm whether has the payment been made?
-- ג׳. Do you know whether the payment has been made?
+- ב׳. Do you know whether the payment has been made?
+- ג׳. Could you confirm whether has the payment been made?
+- ד׳. Please confirm whether the payment has made.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - ב׳**
 
 - **א׳.** הפתיחה We would like to know היא משפט רגיל, ולכן המשפט צריך להסתיים בנקודה ולא בסימן שאלה.
-- **ב׳.** הפתיחה Could you confirm היא שאלה, ולכן סימן השאלה בסוף נכון. אבל אחרי whether המילה has באה לפני the payment, וזה סדר של שאלה שעומדת לבד. בתוך משפט כותבים whether the payment has been made.
-- **ג׳.** נכון. הפתיחה Do you know היא שאלה, ולכן המשפט מסתיים בסימן שאלה. אחרי whether בא סדר רגיל: קודם the payment, ואחריו has been made.
+- **ב׳.** נכון. הפתיחה Do you know היא שאלה, ולכן המשפט מסתיים בסימן שאלה. אחרי whether בא סדר רגיל: קודם the payment, ואחריו has been made.
+- **ג׳.** הפתיחה Could you confirm היא שאלה, ולכן סימן השאלה בסוף נכון. אבל אחרי whether המילה has באה לפני the payment, וזה סדר של שאלה שעומדת לבד. בתוך משפט כותבים whether the payment has been made.
+- **ד׳.** הנקודה בסוף נכונה, וגם הסדר נכון. אבל התשלום לא עושה דבר, אלא מישהו משלם אותו. לכן צריך been, כמו בשיעור 10: has been made.
 
 העיקרון:
 
@@ -2367,25 +2437,25 @@ The partner in charge of the two files never ___ late, does she?
 
 **מיומנות** · ״נכון?״ בסוף משפט: חיובי או שלילי
 
-הקלד את ה״נכון?״ המתאים, בשתי מילים. בסוגריים כתובות המילים שמהן בונים אותו.
+הקלד את ה״נכון?״ המתאים, בשתי מילים.
 
 | משפט | ״נכון?״ |
 | --- | --- |
-| Your brother lives in New York, ___? (do / he) | [doesn't he] |
-| You can drive, ___? (can / you) | [can't you] |
-| We'll finish by six, ___? (will / we) | [won't we] |
-| Nothing has changed, ___? (have / it) | [has it] |
+| Your brother has a copy of the lease, ___? | [doesn't he] |
+| We'll finish by six, ___? | [won't we] |
+| Nothing has changed, ___? | [has it] |
+| Nobody called yesterday, ___? | [did they] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 אין מילה קטנה לפני lives. הפועל בהווה, ומי שמדובר בו הוא he, ולכן משתמשים ב-does. המשפט חיובי, ולכן מוסיפים שלילה: doesn't he.
+בשורה 1 המילה has היא הפועל היחיד במשפט, ופירושה ״יש לו״. במקרה כזה היא לא מילה קטנה, ולכן מוסיפים צורה של do. הפועל בהווה, מי שמדובר בו הוא he, והמשפט חיובי, ולכן כותבים doesn't he.
 
-בשורה 2 המילה הקטנה היא can, והמשפט חיובי. לכן מוסיפים שלילה: can't you.
+בשורה 2 הקיצור we'll פירושו we will, והמשפט חיובי. השלילה של will מתקצרת ל-won't, ולכן כותבים won't we.
 
-בשורה 3 הקיצור we'll פירושו we will, והמשפט חיובי. השלילה של will מתקצרת ל-won't, ולכן כותבים won't we.
+בשורה 3 המילה nothing הופכת את המשפט לשלילי, כי שום דבר לא השתנה. לכן ה״נכון?״ חיובי. המילה הקטנה היא has, כי אחריה בא changed, ועל nothing כותבים it. לכן ה״נכון?״ הוא has it.
 
-בשורה 4 המילה nothing הופכת את המשפט לשלילי, כי שום דבר לא השתנה. לכן ה״נכון?״ חיובי. המילה הקטנה היא has, ועל nothing כותבים it. לכן ה״נכון?״ הוא has it.
+בשורה 4 גם nobody הופכת את המשפט לשלילי, ולכן ה״נכון?״ חיובי. אין מילה קטנה לפני called, והפועל בעבר, ולכן משתמשים ב-did. על nobody כותבים they, ולכן ה״נכון?״ הוא did they.
 
 </details>
 
@@ -2393,25 +2463,28 @@ The partner in charge of the two files never ___ late, does she?
 
 **מיומנות** · ״נכון?״ או בקשה במייל רשמי
 
-בטיוטה של מכתב רשמי לצד השני יש שתי שורות:
+בטיוטה של מכתב רשמי לצד השני יש שלוש שורות:
 
 1. Could you please confirm that you received our letter?
 2. Could you confirm whether has your client signed the waiver?
+3. We would be grateful if you could confirm when the original will arrive.
 
 מה נכון?
 
-- א׳. שתי השורות תקינות.
-- ב׳. רק בשורה 2 יש טעות. צריך whether your client has signed the waiver.
-- ג׳. רק בשורה 1 יש טעות. צריך confirm did you receive our letter.
+- א׳. שלוש השורות תקינות, ואין צורך לשנות דבר.
+- ב׳. יש טעות בשורה 1. צריך לכתוב confirm did you receive our letter.
+- ג׳. יש טעות בשורה 2. צריך לכתוב whether your client has signed the waiver.
+- ד׳. יש טעות בשורה 3. היא צריכה להסתיים בסימן שאלה.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ג׳**
 
-- **א׳.** שורה 1 אכן תקינה, אבל בשורה 2 המילה has באה לפני your client, כמו בשאלה שעומדת לבד.
-- **ב׳.** נכון. אחרי whether המילים באות בסדר של משפט רגיל: קודם your client, ואחריו has signed. הפתיחה Could you confirm היא שאלה, ולכן סימן השאלה בסוף נשאר.
-- **ג׳.** שורה 1 תקינה. אחרי confirm that בא סדר של משפט רגיל, ולא שאלה עם did.
+- **א׳.** שורה 1 ושורה 3 אכן תקינות, אבל בשורה 2 המילה has באה לפני your client, כמו בשאלה שעומדת לבד.
+- **ב׳.** שורה 1 תקינה. אחרי confirm that בא סדר של משפט רגיל, ולא שאלה עם did.
+- **ג׳.** נכון. אחרי whether המילים באות בסדר של משפט רגיל: קודם your client, ואחריו has signed. הפתיחה Could you confirm היא שאלה, ולכן סימן השאלה בסוף נשאר. כך נראית השורה אחרי התיקון: Could you confirm whether your client has signed the waiver?
+- **ד׳.** שורה 3 תקינה. הפתיחה We would be grateful if you could confirm היא משפט רגיל, ולכן השורה מסתיימת בנקודה, גם כשהיא מבקשת מידע.
 
 העיקרון:
 
@@ -2424,20 +2497,22 @@ The partner in charge of the two files never ___ late, does she?
 
 **מיומנות** · to: לפני פעולה או לפני דבר
 
-איזה משפט כתוב נכון כולו?
+אתה רוצה לוודא שעמיתה כבר רגילה לעבוד עד מאוחר. איזה משפט כתוב נכון כולו?
 
-- א׳. You're used to working late, aren't you?
-- ב׳. You're used to work late, aren't you?
-- ג׳. You're used to working late, don't you?
+- א׳. You're used to work late, aren't you?
+- ב׳. You're used to working late, don't you?
+- ג׳. You used to working late, didn't you?
+- ד׳. You're used to working late, aren't you?
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** נכון. בצירוף be used to, ״רגיל ל-״, המילה to היא מילת יחס. אחרי מילת יחס בא ing, כמו בשיעור 5. המילה הקטנה היא are, שמסתתרת ב-You're, והמשפט חיובי. לכן כותבים aren't you.
-- **ב׳.** ה״נכון?״ תקין, אבל בצירוף be used to המילה to היא מילת יחס, ולכן אחריה בא ing, כמו בשיעור 5.
-- **ג׳.** הצורה working נכונה. אבל במשפט יש מילה קטנה, are, ולכן ה״נכון?״ חוזר עליה, ולא מוסיפים do.
+- **א׳.** ה״נכון?״ תקין, אבל בצירוף be used to המילה to היא מילת יחס, ולכן אחריה בא ing, כמו בשיעור 5.
+- **ב׳.** הצורה working נכונה. אבל במשפט יש מילה קטנה, are, ולכן ה״נכון?״ חוזר עליה, ולא מוסיפים do.
+- **ג׳.** חסרה צורה של be. בלי are הצירוף used to פירושו ״פעם נהגת״, ואחריו בא הפועל בצורת הבסיס, work, ולא working.
+- **ד׳.** נכון. בצירוף be used to, ״רגיל ל-״, המילה to היא מילת יחס. אחרי מילת יחס בא ing, כמו בשיעור 5. המילה הקטנה היא are, שמסתתרת ב-You're, והמשפט חיובי. לכן כותבים aren't you.
 
 העיקרון:
 
@@ -2460,15 +2535,17 @@ The partner in charge of the two files never ___ late, does she?
 - א׳. לכתוב didn't it.
 - ב׳. לכתוב didn't he.
 - ג׳. אין צורך לתקן. המשפט תקין.
+- ד׳. לכתוב wasn't it.
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - א׳**
 
-- **א׳.** נכון. אין מילה קטנה לפני rejected, והפועל בעבר, ולכן משתמשים ב-did. המשפט חיובי, ולכן מוסיפים שלילה: didn't. על בית המשפט כותבים it.
+- **א׳.** נכון. אין מילה קטנה לפני rejected, והפועל בעבר, ולכן משתמשים ב-did. המשפט חיובי, ולכן מוסיפים שלילה: didn't. על בית המשפט כותבים it. כך נראה המשפט אחרי התיקון: The court rejected the motion, didn't it?
 - **ב׳.** השלילה ו-did נכונים, אבל בית המשפט הוא גוף ולא אדם, ולכן כותבים עליו it.
 - **ג׳.** הצירוף isn't it מתאים רק אחרי משפט חיובי שהמילה הקטנה בו היא is, ושמי שמדובר בו הוא it. במשפט על בית המשפט אין is, אלא פועל בעבר, rejected.
+- **ד׳.** הזמן אמנם עבר, אבל אין במשפט was. הצירוף wasn't it היה מתאים אילו היה כתוב, למשל, was closed. כשאין מילה קטנה, מוסיפים צורה של do.
 
 העיקרון: ה״נכון?״ נבנה מהמשפט שלפניו. כשאין מילה קטנה, מוסיפים צורה של do לפי הזמן, ולא כותבים isn't it אחרי כל משפט.
 
@@ -2485,17 +2562,19 @@ The partner in charge of the two files never ___ late, does she?
 The client never pays on time, ___?
 
 - א׳. doesn't he
-- ב׳. does he
-- ג׳. isn't it
+- ב׳. is he
+- ג׳. does he
+- ד׳. isn't it
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ג׳**
 
 - **א׳.** המילה never הופכת את המשפט לשלילי, כי הלקוח אף פעם לא משלם בזמן. לכן ה״נכון?״ צריך לבוא בלי שלילה.
-- **ב׳.** נכון. בגלל המילה never המשפט שלילי, ולכן ה״נכון?״ חיובי. אין מילה קטנה לפני pays. הפועל בהווה, ועל הלקוח כותבים he, ולכן משתמשים ב-does.
-- **ג׳.** במשפט אין is, ומי שמדובר בו הוא הלקוח, כלומר אדם, ולא it.
+- **ב׳.** השלילה אכן ירדה, אבל אין במשפט is. הפועל הוא pays, בלי מילה קטנה לפניו, ולכן מוסיפים צורה של do.
+- **ג׳.** נכון. בגלל המילה never המשפט שלילי, ולכן ה״נכון?״ חיובי. אין מילה קטנה לפני pays. הפועל בהווה, ועל הלקוח כותבים he, ולכן משתמשים ב-does.
+- **ד׳.** במשפט אין is, ומי שמדובר בו הוא הלקוח, כלומר אדם, ולא it. חוץ מזה, אחרי never ה״נכון?״ בא בלי שלילה.
 
 העיקרון:
 
@@ -2508,14 +2587,14 @@ The client never pays on time, ___?
 
 **מיומנות** · ״נכון?״ בסוף משפט: חיובי או שלילי
 
-בחר את ה״נכון?״ המתאים.
+השלם כל משפט ב״נכון?״ שמתאים לו. בכל שורה חסרות שתי מילים.
 
 | משפט | ״נכון?״ |
 | --- | --- |
-| You've read the report, ___? | [{haven't you / didn't you / aren't you}] |
-| He doesn't like long meetings, ___? | [{does he / doesn't he / is he}] |
-| They left early, ___? | [{didn't they / haven't they / weren't they}] |
-| Hardly anyone objected, ___? | [{did they / didn't they / did it}] |
+| You've read the report, ___? | [haven't you] |
+| He doesn't like long meetings, ___? | [does he] |
+| They left early, ___? | [didn't they] |
+| Hardly anyone objected, ___? | [did they] |
 
 <details>
 <summary>פתח משוב</summary>
@@ -2536,18 +2615,18 @@ The client never pays on time, ___?
 
 **מיומנות** · ״נכון?״ בסוף משפט: חיובי או שלילי
 
-בחר את ה״נכון?״ המתאים. בשתי השורות הראשונות מופיעים זמנים משיעורים 11 ו-12. הזמן משיעור 11 אומר שמשהו כבר קרה לפני משהו אחר בעבר, והזמן משיעור 12 אומר שעד זמן מסוים בעתיד משהו כבר ייגמר.
+בחר את ה״נכון?״ המתאים.
 
 | משפט | ״נכון?״ |
 | --- | --- |
-| You had already left when she called, ___? | [{hadn't you / didn't you / weren't you}] |
-| By Friday, they'll have finished, ___? | [{won't they / haven't they / will they}] |
-| There weren't any problems, ___? | [{were there / weren't there / were they}] |
+| You had already left when she called, ___? | [{hadn't you / didn't you / haven't you / didn't she}] |
+| By Friday, they'll have finished, ___? | [{won't they / haven't they / don't they / won't have they}] |
+| There weren't any problems, ___? | [{were there / weren't there / were they / did there}] |
 
 <details>
 <summary>פתח משוב</summary>
 
-בשורה 1 המילה הקטנה היא had. כמו בשיעור 11, הצירוף had left אומר שמשהו קרה לפני משהו אחר בעבר: יצאת עוד לפני שהיא התקשרה. המשפט חיובי, ולכן כותבים hadn't you, ולא didn't you.
+בשורה 1 המילה הקטנה היא had. כמו בשיעור 11, הצירוף had left אומר שמשהו קרה לפני משהו אחר בעבר: יצאת עוד לפני שהיא התקשרה. המשפט חיובי, ולכן כותבים hadn't you, ולא didn't you. מבקשים לאשר שיצאת, ולא שהיא התקשרה, ולכן didn't she לא מתאים.
 
 בשורה 2 מופיע הזמן משיעור 12, והמשפט אומר שעד יום שישי הם כבר יסיימו. יש בו שתי מילים קטנות, והראשונה היא will, שמסתתרת ב-they'll. ה״נכון?״ חוזר רק על המילה הראשונה, והמשפט חיובי, ולכן כותבים won't they.
 
@@ -2563,20 +2642,22 @@ The client never pays on time, ___?
 
 You received our letter, didn't you?
 
-איך תנסח את זה במייל רשמי לעורכת הדין של הצד השני?
+איזה נוסח כתוב נכון ומתאים למייל רשמי לעורכת הדין של הצד השני?
 
-- א׳. You received our letter, didn't you?
-- ב׳. Could you please confirm that you received our letter?
+- א׳. Could you please confirm that you received our letter?
+- ב׳. You did receive our letter last week, didn't you?
 - ג׳. Could you please confirm did you receive our letter?
+- ד׳. We would be grateful if you could confirm that you received our letter?
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** ה״נכון?״ תקין, ובשיחה הוא טבעי. אבל במייל רשמי לצד השני עדיף לבקש אישור ישירות.
-- **ב׳.** נכון. במייל רשמי מבקשים מעורכת הדין לאשר שהמכתב התקבל, בבקשה ישירה ומנומסת. אחרי that בא סדר של משפט רגיל: קודם you, ואחריו received.
-- **ג׳.** אחרי confirm לא כותבים שאלה רגילה עם did. כותבים את המילה that, ואחריה סדר של משפט רגיל, כמו בתשובה ב׳.
+- **א׳.** נכון. במייל רשמי מבקשים מעורכת הדין לאשר שהמכתב התקבל, בבקשה ישירה ומנומסת. אחרי that בא סדר של משפט רגיל: קודם you, ואחריו received.
+- **ב׳.** ה״נכון?״ תקין, ובשיחה הוא טבעי. אבל במייל רשמי לצד השני עדיף לבקש אישור ישירות, במשפט שלם.
+- **ג׳.** אחרי confirm לא כותבים שאלה רגילה עם did. כותבים את המילה that, ואחריה סדר של משפט רגיל.
+- **ד׳.** הניסוח מתאים למייל רשמי, אבל סימן הפיסוק שגוי. הפתיחה We would be grateful היא משפט רגיל, ולכן המשפט צריך להסתיים בנקודה.
 
 העיקרון:
 
@@ -2593,18 +2674,20 @@ You received our letter, didn't you?
 
 איזה משפט כתוב נכון, כולל סימן הפיסוק בסוף?
 
-- א׳. Could you let me know whether the documents are ready?
-- ב׳. I would like to know whether the documents are ready?
+- א׳. I would like to know whether the documents are ready?
+- ב׳. Could you let me know whether the documents are ready?
 - ג׳. I wonder whether are the documents ready.
+- ד׳. Do you know whether the documents are ready.
 
 <details>
 <summary>פתח משוב</summary>
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ב׳**
 
-- **א׳.** נכון. הפתיחה Could you let me know היא שאלה, ולכן המשפט מסתיים בסימן שאלה. אחרי whether בא סדר רגיל: קודם the documents, ואחריו are.
-- **ב׳.** הסדר אחרי whether נכון, אבל הפתיחה I would like to know היא משפט רגיל, ולכן המשפט צריך להסתיים בנקודה.
+- **א׳.** הסדר אחרי whether נכון, אבל הפתיחה I would like to know היא משפט רגיל, ולכן המשפט צריך להסתיים בנקודה.
+- **ב׳.** נכון. הפתיחה Could you let me know היא שאלה, ולכן המשפט מסתיים בסימן שאלה. אחרי whether בא סדר רגיל: קודם the documents, ואחריו are.
 - **ג׳.** הנקודה בסוף נכונה, כי I wonder הוא משפט רגיל. אבל אחרי whether צריך סדר רגיל, כלומר קודם the documents ואחריו are.
+- **ד׳.** הסדר אחרי whether נכון, אבל הפתיחה Do you know היא שאלה, והקורא צריך לענות עליה. לכן המשפט צריך להסתיים בסימן שאלה.
 
 העיקרון:
 
@@ -2618,13 +2701,12 @@ You received our letter, didn't you?
 
 **מיומנות** · בקשת מידע במייל: סימן שאלה או נקודה
 
-אתה עובר על שלושה משפטים ממיילים שונים לפני השליחה. באחד מהם סימן הפיסוק שבסוף שגוי.
-
-איזה משפט צריך לתקן?
+אתה עובר על ארבעה משפטים ממיילים שונים לפני השליחה. באיזה משפט סימן הפיסוק שבסוף שגוי?
 
 - א׳. Can you tell us who will attend the signing?
 - ב׳. We are still checking who will attend the signing.
 - ג׳. Please tell us who will attend the signing?
+- ד׳. Could you please send us the signed copy by Friday.
 
 <details>
 <summary>פתח משוב</summary>
@@ -2633,9 +2715,10 @@ You received our letter, didn't you?
 
 - **א׳.** המשפט תקין. הוא נפתח ב-Can you, ולכן כולו שאלה. שאלה מסתיימת בסימן שאלה.
 - **ב׳.** המשפט תקין. הוא מספר מה אנחנו עושים ולא שואל את הקורא, ולכן הוא מסתיים בנקודה.
-- **ג׳.** נכון, במשפט הזה סימן הפיסוק שגוי. הפתיחה Please tell us היא משפט רגיל, ולא שאלה כמו Can you tell us. לכן המשפט צריך להסתיים בנקודה, גם כשיש בתוכו who.
+- **ג׳.** נכון, במשפט הזה סימן הפיסוק שגוי. הפתיחה Please tell us היא משפט רגיל, ולא שאלה כמו Can you tell us. לכן המשפט מסתיים בנקודה, גם כשיש בתוכו who. כך הוא נראה אחרי התיקון: Please tell us who will attend the signing.
+- **ד׳.** המשפט תקין. הוא מבקש מהקורא לעשות משהו, לשלוח עותק, ולא לתת מידע. בבקשה כזאת, גם כשהיא נפתחת ב-Could you, מקובלת באנגלית אמריקאית נקודה. גם סימן שאלה היה נכון.
 
-העיקרון: הפתיחה של המשפט קובעת את סימן הפיסוק. בקשה שנפתחת ב-Please tell us מסתיימת בנקודה, ושאלה שנפתחת ב-Can you מסתיימת בסימן שאלה.
+העיקרון: הפתיחה של המשפט קובעת את סימן הפיסוק. בקשה שנפתחת ב-Please tell us מסתיימת בנקודה, ושאלה שמבקשת מידע ונפתחת ב-Can you מסתיימת בסימן שאלה.
 
 </details>
 
@@ -2647,20 +2730,51 @@ You received our letter, didn't you?
 
 איזה משפט מתאים?
 
-- א׳. Your client has filed an appeal, right?
-- ב׳. Please confirm whether your client has filed an appeal.
-- ג׳. Please confirm that your client has filed an appeal.
+- א׳. Your client has filed an appeal, hasn't he?
+- ב׳. Please confirm that your client has filed an appeal.
+- ג׳. Please confirm whether has your client filed an appeal.
+- ד׳. Please confirm whether your client has filed an appeal.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ד׳**
+
+- **א׳.** ה״נכון?״ בנוי נכון, אבל זה סגנון של שיחה, והוא לא מתאים למייל רשמי. וחוץ מזה, המשפט מניח שהוגש ערעור, ורק מבקש אישור לכך.
+- **ב׳.** המשפט רשמי ותקין, אבל הוא אומר דבר אחר. עם that מבקשים אישור לכך שהוגש ערעור, כלומר מניחים שהוא הוגש.
+- **ג׳.** המילה whether מתאימה, אבל אחריה has בא לפני your client, וזה סדר של שאלה שעומדת לבד. אחרי whether הלקוח בא קודם, ואחריו has filed.
+- **ד׳.** נכון. המילה whether פירושה ״האם״. הבקשה רשמית, והיא משאירה את שתי התשובות פתוחות.
+
+העיקרון: במייל רשמי, כשלא יודעים מה התשובה, מבקשים מידע עם whether. המילה that מתאימה כשמבקשים אישור לדבר שכבר מניחים שהוא נכון.
+
+</details>
+
+#### שאלה 8
+
+**מיומנות** · ״נכון?״ בסוף משפט: חיובי או שלילי
+
+ברשימות לקראת שיחה עם לקוח כתוב:
+
+The suppliers have seldom answered on time, ___?
+
+איזה ״נכון?״ מתאים?
+
+- א׳. haven't they
+- ב׳. have they
+- ג׳. do they
+- ד׳. didn't they
 
 <details>
 <summary>פתח משוב</summary>
 
 **תשובה נכונה - ב׳**
 
-- **א׳.** זה סגנון של שיחה, והוא לא מתאים למייל רשמי. וחוץ מזה, המשפט מניח שהוגש ערעור, ורק מבקש אישור לכך.
-- **ב׳.** נכון. המילה whether פירושה ״האם״. הבקשה רשמית, והיא משאירה את שתי התשובות פתוחות.
-- **ג׳.** המשפט רשמי ותקין, אבל הוא אומר דבר אחר. עם that מבקשים אישור לכך שהוגש ערעור, כלומר מניחים שהוא הוגש.
+- **א׳.** המילה הקטנה have נכונה, אבל seldom פירושה ״לעתים רחוקות״, והיא הופכת את המשפט לשלילי. אחרי משפט שלילי ה״נכון?״ בא בלי שלילה.
+- **ב׳.** נכון. המילה הקטנה היא have, כי אחריה בא answered בצורה השלישית. המילה seldom הופכת את המשפט לשלילי, ולכן ה״נכון?״ בא בלי שלילה: have they.
+- **ג׳.** השלילה אכן ירדה, אבל צורה של do מוסיפים רק כשאין במשפט מילה קטנה. כאן יש have, ולכן ה״נכון?״ חוזר עליה.
+- **ד׳.** יש כאן שתי טעויות. במשפט יש כבר מילה קטנה, have, ולכן לא מוסיפים did. וגם השלילה מיותרת, כי seldom כבר הופכת את המשפט לשלילי.
 
-העיקרון: במייל רשמי, כשלא יודעים מה התשובה, מבקשים מידע עם whether. המילה that מתאימה כשמבקשים אישור לדבר שכבר מניחים שהוא נכון.
+העיקרון: קודם מוצאים את המילה הקטנה, ואחר כך בודקים אם המשפט שלילי. מילים כמו seldom הופכות אותו לשלילי גם בלי not.
 
 </details>
 
@@ -2727,11 +2841,12 @@ You received our letter, didn't you?
 
 **מיומנות** · שאלה בתוך משפט: סדר המילים
 
-באיזו מהשורות 2, 4 ו-14 יש טעות?
+באיזו מהשורות 2, 4, 8 ו-14 יש טעות?
 
 - א׳. שורה 4
 - ב׳. שורה 2
 - ג׳. שורה 14
+- ד׳. שורה 8
 
 #### שאלה 2
 
@@ -2749,33 +2864,34 @@ You received our letter, didn't you?
 
 **מיומנות** · המשמעות של unless
 
-בשורה 7 הכותבת רוצה לומר שאם לא נשמע מכם עד יום חמישי, נניח שיום שלישי מתאים. מה צריך לכתוב במקום don't hear?
+בשורה 7 כוונת הכותבת היא לומר שאם לא נשמע מכם עד יום חמישי, נניח שיום שלישי מתאים. מה צריך לכתוב במקום don't hear?
 
-- א׳. hear
-- ב׳. will hear
+- א׳. will hear
+- ב׳. won't hear
 - ג׳. אין צורך לשנות. הנוסח תקין.
+- ד׳. hear
 
 #### שאלה 4
 
 **מיומנות** · שאלת כן או לא בתוך משפט
 
-מה צריך לתקן בשורה 5?
+מה נכון לגבי שורה 5?
 
-- א׳. אין צורך לתקן. השורה תקינה.
-- ב׳. לכתוב whether did the seller sign the waiver.
-- ג׳. לכתוב whether the seller had signed the waiver.
+- א׳. השורה תקינה, ואין צורך לתקן אותה.
+- ב׳. צריך לכתוב whether did the seller sign the waiver.
+- ג׳. צריך לכתוב whether the seller had signed the waiver.
+- ד׳. צריך לכתוב whether the seller would sign the waiver.
 
 #### שאלה 5
 
 **מיומנות** · ״אם״ או ״האם״, ״כאשר״ או ״מתי״
 
-בשורה 8 בא will אחרי if, ובשורה 14 בא will אחרי when. בשורה 14 הכותבת רוצה לקבל כבר עכשיו את התאריך שבו המסמכים יהיו מוכנים.
+מה נכון לגבי המילה will בשורה 8 ובשורה 14?
 
-מה נכון?
-
-- א׳. בשתיהן צריך למחוק את will ולכתוב הווה.
-- ב׳. שתיהן תקינות.
+- א׳. בשתי השורות will במקומה, ואין צורך לשנות אותן.
+- ב׳. בשתי השורות צריך למחוק את will ולכתוב הווה.
 - ג׳. רק בשורה 14 צריך לתקן, ל-when the documents are ready.
+- ד׳. רק בשורה 8 צריך לתקן, ל-if our client's accountant joins.
 
 #### שאלה 6
 
@@ -2783,9 +2899,10 @@ You received our letter, didn't you?
 
 מה צריך לכתוב בסוף שורה 9 במקום doesn't he?
 
-- א׳. does he
-- ב׳. isn't he
+- א׳. isn't he
+- ב׳. does he
 - ג׳. אין צורך לשנות.
+- ד׳. didn't you
 
 #### שאלה 7
 
@@ -2796,6 +2913,7 @@ You received our letter, didn't you?
 - א׳. Could you confirm does the CFO ever attend these meetings in person?
 - ב׳. The CFO never attends these meetings in person, does he?
 - ג׳. Could you confirm that the CFO never attends these meetings in person?
+- ד׳. Could you confirm that the CFO doesn't never attend these meetings in person?
 
 #### שאלה 8
 
@@ -2803,9 +2921,10 @@ You received our letter, didn't you?
 
 מה נכון לגבי סימן הפיסוק בסוף שורה 4 ובסוף שורה 11?
 
-- א׳. שתי השורות תקינות.
-- ב׳. בשורה 11 צריך נקודה בסוף, ולא סימן שאלה.
-- ג׳. בשורה 4 צריך נקודה בסוף, ולא סימן שאלה.
+- א׳. בשתי השורות סימן השאלה נכון.
+- ב׳. רק בשורה 4 צריך נקודה במקום סימן שאלה.
+- ג׳. בשתי השורות צריך נקודה במקום סימן שאלה.
+- ד׳. רק בשורה 11 צריך נקודה במקום סימן שאלה.
 
 #### שאלה 9
 
@@ -2823,9 +2942,10 @@ You received our letter, didn't you?
 
 מה נכון לגבי bring בשורה 12?
 
-- א׳. צריך לכתוב brings, כי מדובר בלקוח אחד.
-- ב׳. צריך לכתוב will bring, כי הלקוח יביא את המסמך בעתיד.
-- ג׳. אין צורך לשנות. הנוסח תקין.
+- א׳. אין צורך לשנות. הנוסח תקין.
+- ב׳. צריך לכתוב brings, כי מדובר בלקוח אחד.
+- ג׳. צריך לכתוב will bring, כי הלקוח יביא את המסמך בעתיד.
+- ד׳. צריך לכתוב to bring, כי זו המלצה לעשות משהו.
 
 <details>
 <summary>פתח תשובות ומשוב אחרי שענית על כל השאלות</summary>
@@ -2837,6 +2957,7 @@ You received our letter, didn't you?
 - **א׳.** שורה 4, שבה הכותבת שואלת אם הבנק אישר את הערבות, תקינה. אחרי whether המילים באות בסדר של משפט רגיל: קודם the bank, ואחריו has approved.
 - **ב׳.** נכון. בשורה 2 השאלה ״מתי הלקוח שלך יהיה פנוי״ נמצאת בתוך בקשה, ולכן המילים שלה באות בסדר של משפט רגיל: קודם הלקוח, ואחריו הפועל. המילה will נשארת במשפט, אבל היא באה אחרי הלקוח ולא לפניו.
 - **ג׳.** שורה 14, שבה הכותבת שואלת מתי המסמכים יהיו מוכנים, תקינה. אחרי when המילים באות בסדר של משפט רגיל: קודם the documents, ואחריו will be.
+- **ד׳.** שורה 8, על רואה החשבון של הלקוח, תקינה. המילה if פירושה שם ״האם״, ולכן will מתאימה, והיא באה אחרי רואה החשבון, בסדר של משפט רגיל.
 
 כך נראית שורה 2 אחרי התיקון:
 
@@ -2858,11 +2979,12 @@ You received our letter, didn't you?
 
 #### שאלה 3
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ד׳**
 
-- **א׳.** נכון. המילה unless כבר אומרת ״אם לא״, ולכן אחריה כותבים את הפועל בהווה בלי שלילה: unless we hear from you.
-- **ב׳.** גם באפשרות הזאת אין יותר שלילה כפולה, אבל אחרי unless לא כותבים will כשמדברים על העתיד. כותבים את הפועל בהווה, כמו אחרי if של תנאי.
+- **א׳.** גם באפשרות הזאת אין יותר שלילה כפולה, אבל אחרי unless לא כותבים will כשמדברים על העתיד. כותבים את הפועל בהווה, כמו אחרי if של תנאי.
+- **ב׳.** גם ב-won't יש שלילה, ולכן השלילה הכפולה נשארת והמשמעות עדיין הפוכה. חוץ מזה, אחרי unless לא כותבים עתיד.
 - **ג׳.** המבנה של שורה 7 תקין, אבל המשמעות שלה הפוכה למה שהכותבת רוצה לומר. יש בה שתי שלילות, unless וגם don't, והן מבטלות זו את זו. לכן לפי הנוסח הזה נניח שיום שלישי מתאים דווקא אם כן נשמע מכם.
+- **ד׳.** נכון. המילה unless כבר אומרת ״אם לא״, ולכן אחריה כותבים את הפועל בהווה בלי שלילה, hear.
 
 כך נראית שורה 7 אחרי התיקון:
 
@@ -2875,6 +2997,7 @@ You received our letter, didn't you?
 - **א׳.** בשורה 5 המילה had באה לפני the seller, כמו בשאלה שעומדת לבד. אבל השאלה נמצאת בתוך משפט, ולכן המילים שלה צריכות לבוא בסדר של משפט רגיל.
 - **ב׳.** המילה did מתאימה רק לשאלה שעומדת לבד. כאן השאלה נמצאת בתוך משפט, ולכן לא כותבים did.
 - **ג׳.** נכון. מספרים מה הלקוח שאל, ולכן אחרי whether בא סדר רגיל: קודם the seller, ואחריו had signed. הפועל בפתיחה, asked, הוא בעבר. החתימה, אם הייתה, קרתה עוד לפני שהלקוח שאל, ולכן כותבים had signed.
+- **ד׳.** הסדר נכון, אבל would sign משנה את השאלה: האם המוכר יחתום בעתיד. מהמילים had signed שבטיוטה רואים שהלקוח שאל על חתימה שאולי כבר הייתה, ולכן צריך לתקן רק את הסדר.
 
 כך נראית שורה 5 אחרי התיקון:
 
@@ -2882,21 +3005,27 @@ You received our letter, didn't you?
 
 #### שאלה 5
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** הכלל שאחרי if ואחרי when כותבים הווה חל רק כשהן פותחות תנאי, או חלק של המשפט שאומר מתי משהו יקרה. בשורה 8 המילה if פירושה ״האם״, ובשורה 14 המילה when פירושה ״מתי״.
-- **ב׳.** נכון. בשורה 8 אפשר לשים ״האם״ במקום if: ״אנחנו עוד לא יודעים האם רואה החשבון של הלקוח שלנו יצטרף לפגישה״. בשורה 14 הכותבת מבקשת לדעת בדיוק מתי המסמכים יהיו מוכנים, כי היא צריכה את התאריך. לכן when פירושה ״מתי״. בשני המקרים זו שאלה בתוך משפט, והיא עוסקת בעתיד, ולכן כותבים will.
+- **א׳.** נכון. בשורה 8 אפשר לשים ״האם״ במקום if: ״אנחנו עוד לא יודעים האם רואה החשבון של הלקוח שלנו יצטרף לפגישה״. בשורה 14 הכותבת מבקשת לדעת בדיוק מתי המסמכים יהיו מוכנים, כי היא צריכה את התאריך. לכן when פירושה ״מתי״. בשני המקרים זו שאלה בתוך משפט, והיא עוסקת בעתיד, ולכן כותבים will.
+- **ב׳.** הכלל שאחרי if ואחרי when כותבים הווה חל רק כשהן פותחות תנאי, או חלק של המשפט שאומר מתי משהו יקרה. בשורה 8 המילה if פירושה ״האם״, ובשורה 14 המילה when פירושה ״מתי״.
 - **ג׳.** הנוסח when the documents are ready היה אומר ״הודיעו לי כשהמסמכים יהיו מוכנים״. גם זה משפט תקין, אבל הוא אומר משהו אחר. הכותבת מבקשת תאריך מדויק כבר עכשיו, ולכן when פירושה ״מתי״, ו-will נשאר.
+- **ד׳.** הצורה joins הייתה מתאימה אילו if הייתה פותחת תנאי. אבל שורה 8 לא אומרת מה יקרה אם רואה החשבון יצטרף. היא אומרת שעוד לא יודעים האם הוא יצטרף, ולכן כותבים will join.
 
 לפני שמוחקים will אחרי if או when, בודקים מה המילה אומרת במשפט. אם פירושה ״האם״ או ״מתי״, והשאלה עוסקת בעתיד, משאירים את will.
 
 #### שאלה 6
 
-**תשובה נכונה - א׳**
+**תשובה נכונה - ב׳**
 
-- **א׳.** נכון. המילה never הופכת את המשפט לשלילי, ולכן ה״נכון?״ חיובי. אין מילה קטנה לפני attends, ולכן מוסיפים צורה של do. הפועל בהווה, ועל סמנכ״ל הכספים כותבים כאן he. לכן הצורה המתאימה היא does, וה״נכון?״ כולו הוא does he.
-- **ב׳.** במשפט אין is. כשאין מילה קטנה, מוסיפים צורה של do, ולא is.
+- **א׳.** במשפט אין is. כשאין מילה קטנה, מוסיפים צורה של do, ולא is. חוץ מזה, המשפט שלילי בגלל never, ולכן ה״נכון?״ בא בלי שלילה.
+- **ב׳.** נכון. המילה never הופכת את המשפט לשלילי, ולכן ה״נכון?״ חיובי. אין מילה קטנה לפני attends, ולכן מוסיפים צורה של do. הפועל בהווה, ועל סמנכ״ל הכספים כותבים כאן he. לכן הצורה המתאימה היא does, וה״נכון?״ כולו הוא does he.
 - **ג׳.** המשפט כבר שלילי בגלל never, ולכן ה״נכון?״ לא יכול להיות שלילי גם הוא.
+- **ד׳.** המילים As you mentioned on the phone הן רק תוספת בתחילת השורה. מה שמבקשים לאשר הוא שסמנכ״ל הכספים לא מגיע לפגישות, ולכן ה״נכון?״ נבנה מהחלק שמדבר עליו.
+
+כך נראית שורה 9 עם ה״נכון?״ המתאים:
+
+> As you mentioned on the phone, the CFO never attends these meetings in person, ==does he==? ✓
 
 #### שאלה 7
 
@@ -2905,14 +3034,16 @@ You received our letter, didn't you?
 - **א׳.** בקשה לאישור מתאימה למייל רשמי, אבל אחרי confirm השאלה כבר נמצאת בתוך משפט. לכן לא כותבים does לפני the CFO, אלא פותחים ב-that או ב-whether וממשיכים בסדר של משפט רגיל.
 - **ב׳.** ה״נכון?״ בנוסח הזה תקין, אבל במייל רשמי לצד השני עדיף לבקש אישור ישירות.
 - **ג׳.** נכון. הכותבת חושבת שהיא יודעת את התשובה, כי שמעה אותה בטלפון, ורק רוצה אישור. לכן כותבים confirm that, ואחריו המילים באות בסדר של משפט רגיל.
+- **ד׳.** בעברית אומרים ״אף פעם לא״, ולכן קל להוסיף doesn't. אבל never כבר כוללת את השלילה, ובאנגלית תקנית לא כותבים לידה שלילה נוספת.
 
 #### שאלה 8
 
-**תשובה נכונה - ב׳**
+**תשובה נכונה - ד׳**
 
 - **א׳.** שורה 4 אכן תקינה, אבל שורה 11 מסתיימת בסימן שאלה, והפתיחה שלה היא משפט רגיל.
-- **ב׳.** נכון. הפתיחה I would also like to know היא משפט רגיל, ולכן המשפט מסתיים בנקודה, גם כשאחריה באה שאלה.
-- **ג׳.** הפתיחה Could you also confirm בשורה 4 היא שאלה, והשורה מבקשת מידע: האם הבנק אישר את הערבות. לכן סימן השאלה בסוף נכון, ואין צורך לשנות את השורה.
+- **ב׳.** הפתיחה Could you also confirm בשורה 4 היא שאלה, והשורה מבקשת מידע: האם הבנק אישר את הערבות. לכן סימן השאלה בסוף נכון, ואין צורך לשנות את השורה. השורה שצריך לשנות היא שורה 11.
+- **ג׳.** שורה 11 אכן צריכה להסתיים בנקודה, אבל שורה 4 נפתחת בשאלה, Could you also confirm, ומבקשת מידע. לכן סימן השאלה שלה נכון.
+- **ד׳.** נכון. הפתיחה I would also like to know היא משפט רגיל, ולכן המשפט מסתיים בנקודה, גם כשאחריה באה שאלה.
 
 כך נראית שורה 11 אחרי התיקון:
 
@@ -2928,11 +3059,12 @@ You received our letter, didn't you?
 
 #### שאלה 10
 
-**תשובה נכונה - ג׳**
+**תשובה נכונה - א׳**
 
-- **א׳.** אחרי recommend that הפועל בא בצורת הבסיס, בלי s, גם כשמדובר בלקוח אחד. זו המלצה, ולא תיאור של מה שהלקוח עושה.
-- **ב׳.** אחרי recommend that לא כותבים will. הפועל בא בצורת הבסיס.
-- **ג׳.** נכון. אחרי recommend that בא הפועל בצורת הבסיס, bring, ולכן השורה תקינה.
+- **א׳.** נכון. אחרי recommend that בא הפועל בצורת הבסיס, bring, ולכן השורה תקינה.
+- **ב׳.** אחרי recommend that הפועל בא בצורת הבסיס, בלי s, גם כשמדובר בלקוח אחד. זו המלצה, ולא תיאור של מה שהלקוח עושה.
+- **ג׳.** אחרי recommend that לא כותבים will. הפועל בא בצורת הבסיס.
+- **ד׳.** המילה to לא באה אחרי recommend that. אחרי that בא הלקוח, ואחריו הפועל בצורת הבסיס, bring.
 
 </details>
 

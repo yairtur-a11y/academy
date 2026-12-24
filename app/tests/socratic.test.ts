@@ -16,6 +16,7 @@ import {
   opensAt,
   parseNumber,
   scored,
+  stillThere,
   type Sequence,
 } from '../src/socratic-core.ts'
 import type { MemoryEvent } from '../src/memory-core.ts'
@@ -23,9 +24,11 @@ import type { MemoryEvent } from '../src/memory-core.ts'
 const built = (id: string) => JSON.parse(readFileSync(new URL(`../src/content/courses/${id}.json`, import.meta.url), 'utf8'))
 const EN = built('english-2')
 const LOGIC = built('logic')
+/** Sequences of several steps, kept apart from the course: its own cards may be shortened (24.12.2026). */
+const STEPS = JSON.parse(readFileSync(new URL('./fixtures/socratic-steps.json', import.meta.url), 'utf8')) as { why: Sequence; base: Sequence }
 const block = (o: unknown) => '```academy-socratic\n' + JSON.stringify(o) + '\n```\n'
 const course = { units: EN.units, lessons: EN.lessons }
-const base = () => structuredClone(EN.socratic.find((s: Sequence) => s.id === 'en.head.why')) as Sequence
+const base = () => structuredClone(STEPS.why)
 const compile = (seqs: unknown[]) => compileSocratic(course, block({ sequences: seqs }))
 
 test('the pilot sequences are built into both courses', () => {
@@ -100,7 +103,7 @@ test('the text of a quiz or review question is never repeated in a sequence', ()
 
 // ---------- the rules ----------
 
-const why = () => EN.socratic.find((s: Sequence) => s.id === 'en.head.why') as Sequence
+const why = () => STEPS.why
 const near = () => EN.socratic.find((s: Sequence) => s.id === 'en.head.near') as Sequence
 
 test('when a sequence opens', () => {
@@ -127,7 +130,7 @@ test('checking a step: choices, typed words and numbers; open answers are never 
   assert.equal(grade(n, '3,000,001').right, false)
   assert.equal(grade(n, 'שלושה').right, false)
   assert.equal(parseNumber('12.5%'), 12.5)
-  const open = EN.socratic.find((x: Sequence) => x.id === 'en.base.why').steps[2]
+  const open = STEPS.base.steps[2]
   assert.equal(grade(open, 'anything at all').right, null)
 })
 
@@ -164,7 +167,7 @@ test('what counts as evidence: checked steps of a non-prediction; ids never coll
   assert.equal(scored(predict, predict.steps[0]), false)
   const s = why()
   assert.equal(scored(s, s.steps[0]), true)
-  const open = all.find((x) => x.id === 'en.base.why')!
+  const open = STEPS.base
   assert.equal(scored(open, open.steps[2]), false)
   const questionIds = new Set([...EN.lessons, ...LOGIC.lessons].flatMap((l) => l.questions.map((q: { id: string }) => q.id)))
   for (const seq of all) for (const step of seq.steps) {
@@ -206,4 +209,14 @@ test('at most one follow-up per question: the step back wins over the "why"', ()
   assert.equal(chooseAfter(all, 'u01-l01-q2', ['b', 'a'], 'a')?.id, 'en.head.why', 'right after another error')
   assert.equal(chooseAfter(all, 'u01-l01-q2', [], 'a'), null)
   assert.equal(chooseAfter(all, 'u01-l01-q3', ['c'], 'c'), null, 'a question with no sequence')
+})
+
+test('a saved card whose current step was taken out of the course counts as ended, and any other state is unchanged', () => {
+  const seq = { ...base(), steps: base().steps.slice(0, 1) }
+  const at = (step: string) => ({ ...fresh(seq), step, answers: { s1: 'a' } })
+  assert.equal(finished(stillThere(seq, at('gone'))), true)
+  assert.deepEqual(stillThere(seq, at('gone'))!.answers, { s1: 'a' })
+  const open = at(seq.steps[0].id)
+  assert.equal(stillThere(seq, open), open)
+  assert.equal(stillThere(seq, undefined), undefined)
 })

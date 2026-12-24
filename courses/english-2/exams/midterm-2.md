@@ -95,7 +95,7 @@
 
 **מיומנות** · המשמעות של unless
 
-הכוונה: אם הטכנאי לא יגיע עד הצהריים, נתקשר לחברה. איזה משפט אומר את זה?
+כוונת הדובר היא לומר שאם הטכנאי לא יגיע עד הצהריים, נתקשר לחברה. איזה משפט אומר את זה?
 
 - א׳. Unless the technician doesn't arrive by noon, we will call the company.
 - ב׳. Unless the technician will arrive by noon, we will call the company.

@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from 'react'
 import { socraticOf } from './content'
 import { addTargets, memory, memoryEnabled, sessionId } from './memory'
 import { currentCourseId, progressIn, setToolState, useProgress } from './progress'
-import { alreadyReasoned, chooseAfter, finished, itemOf, liveEvents, type SeqState, type Sequence, type Step } from './socratic-core.ts'
+import { alreadyReasoned, chooseAfter, finished, itemOf, liveEvents, stillThere, type SeqState, type Sequence, type Step } from './socratic-core.ts'
 
 // The steps of a sequence with a target are evidence for it; anything else is kept with no target.
 addTargets((course, item) => {
@@ -30,7 +30,7 @@ export function lessonSequences(lessonId: string): Sequence[] {
 
 export function useSeqState(seq: Sequence): [SeqState | undefined, (s: SeqState) => void] {
   const p = useProgress()
-  return [p.tools[key(seq)] as SeqState | undefined, (s) => setToolState(key(seq), s)]
+  return [stillThere(seq, p.tools[key(seq)] as SeqState | undefined), (s) => setToolState(key(seq), s)]
 }
 
 /**
@@ -72,7 +72,7 @@ export function useStepBackPending(lessonId: string | null, question: string, tr
   if (!lessonId || tries.length !== 1 || tries[0] === answerId) return false
   const seq = chooseAfter(lessonSequences(lessonId), question, tries, answerId)
   if (!seq || !('on' in seq.at) || seq.at.on !== 'wrong') return false
-  return !finished(p.tools[key(seq)] as SeqState | undefined)
+  return !finished(stillThere(seq, p.tools[key(seq)] as SeqState | undefined))
 }
 
 /**

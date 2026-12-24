@@ -22,7 +22,7 @@ import { answersReachReview, recordOpenAnswer } from './review-channel'
 import { RECALL_PROMPT, recallItem } from './review-channel-core.ts'
 import { CardFeedback } from './Feedback'
 import { assignShows, byLeastSeen, isReviewOnly, moreLabel, reviewContext, reviewVersions, type Located, type ReviewState } from './review-select'
-import { BackBar, Sheet, go, href, openTerm, useOpenTerm } from './ui'
+import { BackBar, Sheet, go, goApp, href, openTerm, useOpenTerm } from './ui'
 
 const formatDate = (iso: string) => {
   const [y, m, d] = iso.split('-').map(Number)
@@ -430,7 +430,7 @@ export function ReviewPage() {
           </p>
           {waiting && <p className="meta">{waiting}. אפשר להמשיך בסבב נוסף, היום או ביום אחר.</p>}
           <div className="done-actions">
-            <button className="btn primary block" onClick={() => go('')}>
+            <button className="btn primary block" onClick={() => goApp('')}>
               לבית
             </button>
           </div>
@@ -522,7 +522,7 @@ export function ReviewPage() {
       </main>
       {/* at-questions: on a computer the plain bar is hidden, since a lesson has its buttons at the top; here it is the only way on. */}
       <footer className="step-nav at-questions">
-        <button className="btn" onClick={() => go('')}>
+        <button className="btn" onClick={() => goApp('')}>
           הפסקה
         </button>
         <button
@@ -543,14 +543,28 @@ export function ReviewPage() {
 /** One question outside its lesson, with one try and then the explanation: in review, and in the practice after an exam. */
 export function LoneQuestion({ located, kind, onAnswer }: { located: Located; kind: LogKind; onAnswer: (ok: boolean) => void }) {
   const [picked, setPicked] = useState<string>()
+  const [answered, setAnswered] = useState(false)
+  const settle = (ok: boolean) => {
+    setAnswered(true)
+    onAnswer(ok)
+  }
   // One try: a second tap before the screen updates does nothing.
   const done = useRef(false)
   const q = located.question
-  // No lesson title or skill label: they name the rule being tested. The case stays, since it holds the facts.
+  // No lesson title or skill label before the answer: they name the rule being tested. The label comes after it.
+  // The case stays, since it holds the facts; a question about numbered lines of it shows just those lines.
   const context = reviewContext(located)
   return (
     <>
-      {context && (
+      {context?.lines && (
+        <div className="card cited-lines">
+          <p className="eyebrow">{context.label}</p>
+          <div className="prose">
+            <Blocks blocks={context.blocks} />
+          </div>
+        </div>
+      )}
+      {context && !context.lines && (
         <details className="disclosure">
           <summary>{context.label}</summary>
           <div className="disclosure-body prose">
@@ -559,7 +573,7 @@ export function LoneQuestion({ located, kind, onAnswer }: { located: Located; ki
         </details>
       )}
       {q.type !== 'choice' ? (
-        <ReviewTable q={q} kind={kind} onAnswer={onAnswer} />
+        <ReviewTable q={q} kind={kind} onAnswer={settle} />
       ) : (
         <ReviewChoice
           q={q}
@@ -569,9 +583,14 @@ export function LoneQuestion({ located, kind, onAnswer }: { located: Located; ki
             done.current = true
             setPicked(id)
             logChoice(q, kind, id)
-            onAnswer(id === q.answerId)
+            settle(id === q.answerId)
           }}
         />
+      )}
+      {answered && q.skill && (
+        <p className="meta review-topic">
+          הנושא: <Inline text={q.skill} />
+        </p>
       )}
     </>
   )

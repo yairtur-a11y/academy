@@ -233,12 +233,17 @@ test('unknown key is skipped', () => {
 
 // ---------- what is shown with the question ----------
 
-test('context: quiz keeps its case; practice drops the worked example unless the question points at it', () => {
+test('context: quiz keeps its case, or only the lines the question is about; practice drops the worked example unless the question points at it', () => {
   for (const course of COURSES) {
     const c = load(course)
     for (const x of c.all) {
       const ctx = reviewContext(x)
-      if (x.lesson.mode === 'check') assert.equal(ctx?.blocks ?? [], x.lesson.caseText.length ? x.lesson.caseText : [])
+      if (ctx?.lines) {
+        assert.ok(x.lesson.mode === 'check' && ctx.blocks.length > 0, x.question.id)
+        const listed = JSON.stringify(x.lesson.caseText)
+        for (const b of ctx.blocks) assert.ok(b.t === 'p' && listed.includes(JSON.stringify(b.text.replace(/^\d+\. /, ''))), x.question.id)
+      } else if (x.lesson.mode === 'check' && !ctx) assert.ok(!x.lesson.caseText.length || /שור(ה|ות) \d/.test(JSON.stringify(x.question)), x.question.id)
+      else if (x.lesson.mode === 'check') assert.equal(ctx?.blocks ?? [], x.lesson.caseText.length ? x.lesson.caseText : [])
       else if (ctx) assert.equal(ctx.blocks, x.lesson.example!.blocks)
     }
   }
@@ -246,6 +251,15 @@ test('context: quiz keeps its case; practice drops the worked example unless the
   const c = load('english-2')
   const x = c.all.find((x) => x.lesson.mode !== 'check' && x.lesson.example?.blocks.length && x.question.skill)!
   assert.equal(reviewContext(x), null)
+})
+
+test('context: a question about numbered lines gets just those lines, and none it already quotes', () => {
+  const c = load('english-2')
+  const numbers = (id: string) => reviewContext(c.find(id)!)?.blocks.map((b) => (b.t === 'p' ? Number(b.text.split('.')[0]) : null))
+  assert.deepEqual(numbers('u01-l04-q1'), [1, 2, 4, 5])
+  assert.deepEqual(numbers('u01-l04-q3'), [6])
+  assert.deepEqual(numbers('u01-l04-q7'), [12, 13, 15])
+  assert.equal(reviewContext(c.find('u01-l04-q8')!), null)
 })
 
 test('a question whose shown case contains its answer never stands in for another', () => {
