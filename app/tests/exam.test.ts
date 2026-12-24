@@ -1,7 +1,7 @@
 // Exams (exam-core.ts): the clock, the sittings, the score and the lessons to go back to. Synthetic data only.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { clock, examState, gradeExam, nextSitting, openSitting, secondsLeft, writingMarks, type Exam, type ExamPart, type WritingQuestion } from '../src/exam-core.ts'
 
 const start = '2026-12-24T10:00:00.000Z'
@@ -100,3 +100,17 @@ for (const [id, exams] of [['logic', 3], ['financial-statements', 1], ['game-the
     assert.equal(new Set(prompts).size, prompts.length)
     assert.deepEqual(texts.filter((t) => taught.includes(JSON.stringify(t).slice(1, -1))), [])
   })
+
+test('the second sitting asks for new thinking: no right answer is worded as in the first', () => {
+  const dir = new URL('../src/content/courses/', import.meta.url)
+  let compared = 0
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+    for (const e of (JSON.parse(readFileSync(new URL(f, dir), 'utf8')).exams ?? []) as Exam[]) {
+      const [a, b] = e.sittings.map((s) =>
+        s.parts.flatMap((p) => p.questions).flatMap((q) => (q.type === 'choice' ? [JSON.stringify(q.options.find((o) => o.id === q.answerId)!.text)] : [])))
+      compared += a.length
+      assert.deepEqual(b.filter((t) => a.includes(t)), [], `${f} ${e.id}`)
+    }
+  }
+  assert.ok(compared > 0)
+})
