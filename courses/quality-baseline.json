@@ -6,10 +6,8 @@
  "ordinal-reference": {
   "rule": "לא מפנים אל ״השאלה הראשונה״ או ״השנייה״ בלי לומר מהי השאלה. docs/teaching-standard.md, סעיף 4.",
   "lessons": [
-   "mergers-acquisitions:u01-l02",
    "mergers-acquisitions:u14-l95",
-   "mergers-acquisitions:interludes",
-   "mergers-acquisitions:socratic"
+   "mergers-acquisitions:interludes"
   ]
  },
  "long-heading": {
