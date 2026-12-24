@@ -11,6 +11,24 @@ import { examRepo, Q } from './fixtures/exam-run.ts'
 
 const RUN = fileURLToPath(new URL('../scripts/weekly-run.mjs', import.meta.url))
 const run = (cmd: string, repo: string, day = '2026-12-28') => execFileSync(process.execPath, [RUN, cmd, repo, day], { encoding: 'utf8' })
+const refused = (cmd: string, repo: string, day = '2026-12-28') => {
+  const r = spawnSync(process.execPath, [RUN, cmd, repo, day], { encoding: 'utf8' })
+  assert.equal(r.status, 1, r.stdout)
+  return r.stderr
+}
+const DIR = 'review/runs/exam-2026-12-28'
+const W1 = { answer: 'w1', verdict: 'partial', text: 'הכיוון נכון.', met: [0, 1] }
+const W2 = { answer: 'w2', verdict: 'good', text: 'תשובה טובה.', met: [0, 1, 2, 3, 4] }
+const draft = (repo: string, dir: string, feedback: object[]) => writeFileSync(join(repo, dir, 'result.draft.json'), JSON.stringify({ report: [], feedback, packs: [] }))
+const withRepo = (body: (repo: string) => void) => {
+  const repo = mkdtempSync(join(tmpdir(), 'academy-exam-'))
+  try {
+    examRepo(repo, '2026-12-28T09:00:00.000Z')
+    body(repo)
+  } finally {
+    rmSync(repo, { recursive: true, force: true })
+  }
+}
 const json = (p: string) => JSON.parse(readFileSync(p, 'utf8'))
 
 test('an exam is checked in the middle of the week, apart from the weekly review, and once', () => {
@@ -64,3 +82,45 @@ test('an exam is checked in the middle of the week, apart from the weekly review
     rmSync(repo, { recursive: true, force: true })
   }
 })
+
+test('an exam is not closed while a written answer has no feedback: nothing is written, and it can be finished later', () =>
+  withRepo((repo) => {
+    run('exam', repo)
+    draft(repo, DIR, [W1])
+    assert.match(refused('finish-exam', repo), /no feedback yet on w2/)
+    for (const f of [`${DIR}/result.json`, 'review/outbox/recent.json', 'review/outbox/latest.json', 'review/feedback-given.json']) assert.equal(existsSync(join(repo, f)), false, f)
+    // It still waits, with both answers.
+    run('exam', repo)
+    assert.deepEqual(json(join(repo, DIR, 'answers.json')).map((a: { id: string }) => a.id), ['w1', 'w2'])
+    draft(repo, DIR, [W1, W2])
+    assert.match(run('finish-exam', repo), /final score 70/)
+    assert.match(refused('exam', repo), /no exam waits/)
+  }))
+
+test('an exam with an answer that did not arrive stays open, and is closed when it does', () =>
+  withRepo((repo) => {
+    const inbox = join(repo, 'review/inbox/dev1/answers.json')
+    const all = json(inbox)
+    writeFileSync(inbox, JSON.stringify({ ...all, answers: all.answers.slice(0, 1) }))
+    assert.match(run('exam', repo), new RegExp(`problem: ${Q(12)}: written`))
+    draft(repo, DIR, [W1])
+    assert.match(run('finish-exam', repo), /NO FINAL SCORE/)
+    writeFileSync(inbox, JSON.stringify(all))
+    run('exam', repo)
+    assert.deepEqual(json(join(repo, `${DIR}-2`, 'answers.json')).map((a: { id: string }) => a.id), ['w2'])
+    draft(repo, `${DIR}-2`, [W2])
+    // The feedback of the first run counts too.
+    assert.match(run('finish-exam', repo), /final score 70/)
+    assert.match(refused('exam', repo), /no exam waits/)
+  }))
+
+test('feedback the weekly review already gave on an exam answer counts in the final score', () =>
+  withRepo((repo) => {
+    const weekly = { schema: 'academy-review-result', version: 1, id: 'review-2026-12-26', created: '2026-12-24T08:00:00.000Z', deep: false, report: [], packs: [], feedback: [{ ...W1, course: 'logic', item: Q(11), lesson: null, prompt: 'השאלה' }] }
+    mkdirSync(join(repo, 'review/runs/2026-12-26'), { recursive: true })
+    writeFileSync(join(repo, 'review/runs/2026-12-26/result.json'), JSON.stringify(weekly))
+    writeFileSync(join(repo, 'review/feedback-given.json'), JSON.stringify(['w1']))
+    run('exam', repo)
+    draft(repo, DIR, [W2])
+    assert.match(run('finish-exam', repo), /final score 70/)
+  }))

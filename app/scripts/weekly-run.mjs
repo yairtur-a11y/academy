@@ -450,10 +450,11 @@ function prepareExam(repo, date) {
   const resets = resetsOf(progress)
   const problems = []
   const log = answerLog(repo, dayOfDate(date), resets, problems)
+  // An exam is closed only with a final score. One that still misses an answer or its feedback comes up again.
   const checked = new Set(
     examRuns(repo)
       .filter((d) => existsSync(join(repo, 'review', 'runs', d, 'result.json')))
-      .flatMap((d) => readJson(join(repo, 'review', 'runs', d, 'exams.json')).map((r) => r.key)),
+      .flatMap((d) => readJson(join(repo, 'review', 'runs', d, 'exams.json')).filter((r) => typeof r.final === 'number').map((r) => r.key)),
   )
   const results = []
   for (const [id, p] of Object.entries(progress.courses)) {
@@ -534,6 +535,10 @@ function finish(repo, date, afterExam = false) {
     return { answer: a.id, course: a.course, item: a.item, lesson: a.context.lesson ?? null, prompt: a.context.prompt, verdict: f.verdict, text: f.text, ...(a.source === 'exam' ? { met: [...new Set(f.met)].sort((x, y) => x - y) } : {}) }
   })
 
+  // An exam answer without feedback leaves its exam without a final score, so nothing is written until all have it.
+  const left = afterExam ? [...pending.values()].filter((a) => a.context.found && !feedback.some((f) => f.answer === a.id)) : []
+  if (left.length) fail(`no feedback yet on ${left.map((a) => `${a.id} (${a.item})`).join(', ')}: every written answer of an exam needs it. Nothing was closed`)
+
   // Every pack draft goes through scripts/pack.mjs: the course's checks and the app's import check, then the stamp.
   const tmp = join(tmpdir(), `academy-pack-${process.pid}`)
   mkdirSync(tmp, { recursive: true })
@@ -556,8 +561,15 @@ function finish(repo, date, afterExam = false) {
   writeJson(join(runDir, 'result.json'), result)
   mkdirSync(join(repo, 'review', 'outbox'), { recursive: true })
   writeJson(join(repo, 'review', 'outbox', 'latest.json'), result)
-  writeJson(join(repo, 'review', 'outbox', 'recent.json'), recentFile(pastResults(repo, now)))
-  if (afterExam) for (const r of readJson(join(runDir, 'exams.json'))) console.log(`${r.key}: final score ${finalScore(r, repo, feedback) ?? 'not known, a written answer has no feedback'}`)
+  const past = pastResults(repo, now)
+  writeJson(join(repo, 'review', 'outbox', 'recent.json'), recentFile(past))
+  if (afterExam) {
+    // The weekly review may have checked some of the answers before: the newest feedback on a question counts, as in the app.
+    const all = past.sort((a, b) => (a.created < b.created ? 1 : -1)).flatMap((x) => x.feedback)
+    const exams = readJson(join(runDir, 'exams.json')).map((r) => ({ ...r, final: finalScore(r, repo, all) }))
+    writeJson(join(runDir, 'exams.json'), exams)
+    for (const r of exams) console.log(`${r.key}: ${r.final === null ? 'NO FINAL SCORE: a written answer did not arrive. The exam stays open, run exam again after the app was opened online' : `final score ${r.final}`}`)
+  }
   writeJson(givenPath(repo), [...new Set([...given(repo), ...feedback.map((f) => f.answer)])].sort())
   console.log(`result ${result.id}: ${result.report.length} course reports, ${feedback.length} feedback, ${packs.length} packs. Ready to commit and push.`)
 }
