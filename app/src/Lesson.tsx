@@ -33,7 +33,8 @@ import {
   useProgress,
 } from './progress'
 import { Blocks, Inline, OptionWhy, Principle, ltr, markTerms } from './Text'
-import { PracticeTable, QuizTable, logTableAnswer, slipWords, tableCorrect } from './TruthTable'
+import { PracticeTable, QuizTable, logTableAnswer } from './TruthTable'
+import { slipWords, tableCorrect } from './table-marks.ts'
 import { autoSendLog, logChoice, type SendState } from './log'
 import { sendForReview } from './review-channel'
 import { recordQuiz, useAttempt } from './memory'

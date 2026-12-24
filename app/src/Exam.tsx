@@ -30,7 +30,8 @@ import { MAX_ANSWER, type ReviewInbox } from './review-channel-core.ts'
 import { syncProgress } from './sync'
 import { Blocks, Inline } from './Text'
 import { LoneQuestion } from './Tools'
-import { QuizTable, logTableAnswer, tableMarks, tableOutcomes } from './TruthTable'
+import { QuizTable, logTableAnswer } from './TruthTable'
+import { tableMarks, tableOutcomes } from './table-marks.ts'
 import { BackBar, go, href } from './ui'
 
 const partsOf = (exam: Exam, id: SittingId) => exam.sittings.find((s) => s.id === id)!.parts

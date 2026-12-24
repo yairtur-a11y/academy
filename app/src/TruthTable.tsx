@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { normalizeCell, type Question } from './content'
-import { answerOk, oneAnswer, rowNotes, spellingSlip, type Slip } from './table-core.ts'
+import { oneAnswer, rowNotes } from './table-core.ts'
+import { cellOk, complete, decode, expected, isFill, slip, slips, tableCorrect } from './table-marks.ts'
 import { addSpellings, choose, practiceState, tryAnswer, useProgress } from './progress'
 import { Blocks, Inline, Principle, englishOnly, ltr } from './Text'
 import { logTable, type LogKind } from './log'
@@ -18,67 +19,18 @@ type Mark = 'right' | 'wrong' | 'reveal' | 'spell' | undefined
 const SHOW = { T: 'א', F: 'ש', '-': '' } as const
 const SAY = { T: 'אמת', F: 'שקר', '-': 'לא מולא' } as const
 
-const isFill = (q: Question) => q.type === 'fillTable'
-/** The right value of each blank, in reading order. */
-const expected = (q: Question): string[] =>
-  isFill(q) ? q.table!.rows.flatMap((r) => r.filter((c) => c.blank).map((c) => c.v ?? '')) : [...q.answerId]
-const blankCount = (q: Question) => expected(q).length
 /** What the verdict says once the right values are shown. */
 const revealLine = (q: Question) =>
   allChoices(q) ? 'התשובות הנכונות מסומנות בירוק.' : 'התשובות הנכונות מסומנות במסגרת אדומה.'
 /** Every blank is answered by tapping an option, none by typing. */
 const allChoices = (q: Question) => q.table!.rows.every((r) => r.every((c) => !c.blank || !!c.choices))
 
-const decode = (q: Question, s: string | undefined): string[] => {
-  const n = blankCount(q)
-  if (!s) return Array(n).fill(isFill(q) ? '' : '-')
-  return isFill(q) ? s.split('|').concat(Array(n).fill('')).slice(0, n) : [...s]
-}
 const encode = (q: Question, v: string[]) => (isFill(q) ? v.map((x) => x.replace(/\|/g, '')).join('|') : v.join(''))
-/** For each blank: the text of its row, and whether it is typed. */
-const blanks = (q: Question) =>
-  q.table!.rows.flatMap((r) => {
-    const given = r.map((c) => (c.blank ? '' : c.text)).join(' ')
-    return r.filter((c) => c.blank).map((c) => ({ given, typed: !c.choices }))
-  })
-/** A question that teaches spelling (its skill is named "איות…"): there a misspelled word is a mistake. */
-const teachesSpelling = (q: Question) => /^איות/.test(q.skill ?? '')
-/** The misspelled word in a cell whose form is right, or null. */
-const slip = (q: Question, v: string[], i: number): Slip | null => {
-  if (!isFill(q) || teachesSpelling(q)) return null
-  const b = blanks(q)[i]
-  return b?.typed ? spellingSlip(expected(q)[i], v[i], b.given) : null
-}
-/** The words misspelled in an answer whose form is right, as they should be written. */
-const slips = (q: Question, v: string[]) => [...new Set(v.flatMap((_, i) => slip(q, v, i)?.word ?? []))]
-export const slipWords = (q: Question, stored: string | undefined) => slips(q, decode(q, stored))
-const cellOk = (q: Question, v: string[], i: number) =>
-  isFill(q) ? answerOk(expected(q)[i], v[i]) || !!slip(q, v, i) : v[i] === q.answerId[i]
 /** The form stored as a practice try, comparable to answerId. A misspelled word is stored as it should be written. */
 const encodeTry = (q: Question, v: string[]) =>
   isFill(q) ? v.map((x, i) => normalizeCell(slip(q, v, i)?.answer ?? oneAnswer(expected(q)[i], x))).join('|') : v.join('')
 /** What to store as a practice try: a fully right table is stored as answerId, so a second accepted form also counts as solved. */
 const practiceTry = (q: Question, v: string[]) => (v.every((_, i) => cellOk(q, v, i)) ? q.answerId : encodeTry(q, v))
-const isEmpty = (q: Question, v: string) => (isFill(q) ? v.trim() === '' : v === '-')
-const complete = (q: Question, v: string[]) => v.every((x) => !isEmpty(q, x))
-
-/** True when a stored answer (quiz choice) is right. */
-export const tableCorrect = (q: Question, stored: string | undefined) => {
-  const v = decode(q, stored)
-  return complete(q, v) && v.every((_, i) => cellOk(q, v, i))
-}
-
-/** Which blanks of a stored answer are right, in reading order. An empty blank is not. */
-export const tableMarks = (q: Question, stored: string | undefined): boolean[] => {
-  const v = decode(q, stored)
-  return v.map((_, i) => cellOk(q, v, i))
-}
-
-/** What happened to each blank of an exam table: right, wrong, or left empty. */
-export const tableOutcomes = (q: Question, stored: string | undefined) => {
-  const v = decode(q, stored)
-  return v.map((x, i) => (cellOk(q, v, i) ? 'right' : isEmpty(q, x) ? 'empty' : 'wrong') as 'right' | 'wrong' | 'empty')
-}
 
 /** Logs a table answer: the value of each cell, and the expected values (truth tables as א/ש). */
 export function logTableAnswer(q: Question, kind: LogKind, answer: string | string[] | undefined, attempt?: number) {
