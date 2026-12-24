@@ -41,18 +41,19 @@ test('the score weighs the parts, counts each blank, and names the lessons with 
   assert.equal(gradeExam(parts, (x) => marks[x.id].map(() => false)).score, 0)
 })
 
-test('the built English midterm: two sittings, no sentence twice, and not one that a lesson already shows', () => {
+test('the built English exams: two sittings each, no sentence twice in any of them, and not one that a lesson already shows', () => {
   const course = JSON.parse(readFileSync(new URL('../src/content/courses/english-2.json', import.meta.url), 'utf8'))
-  const exam = course.exams.find((e: Exam) => e.id === 'midterm-1') as Exam
-  assert.deepEqual(exam.sittings.map((s) => s.id), ['a', 'b'])
+  const exams = course.exams as Exam[]
+  assert.ok(exams.length)
+  for (const exam of exams) assert.deepEqual(exam.sittings.map((s) => s.id), ['a', 'b'])
   const sentences: string[] = []
-  const all = [...exam.samples, ...exam.sittings.flatMap((s) => s.parts.flatMap((p) => p.questions))]
+  const all = exams.flatMap((exam) => [...exam.samples, ...exam.sittings.flatMap((s) => s.parts.flatMap((p) => p.questions))])
   for (const q of all) {
     sentences.push(...q.options.map((o) => o.text), ...(q.table?.rows.map((r) => r[0].text.replace(/^\d+\. /, '')) ?? []))
     sentences.push(...q.prompt.flatMap((b) => (b.t === 'p' && !/[א-ת]/.test(b.text) ? [b.text] : [])))
   }
   const long = sentences.filter((s) => s.split(' ').length > 4 && !/[א-ת]/.test(s))
-  assert.equal(new Set(long).size, long.length)
+  assert.deepEqual(long.filter((s, i) => long.indexOf(s) !== i), [])
   const taught = JSON.stringify([course.lessons, course.glossary])
   assert.deepEqual(long.filter((s) => taught.includes(s)), [])
 })
@@ -77,19 +78,20 @@ test('writing: an unchecked answer leaves its part out, ticks give a score for n
   assert.deepEqual([grade(writingMarks(w, '  ')).score, writingMarks(w, '').final], [60, true], 'an empty answer waits for nobody')
 })
 
-test('the built logic midterm: written questions, and no text of a question that a lesson already shows', () => {
+test('the built logic exams: written questions, and no text of a question that a lesson already shows', () => {
   const course = JSON.parse(readFileSync(new URL('../src/content/courses/logic.json', import.meta.url), 'utf8'))
-  const exam = course.exams.find((e: Exam) => e.id === 'midterm-1') as Exam
+  const exams = course.exams as Exam[]
+  assert.ok(exams.length)
   const taught = JSON.stringify([course.lessons, course.interludePlans, course.interludes, course.socratic])
   const texts: string[] = []
-  for (const s of exam.sittings) {
+  for (const s of exams.flatMap((e) => e.sittings)) {
     assert.equal(s.parts.flatMap((p) => p.questions).filter((q) => q.type === 'writing').length, 2)
     for (const p of s.parts) {
-      texts.push(...p.intro.flatMap((b) => (b.t === 'quote' ? b.blocks.map((x) => ('text' in x ? x.text : '')) : [])))
-      for (const q of p.questions) texts.push(...q.prompt.flatMap((b) => (b.t === 'quote' ? b.blocks.map((x) => ('text' in x ? x.text : '')) : [])))
+      texts.push(...p.intro.flatMap((b) => (b.t === 'quote' ? b.blocks.flatMap((x) => ('text' in x ? [x.text] : 'items' in x ? x.items : [])) : [])))
+      for (const q of p.questions) texts.push(...q.prompt.flatMap((b) => (b.t === 'quote' ? b.blocks.flatMap((x) => ('text' in x ? [x.text] : 'items' in x ? x.items : [])) : [])))
     }
   }
-  assert.ok(texts.length >= 6)
+  assert.ok(texts.length >= 6 * exams.length)
   assert.equal(new Set(texts).size, texts.length)
   assert.deepEqual(texts.filter((t) => taught.includes(JSON.stringify(t).slice(1, -1))), [])
 })
