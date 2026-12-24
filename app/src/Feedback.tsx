@@ -27,6 +27,9 @@ function Paras({ text }: { text: string }) {
   )
 }
 
+/** What came last: the week's review, or the check of an exam (weekly-run.mjs finish-exam). */
+const kindOf = (r: { id: string; deep: boolean }) => (r.id.startsWith('exam-') ? 'בדיקת המבחן' : r.deep ? 'סקירה מעמיקה' : 'סקירה שבועית')
+
 /** On the academy home: one line, only when the review sent something not yet read. */
 export function ReviewNotice() {
   const inbox = useReviewInbox()
@@ -34,7 +37,7 @@ export function ReviewNotice() {
   if (!n || !inbox.latest) return null
   return (
     <a className="review-notice" href="#/feedback">
-      <span>{inbox.latest.read ? 'יש משוב חדש על תשובות שכתבת' : `הסקירה ${inbox.latest.deep ? 'המעמיקה' : 'השבועית'} מוכנה`}</span>
+      <span>{inbox.latest.read ? 'יש משוב חדש על תשובות שכתבת' : inbox.latest.id.startsWith('exam-') ? 'בדיקת המבחן מוכנה' : `הסקירה ${inbox.latest.deep ? 'המעמיקה' : 'השבועית'} מוכנה`}</span>
       <span aria-hidden="true">←</span>
     </a>
   )
@@ -61,7 +64,7 @@ export function FeedbackPage() {
       ) : (
         <section aria-labelledby="fb-report">
           <h2 id="fb-report" className="settings-h">
-            {inbox.latest.deep ? 'סקירה מעמיקה' : 'סקירה שבועית'}, {dateOf(inbox.latest.created)}
+            {kindOf(inbox.latest)}, {dateOf(inbox.latest.created)}
           </h2>
           {inbox.latest.report.map((r) => (
             <div key={r.course} className="card review-report">

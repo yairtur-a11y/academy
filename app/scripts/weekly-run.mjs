@@ -10,6 +10,11 @@
 //   node scripts/weekly-run.mjs finish <repo> <YYYY-MM-DD>
 //       checks the draft, stamps its packs (scripts/pack.mjs), and writes review/outbox/recent.json (the last eight
 //       results), which the app takes in, and latest.json for an older version of the app. Records which answers got feedback, so they are not sent for feedback again.
+//   node scripts/weekly-run.mjs exam <repo> <YYYY-MM-DD>
+//       after an exam, on any day (docs/weekly-review.md, section 7): what was right in each exam handed in and not
+//       checked yet, and its written answers, in review/runs/exam-<day>/. It does not touch the week's review.
+//   node scripts/weekly-run.mjs finish-exam <repo> <YYYY-MM-DD>
+//       as finish, for that run. Its result has an id of its own, because the app takes in each id only once.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { execFileSync } from 'node:child_process'
@@ -20,6 +25,9 @@ import { reviewDraft, weeklyReview } from '../src/review-signals.ts'
 import { checkBatch, merge } from '../src/memory-core.ts'
 import { dayOf } from '../src/interlude-core.ts'
 import { checkAnswer, checkResult, isDevice, recentFile, RECALL_PROMPT, recallItem } from '../src/review-channel-core.ts'
+import { gradeExam, SITTING_LABEL } from '../src/exam-core.ts'
+import { decode, expected, tableOutcomes } from '../src/table-marks.ts'
+import { readSkills } from './coverage.mjs'
 import { courseNames } from './course-names.mjs'
 
 const fail = (m) => {
@@ -266,6 +274,29 @@ function contextOf(a) {
   }
 }
 
+/** The open answers still without feedback, each with its question; `ok` narrows them. */
+function waiting(repo, answers, ok = () => true) {
+  const done = given(repo)
+  const seenIds = new Set()
+  const pending = []
+  for (const a of answers.sort((x, y) => (x.at < y.at ? -1 : 1))) {
+    if (done.has(a.id) || seenIds.has(a.id) || !ok(a)) continue
+    seenIds.add(a.id)
+    pending.push({ ...a, context: contextOf(a) })
+  }
+  return pending
+}
+/** The open answers of every installation, up to the end of the day and not from before a reset. */
+const openAnswers = (repo, date, resets) => {
+  const runEnd = Date.parse(`${date}T23:59:59.999Z`) + DAY
+  return inbox(repo, 'answers.json', (f, device) => {
+    if (!f || f.schema !== 'academy-answers' || f.version !== 1 || !Array.isArray(f.answers)) throw new Error('not an answers file')
+    if (f.device !== device) throw new Error('the file names another installation')
+    return f.answers.filter((a) => checkAnswer(a) && Date.parse(a.at) <= runEnd && (!resets[a.course] || a.at >= resets[a.course]))
+  })
+}
+const resetsOf = (progress) => Object.fromEntries(Object.entries(progress?.courses ?? {}).map(([id, c]) => [id, typeof c?.resetAt === 'string' ? c.resetAt : '']))
+
 const givenPath = (repo) => join(repo, 'review', 'feedback-given.json')
 const given = (repo) => new Set(existsSync(givenPath(repo)) ? readJson(givenPath(repo)) : [])
 
@@ -287,7 +318,7 @@ function prepare(repo, date) {
   } catch (e) {
     early.push(`progress/progress.json: ${e.message}`)
   }
-  const resets = Object.fromEntries(Object.entries(progress?.courses ?? {}).map(([id, c]) => [id, typeof c?.resetAt === 'string' ? c.resetAt : '']))
+  const resets = resetsOf(progress)
 
   // 1. The memory of every installation, merged. A damaged file is left out, and the week is then partial.
   const mem = inbox(repo, 'memory.json', (b, device) => {
@@ -320,26 +351,14 @@ function prepare(repo, date) {
   writeFileSync(join(runDir, 'review.md'), reviewDraft(review, NAMES) + '\n')
 
   // 3. The open answers still without feedback (read now, so a damaged file counts as partial data below).
-  const runEnd = Date.parse(`${date}T23:59:59.999Z`) + DAY
-  const ans = inbox(repo, 'answers.json', (f, device) => {
-    if (!f || f.schema !== 'academy-answers' || f.version !== 1 || !Array.isArray(f.answers)) throw new Error('not an answers file')
-    if (f.device !== device) throw new Error('the file names another installation')
-    return f.answers.filter((a) => checkAnswer(a) && Date.parse(a.at) <= runEnd && (!resets[a.course] || a.at >= resets[a.course]))
-  })
+  const ans = openAnswers(repo, date, resets)
 
   // 4. Who learned, who rested, and where they stopped. Activity read only in part makes no claim of a break.
   const problems = [...mem.problems, ...ans.problems]
   const courses = activityStatus(repo, events, to, progress, resets, problems, partial || ans.problems.length > 0)
   const status = { week: { from: dateOf(to - 6), to: dateOf(to) }, deep: review.deep, partial: partial || problems.length > 0, memory: events.length > 0, problems, courses }
   writeJson(join(runDir, 'status.json'), status)
-  const done = given(repo)
-  const seenIds = new Set()
-  const pending = []
-  for (const a of ans.out.flat().sort((x, y) => (x.at < y.at ? -1 : 1))) {
-    if (done.has(a.id) || seenIds.has(a.id)) continue
-    seenIds.add(a.id)
-    pending.push({ ...a, context: contextOf(a) })
-  }
+  const pending = waiting(repo, ans.out.flat())
   writeJson(join(runDir, 'answers.json'), pending)
 
   const lines = [
@@ -351,6 +370,129 @@ function prepare(repo, date) {
     `next: write ${join(runDir, 'result.draft.json')}, then run finish`,
   ]
   console.log(lines.join('\n'))
+}
+
+/** The runs after exams: exam-<day>, and exam-<day>-2 when another exam is checked on the same day. */
+const examRuns = (repo) => {
+  const runs = join(repo, 'review', 'runs')
+  return existsSync(runs) ? readdirSync(runs).filter((d) => d.startsWith('exam-')) : []
+}
+const examRunsOf = (repo, date) => examRuns(repo).filter((d) => d === `exam-${date}` || d.startsWith(`exam-${date}-`)).sort((a, b) => a.length - b.length || (a < b ? -1 : 1))
+
+/** What the learner answered in the closed questions of one sitting, and where else each wrong idea went wrong. */
+function sittingResult(id, exam, s, state, p, log, skills) {
+  const parts = exam.sittings.find((x) => x.id === s).parts
+  const answers = p.choices ?? {}
+  const outcomes = (q) => (q.type === 'choice' ? [answers[q.id] === q.answerId ? 'right' : answers[q.id] ? 'wrong' : 'empty'] : tableOutcomes(q, answers[q.id]))
+  const graded = gradeExam(parts, (q) => (q.type === 'writing' ? null : outcomes(q).map((o) => o === 'right')))
+  const byQuestion = new Map((course(id).exams ?? []).flatMap((e) => e.sittings.flatMap((x) => x.parts.flatMap((y) => y.questions))).map((q) => [q.id, q]))
+  const ideaOf = (e) => e.skill ?? (byQuestion.get(e.q)?.ideas.length === 1 ? byQuestion.get(e.q).ideas[0] : null)
+  const examDay = dayOf(state.end)
+  const missed = []
+  parts.forEach((part) =>
+    part.questions.forEach((q) => {
+      if (q.type === 'writing') return
+      const cells = q.type === 'choice' ? null : { given: decode(q, answers[q.id]), right: expected(q) }
+      const option = (x) => q.options.find((o) => o.id === x)
+      outcomes(q).forEach((o, i) => {
+        if (o === 'right') return
+        const idea = q.ideas[q.ideas.length > 1 ? i : 0] || null
+        // A mistake in the same idea counts as another one only from another day, and not in the practice right after an exam.
+        const before = idea ? log.filter((e) => e.course === id && e.correct === false && e.kind !== 'exam-practice' && e.q !== q.id && dayOf(e.t) !== examDay && ideaOf(e) === idea) : []
+        missed.push({
+          question: q.id,
+          ...(cells ? { blank: i + 1 } : {}),
+          part: part.title,
+          outcome: o,
+          lesson: q.lessons[q.lessons.length > 1 ? i : 0],
+          idea,
+          skill: skills.find((k) => k.labels?.includes(idea))?.title ?? null,
+          prompt: plain(q.prompt),
+          given: cells ? cells.given[i] : option(answers[q.id])?.text ?? '',
+          right: cells ? cells.right[i] : option(q.answerId).text,
+          otherDays: before.map((e) => ({ day: e.t.slice(0, 10), question: e.q, answer: e.answer })),
+        })
+      })
+    }),
+  )
+  return { key: `${id}/${exam.id}/${s}`, course: id, exam: exam.title, sitting: s, start: state.start, end: state.end, closed: { score: graded.score, of: graded.max }, marks: Object.fromEntries(parts.flatMap((x) => x.questions).filter((q) => q.type !== 'writing').map((q) => [q.id, outcomes(q).map((o) => o === 'right')])), writing: parts.flatMap((x) => x.questions).filter((q) => q.type === 'writing').map((q) => q.id), missed }
+}
+
+function resultsText(list) {
+  const out = []
+  for (const r of list) {
+    out.push(`# ${NAMES[r.course] ?? r.course}: ${r.exam}, ${SITTING_LABEL[r.sitting]}`, '', `הוגש: ${r.end}. שאלות סגורות: ${r.closed.score} מתוך ${r.closed.of}. שאלות כתיבה: ${r.writing.length}.`, '')
+    if (!r.missed.length) out.push('אין טעויות בשאלות הסגורות.', '')
+    for (const m of r.missed) {
+      out.push(`## ${m.question}${m.blank ? `, תא ${m.blank}` : ''}: ${m.outcome === 'empty' ? 'נשאר ריק' : 'טעות'}`, '', `- שיעור ${m.lesson}. רעיון: ${m.idea ?? 'אין'}. מיומנות: ${m.skill ?? 'אין'}.`)
+      if (m.outcome === 'wrong') out.push(`- ענה: ${m.given}`)
+      out.push(`- נכון: ${m.right}`, `- טעויות באותו רעיון בימים אחרים: ${m.otherDays.length ? m.otherDays.map((x) => `${x.day} (${x.question})`).join(', ') : 'אין'}`, '')
+    }
+  }
+  return out.join('\n')
+}
+
+/** The score of a checked sitting, as the app will show it. A written question with no answer earns nothing; null while one still waits. */
+function finalScore(r, repo, feedback) {
+  const exam = course(r.course).exams.find((e) => `${r.course}/${e.id}/${r.sitting}` === r.key)
+  const answers = readJson(join(repo, 'progress', 'progress.json')).courses[r.course].choices ?? {}
+  const g = gradeExam(exam.sittings.find((s) => s.id === r.sitting).parts, (q) => {
+    if (q.type !== 'writing') return r.marks[q.id]
+    const met = feedback.find((f) => f.course === r.course && f.item === q.id)?.met
+    return met ? q.criteria.map((_, i) => met.includes(i)) : answers[q.id]?.trim() ? null : q.criteria.map(() => false)
+  })
+  return g.max === 100 ? g.score : null
+}
+
+function prepareExam(repo, date) {
+  dayOfDate(date)
+  const progress = readJson(join(repo, 'progress', 'progress.json'))
+  const resets = resetsOf(progress)
+  const problems = []
+  const log = answerLog(repo, dayOfDate(date), resets, problems)
+  const checked = new Set(
+    examRuns(repo)
+      .filter((d) => existsSync(join(repo, 'review', 'runs', d, 'result.json')))
+      .flatMap((d) => readJson(join(repo, 'review', 'runs', d, 'exams.json')).map((r) => r.key)),
+  )
+  const results = []
+  for (const [id, p] of Object.entries(progress.courses)) {
+    const skillsPath = new URL(`../courses/${id}/skills.md`, appRoot)
+    const skills = existsSync(skillsPath) ? readSkills(readFileSync(skillsPath, 'utf8'), id) : []
+    for (const e of course(id)?.exams ?? [])
+      for (const { id: s } of e.sittings) {
+        const state = p.tools?.[`exam:${e.id}`]?.[s]
+        if (state?.end && !checked.has(`${id}/${e.id}/${s}`)) results.push(sittingResult(id, e, s, state, p, log, skills))
+      }
+  }
+  if (!results.length) fail('no exam waits for checking. If one was just handed in, open the app once online, and pull again')
+
+  const ans = openAnswers(repo, date, resets)
+  problems.push(...ans.problems)
+  const items = new Set(results.flatMap((r) => r.writing.map((q) => `${r.course}/${q}`)))
+  const pending = waiting(repo, ans.out.flat(), (a) => a.source === 'exam' && items.has(`${a.course}/${a.item}`))
+  const done = given(repo)
+  const arrived = new Set(ans.out.flat().filter((a) => a.source === 'exam').map((a) => `${a.course}/${a.item}`))
+  for (const r of results)
+    for (const q of r.writing)
+      if (progress.courses[r.course].choices?.[q]?.trim() && !arrived.has(`${r.course}/${q}`)) problems.push(`${q}: written, but its answer did not arrive in review/inbox`)
+
+  const before = examRunsOf(repo, date)
+  const last = before.at(-1)
+  const name = !last ? `exam-${date}` : existsSync(join(repo, 'review', 'runs', last, 'result.json')) ? `exam-${date}-${before.length + 1}` : last
+  const runDir = join(repo, 'review', 'runs', name)
+  mkdirSync(runDir, { recursive: true })
+  writeJson(join(runDir, 'exams.json'), results)
+  writeFileSync(join(runDir, 'exams.md'), resultsText(results))
+  writeJson(join(runDir, 'answers.json'), pending)
+  console.log(
+    [
+      ...results.map((r) => `${r.key}: closed ${r.closed.score} of ${r.closed.of}, ${r.missed.filter((m) => m.outcome === 'wrong').length} wrong, ${r.missed.filter((m) => m.outcome === 'empty').length} empty`),
+      `written answers waiting for feedback: ${pending.length}${ans.out.flat().some((a) => done.has(a.id) && items.has(`${a.course}/${a.item}`)) ? ' (others already have it)' : ''}`,
+      ...problems.map((p) => `problem: ${p}`),
+      `next: write ${join(runDir, 'result.draft.json')}, then run finish-exam`,
+    ].join('\n'),
+  )
 }
 
 /** Every finished run's result, checked; the app takes in the ones it has not seen. */
@@ -370,13 +512,14 @@ function pastResults(repo, now) {
   })
 }
 
-function finish(repo, date) {
-  const to = weekEnding(dayOfDate(date))
-  const runDir = join(repo, 'review', 'runs', dateOf(to))
+function finish(repo, date, afterExam = false) {
+  const run = afterExam ? examRunsOf(repo, date).at(-1) : dateOf(weekEnding(dayOfDate(date)))
+  if (!run) fail(`no exam run of ${date}: run exam first`)
+  const runDir = join(repo, 'review', 'runs', run)
   const draftPath = join(runDir, 'result.draft.json')
   if (!existsSync(draftPath)) fail(`no ${draftPath}`)
   const draft = readJson(draftPath)
-  const review = readJson(join(runDir, 'review.json'))
+  const deep = afterExam ? false : readJson(join(runDir, 'review.json')).deep
   const pending = new Map(readJson(join(runDir, 'answers.json')).map((a) => [a.id, a]))
   for (const k of Object.keys(draft)) if (!['report', 'feedback', 'packs'].includes(k)) fail(`draft: unknown field ${k}`)
 
@@ -407,19 +550,22 @@ function finish(repo, date) {
   })
 
   const now = new Date().toISOString()
-  const result = { schema: 'academy-review-result', version: 1, id: `review-${dateOf(to)}`, created: now, deep: review.deep, report: draft.report ?? [], feedback, packs }
+  const result = { schema: 'academy-review-result', version: 1, id: afterExam ? run : `review-${run}`, created: now, deep, report: draft.report ?? [], feedback, packs }
   const c = checkResult(result, now)
   if (!c.ok) fail(`the result would be refused by the app: ${c.why}`)
   writeJson(join(runDir, 'result.json'), result)
   mkdirSync(join(repo, 'review', 'outbox'), { recursive: true })
   writeJson(join(repo, 'review', 'outbox', 'latest.json'), result)
   writeJson(join(repo, 'review', 'outbox', 'recent.json'), recentFile(pastResults(repo, now)))
+  if (afterExam) for (const r of readJson(join(runDir, 'exams.json'))) console.log(`${r.key}: final score ${finalScore(r, repo, feedback) ?? 'not known, a written answer has no feedback'}`)
   writeJson(givenPath(repo), [...new Set([...given(repo), ...feedback.map((f) => f.answer)])].sort())
   console.log(`result ${result.id}: ${result.report.length} course reports, ${feedback.length} feedback, ${packs.length} packs. Ready to commit and push.`)
 }
 
 const [, , cmd, repo, date] = process.argv
-if (!repo || !date || !existsSync(repo)) fail('usage: weekly-run.mjs prepare|finish <repo folder> <YYYY-MM-DD>')
+if (!repo || !date || !existsSync(repo)) fail('usage: weekly-run.mjs prepare|finish|exam|finish-exam <repo folder> <YYYY-MM-DD>')
 if (cmd === 'prepare') prepare(repo, date)
 else if (cmd === 'finish') finish(repo, date)
-else fail('usage: weekly-run.mjs prepare|finish <repo folder> <YYYY-MM-DD>')
+else if (cmd === 'exam') prepareExam(repo, date)
+else if (cmd === 'finish-exam') finish(repo, date, true)
+else fail('usage: weekly-run.mjs prepare|finish|exam|finish-exam <repo folder> <YYYY-MM-DD>')
