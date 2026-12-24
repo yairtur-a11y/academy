@@ -1025,10 +1025,18 @@ function mergeText(older: Record<string, string>, newer: Record<string, string>)
   return out
 }
 
-/** Tools: the newer device's state. An exam keeps the sittings of both, and of one sitting the copy handed in first. */
+/**
+ * Tools: the newer device's state, with two exceptions. An exam keeps the sittings of both, and of one sitting the copy
+ * handed in first. The ideas practised after an exam are joined, so an idea practised on either device is not offered again.
+ */
 function mergeTools(older: Record<string, unknown>, newer: Record<string, unknown>) {
   const out = { ...older, ...newer }
   for (const k of Object.keys(out)) {
+    if (k.startsWith('examPractice:') && older[k] && newer[k]) {
+      const [a, b] = [older[k] as Record<string, unknown>, newer[k] as Record<string, unknown>]
+      const list = (v: unknown) => (Array.isArray(v) ? v : [])
+      out[k] = Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((id) => [id, [...new Set([...list(a[id]), ...list(b[id])])]]))
+    }
     if (!k.startsWith('exam:') || !older[k] || !newer[k]) continue
     const [a, b] = [older[k] as SavedSittings, newer[k] as SavedSittings]
     const both = { ...a, ...b }

@@ -593,3 +593,22 @@ test('an idea practised after an exam starts again tomorrow, once, and the sync 
   api.practiseIdea('m', 'b', 'ב', ['z1', 'z2'], 'z2')
   assert.deepEqual(api.progressIn('logic').srs.z2, { box: 0, due: day(1), n: 1 })
 })
+
+test('ideas practised after an exam on two devices are all kept, whichever device is newer', () => {
+  const at = (touched: string, tools: object) => ({ schemaVersion: 2, courses: { demo: { touched, tools } } })
+  const phone = { 'examPractice:m': { a: ['א', 'ב'] }, other: 1 }
+  const computer = { 'examPractice:m': { a: ['ב', 'ג'], b: ['ד'] }, other: 2 }
+  const [early, late] = ['2026-12-24T08:00:00.000Z', '2026-12-24T09:00:00.000Z']
+  for (const [mine, theirs] of [[early, late], [late, early]]) {
+    const { api } = boot({ ...at(mine, phone), settings: {}, lastCourse: 'demo' })
+    api.mergeRemote(at(theirs, computer))
+    const tools = api.progressIn('demo').tools
+    assert.deepEqual([...tools['examPractice:m'].a].sort(), ['א', 'ב', 'ג'])
+    assert.deepEqual(tools['examPractice:m'].b, ['ד'])
+    assert.equal(tools.other, mine === late ? 1 : 2, 'any other tool keeps the newer state')
+  }
+  // Something unreadable there does not stop the sync.
+  const { api } = boot({ ...at(early, { 'examPractice:m': { a: 'x' } }), settings: {}, lastCourse: 'demo' })
+  api.mergeRemote(at(late, computer))
+  assert.deepEqual(api.progressIn('demo').tools['examPractice:m'].a, ['ב', 'ג'])
+})
