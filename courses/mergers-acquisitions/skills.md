@@ -4,6 +4,7 @@
 
 ```academy-skills
 {
+  "labelsLater": "הרעיונות ישויכו למיומנויות בשכתוב של הקורס",
   "skills": [
     {
       "id": "ma.u01-rights-transfer",

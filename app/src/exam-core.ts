@@ -6,10 +6,13 @@ export type SittingId = 'a' | 'b'
 export const SITTING_LABEL: Record<SittingId, string> = { a: 'מועד א׳', b: 'מועד ב׳' }
 export const PASS = 80
 
-/** An exam question also names the lesson it checks: one for the whole question, or one per blank of a table. */
-export type ClosedQuestion = Question & { lessons: number[] }
+/**
+ * An exam question also names the lesson it checks: one for the whole question, or one per blank of a table.
+ * `ideas` does the same for the practice label (its `skill`) each answer checks; '' when none fits. Never shown.
+ */
+export type ClosedQuestion = Question & { lessons: number[]; ideas: string[] }
 /** A written answer. Each line of `criteria` is one thing to look for in it, and weighs the same in the score. */
-export type WritingQuestion = { id: string; type: 'writing'; prompt: Block[]; solution: Block[]; criteria: string[]; lessons: number[] }
+export type WritingQuestion = { id: string; type: 'writing'; prompt: Block[]; solution: Block[]; criteria: string[]; lessons: number[]; ideas: string[] }
 export type ExamQuestion = ClosedQuestion | WritingQuestion
 export type ExamPart = { title: string; points: number; intro: Block[]; questions: ExamQuestion[] }
 export type Exam = {

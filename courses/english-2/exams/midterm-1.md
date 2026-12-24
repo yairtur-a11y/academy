@@ -70,6 +70,8 @@
 
 **שיעורים** · 1
 
+**מיומנות** · משפט ארוך: מי הנושא
+
 השלם את שני המקומות במשפט:
 
 The report on the two accidents ___ ready, but the photos ___ still missing.
@@ -93,6 +95,8 @@ The report on the two accidents ___ ready, but the photos ___ still missing.
 
 **שיעורים** · 2
 
+**מיומנות** · מילים וצירופים כמו each ו-a number of
+
 איזה משפט כתוב נכון?
 
 - א׳. The number of guests have grown since last year.
@@ -113,6 +117,8 @@ The report on the two accidents ___ ready, but the photos ___ still missing.
 #### שאלה 3
 
 **שיעורים** · 3
+
+**מיומנות** · shall או should
 
 השלם את המשפט הבא מתוך מייל ללקוח:
 
@@ -137,6 +143,8 @@ In our opinion, you ___ wait for the bank's answer.
 
 **שיעורים** · 5
 
+**מיומנות** · to: לפני פעולה או לפני דבר
+
 באיזה משפט יש טעות?
 
 - א׳. We look forward to seeing you in Boston.
@@ -157,6 +165,8 @@ In our opinion, you ___ wait for the bank's answer.
 #### שאלה 5
 
 **שיעורים** · 6
+
+**מיומנות** · used to מול be used to
 
 מה אומר המשפט הזה?
 
@@ -181,6 +191,8 @@ Dana used to work at night.
 
 **שיעורים** · 7
 
+**מיומנות** · suggest: מה בא אחריו
+
 איזה משפט כתוב נכון?
 
 - א׳. I suggest leaving early.
@@ -202,6 +214,8 @@ Dana used to work at night.
 
 **שיעורים** · 11
 
+**מיומנות** · past perfect: מה קרה קודם
+
 הגשם הפסיק עוד לפני שיצאנו מהמשרד. איזה משפט אומר את זה?
 
 - א׳. When we left the office, the rain stopped.
@@ -222,6 +236,8 @@ Dana used to work at night.
 #### שאלה 8
 
 **שיעורים** · 13
+
+**מיומנות** · is said to: קרה קודם או עכשיו
 
 אנשים אומרים שהחברה מכרה את המפעל שלה בשנה שעברה. איזה משפט מוסר את זה נכון?
 
@@ -247,6 +263,8 @@ Dana used to work at night.
 #### שאלה 1
 
 **שיעורים** · 1, 2, 3, 6, 7
+
+**מיומנות** · משפט ארוך: מי הנושא | מילים וצירופים כמו each ו-a number of | הפועל אחרי פועל עזר | used to מול be used to | מה בא אחרי הפועל: to, ing או that
 
 בכל שורה הקלד מילה אחת, את הצורה המתאימה של הפועל שבסוגריים. בשורות 1 ו-2 הפועל בהווה.
 
@@ -276,6 +294,8 @@ Dana used to work at night.
 #### שאלה 2
 
 **שיעורים** · 8, 10, 12, 10, 13
+
+**מיומנות** · הפועל אחרי suggest that ו-recommend that | סביל: be והצורה השלישית | עתיד מושלם: מה יהיה גמור | סביל: be והצורה השלישית | is said to: קרה קודם או עכשיו
 
 הקלד את מה שחסר, לפי הפועל שבסוגריים. בשורות 1-3 חסרה מילה אחת, ובשורות 4 ו-5 חסרות שתי מילים.
 
@@ -309,6 +329,8 @@ Dana used to work at night.
 #### שאלה 1
 
 **שיעורים** · 1, 2, 8, 3, 11, 10, 12, 13, 7, 5
+
+**מיומנות** · משפט ארוך: מי הנושא | קבוצה כמו the board או the company | הפועל אחרי suggest that ו-recommend that | הפועל אחרי פועל עזר | past perfect: מה קרה קודם | סביל: be והצורה השלישית | עתיד מושלם: מי עושה את הפעולה | is said to: ארבע הצורות | suggest: מה בא אחריו | to: לפני פעולה או לפני דבר
 
 בכל שורה הקלד את הצורה הנכונה של מה שמודגש. מה שתקליד יבוא במקום כל המילים המודגשות, ולכן לפעמים צריך להוסיף מילה או להוריד מילה. ייתכן שהצורה המודגשת כבר נכונה, ואז מקלידים אותה כמו שהיא.
 
@@ -360,6 +382,8 @@ Dana used to work at night.
 
 **שיעורים** · 1
 
+**מיומנות** · משפט ארוך: מי הנושא
+
 השלם את שני המקומות במשפט:
 
 The lawyer who represents the sellers ___ in Chicago, but the sellers ___ in Dallas.
@@ -383,6 +407,8 @@ The lawyer who represents the sellers ___ in Chicago, but the sellers ___ in Dal
 
 **שיעורים** · 2
 
+**מיומנות** · מילים וצירופים כמו each ו-a number of
+
 באיזה משפט יש טעות?
 
 - א׳. The number of visitors is growing every year.
@@ -403,6 +429,8 @@ The lawyer who represents the sellers ___ in Chicago, but the sellers ___ in Dal
 #### שאלה 3
 
 **שיעורים** · 3
+
+**מיומנות** · shall או should
 
 השלם את הסעיף הבא מתוך חוזה שכירות:
 
@@ -427,6 +455,8 @@ The Tenant ___ return the keys on the last day of the lease.
 
 **שיעורים** · 5
 
+**מיומנות** · to: לפני פעולה או לפני דבר
+
 איזה משפט כתוב נכון?
 
 - א׳. We look forward to meet you in person.
@@ -447,6 +477,8 @@ The Tenant ___ return the keys on the last day of the lease.
 #### שאלה 5
 
 **שיעורים** · 6
+
+**מיומנות** · used to מול be used to
 
 מה אומר המשפט הזה?
 
@@ -471,6 +503,8 @@ I'm used to working with lawyers.
 
 **שיעורים** · 8
 
+**מיומנות** · הפועל אחרי suggest that ו-recommend that
+
 באיזה משפט יש טעות בפועל?
 
 - א׳. The doctor insists that he rest for a week.
@@ -491,6 +525,8 @@ I'm used to working with lawyers.
 #### שאלה 7
 
 **שיעורים** · 12
+
+**מיומנות** · עתיד מושלם: מה יהיה גמור
 
 בשעה שמונה בערב האורחים כבר יהיו אחרי הארוחה. השלם את המשפט:
 
@@ -514,6 +550,8 @@ By eight o'clock, the guests ___ dinner.
 #### שאלה 8
 
 **שיעורים** · 10
+
+**מיומנות** · פעיל או סביל: מי עושה את הפעולה
 
 באיזה משפט יש טעות?
 
@@ -539,6 +577,8 @@ By eight o'clock, the guests ___ dinner.
 #### שאלה 1
 
 **שיעורים** · 1, 2, 3, 6, 7
+
+**מיומנות** · משפט ארוך: מי הנושא | קבוצה כמו the board או the company | הפועל אחרי פועל עזר | used to מול be used to | suggest: מה בא אחריו
 
 בכל שורה הקלד מילה אחת, את הצורה המתאימה של הפועל שבסוגריים. בשורות 1 ו-2 הפועל בהווה.
 
@@ -568,6 +608,8 @@ By eight o'clock, the guests ___ dinner.
 #### שאלה 2
 
 **שיעורים** · 8, 10, 12, 11, 13
+
+**מיומנות** · הפועל אחרי suggest that ו-recommend that | סביל: be והצורה השלישית | עתיד מושלם: מה יהיה גמור | past perfect: מה קרה קודם | is said to: ארבע הצורות
 
 הקלד את מה שחסר, לפי הפועל שבסוגריים. בשורות 1-3 חסרה מילה אחת, ובשורות 4 ו-5 חסרות שתי מילים.
 
@@ -601,6 +643,8 @@ By eight o'clock, the guests ___ dinner.
 #### שאלה 1
 
 **שיעורים** · 1, 2, 5, 3, 7, 8, 10, 11, 12, 13
+
+**מיומנות** · משפט ארוך: מי הנושא | מילים וצירופים כמו each ו-a number of | to: לפני פעולה או לפני דבר | הפועל אחרי פועל עזר | פעלים שבאים עם אדם ואחריו to | הפועל אחרי suggest that ו-recommend that | סביל: be והצורה השלישית | past perfect: מה קרה קודם | עתיד מושלם: מי עושה את הפעולה | is said to: קרה קודם או עכשיו
 
 בכל שורה הקלד את הצורה הנכונה של מה שמודגש. מה שתקליד יבוא במקום כל המילים המודגשות, ולכן לפעמים צריך להוסיף מילה או להוריד מילה. ייתכן שהצורה המודגשת כבר נכונה, ואז מקלידים אותה כמו שהיא.
 

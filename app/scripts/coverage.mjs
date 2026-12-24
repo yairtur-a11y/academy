@@ -4,7 +4,9 @@
 //
 // It reads the built course (src/content/courses/<id>.json) and the course's skill map, courses/<id>/skills.md:
 // one ```academy-skills``` JSON block,
-//   { "skills": [{ "id", "title", "lessons": [lesson ids], "central": true|false, "why"? }] }
+//   { "labelsLater"?, "skills": [{ "id", "title", "lessons": [lesson ids], "labels": [ideas], "central": true|false, "why"? }] }
+// "labels" are the "**מיומנות** · …" labels of the course's questions (the ideas) that belong to the skill. "labelsLater"
+// says in words why a course has not linked them yet; without it, --check wants every idea in exactly one skill.
 // where a central skill is one the course must teach to the end, and "why" explains a central skill left
 // without some kind of practice on purpose. For every skill it counts what the course gives it:
 //   reason     a Socratic sequence that asks why, what is assumed, or which step (purposes reason, assumption,
@@ -20,8 +22,9 @@
 //              (an open step there, a plan with a source there, the spaced review of its questions).
 // A central skill is covered when it has all four (`direct` says how many of them are direct), or "explained" when
 // "why" says why some are missing. This counts what the course offers, not what the learner mastered. With --check
-// the run fails when a course has no skill map or a central skill is neither covered nor explained. Nothing here is
-// personal data.
+// the run fails when a course has no skill map or a central skill is neither covered nor explained. It fails too on
+// an unlabelled question, an idea with too few questions, or a wrong link between ideas and skills (labelProblems).
+// Nothing here is personal data.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
 const root = new URL('../', import.meta.url)
@@ -32,22 +35,58 @@ const active = catalog.filter((c) => c.status !== 'archived' && c.status !== 'dr
 const REASON = new Set(['reason', 'assumption', 'step', 'predict'])
 const NEWCASE = new Set(['counter', 'whatif', 'transfer', 'recommend'])
 
-export function readSkills(text, course) {
+export const readSkills = (text, course) => readSkillMap(text, course).skills
+
+export function readSkillMap(text, course) {
   const m = text.replace(/\r\n?/g, '\n').match(/```academy-skills\n([\s\S]*?)\n```/)
   if (!m) throw new Error(`${course}: skills.md has no academy-skills block`)
   const v = JSON.parse(m[1])
   if (!v || !Array.isArray(v.skills) || !v.skills.length) throw new Error(`${course}: skills must be a non-empty list`)
   const ids = new Set()
   for (const s of v.skills) {
-    for (const k of Object.keys(s)) if (!['id', 'title', 'lessons', 'central', 'why'].includes(k)) throw new Error(`${course}: skill ${s.id}: unexpected field ${k}`)
+    for (const k of Object.keys(s)) if (!['id', 'title', 'lessons', 'labels', 'central', 'why'].includes(k)) throw new Error(`${course}: skill ${s.id}: unexpected field ${k}`)
     if (typeof s.id !== 'string' || !/^[a-z][a-z0-9-]*(\.[a-z0-9-]+)+$/.test(s.id)) throw new Error(`${course}: bad skill id ${s.id}`)
     if (ids.has(s.id)) throw new Error(`${course}: skill ${s.id} listed twice`)
     ids.add(s.id)
     if (typeof s.title !== 'string' || !s.title.trim()) throw new Error(`${course}: skill ${s.id} needs a title`)
     if (!Array.isArray(s.lessons) || !s.lessons.length) throw new Error(`${course}: skill ${s.id} needs its lessons`)
     if (typeof s.central !== 'boolean') throw new Error(`${course}: skill ${s.id}: central must be true or false`)
+    if (s.labels !== undefined && (!Array.isArray(s.labels) || s.labels.some((t) => typeof t !== 'string' || !t.trim()))) throw new Error(`${course}: skill ${s.id}: labels must be a list of ideas`)
   }
-  return v.skills
+  if (v.labelsLater !== undefined && (typeof v.labelsLater !== 'string' || !v.labelsLater.trim())) throw new Error(`${course}: labelsLater must say why`)
+  return { skills: v.skills, labelsLater: v.labelsLater ?? null }
+}
+
+/** An idea needs this many questions in all, and this many shown only in the spaced review. */
+export const IDEA_QUESTIONS = 4
+export const IDEA_REVIEW = 2
+
+/** What is wrong with the ideas of a built course: unlabelled questions, too few questions, and the link to the skills. */
+export function labelProblems(course, map) {
+  const out = []
+  const ideas = new Map()
+  for (const l of course.lessons)
+    for (const [review, list] of [[false, l.questions], [true, l.reviewQuestions]])
+      for (const q of list) {
+        if (!q.skill) out.push(`${q.id}: the question has no idea (**מיומנות** · …)`)
+        else {
+          const n = ideas.get(q.skill) ?? { all: 0, review: 0 }
+          ideas.set(q.skill, { all: n.all + 1, review: n.review + (review ? 1 : 0) })
+        }
+      }
+  for (const [t, n] of ideas) if (n.all < IDEA_QUESTIONS || n.review < IDEA_REVIEW) out.push(`"${t}" has ${n.all} questions, ${n.review} of them review questions (needs ${IDEA_QUESTIONS} and ${IDEA_REVIEW})`)
+  if (!map || map.labelsLater) return out
+  const owner = new Map()
+  for (const s of map.skills) {
+    if (!s.labels?.length) out.push(`${s.id}: no idea belongs to the skill`)
+    for (const t of s.labels ?? []) {
+      if (!ideas.has(t)) out.push(`${s.id}: no question has the idea "${t}"`)
+      if (owner.has(t)) out.push(`"${t}" is listed twice (${owner.get(t)}, ${s.id})`)
+      owner.set(t, s.id)
+    }
+  }
+  for (const t of ideas.keys()) if (!owner.has(t)) out.push(`"${t}" belongs to no skill`)
+  return out
 }
 
 export function coverage(id) {
@@ -57,7 +96,8 @@ export function coverage(id) {
   const seqs = c.socratic ?? []
   const plans = c.interludePlans ?? (c.interludes ? [c.interludes] : [])
   const skillFile = new URL(`../courses/${id}/skills.md`, root)
-  const skills = existsSync(skillFile) ? readSkills(readFileSync(skillFile, 'utf8'), id) : null
+  const map = existsSync(skillFile) ? readSkillMap(readFileSync(skillFile, 'utf8'), id) : null
+  const skills = map?.skills ?? null
   if (skills) for (const s of skills) for (const l of s.lessons) if (!byId.has(l)) throw new Error(`${id}: skill ${s.id}: no such lesson ${l}`)
 
   const units = c.units.map((u) => {
@@ -107,6 +147,8 @@ export function coverage(id) {
     sequences: seqs.length,
     plans: plans.length,
     skills: skills ? skillRows : null,
+    labelProblems: labelProblems(c, map),
+    labelsLater: map?.labelsLater ?? null,
     units,
   }
 }
@@ -117,6 +159,7 @@ export function report(r) {
   out.push('| יחידה | שיעורי תרגול | עם רצף | רצפים | נקודות תרגיל משולב |', '|---|---:|---:|---:|---:|')
   for (const u of r.units) out.push(`| ${u.unit} ${u.title} | ${u.practice} | ${u.withSequence} | ${u.sequences} | ${u.points} |`)
   out.push('')
+  if (r.labelsLater) out.push(`שיוך הרעיונות למיומנויות: עוד לא. ${r.labelsLater}.`, '')
   if (!r.skills) out.push('אין מפת מיומנויות (`skills.md`).', '')
   else {
     const central = r.skills.filter((s) => s.central)
@@ -151,6 +194,7 @@ if (import.meta.url === new URL(process.argv[1], 'file:').href || process.argv[1
     const bad = results.flatMap((r) =>
       r.skills === null ? [`${r.course}: no skill map`] : r.skills.filter((s) => s.central && (s.state === 'missing' || s.state === 'partial')).map((s) => `${r.course}: ${s.id} is ${s.state} (${s.missing.join(', ')})`),
     )
+    bad.push(...results.flatMap((r) => r.labelProblems.map((p) => `${r.course}: ${p}`)))
     if (bad.length) {
       console.error(bad.join('\n'))
       process.exit(1)

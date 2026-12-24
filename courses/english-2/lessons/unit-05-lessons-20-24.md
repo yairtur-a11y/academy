@@ -2061,7 +2061,7 @@ It's high time the parties ___ the dispute.
 
 #### שאלה 6
 
-**מיומנות** · suggest: מה בא אחריו
+**מיומנות** · הפועל אחרי suggest that ו-recommend that
 
 השלם את המשפט:
 

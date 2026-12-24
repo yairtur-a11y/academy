@@ -11,6 +11,7 @@ import { fromMarkdown } from 'mdast-util-from-markdown'
 import { gfmTable } from 'micromark-extension-gfm-table'
 import { gfmTableFromMarkdown } from 'mdast-util-gfm-table'
 import { proofValue } from './proof.mjs'
+import { examIdeas } from './exam-ideas.mjs'
 import { parseEffect, parseRead } from './reading-tools.mjs'
 import { parseGame } from './game-tool.mjs'
 import { parseArgument } from './argument.mjs'
@@ -784,10 +785,20 @@ function parseExam(id, md, lessons, units) {
   const exam = { id, title, afterUnit: Number(field('אחרי יחידה')), minutes: Number(field('זמן').match(/^\d+/)?.[0]), from: Number(range?.[1]), to: Number(range?.[2]), prep: [], samples: [], sittings: [] }
   if (!exam.minutes) fail(where, 'missing the time in minutes (**זמן** · 25 דקות)')
   if (!units.some((u) => u.number === exam.afterUnit)) fail(where, 'missing or unknown unit (**אחרי יחידה** · 3)')
-  const known = new Set(lessons.filter((l) => l.number >= exam.from && l.number <= exam.to).map((l) => l.number))
+  const covered = lessons.filter((l) => l.number >= exam.from && l.number <= exam.to)
+  const known = new Set(covered.map((l) => l.number))
+  const knownIdeas = new Set(covered.flatMap((l) => l.questions.map((q) => q.skill)).filter(Boolean))
 
-  const question = (q, qid) => {
+  const question = (q0, qid, scored = true) => {
     const at = `${where} › ${qid}`
+    const ideaLine = q0.blocks.find((b) => b.t === 'p' && SKILL.test(b.text))
+    const q = { ...q0, blocks: q0.blocks.filter((b) => b !== ideaLine) }
+    const ideasFor = (answers) => {
+      if (!scored && !ideaLine) return []
+      const { ideas, problem } = examIdeas(ideaLine?.text.match(SKILL)[1], answers, knownIdeas)
+      if (problem) fail(at, problem)
+      return ideas
+    }
     const line = q.blocks.find((b) => b.t === 'p' && EXAM_LESSONS.test(b.text))
     const details = q.blocks.find((b) => b.t === 'details')
     // A written question: its <details> holds a model answer and then "**בדיקה עצמית**" with the lines to look for.
@@ -799,7 +810,7 @@ function parseExam(id, md, lessons, units) {
       if (own.length !== 1 && own.length !== criteria.length) fail(at, `"**שיעורים** ·" needs one lesson, or one for each of the ${criteria.length} lines to check`)
       for (const n of own) if (!known.has(n)) fail(at, `lesson ${n} is not one the exam covers`)
       checkExercise(prompt, at)
-      return { id: qid, type: 'writing', prompt, solution, criteria, lessons: own }
+      return { id: qid, type: 'writing', prompt, solution, criteria, lessons: own, ideas: ideasFor(criteria.length) }
     }
     const body = parseQuestionBody(q.blocks.filter((b) => b !== details && b !== line), at)
     const out = { id: qid, ...body, ...(details ? feedbackFor(body, details.blocks, at) : (fail(at, 'no feedback'), {})) }
@@ -807,12 +818,13 @@ function parseExam(id, md, lessons, units) {
     const blanks = out.table ? out.table.rows.flat().filter((c) => c.blank).length : 1
     if (out.lessons.length !== 1 && out.lessons.length !== blanks) fail(at, `"**שיעורים** ·" needs one lesson, or one for each of the ${blanks} blanks`)
     for (const n of out.lessons) if (!known.has(n)) fail(at, `lesson ${n} is not one the exam covers`)
+    out.ideas = ideasFor(blanks)
     checkQuestion(out, at)
     return out
   }
   for (const s of sections) {
     if (s.heading === 'הכנה') exam.prep = s.blocks
-    else if (s.heading === 'שאלות לדוגמה') exam.samples = splitAt(s.blocks, 4)[1].map((q, i) => question(q, `exam-${id}-s${i + 1}`))
+    else if (s.heading === 'שאלות לדוגמה') exam.samples = splitAt(s.blocks, 4)[1].map((q, i) => question(q, `exam-${id}-s${i + 1}`, false))
     else if (/^מועד [אב]׳$/.test(s.heading)) {
       const sid = s.heading.includes('א') ? 'a' : 'b'
       let n = 0

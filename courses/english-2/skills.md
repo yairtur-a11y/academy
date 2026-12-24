@@ -11,6 +11,7 @@
       "lessons": [
         "u01-l01"
       ],
+      "labels": ["נושא ביחיד או ברבים", "משפט ארוך: מי הנושא"],
       "central": true
     },
     {
@@ -19,6 +20,7 @@
       "lessons": [
         "u01-l02"
       ],
+      "labels": ["מילים וצירופים כמו each ו-a number of", "קבוצה כמו the board או the company"],
       "central": true
     },
     {
@@ -27,6 +29,7 @@
       "lessons": [
         "u01-l03"
       ],
+      "labels": ["shall או should", "הפועל אחרי פועל עזר"],
       "central": true
     },
     {
@@ -35,6 +38,7 @@
       "lessons": [
         "u02-l05"
       ],
+      "labels": ["to: לפני פעולה או לפני דבר"],
       "central": true
     },
     {
@@ -43,6 +47,7 @@
       "lessons": [
         "u02-l06"
       ],
+      "labels": ["used to מול be used to"],
       "central": true
     },
     {
@@ -51,6 +56,7 @@
       "lessons": [
         "u02-l07"
       ],
+      "labels": ["suggest: מה בא אחריו", "מה בא אחרי הפועל: to, ing או that", "פעלים שבאים עם אדם ואחריו to"],
       "central": true
     },
     {
@@ -59,6 +65,7 @@
       "lessons": [
         "u02-l08"
       ],
+      "labels": ["הפועל אחרי suggest that ו-recommend that", "recommend that מול משפט רגיל"],
       "central": true
     },
     {
@@ -67,6 +74,7 @@
       "lessons": [
         "u03-l10"
       ],
+      "labels": ["פעיל או סביל: מי עושה את הפעולה", "סביל: be והצורה השלישית"],
       "central": true
     },
     {
@@ -75,6 +83,7 @@
       "lessons": [
         "u03-l11"
       ],
+      "labels": ["past perfect: מה קרה קודם", "מתי אין צורך ב-had", "לספר מה מישהו אמר"],
       "central": true
     },
     {
@@ -83,6 +92,7 @@
       "lessons": [
         "u03-l12"
       ],
+      "labels": ["עתיד מושלם: מי עושה את הפעולה", "עתיד מושלם: מה יהיה גמור"],
       "central": true
     },
     {
@@ -91,6 +101,7 @@
       "lessons": [
         "u03-l13"
       ],
+      "labels": ["is said to: קרה קודם או עכשיו", "is said to: ארבע הצורות"],
       "central": true
     },
     {
@@ -99,6 +110,7 @@
       "lessons": [
         "u04-l15"
       ],
+      "labels": ["שאלה בתוך משפט: סדר המילים", "דיווח על שאלה: צורת הפועל"],
       "central": true
     },
     {
@@ -107,6 +119,7 @@
       "lessons": [
         "u04-l16"
       ],
+      "labels": ["הפועל אחרי if ו-as soon as", "המשמעות של unless"],
       "central": true
     },
     {
@@ -115,6 +128,7 @@
       "lessons": [
         "u04-l17"
       ],
+      "labels": ["שאלת כן או לא בתוך משפט", "״אם״ או ״האם״, ״כאשר״ או ״מתי״"],
       "central": true
     },
     {
@@ -123,6 +137,7 @@
       "lessons": [
         "u04-l18"
       ],
+      "labels": ["״נכון?״ בסוף משפט: חיובי או שלילי", "בקשת מידע במייל: סימן שאלה או נקודה", "״נכון?״ או בקשה במייל רשמי"],
       "central": true
     },
     {
@@ -131,6 +146,7 @@
       "lessons": [
         "u05-l20"
       ],
+      "labels": ["תנאי: will, would או would have"],
       "central": true
     },
     {
@@ -139,6 +155,7 @@
       "lessons": [
         "u05-l21"
       ],
+      "labels": ["if על משהו שלא קרה: איזו צורה"],
       "central": true
     },
     {
@@ -147,6 +164,7 @@
       "lessons": [
         "u05-l22"
       ],
+      "labels": ["wish: איזו צורה"],
       "central": true
     },
     {
@@ -155,6 +173,7 @@
       "lessons": [
         "u05-l23"
       ],
+      "labels": ["it's time ו-would rather: איזו צורה", "בקשה מנומסת: איזו צורה"],
       "central": true
     },
     {
@@ -163,6 +182,7 @@
       "lessons": [
         "u06-l25"
       ],
+      "labels": ["who, which, that או whose: איזו מילה"],
       "central": true
     },
     {
@@ -171,6 +191,7 @@
       "lessons": [
         "u06-l26"
       ],
+      "labels": ["פסיקים סביב התיאור", "פסיק בחוזה: מה הוא משנה"],
       "central": true
     },
     {
@@ -179,6 +200,7 @@
       "lessons": [
         "u06-l27"
       ],
+      "labels": ["המילה הקטנה שאחרי המילה", "פועל עם מילה קטנה או בלעדיה", "פועל אחרי מילה קטנה"],
       "central": true
     },
     {
@@ -187,6 +209,7 @@
       "lessons": [
         "u06-l28"
       ],
+      "labels": ["מילים שמחברות רעיונות: איזו מילה מתאימה"],
       "central": true
     },
     {
@@ -195,6 +218,7 @@
       "lessons": [
         "u06-l29"
       ],
+      "labels": ["not only ו-both: שני החצאים"],
       "central": true
     },
     {
@@ -203,6 +227,7 @@
       "lessons": [
         "u07-l31"
       ],
+      "labels": ["make או do"],
       "central": true
     },
     {
@@ -211,6 +236,7 @@
       "lessons": [
         "u07-l32"
       ],
+      "labels": ["צירופים: איזה פועל", "take או have"],
       "central": true
     },
     {
@@ -219,6 +245,7 @@
       "lessons": [
         "u07-l33"
       ],
+      "labels": ["איות: ie או ei", "איות: מתי כותבים אות כפולה"],
       "central": true
     },
     {
@@ -227,6 +254,7 @@
       "lessons": [
         "u07-l34"
       ],
+      "labels": ["איות: מילים דומות", "איות: סיומות ומילים נפוצות"],
       "central": true
     }
   ]
