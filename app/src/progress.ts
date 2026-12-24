@@ -967,6 +967,31 @@ export function resetProgress() {
   commit({ ...stored, courses: { ...stored.courses, [current]: { ...emptyCourse(), touched: now, resetAt: now } } })
 }
 
+// ---------- exams ----------
+// A sitting is kept in `tools` under "exam:<id>" (exam-core.ts), so the saved structure stays as it is.
+
+type SavedSittings = Record<string, { start: string; end?: string; score?: number }>
+const sittings = (p: Pick<CourseProgress, 'tools'>, exam: string) => (p.tools[`exam:${exam}`] ?? {}) as SavedSittings
+
+/** Starts the clock of a sitting. A sitting that already began keeps its clock. */
+export const startSitting = (exam: string, sitting: 'a' | 'b') =>
+  update((p) => {
+    const s = sittings(p, exam)
+    return s[sitting] ? p : { ...p, tools: { ...p.tools, [`exam:${exam}`]: { ...s, [sitting]: { start: new Date().toISOString() } } } }
+  })
+
+/** Hands a sitting in. False when it was handed in before, so its answers are logged once. */
+export function submitSitting(exam: string, sitting: 'a' | 'b', end: string, score: number): boolean {
+  let handed = false
+  update((p) => {
+    const s = sittings(p, exam)
+    if (!s[sitting] || s[sitting].end) return p
+    handed = true
+    return { ...p, tools: { ...p.tools, [`exam:${exam}`]: { ...s, [sitting]: { ...s[sitting], end, score } } } }
+  })
+  return handed
+}
+
 // ---------- sync between devices ----------
 // Each device keeps its own copy. Syncing merges the copy saved online into this one, so nothing
 // learned on either device is lost: a lesson done anywhere is done, the device used last decides
@@ -976,6 +1001,23 @@ export function resetProgress() {
 function mergeText(older: Record<string, string>, newer: Record<string, string>) {
   const out = { ...older }
   for (const [k, v] of Object.entries(newer)) if (v?.trim() || !out[k]?.trim()) out[k] = v
+  return out
+}
+
+/** Tools: the newer device's state. An exam keeps the sittings of both, and of one sitting the copy handed in first. */
+function mergeTools(older: Record<string, unknown>, newer: Record<string, unknown>) {
+  const out = { ...older, ...newer }
+  for (const k of Object.keys(out)) {
+    if (!k.startsWith('exam:') || !older[k] || !newer[k]) continue
+    const [a, b] = [older[k] as SavedSittings, newer[k] as SavedSittings]
+    const both = { ...a, ...b }
+    for (const id of Object.keys(both)) {
+      if (!a[id] || !b[id]) continue
+      const key = (s: SavedSittings[string]) => s.end ?? '9999'
+      both[id] = key(a[id]) < key(b[id]) || (key(a[id]) === key(b[id]) && a[id].start < b[id].start) ? a[id] : b[id]
+    }
+    out[k] = both
+  }
   return out
 }
 
@@ -1019,7 +1061,7 @@ export function mergeCourse(a: CourseProgress, b: CourseProgress): CourseProgres
     srs,
     saved: [...new Set([...older.saved, ...newer.saved])],
     summaries: mergeText(older.summaries, newer.summaries),
-    tools: { ...older.tools, ...newer.tools },
+    tools: mergeTools(older.tools, newer.tools),
     touched: newer.touched ?? '',
     resetAt,
   }

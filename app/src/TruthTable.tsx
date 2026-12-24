@@ -25,7 +25,7 @@ const expected = (q: Question): string[] =>
 const blankCount = (q: Question) => expected(q).length
 /** What the verdict says once the right values are shown. */
 const revealLine = (q: Question) =>
-  allChoices(q) ? 'התשובות הנכונות מסומנות בירוק.' : 'הערכים הנכונים מסומנים במסגרת אדומה.'
+  allChoices(q) ? 'התשובות הנכונות מסומנות בירוק.' : 'התשובות הנכונות מסומנות במסגרת אדומה.'
 /** Every blank is answered by tapping an option, none by typing. */
 const allChoices = (q: Question) => q.table!.rows.every((r) => r.every((c) => !c.blank || !!c.choices))
 
@@ -66,6 +66,12 @@ const complete = (q: Question, v: string[]) => v.every((x) => !isEmpty(q, x))
 export const tableCorrect = (q: Question, stored: string | undefined) => {
   const v = decode(q, stored)
   return complete(q, v) && v.every((_, i) => cellOk(q, v, i))
+}
+
+/** Which blanks of a stored answer are right, in reading order. An empty blank is not. */
+export const tableMarks = (q: Question, stored: string | undefined): boolean[] => {
+  const v = decode(q, stored)
+  return v.map((_, i) => cellOk(q, v, i))
 }
 
 /** Logs a table answer: the value of each cell, and the expected values (truth tables as א/ש). */
@@ -284,9 +290,14 @@ function Grid({
                           <bdi>{right[i]}</bdi>
                           {values[i] && <s className="fill-was">{values[i]}</s>}
                         </span>
+                      ) : mark === 'right' && locked ? (
+                        // Plain text, so an answer of several words is shown to its end.
+                        <span className="fill-cell right" aria-label={`${where}: ${values[i]}`}>
+                          <bdi>{values[i]}</bdi>
+                        </span>
                       ) : (
                         <input
-                          className={`fill-cell${mark ? ` ${mark}` : ''}`}
+                          className={`fill-cell${mark ? ` ${mark}` : ''}${values[i].length > 9 ? ' long' : ''}`}
                           value={values[i]}
                           readOnly={locked}
                           inputMode={numeric ? 'decimal' : 'text'}
@@ -328,7 +339,7 @@ const Legend = ({ q }: { q: Question }) => (
     {isFill(q) && allChoices(q) ? (
       'בכל שורה, הקש על האפשרות הנכונה.'
     ) : isFill(q) ? (
-      'מלא את התאים הריקים. במספרים אפשר לכתוב עם פסיקים או בלעדיהם.'
+      `מלא את התאים הריקים.${expected(q).some((v) => /\d/.test(v)) ? ' במספרים אפשר לכתוב עם פסיקים או בלעדיהם.' : ''}`
     ) : (
       <>
         לחיצה על תא מחליפה בין <strong>א</strong> (אמת) ל<strong>ש</strong> (שקר).

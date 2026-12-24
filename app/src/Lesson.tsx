@@ -820,8 +820,8 @@ function QuizSubmit({ lesson, screens, goTo }: { lesson: Lesson; screens: Screen
   )
 }
 
-/** Quiz question, before submission (choose) or after it (show everything). */
-function QuestionCard({ q, n, total, mode }: { q: Question; n: number; total: number; mode: 'quiz' | 'reveal' }) {
+/** Quiz or exam question, before submission (choose) or after it (show everything). */
+export function QuestionCard({ q, n, total, mode }: { q: Question; n: number; total: number; mode: 'quiz' | 'exam' | 'reveal' }) {
   const p = useProgress()
   const chosen = p.choices[q.id]
   const revealed = mode === 'reveal'
@@ -829,7 +829,7 @@ function QuestionCard({ q, n, total, mode }: { q: Question; n: number; total: nu
 
   return (
     <fieldset className="card question">
-      {revealed ? (
+      {revealed || mode === 'exam' ? (
         <legend className="q-num">שאלה {n}</legend>
       ) : (
         <legend className="sr-only">
@@ -869,14 +869,14 @@ function QuestionCard({ q, n, total, mode }: { q: Question; n: number; total: nu
       </div>
       {revealed && (
         <div className={`verdict ${correct ? 'right' : 'wrong'}`}>
-          <p className="verdict-line">{correct ? 'נכון.' : 'לא מדויק.'}</p>
+          <p className="verdict-line">{correct ? 'נכון.' : chosen ? 'לא מדויק.' : 'לא ענית על השאלה.'}</p>
           <OptionWhy items={q.options.map((o) => ({ label: o.label, text: q.feedback[o.id] ?? '', correct: o.id === q.answerId }))} />
           {q.principle && (
             <Principle text={q.principle} />
           )}
         </div>
       )}
-      {!revealed && <p className="meta">{chosen ? 'הבחירה נשמרה. אפשר לשנות עד ההגשה.' : 'המשוב יוצג אחרי הגשת המבדק.'}</p>}
+      {mode === 'quiz' && <p className="meta">{chosen ? 'הבחירה נשמרה. אפשר לשנות עד ההגשה.' : 'המשוב יוצג אחרי הגשת המבדק.'}</p>}
     </fieldset>
   )
 }

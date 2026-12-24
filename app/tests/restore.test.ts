@@ -13,7 +13,7 @@ const source = stripTypeScriptTypes(
     .replace(/^import .*$/gm, '')
     .replace(/^export /gm, ''),
 )
-const NAMES = 'readBackup,applyBackup,importProgress,coursesKept,currentSettings,syncPayload,mergeRemote,openCourseProgress,useProgress,getStorageProblem,setNote,progressIn,lastCourseId,resetProgress,unreadableText,progressWritable,releaseUnreadable,setSetting,progressInaccessible,exportProgress,reviewAnswer,dueQuestionIds,nextReviewDate'
+const NAMES = 'readBackup,applyBackup,importProgress,coursesKept,currentSettings,syncPayload,mergeRemote,openCourseProgress,useProgress,getStorageProblem,setNote,progressIn,lastCourseId,resetProgress,unreadableText,progressWritable,releaseUnreadable,setSetting,progressInaccessible,exportProgress,reviewAnswer,dueQuestionIds,nextReviewDate,startSitting,submitSitting'
 
 type Api = Record<string, (...a: any[]) => any> // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -542,4 +542,28 @@ test('spaced review: a right answer in the last box takes the item out, in a fil
   // An older copy from another device does not bring it back.
   t.api.mergeRemote({ schemaVersion: 2, courses: { logic: course({ srs: { q1: { box: 4, due: day, n: 3 } } }) } })
   assert.equal(t.api.progressIn('logic').srs.q1.due, '9999-12-31')
+})
+
+test('exams: a sitting is handed in once, and the sync keeps the copy handed in first', () => {
+  const t = boot()
+  t.api.openCourseProgress('demo')
+  assert.equal(t.api.submitSitting('x', 'a', '2026-12-24T10:20:00.000Z', 90), false, 'not started')
+  t.api.startSitting('x', 'a')
+  const started = t.api.progressIn('demo').tools['exam:x'].a.start
+  t.api.startSitting('x', 'a')
+  assert.equal(t.api.progressIn('demo').tools['exam:x'].a.start, started, 'starting again keeps the clock')
+  assert.equal(t.api.submitSitting('x', 'a', '2026-12-24T10:20:00.000Z', 90), true)
+  assert.equal(t.api.submitSitting('x', 'a', '2026-12-24T10:25:00.000Z', 10), false)
+
+  // The other device still had the exam open, changed later, and also started the second sitting.
+  const remote = {
+    schemaVersion: 2,
+    courses: { demo: { touched: '2099-01-01T00:00:00.000Z', tools: { other: 1, 'exam:x': { a: { start: started, end: '2026-12-24T10:25:00.000Z', score: 10 }, b: { start: '2026-12-25T10:00:00.000Z' } } } } },
+  }
+  assert.equal(isKnownProgressFile(remote), true, 'the saved structure is the known one')
+  t.api.mergeRemote(remote)
+  const tools = JSON.parse(JSON.stringify(t.api.progressIn('demo').tools))
+  assert.deepEqual(tools['exam:x'].a, { start: started, end: '2026-12-24T10:20:00.000Z', score: 90 })
+  assert.deepEqual(tools['exam:x'].b, { start: '2026-12-25T10:00:00.000Z' })
+  assert.equal(tools.other, 1)
 })

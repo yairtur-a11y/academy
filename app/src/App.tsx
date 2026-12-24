@@ -5,6 +5,7 @@ import {
   catalog,
   continuePoint,
   courseMeta,
+  exams,
   findCourse,
   getLesson,
   getUnit,
@@ -34,6 +35,7 @@ import { ViewMenu } from './Book'
 import { Owl, owlLine } from './Owl'
 import { SettingsPage } from './Settings'
 import { FeedbackPage, ReviewNotice } from './Feedback'
+import { ExamPage, ExamRow, ExamTiles } from './Exam'
 import { TimelinePage } from './Timeline'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
 import { useSyncStopped } from './sync'
@@ -43,7 +45,7 @@ import { HomeButton, HomeOwl, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton,
 
 // Hash routes: #/ (academy home) · #/settings, and inside a course (#/<course>/…):
 //   #/<course> · /syllabus · /glossary · /timeline · /summaries · /notes · /review
-//   /lesson/<id>/<step> · /lesson/<id>/done
+//   /lesson/<id>/<step> · /lesson/<id>/done · /exam/<id> · /exam/<id>/<a|b>/<part>
 function useRoute() {
   const [hash, setHash] = useState(() => location.hash)
   useEffect(() => {
@@ -154,6 +156,8 @@ export default function App() {
   else if (rest[0] === 'timeline' && timeline) view = <TimelinePage />
   else if (rest[0] === 'summaries') view = <SummariesPage />
   else if (rest[0] === 'notes') view = <NotesPage />
+  else if (rest[0] === 'exam' && exams.some((e) => e.id === rest[1]))
+    view = <ExamPage exam={exams.find((e) => e.id === rest[1])!} sitting={rest[2]} part={rest[3]} />
   else if (rest[0] === 'review') view = <ReviewPage key={location.hash} />
   else view = <Home />
 
@@ -483,6 +487,8 @@ function Home() {
         כל השיעורים
       </button>
 
+      <ExamTiles />
+
       <nav className="tools" aria-label="כלי למידה">
         <a href={href('review')} className="tool-tile">
           <span className="tool-icon" aria-hidden="true">↻</span>
@@ -624,6 +630,7 @@ function Syllabus() {
                 )
               })}
             </ol>
+            {filter === 'all' && exams.filter((e) => e.afterUnit === u.number).map((e) => <ExamRow key={e.id} exam={e} />)}
             {u.number > 0 && filter === 'all' && <p className="final-task">משימת הסיום: {u.finalTask}</p>}
           </section>
         )

@@ -754,6 +754,79 @@ function parseTransfer(blocks, where) {
   return { prompt, solution, criteria }
 }
 
+/** What every question needs, in a lesson or in an exam. */
+function checkQuestion(q, where) {
+  checkExercise(q.prompt, where)
+  if (q.type !== 'choice') {
+    if (!q.principle) fail(q.id, 'table question has no explanation')
+    return
+  }
+  const ids = q.options.map((o) => o.id)
+  if (q.options.length < 2) fail(q.id, 'fewer than two options')
+  if (q.answerId && !ids.includes(q.answerId)) fail(q.id, `answer ${q.answerId} is not an option`)
+  for (const o of ids) if (!q.feedback?.[o]) fail(q.id, `option ${o} has no feedback`)
+  if (standsOut(q.options, q.answerId)) ruleBroken('option-length', where, `${q.id}: the right option is much longer than the others`)
+}
+
+// ---------- Exams: exams/<id>.md (docs/authoring-guide.md, "מבחן") ----------
+// The file name is the exam's id. Answers are saved by question id, so an exam already taken keeps its order.
+
+const EXAM_LESSONS = /^\*\*שיעורים\*\*\s*·\s*([\d,\s]+)$/
+
+function parseExam(id, md, lessons, units) {
+  const where = `exams/${id}.md`
+  const [pre, sections] = splitAt(blocksFrom(md), 2)
+  const title = pre.find((b) => b.t === 'h' && b.depth === 1)?.text ?? ''
+  if (!title) fail(where, 'missing "# title"')
+  const field = (name) => pre.filter((b) => b.t === 'p').flatMap((b) => stripBold(b.text).split('\n')).map((t) => t.trim().match(new RegExp(`^${name}\\s*·\\s*(.+)$`))?.[1]).find(Boolean) ?? ''
+  const range = field('שיעורים').match(/^(\d+)-(\d+)$/)
+  if (!range) fail(where, 'missing the lessons it covers (**שיעורים** · 1-14)')
+  const exam = { id, title, afterUnit: Number(field('אחרי יחידה')), minutes: Number(field('זמן').match(/^\d+/)?.[0]), from: Number(range?.[1]), to: Number(range?.[2]), prep: [], samples: [], sittings: [] }
+  if (!exam.minutes) fail(where, 'missing the time in minutes (**זמן** · 25 דקות)')
+  if (!units.some((u) => u.number === exam.afterUnit)) fail(where, 'missing or unknown unit (**אחרי יחידה** · 3)')
+  const known = new Set(lessons.filter((l) => l.number >= exam.from && l.number <= exam.to).map((l) => l.number))
+
+  const question = (q, qid) => {
+    const at = `${where} › ${qid}`
+    const line = q.blocks.find((b) => b.t === 'p' && EXAM_LESSONS.test(b.text))
+    const details = q.blocks.find((b) => b.t === 'details')
+    const body = parseQuestionBody(q.blocks.filter((b) => b !== details && b !== line), at)
+    const out = { id: qid, ...body, ...(details ? feedbackFor(body, details.blocks, at) : (fail(at, 'no feedback'), {})) }
+    out.lessons = line ? line.text.match(EXAM_LESSONS)[1].split(',').map(Number) : []
+    const blanks = out.table ? out.table.rows.flat().filter((c) => c.blank).length : 1
+    if (out.lessons.length !== 1 && out.lessons.length !== blanks) fail(at, `"**שיעורים** ·" needs one lesson, or one for each of the ${blanks} blanks`)
+    for (const n of out.lessons) if (!known.has(n)) fail(at, `lesson ${n} is not one the exam covers`)
+    checkQuestion(out, at)
+    return out
+  }
+  for (const s of sections) {
+    if (s.heading === 'הכנה') exam.prep = s.blocks
+    else if (s.heading === 'שאלות לדוגמה') exam.samples = splitAt(s.blocks, 4)[1].map((q, i) => question(q, `exam-${id}-s${i + 1}`))
+    else if (/^מועד [אב]׳$/.test(s.heading)) {
+      const sid = s.heading.includes('א') ? 'a' : 'b'
+      let n = 0
+      const parts = splitAt(s.blocks, 3)[1].map((part) => {
+        const m = part.heading.match(/^(.+?)\s*·\s*(\d+) נקודות$/)
+        if (!m) fail(where, `a part heading should be "### שם החלק · 40 נקודות": "${part.heading}"`)
+        const [intro, qs] = splitAt(part.blocks, 4)
+        return { title: m?.[1] ?? part.heading, points: Number(m?.[2]), intro, questions: qs.map((q) => question(q, `exam-${id}-${sid}-q${++n}`)) }
+      })
+      const sum = parts.reduce((t, x) => t + x.points, 0)
+      if (sum !== 100) fail(where, `${s.heading}: the parts add up to ${sum} points, not 100`)
+      exam.sittings.push({ id: sid, parts })
+    } else fail(where, `unknown section "${s.heading}"`)
+  }
+  if (!exam.prep.length) fail(where, 'missing "## הכנה"')
+  if (exam.sittings.map((s) => s.id).join('') !== 'ab') fail(where, 'an exam has two sittings, "## מועד א׳" and "## מועד ב׳", in this order')
+  else {
+    // The two sittings are the same exam with other questions: the same parts, points and number of answers.
+    const shape = (s) => JSON.stringify(s.parts.map((x) => [x.title, x.points, x.questions.map((q) => q.table?.rows.flat().filter((c) => c.blank).length ?? 1)]))
+    if (shape(exam.sittings[0]) !== shape(exam.sittings[1])) fail(where, 'the two sittings differ in parts, points or number of answers')
+  }
+  checkWriting(exam, where)
+  return exam
+}
+
 function parseLesson(title, blocks, unitNo, file) {
   const m = title.match(/^שיעור (\d+)\s*[—-]\s*(.+)$/)
   const number = Number(m[1])
@@ -901,19 +974,8 @@ function parseLesson(title, blocks, unitNo, file) {
   if (lesson.mode === 'check' && !lesson.caseText.length) fail(where, 'quiz missing case (המקרה)')
   if (!lesson.questions.length) fail(where, 'no questions')
   // The transfer task (משימת יישום) is optional: a course may leave it out.
-  for (const q of [...lesson.questions, ...lesson.reviewQuestions]) {
-    if (q.type !== 'choice') {
-      if (!q.principle) fail(q.id, 'table question has no explanation')
-      continue
-    }
-    const ids = q.options.map((o) => o.id)
-    if (q.options.length < 2) fail(q.id, 'fewer than two options')
-    if (q.answerId && !ids.includes(q.answerId)) fail(q.id, `answer ${q.answerId} is not an option`)
-    for (const o of ids) if (!q.feedback?.[o]) fail(q.id, `option ${o} has no feedback`)
-    if (standsOut(q.options, q.answerId)) ruleBroken('option-length', where, `${q.id}: the right option is much longer than the others`)
-  }
+  for (const q of [...lesson.questions, ...lesson.reviewQuestions]) checkQuestion(q, where)
   checkWriting(lesson, where)
-  for (const q of [...lesson.questions, ...lesson.reviewQuestions]) checkExercise(q.prompt, where)
   for (const bs of [lesson.opening, lesson.example?.blocks ?? [], ...lesson.explain.map((s) => s.blocks)])
     checkExercise(bs.filter((b) => b.t === 'p' && /^\*\*נסה (עכשיו|בעצמך)/.test(b.text)), where)
   return lesson
@@ -1129,10 +1191,15 @@ function buildCourse(dir) {
     for (const m of read.errors) fail('timeline.md', m)
     timeline = read.timeline
   }
+  // Optional exams (exams/<id>.md).
+  const examDir = join(dir, 'exams')
+  const exams = existsSync(examDir)
+    ? readdirSync(examDir).filter((f) => /^[a-z][a-z0-9-]*\.md$/.test(f)).sort().map((f) => parseExam(f.slice(0, -3), readFileSync(join(examDir, f), 'utf8'), lessons, units))
+    : []
   if (interludePlans ?? interludes) checkWriting(interludePlans ?? interludes, 'interludes.md › interludes')
   if (socratic) checkWriting(socratic, 'socratic.md › socratic')
 
-  return { meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic, timeline }
+  return { meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic, timeline, exams }
 }
 
 // ---------- Main ----------
@@ -1171,7 +1238,7 @@ if (errors.length) {
 rmSync(OUT_DIR, { recursive: true, force: true })
 mkdirSync(join(OUT_DIR, 'courses'), { recursive: true })
 const catalog = []
-for (const { id, meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic, timeline } of built) {
+for (const { id, meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic, timeline, exams } of built) {
   // A course without pathways.md, interludes.md or socratic.md is written exactly as before: no empty field.
   const course = {
     schemaVersion: 1,
@@ -1184,6 +1251,7 @@ for (const { id, meta, units, lessons, glossary, pathways, interludes, interlude
     ...(interludePlans && interludePlans.length > 1 ? { interludePlans } : {}),
     ...(socratic ? { socratic } : {}),
     ...(timeline ? { timeline } : {}),
+    ...(exams.length ? { exams } : {}),
   }
   writeFileSync(join(OUT_DIR, 'courses', `${id}.json`), JSON.stringify(course, null, 1))
   const q = lessons.reduce((n, l) => n + l.questions.length, 0)
@@ -1200,13 +1268,14 @@ if (warnings.length) console.log(`To improve (${warnings.length}), see docs/auth
 
 // Proofreading: English words that merge across punctuation in a Hebrew sentence (see proof.mjs).
 const proof = []
-for (const { id, lessons, glossary, interludes, socratic, timeline } of built) {
+for (const { id, lessons, glossary, interludes, socratic, timeline, exams } of built) {
   const report = (path, ex) => proof.push(`${id} ${path}: …${ex}…`)
   for (const l of lessons) proofValue(l, l.id, report)
   proofValue(glossary, 'glossary', report)
   if (interludes) proofValue(interludes.items, 'interludes', report)
   if (socratic) proofValue(socratic, 'socratic', report)
   if (timeline) proofValue(timeline, 'timeline', report)
+  if (exams.length) proofValue(exams, 'exams', report)
 }
 // A failed check stops the build, so text like this never reaches the app.
 if (proof.length) {

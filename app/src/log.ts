@@ -1,7 +1,7 @@
 // Answer log: one entry per answer the learner gives, in every course, kept on the device
 // under its own key (separate from progress, so backups and "start over" don't touch it).
 // The learner exports it from Settings and asks Claude where they go wrong most.
-import { lessons, type Lesson, type Question } from './content'
+import { exams, lessons, type Lesson, type Question } from './content'
 import { trimLog, unsent } from './log-core.ts'
 import { toBase64 } from './review-channel-core.ts'
 import { activeLessonId, currentCourseId, shareFile } from './progress'
@@ -10,7 +10,7 @@ const KEY = 'academy:log'
 /** The time of the last answer the private repository already has. */
 const SENT_KEY = 'academy:log-sent'
 
-export type LogKind = 'practice' | 'quiz' | 'review' | 'fix-line' | 'fix-option' | 'read' | 'effect' | 'game' | 'argument' | 'spelling'
+export type LogKind = 'practice' | 'quiz' | 'exam' | 'review' | 'fix-line' | 'fix-option' | 'read' | 'effect' | 'game' | 'argument' | 'spelling'
 
 export type LogEntry = {
   /** ISO time of the answer. */
@@ -76,6 +76,12 @@ const where = (l: Lesson | undefined) => ({
   lessonTitle: l?.title,
 })
 
+/** Where a question belongs: its lesson, or the exam it is in. */
+const whereQuestion = (qid: string) => {
+  const exam = exams.find((e) => qid.startsWith(`exam-${e.id}-`))
+  return exam ? { ...where(undefined), lessonTitle: exam.title } : where(lessonOf(qid))
+}
+
 const optionText = (q: Question, id: string) => {
   const o = q.options.find((x) => x.id === id)
   return o ? `${o.label} ${o.text.replace(/\*\*/g, '')}` : id
@@ -86,7 +92,7 @@ export function logChoice(q: Question, kind: LogKind, optionId: string, attempt?
   const correct = optionId === q.answerId
   append({
     t: new Date().toISOString(),
-    ...where(lessonOf(q.id)),
+    ...whereQuestion(q.id),
     kind,
     q: q.id,
     skill: q.skill,
@@ -101,7 +107,7 @@ export function logChoice(q: Question, kind: LogKind, optionId: string, attempt?
 export function logTable(q: Question, kind: LogKind, cells: string[], expected: string[], correct: boolean, attempt?: number, spelling: string[] = []) {
   append({
     t: new Date().toISOString(),
-    ...where(lessonOf(q.id)),
+    ...whereQuestion(q.id),
     kind,
     q: q.id,
     skill: q.skill,

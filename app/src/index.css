@@ -1725,3 +1725,28 @@ button.arg-claim:focus-visible { outline: 3px solid var(--accent); outline-offse
 .tl-links { list-style: none; margin: 4px 0 14px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .tl-contrast { display: block; }
 .tl-lesson { min-block-size: 44px; text-align: start; }
+
+/* A typed answer of several words, in a narrow column. */
+/* Not under 16px: an iPhone zooms in on a smaller field. */
+.fill-cell.long { font-size: max(16px, 0.85rem); padding-inline: 4px; }
+
+/* Exams (Exam.tsx): the preparation screen, the exam with its clock, and the results. */
+.exam h2 { margin-block: 24px 8px; font-size: 1.15rem; }
+.exam-bar {
+  position: sticky; inset-block-start: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin-inline: -16px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: var(--surface); border-block-end: 1px solid var(--line);
+}
+.exam-clock { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.exam-clock.low { color: var(--wrong); }
+.exam-tabs { margin-block: 14px; }
+.exam-parts, .exam-lessons { list-style: none; padding: 0; margin: 8px 0 16px; }
+.exam-parts li, .exam-lessons li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block: 8px; border-block-end: 1px solid var(--line); }
+.exam-parts .meta, .exam-lessons .meta { flex: none; }
+.exam a.btn { text-decoration: none; }
+.exam-rules { padding-inline-start: 1.2em; }
+.exam-rules li { margin-block: 6px; }
+.exam .question + .btn, .exam .question + .exam-ask { margin-block-start: 16px; }
+.exam-done, .exam-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; color: inherit; text-decoration: none; }
+.exam-row { padding: 14px 16px; margin-block: 8px; border: 1px solid var(--accent); border-radius: 12px; background: var(--surface); min-block-size: 44px; }
+.exam-tiles h2 { margin-block: 20px 4px; font-size: 1.05rem; }
+@media (min-width: 900px) { .exam-bar { inset-block-start: var(--desk-h); } }

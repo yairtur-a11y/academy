@@ -1,6 +1,7 @@
 import type { Timeline } from './timeline-core.ts'
 import catalogRaw from './content/catalog.json'
 import type { InterludePlan } from './interlude-core.ts'
+import type { Exam } from './exam-core.ts'
 import type { Sequence } from './socratic-core.ts'
 import { openCourseProgress, type CourseProgress } from './progress'
 
@@ -111,6 +112,7 @@ type Course = {
   interludePlans?: InterludePlan[]
   socratic?: Sequence[]
   timeline?: Timeline
+  exams?: Exam[]
 }
 const plansIn = (c: Course): InterludePlan[] => c.interludePlans ?? (c.interludes ? [c.interludes] : [])
 
@@ -162,6 +164,8 @@ export let units: Unit[] = []
 export let glossary: GlossaryEntry[] = []
 /** Null in a course without timeline.md: the screen and its tile don't show. */
 export let timeline: Timeline | null = null
+/** Empty in a course without exams/. */
+export let exams: Exam[] = []
 let loadedId: string | null = null
 /** Interludes of every course opened so far (package ד, interludes.md): the open course's, and those met before. */
 const plans = new Map<string, InterludePlan[]>()
@@ -207,6 +211,7 @@ export async function loadCourse(id: string) {
   units = c.units
   glossary = c.glossary
   timeline = c.timeline ?? null
+  exams = c.exams ?? []
   const all = plansIn(c)
   if (all.length) plans.set(id, all)
   else plans.delete(id)
