@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { QuestionCard } from './Lesson'
 import { CardFeedback } from './Feedback'
-import { exams, isAnswered, lessons, type Lesson } from './content'
+import { courseQuestions, exams, findQuestion, isAnswered, lessons, type Lesson } from './content'
 import {
   PASS,
   SITTING_LABEL,
@@ -22,13 +22,15 @@ import {
   type SittingId,
   type WritingQuestion,
 } from './exam-core.ts'
-import { autoSendLog, logChoice } from './log'
-import { choose, currentCourseId, startSitting, submitSitting, toggleCriterion, useProgress, type Progress } from './progress'
+import { practiceRound, practisedIdeas, weakIdeas, type Outcome } from './exam-practice.ts'
+import { autoSendLog, lastAnswered, logChoice } from './log'
+import { choose, currentCourseId, practiseIdea, startSitting, submitSitting, toggleCriterion, useProgress, type Progress } from './progress'
 import { answersReachReview, feedbackFor, recordOpenAnswer, updateTicks, useReviewInbox } from './review-channel'
 import { MAX_ANSWER, type ReviewInbox } from './review-channel-core.ts'
 import { syncProgress } from './sync'
 import { Blocks, Inline } from './Text'
-import { QuizTable, logTableAnswer, tableMarks } from './TruthTable'
+import { LoneQuestion } from './Tools'
+import { QuizTable, logTableAnswer, tableMarks, tableOutcomes } from './TruthTable'
 import { BackBar, go, href } from './ui'
 
 const partsOf = (exam: Exam, id: SittingId) => exam.sittings.find((s) => s.id === id)!.parts
@@ -37,6 +39,24 @@ const closedMarks = (p: Progress, q: ClosedQuestion) => (q.type === 'choice' ? [
 const written = (p: Progress, inbox: ReviewInbox, q: WritingQuestion) =>
   writingMarks(q, p.choices[q.id], feedbackFor(inbox, currentCourseId() ?? '', q.id)?.met, p.criteria[q.id])
 const isDone = (p: Progress, q: ExamQuestion) => (q.type === 'writing' ? !!p.choices[q.id]?.trim() : isAnswered(q, p.choices[q.id]))
+
+const outcomesOf = (p: Progress, q: ExamQuestion): Outcome[] | null =>
+  q.type === 'writing'
+    ? null
+    : q.type === 'choice'
+      ? [p.choices[q.id] === q.answerId ? 'right' : p.choices[q.id] ? 'wrong' : 'empty']
+      : tableOutcomes(q, p.choices[q.id])
+/** The next practice round after a sitting: empty when there is nothing left to practise. */
+const roundOf = (exam: Exam, id: SittingId, p: Progress) => {
+  const seen = lastAnswered()
+  return practiceRound(
+    weakIdeas(partsOf(exam, id), (q) => outcomesOf(p, q)),
+    practisedIdeas(p.tools, exam.id, id),
+    courseQuestions(),
+    p,
+    (x) => seen.get(x) ?? '',
+  )
+}
 
 /** The result of a sitting that was handed in. `final` is false while a written answer waits for the weekly review. */
 function resultOf(exam: Exam, id: SittingId, p: Progress, inbox: ReviewInbox) {
@@ -81,13 +101,14 @@ function handIn(exam: Exam, id: SittingId, p: Progress, end: Date) {
   void syncProgress()
 }
 
-/** #/<course>/exam/<id> (preparation) · /exam/<id>/<a|b>/<part> (the exam, and its results once handed in) */
+/** #/<course>/exam/<id> (preparation) · /exam/<id>/<a|b>/<part> (the exam, and its results once handed in) · /exam/<id>/<a|b>/practice */
 export function ExamPage({ exam, sitting, part }: { exam: Exam; sitting?: string; part?: string }) {
   const p = useProgress()
   const state = examState(p.tools, exam.id)
   const id = sitting === 'a' || sitting === 'b' ? sitting : null
   const s = id && state[id]
   if (!id || !s) return <Preparation exam={exam} />
+  if (s.end && part === 'practice') return <Practice key={`${id}-practice`} exam={exam} id={id} />
   if (s.end) return <Results key={id} exam={exam} id={id} />
   const parts = partsOf(exam, id)
   return <Sitting exam={exam} id={id} start={s.start} index={Math.min(Math.max(Number(part) || 0, 0), parts.length - 1)} />
@@ -472,6 +493,7 @@ function Results({ exam, id }: { exam: Exam; id: SittingId }) {
           </li>
         ))}
       </ul>
+      <PracticeOffer exam={exam} id={id} />
       {review.length > 0 && (
         <section aria-labelledby="exam-review">
           <h2 id="exam-review">שיעורים שכדאי לחזור אליהם</h2>
@@ -499,6 +521,116 @@ function Results({ exam, id }: { exam: Exam; id: SittingId }) {
         </section>
       ))}
     </main>
+  )
+}
+
+/** In the results: one tap opens a short round on the mistakes. Without the tap nothing is added to the learner's day. */
+function PracticeOffer({ exam, id }: { exam: Exam; id: SittingId }) {
+  const p = useProgress()
+  const round = roundOf(exam, id, p)
+  const before = practisedIdeas(p.tools, exam.id, id).length > 0
+  if (!round.length && !before) return null
+  const wrong = round.some((x) => x.wrong)
+  const empty = round.some((x) => !x.wrong)
+  const about = wrong && empty ? 'על מה שטעית בו ועל שאלות שלא ענית עליהן' : wrong ? 'על מה שטעית בו' : 'על שאלות שלא ענית עליהן'
+  return (
+    <section aria-labelledby="exam-practice">
+      <h2 id="exam-practice">תרגול קצר</h2>
+      {round.length > 0 ? (
+        <>
+          <p>
+            {['', 'שאלה אחת', 'שתי שאלות', 'שלוש שאלות'][round.length]} {about}. השאלות לא לקוחות מהמבחן, והן לא משנות את הציון.
+          </p>
+          <button className="btn primary block" onClick={() => go(`exam/${exam.id}/${id}/practice`)}>
+            {before ? 'לתרגול נוסף' : 'לתרגול'}
+          </button>
+        </>
+      ) : (
+        <p>סיימת את התרגול שאחרי המבחן. מה שתרגלת יופיע שוב בחזרה המרווחת.</p>
+      )}
+    </section>
+  )
+}
+
+/** The round itself. Apart from the spaced review: it is logged as practice, and each idea returns to review tomorrow. */
+function Practice({ exam, id }: { exam: Exam; id: SittingId }) {
+  const p = useProgress()
+  // Fixed when the round starts: every answer takes its idea off the list of what is left.
+  const [round] = useState(() => roundOf(exam, id, p))
+  const [i, setI] = useState(0)
+  const [results, setResults] = useState<boolean[]>([])
+  const back = `exam/${exam.id}/${id}`
+  const finished = i >= round.length
+  useEffect(() => {
+    scrollTo(0, 0)
+  }, [i])
+  useEffect(() => {
+    if (!finished || !round.length) return
+    void autoSendLog()
+    void syncProgress()
+  }, [finished, round])
+
+  if (finished) {
+    const right = results.filter(Boolean).length
+    const missed = [...new Map(round.flatMap((x, k) => (results[k] ? [] : [findQuestion(x.show)!.lesson])).map((l) => [l.id, l])).values()]
+    return (
+      <main className="page exam">
+        <BackBar title="תרגול אחרי המבחן" />
+        {round.length === 0 ? (
+          <p className="lede">אין כרגע שאלות לתרגול אחרי המבחן הזה.</p>
+        ) : (
+          <>
+            <h1>סיימת את התרגול</h1>
+            <p className="lede">{right === round.length ? 'כל התשובות נכונות.' : `תשובות נכונות: ${right} מתוך ${round.length}.`}</p>
+            <p>מחר יופיעו בחזרה המרווחת שאלות על אותם נושאים, גם אם ענית נכון. כך אפשר לבדוק אם אתה זוכר אותם גם אחרי זמן.</p>
+            {missed.length > 0 && (
+              <>
+                <p>{missed.length === 1 ? 'כדאי לחזור לשיעור הזה:' : 'כדאי לחזור לשיעורים האלה:'}</p>
+                <LessonLinks items={missed.map((l) => ({ l }))} />
+              </>
+            )}
+          </>
+        )}
+        <button className="btn primary block" onClick={() => go(back)}>
+          לתוצאות המבחן
+        </button>
+      </main>
+    )
+  }
+
+  const item = round[i]
+  const located = findQuestion(item.show)!
+  const answered = results.length > i
+  return (
+    <div className="lesson-shell">
+      <BackBar title="תרגול אחרי המבחן" />
+      <main className="page lesson">
+        <div className="q-progress">
+          <p className="eyebrow">
+            שאלה {i + 1} מתוך {round.length} · שיעור {located.lesson.number}
+          </p>
+        </div>
+        <LoneQuestion
+          key={item.show}
+          located={located}
+          kind="exam-practice"
+          onAnswer={(ok) => {
+            if (answered) return
+            setResults((r) => (r.length > i ? r : [...r, ok]))
+            const ids = [...courseQuestions()].filter((x) => x.question.skill === item.idea).map((x) => x.question.id)
+            practiseIdea(exam.id, id, item.idea, ids, item.show)
+          }}
+        />
+      </main>
+      <footer className="step-nav at-questions">
+        <button className="btn" onClick={() => go(back)}>
+          הפסקה
+        </button>
+        <button className="btn primary" disabled={!answered} onClick={() => setI(i + 1)}>
+          {i + 1 < round.length ? 'הבא' : 'סיום'} <span aria-hidden="true">←</span>
+        </button>
+      </footer>
+    </div>
   )
 }
 

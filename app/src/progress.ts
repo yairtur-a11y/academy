@@ -992,6 +992,27 @@ export function submitSitting(exam: string, sitting: 'a' | 'b', end: string, sco
   return handed
 }
 
+/**
+ * An idea practised right after an exam starts its review cycle again: it is due tomorrow in the first box, also when
+ * the answer was right. `ids` are the questions of the idea and `show` is the one practised. Of the idea's items in
+ * review the one due soonest goes back; the others keep their box, but one waiting for today moves to tomorrow, so
+ * an answer given minutes after the practice does not count as remembering. An idea with no item yet joins with `show`.
+ * The count goes up, so the sync does not bring back the old date from another device.
+ */
+export function practiseIdea(exam: string, sitting: 'a' | 'b', idea: string, ids: string[], show: string) {
+  update((p) => {
+    const key = `examPractice:${exam}`
+    const saved = (p.tools[key] ?? {}) as Record<string, string[]>
+    if (saved[sitting]?.includes(idea)) return p
+    const srs = { ...p.srs }
+    const mine = ids.filter((id) => srs[id]).sort((a, b) => srs[a].due.localeCompare(srs[b].due))
+    const back = mine[0] ?? show
+    for (const id of mine) if (srs[id].due <= today()) srs[id] = { ...srs[id], due: today(1), n: (srs[id].n ?? 0) + 1 }
+    srs[back] = { ...schedule(0), n: (p.srs[back]?.n ?? 0) + 1 }
+    return { ...p, srs, tools: { ...p.tools, [key]: { ...saved, [sitting]: [...(saved[sitting] ?? []), idea] } } }
+  })
+}
+
 // ---------- sync between devices ----------
 // Each device keeps its own copy. Syncing merges the copy saved online into this one, so nothing
 // learned on either device is lost: a lesson done anywhere is done, the device used last decides

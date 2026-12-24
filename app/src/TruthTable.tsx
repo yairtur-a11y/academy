@@ -74,6 +74,12 @@ export const tableMarks = (q: Question, stored: string | undefined): boolean[] =
   return v.map((_, i) => cellOk(q, v, i))
 }
 
+/** What happened to each blank of an exam table: right, wrong, or left empty. */
+export const tableOutcomes = (q: Question, stored: string | undefined) => {
+  const v = decode(q, stored)
+  return v.map((x, i) => (cellOk(q, v, i) ? 'right' : isEmpty(q, x) ? 'empty' : 'wrong') as 'right' | 'wrong' | 'empty')
+}
+
 /** Logs a table answer: the value of each cell, and the expected values (truth tables as א/ש). */
 export function logTableAnswer(q: Question, kind: LogKind, answer: string | string[] | undefined, attempt?: number) {
   const v = Array.isArray(answer) ? answer : decode(q, answer)
@@ -469,8 +475,8 @@ export function QuizTable({ q, reveal }: { q: Question; reveal?: boolean }) {
   )
 }
 
-/** Spaced review: one check, then the answer. */
-export function ReviewTable({ q, onAnswer }: { q: Question; onAnswer: (correct: boolean) => void }) {
+/** Spaced review, and the practice after an exam: one check, then the answer. */
+export function ReviewTable({ q, kind, onAnswer }: { q: Question; kind: LogKind; onAnswer: (correct: boolean) => void }) {
   const [draft, setDraft] = useState<string[]>(() => decode(q, undefined))
   const [checked, setChecked] = useState(false)
   const correct = draft.every((_, i) => cellOk(q, draft, i))
@@ -489,7 +495,7 @@ export function ReviewTable({ q, onAnswer }: { q: Question; onAnswer: (correct: 
           disabled={!full}
           onClick={() => {
             setChecked(true)
-            logTableAnswer(q, 'review', draft)
+            logTableAnswer(q, kind, draft)
             addSpellings(q.id, slips(q, draft))
             onAnswer(correct)
           }}

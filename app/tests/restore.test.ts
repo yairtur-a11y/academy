@@ -13,7 +13,7 @@ const source = stripTypeScriptTypes(
     .replace(/^import .*$/gm, '')
     .replace(/^export /gm, ''),
 )
-const NAMES = 'readBackup,applyBackup,importProgress,coursesKept,currentSettings,syncPayload,mergeRemote,openCourseProgress,useProgress,getStorageProblem,setNote,progressIn,lastCourseId,resetProgress,unreadableText,progressWritable,releaseUnreadable,setSetting,progressInaccessible,exportProgress,reviewAnswer,dueQuestionIds,nextReviewDate,startSitting,submitSitting'
+const NAMES = 'readBackup,applyBackup,importProgress,coursesKept,currentSettings,syncPayload,mergeRemote,openCourseProgress,useProgress,getStorageProblem,setNote,progressIn,lastCourseId,resetProgress,unreadableText,progressWritable,releaseUnreadable,setSetting,progressInaccessible,exportProgress,reviewAnswer,dueQuestionIds,nextReviewDate,startSitting,submitSitting,practiseIdea'
 
 type Api = Record<string, (...a: any[]) => any> // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -566,4 +566,30 @@ test('exams: a sitting is handed in once, and the sync keeps the copy handed in 
   assert.deepEqual(tools['exam:x'].a, { start: started, end: '2026-12-24T10:20:00.000Z', score: 90 })
   assert.deepEqual(tools['exam:x'].b, { start: '2026-12-25T10:00:00.000Z' })
   assert.equal(tools.other, 1)
+})
+
+test('an idea practised after an exam starts again tomorrow, once, and the sync keeps it so', () => {
+  const day = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
+  const srs = { q1: { box: 3, due: day(9), n: 3 }, q2: { box: 2, due: day(0), n: 2 }, q3: { box: 1, due: day(-1), n: 1 }, other: { box: 1, due: day(0), n: 1 } }
+  const saved = { schemaVersion: 2, settings: {}, lastCourse: 'logic', courses: { logic: { completed: ['l1'], srs, touched: '2026-12-24T08:00:00.000Z' } } }
+  const { api } = boot(saved)
+  api.openCourseProgress('logic')
+  const before = api.syncPayload()
+  api.practiseIdea('m', 'a', 'א', ['q1', 'q2', 'q3', 'q4'], 'q4')
+  const p = api.progressIn('logic')
+  assert.deepEqual(p.srs.q3, { box: 0, due: day(1), n: 2 }, 'the one due soonest goes back to the first box')
+  assert.deepEqual(p.srs.q2, { box: 2, due: day(1), n: 3 }, 'one waiting for today waits for tomorrow, in its box')
+  assert.deepEqual(p.srs.q1, srs.q1)
+  assert.deepEqual(p.srs.other, srs.other)
+  assert.equal(p.srs.q4, undefined)
+  assert.deepEqual(p.tools, { 'examPractice:m': { a: ['א'] } })
+  // A second call for the same idea changes nothing, and the older copy online does not bring the old dates back.
+  api.practiseIdea('m', 'a', 'א', ['q1'], 'q1')
+  assert.deepEqual(api.progressIn('logic').srs, p.srs)
+  api.mergeRemote(before)
+  assert.deepEqual(api.progressIn('logic').srs, p.srs)
+  assert.ok(api.syncPayload())
+  // An idea with nothing in review yet joins with the question that was practised.
+  api.practiseIdea('m', 'b', 'ב', ['z1', 'z2'], 'z2')
+  assert.deepEqual(api.progressIn('logic').srs.z2, { box: 0, due: day(1), n: 1 })
 })

@@ -10,7 +10,7 @@ const KEY = 'academy:log'
 /** The time of the last answer the private repository already has. */
 const SENT_KEY = 'academy:log-sent'
 
-export type LogKind = 'practice' | 'quiz' | 'exam' | 'review' | 'fix-line' | 'fix-option' | 'read' | 'effect' | 'game' | 'argument' | 'spelling'
+export type LogKind = 'practice' | 'quiz' | 'exam' | 'exam-practice' | 'review' | 'fix-line' | 'fix-option' | 'read' | 'effect' | 'game' | 'argument' | 'spelling'
 
 export type LogEntry = {
   /** ISO time of the answer. */

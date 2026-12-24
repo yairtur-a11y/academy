@@ -15,13 +15,13 @@ import { dueQuestionIds, isRetired, nextReviewDate, reviewAnswer, setNote, setSu
 import { Blocks, Inline, OptionWhy, Principle, ltr } from './Text'
 import { Owl, owlLine } from './Owl'
 import { ReviewSpelling, ReviewTable, spellingItem } from './TruthTable'
-import { lastAnswered, logChoice } from './log'
+import { lastAnswered, logChoice, type LogKind } from './log'
 import { useAttempt } from './memory'
 import { features } from './features'
 import { answersReachReview, recordOpenAnswer } from './review-channel'
 import { RECALL_PROMPT, recallItem } from './review-channel-core.ts'
 import { CardFeedback } from './Feedback'
-import { assignShows, byLeastSeen, isReviewOnly, moreLabel, reviewContext, reviewVersions, type ReviewState } from './review-select'
+import { assignShows, byLeastSeen, isReviewOnly, moreLabel, reviewContext, reviewVersions, type Located, type ReviewState } from './review-select'
 import { BackBar, Sheet, go, href, openTerm, useOpenTerm } from './ui'
 
 const formatDate = (iso: string) => {
@@ -387,7 +387,6 @@ export function ReviewPage() {
   const answeredKeys = useRef(new Set<string>())
   const [i, setI] = useState(0)
   const [results, setResults] = useState<Record<string, boolean>>({})
-  const [picked, setPicked] = useState<Record<string, string>>({})
   const topRef = useRef<HTMLDivElement>(null)
   // Learning memory (off by default): the question shown, and the queue item it was shown for.
   const shown = queue[i]
@@ -454,36 +453,8 @@ export function ReviewPage() {
   let where = ''
   if (item.kind === 'q') {
     const located = findQuestion(item.show)!
-    const { lesson, question: q } = located
-    where = `שיעור ${lesson.number}`
-    // No lesson title or skill label: they name the rule being tested. The case stays, since it holds the facts.
-    const context = reviewContext(located)
-    body = (
-      <>
-        {context && (
-          <details className="disclosure">
-            <summary>{context.label}</summary>
-            <div className="disclosure-body prose">
-              <Blocks blocks={context.blocks} />
-            </div>
-          </details>
-        )}
-        {q.type !== 'choice' ? (
-          <ReviewTable key={item.key} q={q} onAnswer={record} />
-        ) : (
-          <ReviewChoice
-            key={item.key}
-            q={q}
-            chosen={picked[item.key]}
-            onPick={(id) => {
-              setPicked((x) => ({ ...x, [item.key]: id }))
-              logChoice(q, 'review', id)
-              record(id === q.answerId)
-            }}
-          />
-        )}
-      </>
-    )
+    where = `שיעור ${located.lesson.number}`
+    body = <LoneQuestion key={item.key} located={located} kind="review" onAnswer={record} />
   } else if (item.kind === 'spell') {
     where = 'איות'
     body = <ReviewSpelling key={item.key} {...spelling(item.key)!} onAnswer={record} />
@@ -566,6 +537,43 @@ export function ReviewPage() {
         </button>
       </footer>
     </div>
+  )
+}
+
+/** One question outside its lesson, with one try and then the explanation: in review, and in the practice after an exam. */
+export function LoneQuestion({ located, kind, onAnswer }: { located: Located; kind: LogKind; onAnswer: (ok: boolean) => void }) {
+  const [picked, setPicked] = useState<string>()
+  // One try: a second tap before the screen updates does nothing.
+  const done = useRef(false)
+  const q = located.question
+  // No lesson title or skill label: they name the rule being tested. The case stays, since it holds the facts.
+  const context = reviewContext(located)
+  return (
+    <>
+      {context && (
+        <details className="disclosure">
+          <summary>{context.label}</summary>
+          <div className="disclosure-body prose">
+            <Blocks blocks={context.blocks} />
+          </div>
+        </details>
+      )}
+      {q.type !== 'choice' ? (
+        <ReviewTable q={q} kind={kind} onAnswer={onAnswer} />
+      ) : (
+        <ReviewChoice
+          q={q}
+          chosen={picked}
+          onPick={(id) => {
+            if (done.current) return
+            done.current = true
+            setPicked(id)
+            logChoice(q, kind, id)
+            onAnswer(id === q.answerId)
+          }}
+        />
+      )}
+    </>
   )
 }
 
