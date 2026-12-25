@@ -5,10 +5,7 @@
  },
  "ordinal-reference": {
   "rule": "לא מפנים אל ״השאלה הראשונה״ או ״השנייה״ בלי לומר מהי השאלה. docs/teaching-standard.md, סעיף 4.",
-  "lessons": [
-   "mergers-acquisitions:u14-l95",
-   "mergers-acquisitions:interludes"
-  ]
+  "lessons": []
  },
  "long-heading": {
   "rule": "כותרת של קטע הסבר היא קצרה, עד שמונה מילים, והמסקנה כתובה בגוף הטקסט. docs/teaching-standard.md, סעיף 3.",
@@ -22,11 +19,7 @@
    "english:u03-l14",
    "english:u03-l15",
    "english:u04-l17",
-   "english:u04-l18",
-   "mergers-acquisitions:u14-l94",
-   "mergers-acquisitions:u14-l96",
-   "mergers-acquisitions:u14-l97",
-   "mergers-acquisitions:u14-l98"
+   "english:u04-l18"
   ]
  }
 }
