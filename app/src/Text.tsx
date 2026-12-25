@@ -1,4 +1,4 @@
-import { boldColon } from './lead-in.ts'
+import { boldColon, splitEnglishQuotes } from './lead-in.ts'
 import { Fragment, type ReactNode } from 'react'
 import { glossary, type Block } from './content'
 import { ToolBlock } from './LearningTools'
@@ -231,6 +231,21 @@ export function isolateEnglish(text: string): string {
 
 /** Renders inline text: **bold**, ==highlight== and LTR isolation. */
 export function Inline({ text: raw }: { text: string }) {
+  const quotes = splitEnglishQuotes(raw)
+  if (quotes)
+    return (
+      <>
+        {quotes.map((q, i) =>
+          q.english ? (
+            <span key={i} className="en-line" dir="ltr" lang="en">
+              "<Inline text={q.text} />"
+            </span>
+          ) : (
+            <Inline key={i} text={q.text} />
+          ),
+        )}
+      </>
+    )
   const text = isolateEnglish(raw)
   const parts = text.split(/\*\*/)
   const bad = raw.includes('✗')
