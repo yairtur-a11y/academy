@@ -35,13 +35,14 @@ import { FeedbackPage } from './Feedback'
 import { SearchPage } from './Search'
 import { decode, parseFind } from './search-core'
 import { ExamPage, ExamRow, ExamTiles } from './Exam'
+import { FreePage } from './Free'
 import { ReinforcePage, ReinforceRow } from './Reinforce'
 import { TimelinePage } from './Timeline'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
 import { HomeButton, HomeOwl, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go, href } from './ui'
 
 // Hash routes: #/ (academy home) · #/courses · #/practice · #/feedback[/<answer>|/report] · #/settings · #/search[/<course>[/<words>]], and inside a course (#/<course>/…):
-//   #/<course> · /syllabus · /glossary · /timeline · /summaries · /notes · /review · /reinforce/<unit>
+//   #/<course> · /syllabus · /glossary · /timeline · /summaries · /notes · /review · /free · /reinforce/<unit>
 //   /lesson/<id>/<step>[/find/<section>/<words>] · /lesson/<id>/done · /exam/<id> · /exam/<id>/<a|b>/<part>
 function useRoute() {
   const [hash, setHash] = useState(() => location.hash)
@@ -170,11 +171,12 @@ export default function App() {
   else if (rest[0] === 'reinforce' && units.some((u) => u.id === rest[1])) view = <ReinforcePage key={rest[1]} unit={units.find((u) => u.id === rest[1])!} />
   else if (rest[0] === 'exam' && exams.some((e) => e.id === rest[1]))
     view = <ExamPage exam={exams.find((e) => e.id === rest[1])!} sitting={rest[2]} part={rest[3]} />
+  else if (rest[0] === 'free') view = <FreePage key={want} />
   else if (rest[0] === 'review') view = <ReviewPage key={location.hash} />
   else view = <Home />
 
   // The tabs leave the screen where the learner reads or answers: a lesson, a review round, an exam.
-  const focused = !isAcademy && !isSettings && ['lesson', 'review', 'exam', 'reinforce'].includes(rest[0])
+  const focused = !isAcademy && !isSettings && ['lesson', 'review', 'exam', 'reinforce', 'free'].includes(rest[0])
   const tab = isAcademy ? '' : isTab || route[0] === 'search' ? route[0] : isSettings ? null : 'courses'
 
   return (

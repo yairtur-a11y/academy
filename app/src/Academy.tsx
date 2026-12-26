@@ -195,7 +195,8 @@ export function PracticePage() {
   const courses = [...practised()].sort(lastFirst)
   const due = courses.map((c) => ({ c, n: dueIn(c) })).filter((x) => x.n > 0)
   const total = due.reduce((n, x) => n + x.n, 0)
-  const withExams = courses.filter((c) => isStarted(c) && c.exams.length > 0)
+  const started = courses.filter(isStarted)
+  const withExams = started.filter((c) => c.exams.length > 0)
   return (
     <main className="page tool">
       <BackBar title="תרגול" top />
@@ -216,6 +217,29 @@ export function PracticePage() {
                   <a href={`#/${c.id}/review`} aria-label={`${c.title}, ${questionsLeft(n)}`}>
                     <span className="row-title">{c.title}</span>
                     <span className="count">{n}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+      <section aria-labelledby="free-h">
+        <h2 id="free-h" className="group-h">
+          תרגול חופשי
+        </h2>
+        {started.length === 0 ? (
+          <div className="card">
+            <p>אחרי שתסיים שיעור ראשון בקורס, תוכל לתרגל כאן שאלות אקראיות ממנו מתי שתרצה.</p>
+          </div>
+        ) : (
+          <>
+            <p className="meta">שאלות אקראיות מכל קורס, יחידה או שיעור שתבחר, מתי שתרצה.</p>
+            <ul className="row-list">
+              {started.map((c) => (
+                <li key={c.id}>
+                  <a href={`#/${c.id}/free`}>
+                    <span className="row-title">{c.title}</span>
                   </a>
                 </li>
               ))}

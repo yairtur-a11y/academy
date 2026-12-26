@@ -1831,3 +1831,13 @@ button.arg-claim:focus-visible { outline: 3px solid var(--accent); outline-offse
 .advice h3, .self-check h3 { margin-block-start: 0; }
 .self-check { margin-block-start: 24px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
 .look-again { display: flex; flex-direction: column; gap: 10px; margin-block: 20px; }
+
+/* Free practice: what to practise, and how much. */
+.free-field { display: grid; gap: 6px; margin-block: 20px 16px; font-weight: 600; }
+.free-field select {
+  inline-size: 100%; min-inline-size: 0; min-block-size: 48px; padding-inline: 12px; font: inherit; font-weight: 400;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+}
+.free-label { margin: 0; font-weight: 600; }
+.free-check { display: flex; align-items: center; gap: 10px; min-block-size: 48px; }
+.free-check input { inline-size: 22px; block-size: 22px; accent-color: var(--accent); }

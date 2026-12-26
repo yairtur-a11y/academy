@@ -1006,6 +1006,9 @@ function backTomorrow(old: CourseProgress['srs'], ids: string[], show: string) {
   return srs
 }
 
+/** A mistake in free practice: the idea returns to the daily review tomorrow. A right answer there changes nothing. */
+export const missedInFree = (ids: string[], show: string) => update((p) => ({ ...p, srs: backTomorrow(p.srs, ids, show) }))
+
 /** One idea of a reinforcement lesson was practised: `ids` are the course's questions on it, `show` one that was asked. */
 export function reinforceSkill(unit: string, label: string, ids: string[], show: string, r: { ok: boolean; quiz: number; feedback: string[] }) {
   update((p) => {
