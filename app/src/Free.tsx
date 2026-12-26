@@ -144,7 +144,7 @@ function Round({ ids, onAgain, onChoose }: { ids: string[]; onAgain: () => void;
                 </li>
               ))}
             </ul>
-            <p className="meta">הנושאים שטעית בהם יחזרו מחר בחזרה הרגילה.</p>
+            <p className="meta">הנושאים שטעית בהם יחזרו מחר בתרגול היומי.</p>
           </section>
         )}
         <div className="done-actions">

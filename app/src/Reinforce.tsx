@@ -60,11 +60,12 @@ const waitingText = (n: number) =>
 /** The lesson's row: under its unit on the course map, and on the course's home while there is something to strengthen. */
 export function ReinforceRow({ unit, onlyReady }: { unit: Unit; onlyReady?: boolean }) {
   const r = useReinforce(unit)
-  if (!r || (!r.now.length && (onlyReady || (!r.later.length && !r.practised)))) return null
+  // The map shows the row also when nothing needs strengthening: a missing row looks like a fault (the owner, 26.12.2026).
+  if (!r || (onlyReady && !r.now.length)) return null
   return (
     <a className="exam-row" href={href(`reinforce/${unit.id}`)}>
       <span className="row-title">{titleOf(unit)}</span>
-      <span className="meta">{r.now.length ? topics(r.now.length) : r.later.length ? 'סבב נוסף מחר' : 'הושלם'}</span>
+      <span className="meta">{r.now.length ? topics(r.now.length) : r.later.length ? 'סבב נוסף מחר' : r.practised ? 'הושלם' : r.waiting ? 'מחכה למשוב' : 'אין מה לחזק כרגע'}</span>
     </a>
   )
 }
@@ -214,7 +215,7 @@ function Round({ unit, items }: { unit: Unit; items: Item[] }) {
             <p>ממחר יחכה כאן סבב קצר נוסף על {left.length === 1 ? 'הנושא הזה' : 'הנושאים האלה'}, עם שאלות אחרות.</p>
           </>
         )}
-        <p>מחר יופיעו בחזרה הרגילה שאלות על כל מה שתרגלת, גם אם ענית נכון. כך אפשר לבדוק אם אתה זוכר את החומר גם אחרי זמן.</p>
+        <p>מחר יופיעו בתרגול היומי שאלות על כל מה שתרגלת, גם אם ענית נכון. כך אפשר לבדוק אם אתה זוכר את החומר גם אחרי זמן.</p>
         <div className="done-actions">
           <button className="btn primary block" onClick={() => go('syllabus')}>
             למפת הקורס

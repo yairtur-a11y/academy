@@ -409,7 +409,7 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
     const next = nextReviewDate(p)
     return (
       <main className="page tool">
-        <BackBar title="חזרה מרווחת" />
+        <BackBar title="תרגול יומי" />
         <Owl mood="celebrate" size={96} line={owlLine('All caught up!', 'הכול מעודכן!')} />
         <div className="card review-empty">
           {total === 0 ? (
@@ -436,7 +436,7 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
     const elsewhere = !waiting && dueTotal() > 0
     return (
       <main className="page tool">
-        <BackBar title="חזרה מרווחת" />
+        <BackBar title="תרגול יומי" />
         <div className="done">
           <Owl mood="review" size={140} line={owlLine('Nice work!', 'עבודה יפה!')} />
           <h1>{waiting ? 'סיימת את הסבב' : elsewhere ? 'סיימת את החזרה בקורס הזה' : 'לא נותרו שאלות להיום'}</h1>
@@ -533,7 +533,7 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
 
   return (
     <div className="lesson-shell">
-      <BackBar title="חזרה מרווחת" />
+      <BackBar title="תרגול יומי" />
       <main className="page lesson" ref={topRef}>
         {i === 0 && <Owl mood="review" size={88} line={owlLine('Remember this one?', 'זוכרים את זה?')} />}
         <div className="q-progress">

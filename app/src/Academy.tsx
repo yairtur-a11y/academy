@@ -200,14 +200,12 @@ export function PracticePage() {
   return (
     <main className="page tool">
       <BackBar title="תרגול" top />
-      <section aria-labelledby="due-h">
-        <h2 id="due-h" className="group-h">
-          חזרה לפי קורס
+      <section className="practice-part" aria-labelledby="due-h">
+        <h2 id="due-h">
+          תרגול יומי
         </h2>
         {total === 0 ? (
-          <div className="card">
-            <p>אין שאלות להיום. שאלות שתענה עליהן בשיעורים יחזרו לכאן כשיגיע הזמן לחזור עליהן.</p>
-          </div>
+          <p>אין שאלות להיום. שאלות שתענה עליהן בשיעורים יחזרו לכאן כשיגיע הזמן לחזור עליהן.</p>
         ) : (
           <>
             <p className="meta">{questionsLeft(total)}. אפשר לענות על חלק מהן ולהמשיך ביום אחר.</p>
@@ -224,35 +222,30 @@ export function PracticePage() {
           </>
         )}
       </section>
-      <section aria-labelledby="free-h">
-        <h2 id="free-h" className="group-h">
+      <section className="practice-part" aria-labelledby="free-h">
+        <h2 id="free-h">
           תרגול חופשי
         </h2>
         {started.length === 0 ? (
-          <div className="card">
-            <p>אחרי שתסיים שיעור ראשון בקורס, תוכל לתרגל כאן שאלות אקראיות ממנו מתי שתרצה.</p>
-          </div>
+          <p>אחרי שתסיים שיעור ראשון בקורס, תוכל לתרגל כאן שאלות אקראיות ממנו מתי שתרצה.</p>
         ) : (
-          <>
-            <p className="meta">שאלות אקראיות מתוך מה שכבר למדת: כל הקורס, או נושא או שיעור אחד.</p>
-            <ul className="row-list">
-              {started.map((c) => (
-                <li key={c.id}>
-                  <a href={`#/${c.id}/free`}>
-                    <span className="row-title">{c.title}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </>
+          <ul className="row-list">
+            {started.map((c) => (
+              <li key={c.id}>
+                <a href={`#/${c.id}/free`}>
+                  <span className="row-title">{c.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         )}
       </section>
-      {withExams.length > 0 && (
-        <section aria-labelledby="exams-h">
-          <h2 id="exams-h" className="group-h">
-            מבחנים
-          </h2>
-          {withExams.map((c) => (
+      <section className="practice-part" aria-labelledby="exams-h">
+        <h2 id="exams-h">מבחנים</h2>
+        {withExams.length === 0 ? (
+          <p>המבחנים של קורס יופיעו כאן אחרי שתסיים בו שיעור ראשון.</p>
+        ) : (
+          withExams.map((c) => (
             <details key={c.id} className="disclosure">
               <summary>{c.title}</summary>
               <ul className="row-list in">
@@ -269,9 +262,9 @@ export function PracticePage() {
                 })}
               </ul>
             </details>
-          ))}
-        </section>
-      )}
+          ))
+        )}
+      </section>
     </main>
   )
 }
