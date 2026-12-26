@@ -10,8 +10,6 @@ import { dueQuestionIds, lastCourseId, progressIn, useProgress } from './progres
 import { unreadCount, useReviewInbox } from './review-channel'
 import { useSyncStopped } from './sync'
 import { BackBar, LevelBadge, SettingsButton, goApp } from './ui'
-import { APP_VERSION } from './version'
-import { versionName } from './version-core'
 
 /** The review items of a course that can be answered now. */
 export function dueIn(c: CourseMeta): number {
@@ -22,10 +20,8 @@ export function dueIn(c: CourseMeta): number {
 const practised = () => catalog.filter((c) => c.status === 'published')
 const dueTotal = () => practised().reduce((n, c) => n + dueIn(c), 0)
 
-const isStarted = (c: CourseMeta) => {
-  const cp = progressIn(c.id)
-  return cp.completed.some((id) => c.index.some((l) => l.id === id)) || !!continuePoint(c.index, cp)?.inProgress
-}
+/** A course is started once a lesson in it was completed: opening one to look at it does not count. */
+const isStarted = (c: CourseMeta) => progressIn(c.id).completed.some((id) => c.index.some((l) => l.id === id))
 const lastFirst = (a: CourseMeta, b: CourseMeta) => Number(b.id === lastCourseId()) - Number(a.id === lastCourseId())
 
 /** The lesson to pick up in a course, as a card with a start or continue button. */
@@ -94,9 +90,6 @@ export function AcademyHome() {
         <Way to="practice" name="תרגול" n={due} said={questionsLeft(due)} />
         <Way to="feedback" name="משובים" n={unread} said={`${unread} שעוד לא נקראו`} />
       </nav>
-      <a className="app-version" href="#/settings">
-        גרסה {versionName(APP_VERSION)}
-      </a>
     </main>
   )
 }
@@ -167,7 +160,7 @@ function CourseRow({ c }: { c: CourseMeta }) {
   const point = continuePoint(c.index, cp)
   const where = !point
     ? 'סיימת את הקורס'
-    : done === 0 && !point.inProgress
+    : done === 0
       ? `עוד לא התחלת · ${c.lessons} שיעורים`
       : `שיעור ${point.lesson.number} מתוך ${c.lessons}`
   return (

@@ -624,10 +624,6 @@ bdi { unicode-bidi: isolate; }
 
 .settings-h { font-size: 0.85rem; color: var(--accent); margin-block: 28px 4px; letter-spacing: 0.02em; }
 .version-now { margin: 0; }
-.app-version {
-  display: block; inline-size: fit-content; margin: 20px auto 0; padding: 10px 16px;
-  font-size: 0.85rem; color: var(--ink-2); text-decoration: none;
-}
 .setting { border: 0; padding: 0; margin: 14px 0 0; min-inline-size: 0; }
 .setting legend { font-weight: 700; padding: 0; margin-block-end: 6px; }
 .setting .segmented { margin-block: 0; }
@@ -1652,9 +1648,9 @@ html[data-reading='book'] .book-shell .page.lesson { padding-block-end: calc(110
 /* The academy screens: home, courses, practice, feedback, and the tab bar that joins them. */
 .home-pick { margin-block: 18px 0; text-align: center; }
 .home-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block: 14px; }
-.home-ways .tool-tile { min-block-size: 64px; justify-content: center; }
+.home-ways .tool-tile { min-block-size: 64px; justify-content: center; text-align: center; }
 .home-ways .badge { inset-block: 0; margin-block: auto; }
-.home-ways .tool-name { font-size: 1.1rem; padding-inline-end: 34px; }
+.home-ways .tool-name { font-size: 1.1rem; }
 .group-h { margin-block: 20px 6px; font-size: 1.05rem; }
 .group-h + .course-rows { margin-block-start: 8px; }
 .row-list { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 10px; }
