@@ -731,6 +731,8 @@ function prepareTools(blocks, lessonId, counter, where) {
 }
 
 /** Split quiz feedback details into per-question groups (#### שאלה N, or **שאלה N** paragraphs). */
+const ADVICE = /^\*\*המלצה להתקדמות\*\*\s*·\s*/
+
 function splitQuizFeedback(blocks) {
   const groups = []
   for (const b of blocks) {
@@ -956,6 +958,13 @@ function parseLesson(title, blocks, unitNo, file) {
       lesson.practiceIntro = intro
       const fbDetails = s.blocks.find((b) => b.t === 'details')
       const groups = fbDetails ? splitQuizFeedback(fbDetails.blocks) : []
+      // The advice after the last question is about the whole quiz: it is shown apart from that question's feedback.
+      const end = groups.at(-1) ?? []
+      const at = end.findIndex((b) => b.t === 'p' && ADVICE.test(b.text))
+      if (at >= 0) {
+        const [first, ...rest] = end.splice(at)
+        lesson.advice = [{ ...first, text: first.text.replace(ADVICE, '') }, ...rest]
+      }
       if (groups.length !== qs.length) fail(where, `quiz has ${qs.length} questions but ${groups.length} feedback groups`)
       qs.forEach((q, i) => {
         const qWhere = `${where} › ${q.heading}`

@@ -13,7 +13,7 @@ import { syncProgress } from './sync'
 import { tableMarks } from './table-marks.ts'
 import { Blocks, Inline, ltr, OptionWhy, Principle } from './Text'
 import { LoneQuestion } from './Tools'
-import { BackBar, go, href } from './ui'
+import { BackBar, go, goApp, href } from './ui'
 
 const isRight = (q: Question, choice: string | undefined) =>
   q.type === 'choice' ? choice === q.answerId : !tableMarks(q, choice).includes(false)
@@ -215,9 +215,14 @@ function Round({ unit, items }: { unit: Unit; items: Item[] }) {
           </>
         )}
         <p>מחר יופיעו בחזרה הרגילה שאלות על כל מה שתרגלת, גם אם ענית נכון. כך אפשר לבדוק אם אתה זוכר את החומר גם אחרי זמן.</p>
-        <button className="btn primary block" onClick={() => go('syllabus')}>
-          למפת הקורס
-        </button>
+        <div className="done-actions">
+          <button className="btn primary block" onClick={() => go('syllabus')}>
+            למפת הקורס
+          </button>
+          <button className="btn block" onClick={() => goApp('')}>
+            בית
+          </button>
+        </div>
       </main>
     )
   }
@@ -261,7 +266,7 @@ function Round({ unit, items }: { unit: Unit; items: Item[] }) {
         <button className="btn" disabled={i === 0} onClick={() => show(i - 1)}>
           <span aria-hidden="true">→</span> הקודם
         </button>
-        <button className="btn" onClick={() => go('')}>
+        <button className="btn" onClick={() => goApp('')}>
           בית
         </button>
         <button className="btn primary" disabled={!!at.question && !(at.question in results)} onClick={() => show(i + 1)}>

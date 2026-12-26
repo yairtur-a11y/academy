@@ -29,14 +29,20 @@ import { answersReachReview, feedbackFor, recordOpenAnswer, updateTicks, useRevi
 import { MAX_ANSWER, type ReviewInbox } from './review-channel-core.ts'
 import { syncProgress } from './sync'
 import { Blocks, Inline } from './Text'
+import { QuestionFold, type FoldState } from './QuestionFold'
 import { LoneQuestion } from './Tools'
 import { QuizTable, logTableAnswer } from './TruthTable'
 import { tableMarks, tableOutcomes } from './table-marks.ts'
-import { BackBar, go, href } from './ui'
+import { BackBar, go, goApp, href } from './ui'
 
 const partsOf = (exam: Exam, id: SittingId) => exam.sittings.find((s) => s.id === id)!.parts
 const covered = (exam: Exam) => lessons.filter((l) => l.number >= exam.from && l.number <= exam.to)
 const closedMarks = (p: Progress, q: ClosedQuestion) => (q.type === 'choice' ? [p.choices[q.id] === q.answerId] : tableMarks(q, p.choices[q.id]))
+const foldState = (p: Progress, q: ExamQuestion): FoldState => {
+  if (q.type === 'writing') return 'open'
+  const marks = closedMarks(p, q)
+  return !marks.includes(false) ? 'right' : marks.includes(true) ? 'part' : 'wrong'
+}
 const written = (p: Progress, inbox: ReviewInbox, q: WritingQuestion) =>
   writingMarks(q, p.choices[q.id], feedbackFor(inbox, currentCourseId() ?? '', q.id)?.met, p.criteria[q.id])
 const isDone = (p: Progress, q: ExamQuestion) => (q.type === 'writing' ? !!p.choices[q.id]?.trim() : isAnswered(q, p.choices[q.id]))
@@ -507,6 +513,7 @@ function Results({ exam, id }: { exam: Exam; id: SittingId }) {
         </a>
       )}
       <h2>התשובות וההסברים</h2>
+      <p className="meta">לחיצה על שאלה פותחת את התשובה המלאה.</p>
       {parts.map((part) => (
         <section key={part.title} aria-label={part.title}>
           <h3>{part.title}</h3>
@@ -517,10 +524,15 @@ function Results({ exam, id }: { exam: Exam; id: SittingId }) {
             </div>
           )}
           {part.questions.map((q) => (
-            <ExamCard key={q.id} q={q} n={all.indexOf(q) + 1} total={all.length} reveal each={linePoints(part)} />
+            <QuestionFold key={q.id} n={all.indexOf(q) + 1} prompt={q.prompt} state={foldState(p, q)}>
+              <ExamCard q={q} n={all.indexOf(q) + 1} total={all.length} reveal each={linePoints(part)} />
+            </QuestionFold>
           ))}
         </section>
       ))}
+      <button className="btn block" onClick={() => goApp('')}>
+        בית
+      </button>
     </main>
   )
 }
@@ -594,9 +606,14 @@ function Practice({ exam, id }: { exam: Exam; id: SittingId }) {
             )}
           </>
         )}
-        <button className="btn primary block" onClick={() => go(back)}>
-          לתוצאות המבחן
-        </button>
+        <div className="done-actions">
+          <button className="btn primary block" onClick={() => go(back)}>
+            לתוצאות המבחן
+          </button>
+          <button className="btn block" onClick={() => goApp('')}>
+            בית
+          </button>
+        </div>
       </main>
     )
   }

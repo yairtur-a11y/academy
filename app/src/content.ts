@@ -70,6 +70,8 @@ export type Lesson = {
   explain: { heading: string; blocks: Block[] }[]
   example: { subtitle: string; blocks: Block[]; enrichment: { summary: string; blocks: Block[] } | null } | null
   caseText: Block[]
+  /** Quiz: how to go on by the result ("**המלצה להתקדמות** · …" after the last question's feedback). */
+  advice?: Block[]
   practiceIntro: Block[]
   questions: Question[]
   transfer?: { prompt: Block[]; solution: Block[]; criteria: string[] } | null

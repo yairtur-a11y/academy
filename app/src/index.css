@@ -1059,8 +1059,9 @@ h2 { font-weight: 700; }
 .option-btn:not(:disabled):hover { border-color: var(--accent); }
 
 /* a picked answer before it is checked is gold, so it never looks like "correct" (green) */
-.option.chosen .option-btn, .cell-choice.chosen, .pick.on { border-color: var(--brown); background: var(--gold); }
-.option.chosen .opt-label { background: var(--brown); color: var(--surface); }
+/* An answer that was chosen and not checked yet is blue. Brown and gold read as "wrong" (the owner, 26.12.2026). */
+.option.chosen .option-btn, .cell-choice.chosen, .pick.on { border-color: var(--accent); background: var(--accent-soft); }
+.option.chosen .opt-label { background: var(--accent); color: var(--accent-ink); }
 
 .bar { block-size: 10px; background: var(--accent-soft); }
 .bar span { background: var(--accent); }
@@ -1807,3 +1808,26 @@ button.arg-claim:focus-visible { outline: 3px solid var(--accent); outline-offse
 .reinforce-list > li > .link { flex: none; min-block-size: 44px; }
 .reinforce-offer { text-align: start; }
 .reinforce-offer h2 { margin-block-start: 0; }
+
+/* After a test: one row for each question, which opens its answers and feedback. */
+.q-fold { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); margin-block: 10px; }
+.q-fold > summary { cursor: pointer; list-style: none; display: block; padding: 12px 16px; min-block-size: 48px; }
+.q-fold > summary::-webkit-details-marker { display: none; }
+.q-fold-head { display: flex; align-items: center; gap: 10px; }
+.q-fold-head::after { content: '‹'; margin-inline-start: auto; font-size: 1.3em; line-height: 1; color: var(--accent); transition: transform 0.15s; }
+.q-fold[open] > summary .q-fold-head::after { transform: rotate(-90deg); }
+.q-fold-n { font-weight: 700; }
+.q-fold-state { padding: 2px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); }
+.q-fold-state.right { background: var(--right-soft); color: var(--right); }
+.q-fold-state.wrong { background: var(--wrong-soft); color: var(--wrong); }
+.q-fold-state.part { background: var(--warn-soft); color: var(--ink); }
+.q-fold-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-block-start: 6px; color: var(--ink); }
+.q-fold[open] > summary .q-fold-text { display: none; }
+.q-fold > .card { margin: 0; border: 0; border-block-start: 1px solid var(--line); border-radius: 0 0 14px 14px; box-shadow: none; }
+.q-fold > .card .q-num { display: none; }
+
+/* Advice about the whole quiz, and the self-check of the application task: apart from the answers above them. */
+.advice { margin-block-start: 28px; border-inline-start: 4px solid var(--accent); }
+.advice h3, .self-check h3 { margin-block-start: 0; }
+.self-check { margin-block-start: 24px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.look-again { display: flex; flex-direction: column; gap: 10px; margin-block: 20px; }

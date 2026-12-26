@@ -45,9 +45,10 @@ import { Interlude } from './InterludeCard'
 import { interludeAt, type Offered } from './interlude'
 import { syncProgress } from './sync'
 import { BookBlocks, ViewMenu, bookPages, captureReadPos, explainParts, readPos, restoreReadPos, usePageTurn, useSaveReadPos } from './Book'
+import { QuestionFold } from './QuestionFold'
 import { showFound } from './Search'
 import type { Find } from './search-core'
-import { HomeButton, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go } from './ui'
+import { HomeButton, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go, goApp } from './ui'
 
 /** What the last button of a follow-up card says and does: on to the next question, the next part, or the end. */
 function onwardFrom(screens: Screen[], step: number, blocked: string | null, move: () => void) {
@@ -808,16 +809,27 @@ function QuizSubmit({ lesson, screens, goTo }: { lesson: Lesson; screens: Screen
           )}
         </div>
       )}
+      <h3>השאלות והתשובות</h3>
+      <p className="meta">לחיצה על שאלה פותחת את התשובה המלאה.</p>
       {lesson.questions.map((q, i) => (
-        q.type !== 'choice' ? (
-          <div key={q.id} className="card question tt-question">
-            <p className="q-num">שאלה {i + 1}</p>
-            <QuizTable q={q} reveal />
-          </div>
-        ) : (
-          <QuestionCard key={q.id} q={q} n={i + 1} total={total} mode="reveal" />
-        )
+        <QuestionFold key={q.id} n={i + 1} prompt={q.prompt} state={right(q) ? 'right' : 'wrong'}>
+          {q.type !== 'choice' ? (
+            <div className="card question tt-question">
+              <QuizTable q={q} reveal />
+            </div>
+          ) : (
+            <QuestionCard q={q} n={i + 1} total={total} mode="reveal" />
+          )}
+        </QuestionFold>
       ))}
+      {lesson.advice && (
+        <section className="card advice" aria-labelledby="quiz-advice">
+          <h3 id="quiz-advice">המלצה להתקדמות</h3>
+          <div className="prose">
+            <Blocks blocks={lesson.advice} />
+          </div>
+        </section>
+      )}
       <button
         className="btn block"
         onClick={() => {
@@ -933,7 +945,8 @@ function Transfer({ lesson }: { lesson: Lesson }) {
           <div className="prose">
             <Blocks blocks={t.solution} />
           </div>
-          <p className="eyebrow">בדיקה עצמית</p>
+          <section className="self-check" aria-labelledby="self-check">
+          <h3 id="self-check">בדיקה עצמית</h3>
           <ul className="criteria">
             {t.criteria.map((c, i) => (
               <li key={i}>
@@ -950,6 +963,7 @@ function Transfer({ lesson }: { lesson: Lesson }) {
               </li>
             ))}
           </ul>
+          </section>
         </div>
       </details>
     </section>
@@ -1033,6 +1047,10 @@ function Done({ lesson }: { lesson: Lesson }) {
   const unitEnd = isLastInUnit(lesson) && unit && unit.number > 0
   const q = p.quiz[lesson.id]
   const unitDone = unit ? unit.lessonIds.filter((id) => p.completed.includes(id)).length : 0
+  // The answers stay open to look at after the lesson is over.
+  const screens = lessonScreens(lesson)
+  const quizAt = p.submitted[lesson.id] ? screens.findIndex((s) => s.kind === 'submit') : -1
+  const taskAt = lesson.mode === 'check' && !p.submitted[lesson.id] ? -1 : screens.findIndex((s) => s.kind === 'transfer')
 
   return (
     <section className="done" aria-live="polite">
@@ -1052,6 +1070,20 @@ function Done({ lesson }: { lesson: Lesson }) {
         </p>
       )}
       {lesson.mode === 'practice' && <PracticeScore lesson={lesson} />}
+      {(quizAt >= 0 || taskAt >= 0) && (
+        <nav className="look-again" aria-label="צפייה חוזרת">
+          {quizAt >= 0 && (
+            <button className="btn block" onClick={() => go(`lesson/${lesson.id}/${quizAt}`)}>
+              לשאלות המבדק ולתשובות
+            </button>
+          )}
+          {taskAt >= 0 && (
+            <button className="btn block" onClick={() => go(`lesson/${lesson.id}/${taskAt}`)}>
+              למשימת היישום ולפתרון
+            </button>
+          )}
+        </nav>
+      )}
       <AutoSend />
       {/* A test is already recall, so only a practice lesson asks for a summary. */}
       {lesson.mode === 'practice' ? <RecallSummary key={lesson.id} lesson={lesson} /> : <SummaryCard lesson={lesson} />}
@@ -1075,6 +1107,9 @@ function Done({ lesson }: { lesson: Lesson }) {
         )}
         <button className="btn block" onClick={() => go('syllabus')}>
           למפת הקורס
+        </button>
+        <button className="btn block" onClick={() => goApp('')}>
+          בית
         </button>
         {p.completed.includes(lesson.id) ? (
           <button className="link center" onClick={() => setCompleted(lesson.id, false)}>
