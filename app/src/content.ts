@@ -133,8 +133,11 @@ export type CourseMeta = {
   /** The cover colour on the academy home, like #2f5d50. White text sits on it. */
   lessons: number
   units: number
-  /** Every lesson in order, without its content. */
-  index: LessonInfo[]
+  /** Every lesson in order, without its content; q, r and s count its questions, review questions and sections. */
+  index: (LessonInfo & { q: number; r: number; s: number })[]
+  /** The glossary's terms, by name: a term saved for review is counted without loading the course. */
+  terms: string[]
+  exams: Pick<Exam, 'id' | 'title' | 'from' | 'to'>[]
 }
 
 export type LessonInfo = Pick<Lesson, 'id' | 'number' | 'title' | 'minutes' | 'level' | 'mode'>

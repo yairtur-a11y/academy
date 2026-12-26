@@ -381,6 +381,11 @@ function reviewSession(keys: string[], s: ReviewState, size: number): ReviewItem
 }
 
 export function ReviewPage() {
+  const [round, setRound] = useState(0)
+  return <ReviewRound key={round} onAgain={() => setRound(round + 1)} />
+}
+
+function ReviewRound({ onAgain }: { onAgain: () => void }) {
   const p = useProgress()
   // The session's items are fixed when it starts, so answering doesn't reshuffle the queue.
   const [queue] = useState(() => reviewSession(dueQuestionIds(p), p, p.reviewSize ?? SESSION_SIZE))
@@ -429,9 +434,17 @@ export function ReviewPage() {
           <p className="lede">
             {right} מתוך {queue.length} נכונות
           </p>
-          {waiting && <p className="meta">{waiting}. אפשר להמשיך בסבב נוסף, היום או ביום אחר.</p>}
+          {waiting && <p className="meta">{waiting}. אפשר להמשיך עכשיו או ביום אחר.</p>}
           <div className="done-actions">
-            <button className="btn primary block" onClick={() => goApp('')}>
+            {waiting && (
+              <button className="btn primary block" onClick={onAgain}>
+                לעוד סבב
+              </button>
+            )}
+            <button className={`btn block${waiting ? '' : ' primary'}`} onClick={() => goApp('practice')}>
+              לתרגול בכל הקורסים
+            </button>
+            <button className="btn block" onClick={() => goApp('')}>
               לבית
             </button>
           </div>

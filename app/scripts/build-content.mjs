@@ -1284,9 +1284,9 @@ for (const { id, meta, units, lessons, glossary, pathways, interludes, interlude
   writeFileSync(join(OUT_DIR, 'courses', `${id}.json`), JSON.stringify(course, null, 1))
   const q = lessons.reduce((n, l) => n + l.questions.length, 0)
   // A short lesson list, so the academy home can show progress and the next lesson without loading the course.
-  const index = lessons.map((l) => ({ id: l.id, number: l.number, title: l.title, subtitle: l.subtitle, minutes: l.minutes, level: l.level, mode: l.mode }))
+  const index = lessons.map((l) => ({ id: l.id, number: l.number, title: l.title, subtitle: l.subtitle, minutes: l.minutes, level: l.level, mode: l.mode, q: l.questions.length, r: l.reviewQuestions.length, s: l.explain.length }))
   if (meta.status === 'published') searchIndex.push(searchCourse({ id, lessons, glossary }))
-  catalog.push({ id, ...meta, lessons: lessons.length, units: units.length, index })
+  catalog.push({ id, ...meta, lessons: lessons.length, units: units.length, index, terms: glossary.map((g) => g.term), exams: exams.map((e) => ({ id: e.id, title: e.title, from: e.from, to: e.to })) })
   console.log(
     `${id}: ${lessons.length} lessons, ${q} questions, ${units.length} units, ${glossary.length} glossary terms${meta.status === 'published' ? '' : ` (${meta.status})`}`,
   )

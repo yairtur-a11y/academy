@@ -1,13 +1,13 @@
-// Package ח: what comes back from the weekly review. A line on the academy home when something new arrived,
-// the review screen (#/feedback) with the short report per course and the feedback on each open answer, and the
+// Package ח: what comes back from the reviews. The feedback screen (#/feedback): a list of the feedback on open
+// answers and the last report, each opened, and so marked as read, on its own. And the
 // same feedback inside the card, under the model answer of the step it is about.
 import { paragraphs } from './paragraphs.ts'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { findCourse } from './content'
 import { Inline, ltr } from './Text'
 import { BackBar } from './ui'
-import { answerById, feedbackFor, markReviewRead, unreadCount, useReviewInbox } from './review-channel'
-import { isDaily, type FeedbackEntry, type Verdict } from './review-channel-core.ts'
+import { answerById, feedbackFor, markOpened, unreadCount, useReviewInbox } from './review-channel'
+import { type FeedbackEntry, type Verdict } from './review-channel-core.ts'
 
 const VERDICT: Record<Verdict, string> = {
   good: 'תשובה טובה',
@@ -30,44 +30,115 @@ function Paras({ text }: { text: string }) {
 /** What came last: the week's review, or the check of an exam (weekly-run.mjs finish-exam). */
 const kindOf = (r: { id: string; deep: boolean }) => (r.id.startsWith('exam-') ? 'בדיקת המבחן' : r.deep ? 'סקירה מעמיקה' : 'סקירה שבועית')
 
-/** On the academy home: one line, only when the review sent something not yet read. */
-export function ReviewNotice() {
-  const inbox = useReviewInbox()
-  const n = unreadCount(inbox)
-  if (!n) return null
-  return (
-    <a className="review-notice" href="#/feedback">
-      <span>{!inbox.latest || inbox.latest.read ? 'יש משוב חדש על תשובות שכתבת' : inbox.latest.id.startsWith('exam-') ? 'בדיקת המבחן מוכנה' : `הסקירה ${inbox.latest.deep ? 'המעמיקה' : 'השבועית'} מוכנה`}</span>
-      <span aria-hidden="true">←</span>
-    </a>
-  )
-}
-
 function dateOf(iso: string) {
   const d = new Date(iso)
   return `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`
 }
 
-/** #/feedback */
-export function FeedbackPage() {
+const newestFirst = (a: FeedbackEntry, b: FeedbackEntry) =>
+  a.received !== b.received ? (a.received < b.received ? 1 : -1) : a.answer < b.answer ? -1 : 1
+
+/** #/feedback - a list; #/feedback/<answer id> and #/feedback/report - one of them, which is then read. */
+export function FeedbackPage({ open }: { open?: string }) {
   const inbox = useReviewInbox()
-  const entries = Object.values(inbox.feedback).sort((a, b) => (a.received < b.received ? 1 : a.received > b.received ? -1 : a.answer < b.answer ? -1 : 1))
-  // What is on the screen counts as read; the line on the home goes away.
+  const [onlyNew, setOnlyNew] = useState(() => unreadCount(inbox) > 0)
+  const [course, setCourse] = useState('')
+  const one = open && open !== 'report' ? inbox.feedback[open] : undefined
+  const shown = open === 'report' ? !!inbox.latest : !!one
   useEffect(() => {
-    if (unreadCount(inbox)) markReviewRead()
-  }, [inbox])
-  // Feedback of the daily checks since the last report comes first, then the report, then the earlier feedback.
-  const since = (f: FeedbackEntry) => isDaily(f.result) && f.result.slice(6, 16) > (inbox.latest?.created.slice(0, 10) ?? '')
-  const fresh = entries.filter(since)
-  const earlier = entries.filter((f) => !since(f))
-  const report = !inbox.latest ? (
-    <p className="meta">עוד לא הגיעה סקירה. היא תגיע לכאן לבד, אחרי הסקירה הבאה.</p>
-  ) : (
+    if (open && shown) markOpened(open)
+  }, [open, shown])
+
+  if (open && shown)
+    return (
+      <main className="page tool feedback-page">
+        <BackBar title={one ? 'משוב' : 'סקירה'} top />
+        <p>
+          <a href="#/feedback">→ לכל המשובים</a>
+        </p>
+        {one ? <FeedbackItem f={one} /> : <Report />}
+      </main>
+    )
+
+  const all = Object.values(inbox.feedback).sort(newestFirst)
+  const courses = [...new Set(all.map((f) => f.course))]
+  const list = all.filter((f) => (!onlyNew || !f.read) && (!course || f.course === course))
+  const report = inbox.latest && (!onlyNew || !inbox.latest.read) && !course ? inbox.latest : null
+  const n = unreadCount(inbox)
+  return (
+    <main className="page tool feedback-page">
+      <BackBar title="משובים" top />
+      {!inbox.latest && !all.length ? (
+        <p className="meta">עוד אין משובים. אחרי שתכתוב תשובה בשיעור, המשוב עליה יגיע לכאן לבד.</p>
+      ) : (
+        <>
+          <div className="segmented" role="group" aria-label="אילו משובים להציג">
+            <button aria-pressed={onlyNew} onClick={() => setOnlyNew(true)}>
+              לא נקראו{n ? ` (${n})` : ''}
+            </button>
+            <button aria-pressed={!onlyNew} onClick={() => setOnlyNew(false)}>
+              הכול
+            </button>
+          </div>
+          {courses.length > 1 && (
+            <label className="feedback-course">
+              קורס{' '}
+              <select value={course} onChange={(e) => setCourse(e.target.value)}>
+                <option value="">כל הקורסים</option>
+                {courses.map((id) => (
+                  <option key={id} value={id}>
+                    {findCourse(id)?.title ?? id}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          {!report && !list.length && <p className="meta">{n ? 'אין כאן משובים שעוד לא קראת.' : 'קראת את הכול.'}</p>}
+          <ul className="row-list">
+            {report && (
+              <li>
+                <a href="#/feedback/report">
+                  <span className="row-main">
+                    <span className="meta">{dateOf(report.created)}</span>
+                    <span className="row-title">{kindOf(report)}</span>
+                    <span className="meta">דוח קצר לכל קורס</span>
+                  </span>
+                  {!report.read && <span className="count">חדש</span>}
+                </a>
+              </li>
+            )}
+            {list.map((f) => (
+              <li key={f.answer}>
+                <a href={`#/feedback/${encodeURIComponent(f.answer)}`}>
+                  <span className="row-main">
+                    <span className="meta">
+                      {findCourse(f.course)?.title ?? f.course} · {dateOf(f.received)}
+                    </span>
+                    <span className="row-title feedback-q">
+                      <Inline text={f.prompt.replace(/\s+/g, ' ')} />
+                    </span>
+                    <span className="meta">{VERDICT[f.verdict]}</span>
+                  </span>
+                  {!f.read && <span className="count">חדש</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </main>
+  )
+}
+
+function Report() {
+  const { latest } = useReviewInbox()
+  if (!latest) return null
+  return (
     <section aria-labelledby="fb-report">
       <h2 id="fb-report" className="settings-h">
-        {kindOf(inbox.latest)}, {dateOf(inbox.latest.created)}
+        {kindOf(latest)}, {dateOf(latest.created)}
       </h2>
-      {inbox.latest.report.map((r) => (
+      {latest.report.map((r) => (
         <div key={r.course} className="card review-report">
           <h3 className="settings-h3">{findCourse(r.course)?.title ?? r.course}</h3>
           {r.lines.map((l, i) => (
@@ -78,25 +149,6 @@ export function FeedbackPage() {
         </div>
       ))}
     </section>
-  )
-  const answers = (id: string, title: string, list: FeedbackEntry[]) =>
-    list.length > 0 && (
-      <section aria-labelledby={id}>
-        <h2 id={id} className="settings-h">
-          {title}
-        </h2>
-        {list.map((f) => (
-          <FeedbackItem key={f.answer} f={f} />
-        ))}
-      </section>
-    )
-  return (
-    <main className="page tool feedback-page">
-      <BackBar title="משוב וסקירה" />
-      {answers('fb-fresh', 'משוב על תשובות שכתבת', fresh)}
-      {report}
-      {answers('fb-answers', fresh.length ? 'משוב קודם' : 'משוב על תשובות שכתבת', earlier)}
-    </main>
   )
 }
 

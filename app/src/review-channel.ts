@@ -20,6 +20,7 @@ import {
   checkAnswer,
   emptyInbox,
   isDevice,
+  markOne,
   markRead,
   memoryBody,
   putFile,
@@ -359,6 +360,12 @@ export const useReviewInbox = () => useSyncExternalStore(subscribe, loadInbox)
 export const useReviewSend = () => useSyncExternalStore(subscribe, reviewSendOn)
 export const unreadCount = (i: ReviewInbox) => unread(i)
 export const markReviewRead = () => saveInbox(markRead(loadInbox()))
+/** Marks what was opened as read; nothing is written when it already was. */
+export function markOpened(id: string) {
+  const now = loadInbox()
+  const next = markOne(now, id)
+  if (next !== now) saveInbox(next)
+}
 
 /** The latest feedback on an item (a step "<sequence>:<step>", or an interlude item) of a course. */
 export function feedbackFor(i: ReviewInbox, course: string, item: string): FeedbackEntry | null {

@@ -182,10 +182,10 @@ export function LevelBadge({ level }: { level: 1 | 2 | 3 }) {
 }
 
 /** Top bar for the tool pages: home on the right, title, settings on the left. */
-export function BackBar({ title, settings = true }: { title: string; settings?: boolean }) {
+export function BackBar({ title, settings = true, top }: { title: string; settings?: boolean; top?: boolean }) {
   return (
     <header className="topbar">
-      <HomeButton />
+      <HomeButton top={top} />
       <h1>{title}</h1>
       {settings ? <SettingsButton /> : <span className="icon-spacer" aria-hidden="true" />}
     </header>

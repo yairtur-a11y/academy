@@ -302,6 +302,13 @@ export function takeIn(inbox: ReviewInbox, r: ReviewResult, now: string): { inbo
 
 export const unread = (i: ReviewInbox) => (i.latest && !i.latest.read ? 1 : 0) + Object.values(i.feedback).filter((f) => !f.read).length
 
+/** One feedback, or the report ('report'), was opened. */
+export function markOne(i: ReviewInbox, id: string): ReviewInbox {
+  if (id === 'report') return i.latest && !i.latest.read ? { ...i, latest: { ...i.latest, read: true } } : i
+  const f = i.feedback[id]
+  return f && !f.read ? { ...i, feedback: { ...i.feedback, [id]: { ...f, read: true } } } : i
+}
+
 export function markRead(i: ReviewInbox): ReviewInbox {
   const feedback: Record<string, FeedbackEntry> = {}
   for (const [k, f] of Object.entries(i.feedback)) feedback[k] = f.read ? f : { ...f, read: true }

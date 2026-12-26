@@ -10,7 +10,6 @@ import {
   contextRevealsAnswer,
   reviewContext,
   reviewVersions,
-  roundLabel,
   type Located,
   type ReviewState,
 } from '../src/review-select.ts'
@@ -274,14 +273,6 @@ test('a question whose shown case contains its answer never stands in for anothe
     }
   }
   assert.ok(found > 0, 'the content has at least one such case, so the rule is exercised')
-})
-
-test('waiting reviews are announced as one round, with the rest apart', () => {
-  assert.deepEqual(roundLabel(70, 10), { now: 10, round: 'סבב של 10 שאלות', more: 'עוד 60 ממתינות' })
-  assert.deepEqual(roundLabel(11, 10), { now: 10, round: 'סבב של 10 שאלות', more: 'עוד אחת ממתינה' })
-  assert.deepEqual(roundLabel(7, 10), { now: 7, round: 'סבב של 7 שאלות', more: '' })
-  assert.deepEqual(roundLabel(1, 10), { now: 1, round: 'שאלה אחת', more: '' })
-  assert.equal(roundLabel(0, 10).now, 0)
 })
 
 // ---------- which version comes first, and that nothing repeats in a session ----------

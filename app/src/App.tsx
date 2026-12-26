@@ -15,37 +15,31 @@ import {
   loadedCourseId,
   timeline,
   units,
-  type CourseMeta,
-  type LessonInfo,
 } from './content'
 import {
   dismissStorageProblem,
-  dueQuestionIds,
   exportProgress,
   getStorageProblem,
   lastCourseId,
-  progressIn,
   setCompleted,
   useProgress,
 } from './progress'
-import { roundLabel } from './review-select'
+import { AcademyHome, ContinueCard, CoursesPage, PracticePage, TabBar, dueIn } from './Academy'
+import { badge, questionsLeft } from './due-core'
 import { BookLessonView, LessonView } from './Lesson'
 import { ErrorBoundary } from './ErrorBoundary'
 import { ViewMenu } from './Book'
 import { Owl, owlLine } from './Owl'
 import { SettingsPage } from './Settings'
-import { FeedbackPage, ReviewNotice } from './Feedback'
+import { FeedbackPage } from './Feedback'
 import { SearchLink, SearchPage } from './Search'
 import { decode, parseFind } from './search-core'
 import { ExamPage, ExamRow, ExamTiles } from './Exam'
 import { TimelinePage } from './Timeline'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
-import { useSyncStopped } from './sync'
-import { APP_VERSION } from './version'
-import { versionName } from './version-core'
-import { HomeButton, HomeOwl, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go, goApp, href } from './ui'
+import { HomeButton, HomeOwl, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go, href } from './ui'
 
-// Hash routes: #/ (academy home) · #/settings · #/search[/<course>[/<words>]], and inside a course (#/<course>/…):
+// Hash routes: #/ (academy home) · #/courses · #/practice · #/feedback[/<answer>|/report] · #/settings · #/search[/<course>[/<words>]], and inside a course (#/<course>/…):
 //   #/<course> · /syllabus · /glossary · /timeline · /summaries · /notes · /review
 //   /lesson/<id>/<step>[/find/<section>/<words>] · /lesson/<id>/done · /exam/<id> · /exam/<id>/<a|b>/<part>
 function useRoute() {
@@ -104,13 +98,22 @@ export default function App() {
     document.fonts?.ready.then(matchLatinSize)
   }, [p.font])
 
+  // The number of waiting questions depends on the day: an app left open is drawn again when it comes back.
+  const [, setBack] = useState(0)
+  useEffect(() => {
+    const on = () => document.visibilityState === 'visible' && setBack((n) => n + 1)
+    document.addEventListener('visibilitychange', on)
+    return () => document.removeEventListener('visibilitychange', on)
+  }, [])
+
   // #/ is the academy home and needs no course. Settings use the open course (its reset button acts on it).
   const isAcademy = route.length === 0
-  // #/settings, #/feedback (package ח, the weekly review) and #/search are screens of the academy, outside any course.
-  const isSettings = route[0] === 'settings' || route[0] === 'feedback' || route[0] === 'search'
+  // Screens of the academy, outside any course. The settings and the search use the open course; the tabs need none.
+  const isTab = route[0] === 'courses' || route[0] === 'practice' || route[0] === 'feedback'
+  const isSettings = isTab || route[0] === 'settings' || route[0] === 'search'
   const routeCourse = findCourse(route[0])?.id
   const fallback = findCourse(loadedCourseId() ?? lastCourseId() ?? undefined)?.id ?? catalog[0]?.id
-  const want = isAcademy ? null : (routeCourse ?? fallback)
+  const want = isAcademy || isTab ? null : (routeCourse ?? fallback)
   const [, setLoaded] = useState<string | null>(null)
 
   // Links without a course (the first version's #/lesson/…) go to the last course.
@@ -136,13 +139,16 @@ export default function App() {
     else delete d.reading
   }, [inLesson, p.bookLook])
 
-  if (!isAcademy && (!want || loadedCourseId() !== want)) return null
+  if (!isAcademy && !isTab && (!want || loadedCourseId() !== want)) return null
   const rest = routeCourse ? route.slice(1) : route
 
   let view
   if (isAcademy) view = <AcademyHome />
   else if (route[0] === 'search') view = <SearchPage from={route[1]} typed={route[2]} />
-  else if (isSettings) view = route[0] === 'feedback' ? <FeedbackPage /> : <SettingsPage />
+  else if (route[0] === 'courses') view = <CoursesPage />
+  else if (route[0] === 'practice') view = <PracticePage />
+  else if (route[0] === 'feedback') view = <FeedbackPage open={route[1] && decode(route[1])} />
+  else if (isSettings) view = <SettingsPage />
   else if (rest[0] === 'lesson' && rest[1] && getLesson(rest[1])) {
     const lesson = getLesson(rest[1])!
     const screens = lessonScreens(lesson)
@@ -165,6 +171,10 @@ export default function App() {
   else if (rest[0] === 'review') view = <ReviewPage key={location.hash} />
   else view = <Home />
 
+  // The tabs leave the screen where the learner reads or answers: a lesson, a review round, an exam.
+  const focused = !isAcademy && !isSettings && ['lesson', 'review', 'exam'].includes(rest[0])
+  const tab = isAcademy ? '' : isTab ? route[0] : isSettings ? null : 'courses'
+
   return (
     <>
       {OLD_ADDRESS && <MovedBanner />}
@@ -178,13 +188,14 @@ export default function App() {
       )}
       {/* A lesson in the book look has its own quiet header instead of the bar. */}
       {!(p.bookLook && !isAcademy && !isSettings && rest[0] === 'lesson') && <DeskBar
-        isAcademy={isAcademy}
+        isAcademy={isAcademy || isTab}
         isCourseHome={view.type === Home}
         lessonId={!isAcademy && !isSettings && rest[0] === 'lesson' && getLesson(rest[1]) ? rest[1] : null}
         noteHere={rest[2] !== 'done'}
       />}
       {/* A screen that fails to draw shows a message instead of an empty page; moving to another screen tries again. */}
       <ErrorBoundary resetKey={location.hash}>{view}</ErrorBoundary>
+      {!focused && <TabBar at={tab} />}
       <TermSheet />
       <UpdatePrompt />
     </>
@@ -309,154 +320,11 @@ function UpdatePrompt() {
   )
 }
 
-/** The lesson to pick up in a course, as a card with a start or continue button. */
-function ContinueCard({ courseId, index, courseTitle }: { courseId: string; index: LessonInfo[]; courseTitle?: string }) {
-  const cp = progressIn(courseId)
-  const point = continuePoint(index, cp)
-  if (!point) {
-    return (
-      <section className="card continue" aria-labelledby="cont-h">
-        <h2 id="cont-h">סיימת את כל השיעורים{courseTitle ? ` בקורס ״${courseTitle}״` : ''}</h2>
-        <p className="meta">אפשר לחזור לכל שיעור ממפת הקורס.</p>
-      </section>
-    )
-  }
-  const { lesson, step, inProgress } = point
-  const label = inProgress ? 'ממשיכים מאיפה שעצרת' : cp.completed.length === 0 ? 'מתחילים' : 'השיעור הבא'
-  return (
-    <section className="card continue" aria-labelledby="cont-h">
-      <p className="eyebrow" id="cont-h">
-        {label}
-        {courseTitle && <span className="course-tag"> · {courseTitle}</span>}
-      </p>
-      <h2>
-        <span className="lesson-num">שיעור {lesson.number}</span> {lesson.title}
-      </h2>
-      <p className="meta row-meta">
-        <span>כ-{lesson.minutes} דקות</span>
-        {lesson.mode === 'check' && <span>מבדק</span>}
-        <LevelBadge level={lesson.level} />
-      </p>
-      <button className="btn primary block" onClick={() => goApp(`${courseId}/lesson/${lesson.id}/${step}`)}>
-        {inProgress ? 'המשך' : 'התחל'}
-      </button>
-    </section>
-  )
-}
-
-/** #/ - a coloured header, then every course as a row, the one opened last first. */
-function AcademyHome() {
-  useProgress() // re-render when progress changes
-  const lastId = lastCourseId()
-  const courses = [...catalog].sort((a, b) => Number(b.id === lastId) - Number(a.id === lastId))
-  const started = catalog.some((c) => progressIn(c.id).completed.length > 0 || !!continuePoint(c.index, progressIn(c.id))?.inProgress)
-  const total = catalog.reduce((n, c) => n + progressIn(c.id).completed.filter((id) => c.index.some((l) => l.id === id)).length, 0)
-  return (
-    <main className="page home academy">
-      <header className="academy-band">
-        <SettingsButton />
-        <Owl mood="welcome" line={started ? 'Welcome back!' : 'Ready to learn?'} size={112} />
-        <h1>{APP_NAME}</h1>
-        {total > 0 && <p>{total === 1 ? 'שיעור אחד הושלם' : `${total} שיעורים הושלמו`}</p>}
-      </header>
-
-      <SyncNotice />
-      <ReviewNotice />
-      <Today courses={courses} />
-      <SearchLink />
-      <ul className="course-rows">
-        {courses.map((c) => (
-          <CourseRow key={c.id} c={c} />
-        ))}
-      </ul>
-      <a className="app-version" href="#/settings">
-        גרסה {versionName(APP_VERSION)}
-      </a>
-    </main>
-  )
-}
-
-/** Shown when the online backup stopped and only the learner can start it again (a key that expired, most of all). */
-function SyncNotice() {
-  const stopped = useSyncStopped()
-  if (!stopped) return null
-  return (
-    <a className="review-notice warn" href="#/settings" role="status">
-      <span>
-        {stopped === 'denied'
-          ? 'ההתקדמות נשמרת במכשיר, אבל הגיבוי ברשת נעצר: מפתח השליחה כבר לא מתקבל. אפשר להחליף אותו בהגדרות.'
-          : 'ההתקדמות נשמרת במכשיר, אבל הגיבוי ברשת נעצר: הקובץ במאגר לא נקרא כראוי. כדאי לבקש מ-Claude לבדוק אותו.'}
-      </span>
-      <span aria-hidden="true">←</span>
-    </a>
-  )
-}
-
-/** The review waiting today in every course, in one place; nothing when there is none. */
-function Today({ courses }: { courses: CourseMeta[] }) {
-  const { reviewSize } = useProgress()
-  const due = courses.map((c) => ({ c, ...roundLabel(dueQuestionIds(progressIn(c.id)).length, reviewSize) })).filter((x) => x.now > 0)
-  if (!due.length) return null
-  return (
-    <section className="today" aria-labelledby="today-h">
-      <h2 id="today-h">החזרה להיום</h2>
-      <ul>
-        {due.map(({ c, round, more }) => (
-          <li key={c.id}>
-            <a href={`#/${c.id}/review`}>
-              <span>{c.title}</span>
-              <span className="today-n">
-                {round} ←{more && <small>{more}</small>}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
-/** A course on the academy home: its name and where you are lead to the course; the arrow continues its next lesson. */
-function CourseRow({ c }: { c: CourseMeta }) {
-  const cp = progressIn(c.id)
-  const done = cp.completed.filter((id) => c.index.some((l) => l.id === id)).length
-  const pct = Math.round((done / Math.max(c.lessons, 1)) * 100)
-  const point = continuePoint(c.index, cp)
-  const where = !point
-    ? 'סיימת את הקורס'
-    : done === 0 && !point.inProgress
-      ? `עוד לא התחלת · ${c.lessons} שיעורים`
-      : `שיעור ${point.lesson.number} מתוך ${c.lessons}`
-  return (
-    <li className="course-row">
-      <a className="course-row-main" href={`#/${c.id}`}>
-        <span className="course-row-title">
-          {c.title}
-          {c.status !== 'published' && <span className="draft-tag">{c.status === 'draft' ? 'טיוטה' : 'ארכיון'}</span>}
-        </span>
-        <span className="course-row-where">{where}</span>
-        <span className="bar" role="progressbar" aria-label="התקדמות" aria-valuenow={done} aria-valuemin={0} aria-valuemax={c.lessons}>
-          <span style={{ inlineSize: `${pct}%` }} />
-        </span>
-      </a>
-      {point && (
-        <button
-          className="course-row-go"
-          aria-label={`${point.inProgress ? 'להמשיך' : 'להתחיל'} את שיעור ${point.lesson.number}: ${point.lesson.title}`}
-          onClick={() => goApp(`${c.id}/lesson/${point.lesson.id}/${point.step}`)}
-        >
-          ←
-        </button>
-      )}
-    </li>
-  )
-}
-
 function Home() {
   const p = useProgress()
   const done = p.completed.length
   const pct = Math.round((done / lessons.length) * 100)
-  const due = roundLabel(dueQuestionIds(p).length, p.reviewSize)
+  const due = dueIn(courseMeta)
   const notes = Object.values(p.notes).filter((t) => t.trim()).length
 
   return (
@@ -499,9 +367,8 @@ function Home() {
         <a href={href('review')} className="tool-tile">
           <span className="tool-icon" aria-hidden="true">↻</span>
           <span className="tool-name">חזרה</span>
-          <span className="meta">{due.now > 0 ? due.round : 'אין חזרה להיום'}</span>
-          {due.more && <span className="meta more">{due.more}</span>}
-          {due.now > 0 && <span className="badge" aria-hidden="true">{due.now}</span>}
+          <span className="meta">{due > 0 ? questionsLeft(due) : 'אין חזרה להיום'}</span>
+          {due > 0 && <span className="badge" aria-hidden="true">{badge(due)}</span>}
         </a>
         <a href={href('glossary')} className="tool-tile">
           {/* no icon here; the empty slot keeps the text aligned with the other tiles */}
