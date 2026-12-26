@@ -68,7 +68,7 @@ export const SettingsButton = () => (
 )
 
 export const SyllabusButton = () => (
-  <IconButton label="רשימת שיעורים" onClick={() => go('syllabus')}>
+  <IconButton label="מפת הקורס" onClick={() => go('syllabus')}>
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
       <path d="M9 6h11M9 12h11M9 18h11" />
       <circle cx="4.5" cy="6" r="1" fill="currentColor" />

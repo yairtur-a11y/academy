@@ -35,6 +35,8 @@ import { ViewMenu } from './Book'
 import { Owl, owlLine } from './Owl'
 import { SettingsPage } from './Settings'
 import { FeedbackPage, ReviewNotice } from './Feedback'
+import { SearchLink, SearchPage } from './Search'
+import { decode, parseFind } from './search-core'
 import { ExamPage, ExamRow, ExamTiles } from './Exam'
 import { TimelinePage } from './Timeline'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
@@ -43,9 +45,9 @@ import { APP_VERSION } from './version'
 import { versionName } from './version-core'
 import { HomeButton, HomeOwl, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go, goApp, href } from './ui'
 
-// Hash routes: #/ (academy home) · #/settings, and inside a course (#/<course>/…):
+// Hash routes: #/ (academy home) · #/settings · #/search[/<course>[/<words>]], and inside a course (#/<course>/…):
 //   #/<course> · /syllabus · /glossary · /timeline · /summaries · /notes · /review
-//   /lesson/<id>/<step> · /lesson/<id>/done · /exam/<id> · /exam/<id>/<a|b>/<part>
+//   /lesson/<id>/<step>[/find/<section>/<words>] · /lesson/<id>/done · /exam/<id> · /exam/<id>/<a|b>/<part>
 function useRoute() {
   const [hash, setHash] = useState(() => location.hash)
   useEffect(() => {
@@ -104,8 +106,8 @@ export default function App() {
 
   // #/ is the academy home and needs no course. Settings use the open course (its reset button acts on it).
   const isAcademy = route.length === 0
-  // #/settings and #/feedback (package ח, the weekly review) are screens of the academy, outside any course.
-  const isSettings = route[0] === 'settings' || route[0] === 'feedback'
+  // #/settings, #/feedback (package ח, the weekly review) and #/search are screens of the academy, outside any course.
+  const isSettings = route[0] === 'settings' || route[0] === 'feedback' || route[0] === 'search'
   const routeCourse = findCourse(route[0])?.id
   const fallback = findCourse(loadedCourseId() ?? lastCourseId() ?? undefined)?.id ?? catalog[0]?.id
   const want = isAcademy ? null : (routeCourse ?? fallback)
@@ -139,6 +141,7 @@ export default function App() {
 
   let view
   if (isAcademy) view = <AcademyHome />
+  else if (route[0] === 'search') view = <SearchPage from={route[1]} typed={route[2]} />
   else if (isSettings) view = route[0] === 'feedback' ? <FeedbackPage /> : <SettingsPage />
   else if (rest[0] === 'lesson' && rest[1] && getLesson(rest[1])) {
     const lesson = getLesson(rest[1])!
@@ -146,13 +149,14 @@ export default function App() {
     // In the cards layout a screen can span several cards: /lesson/<id>/<step>.<card>
     const [s, part] = (rest[2] ?? '').split('.')
     const step = s === 'done' ? 'done' : Math.min(Math.max(Number(s) || 0, 0), screens.length - 1)
+    const find = step === 'done' ? undefined : parseFind(rest.slice(3))
     view = p.cards ? (
-      <BookLessonView key={lesson.id} lesson={lesson} step={step} part={part === undefined ? undefined : Number(part) || 0} />
+      <BookLessonView key={lesson.id} lesson={lesson} step={step} part={part === undefined ? undefined : Number(part) || 0} find={find} />
     ) : (
-      <LessonView key={lesson.id} lesson={lesson} step={step} />
+      <LessonView key={lesson.id} lesson={lesson} step={step} find={find} />
     )
   } else if (rest[0] === 'syllabus') view = <Syllabus />
-  else if (rest[0] === 'glossary') view = <GlossaryPage />
+  else if (rest[0] === 'glossary') view = <GlossaryPage key={rest[1] ?? ''} term={rest[1] && decode(rest[1])} />
   else if (rest[0] === 'timeline' && timeline) view = <TimelinePage />
   else if (rest[0] === 'summaries') view = <SummariesPage />
   else if (rest[0] === 'notes') view = <NotesPage />
@@ -313,7 +317,7 @@ function ContinueCard({ courseId, index, courseTitle }: { courseId: string; inde
     return (
       <section className="card continue" aria-labelledby="cont-h">
         <h2 id="cont-h">סיימת את כל השיעורים{courseTitle ? ` בקורס ״${courseTitle}״` : ''}</h2>
-        <p className="meta">אפשר לחזור לכל שיעור מרשימת השיעורים.</p>
+        <p className="meta">אפשר לחזור לכל שיעור ממפת הקורס.</p>
       </section>
     )
   }
@@ -359,6 +363,7 @@ function AcademyHome() {
       <SyncNotice />
       <ReviewNotice />
       <Today courses={courses} />
+      <SearchLink />
       <ul className="course-rows">
         {courses.map((c) => (
           <CourseRow key={c.id} c={c} />
@@ -484,8 +489,9 @@ function Home() {
       </section>
 
       <button className="btn block" onClick={() => go('syllabus')}>
-        כל השיעורים
+        מפת הקורס וכל השיעורים
       </button>
+      <SearchLink course={courseMeta.id} />
 
       <ExamTiles />
 
@@ -547,14 +553,35 @@ function Syllabus() {
     filter === 'all' || (filter === 'done' ? p.completed.includes(id) : !p.completed.includes(id))
   const visibleUnits = units.filter((u) => u.lessonIds.some(show))
 
+  const point = continuePoint(lessons, p)
+  const here = point && getLesson(point.lesson.id)?.unitId
+  // Which units are open. Until the learner opens or closes one, the unit they are in is open.
+  const key = `map-open:${courseMeta.id}`
+  const [open, setOpen] = useState<string[]>(() => {
+    try {
+      return JSON.parse(sessionStorage.getItem(key) ?? 'null') ?? (here ? [here] : [])
+    } catch {
+      return here ? [here] : []
+    }
+  })
+  const toggle = (id: string) => {
+    const next = open.includes(id) ? open.filter((x) => x !== id) : [...open, id]
+    setOpen(next)
+    try {
+      sessionStorage.setItem(key, JSON.stringify(next))
+    } catch {
+      /* ignore */
+    }
+  }
+
   return (
     <main className="page syllabus">
       <header className="topbar">
         <HomeButton />
-        <h1>רשימת שיעורים</h1>
+        <h1>מפת הקורס</h1>
         <SettingsButton />
       </header>
-      <Owl mood="curious" size={80} line={owlLine('Pick a lesson.', 'בוחרים שיעור?')} />
+      <SearchLink course={courseMeta.id} />
 
       <div className="segmented" role="radiogroup" aria-label="אילו שיעורים להציג">
         {(
@@ -569,7 +596,7 @@ function Syllabus() {
           </button>
         ))}
       </div>
-      <p className="meta hint">לחיצה על העיגול מסמנת שיעור כנלמד, או מבטלת את הסימון.</p>
+      <p className="meta hint">לחיצה על יחידה פותחת את השיעורים שלה. לחיצה על העיגול מסמנת שיעור כנלמד, או מבטלת את הסימון.</p>
 
       {visibleUnits.length === 0 && (
         <p className="empty">{filter === 'done' ? 'עדיין לא סימנת שיעורים כנלמדים.' : 'כל השיעורים נלמדו. כל הכבוד!'}</p>
@@ -577,17 +604,40 @@ function Syllabus() {
 
       {visibleUnits.map((u) => {
         const doneInUnit = u.lessonIds.filter((id) => p.completed.includes(id)).length
+        const whole = doneInUnit === u.lessonIds.length
+        // A filter is a list to go over, so it shows its lessons at once.
+        const isOpen = filter !== 'all' || open.includes(u.id)
         return (
-          <section key={u.id} className="unit" aria-labelledby={`${u.id}-h`}>
-            <div className="unit-head">
-              <h2 id={`${u.id}-h`}>
-                <span className="unit-num">{u.number === 0 ? 'מבוא' : `יחידה ${u.number}`}</span>
-                {u.number === 0 ? '' : u.title}
-              </h2>
-              <span className="meta">
-                {doneInUnit}/{u.lessonIds.length}
-              </span>
-            </div>
+          <section key={u.id} className="unit map-unit" aria-labelledby={`${u.id}-h`}>
+            <h2 id={`${u.id}-h`} className="map-h">
+              <button
+                className={`map-row${u.id === here ? ' here' : ''}`}
+                aria-expanded={isOpen}
+                disabled={filter !== 'all'}
+                onClick={() => toggle(u.id)}
+              >
+                <span className="map-text">
+                  <span className="unit-num">
+                    {u.number === 0 ? 'פתיחה' : `יחידה ${u.number}`}
+                    {u.id === here && <span className="map-here">אתה כאן</span>}
+                  </span>
+                  <span className="map-title">{u.number === 0 ? 'מבוא' : u.title}</span>
+                  <span className="bar" aria-hidden="true">
+                    <span style={{ inlineSize: `${(doneInUnit / u.lessonIds.length) * 100}%` }} />
+                  </span>
+                </span>
+                <span className="map-count">
+                  {whole ? '✓' : `${doneInUnit}/${u.lessonIds.length}`}
+                  <span className="sr-only">{whole ? 'כל השיעורים נלמדו' : 'שיעורים נלמדו'}</span>
+                </span>
+                {filter === 'all' && (
+                  <span className="map-arrow" aria-hidden="true">
+                    ⌄
+                  </span>
+                )}
+              </button>
+            </h2>
+            {isOpen && <>
             {u.note && <p className="unit-note">{u.note}</p>}
             <ol className="lesson-list">
               {u.lessonIds.filter(show).map((id) => {
@@ -630,8 +680,9 @@ function Syllabus() {
                 )
               })}
             </ol>
-            {filter === 'all' && exams.filter((e) => e.afterUnit === u.number).map((e) => <ExamRow key={e.id} exam={e} />)}
             {u.number > 0 && filter === 'all' && <p className="final-task">משימת הסיום: {u.finalTask}</p>}
+            </>}
+            {filter === 'all' && exams.filter((e) => e.afterUnit === u.number).map((e) => <ExamRow key={e.id} exam={e} />)}
           </section>
         )
       })}

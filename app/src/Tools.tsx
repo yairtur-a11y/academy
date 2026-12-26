@@ -79,8 +79,9 @@ export function TermSheet() {
   )
 }
 
-export function GlossaryPage() {
-  const [q, setQ] = useState('')
+/** `term`: opened from the search on one entry. */
+export function GlossaryPage({ term }: { term?: string }) {
+  const [q, setQ] = useState(term ?? '')
   const needle = q.trim().toLowerCase()
   const list = glossary.filter(
     (g) => !needle || g.term.includes(needle) || g.en.toLowerCase().includes(needle),

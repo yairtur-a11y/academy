@@ -20,6 +20,7 @@ import { compilePlan } from './pathways.mjs'
 import { compileInterludes } from './interludes.mjs'
 import { compileSocratic } from './socratic.mjs'
 import { standsOut } from './option-length.mjs'
+import { searchCourse } from './search-index.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 // courses/<id>/course.md (title, status), syllabus.md (unit titles), glossary.md, lessons/*.md
@@ -1263,6 +1264,8 @@ if (errors.length) {
 rmSync(OUT_DIR, { recursive: true, force: true })
 mkdirSync(join(OUT_DIR, 'courses'), { recursive: true })
 const catalog = []
+// The text the search looks in, for every published course (search-index.mjs).
+const searchIndex = []
 for (const { id, meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic, timeline, exams } of built) {
   // A course without pathways.md, interludes.md or socratic.md is written exactly as before: no empty field.
   const course = {
@@ -1282,12 +1285,14 @@ for (const { id, meta, units, lessons, glossary, pathways, interludes, interlude
   const q = lessons.reduce((n, l) => n + l.questions.length, 0)
   // A short lesson list, so the academy home can show progress and the next lesson without loading the course.
   const index = lessons.map((l) => ({ id: l.id, number: l.number, title: l.title, subtitle: l.subtitle, minutes: l.minutes, level: l.level, mode: l.mode }))
+  if (meta.status === 'published') searchIndex.push(searchCourse({ id, lessons, glossary }))
   catalog.push({ id, ...meta, lessons: lessons.length, units: units.length, index })
   console.log(
     `${id}: ${lessons.length} lessons, ${q} questions, ${units.length} units, ${glossary.length} glossary terms${meta.status === 'published' ? '' : ` (${meta.status})`}`,
   )
 }
 writeFileSync(join(OUT_DIR, 'catalog.json'), JSON.stringify(catalog, null, 1))
+writeFileSync(join(OUT_DIR, 'search.json'), JSON.stringify(searchIndex))
 console.log(`-> src/content/ (${catalog.length} courses)`)
 if (warnings.length) console.log(`To improve (${warnings.length}), see docs/authoring-guide.md:\n- ` + warnings.join('\n- '))
 

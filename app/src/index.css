@@ -1757,3 +1757,36 @@ button.arg-claim:focus-visible { outline: 3px solid var(--accent); outline-offse
 .exam-row { padding: 14px 16px; margin-block: 8px; border: 1px solid var(--accent); border-radius: 12px; background: var(--surface); min-block-size: 44px; }
 .exam-tiles h2 { margin-block: 20px 4px; font-size: 1.05rem; }
 @media (min-width: 900px) { .exam-bar { inset-block-start: var(--desk-h); } }
+
+/* ---------- search over all the courses ---------- */
+
+.search-link { display: flex; align-items: center; gap: 10px; margin-block: 14px 4px; color: var(--ink-2); text-decoration: none; }
+.search-link svg { flex: none; color: var(--accent); }
+.search-link:focus-visible, .hit:focus-visible, .map-row:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hits { margin-block: 18px; }
+.hits h2 { margin: 0; font-size: 1.05rem; }
+.hits .lesson-list { background: var(--surface); }
+.hit { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; color: inherit; text-decoration: none; }
+.hit:focus-visible { outline-offset: -3px; }
+.hit-text { font-size: 0.9rem; line-height: 1.55; color: var(--ink-2); overflow-wrap: anywhere; }
+.hit mark { background: var(--gold); color: var(--ink); border-radius: 3px; }
+/* The paragraph a search led to, marked for a moment. */
+.found { background: var(--gold); border-radius: 6px; box-shadow: 0 0 0 6px var(--gold); }
+
+/* ---------- the course map: one row per unit ---------- */
+
+.map-unit { margin-block: 10px; }
+.unit-head h2.map-h, .map-h { margin: 0; font-size: 1rem; }
+.map-row {
+  display: flex; align-items: center; gap: 12px; inline-size: 100%; padding: 12px 14px; text-align: start; font: inherit; color: inherit;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer;
+}
+.map-row:disabled { cursor: default; opacity: 1; }
+.map-row.here { border: 2px solid var(--accent); }
+.map-text { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: 3px; }
+.map-title { font-weight: 700; line-height: 1.35; }
+.map-text .bar { block-size: 5px; margin-block-start: 4px; }
+.map-here { margin-inline-start: 8px; padding: 1px 8px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); }
+.map-count { flex: none; font-size: 0.9rem; font-weight: 600; color: var(--ink-2); }
+.map-arrow { flex: none; color: var(--accent); font-size: 1.2rem; line-height: 1; }
+.map-row[aria-expanded='true'] .map-arrow { transform: rotate(180deg); }

@@ -44,6 +44,8 @@ import { Interlude } from './InterludeCard'
 import { interludeAt, type Offered } from './interlude'
 import { syncProgress } from './sync'
 import { BookBlocks, ViewMenu, bookPages, captureReadPos, explainParts, readPos, restoreReadPos, usePageTurn, useSaveReadPos } from './Book'
+import { showFound } from './Search'
+import type { Find } from './search-core'
 import { HomeButton, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go } from './ui'
 
 /** What the last button of a follow-up card says and does: on to the next question, the next part, or the end. */
@@ -54,7 +56,7 @@ function onwardFrom(screens: Screen[], step: number, blocked: string | null, mov
   return { label, go: move }
 }
 
-export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'done' }) {
+export function LessonView({ lesson, step, find }: { lesson: Lesson; step: number | 'done'; find?: Find }) {
   const p = useProgress()
   const screens = lessonScreens(lesson)
   const steps = lessonSteps(lesson)
@@ -75,6 +77,13 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
   // it goes back to the saved place when that place is on this screen; any later screen starts at its top.
   const first = useRef(true)
   useEffect(() => {
+    // Opened from the search: a look at one place. "Continue" and the saved place stay as they were until
+    // the reader moves to another part of the lesson.
+    if (find) {
+      first.current = false
+      showFound(find)
+      return mainRef.current?.focus({ preventScroll: true })
+    }
     if (step !== 'done') setActive(lesson.id, step)
     const saved = first.current ? readPos(posKey) : null
     first.current = false
@@ -85,8 +94,8 @@ export function LessonView({ lesson, step }: { lesson: Lesson; step: number | 'd
     }
     mainRef.current?.focus({ preventScroll: true })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lesson.id, step])
-  useSaveReadPos(posKey, step === 'done' ? null : step, 0, false)
+  }, [lesson.id, step, !!find])
+  useSaveReadPos(posKey, step === 'done' || find ? null : step, 0, false)
 
   const [navHidden, setNavHidden] = useAutoHideNav(`${lesson.id}/${step}`)
 
@@ -1063,7 +1072,7 @@ function Done({ lesson }: { lesson: Lesson }) {
           </button>
         )}
         <button className="btn block" onClick={() => go('syllabus')}>
-          לרשימת השיעורים
+          למפת הקורס
         </button>
         {p.completed.includes(lesson.id) ? (
           <button className="link center" onClick={() => setCompleted(lesson.id, false)}>
@@ -1082,7 +1091,7 @@ function Done({ lesson }: { lesson: Lesson }) {
 /** "מצב ספר": the same lesson, read one page at a time on quiet paper. The pages come from bookPages:
  *  one topic each, so a turn of the page is a step forward in the subject. Buttons, arrow keys and a
  *  swipe turn pages; the exact place (page and scroll) is kept per lesson on this device. */
-export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: number | 'done'; part?: number }) {
+export function BookLessonView({ lesson, step, part: asked, find }: { lesson: Lesson; step: number | 'done'; part?: number; find?: Find }) {
   const p = useProgress()
   const screens = lessonScreens(lesson)
   const pages = useMemo(() => bookPages(lesson), [lesson])
@@ -1099,6 +1108,12 @@ export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: n
   const mainRef = useRef<HTMLElement>(null)
   const hasNote = !!p.notes[lesson.id]?.trim()
   const unit = getUnit(lesson.unitId)
+
+  // Opened from the search: the card that holds the section that was found (enrichment is on the last one).
+  const part =
+    find && step !== 'done' && screens[step]?.kind === 'explain'
+      ? Math.max(0, explainParts(lesson).findIndex((x) => (find.sec >= 0 ? x.pieces.some((pc) => pc.s === find.sec) : x.enrich)))
+      : asked
 
   // Opened without a page (from "continue", the lesson list, or the switch from scrolling): back to where the reader
   // stopped. In the explanation that is the card holding the section the reader was in, in either layout.
@@ -1120,6 +1135,11 @@ export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: n
   const first = useRef(true)
   useEffect(() => {
     if (!page) return
+    if (find) {
+      first.current = false
+      showFound(find)
+      return mainRef.current?.focus({ preventScroll: true })
+    }
     setActive(lesson.id, page.step)
     if (first.current && restoring && saved) restoreReadPos(saved, true)
     else {
@@ -1129,8 +1149,8 @@ export function BookLessonView({ lesson, step, part }: { lesson: Lesson; step: n
     first.current = false
     mainRef.current?.focus({ preventScroll: true })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lesson.id, page?.step, page?.part])
-  useSaveReadPos(posKey, page ? page.step : null, page?.part ?? 0, true)
+  }, [lesson.id, page?.step, page?.part, !!find])
+  useSaveReadPos(posKey, page && !find ? page.step : null, page?.part ?? 0, true)
 
   const goPage = (i: number) => go(`lesson/${lesson.id}/${pages[i].step}.${pages[i].part}`)
   const quizLocked = lesson.mode === 'check' && !p.submitted[lesson.id]
