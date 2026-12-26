@@ -18,7 +18,8 @@ export function dueIn(c: CourseMeta): number {
 }
 // Published courses only: an archived course is not practised, although it opens in development.
 const practised = () => catalog.filter((c) => c.status === 'published')
-const dueTotal = () => practised().reduce((n, c) => n + dueIn(c), 0)
+/** The questions that wait in all the courses together. */
+export const dueTotal = () => practised().reduce((n, c) => n + dueIn(c), 0)
 
 /** A course is started once a lesson in it was completed: opening one to look at it does not count. */
 const isStarted = (c: CourseMeta) => progressIn(c.id).completed.some((id) => c.index.some((l) => l.id === id))

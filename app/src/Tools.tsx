@@ -13,6 +13,7 @@ import {
 } from './content'
 import { dueQuestionIds, isRetired, nextReviewDate, reviewAnswer, setNote, setSummary, useProgress, currentCourseId } from './progress'
 import { Blocks, Inline, OptionWhy, Principle, ltr } from './Text'
+import { dueTotal } from './Academy'
 import { Owl, owlLine } from './Owl'
 import { ReviewSpelling, ReviewTable, spellingItem } from './TruthTable'
 import { lastAnswered, logChoice, type LogKind } from './log'
@@ -392,10 +393,13 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
   // An answer moves its queue item once: a second tap before the screen updates does nothing.
   const answeredKeys = useRef(new Set<string>())
   const [i, setI] = useState(0)
+  /** The furthest item reached: the learner may go back to the ones before it. */
+  const [last, setLast] = useState(0)
   const [results, setResults] = useState<Record<string, boolean>>({})
   const topRef = useRef<HTMLDivElement>(null)
   // Learning memory (off by default): the question shown, and the queue item it was shown for.
-  const shown = queue[i]
+  // Going back shows an earlier answer and opens no new attempt, so this follows the furthest item, not the screen.
+  const shown = queue[last]
   const remember = useAttempt(
     shown?.kind === 'q' && !(shown.key in results) ? { item: shown.show, mode: 'review', queue: shown.key } : null,
   )
@@ -414,9 +418,12 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
               שבוע ועוד. שאלה שטעית בה חוזרת מהר יותר, ושאלה שזכרת לאורך כחודשיים יוצאת מהמחזור.
             </p>
           ) : (
-            <p>אין פריטים לחזרה היום.{next ? ` החזרה הבאה: ${formatDate(next)}.` : ''}</p>
+            <p>לא נותרו שאלות להיום.{next ? ` החזרה הבאה: ${formatDate(next)}.` : ''}</p>
           )}
         </div>
+        <button className="btn primary block" onClick={() => goApp('')}>
+          לבית
+        </button>
         <ReviewStats />
       </main>
     )
@@ -425,12 +432,14 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
   const right = Object.values(results).filter(Boolean).length
   if (i >= queue.length) {
     const waiting = moreLabel(readyItems(dueQuestionIds(p), p).length)
+    // Practice is offered only while something waits; when all is done the screen says so, and leads home.
+    const elsewhere = !waiting && dueTotal() > 0
     return (
       <main className="page tool">
         <BackBar title="חזרה מרווחת" />
         <div className="done">
           <Owl mood="review" size={140} line={owlLine('Nice work!', 'עבודה יפה!')} />
-          <h1>{waiting ? 'סיימת את הסבב' : 'סיימת את החזרה להיום'}</h1>
+          <h1>{waiting ? 'סיימת את הסבב' : elsewhere ? 'סיימת את החזרה בקורס הזה' : 'לא נותרו שאלות להיום'}</h1>
           <p className="lede">
             {right} מתוך {queue.length} נכונות
           </p>
@@ -441,10 +450,12 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
                 לעוד סבב
               </button>
             )}
-            <button className={`btn block${waiting ? '' : ' primary'}`} onClick={() => goApp('practice')}>
-              לתרגול בכל הקורסים
-            </button>
-            <button className="btn block" onClick={() => goApp('')}>
+            {elsewhere && (
+              <button className="btn primary block" onClick={() => goApp('practice')}>
+                לשאלות בקורסים אחרים
+              </button>
+            )}
+            <button className={`btn block${waiting || elsewhere ? '' : ' primary'}`} onClick={() => goApp('')}>
               לבית
             </button>
           </div>
@@ -453,9 +464,12 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
     )
   }
 
-  const item = queue[i]
-  const answered = item.key in results
-  const record = (ok: boolean) => {
+  const show = (to: number) => {
+    setI(to)
+    setLast(Math.max(last, to))
+    scrollTo(0, 0)
+  }
+  const record = (item: ReviewItem, ok: boolean) => {
     if (answeredKeys.current.has(item.key)) return
     answeredKeys.current.add(item.key)
     setResults((r) => ({ ...r, [item.key]: ok }))
@@ -463,55 +477,58 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
     reviewAnswer(item.key, ok)
   }
 
-  let body: ReactNode
-  let where = ''
-  if (item.kind === 'q') {
-    const located = findQuestion(item.show)!
-    where = `שיעור ${located.lesson.number}`
-    body = <LoneQuestion key={item.key} located={located} kind="review" onAnswer={record} />
-  } else if (item.kind === 'spell') {
-    where = 'איות'
-    body = <ReviewSpelling key={item.key} {...spelling(item.key)!} onAnswer={record} />
-  } else if (item.kind === 'term') {
-    const g = getTerm(item.term)!
-    where = 'מושג'
-    body = (
-      <RecallCard
-        key={item.key}
-        prompt={
-          <>
-            מה פירוש המונח <strong>{g.term}</strong>{' '}
-            <bdi dir="ltr" className="en">
-              ({g.en})
-            </bdi>
-            ?
-          </>
-        }
-        reveal="הצג הגדרה"
-        answered={answered}
-        onAnswer={record}
-      >
-        <Blocks blocks={g.blocks} />
-      </RecallCard>
-    )
-  } else {
-    const { lesson, section } = findSection(item.key.slice(4))!
-    where = `שיעור ${lesson.number}`
-    body = (
-      <RecallCard
-        key={item.key}
-        prompt={
-          <>
-            נסה להיזכר: מה עיקר הקטע <strong>״{section.heading.replace(/\*\*/g, '')}״</strong> מהשיעור ״{lesson.title}״?
-          </>
-        }
-        reveal="הצג את הקטע"
-        answered={answered}
-        onAnswer={record}
-      >
-        <Blocks blocks={section.blocks} />
-      </RecallCard>
-    )
+  const draw = (item: ReviewItem): { where: string; body: ReactNode } => {
+    const answered = item.key in results
+    const onAnswer = (ok: boolean) => record(item, ok)
+    let body: ReactNode
+    let where = ''
+    if (item.kind === 'q') {
+      const located = findQuestion(item.show)!
+      where = `שיעור ${located.lesson.number}`
+      body = <LoneQuestion located={located} kind="review" onAnswer={onAnswer} />
+    } else if (item.kind === 'spell') {
+      where = 'איות'
+      body = <ReviewSpelling {...spelling(item.key)!} onAnswer={onAnswer} />
+    } else if (item.kind === 'term') {
+      const g = getTerm(item.term)!
+      where = 'מושג'
+      body = (
+        <RecallCard
+          prompt={
+            <>
+              מה פירוש המונח <strong>{g.term}</strong>{' '}
+              <bdi dir="ltr" className="en">
+                ({g.en})
+              </bdi>
+              ?
+            </>
+          }
+          reveal="הצג הגדרה"
+          answered={answered}
+          onAnswer={onAnswer}
+        >
+          <Blocks blocks={g.blocks} />
+        </RecallCard>
+      )
+    } else {
+      const { lesson, section } = findSection(item.key.slice(4))!
+      where = `שיעור ${lesson.number}`
+      body = (
+        <RecallCard
+          prompt={
+            <>
+              נסה להיזכר: מה עיקר הקטע <strong>״{section.heading.replace(/\*\*/g, '')}״</strong> מהשיעור ״{lesson.title}״?
+            </>
+          }
+          reveal="הצג את הקטע"
+          answered={answered}
+          onAnswer={onAnswer}
+        >
+          <Blocks blocks={section.blocks} />
+        </RecallCard>
+      )
+    }
+    return { where, body }
   }
 
   return (
@@ -521,7 +538,7 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
         {i === 0 && <Owl mood="review" size={88} line={owlLine('Remember this one?', 'זוכרים את זה?')} />}
         <div className="q-progress">
           <p className="eyebrow">
-            פריט {i + 1} מתוך {queue.length} · {where}
+            פריט {i + 1} מתוך {queue.length} · {draw(queue[i]).where}
           </p>
           <ol className="dots" aria-hidden="true">
             {queue.map((x, k) => (
@@ -532,21 +549,22 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
             ))}
           </ol>
         </div>
-        {body}
+        {/* The items already seen stay drawn, out of sight, so going back finds the answer and its explanation. */}
+        {queue.slice(0, last + 1).map((x, k) => (
+          <div key={x.key} hidden={k !== i}>
+            {draw(x).body}
+          </div>
+        ))}
       </main>
       {/* at-questions: on a computer the plain bar is hidden, since a lesson has its buttons at the top; here it is the only way on. */}
       <footer className="step-nav at-questions">
-        <button className="btn" onClick={() => goApp('')}>
-          הפסקה
+        <button className="btn" disabled={i === 0} onClick={() => show(i - 1)}>
+          <span aria-hidden="true">→</span> הקודם
         </button>
-        <button
-          className="btn primary"
-          disabled={!answered}
-          onClick={() => {
-            setI(i + 1)
-            scrollTo(0, 0)
-          }}
-        >
+        <button className="btn" onClick={() => goApp('')}>
+          בית
+        </button>
+        <button className="btn primary" disabled={!(queue[i].key in results)} onClick={() => show(i + 1)}>
           {i + 1 < queue.length ? 'הבא' : 'סיום'} <span aria-hidden="true">←</span>
         </button>
       </footer>

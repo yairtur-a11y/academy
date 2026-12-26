@@ -559,6 +559,8 @@ function Practice({ exam, id }: { exam: Exam; id: SittingId }) {
   // Fixed when the round starts: every answer takes its idea off the list of what is left.
   const [round] = useState(() => roundOf(exam, id, p))
   const [i, setI] = useState(0)
+  /** The furthest question reached: the learner may go back to the ones before it. */
+  const [last, setLast] = useState(0)
   const [results, setResults] = useState<boolean[]>([])
   const back = `exam/${exam.id}/${id}`
   const finished = i >= round.length
@@ -599,35 +601,43 @@ function Practice({ exam, id }: { exam: Exam; id: SittingId }) {
     )
   }
 
-  const item = round[i]
-  const located = findQuestion(item.show)!
-  const answered = results.length > i
+  const show = (to: number) => {
+    setI(to)
+    setLast(Math.max(last, to))
+  }
   return (
     <div className="lesson-shell">
       <BackBar title="תרגול אחרי המבחן" />
       <main className="page lesson">
         <div className="q-progress">
           <p className="eyebrow">
-            שאלה {i + 1} מתוך {round.length} · שיעור {located.lesson.number}
+            שאלה {i + 1} מתוך {round.length} · שיעור {findQuestion(round[i].show)!.lesson.number}
           </p>
         </div>
-        <LoneQuestion
-          key={item.show}
-          located={located}
-          kind="exam-practice"
-          onAnswer={(ok) => {
-            if (answered) return
-            setResults((r) => (r.length > i ? r : [...r, ok]))
-            const ids = [...courseQuestions()].filter((x) => x.question.skill === item.idea).map((x) => x.question.id)
-            practiseIdea(exam.id, id, item.idea, ids, item.show)
-          }}
-        />
+        {/* The questions already seen stay drawn, out of sight, so going back finds the answer and its explanation. */}
+        {round.slice(0, last + 1).map((item, k) => (
+          <div key={item.show} hidden={k !== i}>
+            <LoneQuestion
+              located={findQuestion(item.show)!}
+              kind="exam-practice"
+              onAnswer={(ok) => {
+                if (results.length > k) return
+                setResults((r) => (r.length > k ? r : [...r, ok]))
+                const ids = [...courseQuestions()].filter((x) => x.question.skill === item.idea).map((x) => x.question.id)
+                practiseIdea(exam.id, id, item.idea, ids, item.show)
+              }}
+            />
+          </div>
+        ))}
       </main>
       <footer className="step-nav at-questions">
-        <button className="btn" onClick={() => go(back)}>
-          הפסקה
+        <button className="btn" disabled={i === 0} onClick={() => show(i - 1)}>
+          <span aria-hidden="true">→</span> הקודם
         </button>
-        <button className="btn primary" disabled={!answered} onClick={() => setI(i + 1)}>
+        <button className="btn" onClick={() => go(back)}>
+          לתוצאות
+        </button>
+        <button className="btn primary" disabled={results.length <= i} onClick={() => show(i + 1)}>
           {i + 1 < round.length ? 'הבא' : 'סיום'} <span aria-hidden="true">←</span>
         </button>
       </footer>
