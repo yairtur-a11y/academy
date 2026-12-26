@@ -32,7 +32,7 @@ import { ViewMenu } from './Book'
 import { Owl, owlLine } from './Owl'
 import { SettingsPage } from './Settings'
 import { FeedbackPage } from './Feedback'
-import { SearchLink, SearchPage } from './Search'
+import { SearchPage } from './Search'
 import { decode, parseFind } from './search-core'
 import { ExamPage, ExamRow, ExamTiles } from './Exam'
 import { TimelinePage } from './Timeline'
@@ -173,7 +173,7 @@ export default function App() {
 
   // The tabs leave the screen where the learner reads or answers: a lesson, a review round, an exam.
   const focused = !isAcademy && !isSettings && ['lesson', 'review', 'exam'].includes(rest[0])
-  const tab = isAcademy ? '' : isTab ? route[0] : isSettings ? null : 'courses'
+  const tab = isAcademy ? '' : isTab || route[0] === 'search' ? route[0] : isSettings ? null : 'courses'
 
   return (
     <>
@@ -195,7 +195,7 @@ export default function App() {
       />}
       {/* A screen that fails to draw shows a message instead of an empty page; moving to another screen tries again. */}
       <ErrorBoundary resetKey={location.hash}>{view}</ErrorBoundary>
-      {!focused && <TabBar at={tab} />}
+      {!focused && <TabBar at={tab} course={routeCourse ?? (route[0] === 'search' ? findCourse(route[1])?.id : undefined)} />}
       <TermSheet />
       <UpdatePrompt />
     </>
@@ -359,7 +359,6 @@ function Home() {
       <button className="btn block" onClick={() => go('syllabus')}>
         מפת הקורס וכל השיעורים
       </button>
-      <SearchLink course={courseMeta.id} />
 
       <ExamTiles />
 
@@ -448,7 +447,6 @@ function Syllabus() {
         <h1>מפת הקורס</h1>
         <SettingsButton />
       </header>
-      <SearchLink course={courseMeta.id} />
 
       <div className="segmented" role="radiogroup" aria-label="אילו שיעורים להציג">
         {(

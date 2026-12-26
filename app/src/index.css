@@ -1652,7 +1652,8 @@ html[data-reading='book'] .book-shell .page.lesson { padding-block-end: calc(110
 /* The academy screens: home, courses, practice, feedback, and the tab bar that joins them. */
 .home-pick { margin-block: 18px 0; text-align: center; }
 .home-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block: 14px; }
-.home-ways .tool-tile { min-block-size: 84px; }
+.home-ways .tool-tile { min-block-size: 64px; justify-content: center; }
+.home-ways .badge { inset-block: 0; margin-block: auto; }
 .home-ways .tool-name { font-size: 1.1rem; padding-inline-end: 34px; }
 .group-h { margin-block: 20px 6px; font-size: 1.05rem; }
 .group-h + .course-rows { margin-block-start: 8px; }
@@ -1776,12 +1777,10 @@ button.arg-claim:focus-visible { outline: 3px solid var(--accent); outline-offse
 
 /* ---------- search over all the courses ---------- */
 
-.search-link { display: flex; align-items: center; gap: 10px; margin-block: 14px 4px; color: var(--ink-2); text-decoration: none; }
-.search-link svg { flex: none; color: var(--accent); }
-.search-link:focus-visible, .hit:focus-visible, .map-row:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hit:focus-visible, .map-row:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .hits { margin-block: 18px; }
 .hits h2 { margin: 0; font-size: 1.05rem; }
-.hits .lesson-list { background: var(--surface); }
+.hits .lesson-list { background: var(--surface); margin-inline: 0; }
 .hit { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; color: inherit; text-decoration: none; }
 .hit:focus-visible { outline-offset: -3px; }
 .hit-text { font-size: 0.9rem; line-height: 1.55; color: var(--ink-2); overflow-wrap: anywhere; }

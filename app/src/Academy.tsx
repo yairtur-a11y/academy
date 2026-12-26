@@ -8,7 +8,6 @@ import { examState, openSitting } from './exam-core'
 import { Owl } from './Owl'
 import { dueQuestionIds, lastCourseId, progressIn, useProgress } from './progress'
 import { unreadCount, useReviewInbox } from './review-channel'
-import { SearchLink } from './Search'
 import { useSyncStopped } from './sync'
 import { BackBar, LevelBadge, SettingsButton, goApp } from './ui'
 import { APP_VERSION } from './version'
@@ -92,10 +91,9 @@ export function AcademyHome() {
         </a>
       )}
       <nav className="home-ways" aria-label="תרגול ומשובים">
-        <Way to="practice" name="תרגול" n={due} text={due ? questionsLeft(due) : 'אין שאלות להיום'} />
-        <Way to="feedback" name="משובים" n={unread} text={unread === 0 ? 'קראת את הכול' : unread === 1 ? 'משוב אחד שעוד לא קראת' : `${unread} משובים שעוד לא קראת`} />
+        <Way to="practice" name="תרגול" n={due} said={questionsLeft(due)} />
+        <Way to="feedback" name="משובים" n={unread} said={`${unread} שעוד לא נקראו`} />
       </nav>
-      <SearchLink />
       <a className="app-version" href="#/settings">
         גרסה {versionName(APP_VERSION)}
       </a>
@@ -103,10 +101,10 @@ export function AcademyHome() {
   )
 }
 
-const Way = ({ to, name, n, text }: { to: string; name: string; n: number; text: string }) => (
-  <a className="tool-tile" href={`#/${to}`}>
+/** Only the name and the number; `said` is the number in words, for a screen reader. */
+const Way = ({ to, name, n, said }: { to: string; name: string; n: number; said: string }) => (
+  <a className="tool-tile" href={`#/${to}`} aria-label={n ? `${name}, ${said}` : name}>
     <span className="tool-name">{name}</span>
-    <span className="meta">{text}</span>
     {n > 0 && (
       <span className="badge" aria-hidden="true">
         {badge(n)}
@@ -272,10 +270,12 @@ const TABS = [
   { id: 'courses', name: 'קורסים', art: icon(<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14" />) },
   { id: 'practice', name: 'תרגול', art: icon(<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5" />) },
   { id: 'feedback', name: 'משובים', art: icon(<path d="M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5" />) },
+  { id: 'search', name: 'חיפוש', art: icon(<path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM20 20l-4-4" />) },
 ] as const
 
-/** Fixed at the bottom of every screen, except where the learner reads or answers (App.tsx decides). */
-export function TabBar({ at }: { at: string | null }) {
+/** Fixed at the bottom of every screen, except where the learner reads or answers (App.tsx decides). In a course, the
+ *  search shows what it found there first. */
+export function TabBar({ at, course }: { at: string | null; course?: string }) {
   useProgress()
   const waits: Record<string, number> = { practice: dueTotal(), feedback: unreadCount(useReviewInbox()) }
   return (
@@ -284,7 +284,7 @@ export function TabBar({ at }: { at: string | null }) {
         const n = waits[t.id] ?? 0
         const said = t.id === 'practice' ? questionsLeft(n) : `${n} שעוד לא נקראו`
         return (
-          <a key={t.id} href={`#/${t.id}`} aria-current={at === t.id ? 'page' : undefined} aria-label={n ? `${t.name}, ${said}` : t.name}>
+          <a key={t.id} href={`#/${t.id}${t.id === 'search' && course ? `/${course}` : ''}`} aria-current={at === t.id ? 'page' : undefined} aria-label={n ? `${t.name}, ${said}` : t.name}>
             <span className="tab-art">
               {t.art}
               {n > 0 && (

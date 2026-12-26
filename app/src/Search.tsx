@@ -9,17 +9,6 @@ const files = import.meta.glob<{ default: SearchCourse[] }>('./content/search.js
 let loaded: SearchCourse[] | null = null
 const loadIndex = async () => (loaded ??= (await files['./content/search.json']()).default.filter((c) => findCourse(c.id)))
 
-/** The way into the search, on the academy home and in every course. It looks like the field it opens. */
-export const SearchLink = ({ course }: { course?: string }) => (
-  <a className="search search-link" href={`#/search${course ? `/${course}` : ''}`}>
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-      <circle cx="11" cy="11" r="7" />
-      <path d="M20 20l-4-4" />
-    </svg>
-    חיפוש בכל הקורסים
-  </a>
-)
-
 function Marked({ q, text }: { q: Query; text: string }) {
   let at = 0
   const out = ranges(q, text).flatMap(([from, to]) => {
