@@ -1660,6 +1660,8 @@ html[data-reading='book'] .book-shell .page.lesson { padding-block-end: calc(110
 .feedback-page .card { margin-block: 10px; }
 .review-report p { margin-block: 6px; }
 .feedback-item .prose p { margin-block: 6px; }
+.my-answer { margin-block-start: 10px; padding: 10px 12px; border-radius: 10px; background: var(--quote); }
+.my-answer p { margin-block: 6px; }
 .review-feedback { margin-block-start: 10px; padding: 10px 12px; border-radius: 10px; border-inline-start: 3px solid var(--line); background: var(--surface); }
 .review-feedback.good { border-inline-start-color: var(--right); background: var(--right-soft); }
 .review-feedback.partial { border-inline-start-color: var(--accent); background: var(--warn-soft); }

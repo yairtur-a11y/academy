@@ -15,7 +15,12 @@
 //       checked yet, and its written answers, in review/runs/exam-<day>/. It does not touch the week's review.
 //   node scripts/weekly-run.mjs finish-exam <repo> <YYYY-MM-DD>
 //       as finish, for that run. Its result has an id of its own, because the app takes in each id only once.
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+//   node scripts/weekly-run.mjs daily <repo> <YYYY-MM-DD>
+//       the open answers still without feedback, on any day, in review/runs/daily-<day>/ (section 4). Written answers
+//       of an exam wait for the exam's own check. With nothing waiting it writes nothing and says so.
+//   node scripts/weekly-run.mjs finish-daily <repo> <YYYY-MM-DD>
+//       as finish, for that run: feedback only, on every answer of the run. The week's report in the app stays.
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
@@ -24,7 +29,7 @@ import { DIGEST_FIELDS, buildDigest } from '../src/review-digest.ts'
 import { reviewDraft, weeklyReview } from '../src/review-signals.ts'
 import { checkBatch, merge } from '../src/memory-core.ts'
 import { dayOf } from '../src/interlude-core.ts'
-import { checkAnswer, checkResult, isDevice, recentFile, RECALL_PROMPT, recallItem } from '../src/review-channel-core.ts'
+import { checkAnswer, checkResult, isDevice, MAX_FEEDBACK, recentFile, RECALL_PROMPT, recallItem } from '../src/review-channel-core.ts'
 import { gradeExam, SITTING_LABEL } from '../src/exam-core.ts'
 import { decode, expected, tableOutcomes } from '../src/table-marks.ts'
 import { readSkills } from './coverage.mjs'
@@ -372,12 +377,22 @@ function prepare(repo, date) {
   console.log(lines.join('\n'))
 }
 
-/** The runs after exams: exam-<day>, and exam-<day>-2 when another exam is checked on the same day. */
-const examRuns = (repo) => {
+/** The runs of one kind outside the week, "exam" or "daily": exam-<day>, and exam-<day>-2 for another one on the same day. */
+const runsOfKind = (repo, kind) => {
   const runs = join(repo, 'review', 'runs')
-  return existsSync(runs) ? readdirSync(runs).filter((d) => d.startsWith('exam-')) : []
+  return existsSync(runs) ? readdirSync(runs).filter((d) => d.startsWith(`${kind}-`)) : []
 }
-const examRunsOf = (repo, date) => examRuns(repo).filter((d) => d === `exam-${date}` || d.startsWith(`exam-${date}-`)).sort((a, b) => a.length - b.length || (a < b ? -1 : 1))
+const examRuns = (repo) => runsOfKind(repo, 'exam')
+const runsOf = (repo, kind, date) => runsOfKind(repo, kind).filter((d) => d === `${kind}-${date}` || d.startsWith(`${kind}-${date}-`)).sort((a, b) => a.length - b.length || (a < b ? -1 : 1))
+/** The folder for a run of that day: the last one while it is not finished, otherwise the next. */
+function openRun(repo, kind, date) {
+  const before = runsOf(repo, kind, date)
+  const last = before.at(-1)
+  const name = !last ? `${kind}-${date}` : existsSync(join(repo, 'review', 'runs', last, 'result.json')) ? `${kind}-${date}-${before.length + 1}` : last
+  const dir = join(repo, 'review', 'runs', name)
+  mkdirSync(dir, { recursive: true })
+  return dir
+}
 
 /** What the learner answered in the closed questions of one sitting, and where else each wrong idea went wrong. */
 function sittingResult(id, exam, s, state, p, log, skills) {
@@ -467,6 +482,7 @@ function prepareExam(repo, date) {
       }
   }
   if (!results.length) fail('no exam waits for checking. If one was just handed in, open the app once online, and pull again')
+  lock(repo, 'exam')
 
   const ans = openAnswers(repo, date, resets)
   problems.push(...ans.problems)
@@ -478,11 +494,7 @@ function prepareExam(repo, date) {
     for (const q of r.writing)
       if (progress.courses[r.course].choices?.[q]?.trim() && !arrived.has(`${r.course}/${q}`)) problems.push(`${q}: written, but its answer did not arrive in review/inbox`)
 
-  const before = examRunsOf(repo, date)
-  const last = before.at(-1)
-  const name = !last ? `exam-${date}` : existsSync(join(repo, 'review', 'runs', last, 'result.json')) ? `exam-${date}-${before.length + 1}` : last
-  const runDir = join(repo, 'review', 'runs', name)
-  mkdirSync(runDir, { recursive: true })
+  const runDir = openRun(repo, 'exam', date)
   writeJson(join(runDir, 'exams.json'), results)
   writeFileSync(join(runDir, 'exams.md'), resultsText(results))
   writeJson(join(runDir, 'answers.json'), pending)
@@ -494,6 +506,36 @@ function prepareExam(repo, date) {
       `next: write ${join(runDir, 'result.draft.json')}, then run finish-exam`,
     ].join('\n'),
   )
+}
+
+/**
+ * One run at a time in the clone. After the computer was off, the daily and the weekly task may start together, and both
+ * would answer the same answers. A run left in the middle holds the others back for two hours at most.
+ * The file stays out of Git: only review/ is added.
+ */
+const lockPath = (repo) => join(repo, '.run-lock.json')
+function lock(repo, kind) {
+  const p = lockPath(repo)
+  const held = existsSync(p) ? readJson(p) : null
+  if (held && held.kind !== kind && Date.now() - Date.parse(held.at) < 2 * 3_600_000) fail(`another run is open: ${held.kind}, since ${held.at}. Nothing was written`)
+  writeJson(p, { kind, at: new Date().toISOString() })
+}
+
+/** The daily check: the open answers without feedback, except an exam's. Nothing is written when none wait. */
+function prepareDaily(repo, date) {
+  dayOfDate(date)
+  const progress = readJson(join(repo, 'progress', 'progress.json'))
+  const ans = openAnswers(repo, date, resetsOf(progress))
+  const all = waiting(repo, ans.out.flat())
+  // An answer whose question is no longer in the course cannot get feedback; it must not start a run every day.
+  const pending = all.filter((a) => a.source !== 'exam' && a.context.found).slice(0, MAX_FEEDBACK)
+  const exams = all.filter((a) => a.source === 'exam').length
+  const notes = [...(exams ? [`written exam answers waiting for the exam check: ${exams}`] : []), ...ans.problems.map((p) => `problem: ${p}`)]
+  if (!pending.length) return console.log(['nothing to do: no open answers wait for feedback', ...notes].join('\n'))
+  lock(repo, 'daily')
+  const runDir = openRun(repo, 'daily', date)
+  writeJson(join(runDir, 'answers.json'), pending)
+  console.log([`open answers waiting for feedback: ${pending.length}`, ...notes, `next: write ${join(runDir, 'result.draft.json')}, then run finish-daily`].join('\n'))
 }
 
 /** Every finished run's result, checked; the app takes in the ones it has not seen. */
@@ -513,14 +555,17 @@ function pastResults(repo, now) {
   })
 }
 
-function finish(repo, date, afterExam = false) {
-  const run = afterExam ? examRunsOf(repo, date).at(-1) : dateOf(weekEnding(dayOfDate(date)))
-  if (!run) fail(`no exam run of ${date}: run exam first`)
+/** `kind`: "week", or a run outside the week: "exam" or "daily". */
+function finish(repo, date, kind = 'week') {
+  const afterExam = kind === 'exam'
+  const run = kind === 'week' ? dateOf(weekEnding(dayOfDate(date))) : runsOf(repo, kind, date).at(-1)
+  if (!run) fail(`no ${kind} run of ${date}: run ${kind} first`)
   const runDir = join(repo, 'review', 'runs', run)
   const draftPath = join(runDir, 'result.draft.json')
   if (!existsSync(draftPath)) fail(`no ${draftPath}`)
   const draft = readJson(draftPath)
-  const deep = afterExam ? false : readJson(join(runDir, 'review.json')).deep
+  if (kind === 'daily' && (draft.report?.length || draft.packs?.length)) fail('a daily run holds feedback only: the report and the packs belong to the week')
+  const deep = kind !== 'week' ? false : readJson(join(runDir, 'review.json')).deep
   const pending = new Map(readJson(join(runDir, 'answers.json')).map((a) => [a.id, a]))
   for (const k of Object.keys(draft)) if (!['report', 'feedback', 'packs'].includes(k)) fail(`draft: unknown field ${k}`)
 
@@ -536,8 +581,9 @@ function finish(repo, date, afterExam = false) {
   })
 
   // An exam answer without feedback leaves its exam without a final score, so nothing is written until all have it.
-  const left = afterExam ? [...pending.values()].filter((a) => a.context.found && !feedback.some((f) => f.answer === a.id)) : []
-  if (left.length) fail(`no feedback yet on ${left.map((a) => `${a.id} (${a.item})`).join(', ')}: every written answer of an exam needs it. Nothing was closed`)
+  // A daily run has only its answers, so all of them get feedback too.
+  const left = kind !== 'week' ? [...pending.values()].filter((a) => a.context.found && !feedback.some((f) => f.answer === a.id)) : []
+  if (left.length) fail(`no feedback yet on ${left.map((a) => `${a.id} (${a.item})`).join(', ')}: every answer of this run needs it. Nothing was closed`)
 
   // Every pack draft goes through scripts/pack.mjs: the course's checks and the app's import check, then the stamp.
   const tmp = join(tmpdir(), `academy-pack-${process.pid}`)
@@ -555,7 +601,7 @@ function finish(repo, date, afterExam = false) {
   })
 
   const now = new Date().toISOString()
-  const result = { schema: 'academy-review-result', version: 1, id: afterExam ? run : `review-${run}`, created: now, deep, report: draft.report ?? [], feedback, packs }
+  const result = { schema: 'academy-review-result', version: 1, id: kind === 'week' ? `review-${run}` : run, created: now, deep, report: draft.report ?? [], feedback, packs }
   const c = checkResult(result, now)
   if (!c.ok) fail(`the result would be refused by the app: ${c.why}`)
   writeJson(join(runDir, 'result.json'), result)
@@ -571,13 +617,19 @@ function finish(repo, date, afterExam = false) {
     for (const r of exams) console.log(`${r.key}: ${r.final === null ? 'NO FINAL SCORE: a written answer did not arrive. The exam stays open, run exam again after the app was opened online' : `final score ${r.final}`}`)
   }
   writeJson(givenPath(repo), [...new Set([...given(repo), ...feedback.map((f) => f.answer)])].sort())
+  rmSync(lockPath(repo), { force: true })
   console.log(`result ${result.id}: ${result.report.length} course reports, ${feedback.length} feedback, ${packs.length} packs. Ready to commit and push.`)
 }
 
 const [, , cmd, repo, date] = process.argv
-if (!repo || !date || !existsSync(repo)) fail('usage: weekly-run.mjs prepare|finish|exam|finish-exam <repo folder> <YYYY-MM-DD>')
-if (cmd === 'prepare') prepare(repo, date)
+if (!repo || !date || !existsSync(repo)) fail('usage: weekly-run.mjs prepare|finish|exam|finish-exam|daily|finish-daily <repo folder> <YYYY-MM-DD>')
+if (cmd === 'prepare') {
+  lock(repo, 'week')
+  prepare(repo, date)
+}
 else if (cmd === 'finish') finish(repo, date)
 else if (cmd === 'exam') prepareExam(repo, date)
-else if (cmd === 'finish-exam') finish(repo, date, true)
-else fail('usage: weekly-run.mjs prepare|finish|exam|finish-exam <repo folder> <YYYY-MM-DD>')
+else if (cmd === 'finish-exam') finish(repo, date, 'exam')
+else if (cmd === 'daily') prepareDaily(repo, date)
+else if (cmd === 'finish-daily') finish(repo, date, 'daily')
+else fail('usage: weekly-run.mjs prepare|finish|exam|finish-exam|daily|finish-daily <repo folder> <YYYY-MM-DD>')

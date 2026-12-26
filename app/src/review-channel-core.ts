@@ -238,11 +238,11 @@ export function checkResult(raw: unknown, now: string): ResultCheck {
 }
 
 /**
- * The last results together (review/outbox/recent.json), so a week in which the app was not opened loses nothing.
+ * The last results together (review/outbox/recent.json), so two weeks in which the app was not opened lose nothing.
  * latest.json is still written for a version of the app that does not know this file.
  */
 export const RECENT_SCHEMA = 'academy-review-results'
-export const MAX_RECENT = 8
+export const MAX_RECENT = 20
 export type RecentResults = { schema: typeof RECENT_SCHEMA; version: 1; results: ReviewResult[] }
 const byCreated = (a: ReviewResult, b: ReviewResult) => (a.created < b.created ? -1 : a.created > b.created ? 1 : 0)
 
@@ -281,6 +281,9 @@ export function readInbox(raw: string | null): ReviewInbox {
   return emptyInbox()
 }
 
+/** A daily check brings feedback on answers only, so the last report stays on the screen. */
+export const isDaily = (id: string) => id.startsWith('daily-')
+
 /** Takes a checked result in. A result already taken in, or an older one, changes nothing, not even the list. */
 export function takeIn(inbox: ReviewInbox, r: ReviewResult, now: string): { inbox: ReviewInbox; fresh: boolean } {
   if (inbox.results.includes(r.id)) return { inbox, fresh: false }
@@ -290,7 +293,7 @@ export function takeIn(inbox: ReviewInbox, r: ReviewResult, now: string): { inbo
   return {
     inbox: {
       results: [...inbox.results, r.id].slice(-60),
-      latest: { id: r.id, created: r.created, deep: r.deep, report: r.report, read: false },
+      latest: isDaily(r.id) ? inbox.latest : { id: r.id, created: r.created, deep: r.deep, report: r.report, read: false },
       feedback,
     },
     fresh: true,

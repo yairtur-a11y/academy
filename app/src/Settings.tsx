@@ -152,7 +152,7 @@ function AdaptiveSettings() {
           <span>סנכרן את הזיכרון גם למכשירים האחרים שלי. נשלח רק מה שענית ואיך, בלי טקסט</span>
         </label>
       )}
-      <p className="meta">כיבוי לא מוחק את מה שכבר נשמר במכשיר, וגם לא עותק שכבר נשלח לסקירה השבועית. מרגע הכיבוי הזיכרון לא נשלח יותר. החזרה המרווחת והתרגול הרגיל נשארים כמו שהם.</p>
+      <p className="meta">כיבוי לא מוחק את מה שכבר נשמר במכשיר, וגם לא עותק שכבר נשלח לבדיקה. מרגע הכיבוי הזיכרון לא נשלח יותר. החזרה המרווחת והתרגול הרגיל נשארים כמו שהם.</p>
       {memoryOn && interludesOn() && <PackSettings />}
     </fieldset>
   )
@@ -176,10 +176,10 @@ function ReviewRow({ hasKey }: { hasKey: boolean }) {
   const last = inbox.latest ? new Date(inbox.latest.created) : null
   return (
     <>
-      <h3 className="settings-h3">הסקירה השבועית</h3>
+      <h3 className="settings-h3">משוב וסקירה שבועית</h3>
       <label className="switch-row">
         <input type="checkbox" role="switch" checked={on} onChange={(e) => setReviewSend(e.target.checked)} />
-        <span>לשלוח לסקירה השבועית את התשובות שכתבתי, ואת הזיכרון: מה ענית בכל שאלה ואיך</span>
+        <span>לשלוח לבדיקה את התשובות שכתבתי, ואת הזיכרון: מה ענית בכל שאלה ואיך</span>
       </label>
       {on && !hasKey && <p className="meta">כדי שהסקירה תקבל משהו, צריך מפתח שליחה.</p>}
       <p className="meta">כיבוי עוצר את השליחה מעכשיו והלאה. מה שכבר נשלח נשאר במאגר הפרטי שלך.</p>

@@ -21,6 +21,7 @@ import {
   memoryFile,
   putFile,
   readFile,
+  MAX_RECENT,
   takeIn,
   readRecent,
   recentFile,
@@ -125,7 +126,7 @@ test('recent results: two weeks unopened both reach the phone, and one seen befo
   assert.deepEqual(Object.keys(inbox.feedback).sort(), ['a1', 'a2'])
   assert.equal(inbox.latest?.id, 'review-2027-01-16')
   for (const r of read!.results) assert.equal(takeIn(inbox, r, now).fresh, false)
-  const many = Array.from({ length: 10 }, (_, i) => result({ id: `r${i}`, created: at(`2027-01-${10 + i}`) }))
+  const many = Array.from({ length: MAX_RECENT + 2 }, (_, i) => result({ id: `r${i}`, created: new Date(Date.UTC(2027, 0, 1 + i)).toISOString() }))
   assert.deepEqual(recentFile(many).results.map((r) => r.id), many.slice(2).map((r) => r.id))
   assert.equal(readRecent({ schema: 'academy-review-result' }, now), null)
 })

@@ -7,7 +7,7 @@ import { findCourse } from './content'
 import { Inline, ltr } from './Text'
 import { BackBar } from './ui'
 import { answerById, feedbackFor, markReviewRead, unreadCount, useReviewInbox } from './review-channel'
-import type { FeedbackEntry, Verdict } from './review-channel-core.ts'
+import { isDaily, type FeedbackEntry, type Verdict } from './review-channel-core.ts'
 
 const VERDICT: Record<Verdict, string> = {
   good: 'תשובה טובה',
@@ -34,10 +34,10 @@ const kindOf = (r: { id: string; deep: boolean }) => (r.id.startsWith('exam-') ?
 export function ReviewNotice() {
   const inbox = useReviewInbox()
   const n = unreadCount(inbox)
-  if (!n || !inbox.latest) return null
+  if (!n) return null
   return (
     <a className="review-notice" href="#/feedback">
-      <span>{inbox.latest.read ? 'יש משוב חדש על תשובות שכתבת' : inbox.latest.id.startsWith('exam-') ? 'בדיקת המבחן מוכנה' : `הסקירה ${inbox.latest.deep ? 'המעמיקה' : 'השבועית'} מוכנה`}</span>
+      <span>{!inbox.latest || inbox.latest.read ? 'יש משוב חדש על תשובות שכתבת' : inbox.latest.id.startsWith('exam-') ? 'בדיקת המבחן מוכנה' : `הסקירה ${inbox.latest.deep ? 'המעמיקה' : 'השבועית'} מוכנה`}</span>
       <span aria-hidden="true">←</span>
     </a>
   )
@@ -56,38 +56,46 @@ export function FeedbackPage() {
   useEffect(() => {
     if (unreadCount(inbox)) markReviewRead()
   }, [inbox])
+  // Feedback of the daily checks since the last report comes first, then the report, then the earlier feedback.
+  const since = (f: FeedbackEntry) => isDaily(f.result) && f.result.slice(6, 16) > (inbox.latest?.created.slice(0, 10) ?? '')
+  const fresh = entries.filter(since)
+  const earlier = entries.filter((f) => !since(f))
+  const report = !inbox.latest ? (
+    <p className="meta">עוד לא הגיעה סקירה. היא תגיע לכאן לבד, אחרי הסקירה הבאה.</p>
+  ) : (
+    <section aria-labelledby="fb-report">
+      <h2 id="fb-report" className="settings-h">
+        {kindOf(inbox.latest)}, {dateOf(inbox.latest.created)}
+      </h2>
+      {inbox.latest.report.map((r) => (
+        <div key={r.course} className="card review-report">
+          <h3 className="settings-h3">{findCourse(r.course)?.title ?? r.course}</h3>
+          {r.lines.map((l, i) => (
+            <p key={i}>
+              <Inline text={l} />
+            </p>
+          ))}
+        </div>
+      ))}
+    </section>
+  )
+  const answers = (id: string, title: string, list: FeedbackEntry[]) =>
+    list.length > 0 && (
+      <section aria-labelledby={id}>
+        <h2 id={id} className="settings-h">
+          {title}
+        </h2>
+        {list.map((f) => (
+          <FeedbackItem key={f.answer} f={f} />
+        ))}
+      </section>
+    )
   return (
     <main className="page tool feedback-page">
-      <BackBar title="הסקירה השבועית" />
-      {!inbox.latest ? (
-        <p className="meta">עוד לא הגיעה סקירה. היא תגיע לכאן לבד, אחרי הסקירה הבאה.</p>
-      ) : (
-        <section aria-labelledby="fb-report">
-          <h2 id="fb-report" className="settings-h">
-            {kindOf(inbox.latest)}, {dateOf(inbox.latest.created)}
-          </h2>
-          {inbox.latest.report.map((r) => (
-            <div key={r.course} className="card review-report">
-              <h3 className="settings-h3">{findCourse(r.course)?.title ?? r.course}</h3>
-              {r.lines.map((l, i) => (
-                <p key={i}>
-                  <Inline text={l} />
-                </p>
-              ))}
-            </div>
-          ))}
-        </section>
-      )}
-      {entries.length > 0 && (
-        <section aria-labelledby="fb-answers">
-          <h2 id="fb-answers" className="settings-h">
-            משוב על תשובות שכתבת
-          </h2>
-          {entries.map((f) => (
-            <FeedbackItem key={f.answer} f={f} />
-          ))}
-        </section>
-      )}
+      <BackBar title="משוב וסקירה" />
+      {answers('fb-fresh', 'משוב על תשובות שכתבת', fresh)}
+      {report}
+      {answers('fb-answers', fresh.length ? 'משוב קודם' : 'משוב על תשובות שכתבת', earlier)}
     </main>
   )
 }
@@ -109,13 +117,12 @@ function FeedbackItem({ f }: { f: FeedbackEntry }) {
       <div className="prose">
         <Paras text={f.prompt} />
       </div>
+      {/* Open, not folded: days later the learner no longer remembers what they wrote. */}
       {mine && (
-        <details className="disclosure">
-          <summary>מה שכתבת</summary>
-          <div className="disclosure-body">
-            <Paras text={mine.text} />
-          </div>
-        </details>
+        <div className="my-answer">
+          <p className="verdict-line">מה שכתבת</p>
+          <Paras text={mine.text} />
+        </div>
       )}
       <FeedbackBody f={f} />
     </article>
@@ -138,7 +145,7 @@ export function CardFeedback({ course, item }: { course: string | null; item: st
   if (!f) return null
   return (
     <div className="card-feedback">
-      <p className="interlude-check">משוב מהסקירה השבועית:</p>
+      <p className="interlude-check">משוב על מה שכתבת:</p>
       <FeedbackBody f={f} />
     </div>
   )

@@ -118,7 +118,7 @@ export function Interlude({ offered, onDone }: { offered: Offered; onDone: () =>
             <>
               <p className="meta">
                 {answersReachReview()
-                  ? 'אחרי שתכתוב תשווה את התשובה לתשובה אפשרית. היא תישלח גם לסקירה השבועית, ותקבל עליה משוב.'
+                  ? 'אחרי שתכתוב תשווה את התשובה לתשובה אפשרית. היא תישלח גם לבדיקה, ותקבל עליה משוב.'
                   : 'מה שתכתוב נשאר כאן, ולא נבדק ולא נשמר. אחר כך תשווה אותו לתשובה אפשרית.'}
               </p>
               <button className="btn primary" disabled={!written.trim()} onClick={() => answer('open')}>
