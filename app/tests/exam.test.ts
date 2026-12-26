@@ -81,7 +81,7 @@ test('writing: an unchecked answer leaves its part out, ticks give a score for n
 /** Every text a question shows as a quote: a case, a message, a passage. */
 const quoted = (blocks: ExamPart['intro']) => blocks.flatMap((b) => (b.t === 'quote' ? b.blocks.flatMap((x) => ('text' in x ? [x.text] : 'items' in x ? x.items : [])) : []))
 
-for (const [id, exams] of [['logic', 3], ['financial-statements', 1], ['game-theory', 2], ['philosophy', 3]] as const)
+for (const [id, exams] of [['logic', 3], ['financial-statements', 1], ['game-theory', 2], ['philosophy', 3], ['mergers-acquisitions', 4]] as const)
   test(`the built exams of ${id}: two written questions in a sitting, and no case that repeats or that a lesson already shows`, () => {
     const course = JSON.parse(readFileSync(new URL(`../src/content/courses/${id}.json`, import.meta.url), 'utf8'))
     const built = course.exams as Exam[]
