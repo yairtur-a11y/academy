@@ -1,4 +1,4 @@
-// Free practice (free-core.ts): choose a unit or a lesson and how many questions, and practise at any time.
+// Free practice (free-core.ts): all that was learned in the course, or one unit or lesson of it, at any time.
 // A mistake brings the idea back to the daily review tomorrow. A right answer changes nothing there: it does not
 // postpone what the review planned.
 import { useEffect, useState } from 'react'
@@ -6,7 +6,6 @@ import { courseMeta, courseQuestions, findQuestion, lessons, units } from './con
 import { freePool, freeRound, isNewTo, ROUND_SIZES } from './free-core.ts'
 import { autoSendLog, lastAnswered } from './log'
 import { missedInFree, useProgress } from './progress'
-import { hasMet } from './review-select.ts'
 import { syncProgress } from './sync'
 import { Inline } from './Text'
 import { LoneQuestion } from './Tools'
@@ -22,36 +21,47 @@ const questions = (n: number) => (n === 1 ? 'שאלה אחת' : `${n} שאלות
 /** #/<course>/free */
 export function FreePage() {
   const p = useProgress()
+  /** '' is everything learned in the course; otherwise the id of a unit or a lesson. */
   const [scope, setScope] = useState('')
-  const [later, setLater] = useState(false)
   const [size, setSize] = useState<number>(10)
   // Fixed when the round starts, so answering does not change it.
   const [round, setRound] = useState<{ n: number; ids: string[] } | null>(null)
 
   const all = [...courseQuestions()]
   const start = () => {
-    setRound((r) => ({ n: (r?.n ?? 0) + 1, ids: freeRound(freePool(all, p, scope, later), p, seenOn(), size) }))
+    setRound((r) => ({ n: (r?.n ?? 0) + 1, ids: freeRound(freePool(all, p, scope), p, seenOn(), size) }))
     scrollTo(0, 0)
   }
   if (round) return <Round key={round.n} ids={round.ids} onAgain={start} onChoose={() => setRound(null)} />
 
-  const open = new Set(freePool(all, p, '', later).map((x) => x.lesson.id))
-  const pool = freePool(all, p, scope, later)
+  const open = new Set(freePool(all, p, '').map((x) => x.lesson.id))
+  const pool = freePool(all, p, scope)
   const seen = seenOn()
   const fresh = pool.filter((x) => isNewTo(x, p, seen)).length
   const listed = units.map((u) => ({ u, own: lessons.filter((l) => u.lessonIds.includes(l.id) && open.has(l.id)) })).filter((x) => x.own.length > 0)
-  const moreLater = freePool(all, p, '', true).length > freePool(all, p, '', false).length
+  // The focused practice opens on the unit learned last.
+  const latest = listed.at(-1)
+  const focus = latest ? (latest.own.length > 1 ? latest.u.id : latest.own[0].id) : ''
   return (
     <main className="page exam free">
       <BackBar title={TITLE} />
       <h1>{courseMeta.title}</h1>
-      <p className="lede">כאן אתה בוחר מה לתרגל ומתי. השאלות נבחרות באקראי, וקודם מופיעות שאלות שעוד לא ראית.</p>
+      <p className="lede">השאלות נבחרות באקראי מתוך מה שכבר למדת, וקודם מופיעות שאלות שעוד לא ראית. כל שיעור שתסיים יוסיף לכאן שאלות.</p>
       {open.size > 0 && (
         <>
-          <label className="free-field">
-            <span>מה לתרגל</span>
-            <select value={scope} onChange={(e) => setScope(e.target.value)}>
-              <option value="">{later ? 'כל הקורס' : 'כל מה שלמדתי'}</option>
+          <p className="free-label" id="free-what">
+            מה לתרגל
+          </p>
+          <div className="segmented" role="group" aria-labelledby="free-what">
+            <button aria-pressed={!scope} onClick={() => setScope('')}>
+              כל מה שלמדתי
+            </button>
+            <button aria-pressed={!!scope} onClick={() => setScope(scope || focus)}>
+              נושא או שיעור
+            </button>
+          </div>
+          {scope && (
+            <select className="free-select" aria-label="נושא או שיעור" value={scope} onChange={(e) => setScope(e.target.value)}>
               {listed.map(({ u, own }) => (
                 <optgroup key={u.id} label={u.number === 0 ? 'מבוא' : `יחידה ${u.number}: ${u.title}`}>
                   {own.length > 1 && <option value={u.id}>{u.number === 0 ? 'כל המבוא' : `כל יחידה ${u.number}`}</option>}
@@ -63,7 +73,7 @@ export function FreePage() {
                 </optgroup>
               ))}
             </select>
-          </label>
+          )}
           <p className="free-label" id="free-size">
             כמה שאלות
           </p>
@@ -75,19 +85,6 @@ export function FreePage() {
             ))}
           </div>
         </>
-      )}
-      {moreLater && (
-        <label className="free-check">
-          <input
-            type="checkbox"
-            checked={later}
-            onChange={(e) => {
-              setLater(e.target.checked)
-              setScope('')
-            }}
-          />
-          <span>גם משיעורים שעוד לא למדתי</span>
-        </label>
       )}
       <p className="meta" aria-live="polite">
         {pool.length === 0
@@ -107,7 +104,6 @@ export function FreePage() {
 }
 
 function Round({ ids, onAgain, onChoose }: { ids: string[]; onAgain: () => void; onChoose: () => void }) {
-  const p = useProgress()
   const [i, setI] = useState(0)
   /** The furthest question reached: the learner may go back to the ones before it. */
   const [last, setLast] = useState(0)
@@ -126,7 +122,6 @@ function Round({ ids, onAgain, onChoose }: { ids: string[]; onAgain: () => void;
     const missed = ids.filter((id) => results[id] === false).map((id) => findQuestion(id)!)
     // One line for each idea, with the lesson that teaches it.
     const ideas = [...new Map(missed.map((x) => [x.question.skill ?? x.lesson.id, x])).values()]
-    const back = missed.some((x) => hasMet(x, p))
     return (
       <main className="page exam free">
         <BackBar title={TITLE} />
@@ -149,7 +144,7 @@ function Round({ ids, onAgain, onChoose }: { ids: string[]; onAgain: () => void;
                 </li>
               ))}
             </ul>
-            {back && <p className="meta">הנושאים שטעית בהם יחזרו מחר בחזרה הרגילה.</p>}
+            <p className="meta">הנושאים שטעית בהם יחזרו מחר בחזרה הרגילה.</p>
           </section>
         )}
         <div className="done-actions">
@@ -174,10 +169,8 @@ function Round({ ids, onAgain, onChoose }: { ids: string[]; onAgain: () => void;
   const answer = (id: string, ok: boolean) => {
     if (id in results) return
     setResults((r) => ({ ...r, [id]: ok }))
-    const x = findQuestion(id)!
-    // An idea from a lesson not learned yet does not enter the daily review.
-    if (ok || !hasMet(x, p)) return
-    const skill = x.question.skill
+    if (ok) return
+    const skill = findQuestion(id)!.question.skill
     missedInFree(skill ? [...courseQuestions()].filter((y) => y.question.skill === skill).map((y) => y.question.id) : [id], id)
   }
   return (

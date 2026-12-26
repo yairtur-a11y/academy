@@ -234,7 +234,7 @@ export function PracticePage() {
           </div>
         ) : (
           <>
-            <p className="meta">שאלות אקראיות מכל קורס, יחידה או שיעור שתבחר, מתי שתרצה.</p>
+            <p className="meta">שאלות אקראיות מתוך מה שכבר למדת: כל הקורס, או נושא או שיעור אחד.</p>
             <ul className="row-list">
               {started.map((c) => (
                 <li key={c.id}>

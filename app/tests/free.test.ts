@@ -19,25 +19,26 @@ const ids = (list: Located[]) => list.map((x) => x.question.id)
 const never = () => ''
 
 test('only lessons already learned, and an open quiz stays closed', () => {
-  assert.deepEqual(ids(freePool(all, state(), '', false)), ['p1', 'p2', 'r1', 'r2'])
-  assert.deepEqual(ids(freePool(all, state({ submitted: { l2: true } }), '', false)), ['p1', 'p2', 'r1', 'r2', 't1', 'rt1'])
-  assert.deepEqual(ids(freePool(all, state({ completed: [], tries: {} }), '', false)), [])
+  assert.deepEqual(ids(freePool(all, state(), '')), ['p1', 'p2', 'r1', 'r2'])
+  assert.deepEqual(ids(freePool(all, state({ submitted: { l2: true } }), '')), ['p1', 'p2', 'r1', 'r2', 't1', 'rt1'])
+  assert.deepEqual(ids(freePool(all, state({ completed: [], tries: {} }), '')), [])
 })
 
-test('later lessons only on request, and still no open quiz', () => {
-  assert.deepEqual(ids(freePool(all, state(), '', true)), ['p1', 'p2', 'r1', 'r2', 'p3', 'r3'])
+test('a lesson not learned yet stays closed also when it is asked for, and opens when it is completed', () => {
+  assert.deepEqual(ids(freePool(all, state(), 'l3')), [])
+  assert.deepEqual(ids(freePool(all, state({ completed: ['l1', 'l3'] }), '')), ['p1', 'p2', 'r1', 'r2', 'p3', 'r3'])
 })
 
 test('a unit or a lesson narrows the choice', () => {
   const s = state({ submitted: { l2: true } })
-  assert.deepEqual(ids(freePool(all, s, 'u1', true)), ['p1', 'p2', 'r1', 'r2', 't1', 'rt1'])
-  assert.deepEqual(ids(freePool(all, s, 'l2', false)), ['t1', 'rt1'])
-  assert.deepEqual(ids(freePool(all, s, 'u2', false)), [])
+  assert.deepEqual(ids(freePool(all, s, 'u1')), ['p1', 'p2', 'r1', 'r2', 't1', 'rt1'])
+  assert.deepEqual(ids(freePool(all, s, 'l2')), ['t1', 'rt1'])
+  assert.deepEqual(ids(freePool(all, s, 'u2')), [])
 })
 
 test('new questions come first, then the ones not seen for the longest', () => {
   const s = state()
-  const pool = freePool(all, s, '', false)
+  const pool = freePool(all, s, '')
   const seen = (id: string) => (({ p1: '2026-12-20T08:00:00Z', p2: '2026-12-25T08:00:00Z', r1: '2026-12-22T08:00:00Z' }) as Record<string, string>)[id] ?? ''
   for (let i = 0; i < 20; i++) {
     assert.deepEqual(freeRound(pool, s, seen, 1), ['r2'])
@@ -50,13 +51,12 @@ test('what the saved progress shows as answered is not new', () => {
   assert.equal(isNewTo(at('r1'), state(), never), true)
   assert.equal(isNewTo(at('r1'), state({ srs: { r1: { box: 0 } } }), never), false)
   assert.equal(isNewTo(at('p1'), state(), never), false)
-  assert.equal(isNewTo(at('p3'), state(), never), true)
   assert.equal(isNewTo(at('t1'), state({ submitted: { l2: true } }), never), false)
 })
 
 test('a round is random, with no question twice, and never longer than what there is', () => {
   const s = state()
-  const pool = freePool(all, s, '', false)
+  const pool = freePool(all, s, '')
   const first = new Set<string>()
   for (let i = 0; i < 200; i++) {
     const r = freeRound(pool, s, never, 10)
