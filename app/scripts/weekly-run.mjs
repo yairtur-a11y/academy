@@ -206,6 +206,19 @@ const plain = (blocks) =>
 
 /** The question an answer was written to, with its model answer and rubric, from the built course. */
 function contextOf(a) {
+  const context = questionOf(a)
+  return context.found ? { ...context, skills: ideasFor(course(a.course), a, context.lesson) } : context
+}
+
+/** The ideas feedback may name (`skills`): those of the answer's unit, or of the lessons an exam covers. */
+function ideasFor(c, a, lesson) {
+  const exam = a.source === 'exam' ? (c.exams ?? []).find((e) => e.sittings.some((s) => s.parts.some((p) => p.questions.some((q) => q.id === a.item)))) : null
+  const unit = lesson ? lessonOf(c, lesson)?.unitId : null
+  const from = c.lessons.filter((l) => (exam ? l.number >= exam.from && l.number <= exam.to : l.unitId === unit))
+  return [...new Set(from.flatMap((l) => l.questions.map((q) => q.skill)).filter(Boolean))]
+}
+
+function questionOf(a) {
   const c = course(a.course)
   if (!c) return { found: false }
   if (a.source === 'socratic') {
@@ -413,7 +426,7 @@ function sittingResult(id, exam, s, state, p, log, skills) {
         if (o === 'right') return
         const idea = q.ideas[q.ideas.length > 1 ? i : 0] || null
         // A mistake in the same idea counts as another one only from another day, and not in the practice right after an exam.
-        const before = idea ? log.filter((e) => e.course === id && e.correct === false && e.kind !== 'exam-practice' && e.q !== q.id && dayOf(e.t) !== examDay && ideaOf(e) === idea) : []
+        const before = idea ? log.filter((e) => e.course === id && e.correct === false && e.kind !== 'exam-practice' && e.kind !== 'reinforce' && e.q !== q.id && dayOf(e.t) !== examDay && ideaOf(e) === idea) : []
         missed.push({
           question: q.id,
           ...(cells ? { blank: i + 1 } : {}),
@@ -573,11 +586,16 @@ function finish(repo, date, kind = 'week') {
     const a = pending.get(f.answer)
     if (!a) fail(`feedback on ${f.answer}: no such answer waiting in this run`)
     if (!a.context.found) fail(`feedback on ${f.answer}: its question is no longer in the course`)
-    for (const k of Object.keys(f)) if (!['answer', 'verdict', 'text', 'met'].includes(k)) fail(`feedback ${f.answer}: unknown field ${k}`)
+    for (const k of Object.keys(f)) if (!['answer', 'verdict', 'text', 'met', 'skills'].includes(k)) fail(`feedback ${f.answer}: unknown field ${k}`)
     const lines = a.context.rubric.length
     if (a.source === 'exam' ? !Array.isArray(f.met) || !f.met.every((i) => Number.isInteger(i) && i >= 0 && i < lines) : f.met !== undefined)
       fail(`feedback ${f.answer}: "met" lists the rubric lines found in an exam answer (0 to ${lines - 1}), and only there`)
-    return { answer: a.id, course: a.course, item: a.item, lesson: a.context.lesson ?? null, prompt: a.context.prompt, verdict: f.verdict, text: f.text, ...(a.source === 'exam' ? { met: [...new Set(f.met)].sort((x, y) => x - y) } : {}) }
+    // The reinforcement lesson opens by these names, so an answer that missed something says which idea, or [] for none.
+    const known = a.context.skills ?? []
+    if (f.verdict !== 'good' && known.length && f.skills === undefined) fail(`feedback ${f.answer}: "skills" is missing. Name up to 3 of context.skills, or [] when none fits`)
+    if (f.skills !== undefined && (!Array.isArray(f.skills) || f.skills.length > 3 || f.skills.some((s) => !known.includes(s)))) fail(`feedback ${f.answer}: "skills" holds up to 3 names, exactly as in context.skills`)
+    if (f.verdict === 'good' && f.skills?.length) fail(`feedback ${f.answer}: a good answer names no idea to strengthen`)
+    return { answer: a.id, course: a.course, item: a.item, lesson: a.context.lesson ?? null, prompt: a.context.prompt, verdict: f.verdict, text: f.text, ...(f.skills?.length ? { skills: [...new Set(f.skills)] } : {}), ...(a.source === 'exam' ? { met: [...new Set(f.met)].sort((x, y) => x - y) } : {}) }
   })
 
   // An exam answer without feedback leaves its exam without a final score, so nothing is written until all have it.

@@ -1,0 +1,387 @@
+// The reinforcement lesson after a unit (reinforce-core.ts). For each idea the learner should strengthen: the mistake,
+// the highlight written for it, and two other questions. The app puts it together from what reinforce.md prepared, so it
+// exists only for units listed there. It is an offer: nothing waits for it, and it is not one of the course's lessons.
+import { useEffect, useState } from 'react'
+import { courseQuestions, findQuestion, getLesson, lessons, reinforce, type Question, type Unit } from './content'
+import { FeedbackItem } from './Feedback'
+import { autoSendLog, lastAnswered } from './log'
+import { currentCourseId, reinforceSkill, skipSkill, today, useProgress } from './progress'
+import { attemptsIn, recordsOf, ROUND_SKILLS, roundQuestions, unitOver, weakSkills, type Mistake, type ReinforceSkill, type WeakSkill } from './reinforce-core.ts'
+import { answersWaiting, useReviewInbox } from './review-channel'
+import { reviewContext } from './review-select.ts'
+import { syncProgress } from './sync'
+import { tableMarks } from './table-marks.ts'
+import { Blocks, Inline, ltr, OptionWhy, Principle } from './Text'
+import { LoneQuestion } from './Tools'
+import { BackBar, go, href } from './ui'
+
+const isRight = (q: Question, choice: string | undefined) =>
+  q.type === 'choice' ? choice === q.answerId : !tableMarks(q, choice).includes(false)
+
+const localDay = (iso: string) => {
+  const d = new Date(iso)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+const planOf = (unit: Unit) => reinforce.find((r) => r.unit === unit.id)
+
+type Item = { weak: WeakSkill; plan: ReinforceSkill; questions: string[] }
+
+/** What the lesson of this unit holds now; null when none was prepared, or the unit is not over. */
+function useReinforce(unit: Unit) {
+  const p = useProgress()
+  const inbox = useReviewInbox()
+  const plan = planOf(unit)
+  if (!plan || !unitOver(unit, lessons, p)) return null
+  const course = currentCourseId() ?? ''
+  const feedback = Object.values(inbox.feedback).filter((f) => f.course === course)
+  const seen = lastAnswered()
+  const items: Item[] = weakSkills(plan, unit, lessons, p, feedback, isRight, { today: today(), day: localDay })
+    .map((weak) => ({
+      weak,
+      plan: plan.skills.find((s) => s.label === weak.label)!,
+      questions: roundQuestions(weak, courseQuestions(), p, (id) => seen.get(id) ?? ''),
+    }))
+    .filter((x) => x.questions.length > 0)
+  return {
+    now: items.filter((x) => !x.weak.later),
+    later: items.filter((x) => x.weak.later),
+    waiting: answersWaiting(inbox, course, unit.lessonIds),
+    practised: Object.values(recordsOf(p.tools, unit.id)).some((r) => r.rounds > 0),
+    inbox,
+  }
+}
+
+const titleOf = (unit: Unit) => `שיעור חיזוק - יחידה ${unit.number}`
+const topics = (n: number) => (n === 1 ? 'נושא אחד לחיזוק' : n === 2 ? 'שני נושאים לחיזוק' : `${n} נושאים לחיזוק`)
+const waitingText = (n: number) =>
+  n === 1 ? 'תשובה פתוחה אחת שלך עוד מחכה למשוב. אם המשוב יראה שיש עוד מה לחזק, הנושא יתווסף לכאן.' : `${n} תשובות פתוחות שלך עוד מחכות למשוב. אם המשוב יראה שיש עוד מה לחזק, הנושא יתווסף לכאן.`
+
+/** The lesson's row: under its unit on the course map, and on the course's home while there is something to strengthen. */
+export function ReinforceRow({ unit, onlyReady }: { unit: Unit; onlyReady?: boolean }) {
+  const r = useReinforce(unit)
+  if (!r || (!r.now.length && (onlyReady || (!r.later.length && !r.practised)))) return null
+  return (
+    <a className="exam-row" href={href(`reinforce/${unit.id}`)}>
+      <span className="row-title">{titleOf(unit)}</span>
+      <span className="meta">{r.now.length ? topics(r.now.length) : r.later.length ? 'סבב נוסף מחר' : 'הושלם'}</span>
+    </a>
+  )
+}
+
+/** After the unit's test: what to strengthen, or that the unit is solid. */
+export function ReinforceOffer({ unit }: { unit: Unit }) {
+  const r = useReinforce(unit)
+  if (!r) return null
+  return (
+    <section className="card reinforce-offer" aria-labelledby="reinforce-offer">
+      <h2 id="reinforce-offer">{titleOf(unit)}</h2>
+      {r.now.length > 0 ? (
+        <>
+          <p>לפי התשובות שלך ביחידה, כדאי לחזק:</p>
+          <ul>
+            {r.now.slice(0, ROUND_SKILLS).map((x) => (
+              <li key={x.weak.label}>
+                <Inline text={x.weak.label} />
+              </li>
+            ))}
+          </ul>
+          <button className="btn block" onClick={() => go(`reinforce/${unit.id}`)}>
+            לשיעור החיזוק
+          </button>
+          <p className="meta">אפשר גם להמשיך ליחידה הבאה ולחזור לשיעור הזה מתי שתרצה, דרך מפת הקורס.</p>
+        </>
+      ) : r.later.length > 0 ? (
+        <p>תרגלת היום. מחר יחכה כאן סבב נוסף על מה שעוד לא התחזק.</p>
+      ) : (
+        <p>אין כרגע נושא שצריך לחזק, ואפשר להמשיך הלאה.</p>
+      )}
+      {r.waiting > 0 && <p className="meta">{waitingText(r.waiting)}</p>}
+    </section>
+  )
+}
+
+/** Why an idea is on the list, in a few words. */
+function reason(w: WeakSkill): string {
+  const quiz = w.mistakes.filter((m) => m.from === 'quiz').length
+  const practice = w.mistakes.length - quiz
+  const parts = [
+    quiz ? (quiz === 1 ? 'טעות במבדק' : `${quiz} טעויות במבדק`) : '',
+    practice ? (practice === 1 ? 'טעות בתרגול של שיעור' : `${practice} טעויות בתרגול של השיעורים`) : '',
+    w.feedback.length ? 'משוב על תשובה פתוחה' : '',
+  ].filter(Boolean)
+  return `${w.again ? 'סבב נוסף · ' : ''}${parts.join(' · ')}`
+}
+
+/** #/<course>/reinforce/<unit> */
+export function ReinforcePage({ unit }: { unit: Unit }) {
+  const r = useReinforce(unit)
+  const p = useProgress()
+  // Fixed when the round starts: every idea that is finished leaves the live list.
+  const [round, setRound] = useState<Item[] | null>(null)
+  if (round) return <Round unit={unit} items={round} />
+  const now = r?.now.slice(0, ROUND_SKILLS) ?? []
+  const more = (r?.now.length ?? 0) - now.length
+  return (
+    <main className="page exam">
+      <BackBar title="שיעור חיזוק" />
+      <h1>{titleOf(unit)}</h1>
+      {!r ? (
+        <p className="lede">שיעור החיזוק נפתח אחרי המבדק של היחידה.</p>
+      ) : now.length > 0 ? (
+        <>
+          <p className="lede">השיעור בנוי מהתשובות שלך ביחידה. בכל נושא יופיעו הטעות שלך, הסבר קצר ושתי שאלות אחרות.</p>
+          <ul className="row-list reinforce-list">
+            {now.map(({ weak }) => (
+              <li key={weak.label}>
+                <span className="row-main">
+                  <span className="row-title">
+                    <Inline text={weak.label} />
+                  </span>
+                  <span className="meta">{reason(weak)}</span>
+                </span>
+                <button
+                  className="link"
+                  aria-label={`הסר את הנושא ${weak.label}`}
+                  onClick={() => skipSkill(unit.id, weak.label, { quiz: attemptsIn(unit, lessons, p), feedback: weak.feedback })}
+                >
+                  הסר
+                </button>
+              </li>
+            ))}
+          </ul>
+          {more > 0 && <p className="meta">{more === 1 ? 'נושא נוסף יחכה' : more === 2 ? 'שני נושאים נוספים יחכו' : `${more} נושאים נוספים יחכו`} לסבב הבא, כדי שהשיעור לא יהיה ארוך מדי.</p>}
+          {r.waiting > 0 && <p className="meta">{waitingText(r.waiting)}</p>}
+        </>
+      ) : (
+        <>
+          <p className="lede">{r.later.length ? 'תרגלת היום. מחר יחכה כאן סבב נוסף על מה שעוד לא התחזק:' : 'אין כרגע נושא שצריך לחזק ביחידה הזו.'}</p>
+          {r.later.length > 0 && (
+            <ul>
+              {r.later.map((x) => (
+                <li key={x.weak.label}>
+                  <Inline text={x.weak.label} />
+                </li>
+              ))}
+            </ul>
+          )}
+          {r.waiting > 0 && <p className="meta">{waitingText(r.waiting)}</p>}
+        </>
+      )}
+      <div className="done-actions">
+        {now.length > 0 && (
+          <button className="btn primary block" onClick={() => setRound(now)}>
+            להתחיל
+          </button>
+        )}
+        <button className="btn block" onClick={() => go('syllabus')}>
+          למפת הקורס
+        </button>
+      </div>
+    </main>
+  )
+}
+
+type Step = { item: Item; question?: string }
+
+function Round({ unit, items }: { unit: Unit; items: Item[] }) {
+  const p = useProgress()
+  const [steps] = useState<Step[]>(() => items.flatMap((item) => [{ item }, ...item.questions.map((question) => ({ item, question }))]))
+  const [i, setI] = useState(0)
+  const [last, setLast] = useState(0)
+  const [results, setResults] = useState<Record<string, boolean>>({})
+  const finished = i >= steps.length
+  useEffect(() => {
+    scrollTo(0, 0)
+  }, [i])
+  useEffect(() => {
+    if (!finished) return
+    void autoSendLog()
+    void syncProgress()
+  }, [finished])
+
+  if (finished) {
+    const ok = items.filter((x) => x.questions.every((id) => results[id]))
+    const left = items.filter((x) => !ok.includes(x))
+    return (
+      <main className="page exam">
+        <BackBar title="שיעור חיזוק" />
+        <h1>סיימת את שיעור החיזוק</h1>
+        {ok.length > 0 && <Outcome title="התחזק" items={ok} />}
+        {left.length > 0 && (
+          <>
+            <Outcome title="עוד לא התחזק" items={left} />
+            <p>ממחר יחכה כאן סבב קצר נוסף על {left.length === 1 ? 'הנושא הזה' : 'הנושאים האלה'}, עם שאלות אחרות.</p>
+          </>
+        )}
+        <p>מחר יופיעו בחזרה הרגילה שאלות על כל מה שתרגלת, גם אם ענית נכון. כך אפשר לבדוק אם אתה זוכר את החומר גם אחרי זמן.</p>
+        <button className="btn primary block" onClick={() => go('syllabus')}>
+          למפת הקורס
+        </button>
+      </main>
+    )
+  }
+
+  const show = (to: number) => {
+    setI(to)
+    setLast(Math.max(last, to))
+  }
+  const answer = (step: Step, ok: boolean) => {
+    const { item, question } = step
+    if (question! in results) return
+    const next = { ...results, [question!]: ok }
+    setResults(next)
+    if (!item.questions.every((id) => id in next)) return
+    const ids = [...courseQuestions()].filter((x) => x.question.skill === item.weak.label).map((x) => x.question.id)
+    reinforceSkill(unit.id, item.weak.label, ids, item.questions[0], {
+      ok: item.questions.every((id) => next[id]),
+      quiz: attemptsIn(unit, lessons, p),
+      feedback: item.weak.feedback,
+    })
+  }
+  const at = steps[i]
+  return (
+    <div className="lesson-shell">
+      <BackBar title="שיעור חיזוק" />
+      <main className="page lesson">
+        <div className="q-progress">
+          <p className="eyebrow">
+            נושא {items.indexOf(at.item) + 1} מתוך {items.length}
+            {at.question && ` · שאלה ${at.item.questions.indexOf(at.question) + 1} מתוך ${at.item.questions.length}`}
+          </p>
+        </div>
+        {/* What was already seen stays drawn, out of sight, so going back finds the answer and its explanation. */}
+        {steps.slice(0, last + 1).map((s, k) => (
+          <div key={k} hidden={k !== i}>
+            {s.question ? <LoneQuestion located={findQuestion(s.question)!} kind="reinforce" onAnswer={(ok) => answer(s, ok)} /> : <Why item={s.item} />}
+          </div>
+        ))}
+      </main>
+      <footer className="step-nav at-questions">
+        <button className="btn" disabled={i === 0} onClick={() => show(i - 1)}>
+          <span aria-hidden="true">→</span> הקודם
+        </button>
+        <button className="btn" onClick={() => go('')}>
+          בית
+        </button>
+        <button className="btn primary" disabled={!!at.question && !(at.question in results)} onClick={() => show(i + 1)}>
+          {i + 1 < steps.length ? (at.question ? 'הבא' : 'לתרגול') : 'סיום'} <span aria-hidden="true">←</span>
+        </button>
+      </footer>
+    </div>
+  )
+}
+
+const Outcome = ({ title, items }: { title: string; items: Item[] }) => (
+  <section aria-label={title}>
+    <h2>{title}</h2>
+    <ul>
+      {items.map((x) => (
+        <li key={x.weak.label}>
+          <Inline text={x.weak.label} />
+        </li>
+      ))}
+    </ul>
+  </section>
+)
+
+/** The first screen of an idea: what was missed, and the highlight, with the lesson's own section one tap away. */
+function Why({ item }: { item: Item }) {
+  const inbox = useReviewInbox()
+  const { weak, plan } = item
+  const feedback = weak.feedback.map((id) => inbox.feedback[id]).filter(Boolean)
+  // One mistake in view, the test's before the practice's; the others are folded.
+  const [first, ...rest] = weak.mistakes
+  return (
+    <>
+      <h1>
+        <Inline text={weak.label} />
+      </h1>
+      {(first || feedback.length > 0) && <h2>הטעות שלך</h2>}
+      {first && <MistakeCard m={first} />}
+      {feedback.map((f) => (
+        <FeedbackItem key={f.answer} f={f} />
+      ))}
+      {rest.length > 0 && (
+        <details className="disclosure">
+          <summary>{rest.length === 1 ? 'טעות נוספת בנושא הזה' : `עוד ${rest.length} טעויות בנושא הזה`}</summary>
+          <div className="disclosure-body">
+            {rest.map((m) => (
+              <MistakeCard key={m.question.id} m={m} />
+            ))}
+          </div>
+        </details>
+      )}
+      <h2>הדגש</h2>
+      <div className="card prose">
+        <Blocks blocks={plan.focus} />
+      </div>
+      {plan.sections.map((s) => {
+        const lesson = getLesson(s.lesson)
+        const section = lesson?.explain[s.index]
+        if (!lesson || !section) return null
+        return (
+          <details className="disclosure" key={`${s.lesson}:${s.index}`}>
+            <summary>
+              משיעור {lesson.number}: <Inline text={section.heading} />
+            </summary>
+            <div className="disclosure-body prose">
+              <Blocks blocks={section.blocks} />
+            </div>
+          </details>
+        )
+      })}
+    </>
+  )
+}
+
+function MistakeCard({ m }: { m: Mistake }) {
+  const { question: q, lesson } = m
+  const context = reviewContext({ lesson, question: q })
+  const picked = q.options.find((o) => o.id === m.picked)
+  const right = q.options.find((o) => o.id === q.answerId)
+  return (
+    <article className="card">
+      <p className="meta">{m.from === 'quiz' ? 'מהמבדק' : `מהתרגול בשיעור ${lesson.number}`}</p>
+      {context && (
+        <details className="disclosure" open={context.lines}>
+          <summary>{context.label}</summary>
+          <div className="disclosure-body prose">
+            <Blocks blocks={context.blocks} />
+          </div>
+        </details>
+      )}
+      <div className="prose">
+        <Blocks blocks={q.prompt} />
+      </div>
+      {q.type === 'choice' && right ? (
+        <>
+          <div className="my-answer">
+            <p className="verdict-line">{picked ? 'מה שבחרת' : 'לא ענית על השאלה'}</p>
+            {picked && (
+              <p {...ltr(picked.text)}>
+                {picked.label} <Inline text={picked.text} />
+              </p>
+            )}
+          </div>
+          <div className="my-answer">
+            <p className="verdict-line">התשובה הנכונה</p>
+            <p {...ltr(right.text)}>
+              {right.label} <Inline text={right.text} />
+            </p>
+          </div>
+          <OptionWhy
+            items={q.options
+              .filter((o) => o === right || o === picked)
+              .map((o) => ({ label: o.label, text: q.feedback[o.id] ?? '', correct: o === right }))}
+          />
+        </>
+      ) : (
+        <p>
+          <a href={href(`lesson/${lesson.id}/0`)}>לטבלה בשיעור {lesson.number}</a>
+        </p>
+      )}
+      {q.principle && <Principle text={q.principle} />}
+    </article>
+  )
+}

@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { isKnownProgressFile } from './sync-core'
+import { mergeRecords, nextRecord, recordsOf, reinforceKey } from './reinforce-core.ts'
 
 // Stored as one object for all courses: display settings, plus learning progress per course.
 // The first version kept a single course under 'logic-course:progress'; it is read once and left in place.
@@ -993,6 +994,37 @@ export function submitSitting(exam: string, sitting: 'a' | 'b', end: string, sco
 }
 
 /**
+ * An idea that was practised right after its explanation starts its review again tomorrow: one of its questions goes
+ * to the first box, and the others that are due wait for tomorrow too, so it is not asked again today.
+ */
+function backTomorrow(old: CourseProgress['srs'], ids: string[], show: string) {
+  const srs = { ...old }
+  const mine = ids.filter((id) => srs[id]).sort((a, b) => srs[a].due.localeCompare(srs[b].due))
+  const back = mine[0] ?? show
+  for (const id of mine) if (srs[id].due <= today()) srs[id] = { ...srs[id], due: today(1), n: (srs[id].n ?? 0) + 1 }
+  srs[back] = { ...schedule(0), n: (old[back]?.n ?? 0) + 1 }
+  return srs
+}
+
+/** One idea of a reinforcement lesson was practised: `ids` are the course's questions on it, `show` one that was asked. */
+export function reinforceSkill(unit: string, label: string, ids: string[], show: string, r: { ok: boolean; quiz: number; feedback: string[] }) {
+  update((p) => {
+    const saved = recordsOf(p.tools, unit)
+    const rec = nextRecord(saved[label], { ...r, at: new Date().toISOString() })
+    return { ...p, srs: backTomorrow(p.srs, ids, show), tools: { ...p.tools, [reinforceKey(unit)]: { ...saved, [label]: rec } } }
+  })
+}
+
+/** The learner took an idea off the list. It comes back only with new evidence. */
+export function skipSkill(unit: string, label: string, r: { quiz: number; feedback: string[] }) {
+  update((p) => {
+    const saved = recordsOf(p.tools, unit)
+    const rec = nextRecord(saved[label], { ...r, ok: false, off: true, at: new Date().toISOString() })
+    return { ...p, tools: { ...p.tools, [reinforceKey(unit)]: { ...saved, [label]: rec } } }
+  })
+}
+
+/**
  * An idea practised right after an exam starts its review cycle again: it is due tomorrow in the first box, also when
  * the answer was right. `ids` are the questions of the idea and `show` is the one practised. Of the idea's items in
  * review the one due soonest goes back; the others keep their box, but one waiting for today moves to tomorrow, so
@@ -1004,12 +1036,7 @@ export function practiseIdea(exam: string, sitting: 'a' | 'b', idea: string, ids
     const key = `examPractice:${exam}`
     const saved = (p.tools[key] ?? {}) as Record<string, string[]>
     if (saved[sitting]?.includes(idea)) return p
-    const srs = { ...p.srs }
-    const mine = ids.filter((id) => srs[id]).sort((a, b) => srs[a].due.localeCompare(srs[b].due))
-    const back = mine[0] ?? show
-    for (const id of mine) if (srs[id].due <= today()) srs[id] = { ...srs[id], due: today(1), n: (srs[id].n ?? 0) + 1 }
-    srs[back] = { ...schedule(0), n: (p.srs[back]?.n ?? 0) + 1 }
-    return { ...p, srs, tools: { ...p.tools, [key]: { ...saved, [sitting]: [...(saved[sitting] ?? []), idea] } } }
+    return { ...p, srs: backTomorrow(p.srs, ids, show), tools: { ...p.tools, [key]: { ...saved, [sitting]: [...(saved[sitting] ?? []), idea] } } }
   })
 }
 
@@ -1032,6 +1059,7 @@ function mergeText(older: Record<string, string>, newer: Record<string, string>)
 function mergeTools(older: Record<string, unknown>, newer: Record<string, unknown>) {
   const out = { ...older, ...newer }
   for (const k of Object.keys(out)) {
+    if (k.startsWith('reinforce:') && older[k] && newer[k]) out[k] = mergeRecords(older[k], newer[k])
     if (k.startsWith('examPractice:') && older[k] && newer[k]) {
       const [a, b] = [older[k] as Record<string, unknown>, newer[k] as Record<string, unknown>]
       const list = (v: unknown) => (Array.isArray(v) ? v : [])

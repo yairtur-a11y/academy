@@ -189,8 +189,9 @@ export type Verdict = 'good' | 'partial' | 'revisit'
 /**
  * `prompt` is the question as the learner saw it, so the feedback screen needs no course loaded.
  * `met` comes only with an exam answer: the rubric lines the review found in it. They set the exam's final score.
+ * `skills` names the ideas ("**מיומנות** · …") the answer shows are worth strengthening: reinforce-core.ts reads them.
  */
-export type Feedback = { answer: string; course: string; item: string; lesson: string | null; prompt: string; verdict: Verdict; text: string; met?: number[] }
+export type Feedback = { answer: string; course: string; item: string; lesson: string | null; prompt: string; verdict: Verdict; text: string; met?: number[]; skills?: string[] }
 export type CourseReport = { course: string; lines: string[] }
 export type ReviewResult = {
   schema: typeof RESULT_SCHEMA
@@ -224,8 +225,9 @@ export function checkResult(raw: unknown, now: string): ResultCheck {
   if (!Array.isArray(raw.feedback) || raw.feedback.length > MAX_FEEDBACK) return no('bad feedback list')
   const answers = new Set<string>()
   for (const f of raw.feedback) {
-    if (!isObj(f) || !only(f, ['answer', 'course', 'item', 'lesson', 'prompt', 'verdict', 'text', 'met'])) return no('bad feedback')
+    if (!isObj(f) || !only(f, ['answer', 'course', 'item', 'lesson', 'prompt', 'verdict', 'text', 'met', 'skills'])) return no('bad feedback')
     if (f.met !== undefined && !(Array.isArray(f.met) && f.met.every((i) => Number.isInteger(i) && i >= 0 && i < 10))) return no('bad feedback met')
+    if (f.skills !== undefined && !(Array.isArray(f.skills) && f.skills.length <= 5 && f.skills.every((s) => text(s, 80)))) return no('bad feedback skills')
     if (f.lesson !== null && !isId(f.lesson)) return no('bad feedback lesson')
     if (!text(f.prompt, 1500)) return no('feedback prompt')
     if (!isId(f.answer) || !isId(f.course) || !isId(f.item) || answers.has(f.answer)) return no('bad feedback ids')

@@ -3,6 +3,7 @@ import catalogRaw from './content/catalog.json'
 import type { InterludePlan } from './interlude-core.ts'
 import type { Exam } from './exam-core.ts'
 import type { Sequence } from './socratic-core.ts'
+import type { Reinforce } from './reinforce-core.ts'
 import { openCourseProgress, type CourseProgress } from './progress'
 
 export type Block =
@@ -113,6 +114,7 @@ type Course = {
   socratic?: Sequence[]
   timeline?: Timeline
   exams?: Exam[]
+  reinforce?: Reinforce[]
 }
 const plansIn = (c: Course): InterludePlan[] => c.interludePlans ?? (c.interludes ? [c.interludes] : [])
 
@@ -169,6 +171,8 @@ export let glossary: GlossaryEntry[] = []
 export let timeline: Timeline | null = null
 /** Empty in a course without exams/. */
 export let exams: Exam[] = []
+/** What the reinforcement lesson of each unit shows; empty when the course has none yet. */
+export let reinforce: Reinforce[] = []
 let loadedId: string | null = null
 /** Interludes of every course opened so far (package ד, interludes.md): the open course's, and those met before. */
 const plans = new Map<string, InterludePlan[]>()
@@ -215,6 +219,7 @@ export async function loadCourse(id: string) {
   glossary = c.glossary
   timeline = c.timeline ?? null
   exams = c.exams ?? []
+  reinforce = c.reinforce ?? []
   const all = plansIn(c)
   if (all.length) plans.set(id, all)
   else plans.delete(id)

@@ -1801,3 +1801,9 @@ button.arg-claim:focus-visible { outline: 3px solid var(--accent); outline-offse
 .map-count { flex: none; font-size: 0.9rem; font-weight: 600; color: var(--ink-2); }
 .map-arrow { flex: none; color: var(--accent); font-size: 1.2rem; line-height: 1; }
 .map-row[aria-expanded='true'] .map-arrow { transform: rotate(180deg); }
+
+/* The reinforcement lesson: an idea on the list, with the button that takes it off beside it. */
+.reinforce-list > li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; margin-block: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.reinforce-list > li > .link { flex: none; min-block-size: 44px; }
+.reinforce-offer { text-align: start; }
+.reinforce-offer h2 { margin-block-start: 0; }

@@ -139,6 +139,13 @@ export function updateTicks(course: string, item: string, ticked: number[]) {
     }
 }
 
+/** How many open answers from these lessons still wait for feedback; none when answers do not reach the review. */
+export function answersWaiting(i: ReviewInbox, course: string, lessons: string[]): number {
+  if (!answersReachReview()) return 0
+  const items = new Map(readAnswers().filter((a) => a.course === course && a.lesson && lessons.includes(a.lesson)).map((a) => [a.item, a.id]))
+  return [...items.values()].filter((id) => !i.feedback[id]).length
+}
+
 export const answerById = (id: string) => readAnswers().find((a) => a.id === id) ?? null
 
 /**

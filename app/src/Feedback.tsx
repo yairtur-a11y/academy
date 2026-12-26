@@ -152,7 +152,7 @@ function Report() {
   )
 }
 
-function FeedbackItem({ f }: { f: FeedbackEntry }) {
+export function FeedbackItem({ f }: { f: FeedbackEntry }) {
   const mine = answerById(f.answer)
   const course = findCourse(f.course)
   return (
@@ -177,6 +177,7 @@ function FeedbackItem({ f }: { f: FeedbackEntry }) {
         </div>
       )}
       <FeedbackBody f={f} />
+      {!!f.skills?.length && f.verdict !== 'good' && <p className="meta">לחיזוק: {f.skills.join(', ')}</p>}
     </article>
   )
 }

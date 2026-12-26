@@ -17,7 +17,7 @@ const refused = (cmd: string, repo: string, day = '2026-12-28') => {
   return r.stderr
 }
 const DIR = 'review/runs/exam-2026-12-28'
-const W1 = { answer: 'w1', verdict: 'partial', text: 'הכיוון נכון.', met: [0, 1] }
+const W1 = { answer: 'w1', verdict: 'partial', text: 'הכיוון נכון.', skills: [], met: [0, 1] }
 const W2 = { answer: 'w2', verdict: 'good', text: 'תשובה טובה.', met: [0, 1, 2, 3, 4] }
 const draft = (repo: string, dir: string, feedback: object[]) => writeFileSync(join(repo, dir, 'result.draft.json'), JSON.stringify({ report: [], feedback, packs: [] }))
 const withRepo = (body: (repo: string) => void) => {
@@ -58,7 +58,7 @@ test('an exam is checked in the middle of the week, apart from the weekly review
       JSON.stringify({
         report: [{ course: 'logic', lines: ['המבחן נבדק.'] }],
         feedback: [
-          { answer: 'w1', verdict: 'partial', text: 'הכיוון נכון.', met: [0, 1] },
+          { answer: 'w1', verdict: 'partial', text: 'הכיוון נכון.', skills: [], met: [0, 1] },
           { answer: 'w2', verdict: 'good', text: 'תשובה טובה.', met: [0, 1, 2, 3, 4] },
         ],
         packs: [],

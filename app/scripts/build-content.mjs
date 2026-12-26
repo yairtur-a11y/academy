@@ -12,6 +12,7 @@ import { gfmTable } from 'micromark-extension-gfm-table'
 import { gfmTableFromMarkdown } from 'mdast-util-gfm-table'
 import { proofValue } from './proof.mjs'
 import { examIdeas } from './exam-ideas.mjs'
+import { compileReinforce } from './reinforce.mjs'
 import { parseEffect, parseRead } from './reading-tools.mjs'
 import { parseGame } from './game-tool.mjs'
 import { parseArgument } from './argument.mjs'
@@ -1222,10 +1223,19 @@ function buildCourse(dir) {
   const exams = existsSync(examDir)
     ? readdirSync(examDir).filter((f) => /^[a-z][a-z0-9-]*\.md$/.test(f)).sort().map((f) => parseExam(f.slice(0, -3), readFileSync(join(examDir, f), 'utf8'), lessons, units)).sort((a, b) => a.afterUnit - b.afterUnit)
     : []
+  // Optional reinforcement lessons (reinforce.md, see reinforce.mjs).
+  let reinforce
+  const reinforceFile = join(dir, 'reinforce.md')
+  if (existsSync(reinforceFile)) {
+    const read = compileReinforce(blocksFrom(readFileSync(reinforceFile, 'utf8')), splitAt, { units, lessons })
+    for (const m of read.errors) fail('reinforce.md', m)
+    reinforce = read.reinforce
+    checkWriting(reinforce, 'reinforce.md › reinforce')
+  }
   if (interludePlans ?? interludes) checkWriting(interludePlans ?? interludes, 'interludes.md › interludes')
   if (socratic) checkWriting(socratic, 'socratic.md › socratic')
 
-  return { meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic, timeline, exams }
+  return { meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic, timeline, exams, reinforce }
 }
 
 // ---------- Main ----------
@@ -1266,7 +1276,7 @@ mkdirSync(join(OUT_DIR, 'courses'), { recursive: true })
 const catalog = []
 // The text the search looks in, for every published course (search-index.mjs).
 const searchIndex = []
-for (const { id, meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic, timeline, exams } of built) {
+for (const { id, meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic, timeline, exams, reinforce } of built) {
   // A course without pathways.md, interludes.md or socratic.md is written exactly as before: no empty field.
   const course = {
     schemaVersion: 1,
@@ -1280,6 +1290,7 @@ for (const { id, meta, units, lessons, glossary, pathways, interludes, interlude
     ...(socratic ? { socratic } : {}),
     ...(timeline ? { timeline } : {}),
     ...(exams.length ? { exams } : {}),
+    ...(reinforce ? { reinforce } : {}),
   }
   writeFileSync(join(OUT_DIR, 'courses', `${id}.json`), JSON.stringify(course, null, 1))
   const q = lessons.reduce((n, l) => n + l.questions.length, 0)
@@ -1298,7 +1309,7 @@ if (warnings.length) console.log(`To improve (${warnings.length}), see docs/auth
 
 // Proofreading: English words that merge across punctuation in a Hebrew sentence (see proof.mjs).
 const proof = []
-for (const { id, lessons, glossary, interludes, socratic, timeline, exams } of built) {
+for (const { id, lessons, glossary, interludes, socratic, timeline, exams, reinforce } of built) {
   const report = (path, ex) => proof.push(`${id} ${path}: …${ex}…`)
   for (const l of lessons) proofValue(l, l.id, report)
   proofValue(glossary, 'glossary', report)
@@ -1306,6 +1317,7 @@ for (const { id, lessons, glossary, interludes, socratic, timeline, exams } of b
   if (socratic) proofValue(socratic, 'socratic', report)
   if (timeline) proofValue(timeline, 'timeline', report)
   if (exams.length) proofValue(exams, 'exams', report)
+  if (reinforce) proofValue(reinforce, 'reinforce', report)
 }
 // A failed check stops the build, so text like this never reaches the app.
 if (proof.length) {

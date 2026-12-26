@@ -1,4 +1,5 @@
 import { AnswerFields } from './AnswerFields'
+import { ReinforceOffer } from './Reinforce'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { NoteSheet, RecallSummary, SummaryCard } from './Tools'
 import { Owl, VerdictOwl, owlLine } from './Owl'
@@ -1065,6 +1066,7 @@ function Done({ lesson }: { lesson: Lesson }) {
           </p>
         </div>
       )}
+      {unitEnd && <ReinforceOffer unit={unit!} />}
       <div className="done-actions">
         {next && (
           <button className="btn primary block" onClick={() => go(`lesson/${next.id}/0`)}>

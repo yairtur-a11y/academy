@@ -260,17 +260,27 @@ test('weekly run: a week of learning, a quiet week and a long break, with feedba
 
   const sample = fileURLToPath(new URL('./fixtures/pack-logic-sample.draft.json', import.meta.url))
   const packs = [read(sample)]
-  write(join(dir, 'result.draft.json'), {
-    report: [{ course: 'logic', lines: ['השבוע למדת יומיים בלוגיקה.'] }],
-    feedback: [{ answer: 'a1', verdict: 'partial', text: 'הכיוון נכון. חסר לומר שהתקפות תלויה במבנה בלבד.' }],
-    packs,
-  })
+  // The ideas the feedback may name come with the answer, and an answer that missed something names them.
+  const ideas: string[] = read(join(dir, 'answers.json')).find((a: { id: string }) => a.id === 'a1').context.skills
+  assert.ok(ideas.length > 2)
+  const draft = (skills?: string[]) =>
+    write(join(dir, 'result.draft.json'), {
+      report: [{ course: 'logic', lines: ['השבוע למדת יומיים בלוגיקה.'] }],
+      feedback: [{ answer: 'a1', verdict: 'partial', text: 'הכיוון נכון. חסר לומר שהתקפות תלויה במבנה בלבד.', ...(skills ? { skills } : {}) }],
+      packs,
+    })
+  draft()
+  assert.equal(run('finish', repo, '2027-01-10').ok, false, 'the ideas are missing')
+  draft(['רעיון שאין בקורס'])
+  assert.equal(run('finish', repo, '2027-01-10').ok, false, 'an idea that is not in the course')
+  draft([ideas[0]])
   r = run('finish', repo, '2027-01-10')
   assert.ok(r.ok, r.out)
   const latest = read(join(repo, 'review/outbox/latest.json'))
   const c = checkResult(latest, new Date().toISOString())
   assert.ok(c.ok)
   assert.equal(latest.feedback[0].lesson, 'u02-l06')
+  assert.deepEqual(latest.feedback[0].skills, [ideas[0]])
   assert.ok(latest.feedback[0].prompt.length > 10, 'the question travels with the feedback')
   assert.equal(latest.packs.length, packs.length)
   assert.match(latest.packs[0].checked, /^[0-9a-f]{16}$/)
@@ -353,7 +363,7 @@ test('weekly run: a written exam answer is read with its case and its lines, and
   assert.deepEqual(a.context.rubric, q.criteria)
   assert.ok(a.context.prompt.length > 100 && a.context.prompt.length <= 1500 && a.context.model.length > 100)
   const draft = (met?: number[]) =>
-    writeFileSync(join(runDir, 'result.draft.json'), JSON.stringify({ report: [], feedback: [{ answer: 'ex1', verdict: 'partial', text: 'הכיוון נכון.', ...(met ? { met } : {}) }], packs: [] }))
+    writeFileSync(join(runDir, 'result.draft.json'), JSON.stringify({ report: [], feedback: [{ answer: 'ex1', verdict: 'partial', text: 'הכיוון נכון.', skills: [], ...(met ? { met } : {}) }], packs: [] }))
   draft()
   assert.notEqual(go('finish').status, 0, 'an exam answer needs its lines')
   draft([9])
