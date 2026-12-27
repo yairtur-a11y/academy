@@ -582,6 +582,8 @@ The seller sent us two draft agreements, which ___ several new clauses.
 
 **מיומנות** · משפט ארוך: מי הנושא
 
+**רמה** · מתקדמת
+
 מה נכון לגבי המשפט הזה, שנכתב במייל לעורך הדין של הצד השני?
 
 The seller and the guarantor, together with their lawyer, have agreed to the new closing date.
@@ -635,6 +637,8 @@ The seller and the guarantor, together with their lawyer, have agreed to the new
 
 **מיומנות** · נושא ביחיד או ברבים
 
+**רמה** · מתקדמת
+
 במייל שקיבלת נמחקו המילים שפותחות את המשפט:
 
 ___ want to sign the lease before the end of the month.
@@ -664,6 +668,8 @@ ___ want to sign the lease before the end of the month.
 
 **מיומנות** · משפט ארוך: מי הנושא
 
+**רמה** · מתקדמת
+
 לקוחה מנהלת משא ומתן על חוזה שכירות. עורך הדין שלה כותב לשותף שלו:
 
 The landlord keeps rejecting our proposals, which worries the client.
@@ -692,6 +698,8 @@ The landlord keeps rejecting our proposals, which worries the client.
 #### שאלה 7
 
 **מיומנות** · משפט ארוך: מי הנושא
+
+**רמה** · מתקדמת
 
 קיבלת את ההודעה הזאת ממשרד אחר:
 
@@ -1196,6 +1204,8 @@ Each of the partners has a separate office.
 
 **מיומנות** · מילים וצירופים כמו each ו-a number of
 
+**רמה** · מתקדמת
+
 בטיוטה של חוות דעת כתוב:
 
 Neither of the parties are entitled to damages.
@@ -1226,6 +1236,8 @@ Neither of the parties are entitled to damages.
 #### שאלה 2
 
 **מיומנות** · משפט ארוך: מי הנושא
+
+**רמה** · מתקדמת
 
 איזה משפט ממייל ללקוח כתוב נכון, לפי המקובל באנגלית אמריקאית?
 
@@ -1362,6 +1374,8 @@ The management team is pleased with the results.
 
 **מיומנות** · מילים וצירופים כמו each ו-a number of
 
+**רמה** · מתקדמת
+
 בעלת בניין כותבת לשותף שלה. כוונת הכותבת היא לומר שכמה דיירים עזבו את הבניין מאז יוני.
 
 איזה משפט אומר את זה, וכתוב נכון?
@@ -1388,6 +1402,8 @@ The management team is pleased with the results.
 #### שאלה 8
 
 **מיומנות** · מילים וצירופים כמו each ו-a number of
+
+**רמה** · מתקדמת
 
 במשרד יש שני שותפים. מנהלת הכספים כותבת מייל למנכ״ל. כוונת הכותבת היא לומר ששני השותפים עוד לא אישרו את התקציב.
 
@@ -1438,6 +1454,37 @@ Every tenant has received a notice.
 - **ד׳.** גם המשפט הזה כתוב נכון, אבל הצירוף a number of פירושו ״כמה״. הוא אומר שכמה דיירים קיבלו הודעה, ולא שכולם קיבלו.
 
 העיקרון: המילה every והצירוף each of אומרים שהדבר נכון לגבי כל אחד בקבוצה. אחרי שניהם הפועל ביחיד, גם כשהשם שאחרי each of הוא ברבים.
+
+</details>
+
+#### שאלה 10
+
+**מיומנות** · קבוצה כמו the board או the company
+
+**רמה** · מתקדמת
+
+בטיוטה של מייל ללקוח אמריקאי כתוב:
+
+The board has approved the budget, but two board members have not signed their declarations, and the company has changed their auditor.
+
+מה צריך לתקן במשפט, לפי המקובל באנגלית אמריקאית?
+
+- א׳. לכתוב The board have, כי בדירקטוריון יש כמה חברים.
+- ב׳. לכתוב its declarations, כי הדירקטוריון הוא קבוצה אחת.
+- ג׳. לכתוב its auditor, כי החברה היא קבוצה אחת.
+- ד׳. לא צריך לתקן, כי דירקטוריון וחברה הם קבוצות של אנשים.
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ג׳**
+
+- **א׳.** בדירקטוריון אכן יש כמה חברים, אבל כאן הדירקטוריון אישר את התקציב כגוף אחד. לכן באנגלית אמריקאית כותבים has.
+- **ב׳.** ההצהרות הן של שני חברי הדירקטוריון, ולא של הדירקטוריון עצמו. הנושא של החלק הזה הוא two board members, נושא ברבים. לכן המילה their נכונה כאן, ולא צריך לשנות אותה.
+- **ג׳.** נכון. רואה החשבון הוא של החברה, והחברה היא נושא ביחיד. הפועל has כבר מתאים לה, וגם המילה ״שלה״ צריכה להתאים: its. כך נראה המשפט אחרי התיקון: The board has approved the budget, but two board members have not signed their declarations, and the company has changed its auditor.
+- **ד׳.** אלה אכן קבוצות של אנשים, אבל באנגלית אמריקאית מתייחסים לכל קבוצה כאל גוף אחד. לכן על החברה כותבים גם has וגם its.
+
+העיקרון: כשהמשפט מדבר על הקבוצה כגוף אחד, כותבים has ו-its. כשהוא מדבר על האנשים שבקבוצה, למשל על חברי הדירקטוריון, כותבים have ו-their. באותו משפט יכולים להופיע שני המקרים.
 
 </details>
 
@@ -2021,6 +2068,8 @@ ___ of the offers has expired, so we need to act quickly.
 
 **מיומנות** · shall או should
 
+**רמה** · מתקדמת
+
 הלקוחה שלך רוצה שהספק יהיה חייב לספק את הסחורה תוך עשרה ימים. בטיוטת החוזה כתוב:
 
 The Supplier should deliver the goods within ten days.
@@ -2133,6 +2182,8 @@ The invoices that our accountant will send tomorrow ___ the new tax rate.
 
 **מיומנות** · shall או should
 
+**רמה** · מתקדמת
+
 בטיוטה של מייל ללקוחה, שהיא הקונה בעסקה, כתוב:
 
 Under clause 9, the Seller shall deliver the documents by May 15, so I think you shall contact the Seller this week.
@@ -2155,6 +2206,35 @@ Under clause 9, the Seller shall deliver the documents by May 15, so I think you
 - **ד׳.** המסירה אכן תהיה בעתיד, אבל החלק הראשון לא מנבא מה יקרה. הוא מוסר חובה מהחוזה, ולכן shall במקומה. החלק השני נפתח במילים I think, ולכן הוא המלצה ולא הוראה, ולהמלצה כותבים should.
 
 העיקרון: אותה מילה, shall, יכולה להיות נכונה בחלק אחד של המשפט ושגויה בחלק אחר. בכל פעם שואלים אם המשפט מוסר חובה מהחוזה, או ממליץ.
+
+</details>
+
+#### שאלה 11
+
+**מיומנות** · הפועל אחרי פועל עזר
+
+**רמה** · מתקדמת
+
+השלם את שלושת המקומות במשפט:
+
+The lawyer who ___ the file has not ___ the client yet, but she should ___ him today.
+
+- א׳. handles / call / call
+- ב׳. handles / called / call
+- ג׳. handle / called / call
+- ד׳. handles / called / calls
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ב׳**
+
+- **א׳.** המקום הראשון והשלישי נכונים. במקום השני הפועל בא אחרי has not, ואחרי has לא באה צורת הבסיס, אלא צורה כמו called.
+- **ב׳.** נכון. במקום הראשון אין פועל עזר, והמילה who מתייחסת לעורכת דין אחת, ולכן handles. אחרי has not באה הצורה called. אחרי should באה צורת הבסיס, call. המשפט המלא: The lawyer who handles the file has not called the client yet, but she should call him today.
+- **ג׳.** המקום השני והשלישי נכונים. במקום הראשון אין פועל עזר, ולכן הפועל מתאים לנושא. המילה who מתייחסת לעורכת דין אחת, ולכן צריך handles.
+- **ד׳.** שני המקומות הראשונים נכונים. במקום השלישי הפועל בא אחרי should, ולכן הוא בצורת הבסיס, call, בלי s, אף שמדובר בעורכת דין אחת.
+
+העיקרון: לפני שבוחרים צורה, בודקים מה בא לפני הפועל. בלי פועל עזר הפועל מתאים לנושא. אחרי should באה צורת הבסיס, ואחרי has באה צורה כמו called. המילה not לא משנה את הכלל.
 
 </details>
 

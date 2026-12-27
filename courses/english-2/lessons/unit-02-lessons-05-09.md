@@ -571,6 +571,8 @@ In addition to ___ the contract, the buyer paid a deposit.
 
 **מיומנות** · to: לפני פעולה או לפני דבר
 
+**רמה** · מתקדמת
+
 איזה משפט כתוב נכון?
 
 - א׳. The tenant has an obligation to paying the rent in advance.
@@ -1122,6 +1124,8 @@ After two years in London, Dana was used to driving on the left.
 
 **מיומנות** · used to מול be used to
 
+**רמה** · מתקדמת
+
 השלם כל משפט בצורה המתאימה של הפועל שבסוגריים. בשורות שבהן מקלידים, הקלד מילה אחת.
 
 | משפט | הצורה הנכונה |
@@ -1147,6 +1151,8 @@ After two years in London, Dana was used to driving on the left.
 #### שאלה 3
 
 **מיומנות** · to: לפני פעולה או לפני דבר
+
+**רמה** · מתקדמת
 
 השלם כל משפט בצורה המתאימה של הפועל שבסוגריים. בשורות שבהן מקלידים, הקלד מילה אחת.
 
@@ -1721,6 +1727,8 @@ The comments that our team sent to the bank last week ___ attached.
 
 **מיומנות** · פעלים שבאים עם אדם ואחריו to
 
+**רמה** · מתקדמת
+
 באיזה משפט צריך לתקן את המבנה?
 
 - א׳. We suggested the client to wait for the bank's answer.
@@ -1748,6 +1756,8 @@ The comments that our team sent to the bank last week ___ attached.
 #### שאלה 4
 
 **מיומנות** · suggest: מה בא אחריו
+
+**רמה** · מתקדמת
 
 עמית מספר לך על שיחה במשרד:
 
@@ -2319,6 +2329,8 @@ The doctor recommended that Dan ___ a week off.
 
 **מיומנות** · הפועל אחרי suggest that ו-recommend that
 
+**רמה** · מתקדמת
+
 השלם כל משפט בצורה המתאימה של הפועל שבסוגריים. בשורה שבה מקלידים, הקלד מילה אחת.
 
 | משפט | הצורה הנכונה |
@@ -2367,6 +2379,8 @@ The doctor recommended that Dan ___ a week off.
 #### שאלה 5
 
 **מיומנות** · מה בא אחרי הפועל: to, ing או that
+
+**רמה** · מתקדמת
 
 בחר את המילה או המילים המתאימות.
 
@@ -2423,6 +2437,8 @@ The doctor recommended that Dan ___ a week off.
 
 **מיומנות** · recommend that מול משפט רגיל
 
+**רמה** · מתקדמת
+
 איזה משפט כתוב נכון?
 
 - א׳. The lender require that the guarantor sign in person.
@@ -2450,6 +2466,8 @@ The doctor recommended that Dan ___ a week off.
 #### שאלה 8
 
 **מיומנות** · used to מול be used to
+
+**רמה** · מתקדמת
 
 נועה התחילה לנסח חוזים באנגלית לפני שבועיים. זה עדיין קשה לה, אבל בכל שבוע זה נעשה קל יותר.
 

@@ -317,9 +317,15 @@ test('a right answer brings an advanced question, a mistake a basic one, and a r
   assert.deepEqual(byLevel(['x', 'y'], 3, () => false, () => '', now), ['x', 'y'])
 })
 
-test('logic: every idea of units 1-9 has an advanced question for review, after its lessons', () => {
-  const c = load('logic')
-  const upTo = c.lessons.filter((l) => l.number >= 1 && l.number <= 48)
-  const s = doneWith(c, upTo.map((l) => l.number))
-  for (const q of upTo.flatMap((l) => l.questions)) assert.ok(reviewVersions(q.id, c.find, c.all, s).some((id) => c.find(id)!.question.advanced), q.id)
-})
+// The last lesson of each course whose ideas already have advanced questions.
+for (const [course, last] of [['logic', 48], ['english-2', 14]] as const) {
+  test(`${course}: every idea up to lesson ${last} has a basic and an advanced question for review, after its lessons`, () => {
+    const c = load(course)
+    const upTo = c.lessons.filter((l) => l.number >= 1 && l.number <= last)
+    const s = doneWith(c, upTo.map((l) => l.number))
+    for (const q of upTo.flatMap((l) => l.questions)) {
+      const levels = reviewVersions(q.id, c.find, c.all, s).map((id) => !!c.find(id)!.question.advanced)
+      assert.ok(levels.includes(true) && levels.includes(false), q.id)
+    }
+  })
+}
