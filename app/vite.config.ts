@@ -1,4 +1,6 @@
 import { execFileSync } from 'node:child_process'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -8,6 +10,11 @@ import { VitePWA } from 'vite-plugin-pwa'
 const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8' }).trim()
 if (git('rev-parse', '--is-shallow-repository') === 'true') throw new Error('The version number needs the full Git history (fetch-depth: 0).')
 const version = { number: Number(git('rev-list', '--count', 'HEAD')), builtAt: new Date().toISOString() }
+
+// Keep disposable Windows builds outside OneDrive. CI publishes app/dist.
+const localOutput = process.platform === 'win32' && !process.env.CI
+  ? join(homedir(), 'AppData', 'Local', 'AcademyBuild', 'dist')
+  : undefined
 
 // Relative base so the build works from any static host path (e.g. GitHub Pages).
 export default defineConfig({
@@ -55,5 +62,8 @@ export default defineConfig({
     }),
   ],
   // The bundle is mostly lesson text (~185 kB gzipped); fine for a personal app.
-  build: { chunkSizeWarningLimit: 1000 },
+  build: {
+    chunkSizeWarningLimit: 1000,
+    ...(localOutput ? { outDir: localOutput, emptyOutDir: true } : {}),
+  },
 })
