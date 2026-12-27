@@ -393,11 +393,13 @@ export function PracticeTable({ q }: { q: Question }) {
 }
 
 /** Quiz: fill freely; feedback only after submission (reveal). */
-export function QuizTable({ q, reveal }: { q: Question; reveal?: boolean }) {
+/** `answer`: an answer to show in place of the one saved for the quiz, such as a first try in a lesson. */
+export function QuizTable({ q, reveal, answer }: { q: Question; reveal?: boolean; answer?: string }) {
   const p = useProgress()
-  const values = decode(q, p.choices[q.id])
+  const given = answer ?? p.choices[q.id]
+  const values = decode(q, given)
   const marks: Mark[] | undefined = reveal ? checkedMarks(q, values) : undefined
-  const correct = tableCorrect(q, p.choices[q.id])
+  const correct = tableCorrect(q, given)
   return (
     <>
       <div className="prose q-prompt">

@@ -1,18 +1,19 @@
 // The reinforcement lesson after a unit (reinforce-core.ts). For each idea the learner should strengthen: the mistake,
-// the highlight written for it, and two other questions. The app puts it together from what reinforce.md prepared, so it
-// exists only for units listed there. It is an offer: nothing waits for it, and it is not one of the course's lessons.
+// the section of the lesson that teaches it, and two other questions. The app puts it together from the marks in the lessons, so it
+// exists only in courses that were marked. It is an offer: nothing waits for it, and it is not one of the course's lessons.
 import { useEffect, useState } from 'react'
 import { courseQuestions, findQuestion, getLesson, lessons, reinforce, type Question, type Unit } from './content'
 import { FeedbackItem } from './Feedback'
 import { autoSendLog, lastAnswered } from './log'
 import { currentCourseId, reinforceSkill, skipSkill, today, useProgress } from './progress'
-import { attemptsIn, recordsOf, ROUND_SKILLS, roundQuestions, unitOver, weakSkills, type Mistake, type ReinforceSkill, type WeakSkill } from './reinforce-core.ts'
+import { attemptsIn, recordsOf, ROUND_SKILLS, roundQuestions, unitOver, weakSkills, withoutExercises, type Mistake, type ReinforceSkill, type TeachingSection, type WeakSkill } from './reinforce-core.ts'
 import { answersWaiting, useReviewInbox } from './review-channel'
 import { reviewContext } from './review-select.ts'
 import { syncProgress } from './sync'
 import { tableMarks } from './table-marks.ts'
 import { Blocks, Inline, ltr, OptionWhy, Principle } from './Text'
 import { LoneQuestion } from './Tools'
+import { QuizTable } from './TruthTable'
 import { BackBar, go, goApp, href } from './ui'
 
 const isRight = (q: Question, choice: string | undefined) =>
@@ -52,7 +53,7 @@ function useReinforce(unit: Unit) {
   }
 }
 
-const titleOf = (unit: Unit) => `שיעור חיזוק - יחידה ${unit.number}`
+const titleOf = (unit: Unit) => (unit.number === 0 ? 'שיעור חיזוק - מבוא' : `שיעור חיזוק - יחידה ${unit.number}`)
 const topics = (n: number) => (n === 1 ? 'נושא אחד לחיזוק' : n === 2 ? 'שני נושאים לחיזוק' : `${n} נושאים לחיזוק`)
 const waitingText = (n: number) =>
   n === 1 ? 'תשובה פתוחה אחת שלך עוד מחכה למשוב. אם המשוב יראה שיש עוד מה לחזק, הנושא יתווסף לכאן.' : `${n} תשובות פתוחות שלך עוד מחכות למשוב. אם המשוב יראה שיש עוד מה לחזק, הנושא יתווסף לכאן.`
@@ -131,7 +132,7 @@ export function ReinforcePage({ unit }: { unit: Unit }) {
         <p className="lede">שיעור החיזוק נפתח אחרי המבדק של היחידה.</p>
       ) : now.length > 0 ? (
         <>
-          <p className="lede">השיעור בנוי מהתשובות שלך ביחידה. בכל נושא יופיעו הטעות שלך, הסבר קצר ושתי שאלות אחרות.</p>
+          <p className="lede">השיעור בנוי מהתשובות שלך ביחידה. בכל נושא יופיעו הטעות שלך, ההסבר מהשיעור ושאלות לתרגול.</p>
           <ul className="row-list reinforce-list">
             {now.map(({ weak }) => (
               <li key={weak.label}>
@@ -212,7 +213,7 @@ function Round({ unit, items }: { unit: Unit; items: Item[] }) {
         {left.length > 0 && (
           <>
             <Outcome title="עוד לא התחזק" items={left} />
-            <p>ממחר יחכה כאן סבב קצר נוסף על {left.length === 1 ? 'הנושא הזה' : 'הנושאים האלה'}, עם שאלות אחרות.</p>
+            <p>ממחר יחכה כאן סבב קצר נוסף על {left.length === 1 ? 'הנושא הזה' : 'הנושאים האלה'}.</p>
           </>
         )}
         <p>מחר יופיעו בתרגול היומי שאלות על כל מה שתרגלת, גם אם ענית נכון. כך אפשר לבדוק אם אתה זוכר את החומר גם אחרי זמן.</p>
@@ -291,20 +292,25 @@ const Outcome = ({ title, items }: { title: string; items: Item[] }) => (
   </section>
 )
 
-/** The first screen of an idea: what was missed, and the highlight, with the lesson's own section one tap away. */
+/**
+ * The first screen of an idea, with all it needs in one place and no way out to the lessons (the owner, 27.12.2026):
+ * what was missed, the section that teaches the idea in full, and the principle. More sections are folded below.
+ */
 function Why({ item }: { item: Item }) {
   const inbox = useReviewInbox()
   const { weak, plan } = item
   const feedback = weak.feedback.map((id) => inbox.feedback[id]).filter(Boolean)
   // One mistake in view, the test's before the practice's; the others are folded.
   const [first, ...rest] = weak.mistakes
+  const [main, ...more] = plan.sections
+  const principle = first?.question.principle || [...courseQuestions()].find((x) => x.question.skill === weak.label && x.question.principle)?.question.principle
   return (
     <>
       <h1>
         <Inline text={weak.label} />
       </h1>
       {(first || feedback.length > 0) && <h2>הטעות שלך</h2>}
-      {first && <MistakeCard m={first} />}
+      {first && <MistakeCard m={first} brief />}
       {feedback.map((f) => (
         <FeedbackItem key={f.answer} f={f} />
       ))}
@@ -318,30 +324,48 @@ function Why({ item }: { item: Item }) {
           </div>
         </details>
       )}
-      <h2>הדגש</h2>
-      <div className="card prose">
-        <Blocks blocks={plan.focus} />
-      </div>
-      {plan.sections.map((s) => {
-        const lesson = getLesson(s.lesson)
-        const section = lesson?.explain[s.index]
-        if (!lesson || !section) return null
-        return (
-          <details className="disclosure" key={`${s.lesson}:${s.index}`}>
-            <summary>
-              משיעור {lesson.number}: <Inline text={section.heading} />
-            </summary>
-            <div className="disclosure-body prose">
-              <Blocks blocks={section.blocks} />
-            </div>
-          </details>
-        )
-      })}
+      <h2>ההסבר</h2>
+      {plan.focus.length > 0 && (
+        <div className="card prose">
+          <Blocks blocks={plan.focus} />
+        </div>
+      )}
+      {main && (
+        <section className="card" aria-label={`ההסבר משיעור ${getLesson(main.lesson)?.number}`}>
+          <p className="meta">משיעור {getLesson(main.lesson)?.number}</p>
+          <h3>
+            <Inline text={main.heading} />
+          </h3>
+          <div className="prose">
+            <Blocks blocks={blocksOf(main)} />
+          </div>
+        </section>
+      )}
+      {principle && (
+        <div className="card">
+          <Principle text={principle} />
+        </div>
+      )}
+      {more.map((s) => (
+        <details className="disclosure" key={`${s.lesson}:${s.index}:${s.from}`}>
+          <summary>
+            <span className="summary-text">
+              עוד על הנושא, משיעור {getLesson(s.lesson)?.number}: <Inline text={s.heading} />
+            </span>
+          </summary>
+          <div className="disclosure-body prose">
+            <Blocks blocks={blocksOf(s)} />
+          </div>
+        </details>
+      ))}
     </>
   )
 }
 
-function MistakeCard({ m }: { m: Mistake }) {
+const blocksOf = (s: TeachingSection) => withoutExercises(getLesson(s.lesson)?.explain[s.index]?.blocks.slice(s.from, s.to) ?? [])
+
+/** `brief`: without the principle, which the screen shows after the explanation. */
+function MistakeCard({ m, brief }: { m: Mistake; brief?: boolean }) {
   const { question: q, lesson } = m
   const context = reviewContext({ lesson, question: q })
   const picked = q.options.find((o) => o.id === m.picked)
@@ -357,11 +381,11 @@ function MistakeCard({ m }: { m: Mistake }) {
           </div>
         </details>
       )}
-      <div className="prose">
-        <Blocks blocks={q.prompt} />
-      </div>
       {q.type === 'choice' && right ? (
         <>
+          <div className="prose">
+            <Blocks blocks={q.prompt} />
+          </div>
           <div className="my-answer">
             <p className="verdict-line">{picked ? 'מה שבחרת' : 'לא ענית על השאלה'}</p>
             {picked && (
@@ -383,11 +407,9 @@ function MistakeCard({ m }: { m: Mistake }) {
           />
         </>
       ) : (
-        <p>
-          <a href={href(`lesson/${lesson.id}/0`)}>לטבלה בשיעור {lesson.number}</a>
-        </p>
+        <QuizTable q={q} reveal answer={m.picked} />
       )}
-      {q.principle && <Principle text={q.principle} />}
+      {!brief && q.type === 'choice' && q.principle && <Principle text={q.principle} />}
     </article>
   )
 }

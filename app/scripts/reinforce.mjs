@@ -1,57 +1,100 @@
 /**
- * Reinforcement lessons (courses/<id>/reinforce.md, docs/authoring-guide.md "שיעור חיזוק"): for each unit, what is shown
- * for every idea ("**מיומנות** · …") of its questions. The app picks only the ideas a learner needs (reinforce-core.ts).
+ * Reinforcement lessons, built once for all the courses (docs/authoring-guide.md "שיעור חיזוק"). Nothing is written for
+ * each unit: a line under the heading of an explanation section says which idea ("**מיומנות** · …") it teaches, and the
+ * build puts the sections beside the ideas of every unit. The app picks the ideas a learner needs (reinforce-core.ts).
  *
- *   ## <unit id>
- *   ### <idea>
- *   **קטע** · <lesson id> · <heading of an explanation section>   (one or more)
- *   the highlight: a few short paragraphs that stand on their own
+ *   ### <section>   or   #### <part of a section>
+ *   **מלמד** · <idea> | <idea>          the main explanation of the idea: one in the course, shown in full
+ *   **מלמד גם** · <idea>                more on it, folded
+ *
+ * Optional, for an idea that stays hard: a highlight of a few short paragraphs, shown before the section
+ * (courses/<id>/reinforce.md: "## <unit id>", "### <idea>", and the text).
  */
 
-/** Questions written for review only that an idea needs: two rounds of two, without repeating one. */
-export const ROUND_QUESTIONS = 4
+const TAG = /^\*\*(מלמד|מלמד גם)\*\*\s*·\s*(.+)$/
 
-const SECTION = /^\*\*קטע\*\*\s*·\s*(\S+)\s*·\s*(.+)$/
+/** Courses whose sections are not marked yet. They have no reinforcement lessons. A course not listed here must mark all. */
+export const NOT_MARKED = ['english', 'financial-statements', 'game-theory', 'mergers-acquisitions', 'philosophy', 'tools-demo']
 
-export function compileReinforce(blocks, splitAt, { units, lessons }) {
+/** Takes the marks out of a lesson's sections, so they are never shown. Changes `lesson.explain`. */
+export function takeMarks(lesson) {
+  const marks = []
   const errors = []
-  const out = []
-  const [, unitParts] = splitAt(blocks, 2)
-  for (const u of unitParts) {
-    const unit = units.find((x) => x.id === u.heading.trim())
-    if (!unit) {
-      errors.push(`there is no unit "${u.heading}"`)
-      continue
+  lesson.explain.forEach((s, index) => {
+    const kept = []
+    const open = []
+    for (const b of s.blocks) {
+      const m = b.t === 'p' && b.text.match(TAG)
+      if (!m) {
+        kept.push(b)
+        continue
+      }
+      // `from` is the first block after the heading that the mark stands under.
+      const from = kept.length
+      const head = kept[from - 1]
+      if (from && head.t !== 'h') errors.push(`${lesson.id} › ${s.heading}: "${m[0]}" must stand right under a heading`)
+      for (const label of m[2].split('|')) open.push({ label: label.trim(), lesson: lesson.id, index, from, heading: from ? head.text : s.heading, main: m[1] === 'מלמד' })
     }
-    if (out.some((x) => x.unit === unit.id)) errors.push(`${unit.id} appears twice`)
+    s.blocks = kept
+    for (const { main, label, ...at } of open) {
+      // A part ends where the next part begins; a mark under the section's own heading covers all of it.
+      const next = at.from ? kept.findIndex((b, i) => i >= at.from && b.t === 'h') : -1
+      const to = next < 0 ? kept.length : next
+      if (to <= at.from) errors.push(`${lesson.id} › ${at.heading}: marked, and empty`)
+      marks.push({ label, main, section: { lesson: at.lesson, index: at.index, from: at.from, to, heading: at.heading } })
+    }
+  })
+  if (/\*\*מלמד(?: גם)?\*\*\s*·/.test(JSON.stringify(lesson))) errors.push(`${lesson.id}: "**מלמד**" works only right under the heading of an explanation section`)
+  return { marks, errors }
+}
+
+/** The highlights of reinforce.md: unit id -> idea -> blocks. */
+function readFocus(blocks, splitAt, units, errors) {
+  const out = new Map()
+  for (const u of splitAt(blocks, 2)[1]) {
+    const id = u.heading.trim()
+    if (!units.some((x) => x.id === id)) errors.push(`there is no unit "${id}"`)
+    if (out.has(id)) errors.push(`${id} appears twice`)
+    const ideas = new Map()
+    for (const s of splitAt(u.blocks, 3)[1]) {
+      const label = s.heading.trim()
+      if (ideas.has(label)) errors.push(`${id}: the idea "${label}" appears twice`)
+      if (!s.blocks.length) errors.push(`${id} › ${label}: the highlight is empty`)
+      ideas.set(label, s.blocks)
+    }
+    out.set(id, ideas)
+  }
+  return out
+}
+
+export function compileReinforce(focusBlocks, splitAt, { units, lessons, marks }) {
+  const errors = []
+  const focus = readFocus(focusBlocks ?? [], splitAt, units, errors)
+  const asked = new Set(lessons.flatMap((l) => l.questions.map((q) => q.skill)).filter(Boolean))
+  const known = new Set([...asked, ...lessons.flatMap((l) => l.reviewQuestions.map((q) => q.skill))])
+  for (const label of new Set(marks.map((m) => m.label))) if (!known.has(label)) errors.push(`no question has the idea "${label}"`)
+  for (const label of asked) {
+    const n = marks.filter((m) => m.label === label && m.main).length
+    if (n !== 1) errors.push(`the idea "${label}" needs one section marked "**מלמד**", and has ${n}`)
+  }
+  const at = (id) => lessons.findIndex((l) => l.id === id)
+  const reinforce = []
+  for (const unit of units) {
     const own = lessons.filter((l) => unit.lessonIds.includes(l.id))
     const labels = [...new Set(own.flatMap((l) => l.questions.map((q) => q.skill)).filter(Boolean))]
-    const skills = splitAt(u.blocks, 3)[1].map((s) => {
-      const label = s.heading.trim()
-      const where = `${unit.id} › ${label}`
-      const sections = []
-      const focus = []
-      for (const b of s.blocks) {
-        const m = b.t === 'p' && b.text.match(SECTION)
-        if (!m) {
-          focus.push(b)
-          continue
-        }
-        const index = lessons.find((l) => l.id === m[1])?.explain.findIndex((x) => x.heading === m[2].trim()) ?? -1
-        if (index < 0) errors.push(`${where}: ${m[1]} has no section "${m[2].trim()}"`)
-        else sections.push({ lesson: m[1], index })
-      }
-      if (!labels.includes(label)) errors.push(`${where}: no question of the unit has this idea`)
-      if (!sections.length) errors.push(`${where}: missing "**קטע** · <lesson> · <heading>"`)
-      if (!focus.length) errors.push(`${where}: the highlight is empty`)
-      const n = lessons.flatMap((l) => l.reviewQuestions).filter((q) => q.skill === label).length
-      if (n < ROUND_QUESTIONS) errors.push(`${where}: ${n} review questions, and two rounds need ${ROUND_QUESTIONS}`)
-      return { label, sections, focus }
+    if (!labels.length) continue
+    // Only what was taught by the end of the unit: a later lesson was not learned yet.
+    const last = Math.max(...own.map((l) => at(l.id)))
+    const skills = labels.map((label) => {
+      const sections = marks
+        .filter((m) => m.label === label && at(m.section.lesson) <= last)
+        .sort((a, b) => Number(b.main) - Number(a.main))
+        .map((m) => m.section)
+      if (!sections.length) errors.push(`${unit.id}: the idea "${label}" has no marked section up to the end of the unit`)
+      return { label, sections, focus: focus.get(unit.id)?.get(label) ?? [] }
     })
-    for (const l of labels) if (!skills.some((s) => s.label === l)) errors.push(`${unit.id}: the idea "${l}" is missing`)
-    if (new Set(skills.map((s) => s.label)).size !== skills.length) errors.push(`${unit.id}: an idea appears twice`)
-    out.push({ unit: unit.id, skills })
+    for (const label of focus.get(unit.id)?.keys() ?? []) if (!labels.includes(label)) errors.push(`${unit.id} › ${label}: no question of the unit has this idea`)
+    reinforce.push({ unit: unit.id, skills })
   }
-  if (!unitParts.length) errors.push('no unit ("## u01")')
-  return { reinforce: out, errors }
+  return { reinforce, errors }
 }

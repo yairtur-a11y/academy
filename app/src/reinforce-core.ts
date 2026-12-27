@@ -10,7 +10,19 @@
 import type { Block, Lesson, Question, Unit } from './content.ts'
 import { byLeastSeen, contextRevealsAnswer, hasMet, isReviewOnly, type LastSeen, type Located, type ReviewState } from './review-select.ts'
 
-export type ReinforceSkill = { label: string; sections: { lesson: string; index: number }[]; focus: Block[] }
+/** Blocks `from` to `to` of an explanation section: all of it, or one part with a heading of its own. */
+export type TeachingSection = { lesson: string; index: number; from: number; to: number; heading: string }
+/** A section's text without its "נסה בעצמך" parts: the round has questions of its own right after it. */
+export function withoutExercises(blocks: Block[]): Block[] {
+  let skip = false
+  return blocks.filter((b) => {
+    if (b.t === 'h') skip = b.text.startsWith('נסה בעצמך')
+    return !skip
+  })
+}
+
+/** `sections`: the main one first. `focus`: an optional highlight, empty for most ideas. */
+export type ReinforceSkill = { label: string; sections: TeachingSection[]; focus: Block[] }
 export type Reinforce = { unit: string; skills: ReinforceSkill[] }
 
 /** Ideas in one round, and questions on each. */
@@ -144,16 +156,15 @@ export function weakSkills(
 
 /**
  * The questions of one idea in a round: other questions than the mistakes, and as in review the ones not seen for the
- * longest, so questions written for review and never shown come first.
+ * longest, so questions written for review and never shown come first. An idea with too few of them asks a mistake again.
  */
 export function roundQuestions(weak: WeakSkill, all: Iterable<Located>, s: ReviewState, seen: LastSeen): string[] {
   const mistakes = new Set(weak.mistakes.map((m) => m.question.id))
-  const pool = [...all].filter((x) => x.question.skill === weak.label && !mistakes.has(x.question.id) && hasMet(x, s) && !contextRevealsAnswer(x))
+  const pool = [...all].filter((x) => x.question.skill === weak.label && hasMet(x, s) && !contextRevealsAnswer(x))
   const own = new Set(pool.filter(isReviewOnly).map((x) => x.question.id))
   // byLeastSeen keeps its first item, the question that is due, for last. Nothing is due here, so an empty one holds that place.
-  return byLeastSeen(['', ...pool.map((x) => x.question.id)], seen, (id) => own.has(id))
-    .filter(Boolean)
-    .slice(0, SKILL_QUESTIONS)
+  const order = byLeastSeen(['', ...pool.map((x) => x.question.id)], seen, (id) => own.has(id)).filter(Boolean)
+  return [...order.filter((id) => !mistakes.has(id)), ...order.filter((id) => mistakes.has(id))].slice(0, SKILL_QUESTIONS)
 }
 
 /** The record after a round on the idea, or after it was taken off the list. */

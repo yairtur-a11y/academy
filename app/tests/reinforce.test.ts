@@ -2,9 +2,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import type { Lesson, Question, Unit } from '../src/content.ts'
-import { mergeRecords, nextRecord, recordsOf, reinforceKey, roundQuestions, unitOver, weakSkills, type Learned, type OpenFeedback, type Reinforce, type SkillRecords } from '../src/reinforce-core.ts'
+import { mergeRecords, nextRecord, recordsOf, reinforceKey, roundQuestions, unitOver, weakSkills, withoutExercises, type Learned, type OpenFeedback, type Reinforce, type SkillRecords } from '../src/reinforce-core.ts'
 // @ts-expect-error a build script, without types
-import { compileReinforce } from '../scripts/reinforce.mjs'
+import { compileReinforce, takeMarks } from '../scripts/reinforce.mjs'
 
 const q = (id: string, skill: string) => ({ id, skill, type: 'choice', prompt: [], options: [], answerId: 'a', feedback: {}, principle: '' }) as unknown as Question
 const lesson = (id: string, mode: string, questions: Question[], reviewQuestions: Question[] = []) =>
@@ -110,13 +110,58 @@ test('two devices: the later record of each idea wins, and damaged data is left 
   assert.deepEqual(recordsOf({ [reinforceKey('u1')]: { א: null, ב: 3 } }, 'u1'), {})
 })
 
-test('the build refuses a wrong section, an unknown idea, a missing one and too few review questions', () => {
-  const split = (b: { h: number; heading: string; blocks: unknown[] }[]) => [[], b]
-  const s = (heading: string, line: string) => ({ heading, blocks: [{ t: 'p', text: line }, { t: 'p', text: 'דגש' }] })
-  const run = (...skills: unknown[]) => compileReinforce([{ heading: 'u1', blocks: skills }], split, { units: [unit], lessons }).errors.join('\n')
-  const out = run(s('א', '**קטע** · l1 · אין כזה'), s('ד', '**קטע** · l1 · קטע'))
-  assert.match(out, /l1 has no section/)
-  assert.match(out, /no question of the unit has this idea/)
-  assert.match(out, /the idea "ב" is missing/)
-  assert.match(out, /3 review questions, and two rounds need 4/)
+test('an idea with too few other questions asks the mistake again, last', () => {
+  const few = [lesson('l1', 'practice', [q('p1', 'א'), q('p2', 'א')])]
+  const p = state({ tries: { p1: ['b', 'a'], p2: ['a'] }, submitted: {} })
+  const all = few.flatMap((l) => l.questions.map((question) => ({ lesson: l, question })))
+  const w = { label: 'א', mistakes: [{ question: few[0].questions[0], lesson: few[0], picked: 'b', from: 'practice' as const }], feedback: [], again: false, later: false }
+  assert.deepEqual(roundQuestions(w, all, p, () => ''), ['p2', 'p1'])
+})
+
+const para = (text: string) => ({ t: 'p', text })
+const part = (text: string) => ({ t: 'h', depth: 4, text })
+const split = (b: { h: number; heading: string; blocks: unknown[] }[]) => [[], b]
+const marked = (id: string, ...explain: { heading: string; blocks: unknown[] }[]) => ({ ...lessons.find((l) => l.id === id)!, explain }) as unknown as Lesson
+
+test('a mark is taken out of the lesson, and covers its section or its part only', () => {
+  const l = marked('l1', { heading: 'קטע', blocks: [para('**מלמד** · א | ב'), para('1'), part('חלק'), para('**מלמד גם** · ג'), para('2'), part('עוד'), para('3')] })
+  const { marks, errors } = takeMarks(l)
+  assert.deepEqual(errors, [])
+  assert.deepEqual(l.explain[0].blocks, [para('1'), part('חלק'), para('2'), part('עוד'), para('3')])
+  assert.deepEqual(
+    marks.map((m: { label: string; main: boolean; section: { from: number; to: number; heading: string } }) => [m.label, m.main, m.section.from, m.section.to, m.section.heading]),
+    [['א', true, 0, 5, 'קטע'], ['ב', true, 0, 5, 'קטע'], ['ג', false, 2, 3, 'חלק']],
+  )
+})
+
+test('a mark in the middle of a text, or outside the explanation, is an error', () => {
+  assert.match(takeMarks(marked('l1', { heading: 'קטע', blocks: [para('1'), para('**מלמד** · א')] })).errors.join(), /right under a heading/)
+  const l = { ...marked('l1'), opening: [para('**מלמד** · א')] } as unknown as Lesson
+  assert.match(takeMarks(l).errors.join(), /works only right under/)
+})
+
+test('an exercise inside a section is left out, up to the next part', () => {
+  const blocks = [para('1'), part('נסה בעצמך - תרגיל'), para('2'), part('עוד'), para('3')] as Parameters<typeof withoutExercises>[0]
+  assert.deepEqual(withoutExercises(blocks), [para('1'), part('עוד'), para('3')])
+})
+
+const compile = (ls: Lesson[], focus: unknown = null) => compileReinforce(focus, split, { units: [unit], lessons: ls, marks: ls.flatMap((l) => takeMarks(l).marks) })
+const s = (heading: string, ...marks: string[]) => ({ heading, blocks: [...marks.map(para), para('טקסט')] })
+
+test('the build gathers the sections of each idea by itself, the main one first, without later lessons', () => {
+  const { reinforce, errors } = compile([
+    marked('l1', s('נוסף', '**מלמד גם** · א'), s('ראשי', '**מלמד** · א | ב | ג')),
+    marked('l2'),
+    marked('l3', s('מאוחר', '**מלמד גם** · א')),
+  ])
+  assert.deepEqual(errors, [])
+  assert.deepEqual(reinforce[0].skills.map((x: { label: string; sections: { heading: string }[] }) => [x.label, ...x.sections.map((y) => y.heading)]), [['א', 'ראשי', 'נוסף'], ['ב', 'ראשי'], ['ג', 'ראשי']])
+})
+
+test('the build refuses an idea without a main section, with two, unknown, or taught only later', () => {
+  const out = compile([marked('l1', s('1', '**מלמד** · ב | אין'), s('2', '**מלמד** · ב')), marked('l2'), marked('l3', s('3', '**מלמד** · ג'))]).errors.join('\n')
+  assert.match(out, /no question has the idea "אין"/)
+  assert.match(out, /the idea "א" needs one section .* has 0/)
+  assert.match(out, /the idea "ב" needs one section .* has 2/)
+  assert.match(out, /the idea "ג" has no marked section up to the end of the unit/)
 })

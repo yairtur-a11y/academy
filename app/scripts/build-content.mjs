@@ -5,14 +5,14 @@
 //   node scripts/build-content.mjs
 
 import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { fromMarkdown } from 'mdast-util-from-markdown'
 import { gfmTable } from 'micromark-extension-gfm-table'
 import { gfmTableFromMarkdown } from 'mdast-util-gfm-table'
 import { proofValue } from './proof.mjs'
 import { examIdeas } from './exam-ideas.mjs'
-import { compileReinforce } from './reinforce.mjs'
+import { compileReinforce, NOT_MARKED, takeMarks } from './reinforce.mjs'
 import { parseEffect, parseRead } from './reading-tools.mjs'
 import { parseGame } from './game-tool.mjs'
 import { parseArgument } from './argument.mjs'
@@ -856,6 +856,9 @@ function parseExam(id, md, lessons, units) {
   return exam
 }
 
+/** The marks taken out of each lesson (reinforce.mjs). */
+const marksOf = new Map()
+
 function parseLesson(title, blocks, unitNo, file) {
   const m = title.match(/^שיעור (\d+)\s*[—-]\s*(.+)$/)
   const number = Number(m[1])
@@ -991,6 +994,10 @@ function parseLesson(title, blocks, unitNo, file) {
       lesson.enrichments.push({ title: h.replace(/^העשרה\s*[—-]?\s*/, ''), blocks: s.blocks })
     } else lesson.explain.push({ heading: h, blocks: s.blocks })
   }
+  // Which idea each section teaches ("**מלמד** · …"): for the reinforcement lessons, and never shown in the lesson.
+  const taken = takeMarks(lesson)
+  for (const m of taken.errors) fail(where, m)
+  marksOf.set(lesson, taken.marks)
 
   const counter = { n: 0 }
   for (const part of [lesson.opening, lesson.caseText, lesson.example?.blocks ?? [], ...lesson.explain.map((s) => s.blocks), ...lesson.enrichments.map((e) => e.blocks)])
@@ -1232,12 +1239,12 @@ function buildCourse(dir) {
   const exams = existsSync(examDir)
     ? readdirSync(examDir).filter((f) => /^[a-z][a-z0-9-]*\.md$/.test(f)).sort().map((f) => parseExam(f.slice(0, -3), readFileSync(join(examDir, f), 'utf8'), lessons, units)).sort((a, b) => a.afterUnit - b.afterUnit)
     : []
-  // Optional reinforcement lessons (reinforce.md, see reinforce.mjs).
+  // Reinforcement lessons, from the marks in the lessons and the optional highlights of reinforce.md (see reinforce.mjs).
   let reinforce
   const reinforceFile = join(dir, 'reinforce.md')
-  if (existsSync(reinforceFile)) {
-    const read = compileReinforce(blocksFrom(readFileSync(reinforceFile, 'utf8')), splitAt, { units, lessons })
-    for (const m of read.errors) fail('reinforce.md', m)
+  if (!NOT_MARKED.includes(basename(dir))) {
+    const read = compileReinforce(existsSync(reinforceFile) ? blocksFrom(readFileSync(reinforceFile, 'utf8')) : null, splitAt, { units, lessons, marks: lessons.flatMap((l) => marksOf.get(l)) })
+    for (const m of read.errors) fail(`${basename(dir)} › reinforcement`, m)
     reinforce = read.reinforce
     checkWriting(reinforce, 'reinforce.md › reinforce')
   }
