@@ -1009,6 +1009,7 @@ function parseLesson(title, blocks, unitNo, file) {
   if (!lesson.objective) fail(where, 'missing objective (מטרת השיעור)')
   if (!lesson.opening.length && !lesson.explain.length) fail(where, 'missing opening (פתיחה)')
   if (lesson.mode === 'practice' && !lesson.explain.length) fail(where, 'missing explanation sections')
+  if (lesson.mode === 'practice' && lesson.caseText.length) fail(where, 'only a quiz has a section that starts with "המקרה": it is shown as the case of the quiz, out of its place. Rename it')
   // The heading of an explanation section is short; its conclusion is in the text (docs/teaching-standard.md, סעיף 3).
   const words = (h) => h.split(/\s+/).filter((w) => /[א-תA-Za-z0-9]/.test(w)).length
   const heads = lesson.explain.flatMap((s) => [s.heading, ...s.blocks.filter((b) => b.t === 'h').map((b) => b.text)])

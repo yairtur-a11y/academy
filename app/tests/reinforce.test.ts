@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import type { Lesson, Question, Unit } from '../src/content.ts'
-import { mergeRecords, nextRecord, recordsOf, reinforceKey, roundQuestions, unitOver, weakSkills, withoutExercises, type Learned, type OpenFeedback, type Reinforce, type SkillRecords } from '../src/reinforce-core.ts'
+import { mergeRecords, nextRecord, recordsOf, reinforceKey, roundQuestions, sectionsFor, unitOver, weakSkills, withoutExercises, type Learned, type OpenFeedback, type Reinforce, type SkillRecords } from '../src/reinforce-core.ts'
 // @ts-expect-error a build script, without types
 import { compileReinforce, takeMarks } from '../scripts/reinforce.mjs'
 
@@ -145,6 +145,23 @@ test('an exercise inside a section is left out, up to the next part', () => {
   assert.deepEqual(withoutExercises(blocks), [para('1'), part('עוד'), para('3')])
 })
 
+test('the section of the lesson where the mistake was comes first, then those of the unit, then the rest', () => {
+  const at = (id: string) => ({ lesson: id, index: 0, from: 0, to: 1, heading: id })
+  const p = { label: 'א', focus: [], sections: ['z1', 'l2', 'l1', 'z2', 'z3', 'z4'].map(at) }
+  const order = (...mistakes: { lesson: Lesson }[]) => sectionsFor(p, unit, mistakes).map((x) => x.lesson)
+  assert.deepEqual(order({ lesson: lessons[0] }), ['l1', 'l2', 'z1', 'z2', 'z3', 'z4'])
+  assert.deepEqual(order(), ['l2', 'l1', 'z1', 'z2', 'z3', 'z4'])
+  assert.deepEqual(sectionsFor({ ...p, sections: ['z1', 'z2'].map(at) }, unit, []).map((x) => x.lesson), ['z1', 'z2'])
+})
+
+test('the worked example can be marked too', () => {
+  const l = { ...marked('l1'), example: { subtitle: 'דוגמה', blocks: [para('**מלמד** · א'), para('1')], enrichment: null } } as unknown as Lesson
+  const { marks, errors } = takeMarks(l)
+  assert.deepEqual(errors, [])
+  assert.deepEqual(marks[0].section, { lesson: 'l1', index: -1, from: 0, to: 1, heading: 'דוגמה' })
+  assert.deepEqual(l.example!.blocks, [para('1')])
+})
+
 const compile = (ls: Lesson[], focus: unknown = null) => compileReinforce(focus, split, { units: [unit], lessons: ls, marks: ls.flatMap((l) => takeMarks(l).marks) })
 const s = (heading: string, ...marks: string[]) => ({ heading, blocks: [...marks.map(para), para('טקסט')] })
 
@@ -156,6 +173,16 @@ test('the build gathers the sections of each idea by itself, the main one first,
   ])
   assert.deepEqual(errors, [])
   assert.deepEqual(reinforce[0].skills.map((x: { label: string; sections: { heading: string }[] }) => [x.label, ...x.sections.map((y) => y.heading)]), [['א', 'ראשי', 'נוסף'], ['ב', 'ראשי'], ['ג', 'ראשי']])
+})
+
+test('a highlight for every unit is used where the unit has none of its own', () => {
+  const ls = () => [marked('l1', s('ראשי', '**מלמד** · א | ב | ג')), marked('l2')]
+  const every = { heading: 'כל היחידות', blocks: [s('א'), s('ב')] }
+  const own = { heading: 'u1', blocks: [{ heading: 'ב', blocks: [para('של היחידה')] }] }
+  const { reinforce, errors } = compile(ls(), [every, own])
+  assert.deepEqual(errors, [])
+  assert.deepEqual(reinforce[0].skills.map((x: { focus: unknown[] }) => x.focus), [[para('טקסט')], [para('של היחידה')], []])
+  assert.match(compile(ls(), [{ heading: 'כל היחידות', blocks: [s('אין')] }]).errors.join(), /no question has this idea/)
 })
 
 test('the build refuses an idea without a main section, with two, unknown, or taught only later', () => {

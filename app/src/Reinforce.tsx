@@ -6,7 +6,7 @@ import { courseQuestions, findQuestion, getLesson, lessons, reinforce, type Ques
 import { FeedbackItem } from './Feedback'
 import { autoSendLog, lastAnswered } from './log'
 import { currentCourseId, reinforceSkill, skipSkill, today, useProgress } from './progress'
-import { attemptsIn, recordsOf, ROUND_SKILLS, roundQuestions, unitOver, weakSkills, withoutExercises, type Mistake, type ReinforceSkill, type TeachingSection, type WeakSkill } from './reinforce-core.ts'
+import { attemptsIn, EXAMPLE, recordsOf, ROUND_SKILLS, roundQuestions, SECTIONS_SHOWN, sectionsFor, unitOver, weakSkills, withoutExercises, type Mistake, type ReinforceSkill, type TeachingSection, type WeakSkill } from './reinforce-core.ts'
 import { answersWaiting, useReviewInbox } from './review-channel'
 import { reviewContext } from './review-select.ts'
 import { syncProgress } from './sync'
@@ -129,7 +129,7 @@ export function ReinforcePage({ unit }: { unit: Unit }) {
       <BackBar title="שיעור חיזוק" />
       <h1>{titleOf(unit)}</h1>
       {!r ? (
-        <p className="lede">שיעור החיזוק נפתח אחרי המבדק של היחידה.</p>
+        <p className="lede">שיעור החיזוק נפתח כשמסיימים את היחידה.</p>
       ) : now.length > 0 ? (
         <>
           <p className="lede">השיעור בנוי מהתשובות שלך ביחידה. בכל נושא יופיעו הטעות שלך, ההסבר מהשיעור ושאלות לתרגול.</p>
@@ -260,7 +260,7 @@ function Round({ unit, items }: { unit: Unit; items: Item[] }) {
         {/* What was already seen stays drawn, out of sight, so going back finds the answer and its explanation. */}
         {steps.slice(0, last + 1).map((s, k) => (
           <div key={k} hidden={k !== i}>
-            {s.question ? <LoneQuestion located={findQuestion(s.question)!} kind="reinforce" onAnswer={(ok) => answer(s, ok)} /> : <Why item={s.item} />}
+            {s.question ? <LoneQuestion located={findQuestion(s.question)!} kind="reinforce" onAnswer={(ok) => answer(s, ok)} /> : <Why item={s.item} unit={unit} />}
           </div>
         ))}
       </main>
@@ -296,13 +296,13 @@ const Outcome = ({ title, items }: { title: string; items: Item[] }) => (
  * The first screen of an idea, with all it needs in one place and no way out to the lessons (the owner, 27.12.2026):
  * what was missed, the section that teaches the idea in full, and the principle. More sections are folded below.
  */
-function Why({ item }: { item: Item }) {
+function Why({ item, unit }: { item: Item; unit: Unit }) {
   const inbox = useReviewInbox()
   const { weak, plan } = item
   const feedback = weak.feedback.map((id) => inbox.feedback[id]).filter(Boolean)
   // One mistake in view, the test's before the practice's; the others are folded.
   const [first, ...rest] = weak.mistakes
-  const [main, ...more] = plan.sections
+  const [main, ...more] = sectionsFor(plan, unit, weak.mistakes)
   const principle = first?.question.principle || [...courseQuestions()].find((x) => x.question.skill === weak.label && x.question.principle)?.question.principle
   return (
     <>
@@ -346,23 +346,45 @@ function Why({ item }: { item: Item }) {
           <Principle text={principle} />
         </div>
       )}
-      {more.map((s) => (
-        <details className="disclosure" key={`${s.lesson}:${s.index}:${s.from}`}>
+      {more.slice(0, SECTIONS_SHOWN - 1).map((s) => (
+        <MoreSection key={`${s.lesson}:${s.index}:${s.from}`} s={s} />
+      ))}
+      {more.length >= SECTIONS_SHOWN && (
+        <details className="disclosure">
           <summary>
             <span className="summary-text">
-              עוד על הנושא, משיעור {getLesson(s.lesson)?.number}: <Inline text={s.heading} />
+              {more.length === SECTIONS_SHOWN ? 'קטע נוסף' : `${more.length - SECTIONS_SHOWN + 1} קטעים נוספים`} על הנושא, משיעורים אחרים
             </span>
           </summary>
-          <div className="disclosure-body prose">
-            <Blocks blocks={blocksOf(s)} />
+          <div className="disclosure-body">
+            {more.slice(SECTIONS_SHOWN - 1).map((s) => (
+              <MoreSection key={`${s.lesson}:${s.index}:${s.from}`} s={s} />
+            ))}
           </div>
         </details>
-      ))}
+      )}
     </>
   )
 }
 
-const blocksOf = (s: TeachingSection) => withoutExercises(getLesson(s.lesson)?.explain[s.index]?.blocks.slice(s.from, s.to) ?? [])
+const blocksOf = (s: TeachingSection) => {
+  const lesson = getLesson(s.lesson)
+  const from = s.index === EXAMPLE ? lesson?.example : lesson?.explain[s.index]
+  return withoutExercises(from?.blocks.slice(s.from, s.to) ?? [])
+}
+
+const MoreSection = ({ s }: { s: TeachingSection }) => (
+  <details className="disclosure">
+    <summary>
+      <span className="summary-text">
+        עוד על הנושא, משיעור {getLesson(s.lesson)?.number}: <Inline text={s.heading} />
+      </span>
+    </summary>
+    <div className="disclosure-body prose">
+      <Blocks blocks={blocksOf(s)} />
+    </div>
+  </details>
+)
 
 /** `brief`: without the principle, which the screen shows after the explanation. */
 function MistakeCard({ m, brief }: { m: Mistake; brief?: boolean }) {

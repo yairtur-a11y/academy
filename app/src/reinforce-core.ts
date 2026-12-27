@@ -10,8 +10,22 @@
 import type { Block, Lesson, Question, Unit } from './content.ts'
 import { byLeastSeen, contextRevealsAnswer, hasMet, isReviewOnly, type LastSeen, type Located, type ReviewState } from './review-select.ts'
 
+/** `index` of a section that is the lesson's worked example, and not one of its explanation sections (scripts/reinforce.mjs). */
+export const EXAMPLE = -1
 /** Blocks `from` to `to` of an explanation section: all of it, or one part with a heading of its own. */
 export type TeachingSection = { lesson: string; index: number; from: number; to: number; heading: string }
+/** A wide idea can have many marked sections, over many units. A screen lists this many; the others are under one line. */
+export const SECTIONS_SHOWN = 5
+
+/**
+ * The sections of an idea, for one learner: first those of the lesson where the mistake was, then those of this unit,
+ * then the main one and the rest. So an idea that returns in a later unit is explained by what that unit taught.
+ */
+export function sectionsFor(plan: ReinforceSkill, unit: Pick<Unit, 'lessonIds'>, mistakes: Pick<Mistake, 'lesson'>[]): TeachingSection[] {
+  const rank = (s: TeachingSection) => (s.lesson === mistakes[0]?.lesson.id ? 0 : unit.lessonIds.includes(s.lesson) ? 1 : 2)
+  return [...plan.sections].sort((a, b) => rank(a) - rank(b))
+}
+
 /** A section's text without its "נסה בעצמך" parts: the round has questions of its own right after it. */
 export function withoutExercises(blocks: Block[]): Block[] {
   let skip = false
