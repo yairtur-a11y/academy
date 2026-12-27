@@ -7,7 +7,7 @@ import { findCourse } from './content'
 import { Inline, ltr } from './Text'
 import { BackBar } from './ui'
 import { answerById, feedbackFor, markOpened, unreadCount, useReviewInbox } from './review-channel'
-import { type FeedbackEntry, type Verdict } from './review-channel-core.ts'
+import { newestFirst, nextUnread, type FeedbackEntry, type Verdict } from './review-channel-core.ts'
 
 const VERDICT: Record<Verdict, string> = {
   good: 'תשובה טובה',
@@ -35,9 +35,6 @@ function dateOf(iso: string) {
   return `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`
 }
 
-const newestFirst = (a: FeedbackEntry, b: FeedbackEntry) =>
-  a.received !== b.received ? (a.received < b.received ? 1 : -1) : a.answer < b.answer ? -1 : 1
-
 /** #/feedback - a list; #/feedback/<answer id> and #/feedback/report - one of them, which is then read. */
 export function FeedbackPage({ open }: { open?: string }) {
   const inbox = useReviewInbox()
@@ -46,10 +43,13 @@ export function FeedbackPage({ open }: { open?: string }) {
   const one = open && open !== 'report' ? inbox.feedback[open] : undefined
   const shown = open === 'report' ? !!inbox.latest : !!one
   useEffect(() => {
-    if (open && shown) markOpened(open)
+    if (!open || !shown) return
+    markOpened(open)
+    scrollTo(0, 0) // the next feedback starts at its top, not where the last one was left
   }, [open, shown])
 
-  if (open && shown)
+  if (open && shown) {
+    const next = nextUnread(inbox, open)
     return (
       <main className="page tool feedback-page">
         <BackBar title={one ? 'משוב' : 'סקירה'} top />
@@ -57,8 +57,16 @@ export function FeedbackPage({ open }: { open?: string }) {
           <span aria-hidden="true">→</span> לכל המשובים
         </a>
         {one ? <FeedbackItem f={one} /> : <Report />}
+        {next ? (
+          <a className="btn primary block" href={`#/feedback/${encodeURIComponent(next)}`}>
+            למשוב הבא <span aria-hidden="true">←</span>
+          </a>
+        ) : (
+          <p className="meta">קראת את כל המשובים.</p>
+        )}
       </main>
     )
+  }
 
   const all = Object.values(inbox.feedback).sort(newestFirst)
   const courses = [...new Set(all.map((f) => f.course))]

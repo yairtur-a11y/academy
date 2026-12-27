@@ -18,7 +18,9 @@ import {
   emptyInbox,
   fromBase64,
   markRead,
+  markOne,
   memoryFile,
+  nextUnread,
   putFile,
   readFile,
   MAX_RECENT,
@@ -30,6 +32,7 @@ import {
   toBase64,
   unread,
   type OpenAnswer,
+  type ReviewInbox,
   type ReviewResult,
 } from '../src/review-channel-core.ts'
 
@@ -129,6 +132,21 @@ test('recent results: two weeks unopened both reach the phone, and one seen befo
   const many = Array.from({ length: MAX_RECENT + 2 }, (_, i) => result({ id: `r${i}`, created: new Date(Date.UTC(2027, 0, 1 + i)).toISOString() }))
   assert.deepEqual(recentFile(many).results.map((r) => r.id), many.slice(2).map((r) => r.id))
   assert.equal(readRecent({ schema: 'academy-review-result' }, now), null)
+})
+
+test('next feedback: the unread ones in list order, from the open one down and then from the top', () => {
+  const entry = (answer: string, day: number, read = false) =>
+    ({ answer, course: 'logic', item: 'i', verdict: 'good', prompt: 'p', text: 't', result: 'r', received: at(`2027-01-0${day}`), read }) as ReviewInbox['feedback'][string]
+  const latest = { id: 'review-1', created: at('2027-01-05'), deep: false, report: [], read: false }
+  let inbox: ReviewInbox = { results: [], latest, feedback: { a: entry('a', 4), b: entry('b', 3, true), c: entry('c', 2), d: entry('d', 1) } }
+  const seen: string[] = []
+  for (let id: string | null = 'c'; id; id = nextUnread(inbox, id)) {
+    seen.push(id)
+    inbox = markOne(inbox, id)
+  }
+  assert.deepEqual(seen, ['c', 'd', 'report', 'a'])
+  assert.equal(unread(inbox), 0)
+  assert.equal(nextUnread({ ...emptyInbox(), feedback: { a: entry('a', 1) } }, 'a'), null, 'the open one is never next')
 })
 
 /** A fake of the repository's file API: files with a sha, a conditional write, and switches to misbehave. */

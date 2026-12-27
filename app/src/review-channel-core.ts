@@ -304,6 +304,21 @@ export function takeIn(inbox: ReviewInbox, r: ReviewResult, now: string): { inbo
 
 export const unread = (i: ReviewInbox) => (i.latest && !i.latest.read ? 1 : 0) + Object.values(i.feedback).filter((f) => !f.read).length
 
+/** The order of the feedback list. */
+export const newestFirst = (a: FeedbackEntry, b: FeedbackEntry) =>
+  a.received !== b.received ? (a.received < b.received ? 1 : -1) : a.answer < b.answer ? -1 : 1
+
+/**
+ * What to read after `open` (an answer id, or 'report'): the next unread one down the list, and after the last
+ * one, the first unread above it. Null when nothing else is unread.
+ */
+export function nextUnread(i: ReviewInbox, open: string): string | null {
+  const list = Object.values(i.feedback).sort(newestFirst).map((f) => ({ id: f.answer, read: f.read }))
+  if (i.latest) list.unshift({ id: 'report', read: i.latest.read })
+  const at = list.findIndex((x) => x.id === open)
+  return [...list.slice(at + 1), ...list.slice(0, Math.max(at, 0))].find((x) => !x.read)?.id ?? null
+}
+
 /** One feedback, or the report ('report'), was opened. */
 export function markOne(i: ReviewInbox, id: string): ReviewInbox {
   if (id === 'report') return i.latest && !i.latest.read ? { ...i, latest: { ...i.latest, read: true } } : i
