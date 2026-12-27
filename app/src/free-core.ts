@@ -10,11 +10,12 @@ export const ROUND_SIZES = [5, 10, 20] as const
 
 export type FreeState = ReviewState & { srs: Record<string, unknown> }
 
-/** `scope`: a unit's id, a lesson's id, or '' for the whole course. */
-export function freePool(all: Iterable<Located>, s: FreeState, scope: string): Located[] {
+/** `scope`: a unit's id, a lesson's id, or '' for the whole course. `advanced`: only the advanced questions. */
+export function freePool(all: Iterable<Located>, s: FreeState, scope: string, advanced = false): Located[] {
   return [...all].filter(
     (x) =>
       (!scope || x.lesson.id === scope || x.lesson.unitId === scope) &&
+      (!advanced || !!x.question.advanced) &&
       hasMet(x, s) &&
       !contextRevealsAnswer(x),
   )

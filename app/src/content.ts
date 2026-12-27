@@ -32,6 +32,8 @@ export type Question = {
   type: 'choice' | 'truthTable' | 'fillTable'
   /** Skill tag ("**מיומנות** · …"): questions with the same skill stand in for each other in review. */
   skill?: string
+  /** A harder question ("**רמה** · מתקדמת"). Without it the question is a basic one. */
+  advanced?: true
   prompt: Block[]
   options: Option[]
   /** Choice: the option id. Truth table: the blanks in order, e.g. "TFTT". Fill table: normalized values joined by "|". */

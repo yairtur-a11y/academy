@@ -638,6 +638,7 @@ function PracticeQuestion({ q, n, total }: { q: Question; n: number; total: numb
       <legend className="sr-only">
         שאלה {n} מתוך {total}
       </legend>
+      {q.advanced && <p className="q-level">שאלה מתקדמת</p>}
       <div className="prose q-prompt">
         <Blocks blocks={q.prompt} />
       </div>

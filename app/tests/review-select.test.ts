@@ -7,6 +7,7 @@ import type { Lesson } from '../src/content.ts'
 import {
   assignShows,
   byLeastSeen,
+  byLevel,
   contextRevealsAnswer,
   reviewContext,
   reviewVersions,
@@ -304,3 +305,21 @@ for (const course of ['english-2', 'mergers-acquisitions', 'philosophy', 'financ
     assert.equal(new Set(shown).size, keys.length)
   })
 }
+
+// ---------- the level of the question ----------
+
+test('a right answer brings an advanced question, a mistake a basic one, and a recent advanced one waits', () => {
+  const now = new Date('2026-12-27T10:00:00.000Z')
+  const at: Record<string, string> = { hardSeen: '2026-12-20T10:00:00.000Z', hardOld: '2026-12-01T10:00:00.000Z' }
+  const order = (box: number) => byLevel(['b1', 'hardSeen', 'hardNew', 'b2', 'hardOld'], box, (id) => id.startsWith('hard'), (id) => at[id] ?? '', now)
+  assert.deepEqual(order(1), ['hardNew', 'hardOld', 'b1', 'b2', 'hardSeen'])
+  assert.deepEqual(order(0), ['b1', 'b2', 'hardSeen', 'hardNew', 'hardOld'])
+  assert.deepEqual(byLevel(['x', 'y'], 3, () => false, () => '', now), ['x', 'y'])
+})
+
+test('logic: every idea of units 1-2 has an advanced question for review, after its lessons', () => {
+  const c = load('logic')
+  const upTo = c.lessons.filter((l) => l.number >= 1 && l.number <= 10)
+  const s = doneWith(c, upTo.map((l) => l.number))
+  for (const q of upTo.flatMap((l) => l.questions)) assert.ok(reviewVersions(q.id, c.find, c.all, s).some((id) => c.find(id)!.question.advanced), q.id)
+})

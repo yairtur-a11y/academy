@@ -22,7 +22,7 @@ import { features } from './features'
 import { answersReachReview, recordOpenAnswer } from './review-channel'
 import { RECALL_PROMPT, recallItem } from './review-channel-core.ts'
 import { CardFeedback } from './Feedback'
-import { assignShows, byLeastSeen, isReviewOnly, moreLabel, reviewContext, reviewVersions, type Located, type ReviewState } from './review-select'
+import { assignShows, byLeastSeen, byLevel, isReviewOnly, moreLabel, reviewContext, reviewVersions, type Located, type ReviewState } from './review-select'
 import { BackBar, Sheet, go, goApp, href, openTerm, useOpenTerm } from './ui'
 
 const formatDate = (iso: string) => {
@@ -360,18 +360,21 @@ function readyItems(keys: string[], s: ReviewState) {
 
 /**
  * One session: the first `size` items ready. Each question item shows, among the questions with the same skill,
- * the one not seen for the longest, and no question is shown twice. `key` is the queue item that the answer
+ * the one not seen for the longest, at the level the item reached (byLevel), and no question is shown twice. `key` is the queue item that the answer
  * schedules; `show` is the question on screen.
  */
-function reviewSession(keys: string[], s: ReviewState, size: number): ReviewItem[] {
+function reviewSession(keys: string[], s: ReviewState & { srs: Record<string, { box: number }> }, size: number): ReviewItem[] {
+  const boxOf = (key: string) => s.srs[key]?.box ?? 0
   const items = readyItems(keys, s).slice(0, size)
   const answered = lastAnswered()
+  const seen = (id: string) => answered.get(id) ?? ''
+  const advanced = (id: string) => !!findQuestion(id)?.question.advanced
   const shows = assignShows(
     items
       .filter((x) => !x.card)
       .map((x) => ({
         key: x.key,
-        versions: byLeastSeen(x.versions, (id) => answered.get(id) ?? '', (id) => isReviewOnly(findQuestion(id))),
+        versions: byLevel(byLeastSeen(x.versions, seen, (id) => isReviewOnly(findQuestion(id))), boxOf(x.key), advanced, seen),
       })),
   )
   return items.flatMap((x): ReviewItem[] => {
@@ -588,6 +591,7 @@ export function LoneQuestion({ located, kind, onAnswer }: { located: Located; ki
   const context = reviewContext(located)
   return (
     <>
+      {q.advanced && <p className="q-level">שאלה מתקדמת</p>}
       {context?.lines && (
         <div className="card cited-lines">
           <p className="eyebrow">{context.label}</p>

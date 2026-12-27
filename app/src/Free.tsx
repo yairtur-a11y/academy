@@ -24,18 +24,22 @@ export function FreePage() {
   /** '' is everything learned in the course; otherwise the id of a unit or a lesson. */
   const [scope, setScope] = useState('')
   const [size, setSize] = useState<number>(10)
+  const [hard, setHard] = useState(false)
   // Fixed when the round starts, so answering does not change it.
   const [round, setRound] = useState<{ n: number; ids: string[] } | null>(null)
 
   const all = [...courseQuestions()]
+  // The level is a choice only where there are advanced questions.
+  const anyHard = freePool(all, p, scope, true).length > 0
+  const advanced = hard && anyHard
   const start = () => {
-    setRound((r) => ({ n: (r?.n ?? 0) + 1, ids: freeRound(freePool(all, p, scope), p, seenOn(), size) }))
+    setRound((r) => ({ n: (r?.n ?? 0) + 1, ids: freeRound(freePool(all, p, scope, advanced), p, seenOn(), size) }))
     scrollTo(0, 0)
   }
   if (round) return <Round key={round.n} ids={round.ids} onAgain={start} onChoose={() => setRound(null)} />
 
   const open = new Set(freePool(all, p, '').map((x) => x.lesson.id))
-  const pool = freePool(all, p, scope)
+  const pool = freePool(all, p, scope, advanced)
   const seen = seenOn()
   const fresh = pool.filter((x) => isNewTo(x, p, seen)).length
   const listed = units.map((u) => ({ u, own: lessons.filter((l) => u.lessonIds.includes(l.id) && open.has(l.id)) })).filter((x) => x.own.length > 0)
@@ -73,6 +77,21 @@ export function FreePage() {
                 </optgroup>
               ))}
             </select>
+          )}
+          {anyHard && (
+            <>
+              <p className="free-label" id="free-level">
+                רמת השאלות
+              </p>
+              <div className="segmented" role="group" aria-labelledby="free-level">
+                <button aria-pressed={!advanced} onClick={() => setHard(false)}>
+                  כל הרמות
+                </button>
+                <button aria-pressed={advanced} onClick={() => setHard(true)}>
+                  מתקדמות
+                </button>
+              </div>
+            </>
           )}
           <p className="free-label" id="free-size">
             כמה שאלות

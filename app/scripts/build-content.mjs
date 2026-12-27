@@ -315,19 +315,25 @@ const tableFeedback = (blocks) => ({
 
 // "**מיומנות** · היפוך תנאי" inside a question links it to parallel review questions.
 const SKILL = /^\*\*מיומנות\*\*\s*·\s*(.+)$/
+// "**רמה** · מתקדמת" marks a harder question: review shows it once the idea was answered right (review-select.ts).
+const HARD = /^\*\*רמה\*\*\s*·\s*(.+)$/
 
 /** A question section: prompt blocks, then the options list (or a table to fill). */
 function parseQuestionBody(raw, where) {
   const skillBlock = raw.find((b) => b.t === 'p' && SKILL.test(b.text))
   const skill = skillBlock ? skillBlock.text.match(SKILL)[1].trim() : ''
-  const blocks = raw.filter((b) => b !== skillBlock)
-  if (blocks.some(isFillTable)) return { ...parseTableQuestion(blocks, where), skill }
+  const hardBlock = raw.find((b) => b.t === 'p' && HARD.test(b.text))
+  if (hardBlock && hardBlock.text.match(HARD)[1].trim() !== 'מתקדמת') fail(where, 'the only level to write is "**רמה** · מתקדמת". A question without the line is a basic one')
+  if (hardBlock && !skill) fail(where, 'an advanced question needs "**מיומנות** · …"')
+  const level = hardBlock ? { advanced: true } : {}
+  const blocks = raw.filter((b) => b !== skillBlock && b !== hardBlock)
+  if (blocks.some(isFillTable)) return { ...parseTableQuestion(blocks, where), skill, ...level }
   const listIdx = blocks.findIndex((b) => b.t === 'ul')
   if (listIdx < 0) {
     fail(where, 'question has no options list')
-    return { prompt: blocks, options: [], skill }
+    return { prompt: blocks, options: [], skill, ...level }
   }
-  return { type: 'choice', prompt: blocks.slice(0, listIdx), options: parseOptions(blocks[listIdx].items, where), skill }
+  return { type: 'choice', prompt: blocks.slice(0, listIdx), options: parseOptions(blocks[listIdx].items, where), skill, ...level }
 }
 
 const feedbackFor = (body, blocks, where) =>

@@ -66,3 +66,9 @@ test('a round is random, with no question twice, and never longer than what ther
   }
   assert.equal(first.size, 4)
 })
+
+test('only the advanced questions, when asked for', () => {
+  const marked = all.map((x) => (x.question.id === 'r1' || x.question.id === 'r3' ? { ...x, question: { ...x.question, advanced: true as const } } : x))
+  assert.deepEqual(ids(freePool(marked, state(), '', true)), ['r1'])
+  assert.equal(freePool(marked, state(), '').length, 4)
+})

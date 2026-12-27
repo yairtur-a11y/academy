@@ -150,6 +150,23 @@ export function byLeastSeen(versions: string[], seen: LastSeen, isNew: (id: stri
     .sort((a, b) => cmp(a.day, b.day) || a.own - b.own || cmp(a.at, b.at) || a.i - b.i)
     .map((x) => x.id)
 }
+
+/** Days before an advanced question may again come ahead of the basic ones: sooner, its answer is still remembered. */
+export const ADVANCED_REST = 14
+
+/**
+ * The versions of a due question by level (the owner, 27.12.2026). `ordered` comes from byLeastSeen, and keeps its
+ * order inside each group. `box` is the item's place in review: 0 after a mistake, higher after a right answer.
+ * - After a right answer, also in the lesson's practice, the advanced questions come first, then the basic ones, and
+ *   last the advanced ones seen in the last days.
+ * - After a mistake the basic questions come first. A right answer to one brings the advanced ones back.
+ * An idea with no advanced questions keeps the order it had.
+ */
+export function byLevel(ordered: string[], box: number, isAdvanced: (id: string) => boolean, seen: LastSeen, now: Date = new Date()): string[] {
+  const since = new Date(now.getTime() - ADVANCED_REST * 86_400_000).toISOString()
+  const group = (id: string) => (!isAdvanced(id) ? 1 : box > 0 && seen(id) < since ? 0 : 2)
+  return [0, 1, 2].flatMap((g) => ordered.filter((id) => group(id) === g))
+}
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
 
 /** True for a question written for review only, which the learner meets first in review. */

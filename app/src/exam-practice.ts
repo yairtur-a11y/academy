@@ -5,7 +5,7 @@
 // practised idea goes back to the first box and is due tomorrow (practiseIdea in progress.ts), nothing is written to the
 // learning memory, and the log has a kind of its own ('exam-practice').
 import type { ExamPart, ExamQuestion } from './exam-core.ts'
-import { byLeastSeen, contextRevealsAnswer, hasMet, isReviewOnly, type LastSeen, type Located, type ReviewState } from './review-select.ts'
+import { byLeastSeen, byLevel, contextRevealsAnswer, hasMet, isReviewOnly, type LastSeen, type Located, type ReviewState } from './review-select.ts'
 
 export const ROUND = 3
 
@@ -47,7 +47,9 @@ export function practiceRound(weak: WeakIdea[], practised: string[], all: Iterab
     const open = pool.filter((x) => x.question.skill === w.idea && hasMet(x, s) && !contextRevealsAnswer(x))
     const reviewOnly = new Set(open.filter(isReviewOnly).map((x) => x.question.id))
     const ids = open.map((x) => x.question.id)
-    const [show] = byLeastSeen(ids, seen, (id) => reviewOnly.has(id))
+    // The idea was just missed, so a basic question comes before an advanced one.
+    const advanced = new Set(open.filter((x) => x.question.advanced).map((x) => x.question.id))
+    const [show] = byLevel(byLeastSeen(ids, seen, (id) => reviewOnly.has(id)), 0, (id) => advanced.has(id), seen)
     if (show) out.push({ idea: w.idea, show, wrong: w.wrong > 0 })
   }
   return out

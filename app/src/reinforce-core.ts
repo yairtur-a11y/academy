@@ -8,7 +8,7 @@
 // Like the practice after an exam, a right answer a moment after the explanation is no proof of memory, so every idea
 // that was practised also returns to the spaced review tomorrow (reinforceSkill in progress.ts).
 import type { Block, Lesson, Question, Unit } from './content.ts'
-import { byLeastSeen, contextRevealsAnswer, hasMet, isReviewOnly, type LastSeen, type Located, type ReviewState } from './review-select.ts'
+import { byLeastSeen, byLevel, contextRevealsAnswer, hasMet, isReviewOnly, type LastSeen, type Located, type ReviewState } from './review-select.ts'
 
 /** `index` of a section that is the lesson's worked example, and not one of its explanation sections (scripts/reinforce.mjs). */
 export const EXAMPLE = -1
@@ -177,7 +177,10 @@ export function roundQuestions(weak: WeakSkill, all: Iterable<Located>, s: Revie
   const pool = [...all].filter((x) => x.question.skill === weak.label && hasMet(x, s) && !contextRevealsAnswer(x))
   const own = new Set(pool.filter(isReviewOnly).map((x) => x.question.id))
   // byLeastSeen keeps its first item, the question that is due, for last. Nothing is due here, so an empty one holds that place.
-  const order = byLeastSeen(['', ...pool.map((x) => x.question.id)], seen, (id) => own.has(id)).filter(Boolean)
+  const least = byLeastSeen(['', ...pool.map((x) => x.question.id)], seen, (id) => own.has(id)).filter(Boolean)
+  // The idea is weak, so the basic questions come before the advanced ones.
+  const advanced = new Set(pool.filter((x) => x.question.advanced).map((x) => x.question.id))
+  const order = byLevel(least, 0, (id) => advanced.has(id), seen)
   return [...order.filter((id) => !mistakes.has(id)), ...order.filter((id) => mistakes.has(id))].slice(0, SKILL_QUESTIONS)
 }
 

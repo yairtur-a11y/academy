@@ -379,6 +379,9 @@ td.num { font-variant-numeric: tabular-nums; }
 .cited-lines { padding-block: 12px 4px; }
 .cited-lines .eyebrow { margin-block-start: 0; }
 .review-topic { margin-block: 12px 0; }
+.q-level { margin: 0 0 8px; font-size: 0.78rem; font-weight: 600; color: var(--accent); }
+/* An option can hold several numbered lines. */
+.opt-text { white-space: pre-line; }
 
 /* step navigation, thumb-reachable */
 .step-nav {
