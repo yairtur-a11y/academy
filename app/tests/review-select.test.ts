@@ -318,7 +318,7 @@ test('a right answer brings an advanced question, a mistake a basic one, and a r
 })
 
 // The last lesson of each course whose ideas already have advanced questions.
-for (const [course, last] of [['logic', 48], ['english-2', 35], ['game-theory', 27]] as const) {
+for (const [course, last] of [['logic', 48], ['english-2', 35], ['game-theory', 27], ['financial-statements', 15]] as const) {
   test(`${course}: every idea up to lesson ${last} has a basic and an advanced question for review, after its lessons`, () => {
     const c = load(course)
     const upTo = c.lessons.filter((l) => l.number >= 1 && l.number <= last)
