@@ -596,6 +596,8 @@ The company ___ supplies our software has raised its prices.
 
 **מיומנות** · who, which, that או whose: איזו מילה
 
+**רמה** · מתקדמת
+
 לפניך ארבעה משפטים על מתווכים. באיזה מהם יש טעות?
 
 - א׳. The broker who's handling the sale is on vacation.
@@ -1210,6 +1212,8 @@ The new lease, ___, runs for five years.
 
 **מיומנות** · who, which, that או whose: איזו מילה
 
+**רמה** · מתקדמת
+
 לפניך ארבעה משפטים ממיילים שונים. הפסיקים בכולם נכונים. באיזה משפט יש טעות?
 
 - א׳. Our accountant, who works in Haifa, will join the call.
@@ -1268,6 +1272,8 @@ The employees, who worked on the project, received a bonus.
 
 **מיומנות** · פסיקים סביב התיאור
 
+**רמה** · מתקדמת
+
 לחברה יש מנכ״ל אחד בלבד. בטיוטה של הודעה לעיתונות כתוב:
 
 Our CEO who founded the company in 1998 is retiring next month.
@@ -1301,6 +1307,8 @@ Our CEO who founded the company in 1998 is retiring next month.
 
 **מיומנות** · פסיק בחוזה: מה הוא משנה
 
+**רמה** · מתקדמת
+
 באתר בנייה יש חומרים בחצר, ויש חומרים גם במחסן. בחוזה כתוב:
 
 The Contractor shall remove the materials that are stored in the yard.
@@ -1329,6 +1337,8 @@ The Contractor shall remove the materials that are stored in the yard.
 #### שאלה 7
 
 **מיומנות** · פסיק בחוזה: מה הוא משנה
+
+**רמה** · מתקדמת
 
 בחוזה מוגדר המונח the Repairs, שפירושו כל התיקונים בדירה. כל התיקונים מפורטים בנספח לחוזה. כוונת הצדדים היא שהמשכיר ישלם על כולם, והם רוצים רק לציין איפה הרשימה.
 
@@ -2082,6 +2092,8 @@ The decision is ___ appeal within 30 days.
 
 **מיומנות** · פועל אחרי מילה קטנה
 
+**רמה** · מתקדמת
+
 לפניך ארבעה משפטים מתוך התכתבות על מכירה של בניין. באיזה מהם צורת הפועל שגויה?
 
 - א׳. The bank objected to extend the loan.
@@ -2111,6 +2123,8 @@ The decision is ___ appeal within 30 days.
 
 **מיומנות** · פועל עם מילה קטנה או בלעדיה
 
+**רמה** · מתקדמת
+
 הקונה ביקש פגישה כדי לדון במחיר. איזה משפט נכון?
 
 - א׳. The buyer requested a meeting to discuss the price.
@@ -2129,6 +2143,37 @@ The decision is ___ appeal within 30 days.
 - **ד׳.** כאן request היא שם של דבר, ״בקשה״, ואחריה דווקא צריך לבוא for. בלי המילה הקטנה המשפט לא תקין.
 
 העיקרון: כש-request היא פועל, היא באה בלי מילה קטנה. כשהיא שם של דבר, ״בקשה״, באה אחריה for.
+
+</details>
+
+#### שאלה 8
+
+**מיומנות** · המילה הקטנה שאחרי המילה
+
+**רמה** · מתקדמת
+
+עסקה למכירת בניין עוד מחכה לאישור הבנק. במשפט הבא, מתוך סיכום של העסקה, חסרות מילים בשלושה מקומות:
+
+The seller is responsible ___ the repairs, the work must comply ___ the building rules, and the sale is still ___ the bank's approval.
+
+איזו אפשרות משלימה נכון את שלושתם, לפי הסדר?
+
+- א׳. for / to / subjected to
+- ב׳. for / with / subject to
+- ג׳. on / with / subjected to
+- ד׳. on / to / subject to
+
+<details>
+<summary>פתח משוב</summary>
+
+**תשובה נכונה - ב׳**
+
+- **א׳.** רק המילה for מתאימה. בעברית ״מצייתים ל-״ כללים, אבל באנגלית הפועל comply בא עם with. וגם הצורה subjected to לא מתאימה. פירושה ״הועמד ל-״, כמו חברה שנערכה בה ביקורת. כאן המכירה תלויה באישור, ולכן כותבים subject, בלי ed.
+- **ב׳.** נכון. התואר responsible בא עם for, והפועל comply בא עם with. המכירה תלויה באישור הבנק, ולכן היא subject to האישור. המשפט המלא: The seller is responsible for the repairs, the work must comply with the building rules, and the sale is still subject to the bank's approval.
+- **ג׳.** רק המילה with מתאימה. בעברית אומרים ״אחראי על״, אבל באנגלית התואר responsible בא עם for. וגם הצורה subjected to לא מתאימה. פירושה ״הועמד ל-״, וכאן המכירה תלויה באישור. לכן כותבים subject, בלי ed.
+- **ד׳.** רק הצירוף subject to מתאים. בעברית אומרים ״אחראי על״ ו״מציית ל-״, אבל באנגלית התואר responsible בא עם for, והפועל comply בא עם with.
+
+העיקרון: כל מילה קובעת איזו מילה קטנה באה אחריה, ולכן בודקים כל זוג לחוד: responsible for, אחר כך comply with, ולבסוף subject to. אי אפשר לסמוך על התרגום מעברית, כי לפעמים הוא מתאים ולפעמים לא.
 
 </details>
 
@@ -2674,6 +2719,8 @@ If the bank ___ the guarantee by Friday, we will sign the agreement.
 
 **מיומנות** · מילים שמחברות רעיונות: איזו מילה מתאימה
 
+**רמה** · מתקדמת
+
 בדו״ח לדירקטוריון, המשפט השני נקטע באמצע:
 
 The audit did not hurt the company. On the contrary, ___.
@@ -2702,6 +2749,8 @@ The audit did not hurt the company. On the contrary, ___.
 #### שאלה 3
 
 **מיומנות** · מילים שמחברות רעיונות: איזו מילה מתאימה
+
+**רמה** · מתקדמת
 
 במייל על עסקה כתוב:
 
@@ -3313,6 +3362,8 @@ She is responsible not only for hiring new employees but also ___ them.
 #### שאלה 3
 
 **מיומנות** · not only ו-both: שני החצאים
+
+**רמה** · מתקדמת
 
 לפניך ארבעה משפטים מתוך התכתבות על מכירה של מגרש. באיזה מהם שני החצאים לא באותו מבנה?
 

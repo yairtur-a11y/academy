@@ -996,6 +996,8 @@ When we checked the register last week, the seller ___ the shares, and it was to
 
 **מיומנות** · תנאי: will, would או would have
 
+**רמה** · מתקדמת
+
 בחר את הצורה המתאימה.
 
 | משפט | הצורה הנכונה |
@@ -1048,19 +1050,21 @@ If we had known about the hearing, we would attend it.
 
 **מיומנות** · if על משהו שלא קרה: איזו צורה
 
+**רמה** · מתקדמת
+
 הקלד בכל תא את הצורה המתאימה של הפועל שבסוגריים. בכל שורה חסרות מילה אחת או שתיים.
 
 | משפט | הצורה הנכונה |
 | --- | --- |
 | We missed the flight. If we ___ earlier, we would have caught it. (leave) | [had left] |
-| Our lease ends in 2030. If it ___ this year, we would move to a bigger office. (end) | [ended / were ending] |
+| Our lease ends in 2030. If it ___ next year, we would move to a bigger office. (end) | [ended / were ending] |
 | If the seller ___ the documents in May, the client would own the shares today. (send) | [had sent] |
 
 <details>
 <summary>פתח משוב</summary>
 
 - בשורה 1, על הטיסה, לא יצאנו מוקדם, ולכן פספסנו אותה. זה משהו שלא קרה בעבר, ובתוצאה כתוב would have caught. לכן בתנאי כותבים had ואחריו את הצורה השלישית, had left. עבר פשוט, left, היה מתאר משהו שאינו המצב עכשיו.
-- בשורה 2, על חוזה השכירות, ידוע שהחוזה לא מסתיים השנה, ואנחנו רק מדמיינים שהוא מסתיים. לא מדובר במשהו שלא קרה בעבר, ובתוצאה כתוב would move. לכן בתנאי כותבים עבר פשוט, ended. גם were ending תקין, והוא מדגיש שהחוזה עומד להסתיים.
+- בשורה 2, על חוזה השכירות, ידוע שהחוזה לא מסתיים בשנה הבאה, ואנחנו רק מדמיינים שהוא מסתיים. לא מדובר במשהו שלא קרה בעבר, ובתוצאה כתוב would move. לכן בתנאי כותבים עבר פשוט, ended. גם were ending תקין, והוא מדגיש שהחוזה עומד להסתיים.
 - בשורה 3, על המסמכים, התוצאה מדברת על היום, ולכן כתוב בה would own. אבל התנאי מדבר על מאי: המוכר לא שלח אז את המסמכים. כל חלק מקבל את הצורה לפי הזמן שלו, ולכן בתנאי כותבים had sent.
 
 העיקרון: לפני שמשלימים תנאי, שואלים על איזה זמן הוא מדבר. על משהו שלא קרה בעבר כותבים had ואחריו הצורה השלישית, ועל משהו שאינו המצב עכשיו כותבים עבר פשוט.
@@ -1070,6 +1074,8 @@ If we had known about the hearing, we would attend it.
 #### שאלה 4
 
 **מיומנות** · תנאי: will, would או would have
+
+**רמה** · מתקדמת
 
 השלם את המשפט:
 
@@ -1613,6 +1619,8 @@ We recommend that the company ___ the bank guarantee before June.
 
 **מיומנות** · wish: איזו צורה
 
+**רמה** · מתקדמת
+
 הקלד בכל תא את הצורה המתאימה של הפועל שבסוגריים. בכל שורה חסרות מילה אחת או שתיים.
 
 | משפט | הצורה הנכונה |
@@ -1692,6 +1700,8 @@ I wish our insurance covered this kind of damage.
 #### שאלה 4
 
 **מיומנות** · wish: איזו צורה
+
+**רמה** · מתקדמת
 
 הלקוח ביקש מהבנק עוד זמן לפרוע את ההלוואה, והבנק עוד לא החליט. כוונת הכותב היא לומר ללקוח שיש סיכוי שהבנק יסכים, ושהוא מקווה שכך יהיה.
 
@@ -2252,6 +2262,8 @@ The meeting with the client went badly. I wish I ___ for it more carefully.
 
 **מיומנות** · it's time ו-would rather: איזו צורה
 
+**רמה** · מתקדמת
+
 הלקוח ביקש שהמשרד שלנו לא יחשוף את ההצעה. איך תכתוב את זה לעמית במשרד?
 
 - א׳. The client would rather we didn't disclose the offer.
@@ -2306,6 +2318,8 @@ I was wondering whether you were free for a call this Thursday.
 
 **מיומנות** · it's time ו-would rather: איזו צורה
 
+**רמה** · מתקדמת
+
 בחר את הצורה המתאימה של check בכל שורה.
 
 | משפט | הצורה הנכונה |
@@ -2322,7 +2336,7 @@ I was wondering whether you were free for a call this Thursday.
 
 בשורה 1, על ההצעה, בא אחרי suggest that הנושא, he. בשיעור 8 למדנו שבמבנה הזה הפועל בא כמו שהוא, בלי s בסוף, גם כשמדובר באדם אחד. לכן כותבים check, ולא checks. הצורות checked ו-to check לא באות במבנה הזה כשמציעים פעולה.
 
-בשורה 2, על ההעדפה, ובשורה 3, עם ״הגיע הזמן״, בא מיד אחרי הביטוי הנושא, he. לכן הפועל בעבר פשוט, checked. הצורה will check היא עתיד, ובמבנה הזה לא כותבים אותה. הצורה has checked מספרת על בדיקה שכבר נעשתה, אבל הבדיקה עוד לא נעשתה. הצורה to check מתאימה אחרי it's time רק כשיש for לפני מי שיבדוק, ואחרי would rather היא לא באה בכלל.
+בשורה 2, על ההעדפה, ובשורה 3, עם ״הגיע הזמן״, בא מיד אחרי הביטוי הנושא, he. לכן הפועל בעבר פשוט, checked. הצורה will check היא עתיד, ובמבנה הזה לא כותבים אותה. הצורה has checked מספרת על בדיקה שכבר נעשתה, אבל הבדיקה עוד לא נעשתה. אחרי it's time הצורה to check מתאימה כשלא כתוב מי יבדוק, או כשכתוב for לפניו, וכאן בא he בלי for. אחרי would rather היא לא באה בכלל.
 
 בשורה 4, על ההמלצה, לא כתוב מי יבדוק את החוזה. בשיעור 7 למדנו שאחרי recommend, כשלא כתוב מי יעשה את הפעולה, בא הפועל עם ing. לכן כותבים checking. אחרי recommend לא כותבים to ופועל, ולכן to check שגוי. גם הצורות check ו-checked לא באות ישר אחרי recommend.
 
@@ -2331,6 +2345,8 @@ I was wondering whether you were free for a call this Thursday.
 #### שאלה 5
 
 **מיומנות** · בקשה מנומסת: איזו צורה
+
+**רמה** · מתקדמת
 
 בקשה במייל ללקוח. איזה משפט כתוב נכון?
 

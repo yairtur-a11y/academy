@@ -517,6 +517,8 @@ My colleague ___ me a big favor last week: she covered my meeting with the bank.
 
 **מיומנות** · make או do
 
+**רמה** · מתקדמת
+
 במייל ללקוח ששוכר משרד צריך משפט אחד על נזילה ועל התגובה של בעל הנכס.
 
 איזה נוסח כתוב נכון?
@@ -1094,6 +1096,8 @@ The lawyer ___ firm represents the seller called us this morning.
 
 **מיומנות** · צירופים: איזה פועל
 
+**רמה** · מתקדמת
+
 בחר את ההשלמה המתאימה לכל משפט.
 
 | משפט | השלמה |
@@ -1118,6 +1122,8 @@ The lawyer ___ firm represents the seller called us this morning.
 #### שאלה 2
 
 **מיומנות** · take או have
+
+**רמה** · מתקדמת
 
 השלם את המשפט:
 
@@ -1220,6 +1226,8 @@ So far, nobody has ___ responsibility for the reporting error.
 #### שאלה 6
 
 **מיומנות** · take או have
+
+**רמה** · מתקדמת
 
 כוונת הכותבת היא לומר שבשבוע הבא היא והלקוח ישתתפו יחד בשיחת טלפון שכבר נקבעה.
 
@@ -1809,6 +1817,8 @@ The meeting starts in ten minutes, and I have read only half of the draft. I wis
 
 **מיומנות** · איות: מתי כותבים אות כפולה
 
+**רמה** · מתקדמת
+
 הקלד את הפועל שבסוגריים בצורה שמתאימה למשפט. בכל שורה מקלידים מילה אחת.
 
 | משפט | המילה |
@@ -1905,6 +1915,8 @@ The meeting starts in ten minutes, and I have read only half of the draft. I wis
 
 **מיומנות** · איות: ie או ei
 
+**רמה** · מתקדמת
+
 במשפט הבא חסרות אותיות בשתי מילים. הראשונה פירושה ״מניבות״, והשנייה פירושה ״תופסים, רואים״. בשתיהן האותיות החסרות נשמעות ׳אִיי׳.
 
 These bonds y___ld a small profit, but many investors perc___ve them as risky.
@@ -1922,7 +1934,7 @@ These bonds y___ld a small profit, but many investors perc___ve them as risky.
 **תשובה נכונה - ג׳**
 
 - **א׳.** זה נכון במילה yield. אבל במילה perceive יש לפני האותיות החסרות c שנשמעת ׳ס׳, ולכן הסדר מתהפך, וכותבים ei.
-- **ב׳.** זה נכון במילה perceive, כי יש בה c לפני האותיות. אבל במילה yield באה לפניהן y, ולכן כותבים ie.
+- **ב׳.** זה נכון במילה perceive, כי יש בה c לפני האותיות. אבל במילה yield אין c לפני האותיות, ולכן כותבים ie.
 - **ג׳.** נכון. במילה yield אין c לפני האותיות, ולכן כותבים ie. במילה perceive יש לפניהן c שנשמעת ׳ס׳, ולכן כותבים ei. כך נראה המשפט המלא: These bonds yield a small profit, but many investors perceive them as risky.
 - **ד׳.** זה בדיוק הפוך. הסדר ei בא אחרי c שנשמעת ׳ס׳, והיא נמצאת במילה perceive, ולא במילה yield.
 
@@ -2567,6 +2579,8 @@ If the deadline passes, the buyer will ___ the deposit.
 
 **מיומנות** · איות: סיומות ומילים נפוצות
 
+**רמה** · מתקדמת
+
 ליד כל משפט מופיעה מילה אחת מתוכו. בחר את האיות הנכון שלה. ייתכן שהיא כבר כתובה נכון.
 
 | משפט | המילה | האיות הנכון |
@@ -2707,6 +2721,8 @@ If the deadline passes, the buyer will ___ the deposit.
 #### שאלה 6
 
 **מיומנות** · איות: מילים דומות
+
+**רמה** · מתקדמת
 
 בודק האיות לא סימן אף מילה בארבעת המשפטים האלה. ובכל זאת, באחד מהם כתובה מילה אמיתית במקום מילה אחרת שנשמעת דומה.
 
