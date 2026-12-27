@@ -53,9 +53,9 @@ export function FeedbackPage({ open }: { open?: string }) {
     return (
       <main className="page tool feedback-page">
         <BackBar title={one ? 'משוב' : 'סקירה'} top />
-        <p>
-          <a href="#/feedback">→ לכל המשובים</a>
-        </p>
+        <a className="btn small go" href="#/feedback">
+          <span aria-hidden="true">→</span> לכל המשובים
+        </a>
         {one ? <FeedbackItem f={one} /> : <Report />}
       </main>
     )
@@ -157,15 +157,14 @@ export function FeedbackItem({ f }: { f: FeedbackEntry }) {
   const course = findCourse(f.course)
   return (
     <article className="card feedback-item">
-      <p className="meta">
-        {course?.title ?? f.course}
+      <div className="feedback-head">
+        <span className="meta">{course?.title ?? f.course}</span>
         {f.lesson && (
-          <>
-            {' · '}
-            <a href={`#/${f.course}/lesson/${f.lesson}`}>לשיעור</a>
-          </>
+          <a className="btn small go" href={`#/${f.course}/lesson/${f.lesson}`}>
+            לשיעור <span aria-hidden="true">←</span>
+          </a>
         )}
-      </p>
+      </div>
       <div className="prose">
         <Paras text={f.prompt} />
       </div>

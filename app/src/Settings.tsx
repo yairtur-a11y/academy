@@ -189,8 +189,12 @@ function ReviewRow({ hasKey }: { hasKey: boolean }) {
         </p>
       )}
       <p className="meta">
-        {last ? `הסקירה האחרונה הגיעה ב-${last.getDate()}.${last.getMonth() + 1}.${last.getFullYear()}. ` : 'עוד לא הגיעה סקירה. '}
-        <a href="#/feedback">למסך הסקירה</a>
+        {last ? `הסקירה האחרונה הגיעה ב-${last.getDate()}.${last.getMonth() + 1}.${last.getFullYear()}.` : 'עוד לא הגיעה סקירה.'}
+      </p>
+      <p>
+        <a className="btn" href="#/feedback">
+          למסך המשובים
+        </a>
       </p>
       <button
         className="btn"

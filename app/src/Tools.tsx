@@ -118,7 +118,7 @@ export function GlossaryPage({ term }: { term?: string }) {
               <div className="prose">
                 <Blocks blocks={g.blocks} />
               </div>
-              <a className="meta g-link" href={href(`lesson/${g.lessonId}/0`)}>
+              <a className="btn small go" href={href(`lesson/${g.lessonId}/0`)}>
                 שיעור {g.lesson}: {getLesson(g.lessonId)?.title}
               </a>
               <AppearsIn ids={g.appearsIn} />
@@ -135,17 +135,14 @@ function AppearsIn({ ids, onGo }: { ids: string[]; onGo?: () => void }) {
   const list = ids.map((id) => getLesson(id)).filter((l): l is Lesson => !!l)
   if (!list.length) return null
   return (
-    <p className="meta appears-in">
-      מופיע גם ב:{' '}
-      {list.map((l, i) => (
-        <span key={l.id}>
-          {i > 0 && ', '}
-          <a href={href(`lesson/${l.id}/0`)} onClick={onGo} title={l.title}>
-            שיעור {l.number}
-          </a>
-        </span>
+    <div className="appears-in">
+      <span className="meta">מופיע גם ב:</span>
+      {list.map((l) => (
+        <a key={l.id} className="btn small go" href={href(`lesson/${l.id}/0`)} onClick={onGo} title={l.title}>
+          שיעור {l.number}
+        </a>
       ))}
-    </p>
+    </div>
   )
 }
 
@@ -268,8 +265,8 @@ export function SummariesPage() {
                         <p className="note-text">{p.summaries[id]}</p>
                       </div>
                     )}
-                    <a className="meta" href={href(`lesson/${id}/0`)}>
-                      לשיעור ←
+                    <a className="btn small go" href={href(`lesson/${id}/0`)}>
+                      לשיעור <span aria-hidden="true">←</span>
                     </a>
                   </div>
                 </details>
@@ -323,7 +320,7 @@ export function NotesPage() {
           const l = getLesson(id)!
           return (
             <article key={id} className="card note">
-              <a className="eyebrow" href={href(`lesson/${id}/0`)}>
+              <a className="btn small go" href={href(`lesson/${id}/0`)}>
                 שיעור {l.number}: {l.title}
               </a>
               <p className="note-text">{text}</p>

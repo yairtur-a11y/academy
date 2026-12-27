@@ -1032,9 +1032,12 @@ function AutoSend() {
   if (state === 'sent') return <p className="meta">היומן נשלח ל-Claude.</p>
   if (state === 'denied')
     return (
-      <p className="meta" role="status">
-        היומן לא נשלח, כי מפתח השליחה כבר לא מתקבל. <a href="#/settings">להחלפת המפתח בהגדרות</a>
-      </p>
+      <div role="status">
+        <p className="meta">היומן לא נשלח, כי מפתח השליחה כבר לא מתקבל.</p>
+        <a className="btn small go" href="#/settings">
+          להחלפת המפתח בהגדרות
+        </a>
+      </div>
     )
   if (state === 'failed') return <p className="meta">היומן לא נשלח הפעם. הוא יישלח בסוף השיעור הבא.</p>
   return null

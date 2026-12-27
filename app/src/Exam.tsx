@@ -247,13 +247,15 @@ function Preparation({ exam }: { exam: Exam }) {
 
 function LessonLinks({ items }: { items: { l: Lesson; note?: string }[] }) {
   return (
-    <ul className="exam-lessons">
+    <ul className="row-list">
       {items.map(({ l, note }) => (
         <li key={l.id}>
           <a href={href(`lesson/${l.id}/0`)}>
-            שיעור {l.number}: {l.title}
+            <span className="row-title">
+              שיעור {l.number}: {l.title}
+            </span>
+            {note && <span className="meta">{note}</span>}
           </a>
-          {note && <span className="meta">{note}</span>}
         </li>
       ))}
     </ul>

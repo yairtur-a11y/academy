@@ -169,6 +169,7 @@ h2 { font-size: 1.2rem; line-height: 1.4; }
   cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
 }
+a.btn { color: var(--ink); text-decoration: none; }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
 .btn.block { inline-size: 100%; }
 .btn:disabled { opacity: 0.45; cursor: default; }
@@ -514,7 +515,6 @@ bdi { unicode-bidi: isolate; }
 .g-entry dd { margin: 4px 0 0; }
 .g-entry .prose p { margin-block-end: 0.5em; }
 .en { font-weight: 500; font-size: 0.85em; color: var(--ink-2); }
-.g-link { color: var(--accent); text-decoration: none; }
 
 .term {
   font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
@@ -537,7 +537,6 @@ bdi { unicode-bidi: isolate; }
 }
 .segmented button[aria-pressed='true'], .segmented button[aria-checked='true'] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / 0.1); }
 
-.note a.eyebrow { text-decoration: none; }
 .note-text { margin: 6px 0 0; white-space: pre-wrap; }
 
 .top-actions { display: flex; gap: 6px; }
@@ -949,7 +948,7 @@ span.fill-cell.spell .fill-was { color: var(--ink-2); }
 .save-review.compact { min-inline-size: 40px; justify-content: center; padding: 6px; margin-block: 0.9em 0; }
 .save-review.on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 .save-review:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.appears-in a { color: var(--accent); }
+.appears-in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block-start: 8px; }
 
 /* summary from memory, recall cards in review */
 .recall-summary { text-align: start; }
@@ -1637,7 +1636,9 @@ html[data-reading='book'] .book-shell .page.lesson { padding-block-end: calc(110
 .socratic .option .option-btn:disabled { opacity: 1; }
 .btn.ghost { background: transparent; border-color: var(--line); }
 .btn.small { padding: 6px 12px; min-block-size: 36px; font-size: 0.92rem; }
-.linkbtn { background: none; border: 0; padding: 4px 0; color: var(--accent); font: inherit; font-size: 0.9rem; text-decoration: underline; cursor: pointer; }
+/* A small button that leads to another screen. Never a bare underlined link (Yair, 27.12.2026). */
+.btn.go { color: var(--accent); min-block-size: 44px; }
+.feedback-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; margin-block-end: 8px; }
 .packs { margin-block-start: 12px; border-block-start: 1px solid var(--line); padding-block-start: 10px; }
 .packs-file { display: inline-flex; align-items: center; cursor: pointer; margin-block: 6px; }
 .packs-list { padding-inline-start: 1.1em; margin: 6px 0; }
@@ -1763,10 +1764,9 @@ button.arg-claim:focus-visible { outline: 3px solid var(--accent); outline-offse
 .exam-clock { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .exam-clock.low { color: var(--wrong); }
 .exam-tabs { margin-block: 14px; }
-.exam-parts, .exam-lessons { list-style: none; padding: 0; margin: 8px 0 16px; }
-.exam-parts li, .exam-lessons li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block: 8px; border-block-end: 1px solid var(--line); }
-.exam-parts .meta, .exam-lessons .meta { flex: none; }
-.exam a.btn { text-decoration: none; }
+.exam-parts { list-style: none; padding: 0; margin: 8px 0 16px; }
+.exam-parts li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block: 8px; border-block-end: 1px solid var(--line); }
+.exam-parts .meta { flex: none; }
 .exam-rules { padding-inline-start: 1.2em; }
 .exam-rules li { margin-block: 6px; }
 .exam .question + .btn, .exam .question + .exam-ask { margin-block-start: 16px; }

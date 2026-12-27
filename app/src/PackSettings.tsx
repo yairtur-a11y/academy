@@ -63,7 +63,7 @@ export function PackSettings() {
                 {e.pack.reason} · עד {date(e.pack.validUntil)} · {Date.parse(e.pack.validUntil) <= now ? 'פג תוקף' : STATUS[e.status]}
               </span>
               {e.status === 'active' && (
-                <button className="linkbtn" onClick={() => rollback(id)}>
+                <button className="btn small" onClick={() => rollback(id)}>
                   בטל
                 </button>
               )}

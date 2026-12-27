@@ -139,7 +139,7 @@ export function SocraticCard({ seq }: { seq: Sequence }) {
       <div className="socratic-head">
         <p className="eyebrow">{LABEL[seq.purpose]}</p>
         {!ended && (
-          <button className="linkbtn" onClick={skip}>
+          <button className="btn ghost small" onClick={skip}>
             דלג וחזור לשיעור
           </button>
         )}
