@@ -1,19 +1,19 @@
 # שאלות המשך סוקרטיות ביחידה 9 - מחתימה לסגירה
 
-הקובץ מגדיר רצף אחד לכל שיעור תרגול ביחידה (שיעורים 56-62; שיעור 63 הוא מבדק). הפורמט מתואר ב-`app/scripts/socratic.mjs`. רק גוש `academy-socratic` נקרא. הטקסט שמחוצה לו מיועד לכותבים.
+הקובץ מגדיר רצף אחד לכל שיעור תרגול ביחידה (שיעורים 61-67; שיעור 68 הוא מבדק). הפורמט מתואר ב-`app/scripts/socratic.mjs`. רק גוש `academy-socratic` נקרא. הטקסט שמחוצה לו מיועד לכותבים.
 
 - **המיומנויות:** תנאים מתלים וראיות (56), מאמצים ונטל רגולטורי (57), תקופת הביניים ו-gun jumping (58), קריאת סעיף MAE (59), מימון הרכישה (60), ומפת האישורים הרגולטוריים (61-62).
 - **מיומנות של שיעור אחד:** רצף אחד שיש בו גם נימוק או שינוי עובדה בצעד בחירה או מספר, וגם כתיבה עצמית עם תשובת מופת ומחוון.
-- **מפת האישורים (61-62):** בשיעור 61 צעד אחורה אחרי הטעות הצפויה, שבודקים רק את ההון בהגדרת המיזוג. בשיעור 62 מקרה חדש וכתיבה.
-- **חישובים:** כל מספר נבדק פעמיים. 4 + 3.5 = 7.5 (שיעור 57). 60 × 95% = 57, 57 + 40 = 97, 95 + 4 = 99, 99 − 97 = 2, ובתרחיש הצפוי 60 × 97% = 58.2 ופער של 0.8 (שיעור 60). 20% − 12% = 8 נקודות אחוז (שיעור 59). 3 / 10 = 30% (שיעור 61).
+- **מפת האישורים (61-62):** בשיעור 66 צעד אחורה אחרי הטעות הצפויה, שבודקים רק את ההון בהגדרת המיזוג. בשיעור 67 מקרה חדש וכתיבה.
+- **חישובים:** כל מספר נבדק פעמיים. 4 + 3.5 = 7.5 (שיעור 62). 60 × 95% = 57, 57 + 40 = 97, 95 + 4 = 99, 99 − 97 = 2, ובתרחיש הצפוי 60 × 97% = 58.2 ופער של 0.8 (שיעור 65). 20% − 12% = 8 נקודות אחוז (שיעור 64). 3 / 10 = 30% (שיעור 66).
 
 ```academy-socratic
 {
   "sequences": [
     {
       "id": "ma.u09-conditions.late-request",
-      "lesson": "u09-l56",
-      "at": { "question": "u09-l56-q1", "on": "right" },
+      "lesson": "u09-l61",
+      "at": { "question": "u09-l61-q1", "on": "right" },
       "purpose": "whatif",
       "intro": "נחזור למקרה שבו המוכר פנה ללקוח בזמן ובמאמץ שנקבע, והלקוח סירב לתת הסכמה. עכשיו נשנה עובדה אחת, ואחר כך תייעץ לרוכשת מה לעשות.",
       "target": { "id": "ma.u09-conditions", "version": 1, "family": "condition-covenant" },
@@ -72,8 +72,8 @@
     },
     {
       "id": "ma.u09-efforts.excluded-plant",
-      "lesson": "u09-l57",
-      "at": { "question": "u09-l57-q2", "on": "right" },
+      "lesson": "u09-l62",
+      "at": { "question": "u09-l62-q2", "on": "right" },
       "purpose": "whatif",
       "intro": "נחזור לשאלה שבה הרשות מבקשת נכס קטן של הרוכש. עכשיו נחשב מה נספר בגבול כשהרשות מבקשת כמה דברים יחד, ואחר כך תייעץ למוכר.",
       "target": { "id": "ma.u09-efforts", "version": 1, "family": "remedy-cap" },
@@ -135,8 +135,8 @@
     },
     {
       "id": "ma.u09-interim.three-requests",
-      "lesson": "u09-l58",
-      "at": { "question": "u09-l58-q1", "on": "right" },
+      "lesson": "u09-l63",
+      "at": { "question": "u09-l63-q1", "on": "right" },
       "purpose": "transfer",
       "intro": "נחזור לבקשה של רוכש שמתחרה ביעד לאשר את המחיר בכל מכרז. עכשיו נבחין בין כמה בקשות שונות של רוכש כזה, ואחר כך תנסח תשובה למקרה חדש.",
       "target": { "id": "ma.u09-interim", "version": 1, "family": "protection-vs-control" },
@@ -190,8 +190,8 @@
     },
     {
       "id": "ma.u09-mae.carve-back",
-      "lesson": "u09-l59",
-      "at": { "question": "u09-l59-q4", "on": "right" },
+      "lesson": "u09-l64",
+      "at": { "question": "u09-l64-q4", "on": "right" },
       "purpose": "whatif",
       "intro": "נחזור להסכם שמחריג משבר ענפי, בלי חריג לחריג להשפעה בלתי מידתית. עכשיו נוסיף לו את החריג לחריג, ואחר כך תייעץ לרוכשת שרוצה לצאת מהעסקה.",
       "target": { "id": "ma.u09-mae", "version": 1, "family": "industry-carve-out" },
@@ -242,8 +242,8 @@
     },
     {
       "id": "ma.u09-financing.worst-case",
-      "lesson": "u09-l60",
-      "at": { "question": "u09-l60-q2", "on": "right" },
+      "lesson": "u09-l65",
+      "at": { "question": "u09-l65-q2", "on": "right" },
       "purpose": "whatif",
       "intro": "נחזור להסכם רכישה בלי תנאי מימון, כשלמכתב הבנק יש תנאים משלו. עכשיו נחשב את פער המימון בתרחיש הגרוע, ואחר כך תנסח את הדרישות של המוכר.",
       "target": { "id": "ma.u09-financing", "version": 1, "family": "net-cash" },
@@ -310,8 +310,8 @@
     },
     {
       "id": "ma.u09-approvals.each-alternative",
-      "lesson": "u09-l61",
-      "at": { "question": "u09-l61-q1", "option": "a", "on": "wrong" },
+      "lesson": "u09-l66",
+      "at": { "question": "u09-l66-q1", "option": "a", "on": "wrong" },
       "purpose": "step",
       "intro": "לפני הניסיון השני, נעצור על השער הראשון: מה בודקים בהגדרה של מיזוג בסעיף 1 לחוק התחרות הכלכלית.",
       "target": { "id": "ma.u09-approvals", "version": 1, "family": "merger-definition" },
@@ -346,8 +346,8 @@
     },
     {
       "id": "ma.u09-approvals.cloud-access",
-      "lesson": "u09-l62",
-      "at": { "question": "u09-l62-q2", "on": "done" },
+      "lesson": "u09-l67",
+      "at": { "question": "u09-l67-q2", "on": "done" },
       "purpose": "transfer",
       "intro": "נחזור למסמך צד שמעביר זכויות בידע לחברת האם הזרה. עכשיו נבחן כמה פעולות שונות בעסקה כזו, ואחר כך תכתוב ללקוחה מה צריך לקרות לפני שהגישה נפתחת.",
       "target": { "id": "ma.u09-approvals", "version": 1, "family": "approval-tracks" },
@@ -398,9 +398,9 @@
     },
     {
       "id": "ma.u09-conditions.outside-date-step",
-      "lesson": "u09-l56",
+      "lesson": "u09-l61",
       "at": {
-        "question": "u09-l56-q5",
+        "question": "u09-l61-q5",
         "option": "a",
         "on": "wrong"
       },
@@ -442,9 +442,9 @@
     },
     {
       "id": "ma.u09-efforts.measure-step",
-      "lesson": "u09-l57",
+      "lesson": "u09-l62",
       "at": {
-        "question": "u09-l57-q4",
+        "question": "u09-l62-q4",
         "option": "a",
         "on": "wrong"
       },
@@ -486,9 +486,9 @@
     },
     {
       "id": "ma.u09-interim.clean-team-step",
-      "lesson": "u09-l58",
+      "lesson": "u09-l63",
       "at": {
-        "question": "u09-l58-q4",
+        "question": "u09-l63-q4",
         "option": "b",
         "on": "wrong"
       },
@@ -529,9 +529,9 @@
     },
     {
       "id": "ma.u09-mae.other-covenants-step",
-      "lesson": "u09-l59",
+      "lesson": "u09-l64",
       "at": {
-        "question": "u09-l59-q5",
+        "question": "u09-l64-q5",
         "option": "a",
         "on": "wrong"
       },
@@ -573,9 +573,9 @@
     },
     {
       "id": "ma.u09-financing.fee-trigger-step",
-      "lesson": "u09-l60",
+      "lesson": "u09-l65",
       "at": {
-        "question": "u09-l60-q4",
+        "question": "u09-l65-q4",
         "option": "a",
         "on": "wrong"
       },
