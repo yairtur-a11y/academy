@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 import { compileInterludes } from '../scripts/interludes.mjs'
 import { compileSocratic } from '../scripts/socratic.mjs'
 import { coverage, readSkills } from '../scripts/coverage.mjs'
-import { decide, dayOf, type InterludePlan } from '../src/interlude-core.ts'
+import { decide, dayOf, type InterludePlan } from '../src/memory/interlude-core.ts'
 
 const built = (id: string) => JSON.parse(readFileSync(new URL(`../src/content/courses/${id}.json`, import.meta.url), 'utf8'))
 const EN = built('english-2')

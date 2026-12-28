@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { answerOk, oneAnswer, rowNotes, spellingSlip } from '../src/table-core.ts'
+import { answerOk, oneAnswer, rowNotes, spellingSlip } from '../src/lesson/table-core.ts'
 
 test('one accepted answer, or several of them together, is right', () => {
   assert.ok(answerOk('hire / should hire', 'Hire'))

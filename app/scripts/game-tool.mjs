@@ -1,10 +1,10 @@
 // ```game — a decision against an opponent that reacts (docs/authoring-guide.md, "משחק מול יריב").
 // Three shapes: טבלה (both choose together), מהלכים (in turns), הצעה (a number or a package).
 // The converter works out by itself what the author claims ("יציב", "צפוי", "הכי טוב" …) and stops the build
-// when the claim is wrong, so a wrong number never reaches the learner. The rules are in src/game-core.ts.
+// when the claim is wrong, so a wrong number never reaches the learner. The rules are in src/tools/game-core.ts.
 // `t` holds what the converter already has: { blocksFrom, fields, fail, compile, options }.
 
-import { MAX_ROUNDS, alwaysBetter, averageOf, best, bestOffers, bestPack, dealPay, offersOf, pileTree, playTree, priceFrom, stablePairs } from '../src/game-core.ts'
+import { MAX_ROUNDS, alwaysBetter, averageOf, best, bestOffers, bestPack, dealPay, offersOf, pileTree, playTree, priceFrom, stablePairs } from '../src/tools/game-core.ts'
 
 const LINES = [
   'צורה', 'שמות', 'יחידה', 'סבבים', 'סיכוי לסבב נוסף', 'סוף', 'יריב', 'טעות בסבב', 'תוצאות הצד השני', 'הגרלה', 'השוואה', 'שרשרת',

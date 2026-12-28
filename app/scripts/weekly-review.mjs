@@ -9,8 +9,8 @@
 import { courseNames } from './course-names.mjs'
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { DIGEST_FIELDS, buildDigest } from '../src/review-digest.ts'
-import { reviewDraft, weeklyReview } from '../src/review-signals.ts'
+import { DIGEST_FIELDS, buildDigest } from '../src/teacher/review-digest.ts'
+import { reviewDraft, weeklyReview } from '../src/teacher/review-signals.ts'
 
 const [, , cmd, ...args] = process.argv
 const fail = (m) => {

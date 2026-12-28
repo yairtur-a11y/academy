@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { searchCourse } from '../scripts/search-index.mjs'
-import { decode, hitPath, parseFind, parseQuery, ranges, search, snippetOf, type SearchCourse } from '../src/search-core.ts'
+import { decode, hitPath, parseFind, parseQuery, ranges, search, snippetOf, type SearchCourse } from '../src/screens/search-core.ts'
 
 const read = (f: string) => JSON.parse(readFileSync(new URL(`../src/content/${f}`, import.meta.url), 'utf8'))
 const index: SearchCourse[] = read('search.json')

@@ -9,9 +9,9 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { answersFile, checkResult, emptyInbox, isDevice, putFile, takeIn, type OpenAnswer, type Repo } from '../src/review-channel-core.ts'
-import { dayOf, decide, type InterludePlan } from '../src/interlude-core.ts'
-import { grade, shownOrder, unitClash, type Sequence } from '../src/socratic-core.ts'
+import { answersFile, checkResult, emptyInbox, isDevice, putFile, takeIn, type OpenAnswer, type Repo } from '../src/teacher/review-channel-core.ts'
+import { dayOf, decide, type InterludePlan } from '../src/memory/interlude-core.ts'
+import { grade, shownOrder, unitClash, type Sequence } from '../src/memory/socratic-core.ts'
 
 const built = (id: string) => JSON.parse(readFileSync(new URL(`../src/content/courses/${id}.json`, import.meta.url), 'utf8'))
 const answer = (over: Partial<OpenAnswer> = {}): OpenAnswer => ({

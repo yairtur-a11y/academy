@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { boldColon, splitEnglishQuotes, splitLeadIn } from '../src/lead-in.ts'
+import { boldColon, splitEnglishQuotes, splitLeadIn } from '../src/ui/lead-in.ts'
 
 test('the sentence that introduces an example is split from the explanation before it', () => {
   assert.deepEqual(splitLeadIn('אבל אותו פרט יכול להיות חלק מנימוק בטיעון אחר. נניח שהמזכירה הייתה כותבת:'), {

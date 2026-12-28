@@ -5,11 +5,11 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import vm from 'node:vm'
-import { isKnownProgressFile } from '../src/sync-core.ts'
-import { JOURNAL_KEY, PROGRESS_KEY, parseEnvelope, planMemory, readJournal, recover, recoverAlone, restoreAlone, restoreBoth, type Journal, type Locks } from '../src/journal.ts'
-import { recoverAtStart } from '../src/recovery.ts'
-import { memoryStore, type Alignment, type MemoryStore } from '../src/memory-db.ts'
-import { newId, type MemoryEvent } from '../src/memory-core.ts'
+import { isKnownProgressFile } from '../src/storage/sync-core.ts'
+import { JOURNAL_KEY, PROGRESS_KEY, parseEnvelope, planMemory, readJournal, recover, recoverAlone, restoreAlone, restoreBoth, type Journal, type Locks } from '../src/storage/journal.ts'
+import { recoverAtStart } from '../src/storage/recovery.ts'
+import { memoryStore, type Alignment, type MemoryStore } from '../src/memory/memory-db.ts'
+import { newId, type MemoryEvent } from '../src/memory/memory-core.ts'
 
 // ---------- a device: localStorage and the memory, with a cut (the page dies), a full disk or a lost write ----------
 
@@ -244,7 +244,7 @@ test('envelope: a newer version or unknown field is refused as newer; a broken o
 // ---------- progress.ts in a page: several tabs, the restore hold, and what the sync sends ----------
 
 const source = stripTypeScriptTypes(
-  readFileSync(new URL('../src/progress.ts', import.meta.url), 'utf8').replace(/^import .*$/gm, '').replace(/^export /gm, ''),
+  readFileSync(new URL('../src/storage/progress.ts', import.meta.url), 'utf8').replace(/^import .*$/gm, '').replace(/^export /gm, ''),
 )
 const NAMES = 'finishRestore,update,setNote,openCourseProgress,progressIn,syncPayload,mergeRemote,readBackup,prepareApply,applyBackup,backupProgress,getStorageProblem,unreadableText,resetProgress'
 type Api = Record<string, (...a: any[]) => any> // eslint-disable-line @typescript-eslint/no-explicit-any

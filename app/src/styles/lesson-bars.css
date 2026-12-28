@@ -1,0 +1,195 @@
+/* ---------- lesson bars (14.12.2026): a steel blue top bar and a floating white steps card ---------- */
+
+/* Top bar: steel blue across the whole width, white text and icons, buttons without frames. */
+.lesson-top, .desk-bar.in-lesson { background: var(--band); color: #fff; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.lesson-top .top-kicker, .desk-bar.in-lesson .top-kicker { color: rgb(255 255 255 / 0.78); font-weight: 500; }
+.lesson-top .top-name, .desk-bar.in-lesson .top-name { color: #fff; font-weight: 700; }
+.lesson-top .icon-btn, .desk-bar.in-lesson .icon-btn { background: transparent; border: 0; color: #fff; box-shadow: none; }
+.lesson-top .icon-btn:hover, .desk-bar.in-lesson .icon-btn:hover { background: rgb(255 255 255 / 0.14); }
+.lesson-top .icon-btn:focus-visible, .desk-bar.in-lesson .icon-btn:focus-visible { outline-color: #fff; }
+
+/* Steps: a white card floating over the page, as wide as the reading column. */
+.lesson-shell .stepper {
+  margin: 10px auto 6px; inline-size: calc(100% - 24px); max-inline-size: calc(var(--measure) + 32px); box-sizing: border-box;
+  inset-block-start: calc(var(--lesson-top-h, 60px) + env(safe-area-inset-top) + 8px);
+  background: var(--surface); border: 0; border-radius: 18px;
+  box-shadow: 0 1px 2px rgb(29 52 71 / 0.06), 0 8px 24px rgb(29 52 71 / 0.10);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  overflow: visible; /* the tabs scroll inside the list instead */
+}
+/* While scrolling, the gap above the card is page colour, so text never shows between the bars. */
+.lesson-shell .stepper::before {
+  content: ''; position: absolute; z-index: -1; inset-inline: -12px; /* the card's side margin on a phone, so the page never scrolls sideways */ inset-block-end: 100%; block-size: 16px; background: var(--bg);
+}
+.lesson-shell .stepper ol { padding: 8px 10px 12px; justify-content: center; overflow-x: auto; scrollbar-width: none; }
+.lesson-shell .step-chip { border: 0; background: transparent; text-decoration: none; padding-inline: 14px; }
+.lesson-shell .step-chip.current { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.lesson-shell .read-progress { inset-inline: 18px; border-radius: 3px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .lesson-shell .stepper { box-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35); } }
+:root[data-theme='dark'] .lesson-shell .stepper { box-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35); }
+
+@media (min-width: 900px) and (hover: hover) {
+  .lesson-shell .stepper { inset-block-start: calc(var(--desk-h) + 14px); margin-block: 14px 8px; padding: 10px 12px 16px; column-gap: 8px; inline-size: auto; }
+  .lesson-shell .stepper ol { padding: 0; }
+  .lesson-shell .stepper::before { inset-inline: -24px; }
+  .lesson-shell .step-side .btn { padding-inline: 16px; }
+  .lesson-shell .step-side:first-child .btn { border: 0; background: transparent; }
+  .lesson-shell .step-side:first-child .btn:not(:disabled):hover { background: var(--accent-soft); }
+}
+
+/* Computer only: the lesson tab bar slides up behind the fixed top bar while you read (useAutoHideNav).
+   It keeps its place in the page flow, so the text never moves. While it is hidden, a copy of the
+   reading-progress line sits under the top bar. On a phone the bar never hides. */
+.read-progress.desk { display: none; }
+@media (min-width: 900px) and (hover: hover) {
+  /* The bar slides by moving its sticky offset, not with transform or opacity: those put it on its own GPU
+     layer, and Chrome draws such a layer's text soft until it re-renders it a few seconds later. */
+  .stepper { transition: inset-block-start 0.2s ease; }
+  .lesson-shell .stepper.nav-hidden { inset-block-start: calc(var(--desk-h) - 140px); pointer-events: none; }
+  .lesson-shell .read-progress.desk {
+    display: block; position: fixed; z-index: 19; inset-block-start: var(--desk-h); inset-inline: 0; border-radius: 0;
+  }
+}
+@media (min-width: 900px) and (hover: hover) and (prefers-reduced-motion: reduce) {
+  .stepper { transition: none; }
+}
+
+/* Computer: on the question screens, previous and next also sit at the bottom, not only in the top bar. The bar stays
+   in place, as on a phone: an explanation that opens after the answer must not push it down (24.12.2026). */
+@media (min-width: 900px) and (hover: hover) {
+  .step-nav.at-questions {
+    display: flex; padding-block: 10px;
+    padding-inline: max(16px, calc((100% - var(--measure)) / 2 + 16px));
+  }
+}
+
+/* a details title is one text block, so an English word inside it stays in the line */
+.disclosure > summary > .summary-text, .step-title > .summary-text { flex: 1; min-inline-size: 0; }
+
+/* Computer (15.12.2026): previous and next are one size, framed alike, and sit on the same line as the tabs.
+   Under the questions they are the same small size, not half the column each. */
+@media (min-width: 900px) and (hover: hover) {
+  .lesson-shell .step-side .btn,
+  .step-nav.at-questions .btn {
+    flex: none; min-block-size: 38px; block-size: 38px; inline-size: auto; min-inline-size: 110px; padding: 0 14px; white-space: nowrap;
+    font-size: 0.95rem; box-shadow: none;
+  }
+  .lesson-shell .step-side:first-child .btn { border: 1px solid var(--line); background: var(--surface); }
+  .lesson-shell .step-side:first-child .btn:not(:disabled):hover { background: var(--accent-soft); border-color: var(--accent); }
+  .lesson-shell .step-side .btn:not(:disabled):active, .step-nav.at-questions .btn:not(:disabled):active { transform: none; }
+  .lesson-shell .step-chip { min-block-size: 38px; }
+  .lesson-shell .stepper { padding-block: 10px 16px; }
+  .step-nav.at-questions { justify-content: space-between; }
+}
+
+/* An English word inside Hebrew text: Latin lowercase is shorter than Hebrew letters at the same size,
+   so it is enlarged a little, by a factor measured for the font on screen (matchLatinSize in App.tsx).
+   line-height 1 keeps the slightly larger word from making its line taller.
+   Only inside right-to-left text: an all-English block has no Hebrew to match.
+*/
+:dir(rtl) > .latin { font-size: calc(1em * var(--latin-scale, 1)); line-height: 1; }
+
+/* Feedback on several options (15.12.2026): each option is its own paragraph, opening with its letter
+   and whether it is right, with room between them. An English sentence inside stands on its own line,
+   left to right, so it is never lost in the Hebrew around it. */
+.option-why { display: flex; flex-direction: column; gap: 12px; margin-block: 8px 12px; }
+.option-why .verdict-why { margin: 0; }
+.option-why .why-label { color: var(--ink); }
+.option-why:not(.one) .verdict-why bdi.latin.sentence {
+  display: block; direction: ltr; text-align: left; unicode-bidi: isolate;
+  font-size: 1em; line-height: inherit; margin-block: 4px;
+}
+.tool-explain .option-why { margin-block: 4px 16px; }
+
+/* Typography (15.12.2026): Rubik everywhere, text 400, light stress 500, titles and labels 600-700.
+   800 is not loaded, so nothing asks for it (a missing weight is drawn as a smeared fake bold). */
+body { font-weight: 400; font-synthesis-weight: none; }
+.score-num, .box-n, .tt-cell { font-weight: 700; }
+
+/* Practice tables: the same size as the text around them, a darker ink, and cells to type in that read
+   clearly as fields. */
+.tt-wrap table, .truth-table, .truth-table thead th { font-size: 1rem; }
+.fill-table td, .fill-table th, .truth-table td.tt-given { color: var(--table-ink); font-weight: 500; }
+.fill-table thead th { color: var(--table-ink); font-weight: 600; }
+.fill-cell { border: 1.5px solid var(--field-line); color: var(--table-ink); }
+.fill-cell:focus { border-color: var(--accent); }
+.cell-choice { border: 1.5px solid var(--field-line); font-size: 1rem; color: var(--table-ink); font-weight: 500; }
+.choice-text { color: var(--table-ink); font-weight: 500; }
+/* On a screen with one device pixel per CSS pixel the browser rounds 1.5px down to 1px, which loses the
+   stronger outline; there the cells get 2px. Sharper screens (iPhone, Retina) draw 1.5px as it is. */
+@media (max-resolution: 1.49dppx) {
+  .fill-cell, .cell-choice { border-width: 2px; }
+}
+
+/* Lesson title in three lines (15.12.2026): unit and lesson number small, the Hebrew name large and bold,
+   and an optional English subtitle smaller, regular weight, left to right. Kept tight so the bar stays low
+   on a phone; the steps card below moves down by the extra line (--lesson-top-h). */
+.lesson-shell.has-sub { --lesson-top-h: 74px; }
+/* Phone: the buttons leave the title too narrow a column for the English line, so it runs under them,
+   across the whole bar, centred. Unit and lesson number and the Hebrew name stay between the buttons. */
+.lesson-shell.has-sub .lesson-top {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto auto;
+  align-items: center; column-gap: 6px; row-gap: 0; padding-block-end: 6px;
+}
+.lesson-shell.has-sub .lesson-top .top-title { display: contents; }
+.lesson-shell.has-sub .lesson-top .top-actions { grid-row: 1 / 3; }
+.lesson-shell.has-sub .lesson-top .top-kicker { grid-column: 2; grid-row: 1; text-align: center; align-self: end; }
+.lesson-shell.has-sub .lesson-top .top-name { grid-column: 2; grid-row: 2; text-align: center; align-self: start; }
+.lesson-shell.has-sub .lesson-top .top-sub { grid-column: 1 / -1; grid-row: 3; text-align: center; margin-block-start: 1px; }
+.lesson-top .top-title { line-height: 1.2; }
+.top-sub {
+  display: block; font-size: 0.68rem; font-weight: 400; line-height: 1.25; letter-spacing: 0.01em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; unicode-bidi: isolate;
+}
+.lesson-top .top-sub, .desk-bar.in-lesson .top-sub { color: rgb(255 255 255 / 0.82); }
+.lesson-head .lesson-sub {
+  margin: -0.35em 0 10px; font-size: 1rem; font-weight: 400; color: var(--ink-2); text-align: right; letter-spacing: 0.01em;
+}
+@media (min-width: 900px) and (hover: hover) {
+  .desk-title { line-height: 1.15; }
+  .desk-title .top-kicker { font-size: 0.8rem; }
+  .desk-title .top-name { font-size: 1.3rem; }
+  .desk-title .top-sub { font-size: 0.85rem; margin-block-start: 1px; }
+}
+/* A computer shows the lesson name in the fixed top bar only; the phone bar above stays hidden there. */
+@media (min-width: 900px) and (hover: hover) {
+  .lesson-shell.has-sub .lesson-top { display: none; }
+}
+
+/* Sharp text in the bars on a computer (15.12.2026).
+   Chrome draws a fixed or sticky element on a layer of its own. When that layer is not fully opaque
+   (the floating card has rounded corners and a shadow), or sits on half a pixel (the card was centred
+   in an odd-width page), its text loses the sub-pixel smoothing the page text has, and looks soft.
+   So on a computer the sticky part is a full-width strip in the page colour, starting at x = 0 and with
+   nothing painted outside it; the white card sits inside it and does not stick by itself. At rest
+   nothing in either bar is transformed or animated, and the white text is fully opaque.
+   On a phone the dock is display: contents, so the card works exactly as before. */
+.stepper-dock { display: contents; }
+@media (min-width: 900px) and (hover: hover) {
+  .lesson-shell .stepper-dock {
+    display: block; position: sticky; z-index: 4; inset-block-start: var(--desk-h);
+    background: var(--bg); padding: 14px 12px 8px; overflow: clip; /* 14 + card + 8: the same room as before */
+    transition: inset-block-start 0.2s ease;
+  }
+  .lesson-shell .stepper-dock.nav-hidden { inset-block-start: calc(var(--desk-h) - 140px); pointer-events: none; }
+  .lesson-shell .stepper-dock .stepper,
+  .lesson-shell .stepper-dock .stepper.nav-hidden {
+    position: relative; inset-block-start: auto; margin: 0 auto; transition: none; pointer-events: auto;
+    /* a shadow that stays inside the strip, so the strip stays one opaque rectangle */
+    box-shadow: 0 1px 2px rgb(29 52 71 / 0.08), 0 2px 6px rgb(29 52 71 / 0.10);
+  }
+  .lesson-shell .stepper-dock .stepper::before { display: none; }
+  .desk-bar.in-lesson .top-kicker, .desk-bar.in-lesson .top-sub { color: #fff; }
+  /* 600 keeps the letters of the name open at this size; 700 filled them in on a standard screen. */
+  .desk-bar.in-lesson .top-name { font-weight: 600; }
+}
+@media (min-width: 900px) and (hover: hover) and (prefers-reduced-motion: reduce) {
+  .lesson-shell .stepper-dock { transition: none; }
+}
+@media (min-width: 900px) and (hover: hover) and (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .lesson-shell .stepper-dock .stepper { box-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 3px 10px rgb(0 0 0 / 0.3); }
+}
+@media (min-width: 900px) and (hover: hover) {
+  :root[data-theme='dark'] .lesson-shell .stepper-dock .stepper { box-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 3px 10px rgb(0 0 0 / 0.3); }
+}
+

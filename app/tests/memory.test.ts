@@ -2,9 +2,9 @@
 // Synthetic data only. No browser, no real storage, no network.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { merge, project, type MemoryEvent } from '../src/memory-core.ts'
-import { memoryStore, type MemoryStore } from '../src/memory-db.ts'
-import { recorder, type Deps, type Task } from '../src/memory-record.ts'
+import { merge, project, type MemoryEvent } from '../src/memory/memory-core.ts'
+import { memoryStore, type MemoryStore } from '../src/memory/memory-db.ts'
+import { recorder, type Deps, type Task } from '../src/memory/memory-record.ts'
 
 const TARGET = { target: 't1', version: 1, family: 'f' }
 function setup(over: Partial<Deps> = {}, shared?: ReturnType<typeof memoryStore>) {

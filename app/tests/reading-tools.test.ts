@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { parseEffect } from '../scripts/reading-tools.mjs'
-import { asksMissing, directionOf, judgeRead, readyToCheck, toggleRow, valueBefore } from '../src/tools-core.ts'
+import { asksMissing, directionOf, judgeRead, readyToCheck, toggleRow, valueBefore } from '../src/tools/tools-core.ts'
 
 const demo = JSON.parse(readFileSync(new URL('../src/content/courses/tools-demo.json', import.meta.url), 'utf8'))
 const tools = demo.lessons

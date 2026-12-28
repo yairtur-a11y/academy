@@ -4,7 +4,7 @@
 
 ## 1. איך זה עובד
 
-1. `app/src/teacher-core.ts` ו-`questions.ts` שומרים את השאלה במכשיר, ו-`review-channel.ts` שולח אותה ל-`review/inbox/<מכשיר>/questions.json`.
+1. `app/src/teacher/teacher-core.ts` ו-`questions.ts` שומרים את השאלה במכשיר, ו-`review-channel.ts` שולח אותה ל-`review/inbox/<מכשיר>/questions.json`.
 2. ה-workflow `auto-feedback.yml` במאגר הפרטי מריץ `node scripts/teacher.mjs <מאגר>`.
 3. התשובות נכתבות ל-`review/outbox/teacher.json` (60 האחרונות, מה שהאפליקציה קוראת) ול-`review/teacher/replies.json` (כולן, וכך יודעים מה כבר נענה).
 4. שאלה שלא נענתה מחכה לריצה הבאה. אחרי חצי שעה מופיע באפליקציה כפתור ״לשלוח שוב״, והוא לא יוצר כפילות.

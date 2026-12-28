@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { parseTimeline } from '../scripts/timeline.mjs'
-import { branchesMet, join, linksOf, rows, startYear } from '../src/timeline-core.ts'
+import { branchesMet, join, linksOf, rows, startYear } from '../src/screens/timeline-core.ts'
 
 const lessons = [1, 2, 3].map((n) => ({ id: `l${n}`, number: n }))
 const GOOD = `# ציר

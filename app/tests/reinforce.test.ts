@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import type { Lesson, Question, Unit } from '../src/content.ts'
-import { mergeRecords, nextRecord, recordsOf, reinforceKey, roundQuestions, sectionsFor, unitOver, weakSkills, withoutExercises, type Learned, type OpenFeedback, type Reinforce, type SkillRecords } from '../src/reinforce-core.ts'
+import { mergeRecords, nextRecord, recordsOf, reinforceKey, roundQuestions, sectionsFor, unitOver, weakSkills, withoutExercises, type Learned, type OpenFeedback, type Reinforce, type SkillRecords } from '../src/practice/reinforce-core.ts'
 // @ts-expect-error a build script, without types
 import { compileReinforce, takeMarks } from '../scripts/reinforce.mjs'
 

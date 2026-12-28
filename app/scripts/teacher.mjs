@@ -9,7 +9,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { MAX_REPLY, readQuestions, repliesFile } from '../src/teacher-core.ts'
+import { MAX_REPLY, readQuestions, repliesFile } from '../src/teacher/teacher-core.ts'
 import { askClaude, lessonText } from './claude-text.mjs'
 import { answerLog, inbox } from './run-data.mjs'
 

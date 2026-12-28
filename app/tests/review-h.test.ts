@@ -8,9 +8,9 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { memoryStore } from '../src/memory-db.ts'
-import { recorder } from '../src/memory-record.ts'
-import { targetIn, type InterludePlan } from '../src/interlude-core.ts'
+import { memoryStore } from '../src/memory/memory-db.ts'
+import { recorder } from '../src/memory/memory-record.ts'
+import { targetIn, type InterludePlan } from '../src/memory/interlude-core.ts'
 import {
   answersFile,
   checkAnswer,
@@ -34,7 +34,7 @@ import {
   type OpenAnswer,
   type ReviewInbox,
   type ReviewResult,
-} from '../src/review-channel-core.ts'
+} from '../src/teacher/review-channel-core.ts'
 
 const RUN = fileURLToPath(new URL('../scripts/weekly-run.mjs', import.meta.url))
 const LOGIC = JSON.parse(readFileSync(new URL('../src/content/courses/logic.json', import.meta.url), 'utf8'))

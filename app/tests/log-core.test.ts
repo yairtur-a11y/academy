@@ -1,7 +1,7 @@
-// What the answer log keeps on the device and what it sends (src/log-core.ts).
+// What the answer log keeps on the device and what it sends (src/storage/log-core.ts).
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { trimLog, unsent } from '../src/log-core.ts'
+import { trimLog, unsent } from '../src/storage/log-core.ts'
 
 const e = (t: string) => ({ t })
 const day = (n: number) => new Date(Date.parse('2027-01-01T10:00:00.000Z') + n * 86_400_000).toISOString()

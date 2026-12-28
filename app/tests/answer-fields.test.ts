@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { joinAnswers, numberedTail, splitAnswers } from '../src/answer-fields.ts'
+import { joinAnswers, numberedTail, splitAnswers } from '../src/lesson/answer-fields.ts'
 
 test('a prompt that ends with numbered questions is split into lead and questions', () => {
   const r = numberedTail('מקרה מהעבודה.\n\nענה על השאלות:\n\n1. מה היית בודק?\n2. איזו עובדה?\n3. למה?')

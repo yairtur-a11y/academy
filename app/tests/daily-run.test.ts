@@ -6,7 +6,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { emptyInbox, MAX_RECENT, readRecent, recentFile, takeIn, unread, type ReviewResult } from '../src/review-channel-core.ts'
+import { emptyInbox, MAX_RECENT, readRecent, recentFile, takeIn, unread, type ReviewResult } from '../src/teacher/review-channel-core.ts'
 import { examRepo } from './fixtures/exam-run.ts'
 
 const RUN = fileURLToPath(new URL('../scripts/weekly-run.mjs', import.meta.url))

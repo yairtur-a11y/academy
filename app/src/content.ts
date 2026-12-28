@@ -1,10 +1,10 @@
-import type { Timeline } from './timeline-core.ts'
+import type { Timeline } from './screens/timeline-core.ts'
 import catalogRaw from './content/catalog.json'
-import type { InterludePlan } from './interlude-core.ts'
-import type { Exam } from './exam-core.ts'
-import type { Sequence } from './socratic-core.ts'
-import type { Reinforce } from './reinforce-core.ts'
-import { openCourseProgress, type CourseProgress } from './progress'
+import type { InterludePlan } from './memory/interlude-core.ts'
+import type { Exam } from './practice/exam-core.ts'
+import type { Sequence } from './memory/socratic-core.ts'
+import type { Reinforce } from './practice/reinforce-core.ts'
+import { openCourseProgress, type CourseProgress } from './storage/progress'
 
 export type Block =
   | { t: 'p'; text: string }
@@ -24,7 +24,7 @@ export type Option = { id: string; label: string; text: string }
 /** `choices`: a blank answered by tapping one of these options instead of typing (the right one is `v`). */
 export type TableCell = { text: string; blank: boolean; v?: string; choices?: string[] }
 
-export { acceptedValues, normalizeCell } from './table-core.ts'
+export { acceptedValues, normalizeCell } from './lesson/table-core.ts'
 
 export type Question = {
   id: string

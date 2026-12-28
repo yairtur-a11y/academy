@@ -6,10 +6,10 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { compileInterludes } from '../scripts/interludes.mjs'
-import { dayOf, decide, evidence, offerIn, spacedChoice, targetIn, typedRight, type InterludePlan } from '../src/interlude-core.ts'
-import { memoryStore } from '../src/memory-db.ts'
-import { recorder } from '../src/memory-record.ts'
-import { assignShows } from '../src/review-select.ts'
+import { dayOf, decide, evidence, offerIn, spacedChoice, targetIn, typedRight, type InterludePlan } from '../src/memory/interlude-core.ts'
+import { memoryStore } from '../src/memory/memory-db.ts'
+import { recorder } from '../src/memory/memory-record.ts'
+import { assignShows } from '../src/practice/review-select.ts'
 
 const built = (id: string) => JSON.parse(readFileSync(new URL(`../src/content/courses/${id}.json`, import.meta.url), 'utf8'))
 const EN: InterludePlan = built('english-2').interludes
@@ -46,7 +46,7 @@ function learner(plan: InterludePlan, course: string) {
     get session() {
       return session
     },
-    /** A practice question as Lesson.tsx records it: each try an attempt; the try after feedback is 'hint'. */
+    /** A practice question as LessonQuestions.tsx records it: each try an attempt; the try after feedback is 'hint'. */
     async practice(item: string, tries: boolean[]) {
       for (const [i, right] of tries.entries()) {
         tick()

@@ -7,7 +7,7 @@ import { parseGame } from '../scripts/game-tool.mjs'
 import {
   MAX_ROUNDS, averageOf, bestOffers, bestPack, chain, deck, pileTree, playTable, playTalk, playTree, priceFrom, roundsOf, stablePairs, totals, tryPlan, worth,
   type MoveTree, type Offer, type Rival, type Table,
-} from '../src/game-core.ts'
+} from '../src/tools/game-core.ts'
 
 type Any = any // the demo course is plain JSON
 const demo = JSON.parse(readFileSync(new URL('../src/content/courses/tools-demo.json', import.meta.url), 'utf8'))

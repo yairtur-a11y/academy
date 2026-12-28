@@ -7,7 +7,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { compilePlan } from '../scripts/pathways.mjs'
-import { reviewVersions, type Located, type ReviewState } from '../src/review-select.ts'
+import { reviewVersions, type Located, type ReviewState } from '../src/practice/review-select.ts'
 import type { Lesson } from '../src/content.ts'
 
 const APP = fileURLToPath(new URL('..', import.meta.url))
@@ -183,7 +183,7 @@ test('converter: add a plan, reject a bad one without touching the output, remov
     cpSync(join(ROOT, 'courses'), join(tmp, 'courses'), { recursive: true })
     cpSync(join(APP, 'scripts'), join(tmp, 'app', 'scripts'), { recursive: true })
     // The converter shares these rules with the screen: paragraphs (proofreading), and the games with their formulas.
-    for (const f of ['paragraphs.ts', 'game-core.ts', 'argument-core.ts', 'timeline-core.ts', 'formula.ts']) cpSync(join(APP, 'src', f), join(tmp, 'app', 'src', f))
+    for (const f of ['ui/paragraphs.ts', 'tools/game-core.ts', 'tools/argument-core.ts', 'screens/timeline-core.ts', 'tools/formula.ts']) cpSync(join(APP, 'src', f), join(tmp, 'app', 'src', f))
     const out = join(tmp, 'app', 'src', 'content')
     const build = () => execFileSync(process.execPath, [join(tmp, 'app', 'scripts', 'build-content.mjs')], { cwd: join(tmp, 'app'), stdio: 'pipe' })
     const snapshot = () =>

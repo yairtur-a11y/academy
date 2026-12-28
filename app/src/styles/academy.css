@@ -1,0 +1,55 @@
+/* ---------- academy home: course catalog ---------- */
+.draft-tag {
+  margin-inline-start: 8px; padding: 1px 8px; border-radius: 99px;
+  background: var(--warn-soft); color: var(--ink-2); font-weight: 600;
+}
+.course-tag { color: var(--ink-2); font-weight: 600; }
+
+/* Academy home: a full-width coloured header, then one row per course. */
+.academy-band {
+  position: relative; text-align: center; color: #fff; background: var(--band);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-right))) calc(-1 * max(16px, env(safe-area-inset-left)));
+  padding: calc(62px + env(safe-area-inset-top)) 16px 26px;
+}
+.academy-band h1 { margin: 0; font-size: 1.7rem; line-height: 1.25; }
+.academy-band p { margin: 6px 0 0; font-size: 0.9rem; opacity: 0.85; }
+.academy-band .icon-btn {
+  position: absolute; inset-inline-end: 12px; inset-block-start: calc(14px + env(safe-area-inset-top));
+  background: rgb(255 255 255 / 0.12); border-color: rgb(255 255 255 / 0.25); color: #fff;
+}
+.course-rows { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.course-row {
+  display: flex; align-items: center; gap: 10px; padding-inline-end: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.course-row-main {
+  flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: 3px;
+  padding: 14px 16px; color: inherit; text-decoration: none;
+}
+.course-row-title { font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
+.course-row-where { font-size: 0.85rem; color: var(--ink-2); }
+.course-row .bar { margin-block-start: 6px; block-size: 5px; }
+.course-row-go {
+  flex: none; inline-size: 44px; block-size: 44px; border-radius: 99px; border: 0; cursor: pointer;
+  display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font: inherit; font-weight: 700; font-size: 1.15rem;
+}
+.course-row-main:focus-visible, .course-row-go:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: var(--radius); }
+
+/* course home: a way back to the catalog above the title */
+.course-band { margin-block-end: 18px; }
+.course-band .band-kind { margin: 0 0 2px; font-size: 0.8rem; font-weight: 600; opacity: 0.8; }
+.band-back {
+  position: absolute; inset-inline-start: 6px; inset-block-start: calc(14px + env(safe-area-inset-top));
+  min-block-size: 44px; display: inline-flex; align-items: center; gap: 8px; padding-inline: 10px;
+  color: #fff; text-decoration: none; font-size: 0.9rem; opacity: 0.9;
+}
+/* Two quick taps on the owl are two steps up, not a zoom. */
+.icon-btn, .band-back { touch-action: manipulation; }
+.band-back:focus-visible { outline: 2px solid #fff; border-radius: 10px; }
+.course-lede { margin-block-end: 14px; }
+
+/* notice shown only on the old /logic-course/ address */
+.banner.moved { flex-direction: column; align-items: stretch; gap: 10px; }
+.moved-actions { display: flex; gap: 8px; }
+.moved-actions .btn { flex: 1; text-decoration: none; }
+

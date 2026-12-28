@@ -6,7 +6,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { awaitingFeedback, emptyInbox, type OpenAnswer, type ReviewInbox } from '../src/review-channel-core.ts'
+import { awaitingFeedback, emptyInbox, type OpenAnswer, type ReviewInbox } from '../src/teacher/review-channel-core.ts'
 import { examRepo } from './fixtures/exam-run.ts'
 
 const RUN = fileURLToPath(new URL('../scripts/auto-feedback.mjs', import.meta.url))

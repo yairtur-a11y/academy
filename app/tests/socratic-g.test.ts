@@ -4,7 +4,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { chooseAfter, grade, numberIn, type Sequence } from '../src/socratic-core.ts'
+import { chooseAfter, grade, numberIn, type Sequence } from '../src/memory/socratic-core.ts'
 
 test('a thousand or more in a unit of thousands is read as it is written', () => {
   const step = { id: 's1', kind: 'number' as const, prompt: 'p', answer: 1400, unit: 'אלף ש״ח', explanation: 'e' }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { builtLabel, compareVersions, parseVersion, versionName } from '../src/version-core.ts'
+import { builtLabel, compareVersions, parseVersion, versionName } from '../src/ui/version-core.ts'
 
 const v = (number: number) => ({ number, builtAt: '2026-12-23T13:29:00.000Z' })
 

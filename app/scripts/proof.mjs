@@ -7,7 +7,7 @@
 // Commas are left out on purpose: "want, need, decide" is one English list and reads
 // correctly as one run.
 
-import { paragraphs as split } from '../src/paragraphs.ts'
+import { paragraphs as split } from '../src/ui/paragraphs.ts'
 
 const HEBREW = /[א-ת]/
 // Abbreviations whose period is part of the word, not the end of a sentence.
@@ -30,7 +30,7 @@ const inEnglishQuote = (s, i) => {
  * is shown on its own, so an all-English paragraph is one left-to-right run and reads correctly. */
 export function englishCollisions(text) {
   if (typeof text !== 'string' || !HEBREW.test(text)) return []
-  // Split by the same rule as the screen (src/paragraphs.ts).
+  // Split by the same rule as the screen (src/ui/paragraphs.ts).
   const paragraphs = split(text)
   if (paragraphs.length > 1) return paragraphs.flatMap((p) => englishCollisions(p))
   const plain = text.replace(/\*\*|==/g, '')

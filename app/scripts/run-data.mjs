@@ -2,7 +2,7 @@
 // (answers to the learner's questions).
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { isDevice } from '../src/review-channel-core.ts'
+import { isDevice } from '../src/teacher/review-channel-core.ts'
 
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'))
 const dateOf = (day) => new Date(day * 86_400_000).toISOString().slice(0, 10)

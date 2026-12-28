@@ -5,11 +5,11 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import vm from 'node:vm'
-import { isKnownProgressFile } from '../src/sync-core.ts'
+import { isKnownProgressFile } from '../src/storage/sync-core.ts'
 
 const KEY = 'academy:progress'
 const source = stripTypeScriptTypes(
-  readFileSync(new URL('../src/progress.ts', import.meta.url), 'utf8')
+  readFileSync(new URL('../src/storage/progress.ts', import.meta.url), 'utf8')
     .replace(/^import .*$/gm, '')
     .replace(/^export /gm, ''),
 )

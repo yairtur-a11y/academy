@@ -18,8 +18,8 @@ import {
   scored,
   stillThere,
   type Sequence,
-} from '../src/socratic-core.ts'
-import type { MemoryEvent } from '../src/memory-core.ts'
+} from '../src/memory/socratic-core.ts'
+import type { MemoryEvent } from '../src/memory/memory-core.ts'
 
 const built = (id: string) => JSON.parse(readFileSync(new URL(`../src/content/courses/${id}.json`, import.meta.url), 'utf8'))
 const EN = built('english-2')

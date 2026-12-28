@@ -13,7 +13,7 @@ import {
   reviewVersions,
   type Located,
   type ReviewState,
-} from '../src/review-select.ts'
+} from '../src/practice/review-select.ts'
 
 const COURSES = ['english-2', 'mergers-acquisitions', 'logic'] as const
 

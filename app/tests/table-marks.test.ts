@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { expected, practicePoints, slipWords, tableCorrect, tableMarks, tableOutcomes, teachesSpelling, type TableQuestion } from '../src/table-marks.ts'
+import { expected, practicePoints, slipWords, tableCorrect, tableMarks, tableOutcomes, teachesSpelling, type TableQuestion } from '../src/lesson/table-marks.ts'
 
 const table = (answers: string[], labels: { skill?: string; ideas?: string[] }) =>
   ({ id: 't', type: 'fillTable', answerId: '', table: { rows: answers.map((v) => [{ text: 'We ___ it.' }, { blank: true, v }]) }, ...labels }) as unknown as TableQuestion

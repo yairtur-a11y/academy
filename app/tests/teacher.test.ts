@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { checkQuestion, emptyTeacher, MAX_REPLIES, questionsBody, readReplies, readTeacher, repliesFile, takeReplies, threadsOf, unanswered, type TeacherQuestion, type TeacherReply } from '../src/teacher-core.ts'
+import { checkQuestion, emptyTeacher, MAX_REPLIES, questionsBody, readReplies, readTeacher, repliesFile, takeReplies, threadsOf, unanswered, type TeacherQuestion, type TeacherReply } from '../src/teacher/teacher-core.ts'
 
 const now = new Date()
 const ago = (minutes: number) => new Date(now.getTime() - minutes * 60_000).toISOString()

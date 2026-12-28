@@ -14,23 +14,23 @@ import '@fontsource/frank-ruhl-libre/hebrew-400.css'
 import '@fontsource/frank-ruhl-libre/hebrew-700.css'
 import '@fontsource/frank-ruhl-libre/latin-400.css'
 import '@fontsource/frank-ruhl-libre/latin-700.css'
-import './index.css'
-import { recoverAtStart } from './recovery.ts'
+import './styles/index.css'
+import { recoverAtStart } from './storage/recovery.ts'
 
 // A restore cut off last time is finished first (package ג3), before the modules that read and write the
 // progress load: App imports progress.ts, which reads the progress as it loads. A regular start, with no
 // unfinished restore, goes straight on without touching any storage here.
 async function start() {
   await recoverAtStart()
-  const [{ default: App }, { startAutoSync }] = await Promise.all([import('./App.tsx'), import('./sync')])
+  const [{ default: App }, { startAutoSync }] = await Promise.all([import('./App.tsx'), import('./storage/sync')])
   startAutoSync()
   // Asks the browser not to clear the progress when the device runs low on space. It may refuse; nothing depends on it.
   void navigator.storage?.persist?.().catch(() => false)
   // Package ח: the weekly review through the private log repository. Without a send key nothing is sent or read.
   // In development only, a mock repository in this browser's storage stands in for it.
-  void import('./review-channel.ts').then(async (m) => {
+  void import('./teacher/review-channel.ts').then(async (m) => {
     if (import.meta.env.DEV) {
-      const mock = await import('./review-mock.ts')
+      const mock = await import('./teacher/review-mock.ts')
       m.setReviewFetch(mock.mockFetch)
       Object.assign(window, { academyReviewMock: mock.reviewMockControls, academyReviewCheck: m.checkForReview, academyReviewSend: m.sendForReview })
     }
@@ -39,7 +39,7 @@ async function start() {
   // Package ה: in development only, the weekly digest of this browser's memory (synthetic data in tests),
   // so the review can be tried end to end. Nothing like it exists in the public build: no data leaves here.
   if (import.meta.env.DEV)
-    void Promise.all([import('./review-digest.ts'), import('./memory.ts')]).then(([d, m]) =>
+    void Promise.all([import('./teacher/review-digest.ts'), import('./memory/memory.ts')]).then(([d, m]) =>
       Object.assign(window, {
         academyReview: {
           digest: async (to?: number) =>

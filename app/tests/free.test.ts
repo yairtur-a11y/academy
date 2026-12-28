@@ -3,8 +3,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import type { Lesson, Question } from '../src/content.ts'
-import { freePool, freeRound, isNewTo, toReview, type FreeState } from '../src/free-core.ts'
-import { reviewContext, type Located } from '../src/review-select.ts'
+import { freePool, freeRound, isNewTo, toReview, type FreeState } from '../src/practice/free-core.ts'
+import { reviewContext, type Located } from '../src/practice/review-select.ts'
 
 const q = (id: string) => ({ id, type: 'choice', prompt: [], options: [], answerId: 'a', feedback: {}, principle: '' }) as unknown as Question
 const lesson = (id: string, unitId: string, mode: string, own: string[], review: string[]) =>

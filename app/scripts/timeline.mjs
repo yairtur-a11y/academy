@@ -2,7 +2,7 @@
 // (docs/authoring-guide.md, "timeline.md"). "## " is a period, "### name · years · שיעורים 1, 4" is a person,
 // and under it one "**field** · value" on each line. Every mistake is returned with its message.
 
-import { startYear } from '../src/timeline-core.ts'
+import { startYear } from '../src/screens/timeline-core.ts'
 
 const FIELDS = { 'תווית': 'label', 'ענף': 'branches', 'שאלה': 'question', 'טענה': 'claim', 'הערה': 'note', 'קשר': 'relation' }
 const VERBS = {

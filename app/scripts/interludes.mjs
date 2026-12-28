@@ -2,7 +2,7 @@
 //
 // A short exercise the app may offer at one approved point of one lesson: when the learner moves from the
 // worked example to the practice. Which exercise, if any, depends on earlier answers to existing questions
-// of the course (the sources), as the learning memory recorded them (app/src/interlude.ts decides).
+// of the course (the sources), as the learning memory recorded them (app/src/memory/interlude.ts decides).
 //
 // One or more ```academy-interludes code blocks, each holding one plan as JSON; text outside the blocks is notes
 // for authors. Package י: a course may have several plans, each with its own point, target, sources and items.

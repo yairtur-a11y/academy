@@ -1,7 +1,7 @@
 // Sync write guard (package א). Only fake network responses: nothing here reaches the internet.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { courseProblem, isKnownProgressFile, syncOnce, syncRounds, type SyncDeps } from '../src/sync-core.ts'
+import { courseProblem, isKnownProgressFile, syncOnce, syncRounds, type SyncDeps } from '../src/storage/sync-core.ts'
 
 const URL_ = 'https://example.invalid/progress.json'
 const b64 = (s: string) => Buffer.from(s, 'utf8').toString('base64')

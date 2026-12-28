@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
-import { clock, examState, gradeExam, nextSitting, openSitting, secondsLeft, writingMarks, type Exam, type ExamPart, type WritingQuestion } from '../src/exam-core.ts'
+import { clock, examState, gradeExam, nextSitting, openSitting, secondsLeft, writingMarks, type Exam, type ExamPart, type WritingQuestion } from '../src/practice/exam-core.ts'
 
 const start = '2026-12-24T10:00:00.000Z'
 const at = (min: number) => Date.parse(start) + min * 60_000

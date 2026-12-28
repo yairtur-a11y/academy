@@ -1,0 +1,277 @@
+/* ---------- learning tools inside lessons ---------- */
+
+.tool-card { margin-block: 20px; }
+.tool-kind { margin-block-end: 6px; }
+.tool-prompt > :first-child { margin-block-start: 0; }
+.tool-claim { padding: 10px 12px; border-radius: 10px; background: var(--quote); margin-block: 8px; }
+.tool-explain { margin-block-start: 12px; padding-block-start: 10px; border-block-start: 1px solid var(--line); }
+.tool-explain .prose > :first-child { margin-block-start: 4px; }
+
+/* simulate: sliders and live results */
+.sim { margin-block-start: 6px; }
+.sim-input { display: block; margin-block: 10px 4px; }
+.sim-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.sim-input input[type='range'] { inline-size: 100%; min-block-size: 36px; accent-color: var(--accent); }
+.sim-results { margin-block: 12px 8px; padding: 10px 12px; border-radius: 10px; background: var(--quote); }
+.sim-result + .sim-result { margin-block-start: 6px; }
+.sim-bar { display: flex; block-size: 14px; border-radius: 7px; overflow: hidden; background: var(--line); direction: ltr; }
+.sim-seg { display: block; block-size: 100%; }
+.sim-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-block: 6px 10px; font-size: 0.85rem; }
+.sim-swatch { display: inline-block; inline-size: 10px; block-size: 10px; border-radius: 2px; margin-inline-end: 5px; }
+.seg-0 { background: var(--accent); }
+.seg-1 { background: var(--right); }
+.seg-2 { background: var(--wrong); }
+.seg-3 { background: var(--ink); opacity: 0.45; }
+.sim .link:disabled { opacity: 0.4; cursor: default; }
+
+/* tappable sentences and cards (evidence, roles, fix, order) */
+.pick-list, .order-seq { list-style: none; margin: 10px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.pick {
+  inline-size: 100%; text-align: start; cursor: pointer;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+  padding: 10px 12px; min-block-size: 48px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: var(--bg); line-height: 1.55;
+}
+.pick:disabled { cursor: default; }
+.pick:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pick-text { flex: 1 1 14rem; }
+.pick.on { border-color: var(--accent); background: var(--accent-soft); }
+.pick.right { border-color: var(--right); background: var(--right-soft); }
+.pick.wrong { border-color: var(--wrong); background: var(--wrong-soft); }
+.pick.missed { border: 2px dashed var(--right); background: var(--bg); }
+.pick-mark { font-size: 0.75rem; font-weight: 700; }
+.pick.right .pick-mark { color: var(--right); }
+.pick.wrong .pick-mark { color: var(--wrong); }
+.pick.missed .pick-mark { color: var(--right); }
+.role-chip {
+  font-size: 0.75rem; font-weight: 700; padding: 2px 10px; border-radius: 99px;
+  background: var(--accent); color: var(--accent-ink);
+}
+.role-choices { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 4px 2px; }
+.chip {
+  min-block-size: 40px; padding: 6px 14px; border-radius: 99px; cursor: pointer;
+  border: 1.5px solid var(--line); background: var(--surface); font-weight: 600; font-size: 0.88rem;
+}
+.chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.fix-step { margin-block-start: 14px; }
+.order-n {
+  flex: none; inline-size: 26px; block-size: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); color: var(--accent-ink); font-size: 0.8rem; font-weight: 700;
+}
+.order-pool .pick { border-style: dashed; }
+.order-answer { margin: 6px 0 0; padding-inline-start: 1.4em; }
+
+/* compare card */
+.compare-tabs { flex-wrap: wrap; }
+.compare-list { margin: 8px 0; }
+.compare-row { padding-block: 10px; border-block-end: 1px solid var(--line); }
+.compare-row dt { font-weight: 700; margin-block-end: 4px; }
+.compare-row dd { margin: 4px 0 0; }
+.compare-opt { display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-inline-end: 6px; }
+.compare-q { margin-block-start: 10px; }
+
+/* staged case */
+.case-step + .case-step { margin-block-start: 18px; padding-block-start: 14px; border-block-start: 1px dashed var(--line); }
+.case-title { font-weight: 700; color: var(--accent); margin: 0 0 4px; }
+.case-question { font-weight: 500; }
+.case-step > .btn { margin-block-start: 10px; }
+
+/* ---------- read (documents with rows to point at) and effect (predict, then see) ---------- */
+.read-steps { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 8px 12px; }
+.read-steps .chip[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.read-steps .chip:disabled { opacity: 0.55; }
+.read-score { font-weight: 700; }
+.read-table { font-size: 0.9rem; }
+.read-table th, .read-table td { padding: 0 8px; vertical-align: middle; }
+.read-table thead th { padding-block: 8px; }
+.read-table td, .read-table thead th:not(:first-child) { text-align: right; /* units under units */ white-space: nowrap; font-variant-numeric: tabular-nums; }
+.read-table tbody th { padding: 0; text-align: start; font-weight: 400; position: sticky; inset-inline-start: 0; background: var(--surface); }
+.read-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; inline-size: 100%; min-block-size: 44px;
+  padding: 6px 10px; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer;
+}
+.read-row:disabled { cursor: default; color: inherit; }
+.read-row:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.read-table tr.on > *, .read-notes li.on { background: var(--accent-soft); }
+.read-table tr.key > *, .read-notes li.key { background: var(--right-soft); }
+.read-table tr.key .pick-mark, .read-notes li.key .pick-mark { color: var(--right); }
+.tool-card .read-notes { list-style: none; margin: 0 0 1em; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.read-notes li { border: 1px solid var(--line); border-radius: 12px; }
+.read-key { margin: 4px 0 0; padding-inline-start: 1.2em; }
+.tool-card .effect-list { list-style: none; margin: 8px 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.effect-list > li { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.effect-list > li.right { border-color: var(--right); background: var(--right-soft); }
+.effect-list > li.wrong { border-color: var(--wrong); background: var(--wrong-soft); }
+.effect-list > li.right .pick-mark { color: var(--right); }
+.effect-list > li.wrong .pick-mark { color: var(--wrong); }
+.effect-name { display: flex; justify-content: space-between; gap: 12px; }
+.effect-val { font-variant-numeric: tabular-nums; }
+.effect-list .role-choices { margin: 8px 0 0; }
+
+/* ---------- game (decide, and the other side reacts) ---------- */
+.game-table { table-layout: fixed; }
+.game-table th, .game-table td { padding: 8px 6px; vertical-align: top; text-align: start; overflow-wrap: anywhere; }
+.game-table thead td { inline-size: 21%; }
+.game-table td.on { background: var(--accent-soft); outline: 2px solid var(--accent); outline-offset: -2px; }
+.game-table .pick-mark { display: block; margin-block-start: 4px; color: var(--accent); font-weight: 700; }
+.game-who { display: block; font-size: 0.8em; font-weight: 400; opacity: 0.8; }
+.game-pay { font-variant-numeric: tabular-nums; }
+.game-pay > span { display: inline-block; margin-inline-end: 10px; }
+.game-table .game-pay > span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; margin: 0; font-size: 0.8em; }
+.game-table .game-pay strong { font-size: 1.25em; }
+.game-choices { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin-block: 8px; }
+.game-choices .btn { inline-size: 100%; margin: 0; }
+.tool-card .game-history { list-style: none; margin: 8px 0 12px; padding: 0; }
+.game-history > li { display: flex; flex-wrap: wrap; gap: 0 10px; padding: 8px 0; border-block-end: 1px solid var(--line); }
+.game-round { font-weight: 700; color: var(--accent); }
+.game-news { border-inline-start: 3px solid var(--accent); padding-inline-start: 10px; margin-block: 10px; }
+.game-sub { margin-block: 14px 4px; }
+.game-compare th, .game-compare td { padding: 8px; text-align: start; font-variant-numeric: tabular-nums; }
+.game-compare tbody th { font-weight: 400; }
+.game-compare tr.on > * { background: var(--accent-soft); font-weight: 700; }
+.game-nudge { display: flex; justify-content: flex-end; gap: 8px; margin-block: 0 10px; }
+.game-chain { margin: 0 0 8px; padding-inline-start: 1.4em; }
+.game-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-block-start: 12px; }
+
+/* fill table: typed values */
+.fill-cell {
+  inline-size: 6.5em; min-block-size: 40px; padding: 6px 8px; border-radius: 10px; text-align: center;
+  border: 1.5px dashed var(--line); background: var(--bg); font: inherit; font-weight: 700; color: inherit;
+}
+.fill-cell:focus { outline: none; border-style: solid; border-color: var(--accent); }
+.fill-cell.right { border-style: solid; border-color: var(--right); background: var(--right-soft); color: var(--right); }
+.fill-cell.wrong { border-style: solid; border-color: var(--wrong); background: var(--wrong-soft); color: var(--wrong); }
+span.fill-cell.reveal { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; border: 2.5px solid var(--wrong); background: var(--surface); }
+/* A revealed answer with several accepted forms wraps inside the cell instead of spilling over the sentence. */
+span.fill-cell.reveal { inline-size: auto; min-inline-size: 6.5em; max-inline-size: 12em; white-space: normal; }
+.fill-was { font-size: 0.75em; font-weight: 400; color: var(--wrong); }
+/* Right form, one word misspelled: the right spelling, in green. */
+span.fill-cell.reveal.spell { border-color: var(--right); background: var(--right-soft); color: var(--right); }
+span.fill-cell.spell .fill-was { color: var(--ink-2); }
+.spell-input { display: block; inline-size: 100%; max-inline-size: 16em; margin-block: 8px 12px; }
+/* The rows answered wrong, once the answers are shown. */
+.choice-row.missed { background: var(--wrong-soft); box-shadow: inset 4px 0 0 var(--wrong); }
+.truth-table tr.missed > td { background: var(--wrong-soft); }
+.row-tag { display: block; inline-size: fit-content; margin-block-end: 4px; font-size: 0.8rem; font-weight: 700; color: var(--wrong); }
+
+/* fill table: a blank answered by tapping one of its options */
+.cell-choices { display: flex; flex-direction: column; gap: 6px; min-inline-size: 8.5em; max-inline-size: 11em; }
+/* On a phone a label column and a choice column must fit side by side, or the buttons are cut off. */
+@media (max-width: 420px) {
+  .fill-table td.tt-given { min-inline-size: 7.5em; }
+  .fill-table .cell-choices { min-inline-size: 7em; }
+}
+.cell-choice {
+  padding: 6px 10px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface);
+  font: inherit; font-size: 0.92rem; color: inherit; white-space: normal; text-align: center; cursor: pointer;
+}
+.cell-choice:disabled { cursor: default; }
+/* A table of options only: each row is the sentence, with its options in a line under it. */
+.choice-rows { list-style: none; margin: 0 0 1em; padding: 0; border: 1px solid var(--line); border-radius: 12px; }
+.choice-row { padding: 10px 12px; }
+.choice-row + .choice-row { border-block-start: 1px solid var(--line); }
+.choice-text { margin: 0 0 8px; }
+.choice-row .cell-choices { flex-direction: row; flex-wrap: wrap; min-inline-size: 0; max-inline-size: none; }
+.cell-choice.chosen { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.cell-choice.right { border-color: var(--right); background: var(--right-soft); color: var(--right); font-weight: 700; }
+.cell-choice.wrong { border-color: var(--wrong); background: var(--wrong-soft); color: var(--wrong); text-decoration: line-through; }
+
+/* click-to-expand: a <details> inside an explanation reads as a small button under its paragraph */
+.reading .disclosure:not(.enrichment) { display: inline-block; inline-size: auto; max-inline-size: 100%; border-radius: 99px; margin-block: 2px 12px; }
+.reading .disclosure:not(.enrichment) > summary { min-block-size: 40px; padding: 6px 14px; font-size: 0.88rem; }
+.reading .disclosure:not(.enrichment) > summary::before { content: '+'; font-weight: 700; }
+.reading .disclosure:not(.enrichment)[open] { display: block; border-radius: 12px; background: var(--quote); border-color: transparent; }
+.reading .disclosure:not(.enrichment)[open] > summary::before { content: '−'; transform: none; }
+
+/* save for review */
+.section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.section-head h2 { flex: 1; }
+.appears-in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block-start: 8px; }
+
+/* summary from memory, recall cards in review */
+.recall-summary { text-align: start; }
+.recall-prompt { font-weight: 600; margin: 4px 0 8px; }
+.recall-summary .writing { min-block-size: 96px; }
+.recall-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-block-start: 8px; }
+.recall-summary .summary { margin-block-end: 6px; }
+.my-summary { margin-block-start: 10px; padding: 10px 12px; border-radius: 10px; background: var(--quote); }
+.recall-card .btn { margin-block-start: 8px; }
+.recall-body { margin-block: 10px; padding: 10px 12px; border-radius: 10px; background: var(--quote); }
+.recall-grade { display: flex; gap: 8px; }
+.recall-grade .btn { flex: 1; }
+
+/* ==word== in lessons: the word that changes between two forms. */
+mark.hl { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 2px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) mark.hl { background: #6b5310; } }
+:root[data-theme='dark'] mark.hl { background: #6b5310; }
+/* In a wrong example (✗) the changed word is marked light red, still easy to read. */
+mark.hl.bad { background: #f6c8c2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) mark.hl.bad { background: #6e2b25; } }
+:root[data-theme='dark'] mark.hl.bad { background: #6e2b25; }
+
+/* Log send key: input and button on one row. */
+.send-key { margin-block-start: 0.75rem; }
+.send-key input { width: 100%; box-sizing: border-box; margin-block: 0.5rem; padding: 0.5rem; font: inherit; border: 1px solid var(--line, #ccc); border-radius: 8px; background: var(--surface); color: inherit; }
+
+/* Difficulty gauge: three arcs (easy, medium, hard); the current one is full colour, the needle points at it. */
+.level-gauge { display: block; overflow: visible; }
+.level-gauge .arc { fill: none; stroke-width: 3; stroke-linecap: butt; opacity: 0.3; }
+.level-gauge .arc.on { opacity: 1; }
+.level-gauge .arc-1 { stroke: var(--right); }
+.level-gauge .arc-2 { stroke: #c99a2e; }
+.level-gauge .arc-3 { stroke: var(--wrong); }
+.level-gauge .needle { stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+.level-gauge .hub { fill: var(--ink); }
+
+/* Top bar buttons: icon only on a phone; on a computer larger, with their name. */
+.icon-text { display: none; }
+@media (min-width: 900px) and (hover: hover) {
+  .icon-btn { display: inline-flex; align-items: center; gap: 8px; min-block-size: 52px; padding-inline: 16px; font: inherit; font-weight: 600; white-space: nowrap; }
+  .icon-btn svg { inline-size: 24px; block-size: 24px; }
+  /* the icon sits on the middle of the label, not on its baseline */
+  .icon-btn > span[aria-hidden] { display: flex; }
+  .icon-btn svg { display: block; }
+  .icon-text { display: inline; }
+}
+
+/* Computer: one fixed bar on every screen (see DeskBar.tsx). The screens' own top buttons hide,
+   and their sticky headers sit under the bar. On a phone the bar is hidden. */
+.desk-bar { display: none; }
+@media (min-width: 900px) and (hover: hover) {
+  :root { --desk-h: 82px; } /* room above the kicker and below the English subtitle */
+  .desk-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 20; block-size: var(--desk-h);
+    padding-inline: 24px; box-sizing: border-box;
+    background: var(--accent-soft); border-block-end: 1px solid var(--line);
+  }
+  .desk-bar .top-actions { display: flex; gap: 10px; }
+  body { padding-block-start: var(--desk-h); }
+  html { scroll-padding-block-start: calc(var(--desk-h) + 120px); scrollbar-gutter: stable; }
+  header .icon-btn, header .icon-spacer, .lesson-top .top-actions { display: none; }
+  .topbar { inset-block-start: var(--desk-h); }
+  .stepper { inset-block-start: calc(var(--desk-h) + 60px); }
+  /* Previous and next move up into the tabs bar: previous on the right, the tabs in the middle,
+     next on the left, lined up with the text column. The bottom bar is not needed. */
+  .step-nav { display: none; }
+  .stepper {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 12px;
+    padding-inline: 24px; overflow: visible; /* previous at the right edge, next at the left, like the bar above */
+    padding-block: 10px 16px; /* room under the buttons for the reading progress bar */
+  }
+  .stepper ol { margin: 0; padding-inline: 0; }
+  .step-side { display: block; }
+  .step-side:first-child { justify-self: start; }
+  .step-side:nth-child(3) { justify-self: end; }
+  .step-side .btn { min-block-size: 38px; padding-inline: 18px; }
+  .step-side-hint { display: block; grid-column: 1 / -1; margin-block-end: 6px; }
+  /* The lesson name moves into the fixed bar, in its middle; the lesson's own title bar hides. */
+  .desk-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 16px; }
+  .desk-bar .top-actions:last-child { justify-self: end; }
+  .desk-title { display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.2; max-inline-size: 46vw; }
+  .desk-title .top-kicker { font-size: 0.9rem; }
+  .desk-title .top-name { font-size: 1.35rem; }
+  .lesson-top { display: none; }
+  .stepper { inset-block-start: var(--desk-h); }
+}
+

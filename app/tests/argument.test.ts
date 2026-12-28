@@ -7,7 +7,7 @@ import { parseArgument } from '../scripts/argument.mjs'
 import {
   EMPTY_FREE, NO_DOUBT, addStep, apply, canPredict, canSupport, evaluate, freeMap, freeText, hasCircle, judge, placed, readyFree, sameSteps,
   type ArgMap, type Step,
-} from '../src/argument-core.ts'
+} from '../src/tools/argument-core.ts'
 
 type Any = any // the demo course is plain JSON
 const demo = JSON.parse(readFileSync(new URL('../src/content/courses/tools-demo.json', import.meta.url), 'utf8'))

@@ -7,8 +7,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { stuckIdeas, type LoggedAnswer } from '../src/reinforce-core.ts'
-import { checkResult, emptyInbox, explainList, markOne, markRead, nextUnread, pickExplain, readInbox, readRecent, takeIn, unread, type Explain, type ReviewResult } from '../src/review-channel-core.ts'
+import { stuckIdeas, type LoggedAnswer } from '../src/practice/reinforce-core.ts'
+import { checkResult, emptyInbox, explainList, markOne, markRead, nextUnread, pickExplain, readInbox, readRecent, takeIn, unread, type Explain, type ReviewResult } from '../src/teacher/review-channel-core.ts'
 import { examRepo } from './fixtures/exam-run.ts'
 
 const day = (iso: string) => iso.slice(0, 10)

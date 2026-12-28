@@ -1,9 +1,9 @@
 // ```argument — a map of an argument: which premises support the conclusion together, which are separate reasons,
 // and what is left when one of them falls (docs/authoring-guide.md, "מפת טיעון").
-// Four modes: בנייה, ביקורת, חופשית, מבדק. The rules are in src/argument-core.ts.
+// Four modes: בנייה, ביקורת, חופשית, מבדק. The rules are in src/tools/argument-core.ts.
 // `t` holds what the converter already has: { blocksFrom, fields, fail, options }.
 
-import { MAX_CLAIMS, above, canPredict, hasCircle, sameSteps } from '../src/argument-core.ts'
+import { MAX_CLAIMS, above, canPredict, hasCircle, sameSteps } from '../src/tools/argument-core.ts'
 
 const MODES = { 'בנייה': 'build', 'ביקורת': 'critique', 'חופשית': 'free', 'מבדק': 'check' }
 const LINE = /^(מצב|\d+|מסקנה|תמיכה|רקע|גם נכון|חיזוי|התנגדות|תוקפת|מענה|מיומנות):\s*(.+)$/

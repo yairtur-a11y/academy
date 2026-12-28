@@ -2,9 +2,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { badge, canShow, questionsLeft, type DueCourse } from '../src/due-core.ts'
-import { reviewVersions, type Located, type ReviewState } from '../src/review-select.ts'
-import { markOne, unread, type ReviewInbox } from '../src/review-channel-core.ts'
+import { badge, canShow, questionsLeft, type DueCourse } from '../src/practice/due-core.ts'
+import { reviewVersions, type Located, type ReviewState } from '../src/practice/review-select.ts'
+import { markOne, unread, type ReviewInbox } from '../src/teacher/review-channel-core.ts'
 import type { Lesson } from '../src/content.ts'
 
 const read = (p: string) => JSON.parse(readFileSync(new URL(`../src/content/${p}`, import.meta.url), 'utf8'))

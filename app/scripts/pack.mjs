@@ -1,7 +1,7 @@
 // Package ה: making a personal pack, in a session, after the items were written and reviewed by the course's
 // agents. It checks the draft against the built course with the very checks of interludes.md (scripts/
 // interludes.mjs: shape, ids, never a copy of a course question, never the text of a quiz or review
-// question), then with the app's own import check (src/pack-core.ts), and stamps it. Nothing is sent.
+// question), then with the app's own import check (src/memory/pack-core.ts), and stamps it. Nothing is sent.
 //
 //   node scripts/pack.mjs <draft.json> <out.json>
 //
@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { compileInterludes } from './interludes.mjs'
-import { checkPack } from '../src/pack-core.ts'
+import { checkPack } from '../src/memory/pack-core.ts'
 
 const [, , draftFile, out] = process.argv
 const fail = (m) => {

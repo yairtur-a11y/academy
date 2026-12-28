@@ -2,9 +2,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import type { Exam, ExamPart, ExamQuestion } from '../src/exam-core.ts'
-import { practiceRound, practisedIdeas, weakIdeas, type Outcome } from '../src/exam-practice.ts'
-import { hasMet, type Located, type ReviewState } from '../src/review-select.ts'
+import type { Exam, ExamPart, ExamQuestion } from '../src/practice/exam-core.ts'
+import { practiceRound, practisedIdeas, weakIdeas, type Outcome } from '../src/practice/exam-practice.ts'
+import { hasMet, type Located, type ReviewState } from '../src/practice/review-select.ts'
 
 const q = (id: string, ideas: string[], type = 'choice') => ({ id, ideas, type }) as unknown as ExamQuestion
 const part = (...questions: ExamQuestion[]): ExamPart[] => [{ title: '', points: 100, intro: [], questions }]
