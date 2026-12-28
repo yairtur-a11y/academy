@@ -12,7 +12,7 @@
 | `glossary.md` | מילון המונחים |
 | `lessons/` | 10 קובצי השיעורים: מבוא ו-9 יחידות |
 | `notes/progress.md` | הקובץ הזה |
-| `docs/archive/logic-course-handoff.md` (בשורש) | מסמך האפיון המקורי, לעיון בלבד |
+| `_private/archive/original-spec/logic-course-handoff.md` (מחוץ ל-Git) | מסמך האפיון המקורי, לעיון בלבד |
 
 ## החלטות
 
