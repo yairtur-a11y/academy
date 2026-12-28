@@ -9,17 +9,6 @@
  },
  "long-heading": {
   "rule": "כותרת של קטע הסבר היא קצרה, עד שמונה מילים, והמסקנה כתובה בגוף הטקסט. docs/teaching-standard.md, סעיף 3.",
-  "lessons": [
-   "english:u01-l01",
-   "english:u01-l03",
-   "english:u02-l07",
-   "english:u02-l09",
-   "english:u02-l10",
-   "english:u03-l13",
-   "english:u03-l14",
-   "english:u03-l15",
-   "english:u04-l17",
-   "english:u04-l18"
-  ]
+  "lessons": []
  }
 }

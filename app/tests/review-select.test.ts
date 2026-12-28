@@ -15,7 +15,7 @@ import {
   type ReviewState,
 } from '../src/review-select.ts'
 
-const COURSES = ['english-2', 'mergers-acquisitions', 'english', 'logic'] as const
+const COURSES = ['english-2', 'mergers-acquisitions', 'logic'] as const
 
 function load(id: string) {
   const c = JSON.parse(readFileSync(new URL(`../src/content/courses/${id}.json`, import.meta.url), 'utf8')) as {
@@ -219,7 +219,7 @@ test('the switch turns parallel questions off; the due question stays', () => {
 
 test('another course is never drawn from, even with the same skill name', () => {
   const a = load('english-2')
-  const b = load('english')
+  const b = load('logic')
   const s = doneWith(a, a.lessons.map((l) => l.number))
   const bIds = new Set(b.all.map((x) => x.question.id).filter((id) => !a.find(id)))
   for (const own of a.all.filter((x) => x.question.skill))

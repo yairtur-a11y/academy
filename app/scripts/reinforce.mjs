@@ -15,7 +15,7 @@
 const TAG = /^\*\*(מלמד|מלמד גם)\*\*\s*·\s*(.+)$/
 
 /** Courses whose sections are not marked yet. They have no reinforcement lessons. A course not listed here must mark all. */
-export const NOT_MARKED = ['english', 'tools-demo']
+export const NOT_MARKED = ['tools-demo']
 
 /** In place of a section's index: the lesson's worked example (the same number in reinforce-core.ts). */
 const EXAMPLE = -1
