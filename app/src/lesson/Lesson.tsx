@@ -15,7 +15,6 @@ import { LevelBadge, OPEN_NOTE, go } from '../ui/ui'
 import { onwardFrom, useAutoHideNav, ReadProgress, LessonTop } from './LessonFrame'
 import { ScreenBody } from './LessonScreen'
 import { Done } from './LessonDone'
-import { BookNav } from './BookLesson'
 
 export function LessonView({ lesson, step, find }: { lesson: Lesson; step: number | 'done'; find?: Find }) {
   const p = useProgress()
@@ -31,7 +30,6 @@ export function LessonView({ lesson, step, find }: { lesson: Lesson; step: numbe
   }, [])
   const hasNote = !!p.notes[lesson.id]?.trim()
   const unit = getUnit(lesson.unitId)
-  const look = p.bookLook
   const posKey = `${courseMeta.id}:${lesson.id}`
 
   // The first time the lesson opens here (from the list, after reopening the app, or after switching from cards),
@@ -125,15 +123,15 @@ export function LessonView({ lesson, step, find }: { lesson: Lesson; step: numbe
   )
 
   return (
-    <div className={look ? 'book-shell' : `lesson-shell${lesson.subtitle ? ' has-sub' : ''}`}>
-      <LessonTop lesson={lesson} look={look} hasNote={hasNote} onNote={() => setNoteOpen(true)} />
+    <div className={`lesson-shell${lesson.subtitle ? ' has-sub' : ''}`}>
+      <LessonTop lesson={lesson} hasNote={hasNote} onNote={() => setNoteOpen(true)} />
       <NoteSheet lesson={lesson} open={noteOpen} onClose={closeNote} />
 
       {screen && (
         // On a computer the dock is a full-width, opaque strip that carries the floating card: see .stepper-dock.
-        <div className={`stepper-dock${look ? ' book-dock' : ''}${navHidden && !look ? ' nav-hidden' : ''}`}>
+        <div className={`stepper-dock${navHidden ? ' nav-hidden' : ''}`}>
           <nav
-            className={`stepper${look ? ' book-stepper' : ''}${navHidden && !look ? ' nav-hidden' : ''}`}
+            className={`stepper${navHidden ? ' nav-hidden' : ''}`}
             aria-label="שלבי השיעור"
             onFocus={() => setNavHidden(false)}
           >
@@ -225,18 +223,7 @@ export function LessonView({ lesson, step, find }: { lesson: Lesson; step: numbe
         )}
       </main>
 
-      {screen && look && !showing && (
-        <BookNav
-          count={`${(step as number) + 1} מתוך ${screens.length}`}
-          label={STEP_LABEL[screenStep(screen)]}
-          atStart={step === 0}
-          isLast={isLast}
-          blockNext={blockNext}
-          onPrev={() => goTo((step as number) - 1)}
-          onNext={isLast ? finish : goNext}
-        />
-      )}
-      {screen && !look && !showing && (
+      {screen && !showing && (
         <footer className={`step-nav${screen.kind === 'practice' || screen.kind === 'submit' ? ' at-questions' : ''}`}>
           {prevButton}
           {nextButton}

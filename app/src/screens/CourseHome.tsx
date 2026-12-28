@@ -3,7 +3,7 @@ import { continuePoint, courseMeta, exams, getLesson, lessons, timeline, units }
 import { setCompleted, useProgress } from '../storage/progress'
 import { ContinueCard, dueIn } from './Academy'
 import { badge, questionsLeft } from '../practice/due-core'
-import { Owl, owlLine } from '../ui/Owl'
+import { Empty, Owl, owlLine } from '../ui/Owl'
 import { ExamRow, ExamTiles } from '../practice/Exam'
 import { ReinforceRow } from '../practice/Reinforce'
 import { HomeButton, HomeOwl, LevelBadge, SettingsButton, go, href } from '../ui/ui'
@@ -57,13 +57,12 @@ export function Home() {
       <nav className="tools" aria-label="כלי למידה">
         <a href={href('review')} className="tool-tile">
           <span className="tool-icon" aria-hidden="true">↻</span>
-          <span className="tool-name">חזרה</span>
-          <span className="meta">{due > 0 ? questionsLeft(due) : 'אין חזרה להיום'}</span>
+          <span className="tool-name">תרגול יומי</span>
+          <span className="meta">{due > 0 ? questionsLeft(due) : 'אין שאלות להיום'}</span>
           {due > 0 && <span className="badge" aria-hidden="true">{badge(due)}</span>}
         </a>
         <a href={href('glossary')} className="tool-tile">
-          {/* no icon here; the empty slot keeps the text aligned with the other tiles */}
-          <span className="tool-icon" aria-hidden="true">&nbsp;</span>
+          <span className="tool-icon" aria-hidden="true">א</span>
           <span className="tool-name">מילון</span>
           <span className="meta">מונחי הקורס</span>
         </a>
@@ -156,7 +155,7 @@ export function Syllabus() {
       <p className="meta hint">לחיצה על יחידה פותחת את השיעורים שלה. לחיצה על העיגול מסמנת שיעור כנלמד, או מבטלת את הסימון.</p>
 
       {visibleUnits.length === 0 && (
-        <p className="empty">{filter === 'done' ? 'עדיין לא סימנת שיעורים כנלמדים.' : 'כל השיעורים נלמדו. כל הכבוד!'}</p>
+        <Empty mood={filter === 'done' ? 'curious' : 'celebrate'}>{filter === 'done' ? 'עדיין לא סימנת שיעורים כנלמדים.' : 'כל השיעורים נלמדו. כל הכבוד!'}</Empty>
       )}
 
       {visibleUnits.map((u) => {

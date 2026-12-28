@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { getLesson, lessonSummary, units, type Lesson } from '../content'
 import { setSummary, useProgress, currentCourseId } from '../storage/progress'
 import { Inline } from '../ui/Text'
-import { Owl, owlLine } from '../ui/Owl'
+import { Empty } from '../ui/Owl'
 import { answersReachReview, recordOpenAnswer } from '../teacher/review-channel'
 import { RECALL_PROMPT, recallItem } from '../teacher/review-channel-core.ts'
 import { CardFeedback } from '../teacher/Feedback'
@@ -86,7 +86,6 @@ export function SummariesPage() {
   return (
     <main className="page tool">
       <BackBar title="סיכומים" />
-      <Owl mood="reading" size={80} line={owlLine('Quick recap.', 'סיכום קצר.')} />
       <div className="segmented" role="group" aria-label="אילו שיעורים להציג">
         <button aria-pressed={!all} onClick={() => setAll(false)}>
           שיעורים שהשלמתי
@@ -107,9 +106,9 @@ export function SummariesPage() {
             {ids.map((id) => {
               const l = getLesson(id)!
               return (
-                <details key={id} className="disclosure">
+                <details key={id} className="disclosure row-fold">
                   <summary>
-                    <span className="summary-text">
+                    <span className="row-title">
                       שיעור {l.number}: {l.title}
                     </span>
                   </summary>
@@ -137,7 +136,7 @@ export function SummariesPage() {
           </section>
         )
       })}
-      {!all && p.completed.length === 0 && <p className="empty">כאן יופיעו סיכומים של שיעורים שהשלמת.</p>}
+      {!all && p.completed.length === 0 && <Empty mood="reading">כאן יופיעו סיכומים של שיעורים שהשלמת.</Empty>}
     </main>
   )
 }

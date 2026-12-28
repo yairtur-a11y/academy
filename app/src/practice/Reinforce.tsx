@@ -14,7 +14,7 @@ import { tableMarks } from '../lesson/table-marks.ts'
 import { Blocks, Inline, ltr, OptionWhy, Principle } from '../ui/Text'
 import { LoneQuestion } from './Review'
 import { QuizTable } from '../lesson/TruthTable'
-import { BackBar, go, goApp, href } from '../ui/ui'
+import { BackBar, go, goApp, href, useAnswering } from '../ui/ui'
 
 const isRight = (q: Question, choice: string | undefined) =>
   q.type === 'choice' ? choice === q.answerId : !tableMarks(q, choice).includes(false)
@@ -193,6 +193,7 @@ function Round({ unit, items }: { unit: Unit; items: Item[] }) {
   const [last, setLast] = useState(0)
   const [results, setResults] = useState<Record<string, boolean>>({})
   const finished = i >= steps.length
+  useAnswering(!finished)
   useEffect(() => {
     scrollTo(0, 0)
   }, [i])
@@ -222,7 +223,7 @@ function Round({ unit, items }: { unit: Unit; items: Item[] }) {
             למפת הקורס
           </button>
           <button className="btn block" onClick={() => goApp('')}>
-            בית
+            לבית
           </button>
         </div>
       </main>
@@ -269,7 +270,7 @@ function Round({ unit, items }: { unit: Unit; items: Item[] }) {
           <span aria-hidden="true">→</span> הקודם
         </button>
         <button className="btn" onClick={() => goApp('')}>
-          בית
+          לבית
         </button>
         <button className="btn primary" disabled={!!at.question && !(at.question in results)} onClick={() => show(i + 1)}>
           {i + 1 < steps.length ? (at.question ? 'הבא' : 'לתרגול') : 'סיום'} <span aria-hidden="true">←</span>

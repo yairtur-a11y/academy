@@ -21,6 +21,7 @@ import { ReviewPage } from './practice/Review'
 import { SummariesPage } from './screens/Summaries'
 import { DeskBar } from './ui/DeskBar'
 import { Home, Syllabus } from './screens/CourseHome'
+import { useIsAnswering } from './ui/ui'
 
 // Hash routes: #/ (academy home) · #/courses · #/practice[/daily|/free|/exams] · #/feedback[/<answer>|/report|/questions|/ask-<exchange>] · #/settings[/display|/learn|/sync|/advanced] · #/search[/<course>[/<words>]], and inside a course (#/<course>/…):
 //   #/<course> · /syllabus · /glossary · /timeline · /summaries · /notes · /review · /free · /reinforce/<unit>
@@ -57,6 +58,7 @@ export default function App() {
   const route = useRoute()
   const p = useProgress()
   const problem = getStorageProblem()
+  const isAnswering = useIsAnswering()
 
   // Display settings live on <html> as data attributes; the CSS reads them.
   useEffect(() => {
@@ -65,14 +67,7 @@ export default function App() {
     d.font = p.font === 'frank' ? 'frank' : 'rubik'
     if (p.theme === 'system') delete d.theme
     else d.theme = p.theme
-    // Book mode's look; the CSS uses it only while a lesson is open in book mode (html[data-reading='book']).
-    d.paper = p.bookPaper
-    d.bookFont = p.bookFont
-    const s = document.documentElement.style
-    s.setProperty('--book-size', `${p.bookSize}px`)
-    s.setProperty('--book-leading', String(p.bookLeading))
-    s.setProperty('--book-width', `${p.bookWidth}px`)
-  }, [p.textSize, p.font, p.theme, p.bookPaper, p.bookFont, p.bookSize, p.bookLeading, p.bookWidth])
+  }, [p.textSize, p.font, p.theme])
 
   // English words inside Hebrew text are scaled to the chosen font (see matchLatinSize).
   useEffect(() => {
@@ -113,13 +108,7 @@ export default function App() {
     document.title = inCourse ? `${courseMeta.short} · ${APP_NAME}` : APP_NAME
   }, [inCourse, want])
 
-  // The book look (paper, quiet bars) covers the whole page while a lesson is open with it, in either layout.
   const inLesson = inCourse && (routeCourse ? route[1] : route[0]) === 'lesson'
-  useEffect(() => {
-    const d = document.documentElement.dataset
-    if (inLesson && p.bookLook) d.reading = 'book'
-    else delete d.reading
-  }, [inLesson, p.bookLook])
 
   if (!isAcademy && !isTab && (!want || loadedCourseId() !== want)) return null
   const rest = routeCourse ? route.slice(1) : route
@@ -157,8 +146,8 @@ export default function App() {
   else if (rest[0] === 'review') view = <ReviewPage key={location.hash} />
   else view = <Home />
 
-  // The tabs leave the screen where the learner reads or answers: a lesson, a review round, an exam.
-  const focused = !isAcademy && !isSettings && ['lesson', 'review', 'exam', 'reinforce', 'free'].includes(rest[0])
+  // The tabs leave the screen where the learner reads (a lesson) or answers (useAnswering in ui.tsx).
+  const focused = inLesson || isAnswering
   const tab = isAcademy ? '' : isTab || route[0] === 'search' ? route[0] : isSettings ? null : 'courses'
 
   // The teacher's answers wait quietly where they are shown anyway, and in a test that was not handed in yet.
@@ -176,13 +165,12 @@ export default function App() {
           </button>
         </div>
       )}
-      {/* A lesson in the book look has its own quiet header instead of the bar. */}
-      {!(p.bookLook && !isAcademy && !isSettings && rest[0] === 'lesson') && <DeskBar
+      <DeskBar
         isAcademy={isAcademy || (isSettings && !(route[0] === 'search' && findCourse(route[1])))}
         isCourseHome={view.type === Home}
         lessonId={!isAcademy && !isSettings && rest[0] === 'lesson' && getLesson(rest[1]) ? rest[1] : null}
         noteHere={rest[2] !== 'done'}
-      />}
+      />
       {/* A screen that fails to draw shows a message instead of an empty page; moving to another screen tries again. */}
       <ErrorBoundary resetKey={location.hash}>{view}</ErrorBoundary>
       {!focused && <TabBar at={tab} course={routeCourse ?? (route[0] === 'search' ? findCourse(route[1])?.id : undefined)} />}

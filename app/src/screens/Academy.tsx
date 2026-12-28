@@ -5,12 +5,12 @@ import type { ReactNode } from 'react'
 import { catalog, continuePoint, type CourseMeta, type LessonInfo, APP_NAME } from '../content'
 import { badge, canShow, questionsLeft } from '../practice/due-core'
 import { examState, openSitting } from '../practice/exam-core'
-import { Owl } from '../ui/Owl'
+import { Empty, Owl } from '../ui/Owl'
 import { dueQuestionIds, lastCourseId, progressIn, useProgress } from '../storage/progress'
 import { unreadCount, useReviewInbox } from '../teacher/review-channel'
 import { unreadReplies, useTeacher } from '../teacher/questions'
 import { useSyncStopped } from '../storage/sync'
-import { BackBar, LevelBadge, SettingsButton, goApp } from '../ui/ui'
+import { BackBar, BackLink, LevelBadge, SettingsButton, goApp } from '../ui/ui'
 
 /** The review items of a course that can be answered now. */
 export function dueIn(c: CourseMeta): number {
@@ -55,7 +55,7 @@ export function ContinueCard({ courseId, index, courseTitle }: { courseId: strin
         <LevelBadge level={lesson.level} />
       </p>
       <button className="btn primary block" onClick={() => goApp(`${courseId}/lesson/${lesson.id}/${step}`)}>
-        {inProgress ? 'המשך' : 'התחל'}
+        {inProgress ? 'להמשיך' : 'להתחיל'}
       </button>
     </section>
   )
@@ -205,6 +205,7 @@ export function PracticePage({ part }: { part?: string }) {
   return (
     <main className="page tool">
       <BackBar title={open?.name ?? 'תרגול'} top />
+      {open && <BackLink to="practice">לכל סוגי התרגול</BackLink>}
       {!open ? (
         <nav className="practice-ways" aria-label="סוגי תרגול">
           {PRACTICE.map(({ id, name }) => (
@@ -228,7 +229,7 @@ const practisedStarted = () => [...practised()].sort(lastFirst).filter(isStarted
 function DailyCourses() {
   const due = [...practised()].sort(lastFirst).map((c) => ({ c, n: dueIn(c) })).filter((x) => x.n > 0)
   const total = due.reduce((n, x) => n + x.n, 0)
-  if (total === 0) return <p>אין שאלות להיום. שאלות שתענה עליהן בשיעורים יחזרו לכאן כשיגיע הזמן לחזור עליהן.</p>
+  if (total === 0) return <Empty mood="celebrate">אין שאלות להיום. שאלות שתענה עליהן בשיעורים יחזרו לכאן כשיגיע הזמן לחזור עליהן.</Empty>
   return (
     <>
       <p className="meta">{questionsLeft(total)}. אפשר לענות על חלק מהן ולהמשיך ביום אחר.</p>
@@ -248,7 +249,7 @@ function DailyCourses() {
 
 function FreeCourses() {
   const started = practisedStarted()
-  if (started.length === 0) return <p>אחרי שתסיים שיעור ראשון בקורס, תוכל לתרגל כאן שאלות אקראיות ממנו מתי שתרצה.</p>
+  if (started.length === 0) return <Empty>אחרי שתסיים שיעור ראשון בקורס, תוכל לתרגל כאן שאלות אקראיות ממנו מתי שתרצה.</Empty>
   return (
     <ul className="row-list">
       {started.map((c) => (
@@ -265,10 +266,12 @@ function FreeCourses() {
 /** The exams of the courses already started. */
 function ExamCourses() {
   const withExams = practisedStarted().filter((c) => c.exams.length > 0)
-  if (withExams.length === 0) return <p>המבחנים של קורס יופיעו כאן אחרי שתסיים בו שיעור ראשון.</p>
+  if (withExams.length === 0) return <Empty>המבחנים של קורס יופיעו כאן אחרי שתסיים בו שיעור ראשון.</Empty>
   return withExams.map((c) => (
-    <details key={c.id} className="disclosure">
-      <summary>{c.title}</summary>
+    <details key={c.id} className="disclosure row-fold">
+      <summary>
+        <span className="row-title">{c.title}</span>
+      </summary>
       <ul className="row-list in">
         {c.exams.map((e) => {
           const s = examState(progressIn(c.id).tools, e.id)

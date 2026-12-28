@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react'
 import { STEP_LABEL, getUnit, isAnswered, screenStep, type Lesson, type Screen } from '../content'
 import { practiceState, useProgress } from '../storage/progress'
-import { ViewMenu } from './Book'
 import { HomeButton, NoteButton, SettingsButton, SyllabusButton } from '../ui/ui'
 
 /** What the last button of a follow-up card says and does: on to the next question, the next part, or the end. */
 export function onwardFrom(screens: Screen[], step: number, blocked: string | null, move: () => void) {
   if (blocked) return null
   const after = screens[step + 1]
-  const label = !after ? 'סיום השיעור' : after.kind === 'practice' ? 'המשך לשאלה הבאה' : `המשך לחלק הבא: ${STEP_LABEL[screenStep(after)]}`
+  const label = !after ? 'סיום השיעור' : after.kind === 'practice' ? 'להמשיך לשאלה הבאה' : `להמשיך לחלק הבא: ${STEP_LABEL[screenStep(after)]}`
   return { label, go: move }
 }
 
@@ -134,28 +133,9 @@ export function QuestionProgress({
   )
 }
 
-/** The lesson's top bar: the quiet one of the book look, or the regular one (on a computer the fixed bar, DeskBar.tsx, takes its place). */
-export function LessonTop({ lesson, look, hasNote, onNote }: { lesson: Lesson; look: boolean; hasNote: boolean; onNote: () => void }) {
+/** The lesson's top bar (on a computer the fixed bar, DeskBar.tsx, takes its place). */
+export function LessonTop({ lesson, hasNote, onNote }: { lesson: Lesson; hasNote: boolean; onNote: () => void }) {
   const unit = getUnit(lesson.unitId)
-  if (look)
-    return (
-      <header className="book-top">
-        <div className="book-actions">
-          <HomeButton />
-          <SyllabusButton />
-        </div>
-        <p className="book-title" title={lesson.title}>
-          <span className="book-kicker">
-            {unit?.number ? `יחידה ${unit.number} · ` : ''}שיעור {lesson.number}
-          </span>
-          <span className="book-name">{lesson.title}</span>
-        </p>
-        <div className="book-actions">
-          <NoteButton hasNote={hasNote} onClick={onNote} />
-          <ViewMenu variant="pill" />
-        </div>
-      </header>
-    )
   return (
     <header className="topbar lesson-top">
       <div className="top-actions">

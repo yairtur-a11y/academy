@@ -58,7 +58,8 @@ export type Settings = {
   termLinks: boolean
   /** How a lesson is laid out: false = one continuous scroll per part, true = cards turned one topic at a time. */
   cards: boolean
-  /** How it looks: false = the regular steel-blue interface, true = the quiet paper "book" look. Independent of cards. */
+  /** The "book" look, removed on 28.12.2026 (_private/archive/book-look). Nothing reads these six; they stay so that
+   *  saved progress and backups keep their form, and the choices come back if the look does. */
   bookLook: boolean
   bookPaper: 'warm' | 'white' | 'sepia' | 'night'
   bookFont: 'david' | 'times' | 'frank'

@@ -7,15 +7,15 @@ h2 { font-weight: 700; }
   border-radius: var(--radius); box-shadow: var(--shadow);
 }
 .card { padding: 18px; }
-.objective { border-radius: 14px; }
+.objective { border-radius: var(--r-m); }
 
-.btn { border-radius: 14px; font-weight: 700; transition: background-color 0.15s, transform 0.1s; }
+.btn { border-radius: var(--r-m); font-weight: 700; transition: background-color 0.15s, transform 0.1s; }
 .btn:not(:disabled):active { transform: translateY(1px); }
 .btn.primary { box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 70%, #000); }
 .btn:not(.primary):not(:disabled):hover { background: var(--accent-soft); border-color: var(--accent); }
 .btn.primary:not(:disabled):hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
-.icon-btn { border-radius: 14px; }
-.option-btn { border-radius: 14px; }
+.icon-btn { border-radius: var(--r-m); }
+.option-btn { border-radius: var(--r-m); }
 .option-btn:not(:disabled):hover { border-color: var(--accent); }
 
 /* a picked answer before it is checked is gold, so it never looks like "correct" (green) */
@@ -31,7 +31,7 @@ h2 { font-weight: 700; }
 .academy-band { border-end-start-radius: 28px; border-end-end-radius: 28px; }
 .academy-band h1 { font-size: 1.8rem; }
 .course-row-go { background: var(--accent); color: var(--accent-ink); }
-.verdict { border-radius: 14px; }
+.verdict { border-radius: var(--r-m); }
 .tool-icon { color: var(--brown); }
 .lesson-row.active .status, .badge { background: var(--accent); }
 
@@ -40,7 +40,7 @@ h2 { font-weight: 700; }
 .owl img { flex: none; inline-size: var(--owl, 84px); block-size: var(--owl, 84px); }
 .owl-bubble {
   margin: 0; padding: 10px 16px; border-radius: 18px 18px 4px 18px; /* the tail points at the owl, on the right */
-  background: var(--gold); color: var(--ink); font-family: var(--title); font-weight: 700; font-size: 1.05rem; line-height: 1.3;
+  background: var(--gold); color: var(--ink); font-family: var(--title); font-weight: 700; font-size: 1.1rem; line-height: 1.3;
 }
 .academy-band .owl { margin-block-end: 8px; }
 .academy-band .owl-bubble { background: #fff6e2; color: #1d3447; }

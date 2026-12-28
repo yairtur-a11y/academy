@@ -205,7 +205,7 @@ export function Interlude({ offered, onDone }: { offered: Offered; onDone: () =>
 
       <div className="interlude-actions">
         <button className={`btn${result ? ' primary' : ''}`} onClick={leave}>
-          {result ? 'המשך לתרגול' : 'דלג ועבור לתרגול'} <span aria-hidden="true">←</span>
+          {result ? 'להמשיך לתרגול' : 'דלג ועבור לתרגול'} <span aria-hidden="true">←</span>
         </button>
       </div>
     </section>

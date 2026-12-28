@@ -1,4 +1,4 @@
-// "מצב ספר": the lesson read as pages, one topic per page, turned with buttons, arrow keys or a swipe.
+// "כרטיסיות": the lesson read as pages, one topic per page, turned with buttons, arrow keys or a swipe.
 // A page is a unit of meaning, not a screenful: a long page scrolls. The split follows the lesson's own
 // structure (see explainParts), so an example stays with its explanation and a question with its feedback.
 import { splitLeadIn } from '../ui/lead-in.ts'
@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { lessonScreens, type Block, type Lesson } from '../content'
 import { art } from '../ui/Owl'
 import { Blocks, Inline } from '../ui/Text'
-import { setSetting, useProgress, type Settings } from '../storage/progress'
+import { setSetting, useProgress } from '../storage/progress'
 
 // ---------- the pages ----------
 
@@ -53,7 +53,7 @@ export function explainParts(lesson: Lesson): ExplainPart[] {
   return parts
 }
 
-/** Every page of a lesson in book mode, in order: which screen, and which part of it. */
+/** Every page of a lesson in cards, in order: which screen, and which part of it. */
 export type BookPage = { step: number; part: number }
 export function bookPages(lesson: Lesson): BookPage[] {
   return lessonScreens(lesson).flatMap((s, step) =>
@@ -181,117 +181,7 @@ export function usePageTurn(next: () => void, prev: () => void, off: boolean) {
   }, [])
 }
 
-// ---------- the reading settings ----------
-
-export const PAPERS: [Settings['bookPaper'], string, string, string][] = [
-  ['warm', 'נייר חם', '#f3efe4', '#272621'],
-  ['white', 'לבן', '#fbfaf7', '#272621'],
-  ['sepia', 'ספיה', '#e9ddc4', '#3a2f22'],
-  ['night', 'לילה', '#1e1d1a', '#d8d2c4'],
-]
-export const BOOK_FONTS: [Settings['bookFont'], string][] = [
-  ['david', 'David'],
-  ['times', 'Times New Roman'],
-  ['frank', 'Frank Ruhl'],
-]
-export const BOOK_SIZES = [18, 20, 22, 24, 26, 28, 30] as const
-export const BOOK_LEADINGS: [Settings['bookLeading'], string][] = [
-  [1.5, 'צפוף'],
-  [1.8, 'רגיל'],
-  [2.1, 'מרווח'],
-]
-export const BOOK_WIDTHS: [Settings['bookWidth'], string][] = [
-  [520, 'צר'],
-  [610, 'רגיל'],
-  [720, 'רחב'],
-]
-
-/** Paper, font, size, line spacing and column width. Used in the lesson's display menu and in the settings page. */
-export function BookControls() {
-  const p = useProgress()
-  const i = BOOK_SIZES.indexOf(p.bookSize as (typeof BOOK_SIZES)[number])
-  return (
-    <div className="book-controls">
-      <div className="bc-row" role="radiogroup" aria-label="גוון הנייר">
-        <span className="bc-label">נייר</span>
-        <div className="bc-papers">
-          {PAPERS.map(([value, name, bg, ink]) => (
-            <button
-              key={value}
-              role="radio"
-              aria-checked={p.bookPaper === value}
-              aria-label={name}
-              title={name}
-              className="bc-paper"
-              style={{ background: bg, color: ink }}
-              onClick={() => setSetting('bookPaper', value)}
-            >
-              א
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="bc-row" role="radiogroup" aria-label="גופן">
-        <span className="bc-label">גופן</span>
-        <div className="bc-seg">
-          {BOOK_FONTS.map(([value, name]) => (
-            <button
-              key={value}
-              role="radio"
-              aria-checked={p.bookFont === value}
-              className={`bc-font bf-${value}`}
-              onClick={() => setSetting('bookFont', value)}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="bc-row">
-        <span className="bc-label">גודל</span>
-        <div className="bc-seg bc-size">
-          <button
-            aria-label="טקסט קטן יותר"
-            disabled={i <= 0}
-            onClick={() => setSetting('bookSize', BOOK_SIZES[Math.max(0, i - 1)])}
-          >
-            <span style={{ fontSize: '0.8em' }}>א</span>−
-          </button>
-          <output aria-live="polite">{p.bookSize}</output>
-          <button
-            aria-label="טקסט גדול יותר"
-            disabled={i >= BOOK_SIZES.length - 1}
-            onClick={() => setSetting('bookSize', BOOK_SIZES[Math.min(BOOK_SIZES.length - 1, i + 1)])}
-          >
-            <span style={{ fontSize: '1.15em' }}>א</span>+
-          </button>
-        </div>
-      </div>
-      <div className="bc-row" role="radiogroup" aria-label="ריווח שורות">
-        <span className="bc-label">שורות</span>
-        <div className="bc-seg">
-          {BOOK_LEADINGS.map(([value, name]) => (
-            <button key={value} role="radio" aria-checked={p.bookLeading === value} onClick={() => setSetting('bookLeading', value)}>
-              {name}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="bc-row bc-width" role="radiogroup" aria-label="רוחב הטור">
-        <span className="bc-label">טור</span>
-        <div className="bc-seg">
-          {BOOK_WIDTHS.map(([value, name]) => (
-            <button key={value} role="radio" aria-checked={p.bookWidth === value} onClick={() => setSetting('bookWidth', value)}>
-              {name}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-// ---------- the "תצוגה" menu: layout and look, chosen separately, from inside the lesson ----------
+// ---------- the "תצוגה" menu: how the lesson is laid out, from inside it ----------
 
 const menuOpen = () => !!document.querySelector('.view-pop')
 /** A choice made in the menu can swap the whole lesson screen (and its header); the menu then opens again in the new one. */
@@ -321,20 +211,8 @@ function Seg<T extends string | boolean>({ label, value, options, onPick }: { la
   )
 }
 
-/** The two choices: how the lesson is laid out, and how it looks. Used in the menu and in the settings page. */
-export function ViewChoices() {
-  const p = useProgress()
-  return (
-    <div className="book-controls view-choices">
-      <Seg label="מבנה" value={p.cards} options={[[false, 'גלילה רציפה'], [true, 'כרטיסיות']]} onPick={(v) => setSetting('cards', v)} />
-      <Seg label="סגנון" value={p.bookLook} options={[[false, 'רגיל'], [true, 'ספר']]} onPick={(v) => setSetting('bookLook', v)} />
-    </div>
-  )
-}
-
-/** The "תצוגה" button that opens the lesson's display menu: in the computer's top bar ("bar") and in the book look's
- *  header ("pill"). The regular look on a phone has none: the same choices are in the settings page (Yair, 23.12.2026). */
-export function ViewMenu({ variant }: { variant: 'pill' | 'bar' }) {
+/** The "תצוגה" button in the computer's top bar. A phone has none: the same choice is in the settings page (Yair, 23.12.2026). */
+export function ViewMenu() {
   const p = useProgress()
   const [open, setOpen] = useState(reopen)
   const btn = useRef<HTMLButtonElement>(null)
@@ -354,26 +232,22 @@ export function ViewMenu({ variant }: { variant: 'pill' | 'bar' }) {
     <>
       <button
         ref={btn}
-        className={variant === 'pill' ? 'book-exit view-btn' : 'icon-btn view-btn'}
+        className="icon-btn view-btn"
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-label="תצוגה: מבנה, סגנון והגדרות קריאה"
+        aria-label="תצוגה: מבנה השיעור"
         title="תצוגה"
         onClick={() => setOpen((x) => !x)}
       >
-        <span className={variant === 'bar' ? 'icon-text' : undefined}>תצוגה</span>
+        <span className="icon-text">תצוגה</span>
       </button>
       {open && (
         <>
           <div className="view-scrim" onClick={() => setOpen(false)} aria-hidden="true" />
           <div className="view-pop book-panel" role="dialog" aria-label="תצוגה">
-            <ViewChoices />
-            {p.bookLook && (
-              <>
-                <p className="view-sub">הגדרות הקריאה בסגנון ספר</p>
-                <BookControls />
-              </>
-            )}
+            <div className="book-controls view-choices">
+              <Seg label="מבנה" value={p.cards} options={[[false, 'גלילה'], [true, 'כרטיסיות']]} onPick={(v) => setSetting('cards', v)} />
+            </div>
             <div className="book-panel-foot">
               <span />
               <button className="btn" onClick={() => setOpen(false)}>
@@ -388,7 +262,7 @@ export function ViewMenu({ variant }: { variant: 'pill' | 'bar' }) {
 }
 
 // ---------- the kinds of content, marked on the page (approved design: docs/design/academy-owl/book-sections) ----------
-// Explanation stays plain on the paper. An example, a "try it" step and a "להעמקה" card each open with an owl
+// Explanation stays plain on the page. An example, a "try it" step and a "להעמקה" card each open with an owl
 // and a speech-bubble label, on a soft tint with a thin line at the start of the line. One label per unit, however
 // many sentences it holds; nothing is boxed twice; when a stretch is not clearly one of the three, it stays plain.
 
@@ -490,7 +364,7 @@ function Label({ kind, text, children }: { kind: keyof typeof LOOK; text?: strin
   )
 }
 
-/** Book mode's reading of some blocks: plain text on the paper, with examples, try-it steps and deepening cards marked. */
+/** Some blocks as they are read in a lesson: plain text on the page, with examples, try-it steps and deepening cards marked. */
 export function BookBlocks({ blocks, worked = null }: { blocks: Block[]; worked?: string | null }) {
   const list = units(blocks, worked)
   const plain: Block[] = []

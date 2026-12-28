@@ -10,7 +10,7 @@ import type { Located } from './review-select.ts'
 import { syncProgress } from '../storage/sync'
 import { Inline } from '../ui/Text'
 import { LoneQuestion } from './Review'
-import { BackBar, goApp, href } from '../ui/ui'
+import { BackBar, goApp, href, useAnswering } from '../ui/ui'
 
 const TITLE = 'תרגול חופשי'
 const seenOn = () => {
@@ -132,7 +132,7 @@ export function FreePage() {
           להתחיל
         </button>
         <button className="btn block" onClick={() => goApp('')}>
-          בית
+          לבית
         </button>
       </div>
     </main>
@@ -145,6 +145,7 @@ function Round({ ids, onAgain, onChoose }: { ids: string[]; onAgain: () => void;
   const [last, setLast] = useState(0)
   const [results, setResults] = useState<Record<string, boolean>>({})
   const finished = i >= ids.length
+  useAnswering(!finished)
   useEffect(() => {
     scrollTo(0, 0)
   }, [i])
@@ -191,7 +192,7 @@ function Round({ ids, onAgain, onChoose }: { ids: string[]; onAgain: () => void;
             לבחירה אחרת
           </button>
           <button className="btn block" onClick={() => goApp('')}>
-            בית
+            לבית
           </button>
         </div>
       </main>
@@ -235,7 +236,7 @@ function Round({ ids, onAgain, onChoose }: { ids: string[]; onAgain: () => void;
           <span aria-hidden="true">→</span> הקודם
         </button>
         <button className="btn" onClick={() => goApp('')}>
-          בית
+          לבית
         </button>
         <button className="btn primary" disabled={!(ids[i] in results)} onClick={() => show(i + 1)}>
           {i + 1 < ids.length ? 'הבא' : 'סיום'} <span aria-hidden="true">←</span>

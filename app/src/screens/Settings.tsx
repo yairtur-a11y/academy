@@ -1,11 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { restoreUnfinished } from '../storage/backup'
 import { getStorageProblem, progressInaccessible, setSetting, unreadableText, useProgress, type Settings } from '../storage/progress'
-import { BookControls } from '../lesson/Book'
 import { PackList } from './PackSettings'
 import { sendKey } from '../storage/log'
 import { useLastSync, useSyncStopped } from '../storage/sync'
-import { BackBar } from '../ui/ui'
+import { BackBar, BackLink } from '../ui/ui'
 import { APP_VERSION, installUpdate, publishedVersion } from '../ui/version'
 import { builtLabel, compareVersions, versionName, type Version } from '../ui/version-core'
 import { interludesOn, setInterludes } from '../memory/interlude'
@@ -26,9 +25,7 @@ export function SettingsPage({ part }: { part?: string }) {
     <main className="page tool settings">
       <BackBar title={open ? PARTS[open] : 'הגדרות'} settings={false} top />
       {open && (
-        <a className="btn small go settings-back" href="#/settings">
-          <span aria-hidden="true">→</span> לכל ההגדרות
-        </a>
+        <BackLink to="settings">לכל ההגדרות</BackLink>
       )}
       {open === 'display' ? <Display /> : open === 'learn' ? <Learn /> : open === 'sync' ? <SyncAndBackup /> : open === 'advanced' ? <Advanced /> : <Overview />}
     </main>
@@ -45,7 +42,7 @@ function Overview() {
   const stopped = useSyncStopped()
   const rows: [Part, string][] = [
     ['display', `${SIZES[p.textSize]} · ${THEMES[p.theme]}`],
-    ['learn', `${p.reviewSize} שאלות בכל סבב חזרה`],
+    ['learn', `${p.reviewSize} שאלות בכל סבב של תרגול יומי`],
     ['sync', !sendKey() ? 'הסנכרון לא מחובר' : stopped ? 'הסנכרון נעצר' : 'הסנכרון פועל'],
     ['advanced', 'מפתח השליחה, פרטיות ואיפוס'],
   ]
@@ -63,7 +60,6 @@ function Overview() {
                   <span className="row-title">{PARTS[id]}</span>
                   <span className="meta">{now}</span>
                 </span>
-                <span aria-hidden="true">←</span>
               </a>
             </li>
           ))}
@@ -235,16 +231,6 @@ function Display() {
         ]}
         hint={p.cards ? 'כל נושא מוצג בכרטיסייה משלו, ומדפדפים ביניהן.' : 'ההסבר מוצג ברצף, וגוללים לאורכו.'}
       />
-      <Choice
-        label="סגנון השיעור"
-        name="bookLook"
-        options={[
-          { value: false, label: 'רגיל' },
-          { value: true, label: 'ספר' },
-        ]}
-        hint={p.bookLook ? 'השיעור מוצג על רקע בגוון נייר, עם גופן וגודל משלו:' : undefined}
-      />
-      {p.bookLook && <BookControls />}
     </>
   )
 }
@@ -257,7 +243,7 @@ function Learn() {
   return (
     <>
       <Choice
-        label="שאלות בכל סבב חזרה"
+        label="שאלות בכל סבב של תרגול יומי"
         name="reviewSize"
         options={[
           { value: 5, label: '5' },

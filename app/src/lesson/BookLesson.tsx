@@ -15,7 +15,7 @@ import { onwardFrom, LessonTop } from './LessonFrame'
 import { ScreenBody } from './LessonScreen'
 import { Done } from './LessonDone'
 
-/** "מצב ספר": the same lesson, read one page at a time on quiet paper. The pages come from bookPages:
+/** "כרטיסיות": the same lesson, read one card at a time. The cards come from bookPages:
  *  one topic each, so a turn of the page is a step forward in the subject. Buttons, arrow keys and a
  *  swipe turn pages; the exact place (page and scroll) is kept per lesson on this device. */
 export function BookLessonView({ lesson, step, part: asked, find }: { lesson: Lesson; step: number | 'done'; part?: number; find?: Find }) {
@@ -24,7 +24,6 @@ export function BookLessonView({ lesson, step, part: asked, find }: { lesson: Le
   const pages = useMemo(() => bookPages(lesson), [lesson])
   const steps = lessonSteps(lesson)
   const posKey = `${courseMeta.id}:${lesson.id}`
-  const look = p.bookLook
   const [noteOpen, setNoteOpen] = useState(false)
   const closeNote = useCallback(() => setNoteOpen(false), [])
   useEffect(() => {
@@ -136,12 +135,12 @@ export function BookLessonView({ lesson, step, part: asked, find }: { lesson: Le
   const tabCount = page ? `${tabPages.indexOf(page) + 1} מתוך ${tabPages.length}` : ''
 
   return (
-    <div className={look ? 'book-shell' : `lesson-shell cards-shell${lesson.subtitle ? ' has-sub' : ''}`}>
-      <LessonTop lesson={lesson} look={look} hasNote={hasNote} onNote={() => setNoteOpen(true)} />
+    <div className={`lesson-shell cards-shell${lesson.subtitle ? ' has-sub' : ''}`}>
+      <LessonTop lesson={lesson} hasNote={hasNote} onNote={() => setNoteOpen(true)} />
       {/* The lesson's tabs, as in the regular view: each opens the first page of its part. */}
       {page && (
-        <div className={`stepper-dock${look ? ' book-dock' : ''}`}>
-          <nav className={`stepper${look ? ' book-stepper' : ''}`} aria-label="שלבי השיעור">
+        <div className="stepper-dock">
+          <nav className="stepper" aria-label="שלבי השיעור">
             <ol>
               {steps.map((s, i) => {
                 const current = steps.indexOf(screenStep(screens[page.step]))
@@ -241,8 +240,8 @@ export function BookLessonView({ lesson, step, part: asked, find }: { lesson: Le
   )
 }
 
-/** Previous, where we are, next: at the bottom of the screen, in both looks (cards: "3 מתוך 8"). */
-export function BookNav(props: {
+/** Previous, where we are, next: at the bottom of the screen ("3 מתוך 8"). */
+function BookNav(props: {
   count: string
   label: string
   atStart: boolean

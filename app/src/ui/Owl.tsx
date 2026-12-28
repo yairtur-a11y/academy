@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { courseMeta } from '../content'
 import celebrate from '../assets/owl/celebrate.svg'
 import correct from '../assets/owl/correct.svg'
@@ -40,3 +40,11 @@ export function VerdictOwl({ right }: { right: boolean }) {
 export function owlLine(en: string, he: string) {
   return courseMeta.language === 'en' ? en : he
 }
+
+/** A screen with nothing in it yet: the owl, and a short sentence on what will appear and when. */
+export const Empty = ({ children, mood = 'curious' }: { children: ReactNode; mood?: Mood }) => (
+  <div className="empty">
+    <Owl mood={mood} size={96} />
+    <p>{children}</p>
+  </div>
+)

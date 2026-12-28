@@ -33,7 +33,7 @@ import { QuestionFold, type FoldState } from '../lesson/QuestionFold'
 import { LoneQuestion } from './Review'
 import { QuizTable, logTableAnswer } from '../lesson/TruthTable'
 import { tableMarks, tableOutcomes } from '../lesson/table-marks.ts'
-import { BackBar, go, goApp, href } from '../ui/ui'
+import { BackBar, go, goApp, href, useAnswering } from '../ui/ui'
 
 const partsOf = (exam: Exam, id: SittingId) => exam.sittings.find((s) => s.id === id)!.parts
 const covered = (exam: Exam) => lessons.filter((l) => l.number >= exam.from && l.number <= exam.to)
@@ -368,6 +368,7 @@ function Sitting({ exam, id, start, index }: { exam: Exam; id: SittingId; start:
   const [now, setNow] = useState(() => Date.now())
   const [asking, setAsking] = useState(false)
   const left = secondsLeft(start, exam.minutes, now)
+  useAnswering()
 
   useEffect(() => {
     const tick = () => setNow(Date.now())
@@ -533,7 +534,7 @@ function Results({ exam, id }: { exam: Exam; id: SittingId }) {
         </section>
       ))}
       <button className="btn block" onClick={() => goApp('')}>
-        בית
+        לבית
       </button>
     </main>
   )
@@ -561,7 +562,7 @@ function PracticeOffer({ exam, id }: { exam: Exam; id: SittingId }) {
           </button>
         </>
       ) : (
-        <p>סיימת את התרגול שאחרי המבחן. מה שתרגלת יופיע שוב בחזרה המרווחת.</p>
+        <p>סיימת את התרגול שאחרי המבחן. מה שתרגלת יופיע שוב בתרגול היומי.</p>
       )}
     </section>
   )
@@ -578,6 +579,7 @@ function Practice({ exam, id }: { exam: Exam; id: SittingId }) {
   const [results, setResults] = useState<boolean[]>([])
   const back = `exam/${exam.id}/${id}`
   const finished = i >= round.length
+  useAnswering(!finished)
   useEffect(() => {
     scrollTo(0, 0)
   }, [i])
@@ -599,7 +601,7 @@ function Practice({ exam, id }: { exam: Exam; id: SittingId }) {
           <>
             <h1>סיימת את התרגול</h1>
             <p className="lede">{right === round.length ? 'כל התשובות נכונות.' : `תשובות נכונות: ${right} מתוך ${round.length}.`}</p>
-            <p>מחר יופיעו בחזרה המרווחת שאלות על אותם נושאים, גם אם ענית נכון. כך אפשר לבדוק אם אתה זוכר אותם גם אחרי זמן.</p>
+            <p>מחר יופיעו בתרגול היומי שאלות על אותם נושאים, גם אם ענית נכון. כך אפשר לבדוק אם אתה זוכר אותם גם אחרי זמן.</p>
             {missed.length > 0 && (
               <>
                 <p>{missed.length === 1 ? 'כדאי לחזור לשיעור הזה:' : 'כדאי לחזור לשיעורים האלה:'}</p>
@@ -613,7 +615,7 @@ function Practice({ exam, id }: { exam: Exam; id: SittingId }) {
             לתוצאות המבחן
           </button>
           <button className="btn block" onClick={() => goApp('')}>
-            בית
+            לבית
           </button>
         </div>
       </main>

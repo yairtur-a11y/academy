@@ -1,6 +1,6 @@
 import { getLesson, type Lesson } from '../content'
 import { setNote, useProgress } from '../storage/progress'
-import { Owl, owlLine } from '../ui/Owl'
+import { Empty } from '../ui/Owl'
 import { BackBar, Sheet, href } from '../ui/ui'
 
 // ---------- notes ----------
@@ -32,12 +32,11 @@ export function NotesPage() {
   withNotes.sort((a, b) => getLesson(a[0])!.number - getLesson(b[0])!.number)
   return (
     <main className="page tool">
-      <BackBar title="ההערות שלי" />
-      <Owl mood="curious" size={80} line={owlLine('Your notes.', 'ההערות שלך.')} />
+      <BackBar title="הערות" />
       {withNotes.length === 0 ? (
-        <p className="empty">
+        <Empty>
           עדיין אין הערות. בתוך שיעור, לחץ על <span aria-hidden="true">✎</span> בראש המסך כדי לכתוב הערה.
-        </p>
+        </Empty>
       ) : (
         withNotes.map(([id, text]) => {
           const l = getLesson(id)!

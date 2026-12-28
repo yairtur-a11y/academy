@@ -42,7 +42,7 @@ export function DeskBar({ isAcademy, isCourseHome, lessonId, noteHere }: { isAca
           <NoteButton hasNote={!!p.notes[lesson.id]?.trim()} onClick={() => dispatchEvent(new Event(OPEN_NOTE))} />
         )}
         {/* In a lesson: home and lesson list on the right, note and settings on the left. */}
-        {lesson && <ViewMenu variant="bar" />}
+        {lesson && <ViewMenu />}
         {lesson && <SettingsButton />}
       </div>
     </nav>

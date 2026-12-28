@@ -6,7 +6,8 @@ import { useEffect, useState } from 'react'
 import { findCourse } from '../content'
 import { Inline, ltr, OptionWhy } from '../ui/Text'
 import { QuestionsLink } from './Teacher'
-import { BackBar } from '../ui/ui'
+import { Empty } from '../ui/Owl'
+import { BackBar, BackLink } from '../ui/ui'
 import { answerById, answerExplain, checkForReview, feedbackFor, markOpened, unreadCount, useReviewInbox } from './review-channel'
 import { explainList, newestFirst, nextUnread, type ExplainEntry, type FeedbackEntry, type Verdict } from './review-channel-core.ts'
 
@@ -57,9 +58,7 @@ export function FeedbackPage({ open }: { open?: string }) {
     return (
       <main className="page tool feedback-page">
         <BackBar title={explained ? 'הסבר אישי' : one ? 'משוב' : 'סקירה'} top />
-        <a className="btn small go" href="#/feedback">
-          <span aria-hidden="true">→</span> לכל המשובים
-        </a>
+        <BackLink to="feedback">לכל המשובים</BackLink>
         {explained ? <Explanation key={explained.id} x={explained} /> : one ? <FeedbackItem f={one} /> : <Report />}
         {next ? (
           <a className="btn primary block" href={`#/feedback/${encodeURIComponent(next)}`}>
@@ -85,7 +84,7 @@ export function FeedbackPage({ open }: { open?: string }) {
       <BackBar title="משובים" top />
       <QuestionsLink />
       {!inbox.latest && !all.length && !explains.length ? (
-        <p className="meta">עוד אין משובים. אחרי שתכתוב תשובה בשיעור, המשוב עליה יגיע לכאן לבד.</p>
+        <Empty>עוד אין משובים. אחרי שתכתוב תשובה בשיעור, המשוב עליה יגיע לכאן לבד.</Empty>
       ) : (
         <>
           <div className="segmented" role="group" aria-label="אילו משובים להציג">
@@ -109,7 +108,7 @@ export function FeedbackPage({ open }: { open?: string }) {
               </select>
             </label>
           )}
-          {!report && !list.length && !personal.length && <p className="meta">{n ? 'אין כאן משובים שעוד לא קראת.' : 'קראת את הכול.'}</p>}
+          {!report && !list.length && !personal.length && <Empty mood="celebrate">{n ? 'אין כאן משובים שעוד לא קראת.' : 'קראת את הכול.'}</Empty>}
           <ul className="row-list">
             {report && (
               <li>

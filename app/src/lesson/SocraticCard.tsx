@@ -444,7 +444,7 @@ function CurrentStep({
             if (to === 'end') onward?.go()
           }}
         >
-          {to === 'end' ? (onward?.label ?? 'סיום') : 'המשך'}
+          {to === 'end' ? (onward?.label ?? 'סיום') : 'להמשיך'}
         </button>
       )}
     </div>

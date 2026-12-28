@@ -19,7 +19,7 @@ import {
   type Located,
   type ReviewState,
 } from './review-select'
-import { BackBar, goApp } from '../ui/ui'
+import { BackBar, goApp, useAnswering } from '../ui/ui'
 
 const formatDate = (iso: string) => {
   const [y, m, d] = iso.split('-').map(Number)
@@ -91,6 +91,7 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
   const [last, setLast] = useState(0)
   const [results, setResults] = useState<Record<string, boolean>>({})
   const topRef = useRef<HTMLDivElement>(null)
+  useAnswering(i < queue.length)
   // Learning memory (off by default): the question shown, and the queue item it was shown for.
   // Going back shows an earlier answer and opens no new attempt, so this follows the furthest item, not the screen.
   const shown = queue[last]
@@ -133,7 +134,7 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
         <BackBar title="תרגול יומי" />
         <div className="done">
           <Owl mood="review" size={140} line={owlLine('Nice work!', 'עבודה יפה!')} />
-          <h1>{waiting ? 'סיימת את הסבב' : elsewhere ? 'סיימת את החזרה בקורס הזה' : 'לא נותרו שאלות להיום'}</h1>
+          <h1>{waiting ? 'סיימת את הסבב' : elsewhere ? 'סיימת את התרגול היומי בקורס הזה' : 'לא נותרו שאלות להיום'}</h1>
           <p className="lede">
             {right} מתוך {queue.length} נכונות
           </p>
@@ -256,7 +257,7 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
           <span aria-hidden="true">→</span> הקודם
         </button>
         <button className="btn" onClick={() => goApp('')}>
-          בית
+          לבית
         </button>
         <button className="btn primary" disabled={!(queue[i].key in results)} onClick={() => show(i + 1)}>
           {i + 1 < queue.length ? 'הבא' : 'סיום'} <span aria-hidden="true">←</span>

@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { getLesson, getTerm, glossary, type Lesson } from '../content'
 import { Blocks } from '../ui/Text'
-import { Owl, owlLine } from '../ui/Owl'
 import { BackBar, Sheet, go, href, openTerm, useOpenTerm } from '../ui/ui'
 
 // ---------- glossary ----------
@@ -63,8 +62,7 @@ export function GlossaryPage({ term }: { term?: string }) {
   )
   return (
     <main className="page tool">
-      <BackBar title="מילון מונחים" />
-      <Owl mood="reading" size={80} line={owlLine('Look it up.', 'מחפשים מונח?')} />
+      <BackBar title="מילון" />
       <label className="sr-only" htmlFor="gsearch">
         חיפוש מונח
       </label>

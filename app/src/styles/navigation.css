@@ -9,8 +9,8 @@
   flex: 1; min-inline-size: 0; text-align: center; margin: 0;
   display: flex; flex-direction: column; line-height: 1.25;
 }
-.top-kicker { font-size: 0.72rem; color: var(--ink-2); font-weight: 600; }
-.top-name { font-size: 0.9rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top-kicker { font-size: 0.75rem; color: var(--ink-2); font-weight: 600; }
+.top-name { font-size: 0.88rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .level { display: inline-flex; align-items: center; gap: 5px; }
@@ -34,14 +34,13 @@
 .hint { margin-block: 4px 0; }
 .link.center { align-self: center; }
 
-.settings-h { font-size: 0.85rem; color: var(--accent); margin-block: 28px 4px; letter-spacing: 0.02em; }
+.settings-h { font-size: 0.88rem; color: var(--accent); margin-block: 28px 4px; letter-spacing: 0.02em; }
 .setting { border: 0; padding: 0; margin: 14px 0 0; min-inline-size: 0; }
 .setting legend { font-weight: 700; padding: 0; margin-block-end: 6px; }
 .setting .segmented { margin-block: 0; }
 .setting .segmented + .meta { margin-block: 6px 0; }
-.settings-back { margin-block: 12px 4px; }
-.settings-status { display: grid; gap: 4px; margin-block: 16px; padding: 14px 16px; border-radius: 14px; background: var(--right-soft); }
-.settings-status strong { font-size: 1.05rem; }
+.settings-status { display: grid; gap: 4px; margin-block: 16px; padding: 14px 16px; border-radius: var(--r-m); background: var(--right-soft); }
+.settings-status strong { font-size: 1.1rem; }
 .settings-status.warn { background: var(--warn-soft); }
 .settings-status .btn { margin-block-start: 8px; justify-self: start; }
 .settings-rows .row-title, .settings-rows .meta { display: block; }
@@ -50,7 +49,7 @@
 .settings section + section { margin-block-start: 28px; padding-block-start: 10px; border-block-start: 1px solid var(--line); }
 .settings .switch-row { margin-block: 10px; }
 .reset-row { display: flex; gap: 10px; align-items: center; }
-.reset-row select { flex: 1; min-inline-size: 0; min-block-size: 48px; padding: 8px 12px; font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.reset-row select { flex: 1; min-inline-size: 0; min-block-size: 48px; padding: 8px 12px; font: inherit; color: inherit; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
 .switch-row { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
 .switch-row input { inline-size: 22px; block-size: 22px; flex: none; margin-block-start: 3px; accent-color: var(--accent); }
 .preview p:last-child { margin-block-end: 0; }

@@ -616,7 +616,7 @@ function CaseTool({ id, d }: { id: string; d: Case }) {
           )}
           {k === s.reached && k < last && stepDone(k) && (
             <button className="btn primary" onClick={() => set({ ...s, reached: k + 1 })}>
-              המשך לשלב הבא
+              להמשיך לשלב הבא
             </button>
           )}
         </div>

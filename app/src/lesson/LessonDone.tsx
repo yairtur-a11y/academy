@@ -162,7 +162,7 @@ export function Done({ lesson }: { lesson: Lesson }) {
           למפת הקורס
         </button>
         <button className="btn block" onClick={() => goApp('')}>
-          בית
+          לבית
         </button>
         {p.completed.includes(lesson.id) ? (
           <button className="link center" onClick={() => setCompleted(lesson.id, false)}>

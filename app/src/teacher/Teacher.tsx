@@ -9,7 +9,8 @@ import { useProgress } from '../storage/progress'
 import { answersReachReview, askTeacher, checkForReview, sendAgain } from './review-channel'
 import { markRepliesRead, unreadReplies, useTeacher } from './questions'
 import { MAX_QUESTION, threadsOf, type Thread, type Turn } from './teacher-core.ts'
-import { BackBar, Sheet } from '../ui/ui'
+import { Empty } from '../ui/Owl'
+import { BackBar, BackLink, Sheet } from '../ui/ui'
 
 const LATE = 30 * 60_000
 const dateOf = (iso: string) => {
@@ -225,9 +226,7 @@ export function TeacherPage({ open }: { open?: string }) {
       <main className="page tool feedback-page">
         <BackBar title="שאלה למורה" top />
         <div className="feedback-head">
-          <a className="btn small go" href="#/feedback/questions">
-            <span aria-hidden="true">→</span> לכל השאלות
-          </a>
+          <BackLink to="feedback/questions">לכל השאלות</BackLink>
           <a className="btn small go" href={`#/${one.course}/lesson/${one.lesson}`}>
             לשיעור <span aria-hidden="true">←</span>
           </a>
@@ -238,10 +237,8 @@ export function TeacherPage({ open }: { open?: string }) {
   return (
     <main className="page tool feedback-page">
       <BackBar title="השאלות שלי" top />
-      <a className="btn small go" href="#/feedback">
-        <span aria-hidden="true">→</span> לכל המשובים
-      </a>
-      {!threads.length && <p className="meta">עוד לא שאלת. בסוף כל מסך בשיעור יש כפתור ״שאלה למורה״.</p>}
+      <BackLink to="feedback">לכל המשובים</BackLink>
+      {!threads.length && <Empty>עוד לא שאלת. בסוף כל מסך בשיעור יש כפתור ״שאלה למורה״.</Empty>}
       <ul className="row-list">
         {threads.map((t) => (
           <li key={t.id}>

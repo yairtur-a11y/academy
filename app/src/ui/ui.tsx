@@ -1,4 +1,4 @@
-import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
 import homeOwl from '../assets/owl/welcome.svg'
 import { loadedCourseId } from '../content'
 
@@ -194,3 +194,35 @@ export function BackBar({ title, settings = true, top }: { title: string; settin
     </header>
   )
 }
+
+/** The way back from an inner screen to the one that lists it: the same button, at the same place, everywhere. */
+export const BackLink = ({ to, children }: { to: string; children: ReactNode }) => (
+  <a className="btn small go back-link" href={`#/${to}`}>
+    <span aria-hidden="true">→</span> {children}
+  </a>
+)
+
+// ---------- answering: the tabs at the bottom leave the screen (App.tsx) ----------
+
+let answering = 0
+const answeringListeners = new Set<() => void>()
+const setAnswering = (by: 1 | -1) => {
+  answering += by
+  answeringListeners.forEach((l) => l())
+}
+/** Called by a screen where questions are answered. Its opening and closing screens pass false, and keep the tabs. */
+export function useAnswering(on = true) {
+  useLayoutEffect(() => {
+    if (!on) return
+    setAnswering(1)
+    return () => setAnswering(-1)
+  }, [on])
+}
+export const useIsAnswering = () =>
+  useSyncExternalStore(
+    (cb) => {
+      answeringListeners.add(cb)
+      return () => answeringListeners.delete(cb)
+    },
+    () => answering > 0,
+  )
