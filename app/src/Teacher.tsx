@@ -17,6 +17,11 @@ const dateOf = (iso: string) => {
   return `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`
 }
 
+const timeOf = (iso: string) => {
+  const d = new Date(iso)
+  return `${dateOf(iso)} בשעה ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+}
+
 type Place = { course: string; lesson: string; place: string; item: string | null; answered: boolean }
 
 function Ask({ label, button, onAsk }: { label: string; button: string; onAsk: (text: string) => boolean }) {
@@ -80,10 +85,13 @@ function Exchange({ t, closed }: { t: Thread; closed?: string | null }) {
         <div key={turn.id}>
           <div className="my-answer">
             <p className="verdict-line">השאלה שלך</p>
+            <p className="meta turn-time">{timeOf(turn.at)}</p>
             <Paras text={turn.asked} />
           </div>
           {turn.reply ? (
-            <div className="teacher-reply" aria-label="תשובת המורה">
+            <div className="teacher-reply">
+              <p className="verdict-line">תשובת המורה</p>
+              <p className="meta turn-time">{timeOf(turn.reply.created)}</p>
               <Paras text={turn.reply.text} />
             </div>
           ) : (
@@ -155,7 +163,7 @@ export function AskTeacher({ lesson, screen }: { lesson: Lesson; screen: Screen 
         {unread > 0 && <span className="count">חדש</span>}
       </button>
       {createPortal(
-        <Sheet open={open} onClose={close} title={`שאלה למורה · שיעור ${lesson.number}`}>
+        <Sheet open={open} onClose={close} typing={false} title={`שאלה למורה · שיעור ${lesson.number}`}>
           {exam ? <p>יש לך מבחן פתוח בקורס, ולכן המורה סגור עד שתגיש אותו.</p> : <Ask label="מה לא ברור, או מה מעניין אותך לדעת?" button="שלח למורה" onAsk={(text) => askTeacher({ ...at, text })} />}
           {!exam && threads.map((t) => <Exchange key={t.id} t={t} />)}
         </Sheet>,
@@ -192,7 +200,7 @@ export function TeacherNotice({ quiet, at }: { quiet: boolean; at: string }) {
           </button>
         </div>
       )}
-      <Sheet open={reading.length > 0} onClose={close} title="תשובת המורה">
+      <Sheet open={reading.length > 0} onClose={close} typing={false} title="המורה ענה לך">
         {threads
           .filter((t) => reading.includes(t.id))
           .map((t) => (

@@ -108,10 +108,13 @@ export function Sheet({
   open,
   onClose,
   title,
+  typing = true,
   children,
 }: {
   open: boolean
   onClose: () => void
+  /** False: opening it does not start writing, so a phone shows no keyboard until the field is tapped. */
+  typing?: boolean
   title: ReactNode
   children: ReactNode
 }) {
@@ -120,8 +123,8 @@ export function Sheet({
     if (!open) return
     const prev = document.activeElement as HTMLElement | null
     // Put the cursor in the sheet's text field when it has one, otherwise focus the sheet itself.
-    const field = ref.current?.querySelector<HTMLElement>('textarea, input')
-    ;(field ?? ref.current)?.focus()
+    const field = typing && ref.current?.querySelector<HTMLElement>('textarea, input')
+    ;(field || ref.current)?.focus()
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
@@ -130,7 +133,7 @@ export function Sheet({
       document.body.style.overflow = ''
       prev?.focus?.()
     }
-  }, [open, onClose])
+  }, [open, onClose, typing])
   if (!open) return null
   return (
     <div className="sheet-backdrop" onClick={onClose}>

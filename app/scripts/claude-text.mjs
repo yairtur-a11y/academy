@@ -29,6 +29,9 @@ export function askClaude(system, prompt, schema) {
     } catch {
       return { why: `Claude did not answer (exit ${r.status}): ${String(r.stderr || r.error?.message || '').slice(0, 300)}` }
     }
+    // Numbers only, for the run's log: how much of the subscription a call uses (docs/teacher.md, section 4).
+    const u = v.usage
+    if (u) console.log(`tokens: ${u.input_tokens ?? 0} in, ${u.cache_creation_input_tokens ?? 0} cache write, ${u.cache_read_input_tokens ?? 0} cache read, ${u.output_tokens ?? 0} out, API price $${(v.total_cost_usd ?? 0).toFixed(4)}, ${v.num_turns ?? 1} turns`)
     return !v.is_error && v.structured_output ? { out: v.structured_output } : { why: `Claude gave no answer: ${String(v.result ?? '').slice(0, 300)}` }
   } finally {
     rmSync(work, { recursive: true, force: true })
