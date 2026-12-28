@@ -1892,9 +1892,9 @@ By the time you get here, the house ___.
 | משפט | התשובה |
 | --- | --- |
 | By the closing date, all the documents will have ___ to the buyer. (send) | [been sent] |
-| By the closing date, the seller will have ___ the shares to the buyer. (transfer) | [transferred] |
+| By the closing date, the seller will have already ___ the shares to the buyer. (transfer) | [transferred] |
 | By Friday, the deposit will have ___ in full. (pay) | [been paid] |
-| By the time the police get there, the thief will have ___. (escape) | [escaped] |
+| By the time the police get there, the thief will have already ___. (escape) | [escaped] |
 
 <details>
 <summary>פתח משוב</summary>
