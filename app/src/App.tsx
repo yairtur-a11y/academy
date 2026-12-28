@@ -37,11 +37,12 @@ import { decode, parseFind } from './search-core'
 import { ExamPage, ExamRow, ExamTiles } from './Exam'
 import { FreePage } from './Free'
 import { ReinforcePage, ReinforceRow } from './Reinforce'
+import { TeacherPage } from './Teacher'
 import { TimelinePage } from './Timeline'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
 import { HomeButton, HomeOwl, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go, href } from './ui'
 
-// Hash routes: #/ (academy home) · #/courses · #/practice[/daily|/free|/exams] · #/feedback[/<answer>|/report] · #/settings[/display|/learn|/sync|/advanced] · #/search[/<course>[/<words>]], and inside a course (#/<course>/…):
+// Hash routes: #/ (academy home) · #/courses · #/practice[/daily|/free|/exams] · #/feedback[/<answer>|/report|/questions|/ask-<exchange>] · #/settings[/display|/learn|/sync|/advanced] · #/search[/<course>[/<words>]], and inside a course (#/<course>/…):
 //   #/<course> · /syllabus · /glossary · /timeline · /summaries · /notes · /review · /free · /reinforce/<unit>
 //   /lesson/<id>/<step>[/find/<section>/<words>] · /lesson/<id>/done · /exam/<id> · /exam/<id>/<a|b>/<part>
 function useRoute() {
@@ -148,6 +149,8 @@ export default function App() {
   else if (route[0] === 'search') view = <SearchPage from={route[1]} typed={route[2]} />
   else if (route[0] === 'courses') view = <CoursesPage />
   else if (route[0] === 'practice') view = <PracticePage part={route[1]} />
+  else if (route[0] === 'feedback' && (route[1] === 'questions' || route[1]?.startsWith('ask-')))
+    view = <TeacherPage open={route[1] === 'questions' ? undefined : decode(route[1].slice(4))} />
   else if (route[0] === 'feedback') view = <FeedbackPage open={route[1] && decode(route[1])} />
   else if (isSettings) view = <SettingsPage key={route[1] ?? ''} part={route[1]} />
   else if (rest[0] === 'lesson' && rest[1] && getLesson(rest[1])) {

@@ -8,6 +8,7 @@ import { examState, openSitting } from './exam-core'
 import { Owl } from './Owl'
 import { dueQuestionIds, lastCourseId, progressIn, useProgress } from './progress'
 import { unreadCount, useReviewInbox } from './review-channel'
+import { unreadReplies, useTeacher } from './questions'
 import { useSyncStopped } from './sync'
 import { BackBar, LevelBadge, SettingsButton, goApp } from './ui'
 
@@ -63,7 +64,7 @@ export function ContinueCard({ courseId, index, courseTitle }: { courseId: strin
 /** #/ - one thing to go on with, then what waits: practice and feedback. */
 export function AcademyHome() {
   useProgress() // re-render when progress changes
-  const unread = unreadCount(useReviewInbox())
+  const unread = unreadCount(useReviewInbox()) + unreadReplies(useTeacher())
   const due = dueTotal()
   const published = practised()
   const started = published.filter(isStarted).sort(lastFirst)
@@ -304,7 +305,7 @@ const TABS = [
  *  search shows what it found there first. */
 export function TabBar({ at, course }: { at: string | null; course?: string }) {
   useProgress()
-  const waits: Record<string, number> = { practice: dueTotal(), feedback: unreadCount(useReviewInbox()) }
+  const waits: Record<string, number> = { practice: dueTotal(), feedback: unreadCount(useReviewInbox()) + unreadReplies(useTeacher()) }
   return (
     <nav className="tab-bar" aria-label="מסכי האקדמיה">
       {TABS.map((t) => {

@@ -31,12 +31,13 @@ import { DIGEST_FIELDS, buildDigest } from '../src/review-digest.ts'
 import { reviewDraft, weeklyReview } from '../src/review-signals.ts'
 import { checkBatch, merge } from '../src/memory-core.ts'
 import { dayOf } from '../src/interlude-core.ts'
-import { checkAnswer, checkResult, isDevice, MAX_FEEDBACK, recentFile, RECALL_PROMPT, recallItem } from '../src/review-channel-core.ts'
+import { checkAnswer, checkResult, MAX_FEEDBACK, recentFile, RECALL_PROMPT, recallItem } from '../src/review-channel-core.ts'
 import { gradeExam, SITTING_LABEL } from '../src/exam-core.ts'
 import { stuckIdeas } from '../src/reinforce-core.ts'
 import { decode, expected, tableOutcomes } from '../src/table-marks.ts'
 import { readSkills } from './coverage.mjs'
 import { courseNames } from './course-names.mjs'
+import { answerLog, inbox } from './run-data.mjs'
 
 const fail = (m) => {
   console.error(m)
@@ -78,61 +79,6 @@ function course(id) {
   return courseCache.get(id)
 }
 const lessonOf = (c, id) => c?.lessons.find((l) => l.id === id) ?? null
-
-/** Every file of one kind in review/inbox/<installation>/, checked; a damaged file is left out and noted. */
-function inbox(repo, name, check) {
-  const dir = join(repo, 'review', 'inbox')
-  const out = []
-  const problems = []
-  if (!existsSync(dir)) return { out, problems }
-  for (const device of readdirSync(dir).sort()) {
-    const p = join(dir, device, name)
-    if (!existsSync(p)) continue
-    if (!isDevice(device)) {
-      problems.push(`${device}: not an installation folder`)
-      continue
-    }
-    try {
-      out.push(check(readJson(p), device))
-    } catch (e) {
-      problems.push(`${device}/${name}: ${e.message}`)
-    }
-  }
-  return { out, problems }
-}
-
-/**
- * The answer log as sent at the end of lessons (logs/academy-log-<time>.json). Each file holds the
- * answers not sent before it (files from before 22.12.2026 hold the whole log), and does not say which device sent
- * it, so every file of the last 130 days is read and the entries are joined without repeats. Only the time and the course are used here: when the learner was active.
- * Entries from before a course's latest reset are left out. A file that cannot be read is noted in `problems`.
- */
-function answerLog(repo, to, resets, problems) {
-  const dir = join(repo, 'logs')
-  if (!existsSync(dir)) return []
-  const from = dateOf(to - 130)
-  const files = readdirSync(dir).filter((f) => /^academy-log-.*\.json$/.test(f) && f.slice(12, 22) >= from).sort()
-  const seen = new Set()
-  const out = []
-  for (const f of files) {
-    let v
-    try {
-      v = readJson(join(dir, f))
-    } catch (e) {
-      problems.push(`logs/${f}: ${e.message}`)
-      continue
-    }
-    for (const e of Array.isArray(v?.entries) ? v.entries : []) {
-      if (!e || typeof e.t !== 'string' || typeof e.course !== 'string' || Number.isNaN(Date.parse(e.t))) continue
-      if (resets[e.course] && e.t < resets[e.course]) continue
-      const k = `${e.t}|${e.course}|${e.q}|${e.kind}`
-      if (seen.has(k)) continue
-      seen.add(k)
-      out.push(e)
-    }
-  }
-  return out
-}
 
 /** Where the learner stopped in a course, and (after a long break) what to go over first. */
 function whereStopped(id, progress) {

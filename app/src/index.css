@@ -1679,6 +1679,16 @@ html[data-reading='book'] .book-shell .page.lesson { padding-block-end: calc(110
 .review-feedback.revisit { border-inline-start-color: var(--wrong); background: var(--wrong-soft); }
 .review-feedback p { margin-block: 6px; }
 .card-feedback { margin-block-start: 12px; }
+/* Questions to the teacher (docs/teacher.md): the button at the end of a lesson screen, and the exchanges. */
+.ask-teacher { margin-block: 24px 8px; text-align: center; }
+.ask-teacher .btn { display: inline-flex; align-items: center; gap: 8px; }
+.ask { display: grid; gap: 8px; justify-items: start; }
+.ask .writing { min-block-size: 96px; }
+.exchange { margin-block: 14px; }
+.exchange > div + div { margin-block-start: 16px; }
+.exchange > .btn, .exchange > .ask { margin-block-start: 12px; }
+.teacher-reply { margin-block-start: 10px; padding: 4px 12px; border-inline-start: 3px solid var(--accent); }
+.teacher-reply p { margin-block: 8px; }
 
 /* ---------- argument (a map of premises and a conclusion) ---------- */
 .tool-card .arg-map ul { list-style: none; margin: 0; padding: 0; }

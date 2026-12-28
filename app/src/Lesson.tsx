@@ -48,6 +48,7 @@ import { BookBlocks, ViewMenu, bookPages, captureReadPos, explainParts, readPos,
 import { QuestionFold } from './QuestionFold'
 import { showFound } from './Search'
 import type { Find } from './search-core'
+import { AskTeacher } from './Teacher'
 import { HomeButton, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go, goApp } from './ui'
 
 /** What the last button of a follow-up card says and does: on to the next question, the next part, or the end. */
@@ -261,6 +262,7 @@ export function LessonView({ lesson, step, find }: { lesson: Lesson; step: numbe
                 <ScreenBody lesson={lesson} screen={screen} goTo={goTo} screens={screens} />
               </Onward.Provider>
             )}
+            {!showing && <AskTeacher key={String(step)} lesson={lesson} screen={screen} />}
           </>
         )}
       </main>
@@ -1094,6 +1096,7 @@ function Done({ lesson }: { lesson: Lesson }) {
         </nav>
       )}
       <AutoSend />
+      <AskTeacher lesson={lesson} screen={null} />
       {/* A test is already recall, so only a practice lesson asks for a summary. */}
       {lesson.mode === 'practice' ? <RecallSummary key={lesson.id} lesson={lesson} /> : <SummaryCard lesson={lesson} />}
       {unitEnd && (
@@ -1339,6 +1342,7 @@ export function BookLessonView({ lesson, step, part: asked, find }: { lesson: Le
                 />
               </Onward.Provider>
             )}
+            {!showing && <AskTeacher key={String(step)} lesson={lesson} screen={screen} />}
           </>
         )}
       </main>

@@ -5,6 +5,7 @@ import { paragraphs } from './paragraphs.ts'
 import { useEffect, useState } from 'react'
 import { findCourse } from './content'
 import { Inline, ltr, OptionWhy } from './Text'
+import { QuestionsLink } from './Teacher'
 import { BackBar } from './ui'
 import { answerById, answerExplain, checkForReview, feedbackFor, markOpened, unreadCount, useReviewInbox } from './review-channel'
 import { explainList, newestFirst, nextUnread, type ExplainEntry, type FeedbackEntry, type Verdict } from './review-channel-core.ts'
@@ -15,7 +16,7 @@ const VERDICT: Record<Verdict, string> = {
   revisit: 'כדאי לחזור לזה',
 }
 
-function Paras({ text }: { text: string }) {
+export function Paras({ text }: { text: string }) {
   return (
     <>
       {paragraphs(text).map((t, i) => (
@@ -82,6 +83,7 @@ export function FeedbackPage({ open }: { open?: string }) {
   return (
     <main className="page tool feedback-page">
       <BackBar title="משובים" top />
+      <QuestionsLink />
       {!inbox.latest && !all.length && !explains.length ? (
         <p className="meta">עוד אין משובים. אחרי שתכתוב תשובה בשיעור, המשוב עליה יגיע לכאן לבד.</p>
       ) : (

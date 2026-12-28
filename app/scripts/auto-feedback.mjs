@@ -7,13 +7,12 @@
 //
 // Claude gets no tools: it reads the text it is given and returns feedback, and finish-daily checks every field.
 // The answers are never printed. CLAUDE_CODE_OAUTH_TOKEN is the learner's own, a secret of the private repository.
-import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
-import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { askClaude, lessonText, plainEnv } from './claude-text.mjs'
 
-const MODEL = 'claude-sonnet-5-6'
 const [, , repo, date] = process.argv
 const fail = (m) => {
   console.error(m)
@@ -22,7 +21,6 @@ const fail = (m) => {
 if (!repo || !date || !existsSync(repo)) fail('usage: auto-feedback.mjs <repo folder> <YYYY-MM-DD>')
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
-const { CLAUDE_CODE_OAUTH_TOKEN: _token, ...plainEnv } = process.env
 const weekly = (cmd) => spawnSync(process.execPath, [fileURLToPath(new URL('weekly-run.mjs', import.meta.url)), cmd, repo, date], { encoding: 'utf8', env: plainEnv })
 
 const opened = weekly('daily')
@@ -36,21 +34,6 @@ const run = readdirSync(runs)
   .at(-1)
 if (!run) fail('the daily run was not opened')
 const answers = JSON.parse(readFileSync(join(runs, run, 'answers.json'), 'utf8'))
-
-/** The lesson as written, without its exercises: they hold answers to other questions. '' when it is not found. */
-function lessonText(course, id) {
-  const built = JSON.parse(readFileSync(join(root, 'app/src/content/courses', `${course}.json`), 'utf8'))
-  const n = built.lessons.find((l) => l.id === id)?.number
-  const dir = join(root, 'courses', course, 'lessons')
-  if (n === undefined || !existsSync(dir)) return ''
-  for (const f of readdirSync(dir)) {
-    const part = readFileSync(join(dir, f), 'utf8')
-      .split(/^(?=## )/m)
-      .find((p) => p.startsWith(`## שיעור ${n} `))
-    if (part) return part.split(/^### תרגול/m)[0]
-  }
-  return ''
-}
 
 const guide = readFileSync(join(root, 'docs/weekly-review.md'), 'utf8')
 const rules = guide.slice(guide.indexOf('### משוב על תשובה פתוחה'), guide.indexOf('### חבילה אישית'))
@@ -81,26 +64,11 @@ const schema = {
   },
 }
 
-const work = mkdtempSync(join(tmpdir(), 'academy-feedback-'))
-const systemFile = join(work, 'system.txt')
-writeFileSync(systemFile, system)
-/** Asks Claude once, from an empty folder, so no project file is read. The tests put their own program in its place. */
-function ask(input) {
-  const args = ['-p', '--tools', '', '--model', MODEL, '--system-prompt-file', systemFile, '--output-format', 'json', '--json-schema', JSON.stringify(schema)]
-  const mock = process.env.ACADEMY_MOCK_CLAUDE
-  const r = spawnSync(mock ? process.execPath : 'claude', mock ? [mock, ...args] : args, { input, encoding: 'utf8', cwd: work, timeout: 6 * 60_000, maxBuffer: 20_000_000 })
-  try {
-    const out = JSON.parse(r.stdout)
-    if (!out.is_error && Array.isArray(out.structured_output?.feedback)) return out.structured_output.feedback
-    fail(`Claude gave no feedback: ${String(out.result ?? '').slice(0, 300)}`)
-  } catch {
-    fail(`Claude did not answer (exit ${r.status}): ${String(r.stderr || r.error?.message || '').slice(0, 300)}`)
-  }
-}
-
 let problem = ''
 for (let i = 0; i < 2; i++) {
-  const feedback = ask(problem ? `${prompt}\n\nהניסיון הקודם נדחה בבדיקה. תקן את זה, והחזר שוב את כל המשובים:\n${problem}` : prompt).map((f) => ({
+  const { out, why } = askClaude(system, problem ? `${prompt}\n\nהניסיון הקודם נדחה בבדיקה. תקן את זה, והחזר שוב את כל המשובים:\n${problem}` : prompt, schema)
+  if (!Array.isArray(out?.feedback)) fail(why || 'Claude gave no feedback')
+  const feedback = out.feedback.map((f) => ({
     answer: f.answer,
     verdict: f.verdict,
     text: f.text.replace(/[–—]/g, '-').trim(),

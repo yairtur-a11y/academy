@@ -14,6 +14,8 @@ import { sendKey } from './log'
 import { installId, memoryEnabled, memoryStore, restoreUnfinished } from './memory'
 import { newId } from './memory-core.ts'
 import { importPackText } from './packs'
+import { awaitingReply, forgetCourseQuestions, keepQuestion, markSent, retryQuestion, takeTeacherFile, teacherState, unsentQuestions } from './questions'
+import { questionsBody } from './teacher-core.ts'
 import { progressIn } from './progress'
 import {
   answersBody,
@@ -131,10 +133,27 @@ export function recordOpenAnswer(a: Omit<OpenAnswer, 'id' | 'at' | 'ticked'> & {
   if (!checkAnswer(answer)) return false
   const ok = writeAnswers([...readAnswers(), answer])
   if (ok) {
-    void sendForReview(true)
+    void sendNow()
     watchForFeedback()
   }
   return ok
+}
+
+/** Sends what was just written: after a send that is under way, which may have passed its file already. */
+const sendNow = () => (sending ? sending.then(() => sendForReview(true)) : sendForReview(true))
+
+/** A question to the teacher (docs/teacher.md). Returns false when the device would not keep it. */
+export function askTeacher(q: Parameters<typeof keepQuestion>[0]): boolean {
+  if (!answersReachReview() || !keepQuestion(q)) return false
+  void sendNow()
+  watchForFeedback()
+  return true
+}
+export function sendAgain(id: string) {
+  retryQuestion(id)
+  watchedFrom = Date.now()
+  void sendNow()
+  watchForFeedback()
 }
 
 /** The rubric lines ticked after the model answer was shown, on the latest answer to that item. */
@@ -166,6 +185,7 @@ export function forgetCourseReview(course: string) {
   stopSending()
   const list = storedAnswers()
   if (list) writeAnswers(list.filter((a) => a.course !== course))
+  forgetCourseQuestions(course)
   const inbox = loadInbox()
   const feedback = Object.fromEntries(Object.entries(inbox.feedback).filter(([, f]) => f.course !== course))
   const explain = Object.fromEntries(Object.entries(inbox.explain).filter(([, x]) => x.course !== course))
@@ -257,6 +277,15 @@ export function sendForReview(now = false): Promise<string> {
         ok: allowed,
       })
     }
+    const questions = teacherState().questions
+    const questionsPath = `review/inbox/${device}/questions.json`
+    if (questions.length || st.bodies?.[questionsPath])
+      files.push({
+        path: questionsPath,
+        local: JSON.stringify([questions, resets]),
+        body: (remote) => questionsBody(device, teacherState().questions, remote, at, resetOf),
+        ok: allowed,
+      })
     if (memoryAllowed()) {
       const events = await memoryStore()
         .all()
@@ -275,10 +304,15 @@ export function sendForReview(now = false): Promise<string> {
     const bodies = { ...(st.bodies ?? {}) }
     let result = answers ? 'same' : 'damaged'
     for (const f of files) {
-      if (bodies[f.path] === print(f.local)) continue
+      if (bodies[f.path] === print(f.local)) {
+        if (f.path === questionsPath) markSent(questions)
+        continue
+      }
       const res = await putFile(r, f.path, f.body, `Review inbox ${at}`, f.ok)
-      if (res === 'sent' || res === 'same') bodies[f.path] = print(f.local)
-      else if (!(res === 'stopped' && f.ok !== allowed && allowed())) result = res
+      if (res === 'sent' || res === 'same') {
+        bodies[f.path] = print(f.local)
+        if (f.path === questionsPath) markSent(questions)
+      } else if (!(res === 'stopped' && f.ok !== allowed && allowed())) result = res
       if (res === 'stopped' && !allowed()) break
       if (res === 'sent' && result === 'same') result = 'sent'
     }
@@ -316,6 +350,8 @@ export function checkForReview(now = false): Promise<string> {
     if (safe(() => navigator.onLine === false, false)) return 'offline'
     const st = readState()
     if (!now && st.checked && Date.now() - st.checked < CHECK_EVERY) return 'skipped'
+    // The teacher's answers, in a file of their own: one that cannot be read now is read at the next check.
+    await readFile(r, 'review/outbox/teacher.json').then(takeTeacherFile, () => {})
     let raw: string | null
     let recent = true
     try {
@@ -365,13 +401,21 @@ export function checkForReview(now = false): Promise<string> {
 }
 
 let watching: ReturnType<typeof setTimeout> | null = null
-/** Looks for the feedback on a fresh answer until it is here, the ten minutes are over, or the app left the screen. */
+/** When "send again" was last pressed: an old question is watched for anew. */
+let watchedFrom = 0
+const awaiting = () => {
+  const now = Date.now()
+  return awaitingFeedback(readAnswers(), loadInbox(), now, WATCH_FOR) || awaitingReply(now, now - watchedFrom < WATCH_FOR ? Infinity : WATCH_FOR)
+}
+/** Looks for the feedback on a fresh answer, or the teacher's reply, until it is here, the ten minutes are over, or the app left the screen. */
 function watchForFeedback() {
-  if (watching !== null || !answersReachReview() || !awaitingFeedback(readAnswers(), loadInbox(), Date.now(), WATCH_FOR)) return
+  if (watching !== null || !answersReachReview() || !awaiting()) return
   watching = setTimeout(() => {
     watching = null
     if (document.visibilityState !== 'visible') return // startReviewChannel begins again when the app is back
-    void checkForReview(true).then(watchForFeedback)
+    void (unsentQuestions() ? sendForReview(true) : Promise.resolve(''))
+      .then(() => checkForReview(true))
+      .then(watchForFeedback)
   }, WATCH_EVERY)
 }
 
@@ -412,9 +456,9 @@ export function feedbackFor(i: ReviewInbox, course: string, item: string): Feedb
 /** At start, when the app comes back to the screen, and when the connection returns. */
 export function startReviewChannel() {
   const run = () => {
-    void sendForReview()
+    void sendForReview(unsentQuestions())
     // Back within the ten minutes after an answer: its feedback may be here already.
-    void checkForReview(awaitingFeedback(readAnswers(), loadInbox(), Date.now(), WATCH_FOR)).then(watchForFeedback)
+    void checkForReview(awaiting()).then(watchForFeedback)
   }
   setTimeout(run, 4000)
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && run())
