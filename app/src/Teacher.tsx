@@ -165,6 +165,44 @@ export function AskTeacher({ lesson, screen }: { lesson: Lesson; screen: Screen 
   )
 }
 
+/**
+ * On every screen: a notice at the top once an answer arrives. It is read in a sheet over the screen, so the place is kept.
+ * `quiet`: a screen that shows the answers itself, or a test that was not handed in. An open exam is quiet too.
+ */
+export function TeacherNotice({ quiet, at }: { quiet: boolean; at: string }) {
+  const s = useTeacher()
+  const exam = useExamOpen()
+  const [reading, setReading] = useState<string[]>([])
+  const [later, setLater] = useState<string[]>([])
+  const close = useCallback(() => setReading([]), [])
+  useEffect(() => setReading([]), [at])
+  if (quiet || exam) return null
+  const threads = threadsOf(s)
+  const fresh = threads.filter((t) => t.turns.some((x) => x.reply && !x.reply.read && !later.includes(x.id)))
+  return (
+    <>
+      {fresh.length > 0 && !reading.length && (
+        <div className="toast teacher-notice" role="status">
+          <span>{fresh.length === 1 ? 'המורה ענה לך' : `המורה ענה לך על ${fresh.length} שאלות`}</span>
+          <button className="btn primary" onClick={() => setReading(fresh.map((t) => t.id))}>
+            לתשובה
+          </button>
+          <button className="link" onClick={() => setLater(s.replies.filter((r) => !r.read).map((r) => r.question))}>
+            אחר כך
+          </button>
+        </div>
+      )}
+      <Sheet open={reading.length > 0} onClose={close} title="תשובת המורה">
+        {threads
+          .filter((t) => reading.includes(t.id))
+          .map((t) => (
+            <Exchange key={t.id} t={t} />
+          ))}
+      </Sheet>
+    </>
+  )
+}
+
 /** #/feedback/questions: every exchange; #/feedback/ask-<id>: one of them. */
 export function TeacherPage({ open }: { open?: string }) {
   const s = useTeacher()

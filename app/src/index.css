@@ -680,6 +680,11 @@ bdi { unicode-bidi: isolate; }
 }
 .toast span { flex: 1; min-inline-size: 12em; }
 .toast .btn { min-block-size: 40px; padding-block: 6px; }
+/* The teacher answered: at the top, under the screen's bar, in one line. */
+.teacher-notice { inset-block: calc(66px + env(safe-area-inset-top)) auto; flex-wrap: nowrap; animation: notice-in 0.25s ease-out; }
+.teacher-notice span { min-inline-size: 0; font-weight: 600; }
+@keyframes notice-in { from { opacity: 0; transform: translateY(-12px); } }
+@media (prefers-reduced-motion: reduce) { .teacher-notice { animation: none; } }
 
 /* ---------- academy home: course catalog ---------- */
 

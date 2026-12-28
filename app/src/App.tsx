@@ -37,7 +37,7 @@ import { decode, parseFind } from './search-core'
 import { ExamPage, ExamRow, ExamTiles } from './Exam'
 import { FreePage } from './Free'
 import { ReinforcePage, ReinforceRow } from './Reinforce'
-import { TeacherPage } from './Teacher'
+import { TeacherNotice, TeacherPage } from './Teacher'
 import { TimelinePage } from './Timeline'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
 import { HomeButton, HomeOwl, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go, href } from './ui'
@@ -181,6 +181,10 @@ export default function App() {
   const focused = !isAcademy && !isSettings && ['lesson', 'review', 'exam', 'reinforce', 'free'].includes(rest[0])
   const tab = isAcademy ? '' : isTab || route[0] === 'search' ? route[0] : isSettings ? null : 'courses'
 
+  // The teacher's answers wait quietly where they are shown anyway, and in a test that was not handed in yet.
+  const lessonHere = inLesson ? getLesson(rest[1]) : null
+  const quiet = view.type === TeacherPage || (lessonHere?.mode === 'check' && !p.submitted[lessonHere.id])
+
   return (
     <>
       {OLD_ADDRESS && <MovedBanner />}
@@ -203,6 +207,7 @@ export default function App() {
       <ErrorBoundary resetKey={location.hash}>{view}</ErrorBoundary>
       {!focused && <TabBar at={tab} course={routeCourse ?? (route[0] === 'search' ? findCourse(route[1])?.id : undefined)} />}
       <TermSheet />
+      <TeacherNotice quiet={quiet} at={path} />
       <UpdatePrompt />
     </>
   )
