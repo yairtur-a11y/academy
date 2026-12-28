@@ -55,6 +55,18 @@ export const tableMarks = (q: TableQuestion, stored: string | undefined): boolea
   return v.map((_, i) => cellOk(q, v, i))
 }
 
+/**
+ * The points of a practice question, by its first try: 1 when it was right, and half a point for a table with at
+ * least half of its blanks right (the owner, 28.12.2026). The second try adds nothing: the wrong blanks are marked by then.
+ */
+export const practicePoints = (q: TableQuestion, tries: string[]): number => {
+  if (!tries.length) return 0
+  if (tries[0] === q.answerId) return 1
+  if (q.type === 'choice') return 0
+  const marks = tableMarks(q, tries[0])
+  return marks.filter(Boolean).length * 2 >= marks.length ? 0.5 : 0
+}
+
 /** What happened to each blank of an exam table: right, wrong, or left empty. */
 export const tableOutcomes = (q: TableQuestion, stored: string | undefined) => {
   const v = decode(q, stored)

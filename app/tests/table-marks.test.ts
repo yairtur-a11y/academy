@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { expected, slipWords, tableCorrect, tableMarks, tableOutcomes, teachesSpelling, type TableQuestion } from '../src/table-marks.ts'
+import { expected, practicePoints, slipWords, tableCorrect, tableMarks, tableOutcomes, teachesSpelling, type TableQuestion } from '../src/table-marks.ts'
 
 const table = (answers: string[], labels: { skill?: string; ideas?: string[] }) =>
   ({ id: 't', type: 'fillTable', answerId: '', table: { rows: answers.map((v) => [{ text: 'We ___ it.' }, { blank: true, v }]) }, ...labels }) as unknown as TableQuestion
@@ -46,4 +46,17 @@ test('every spelling cell of the built exams rejects a dropped letter, and accep
         })
       }
   assert.ok(checked >= 4)
+})
+
+test('practice points: a table at least half right on the first try is half a point, and the second try adds nothing', () => {
+  const q = { ...table(['lost / been losing', 'be', 'have missed', 'take'], { skill: 'is said to' }), answerId: 'ok' } as TableQuestion
+  assert.equal(practicePoints(q, ['ok']), 1)
+  assert.equal(practicePoints(q, ['lost|being|havemissed|take', 'ok']), 0.5)
+  assert.equal(practicePoints(q, ['lost|being|havemissed|take', 'lost|been|havemissed|take']), 0.5)
+  assert.equal(practicePoints(q, ['lost|being|missed|take', 'ok']), 0.5)
+  assert.equal(practicePoints(q, ['lost|being|missed|taken', 'ok']), 0)
+  assert.equal(practicePoints(q, []), 0)
+  const choice = { id: 'c', type: 'choice', answerId: 'b', options: [] } as unknown as TableQuestion
+  assert.equal(practicePoints(choice, ['b']), 1)
+  assert.equal(practicePoints(choice, ['a', 'b']), 0)
 })

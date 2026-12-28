@@ -35,7 +35,7 @@ import {
 } from './progress'
 import { Blocks, Inline, OptionWhy, Principle, ltr, markTerms } from './Text'
 import { PracticeTable, QuizTable, logTableAnswer } from './TruthTable'
-import { slipWords, tableCorrect } from './table-marks.ts'
+import { practicePoints, slipWords, tableCorrect } from './table-marks.ts'
 import { autoSendLog, logChoice, type SendState } from './log'
 import { sendForReview } from './review-channel'
 import { recordQuiz, useAttempt } from './memory'
@@ -970,13 +970,16 @@ function Transfer({ lesson }: { lesson: Lesson }) {
 }
 
 /**
- * The practice score on the lesson's last screen: a question right on the first try is a point.
+ * The practice score on the lesson's last screen: a question right on the first try is a point, and a table that was
+ * at least half right is half a point (practicePoints).
  * Also how many were right on the second try or missed, and the skills worth going over again.
  */
 function PracticeScore({ lesson }: { lesson: Lesson }) {
   const p = useProgress()
   const total = lesson.questions.length
   if (!total) return null
+  let points = 0
+  let halves = 0
   let first = 0
   let second = 0
   let missed = 0
@@ -985,6 +988,9 @@ function PracticeScore({ lesson }: { lesson: Lesson }) {
     const tries = p.tries[q.id] ?? []
     const s = practiceState(tries, q.answerId)
     if (!s.done) continue
+    const got = practicePoints(q, tries)
+    points += got
+    if (got === 0.5) halves++
     if (s.solved && tries.length === 1) first++
     else {
       if (s.solved) second++
@@ -993,12 +999,12 @@ function PracticeScore({ lesson }: { lesson: Lesson }) {
     }
   }
   const open = total - first - second - missed
-  const good = first >= Math.ceil(total * 0.8)
+  const good = points >= Math.ceil(total * 0.8)
   return (
     <div className={`card score ${good ? 'good' : 'warn'}`} role="status">
       <p className="eyebrow">ציון התרגול</p>
       <p className="score-num">
-        {first}/{total}
+        {points}/{total}
       </p>
       <p className="meta">
         נכון בניסיון הראשון: {first}
@@ -1006,6 +1012,7 @@ function PracticeScore({ lesson }: { lesson: Lesson }) {
         {missed ? ` · לא נפתרו: ${missed}` : ''}
         {open ? ` · לא נענו: ${open}` : ''}
       </p>
+      {halves > 0 && <p className="meta">{halves === 1 ? 'חצי נקודה על טבלה שנפתרה חלקית בניסיון הראשון.' : `חצי נקודה על כל אחת מ-${halves} טבלאות שנפתרו חלקית בניסיון הראשון.`}</p>}
       {weak.length > 0 && (
         <p>
           <strong>כדאי לחזור על</strong>: <Inline text={weak.join(' · ')} />
