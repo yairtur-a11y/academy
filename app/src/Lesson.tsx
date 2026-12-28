@@ -475,12 +475,10 @@ function ScreenBody({
 
 /** The reading step. Glossary terms link on first appearance; enrichment cards come last. */
 function Explain({ lesson, part }: { lesson: Lesson; part?: number }) {
-  const { termLinks } = useProgress()
   const sections = useMemo(() => {
-    if (termLinks === false) return lesson.explain
     const seen = new Set<string>()
     return lesson.explain.map((s) => ({ ...s, blocks: markTerms(s.blocks, seen) }))
-  }, [lesson, termLinks])
+  }, [lesson])
   if (part !== undefined) {
     const x = explainParts(lesson)[part]
     if (!x) return null
@@ -1034,7 +1032,7 @@ function AutoSend() {
     return (
       <div role="status">
         <p className="meta">היומן לא נשלח, כי מפתח השליחה כבר לא מתקבל.</p>
-        <a className="btn small go" href="#/settings">
+        <a className="btn small go" href="#/settings/advanced">
           להחלפת המפתח בהגדרות
         </a>
       </div>

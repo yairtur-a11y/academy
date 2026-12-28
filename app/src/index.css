@@ -82,19 +82,12 @@
   color-scheme: dark;
 }
 
-/* settings: text size, font, line spacing */
+/* settings: text size and font */
 html[data-size='0'] { --base: 16px; }
 html[data-size='1'] { --base: 18px; }
 html[data-size='2'] { --base: 21px; }
 html[data-size='3'] { --base: 24px; }
-html[data-font='system'] { --font: -apple-system, BlinkMacSystemFont, 'SF Hebrew', 'Segoe UI', 'Arial Hebrew', Arial, sans-serif; }
-html[data-font='heebo'] { --font: 'Heebo', -apple-system, 'Segoe UI', Arial, sans-serif; }
 html[data-font='frank'] { --font: 'Frank Ruhl Libre', 'Times New Roman', serif; }
-html[data-spacing='relaxed'] body { line-height: 1.95; }
-html[data-spacing='relaxed'] .prose p { margin-block-end: 1.15em; }
-.font-rubik .font-sample { font-family: 'Rubik', sans-serif; }
-.font-heebo .font-sample { font-family: 'Heebo', sans-serif; }
-.font-frank .font-sample { font-family: 'Frank Ruhl Libre', serif; }
 .font-system .font-sample { font-family: -apple-system, BlinkMacSystemFont, 'SF Hebrew', 'Segoe UI', Arial, sans-serif; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -625,18 +618,22 @@ bdi { unicode-bidi: isolate; }
 .link.center { align-self: center; }
 
 .settings-h { font-size: 0.85rem; color: var(--accent); margin-block: 28px 4px; letter-spacing: 0.02em; }
-.version-now { margin: 0; }
 .setting { border: 0; padding: 0; margin: 14px 0 0; min-inline-size: 0; }
 .setting legend { font-weight: 700; padding: 0; margin-block-end: 6px; }
 .setting .segmented { margin-block: 0; }
-.font-options { display: flex; flex-direction: column; gap: 8px; }
-.font-option {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: start;
-  padding: 10px 14px; border-radius: 12px; cursor: pointer;
-  border: 1.5px solid var(--line); background: var(--surface);
-}
-.font-option[aria-checked='true'] { border-color: var(--accent); background: var(--accent-soft); }
-.font-sample { font-size: 1.25rem; font-weight: 600; }
+.setting .segmented + .meta { margin-block: 6px 0; }
+.settings-back { margin-block: 12px 4px; }
+.settings-status { display: grid; gap: 4px; margin-block: 16px; padding: 14px 16px; border-radius: 14px; background: var(--right-soft); }
+.settings-status strong { font-size: 1.05rem; }
+.settings-status.warn { background: var(--warn-soft); }
+.settings-status .btn { margin-block-start: 8px; justify-self: start; }
+.settings-rows .row-title, .settings-rows .meta { display: block; }
+.settings-rows .meta { margin: 2px 0 0; }
+.settings-version { text-align: center; margin-block: 24px 0; }
+.settings section + section { margin-block-start: 28px; padding-block-start: 10px; border-block-start: 1px solid var(--line); }
+.settings .switch-row { margin-block: 10px; }
+.reset-row { display: flex; gap: 10px; align-items: center; }
+.reset-row select { flex: 1; min-inline-size: 0; min-block-size: 48px; padding: 8px 12px; font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .switch-row { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
 .switch-row input { inline-size: 22px; block-size: 22px; flex: none; margin-block-start: 3px; accent-color: var(--accent); }
 .preview p:last-child { margin-block-end: 0; }
@@ -973,7 +970,6 @@ mark.hl.bad { background: #f6c8c2; }
 
 /* Log send key: input and button on one row. */
 .send-key { margin-block-start: 0.75rem; }
-.send-key summary { cursor: pointer; color: var(--accent); }
 .send-key input { width: 100%; box-sizing: border-box; margin-block: 0.5rem; padding: 0.5rem; font: inherit; border: 1px solid var(--line, #ccc); border-radius: 8px; background: var(--surface); color: inherit; }
 
 /* Difficulty gauge: three arcs (easy, medium, hard); the current one is full colour, the needle points at it. */
@@ -1111,8 +1107,6 @@ h2 { font-weight: 700; }
 [dir='ltr'], [dir='ltr'] p, [dir='ltr'] li, blockquote p, .q-prompt, .q-prompt p, .verdict-line,
 .prose p[dir='ltr'], .prose blockquote p, .verdict p[dir='ltr'], .card > p[dir='ltr'] { text-align: start; }
 
-.sync-row { margin-block-start: 18px; }
-.sync-row .setting-title { font-size: 1rem; margin: 0 0 4px; }
 
 .owl.owl-start { justify-content: flex-start; margin-block: 12px 4px; }
 .tool > .owl, .syllabus > .owl { margin-block: 14px 4px; }
@@ -1358,7 +1352,7 @@ html[data-reading='book'][data-paper='night'] {
   --table-ink: #d8d2c4; --field-line: #6f6a5e; --brown: #d0a27c; color-scheme: dark;
 }
 html[data-reading='book'] body { padding-block-start: 0; line-height: var(--book-leading, 1.8); }
-html[data-reading='book'][data-spacing] body { line-height: var(--book-leading, 1.8); }
+html[data-reading='book'] body { line-height: var(--book-leading, 1.8); }
 html[data-reading='book'] h1 { font-size: 1.4rem; }
 html[data-reading='book'] h2, html[data-reading='book'] .reading h2 { font-size: 1.1rem; }
 
@@ -1557,7 +1551,6 @@ html[data-reading='book'] .book-stepper .step-chip.current { background: var(--i
 .view-sub { margin: 12px 0 6px; font-size: 13px; color: var(--ink-2); }
 .view-choices .bc-label { font-weight: 600; color: var(--ink); }
 .settings-h3 { font-size: 1rem; margin: 18px 0 4px; }
-.settings .view-choices { margin-block: 10px 4px; }
 /* the tabs bar in the book look: no step buttons beside the tabs (the bottom bar has them) */
 html[data-reading='book'] .book-stepper .step-side, html[data-reading='book'] .book-stepper .step-side-hint { display: none; }
 /* scrolling in the book look: the bottom bar is the book one, so the page keeps room for it */
@@ -1640,7 +1633,6 @@ html[data-reading='book'] .book-shell .page.lesson { padding-block-end: calc(110
 .btn.go { color: var(--accent); min-block-size: 44px; }
 .feedback-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; margin-block-end: 8px; }
 .packs { margin-block-start: 12px; border-block-start: 1px solid var(--line); padding-block-start: 10px; }
-.packs-file { display: inline-flex; align-items: center; cursor: pointer; margin-block: 6px; }
 .packs-list { padding-inline-start: 1.1em; margin: 6px 0; }
 .packs-list li { margin-block: 4px; display: flex; gap: 10px; justify-content: space-between; align-items: baseline; }
 .question.waiting { opacity: 0.45; filter: grayscale(0.4); transition: opacity 0.25s; }

@@ -41,7 +41,7 @@ import { TimelinePage } from './Timeline'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
 import { HomeButton, HomeOwl, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go, href } from './ui'
 
-// Hash routes: #/ (academy home) · #/courses · #/practice[/daily|/free|/exams] · #/feedback[/<answer>|/report] · #/settings · #/search[/<course>[/<words>]], and inside a course (#/<course>/…):
+// Hash routes: #/ (academy home) · #/courses · #/practice[/daily|/free|/exams] · #/feedback[/<answer>|/report] · #/settings[/display|/learn|/sync|/advanced] · #/search[/<course>[/<words>]], and inside a course (#/<course>/…):
 //   #/<course> · /syllabus · /glossary · /timeline · /summaries · /notes · /review · /free · /reinforce/<unit>
 //   /lesson/<id>/<step>[/find/<section>/<words>] · /lesson/<id>/done · /exam/<id> · /exam/<id>/<a|b>/<part>
 function useRoute() {
@@ -81,8 +81,7 @@ export default function App() {
   useEffect(() => {
     const d = document.documentElement.dataset
     d.size = String(p.textSize)
-    d.font = p.font
-    d.spacing = p.spacing
+    d.font = p.font === 'frank' ? 'frank' : 'rubik'
     if (p.theme === 'system') delete d.theme
     else d.theme = p.theme
     // Book mode's look; the CSS uses it only while a lesson is open in book mode (html[data-reading='book']).
@@ -92,7 +91,7 @@ export default function App() {
     s.setProperty('--book-size', `${p.bookSize}px`)
     s.setProperty('--book-leading', String(p.bookLeading))
     s.setProperty('--book-width', `${p.bookWidth}px`)
-  }, [p.textSize, p.font, p.spacing, p.theme, p.bookPaper, p.bookFont, p.bookSize, p.bookLeading, p.bookWidth])
+  }, [p.textSize, p.font, p.theme, p.bookPaper, p.bookFont, p.bookSize, p.bookLeading, p.bookWidth])
 
   // English words inside Hebrew text are scaled to the chosen font (see matchLatinSize).
   useEffect(() => {
@@ -108,7 +107,7 @@ export default function App() {
     return () => document.removeEventListener('visibilitychange', on)
   }, [])
 
-  // #/ is the academy home and needs no course. Settings use the open course (its reset button acts on it).
+  // #/ is the academy home and needs no course. The settings and the search load the open course.
   const isAcademy = route.length === 0
   // Screens of the academy, outside any course. The settings and the search use the open course; the tabs need none.
   const isTab = route[0] === 'courses' || route[0] === 'practice' || route[0] === 'feedback'
@@ -150,7 +149,7 @@ export default function App() {
   else if (route[0] === 'courses') view = <CoursesPage />
   else if (route[0] === 'practice') view = <PracticePage part={route[1]} />
   else if (route[0] === 'feedback') view = <FeedbackPage open={route[1] && decode(route[1])} />
-  else if (isSettings) view = <SettingsPage />
+  else if (isSettings) view = <SettingsPage key={route[1] ?? ''} part={route[1]} />
   else if (rest[0] === 'lesson' && rest[1] && getLesson(rest[1])) {
     const lesson = getLesson(rest[1])!
     const screens = lessonScreens(lesson)

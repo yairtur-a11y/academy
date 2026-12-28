@@ -4,7 +4,7 @@
 import { exams, findBankQuestion, lessons, type Lesson, type Question } from './content'
 import { trimLog, unsent } from './log-core.ts'
 import { toBase64 } from './review-channel-core.ts'
-import { activeLessonId, currentCourseId, shareFile } from './progress'
+import { activeLessonId, currentCourseId } from './progress'
 
 const KEY = 'academy:log'
 /** The time of the last answer the private repository already has. */
@@ -142,15 +142,6 @@ export function lastAnswered(): Map<string, string> {
   return out
 }
 
-export const logCount = () => read().length
-
-export async function exportLog() {
-  const date = new Date().toISOString().slice(0, 10)
-  const body = { exported: new Date().toISOString(), entries: read() }
-  const file = new File([JSON.stringify(body, null, 1)], `academy-log-${date}.json`, { type: 'application/json' })
-  await shareFile(file, 'יומן למידה')
-}
-
 // Sending the log: the learner's own private GitHub repository receives each export as a file,
 // so Claude can fetch it from there. The key is a fine-grained token the learner creates for that
 // repository only (Contents: read and write). It stays on this device, under its own storage key,
@@ -172,7 +163,7 @@ export function setSendKey(key: string) {
 
 export type SendState = 'sent' | 'failed' | 'denied' | 'skipped'
 
-let inFlight: Promise<{ state: SendState; message: string }> | null = null
+let inFlight: Promise<SendState> | null = null
 /**
  * Uploads the answers not sent yet as logs/academy-log-<time>.json; the weekly review joins the files. One send at
  * a time: the end screen may mount twice (development) or be reopened quickly. Never throws.
@@ -182,11 +173,11 @@ function send() {
   return inFlight
 }
 
-async function upload(): Promise<{ state: SendState; message: string }> {
+async function upload(): Promise<SendState> {
   const key = sendKey()
-  if (!key) return { state: 'skipped', message: 'קודם צריך להדביק את מפתח השליחה.' }
+  if (!key) return 'skipped'
   const entries = unsent(read(), sentMark())
-  if (!entries.length) return { state: 'skipped', message: 'כל התשובות כבר נשלחו.' }
+  if (!entries.length) return 'skipped'
   const now = new Date().toISOString()
   const path = `logs/academy-log-${now.replace(/[:.]/g, '-')}.json`
   try {
@@ -197,17 +188,15 @@ async function upload(): Promise<{ state: SendState; message: string }> {
     })
     if (res.ok) {
       localStorage.setItem(SENT_KEY, entries[entries.length - 1].t)
-      return { state: 'sent', message: `היומן נשלח (${entries.length} תשובות חדשות). אפשר לבקש מ-Claude לבדוק אותו.` }
+      return 'sent'
     }
     if (res.status === 401 || res.status === 403 || res.status === 404)
-      return { state: 'denied', message: 'השליחה נדחתה: המפתח לא תקין, פג תוקפו, או שאין לו הרשאה למאגר היומנים.' }
-    return { state: 'failed', message: `השליחה נכשלה (קוד ${res.status}). נסה שוב מאוחר יותר.` }
+      return 'denied'
+    return 'failed'
   } catch {
-    return { state: 'failed', message: 'אין חיבור לאינטרנט. נסה שוב כשיש חיבור.' }
+    return 'failed'
   }
 }
 
-/** The button in the settings: a message for the learner. */
-export const sendLog = async () => (await send()).message
-/** The end of a lesson: only what happened. */
-export const autoSendLog = async () => (await send()).state
+/** Sends what was not sent yet, and says only what happened. */
+export const autoSendLog = () => send()

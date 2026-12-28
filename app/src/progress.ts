@@ -47,12 +47,14 @@ export type CourseProgress = {
 
 export type Settings = {
   textSize: 0 | 1 | 2 | 3
+  /** 'system' and 'heebo' are no longer offered (28.12.2026) and are shown as Rubik; old devices and backups may hold them. */
   font: 'rubik' | 'system' | 'heebo' | 'frank'
+  /** No longer offered or used (28.12.2026); kept so that saved progress and backups stay as they are. */
   spacing: 'normal' | 'relaxed'
   theme: 'system' | 'light' | 'dark'
   /** Questions per spaced-review session. */
   reviewSize: 5 | 10 | 20
-  /** Link glossary terms inside explanations. */
+  /** No longer offered or used (28.12.2026): glossary terms are always linked. */
   termLinks: boolean
   /** How a lesson is laid out: false = one continuous scroll per part, true = cards turned one topic at a time. */
   cards: boolean
@@ -285,7 +287,7 @@ let stored: Stored = load()
 // A restore that main.tsx could not finish safely: nothing is saved or synced until the learner decides.
 if (!inaccessible && restoreHeld())
   storageProblem =
-    'שחזור מגיבוי לא הושלם, ולא הצלחנו לסיים אותו בבטחה. כדי שלא יאבד מידע, ההתקדמות לא תישמר ולא תסונכרן עד שתטפל בזה בהגדרות, בחלק ״גיבוי ושחזור״.'
+    'שחזור מגיבוי לא הושלם, ולא הצלחנו לסיים אותו בבטחה. כדי שלא יאבד מידע, ההתקדמות לא תישמר ולא תסונכרן עד שתטפל בזה בהגדרות, במסך ״סנכרון וגיבוי״.'
 /** The course whose progress the screens see; set when a course is opened. */
 let current: string | null = null
 const listeners = new Set<() => void>()
@@ -960,12 +962,12 @@ export function setCompleted(lessonId: string, done: boolean) {
   }))
 }
 
-/** Clears the learning progress in the open course. Settings and other courses are kept. */
-export function resetProgress() {
-  if (!current) return
+/** Clears the learning progress in one course, by default the open one. Settings and other courses are kept. */
+export function resetProgress(course = current) {
+  if (!course) return
   refresh()
   const now = new Date().toISOString()
-  commit({ ...stored, courses: { ...stored.courses, [current]: { ...emptyCourse(), touched: now, resetAt: now } } })
+  commit({ ...stored, courses: { ...stored.courses, [course]: { ...emptyCourse(), touched: now, resetAt: now } } })
 }
 
 // ---------- exams ----------
