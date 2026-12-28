@@ -281,8 +281,8 @@
 .ask-teacher { margin-block: 24px 8px; text-align: center; }
 .ask-teacher .btn { display: inline-flex; align-items: center; gap: 8px; }
 /* From the middle of a screen: in the phone's bottom bar, between previous and next, and on marked text. */
-.step-nav .icon-btn { flex: none; color: var(--accent); }
-.step-nav .icon-btn svg { display: block; margin: auto; }
+.step-nav .icon-btn { flex: none; padding: 0; }
+.step-nav .icon-btn .home-owl { margin: auto; inline-size: 38px; block-size: 38px; }
 .ask-marked {
   position: fixed; z-index: 15; inset-block-end: calc(84px + env(safe-area-inset-bottom)); inset-inline: 0; margin-inline: auto; inline-size: fit-content;
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.25); user-select: none; -webkit-user-select: none; touch-action: manipulation;

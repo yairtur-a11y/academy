@@ -2,6 +2,7 @@
 // shows up once text is marked. Both open the sheet of AskTeacher (Teacher.tsx), which says when a question may be asked.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
+import curiousOwl from '../assets/owl/curious.svg'
 import { IconButton } from '../ui/ui'
 import { quoteOf } from './teacher-core.ts'
 
@@ -39,10 +40,7 @@ export function AskButton() {
   if (!open) return null
   return (
     <IconButton label="שאלה למורה" text="שאלה" onClick={() => open({ quote: null, heading: headingInView() })}>
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z" />
-        <path d="M10 9.3a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1.1.8-1.1 1.6M12.3 15.6v.1" />
-      </svg>
+      <img className="home-owl" src={curiousOwl} alt="" width={32} height={32} />
     </IconButton>
   )
 }

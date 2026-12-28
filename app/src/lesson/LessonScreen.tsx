@@ -160,7 +160,6 @@ function Explain({ lesson, part }: { lesson: Lesson; part?: number }) {
                 </div>
               </details>
             ))}
-            <p className="meta">כרטיסי ההעשרה אינם חובה. אפשר לדלג עליהם ולהמשיך.</p>
           </div>
         )}
       </section>
@@ -193,7 +192,6 @@ function Explain({ lesson, part }: { lesson: Lesson; part?: number }) {
               </div>
             </details>
           ))}
-          <p className="meta">כרטיסי ההעשרה אינם חובה. אפשר להמשיך גם בלי לפתוח אותם.</p>
         </div>
       )}
     </section>
