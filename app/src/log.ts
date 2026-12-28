@@ -1,7 +1,7 @@
 // Answer log: one entry per answer the learner gives, in every course, kept on the device
 // under its own key (separate from progress, so backups and "start over" don't touch it).
 // The learner exports it from Settings and asks Claude where they go wrong most.
-import { exams, lessons, type Lesson, type Question } from './content'
+import { exams, findBankQuestion, lessons, type Lesson, type Question } from './content'
 import { trimLog, unsent } from './log-core.ts'
 import { toBase64 } from './review-channel-core.ts'
 import { activeLessonId, currentCourseId, shareFile } from './progress'
@@ -67,7 +67,7 @@ function append(e: LogEntry) {
 }
 
 const lessonOf = (qid: string): Lesson | undefined =>
-  lessons.find((l) => l.questions.some((q) => q.id === qid) || l.reviewQuestions.some((q) => q.id === qid))
+  lessons.find((l) => l.questions.some((q) => q.id === qid) || l.reviewQuestions.some((q) => q.id === qid)) ?? findBankQuestion(qid)?.lesson
 
 const where = (l: Lesson | undefined) => ({
   course: currentCourseId(),

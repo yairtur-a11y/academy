@@ -20,7 +20,8 @@ export type ReviewState = {
   submitted: Record<string, boolean>
 }
 
-export type Located = { lesson: Lesson; question: Question }
+/** `bank`: a question of the bank, asked only in free practice. It holds all its facts. */
+export type Located = { lesson: Lesson; question: Question; bank?: true }
 
 /** Same rule as practiceState in progress.ts: settled when right, or after two tries. */
 const settled = (tries: string[] | undefined, answerId: string) =>
@@ -48,6 +49,7 @@ const POINTS_AT_EXAMPLE = /דוגמ|מקרה|לעיל|למעלה|שלפניך|ב
  */
 export function reviewContext(x: Located): { label: string; blocks: Block[]; lines?: true } | null {
   const { lesson, question } = x
+  if (x.bank) return null
   if (lesson.mode === 'check') {
     const lines = citedLines(lesson.caseText, question)
     if (lines) return lines.length ? { label: lines.length === 1 ? 'השורה מהמקרה' : 'השורות מהמקרה', blocks: lines, lines: true } : null

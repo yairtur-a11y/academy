@@ -25,7 +25,19 @@ export function freePool(all: Iterable<Located>, s: FreeState, scope: string, ad
 export const isNewTo = (x: Located, s: FreeState, seen: LastSeen) =>
   !seen(x.question.id) &&
   !s.srs[x.question.id] &&
-  isReviewOnly(x)
+  (!!x.bank || isReviewOnly(x))
+
+/**
+ * What a mistake brings back to the daily review: the course's questions on the idea, and the one to show when none of
+ * them is in the review yet. A bank question is never a review item itself, so a question of its lesson stands for it.
+ */
+export function toReview(x: Located, course: Iterable<Located>): { ids: string[]; show: string } {
+  const { skill, id } = x.question
+  const same = skill ? [...course].filter((y) => y.question.skill === skill) : []
+  const near = same.filter((y) => y.lesson.id === x.lesson.id)
+  const stand = x.bank ? (near.find(isReviewOnly) ?? near[0]) : x
+  return { ids: same.length ? same.map((y) => y.question.id) : [id], show: stand?.question.id ?? id }
+}
 
 /**
  * The questions of a round: the new ones first, then by the day last seen, the oldest first. Among equals the choice is

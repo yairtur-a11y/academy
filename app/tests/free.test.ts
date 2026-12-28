@@ -1,9 +1,10 @@
 // Free practice (free-core.ts): which questions a round may ask, and which come first.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
 import type { Lesson, Question } from '../src/content.ts'
-import { freePool, freeRound, isNewTo, type FreeState } from '../src/free-core.ts'
-import type { Located } from '../src/review-select.ts'
+import { freePool, freeRound, isNewTo, toReview, type FreeState } from '../src/free-core.ts'
+import { reviewContext, type Located } from '../src/review-select.ts'
 
 const q = (id: string) => ({ id, type: 'choice', prompt: [], options: [], answerId: 'a', feedback: {}, principle: '' }) as unknown as Question
 const lesson = (id: string, unitId: string, mode: string, own: string[], review: string[]) =>
@@ -71,4 +72,40 @@ test('only the advanced questions, when asked for', () => {
   const marked = all.map((x) => (x.question.id === 'r1' || x.question.id === 'r3' ? { ...x, question: { ...x.question, advanced: true as const } } : x))
   assert.deepEqual(ids(freePool(marked, state(), '', true)), ['r1'])
   assert.equal(freePool(marked, state(), '').length, 4)
+})
+
+test('a bank question opens with its lesson, is new until answered, and shows no context', () => {
+  const quiz = { ...lessons[1], caseText: [{ t: 'p', text: 'מקרה' }] } as Lesson
+  const bank: Located[] = [lessons[0], quiz, lessons[2]].map((l) => ({ lesson: l, question: q(`${l.id}-b1`), bank: true }))
+  assert.deepEqual(ids(freePool([...all, ...bank], state(), '')), ['p1', 'p2', 'r1', 'r2', 'l1-b1'])
+  assert.deepEqual(ids(freePool(bank, state({ submitted: { l2: true } }), '')), ['l1-b1', 'l2-b1'])
+  assert.equal(isNewTo(bank[0], state(), never), true)
+  assert.equal(isNewTo(bank[0], state(), () => '2026-12-28T08:00:00Z'), false)
+  assert.equal(reviewContext(bank[1]), null)
+})
+
+test('a mistake in a bank question brings back a question of its lesson, never the bank question', () => {
+  const skilled = all.map((x) => ({ ...x, question: { ...x.question, skill: 'א' } }))
+  const missed: Located = { lesson: lessons[0], question: { ...q('l1-b1'), skill: 'א' }, bank: true }
+  assert.deepEqual(toReview(missed, skilled), { ids: ids(skilled), show: 'r1' })
+  assert.deepEqual(toReview(skilled[0], skilled), { ids: ids(skilled), show: 'p1' })
+})
+
+test('the built banks: ids of their own, and every idea is asked in the same lesson', () => {
+  const read = (p: string) => JSON.parse(readFileSync(new URL(`../src/content/${p}`, import.meta.url), 'utf8'))
+  const files = readdirSync(new URL('../src/content/bank/', import.meta.url))
+  assert.ok(files.includes('logic.json'))
+  for (const f of files) {
+    const course: Located[] = read(`courses/${f}`).lessons.flatMap((lesson: Lesson) => [...lesson.questions, ...lesson.reviewQuestions].map((question) => ({ lesson, question })))
+    const used = new Set(ids(course))
+    for (const [id, list] of Object.entries(read(`bank/${f}`) as Record<string, Question[]>)) {
+      const lesson = course.find((x) => x.lesson.id === id)!.lesson
+      for (const question of list) {
+        assert.ok(!used.has(question.id), question.id)
+        used.add(question.id)
+        const { show } = toReview({ lesson, question, bank: true }, course)
+        assert.equal(course.find((x) => x.question.id === show)?.lesson.id, id, question.id)
+      }
+    }
+  }
 })

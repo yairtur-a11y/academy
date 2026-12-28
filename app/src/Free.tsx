@@ -2,10 +2,11 @@
 // A mistake brings the idea back to the daily review tomorrow. A right answer changes nothing there: it does not
 // postpone what the review planned.
 import { useEffect, useState } from 'react'
-import { courseMeta, courseQuestions, findQuestion, lessons, units } from './content'
-import { freePool, freeRound, isNewTo, ROUND_SIZES } from './free-core.ts'
+import { courseMeta, courseQuestions, findBankQuestion, findQuestion, lessons, loadBank, units } from './content'
+import { freePool, freeRound, isNewTo, ROUND_SIZES, toReview } from './free-core.ts'
 import { autoSendLog, lastAnswered } from './log'
 import { missedInFree, useProgress } from './progress'
+import type { Located } from './review-select.ts'
 import { syncProgress } from './sync'
 import { Inline } from './Text'
 import { LoneQuestion } from './Tools'
@@ -16,6 +17,7 @@ const seenOn = () => {
   const map = lastAnswered()
   return (id: string) => map.get(id) ?? ''
 }
+const find = (id: string): Located => (findQuestion(id) ?? findBankQuestion(id))!
 const questions = (n: number) => (n === 1 ? 'שאלה אחת' : `${n} שאלות`)
 
 /** #/<course>/free */
@@ -28,7 +30,20 @@ export function FreePage() {
   // Fixed when the round starts, so answering does not change it.
   const [round, setRound] = useState<{ n: number; ids: string[] } | null>(null)
 
-  const all = [...courseQuestions()]
+  /** The question bank; null while it loads. Without it (a failed load) the course's own questions are still here. */
+  const [bank, setBank] = useState<Located[] | null>(null)
+  useEffect(() => {
+    let here = true
+    loadBank().then(
+      (b) => here && setBank(b),
+      () => here && setBank([]),
+    )
+    return () => {
+      here = false
+    }
+  }, [])
+
+  const all: Located[] = [...courseQuestions(), ...(bank ?? [])]
   // The level is a choice only where there are advanced questions.
   const anyHard = freePool(all, p, scope, true).length > 0
   const advanced = hard && anyHard
@@ -106,12 +121,14 @@ export function FreePage() {
         </>
       )}
       <p className="meta" aria-live="polite">
-        {pool.length === 0
+        {!bank
+          ? 'השאלות נטענות.'
+          : pool.length === 0
           ? 'עוד אין כאן שאלות. הן ייפתחו אחרי שתסיים שיעור בקורס.'
           : `${pool.length === 1 ? 'יש כאן שאלה אחת' : `יש כאן ${pool.length} שאלות`}${fresh === 0 ? '.' : fresh === pool.length ? ', ועוד לא ראית אף אחת מהן.' : fresh === 1 ? ', ואחת מהן עוד לא ראית.' : `, ו-${fresh} מהן עוד לא ראית.`}${pool.length < size ? ' הסבב יכלול את כולן.' : ''}`}
       </p>
       <div className="done-actions">
-        <button className="btn primary block" disabled={!pool.length} onClick={start}>
+        <button className="btn primary block" disabled={!bank || !pool.length} onClick={start}>
           להתחיל
         </button>
         <button className="btn block" onClick={() => goApp('')}>
@@ -138,7 +155,7 @@ function Round({ ids, onAgain, onChoose }: { ids: string[]; onAgain: () => void;
   }, [finished])
 
   if (finished) {
-    const missed = ids.filter((id) => results[id] === false).map((id) => findQuestion(id)!)
+    const missed = ids.filter((id) => results[id] === false).map(find)
     // One line for each idea, with the lesson that teaches it.
     const ideas = [...new Map(missed.map((x) => [x.question.skill ?? x.lesson.id, x])).values()]
     return (
@@ -189,8 +206,8 @@ function Round({ ids, onAgain, onChoose }: { ids: string[]; onAgain: () => void;
     if (id in results) return
     setResults((r) => ({ ...r, [id]: ok }))
     if (ok) return
-    const skill = findQuestion(id)!.question.skill
-    missedInFree(skill ? [...courseQuestions()].filter((y) => y.question.skill === skill).map((y) => y.question.id) : [id], id)
+    const back = toReview(find(id), courseQuestions())
+    missedInFree(back.ids, back.show)
   }
   return (
     <div className="lesson-shell">
@@ -198,7 +215,7 @@ function Round({ ids, onAgain, onChoose }: { ids: string[]; onAgain: () => void;
       <main className="page lesson">
         <div className="q-progress">
           <p className="eyebrow">
-            שאלה {i + 1} מתוך {ids.length} · שיעור {findQuestion(ids[i])!.lesson.number}
+            שאלה {i + 1} מתוך {ids.length} · שיעור {find(ids[i]).lesson.number}
           </p>
           <ol className="dots" aria-hidden="true">
             {ids.map((id, k) => (
@@ -209,7 +226,7 @@ function Round({ ids, onAgain, onChoose }: { ids: string[]; onAgain: () => void;
         {/* The questions already seen stay drawn, out of sight, so going back finds the answer and its explanation. */}
         {ids.slice(0, last + 1).map((id, k) => (
           <div key={id} hidden={k !== i}>
-            <LoneQuestion located={findQuestion(id)!} kind="free" onAnswer={(ok) => answer(id, ok)} />
+            <LoneQuestion located={find(id)} kind="free" onAnswer={(ok) => answer(id, ok)} />
           </div>
         ))}
       </main>

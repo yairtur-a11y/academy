@@ -166,6 +166,9 @@ export const findCourse = (id: string | undefined) => catalog.find((c) => c.id =
 const loaders = import.meta.glob<{ default: unknown }>('./content/courses/*.json')
 const loaderFor = (id: string) => loaders[`./content/courses/${id}.json`]
 
+// The question bank of each course that has one: {lesson id: questions}. Loaded only when free practice opens.
+const bankLoaders = import.meta.glob<{ default: Record<string, Question[]> }>('./content/bank/*.json')
+
 // The open course. These are live bindings: importers see the new values after loadCourse.
 export let courseMeta: CourseMeta = catalog[0]
 export let lessons: Lesson[] = []
@@ -189,6 +192,7 @@ const sequences = new Map<string, Sequence[]>()
 export const socraticOf = (course: string | null): Sequence[] => (course ? (sequences.get(course) ?? []) : [])
 // Answers to a mapped question or interlude are saved with its verified target; anything else with none.
 let questionIndex = new Map<string, { lesson: Lesson; question: Question }>()
+let bankIndex: Map<string, { lesson: Lesson; question: Question; bank: true }> | null = null
 let byId = new Map<string, Lesson>()
 let sectionIndex = new Map<string, { lesson: Lesson; section: Lesson['explain'][number] }>()
 
@@ -236,6 +240,7 @@ export async function loadCourse(id: string) {
     lessons.flatMap((l) => l.explain.map((s, i) => [`${l.id}:${i}`, { lesson: l, section: s }] as const)),
   )
   byId = new Map(lessons.map((l) => [l.id, l]))
+  bankIndex = null
   loadedId = id
   openCourseProgress(id)
 }
@@ -254,6 +259,23 @@ export const findQuestion = (qid: string) => questionIndex.get(qid)
 
 /** Every question of the open course, with its lesson. Review picks parallel questions from these (review-select.ts). */
 export const courseQuestions = () => questionIndex.values()
+
+/**
+ * The bank questions of the open course, for free practice only. They stay out of courseQuestions, so the review, the
+ * exams and the reinforcement lessons never ask them.
+ */
+export async function loadBank() {
+  const id = loadedId
+  if (!bankIndex) {
+    const own = lessons
+    const bank = (await bankLoaders[`./content/bank/${id}.json`]?.())?.default ?? {}
+    // Another course was opened in the meantime.
+    if (id !== loadedId) return []
+    bankIndex = new Map(own.flatMap((lesson) => (bank[lesson.id] ?? []).map((question) => [question.id, { lesson, question, bank: true as const }] as const)))
+  }
+  return [...bankIndex.values()]
+}
+export const findBankQuestion = (qid: string) => bankIndex?.get(qid)
 
 /** An explanation section saved for review: key "<lessonId>:<index>". */
 export const findSection = (key: string) => sectionIndex.get(key)

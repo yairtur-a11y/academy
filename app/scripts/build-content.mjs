@@ -1031,6 +1031,36 @@ function parseLesson(title, blocks, unitNo, file) {
   return lesson
 }
 
+// ---------- Question bank: bank/*.md (docs/authoring-guide.md, "מאגר שאלות") ----------
+// "## שיעור 3", and under it "#### שאלה 1". Asked only in free practice, so it is built apart from the course.
+// The id comes from the question's place in its lesson, and the answers are saved by it: new questions go at the end.
+
+function parseBank(dir, lessons) {
+  const bank = {}
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.md')).sort())
+    for (const s of splitAt(blocksFrom(readFileSync(join(dir, file), 'utf8')), 2)[1]) {
+      const where = `bank/${file} › ${s.heading}`
+      const l = lessons.find((x) => x.number === Number(s.heading.match(/^שיעור (\d+)$/)?.[1] ?? NaN))
+      if (!l || bank[l.id]) {
+        fail(where, l ? 'the lesson already has bank questions' : 'the heading should be "## שיעור 3", with a lesson of the course')
+        continue
+      }
+      // A mistake brings the idea back to the daily review as a question of this same lesson.
+      const ideas = new Set([...l.questions, ...l.reviewQuestions].map((q) => q.skill))
+      bank[l.id] = splitAt(s.blocks, 4)[1].map((q, i) => {
+        const at = `${where} › ${q.heading}`
+        const details = q.blocks.find((b) => b.t === 'details')
+        const body = parseQuestionBody(q.blocks.filter((b) => b !== details), at)
+        const out = { id: `${l.id}-b${i + 1}`, ...body, ...(details ? feedbackFor(body, details.blocks, at) : (fail(at, 'no feedback'), {})) }
+        if (!ideas.has(out.skill)) fail(at, `the lesson has no question with the idea "${out.skill}"`)
+        checkQuestion(out, at)
+        return out
+      })
+      checkWriting(bank[l.id], where)
+    }
+  return bank
+}
+
 // ---------- Unit metadata from syllabus.md ----------
 
 function readUnits(syllabusMd) {
@@ -1258,7 +1288,10 @@ function buildCourse(dir) {
   if (interludePlans ?? interludes) checkWriting(interludePlans ?? interludes, 'interludes.md › interludes')
   if (socratic) checkWriting(socratic, 'socratic.md › socratic')
 
-  return { meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic, timeline, exams, reinforce }
+  const bankDir = join(dir, 'bank')
+  const bank = existsSync(bankDir) ? parseBank(bankDir, lessons) : undefined
+
+  return { meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic, timeline, exams, reinforce, bank }
 }
 
 // ---------- Main ----------
@@ -1296,10 +1329,11 @@ if (errors.length) {
 
 rmSync(OUT_DIR, { recursive: true, force: true })
 mkdirSync(join(OUT_DIR, 'courses'), { recursive: true })
+mkdirSync(join(OUT_DIR, 'bank'), { recursive: true })
 const catalog = []
 // The text the search looks in, for every published course (search-index.mjs).
 const searchIndex = []
-for (const { id, meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic, timeline, exams, reinforce } of built) {
+for (const { id, meta, units, lessons, glossary, pathways, interludes, interludePlans, socratic, timeline, exams, reinforce, bank } of built) {
   // A course without pathways.md, interludes.md or socratic.md is written exactly as before: no empty field.
   const course = {
     schemaVersion: 1,
@@ -1316,6 +1350,7 @@ for (const { id, meta, units, lessons, glossary, pathways, interludes, interlude
     ...(reinforce ? { reinforce } : {}),
   }
   writeFileSync(join(OUT_DIR, 'courses', `${id}.json`), JSON.stringify(course, null, 1))
+  if (bank) writeFileSync(join(OUT_DIR, 'bank', `${id}.json`), JSON.stringify(bank))
   const q = lessons.reduce((n, l) => n + l.questions.length, 0)
   // A short lesson list, so the academy home can show progress and the next lesson without loading the course.
   const index = lessons.map((l) => ({ id: l.id, number: l.number, title: l.title, subtitle: l.subtitle, minutes: l.minutes, level: l.level, mode: l.mode, q: l.questions.length, r: l.reviewQuestions.length, s: l.explain.length }))
@@ -1332,7 +1367,7 @@ if (warnings.length) console.log(`To improve (${warnings.length}), see docs/auth
 
 // Proofreading: English words that merge across punctuation in a Hebrew sentence (see proof.mjs).
 const proof = []
-for (const { id, lessons, glossary, interludes, socratic, timeline, exams, reinforce } of built) {
+for (const { id, lessons, glossary, interludes, socratic, timeline, exams, reinforce, bank } of built) {
   const report = (path, ex) => proof.push(`${id} ${path}: …${ex}…`)
   for (const l of lessons) proofValue(l, l.id, report)
   proofValue(glossary, 'glossary', report)
@@ -1341,6 +1376,7 @@ for (const { id, lessons, glossary, interludes, socratic, timeline, exams, reinf
   if (timeline) proofValue(timeline, 'timeline', report)
   if (exams.length) proofValue(exams, 'exams', report)
   if (reinforce) proofValue(reinforce, 'reinforce', report)
+  if (bank) proofValue(bank, 'bank', report)
 }
 // A failed check stops the build, so text like this never reaches the app.
 if (proof.length) {
