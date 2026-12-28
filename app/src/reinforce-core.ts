@@ -184,6 +184,40 @@ export function roundQuestions(weak: WeakSkill, all: Iterable<Located>, s: Revie
   return [...order.filter((id) => !mistakes.has(id)), ...order.filter((id) => mistakes.has(id))].slice(0, SKILL_QUESTIONS)
 }
 
+/** One answer in the learner's log, as far as it matters here (log.ts). */
+export type LoggedAnswer = { t: string; course: string; q: string; kind: string; skill?: string; answer?: string; correct: boolean }
+export type StuckIdea = { course: string; skill: string; since: string; misses: LoggedAnswer[] }
+/** An idea that was closed at some time: explained in person, or taken off the list by the learner. */
+export type Closed = { course: string; skill: string; at: string }
+
+/**
+ * The ideas that need another explanation: practised in a reinforcement lesson, and wrong again on a later day, with no
+ * right answer on a day after that. A mistake from before `closed` does not count again. The questions right after an
+ * exam say nothing about memory, so they do not count. `misses`: every mistake on the idea, the last eight, oldest first.
+ */
+export function stuckIdeas(log: LoggedAnswer[], closed: Closed[], day: (iso: string) => string | number): StuckIdea[] {
+  const groups = new Map<string, LoggedAnswer[]>()
+  for (const e of log) {
+    if (!e.skill || e.kind === 'exam-practice') continue
+    const k = JSON.stringify([e.course, e.skill])
+    groups.set(k, [...(groups.get(k) ?? []), e])
+  }
+  const out: { again: number; idea: StuckIdea }[] = []
+  for (const all of groups.values()) {
+    all.sort((a, b) => (a.t < b.t ? -1 : a.t > b.t ? 1 : 0))
+    const lesson = all.find((e) => e.kind === 'reinforce')
+    if (!lesson) continue
+    const { course, skill } = lesson as LoggedAnswer & { skill: string }
+    const until = closed.filter((c) => c.course === course && c.skill === skill).reduce((m, c) => (c.at > m ? c.at : m), '')
+    const misses = all.filter((e) => !e.correct)
+    const again = misses.filter((e) => day(e.t) > day(lesson.t) && e.t > until)
+    const last = again.at(-1)
+    if (!last || all.some((e) => e.correct && day(e.t) > day(last.t))) continue
+    out.push({ again: again.length, idea: { course, skill, since: lesson.t, misses: misses.slice(-8) } })
+  }
+  return out.sort((a, b) => b.again - a.again || (a.idea.misses.at(-1)!.t < b.idea.misses.at(-1)!.t ? 1 : -1)).map((x) => x.idea)
+}
+
 /** The record after a round on the idea, or after it was taken off the list. */
 export function nextRecord(old: SkillRecord | undefined, r: { at: string; ok: boolean; quiz: number; feedback: string[]; off?: true }): SkillRecord {
   return {

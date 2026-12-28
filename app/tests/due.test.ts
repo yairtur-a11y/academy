@@ -39,7 +39,7 @@ test('the real number is said, and only the small badge is cut short', () => {
 
 test('opening one feedback marks only that one as read', () => {
   const f = (answer: string) => ({ answer, course: 'logic', item: 'x', lesson: null, prompt: 'p', verdict: 'good' as const, text: 't', result: 'r', received: '2026-12-26T08:00:00.000Z', read: false })
-  const i: ReviewInbox = { results: ['r'], latest: { id: 'r', created: '2026-12-26T08:00:00.000Z', deep: false, report: [], read: false }, feedback: { a: f('a'), b: f('b') } }
+  const i: ReviewInbox = { results: ['r'], latest: { id: 'r', created: '2026-12-26T08:00:00.000Z', deep: false, report: [], read: false }, feedback: { a: f('a'), b: f('b') }, explain: {} }
   assert.equal(unread(i), 3)
   const a = markOne(i, 'a')
   assert.equal(unread(a), 2)

@@ -23,6 +23,7 @@ import {
   markOne,
   markRead,
   memoryBody,
+  pickExplain,
   putFile,
   readAnswerList,
   readFile,
@@ -159,7 +160,8 @@ export function forgetCourseReview(course: string) {
   if (list) writeAnswers(list.filter((a) => a.course !== course))
   const inbox = loadInbox()
   const feedback = Object.fromEntries(Object.entries(inbox.feedback).filter(([, f]) => f.course !== course))
-  saveInbox({ ...inbox, feedback })
+  const explain = Object.fromEntries(Object.entries(inbox.explain).filter(([, x]) => x.course !== course))
+  saveInbox({ ...inbox, feedback, explain })
   const st = readState()
   saveState({ ...st, sent: undefined, bodies: {} })
   void sendForReview(true)
@@ -371,6 +373,13 @@ export const markReviewRead = () => saveInbox(markRead(loadInbox()))
 export function markOpened(id: string) {
   const now = loadInbox()
   const next = markOne(now, id)
+  if (next !== now) saveInbox(next)
+}
+
+/** Keeps the learner's first answer to an explanation's question. */
+export function answerExplain(id: string, picked: number) {
+  const now = loadInbox()
+  const next = pickExplain(now, id, picked)
   if (next !== now) saveInbox(next)
 }
 

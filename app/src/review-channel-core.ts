@@ -192,6 +192,22 @@ export type Verdict = 'good' | 'partial' | 'revisit'
  * `skills` names the ideas ("**מיומנות** · …") the answer shows are worth strengthening: reinforce-core.ts reads them.
  */
 export type Feedback = { answer: string; course: string; item: string; lesson: string | null; prompt: string; verdict: Verdict; text: string; met?: number[]; skills?: string[] }
+/**
+ * A personal explanation (docs/weekly-review.md, "הסבר אישי"): an idea that went wrong again after its reinforcement
+ * lesson, explained from another side. `pattern` is what the mistakes share, `mixup` where it gets confused, `angle`
+ * another way to think of it. It describes the learner's mistakes, so it exists only in the private repository and here.
+ */
+export type Explain = {
+  id: string
+  course: string
+  lesson: string | null
+  skill: string
+  pattern: string
+  mixup: string
+  angle: string
+  question: { prompt: string; options: { text: string; why: string }[]; right: number }
+}
+export const MAX_EXPLAIN = 2
 export type CourseReport = { course: string; lines: string[] }
 export type ReviewResult = {
   schema: typeof RESULT_SCHEMA
@@ -203,16 +219,35 @@ export type ReviewResult = {
   feedback: Feedback[]
   /** Personal packs (pack-core.ts); each is checked again with checkPack when it is taken in. */
   packs: unknown[]
+  /** Written only when there is one, so a result without it stays readable to an older version of the app. */
+  explain?: Explain[]
 }
 
 export type ResultCheck = { ok: true; result: ReviewResult } | { ok: false; why: string }
+
+/** What is wrong with an explanation; null when it is whole. The lengths keep it to about three minutes of reading. */
+function badExplain(x: unknown): string | null {
+  if (!isObj(x) || !only(x, ['id', 'course', 'lesson', 'skill', 'pattern', 'mixup', 'angle', 'question'])) return 'unknown or missing fields'
+  if (!isId(x.id) || !x.id.startsWith('explain-') || !isId(x.course) || (x.lesson !== null && !isId(x.lesson))) return 'bad id, course or lesson'
+  if (!text(x.skill, 80)) return 'skill'
+  if (!text(x.pattern, 700)) return 'pattern: 1 to 700 characters'
+  if (!text(x.mixup, 900)) return 'mixup: 1 to 900 characters'
+  if (!text(x.angle, 1800)) return 'angle: 1 to 1800 characters'
+  const q = x.question
+  if (!isObj(q) || !only(q, ['prompt', 'options', 'right']) || !text(q.prompt, 1500)) return 'it needs a question'
+  if (!Array.isArray(q.options) || q.options.length < 3 || q.options.length > 4) return 'the question has 3 or 4 options'
+  if (!q.options.every((o) => isObj(o) && only(o, ['text', 'why']) && text(o.text, 300) && text(o.why, 600))) return 'every option has a text and a why'
+  if (new Set(q.options.map((o) => o.text.trim())).size !== q.options.length) return 'two options are the same'
+  if (!Number.isInteger(q.right) || (q.right as number) < 0 || (q.right as number) >= q.options.length) return 'right: the number of the right option, from 0'
+  return null
+}
 
 /** Is this a review result this version knows, with nothing more in it? */
 export function checkResult(raw: unknown, now: string): ResultCheck {
   const no = (why: string): ResultCheck => ({ ok: false, why })
   if (!isObj(raw) || raw.schema !== RESULT_SCHEMA) return no('not a review result')
   if (raw.version !== 1) return no('unsupported version')
-  if (!only(raw, ['schema', 'version', 'id', 'created', 'deep', 'report', 'feedback', 'packs'])) return no('unknown field')
+  if (!only(raw, ['schema', 'version', 'id', 'created', 'deep', 'report', 'feedback', 'packs', 'explain'])) return no('unknown field')
   if (!isId(raw.id) || !isTime(raw.created) || typeof raw.deep !== 'boolean') return no('bad id, date or deep')
   if (Date.parse(raw.created) > Date.parse(now) + DAY) return no('created in the future')
   if (!Array.isArray(raw.report) || raw.report.length > 10) return no('bad report')
@@ -236,6 +271,14 @@ export function checkResult(raw: unknown, now: string): ResultCheck {
     if (!text(f.text, 2000)) return no('feedback text')
   }
   if (!Array.isArray(raw.packs) || raw.packs.length > MAX_PACKS || !raw.packs.every(isObj)) return no('bad packs')
+  if (raw.explain !== undefined) {
+    if (!Array.isArray(raw.explain) || raw.explain.length < 1 || raw.explain.length > MAX_EXPLAIN) return no(`1 to ${MAX_EXPLAIN} explanations`)
+    if (new Set(raw.explain.map((x) => isObj(x) && x.id)).size !== raw.explain.length) return no('the same explanation twice')
+    for (const x of raw.explain) {
+      const why = badExplain(x)
+      if (why) return no(`explanation: ${why}`)
+    }
+  }
   return { ok: true, result: raw as unknown as ReviewResult }
 }
 
@@ -265,18 +308,25 @@ export function readRecent(raw: unknown, now: string): { results: ReviewResult[]
 // ---------- what the device keeps of the results ----------
 
 export type FeedbackEntry = Feedback & { result: string; received: string; read: boolean }
+/** `picked`: the first answer to its question. It stays on this device and is no part of the progress. */
+export type ExplainEntry = Explain & { result: string; received: string; read: boolean; picked?: number }
 export type ReviewInbox = {
   /** Result ids already taken in: the same file again changes nothing. */
   results: string[]
   latest: { id: string; created: string; deep: boolean; report: CourseReport[]; read: boolean } | null
   feedback: Record<string, FeedbackEntry>
+  explain: Record<string, ExplainEntry>
 }
-export const emptyInbox = (): ReviewInbox => ({ results: [], latest: null, feedback: {} })
+/** Explanations kept on a device, the newest. */
+const KEEP_EXPLAIN = 30
+export const emptyInbox = (): ReviewInbox => ({ results: [], latest: null, feedback: {}, explain: {} })
 
 export function readInbox(raw: string | null): ReviewInbox {
   try {
     const v = JSON.parse(raw ?? '')
-    if (isObj(v) && Array.isArray(v.results) && isObj(v.feedback) && (v.latest === null || isObj(v.latest))) return v as unknown as ReviewInbox
+    if (isObj(v) && Array.isArray(v.results) && isObj(v.feedback) && (v.latest === null || isObj(v.latest)))
+      // An inbox kept before there were explanations has none.
+      return { ...v, explain: isObj(v.explain) ? v.explain : {} } as unknown as ReviewInbox
   } catch {
     /* damaged: start empty, learning goes on */
   }
@@ -292,44 +342,58 @@ export function takeIn(inbox: ReviewInbox, r: ReviewResult, now: string): { inbo
   if (inbox.latest && r.created < inbox.latest.created) return { inbox, fresh: false }
   const feedback = { ...inbox.feedback }
   for (const f of r.feedback) feedback[f.answer] = { ...f, result: r.id, received: now, read: false }
+  const explain = { ...inbox.explain }
+  for (const x of r.explain ?? []) explain[x.id] = { ...x, result: r.id, received: now, read: false }
   return {
     inbox: {
       results: [...inbox.results, r.id].slice(-60),
       latest: isDaily(r.id) ? inbox.latest : { id: r.id, created: r.created, deep: r.deep, report: r.report, read: false },
       feedback,
+      explain: Object.fromEntries(Object.entries(explain).sort(([, a], [, b]) => (a.received < b.received ? 1 : -1)).slice(0, KEEP_EXPLAIN)),
     },
     fresh: true,
   }
 }
 
-export const unread = (i: ReviewInbox) => (i.latest && !i.latest.read ? 1 : 0) + Object.values(i.feedback).filter((f) => !f.read).length
+export const unread = (i: ReviewInbox) => (i.latest && !i.latest.read ? 1 : 0) + [...Object.values(i.feedback), ...Object.values(i.explain)].filter((f) => !f.read).length
+
+/** The explanations, newest first. They stand above the feedback in the list. */
+export const explainList = (i: ReviewInbox) => Object.values(i.explain).sort((a, b) => (a.received !== b.received ? (a.received < b.received ? 1 : -1) : a.id < b.id ? -1 : 1))
 
 /** The order of the feedback list. */
 export const newestFirst = (a: FeedbackEntry, b: FeedbackEntry) =>
   a.received !== b.received ? (a.received < b.received ? 1 : -1) : a.answer < b.answer ? -1 : 1
 
 /**
- * What to read after `open` (an answer id, or 'report'): the next unread one down the list, and after the last
+ * What to read after `open` (an answer id, an explanation's id, or 'report'): the next unread one down the list, and after the last
  * one, the first unread above it. Null when nothing else is unread.
  */
 export function nextUnread(i: ReviewInbox, open: string): string | null {
-  const list = Object.values(i.feedback).sort(newestFirst).map((f) => ({ id: f.answer, read: f.read }))
+  const list = [...explainList(i).map((x) => ({ id: x.id, read: x.read })), ...Object.values(i.feedback).sort(newestFirst).map((f) => ({ id: f.answer, read: f.read }))]
   if (i.latest) list.unshift({ id: 'report', read: i.latest.read })
   const at = list.findIndex((x) => x.id === open)
   return [...list.slice(at + 1), ...list.slice(0, Math.max(at, 0))].find((x) => !x.read)?.id ?? null
 }
 
-/** One feedback, or the report ('report'), was opened. */
+/** One feedback, an explanation, or the report ('report'), was opened. */
 export function markOne(i: ReviewInbox, id: string): ReviewInbox {
   if (id === 'report') return i.latest && !i.latest.read ? { ...i, latest: { ...i.latest, read: true } } : i
+  const x = i.explain[id]
+  if (x) return x.read ? i : { ...i, explain: { ...i.explain, [id]: { ...x, read: true } } }
   const f = i.feedback[id]
   return f && !f.read ? { ...i, feedback: { ...i.feedback, [id]: { ...f, read: true } } } : i
+}
+
+/** The first answer to an explanation's question; a later one changes nothing. */
+export function pickExplain(i: ReviewInbox, id: string, picked: number): ReviewInbox {
+  const x = i.explain[id]
+  return x && x.picked === undefined && x.question.options[picked] ? { ...i, explain: { ...i.explain, [id]: { ...x, picked } } } : i
 }
 
 export function markRead(i: ReviewInbox): ReviewInbox {
   const feedback: Record<string, FeedbackEntry> = {}
   for (const [k, f] of Object.entries(i.feedback)) feedback[k] = f.read ? f : { ...f, read: true }
-  return { ...i, latest: i.latest ? { ...i.latest, read: true } : null, feedback }
+  return { ...i, latest: i.latest ? { ...i.latest, read: true } : null, feedback, explain: Object.fromEntries(Object.entries(i.explain).map(([k, x]) => [k, { ...x, read: true }])) }
 }
 
 // ---------- the repository files (GitHub contents API) ----------

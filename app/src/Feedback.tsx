@@ -4,10 +4,10 @@
 import { paragraphs } from './paragraphs.ts'
 import { useEffect, useState } from 'react'
 import { findCourse } from './content'
-import { Inline, ltr } from './Text'
+import { Inline, ltr, OptionWhy } from './Text'
 import { BackBar } from './ui'
-import { answerById, feedbackFor, markOpened, unreadCount, useReviewInbox } from './review-channel'
-import { newestFirst, nextUnread, type FeedbackEntry, type Verdict } from './review-channel-core.ts'
+import { answerById, answerExplain, feedbackFor, markOpened, unreadCount, useReviewInbox } from './review-channel'
+import { explainList, newestFirst, nextUnread, type ExplainEntry, type FeedbackEntry, type Verdict } from './review-channel-core.ts'
 
 const VERDICT: Record<Verdict, string> = {
   good: 'תשובה טובה',
@@ -35,13 +35,14 @@ function dateOf(iso: string) {
   return `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`
 }
 
-/** #/feedback - a list; #/feedback/<answer id> and #/feedback/report - one of them, which is then read. */
+/** #/feedback - a list; #/feedback/<id of an answer or an explanation> and #/feedback/report - one of them, which is then read. */
 export function FeedbackPage({ open }: { open?: string }) {
   const inbox = useReviewInbox()
   const [onlyNew, setOnlyNew] = useState(() => unreadCount(inbox) > 0)
   const [course, setCourse] = useState('')
   const one = open && open !== 'report' ? inbox.feedback[open] : undefined
-  const shown = open === 'report' ? !!inbox.latest : !!one
+  const explained = open ? inbox.explain[open] : undefined
+  const shown = open === 'report' ? !!inbox.latest : !!one || !!explained
   useEffect(() => {
     if (!open || !shown) return
     markOpened(open)
@@ -52,11 +53,11 @@ export function FeedbackPage({ open }: { open?: string }) {
     const next = nextUnread(inbox, open)
     return (
       <main className="page tool feedback-page">
-        <BackBar title={one ? 'משוב' : 'סקירה'} top />
+        <BackBar title={explained ? 'הסבר אישי' : one ? 'משוב' : 'סקירה'} top />
         <a className="btn small go" href="#/feedback">
           <span aria-hidden="true">→</span> לכל המשובים
         </a>
-        {one ? <FeedbackItem f={one} /> : <Report />}
+        {explained ? <Explanation key={explained.id} x={explained} /> : one ? <FeedbackItem f={one} /> : <Report />}
         {next ? (
           <a className="btn primary block" href={`#/feedback/${encodeURIComponent(next)}`}>
             למשוב הבא <span aria-hidden="true">←</span>
@@ -69,14 +70,17 @@ export function FeedbackPage({ open }: { open?: string }) {
   }
 
   const all = Object.values(inbox.feedback).sort(newestFirst)
-  const courses = [...new Set(all.map((f) => f.course))]
-  const list = all.filter((f) => (!onlyNew || !f.read) && (!course || f.course === course))
+  const explains = explainList(inbox)
+  const courses = [...new Set([...explains, ...all].map((f) => f.course))]
+  const wanted = (f: { read: boolean; course: string }) => (!onlyNew || !f.read) && (!course || f.course === course)
+  const list = all.filter(wanted)
+  const personal = explains.filter(wanted)
   const report = inbox.latest && (!onlyNew || !inbox.latest.read) && !course ? inbox.latest : null
   const n = unreadCount(inbox)
   return (
     <main className="page tool feedback-page">
       <BackBar title="משובים" top />
-      {!inbox.latest && !all.length ? (
+      {!inbox.latest && !all.length && !explains.length ? (
         <p className="meta">עוד אין משובים. אחרי שתכתוב תשובה בשיעור, המשוב עליה יגיע לכאן לבד.</p>
       ) : (
         <>
@@ -101,7 +105,7 @@ export function FeedbackPage({ open }: { open?: string }) {
               </select>
             </label>
           )}
-          {!report && !list.length && <p className="meta">{n ? 'אין כאן משובים שעוד לא קראת.' : 'קראת את הכול.'}</p>}
+          {!report && !list.length && !personal.length && <p className="meta">{n ? 'אין כאן משובים שעוד לא קראת.' : 'קראת את הכול.'}</p>}
           <ul className="row-list">
             {report && (
               <li>
@@ -115,6 +119,22 @@ export function FeedbackPage({ open }: { open?: string }) {
                 </a>
               </li>
             )}
+            {personal.map((x) => (
+              <li key={x.id}>
+                <a href={`#/feedback/${encodeURIComponent(x.id)}`}>
+                  <span className="row-main">
+                    <span className="meta">
+                      {findCourse(x.course)?.title ?? x.course} · {dateOf(x.received)}
+                    </span>
+                    <span className="row-title">
+                      <Inline text={x.skill} />
+                    </span>
+                    <span className="meta">הסבר אישי</span>
+                  </span>
+                  {!x.read && <span className="count">חדש</span>}
+                </a>
+              </li>
+            ))}
             {list.map((f) => (
               <li key={f.answer}>
                 <a href={`#/feedback/${encodeURIComponent(f.answer)}`}>
@@ -157,6 +177,69 @@ function Report() {
         </div>
       ))}
     </section>
+  )
+}
+
+const LABELS = ['א׳', 'ב׳', 'ג׳', 'ד׳']
+
+/** A personal explanation: what the mistakes share, where it gets confused, another way to think of it, and a question. */
+function Explanation({ x }: { x: ExplainEntry }) {
+  const { question: q, picked } = x
+  const done = picked !== undefined
+  return (
+    <article className="explanation">
+      <div className="feedback-head">
+        <span className="meta">{findCourse(x.course)?.title ?? x.course}</span>
+        {x.lesson && (
+          <a className="btn small go" href={`#/${x.course}/lesson/${x.lesson}`}>
+            לשיעור <span aria-hidden="true">←</span>
+          </a>
+        )}
+      </div>
+      <h1>
+        <Inline text={x.skill} />
+      </h1>
+      {[
+        ['מה ראיתי בתשובות שלך', x.pattern],
+        ['איפה זה מתבלבל', x.mixup],
+        ['דרך אחרת לחשוב על זה', x.angle],
+      ].map(([title, body]) => (
+        <section key={title} className="card prose">
+          <h2>{title}</h2>
+          <Paras text={body} />
+        </section>
+      ))}
+      <section className="card question" aria-labelledby="explain-q">
+        <h2 id="explain-q">נסה עכשיו</h2>
+        <div className="prose q-prompt">
+          <Paras text={q.prompt} />
+        </div>
+        <div className="options" role="radiogroup" aria-label="תשובות">
+          {q.options.map((o, i) => (
+            <div key={i} className={`option ${done ? (i === q.right ? 'right' : i === picked ? 'wrong' : 'other') : ''}`}>
+              <button role="radio" aria-checked={i === picked} className="option-btn" disabled={done} onClick={() => answerExplain(x.id, i)}>
+                <span className="opt-label" aria-hidden="true">
+                  {LABELS[i]}
+                </span>
+                <span className="opt-text" {...ltr(o.text)}>
+                  <Inline text={o.text} />
+                </span>
+                {i === picked && <span className="opt-mark">הבחירה שלך</span>}
+                {done && i === q.right && <span className="sr-only">התשובה הנכונה</span>}
+              </button>
+            </div>
+          ))}
+        </div>
+        <div aria-live="polite">
+          {done && (
+            <div className={`verdict ${picked === q.right ? 'right' : 'wrong'}`}>
+              <p className="verdict-line">{picked === q.right ? 'נכון.' : 'לא מדויק.'}</p>
+              <OptionWhy items={q.options.map((o, i) => ({ label: LABELS[i], text: o.why, correct: i === q.right }))} />
+            </div>
+          )}
+        </div>
+      </section>
+    </article>
   )
 }
 

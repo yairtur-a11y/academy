@@ -138,7 +138,7 @@ test('next feedback: the unread ones in list order, from the open one down and t
   const entry = (answer: string, day: number, read = false) =>
     ({ answer, course: 'logic', item: 'i', verdict: 'good', prompt: 'p', text: 't', result: 'r', received: at(`2027-01-0${day}`), read }) as ReviewInbox['feedback'][string]
   const latest = { id: 'review-1', created: at('2027-01-05'), deep: false, report: [], read: false }
-  let inbox: ReviewInbox = { results: [], latest, feedback: { a: entry('a', 4), b: entry('b', 3, true), c: entry('c', 2), d: entry('d', 1) } }
+  let inbox: ReviewInbox = { results: [], latest, feedback: { a: entry('a', 4), b: entry('b', 3, true), c: entry('c', 2), d: entry('d', 1) }, explain: {} }
   const seen: string[] = []
   for (let id: string | null = 'c'; id; id = nextUnread(inbox, id)) {
     seen.push(id)

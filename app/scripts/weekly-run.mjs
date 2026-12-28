@@ -6,6 +6,8 @@
 //       the week ending on the last Saturday before that day: digest, signals, who was idle and where they stopped,
 //       and the open answers still without feedback, each with its question, model answer and rubric.
 //       Writes review/digests/digest-<saturday>.json and review/runs/<saturday>/.
+//       stuck.json there lists the ideas that went wrong again after their reinforcement lesson: only they may get a
+//       personal explanation ("explain" in the draft, up to two a week).
 //   (the session writes review/runs/<saturday>/result.draft.json)
 //   node scripts/weekly-run.mjs finish <repo> <YYYY-MM-DD>
 //       checks the draft, stamps its packs (scripts/pack.mjs), and writes review/outbox/recent.json (the last eight
@@ -31,6 +33,7 @@ import { checkBatch, merge } from '../src/memory-core.ts'
 import { dayOf } from '../src/interlude-core.ts'
 import { checkAnswer, checkResult, isDevice, MAX_FEEDBACK, recentFile, RECALL_PROMPT, recallItem } from '../src/review-channel-core.ts'
 import { gradeExam, SITTING_LABEL } from '../src/exam-core.ts'
+import { stuckIdeas } from '../src/reinforce-core.ts'
 import { decode, expected, tableOutcomes } from '../src/table-marks.ts'
 import { readSkills } from './coverage.mjs'
 import { courseNames } from './course-names.mjs'
@@ -318,6 +321,28 @@ const resetsOf = (progress) => Object.fromEntries(Object.entries(progress?.cours
 const givenPath = (repo) => join(repo, 'review', 'feedback-given.json')
 const given = (repo) => new Set(existsSync(givenPath(repo)) ? readJson(givenPath(repo)) : [])
 
+/** The ideas that may get a personal explanation this week, each with the mistakes on it (reinforce-core.ts, stuckIdeas). */
+function stuckNow(repo, run, to, progress, resets, problems) {
+  const runs = join(repo, 'review', 'runs')
+  const closed = readdirSync(runs).flatMap((d) => {
+    const p = join(runs, d, 'result.json')
+    if (d === run || !existsSync(p)) return []
+    const r = readJson(p)
+    return (r.explain ?? []).map((x) => ({ course: x.course, skill: x.skill, at: r.created }))
+  })
+  for (const [id, c] of Object.entries(progress?.courses ?? {}))
+    for (const [k, records] of Object.entries(c?.tools ?? {}))
+      if (k.startsWith('reinforce:')) for (const [skill, r] of Object.entries(records ?? {})) if (r?.off && typeof r.at === 'string') closed.push({ course: id, skill, at: r.at })
+  const log = answerLog(repo, to, resets, problems).filter((e) => typeof e.skill === 'string' && typeof e.correct === 'boolean')
+  return stuckIdeas(log, closed, dayOf).flatMap((s) => {
+    const c = course(s.course)
+    const main = c?.reinforce?.flatMap((u) => u.skills).find((x) => x.label === s.skill)?.sections[0]
+    if (!main) return [] // the idea left the course, or was renamed
+    const questions = new Map([...c.lessons.flatMap((l) => l.questions), ...(c.exams ?? []).flatMap((e) => e.sittings.flatMap((x) => x.parts.flatMap((y) => y.questions)))].map((q) => [q.id, q]))
+    return [{ course: s.course, skill: s.skill, lesson: main.lesson, since: s.since, misses: s.misses.map((e) => ({ at: e.t, kind: e.kind, question: e.q, prompt: questions.has(e.q) ? plain(questions.get(e.q).prompt) : null, given: e.answer ?? '', right: e.expected ?? null })) }]
+  })
+}
+
 function prepare(repo, date) {
   const today = dayOfDate(date)
   const to = weekEnding(today)
@@ -379,11 +404,15 @@ function prepare(repo, date) {
   const pending = waiting(repo, ans.out.flat())
   writeJson(join(runDir, 'answers.json'), pending)
 
+  const stuck = stuckNow(repo, dateOf(to), to, progress, resets, problems)
+  writeJson(join(runDir, 'stuck.json'), stuck)
+
   const lines = [
     `week ${status.week.from} .. ${status.week.to}${review.deep ? ' (deep review)' : ''}${status.partial ? ' (partial data)' : ''}`,
     `memory events: ${events.length}${status.memory ? '' : ' (memory off: no signals, activity from the answer log only)'}`,
     ...Object.entries(status.courses).map(([id, c]) => `${id}: ${c.state}${c.unsure ? ' (unsure: data missing)' : ''}, ${c.activeDays} days this week, last ${c.lastActive}`),
     `open answers waiting for feedback: ${pending.length}`,
+    `ideas that may get a personal explanation: ${stuck.length}`,
     ...problems.map((p) => `problem: ${p}`),
     `next: write ${join(runDir, 'result.draft.json')}, then run finish`,
   ]
@@ -578,9 +607,10 @@ function finish(repo, date, kind = 'week') {
   if (!existsSync(draftPath)) fail(`no ${draftPath}`)
   const draft = readJson(draftPath)
   if (kind === 'daily' && (draft.report?.length || draft.packs?.length)) fail('a daily run holds feedback only: the report and the packs belong to the week')
+  if (kind !== 'week' && draft.explain?.length) fail('a personal explanation belongs to the weekly review, so there are never more than two a week')
   const deep = kind !== 'week' ? false : readJson(join(runDir, 'review.json')).deep
   const pending = new Map(readJson(join(runDir, 'answers.json')).map((a) => [a.id, a]))
-  for (const k of Object.keys(draft)) if (!['report', 'feedback', 'packs'].includes(k)) fail(`draft: unknown field ${k}`)
+  for (const k of Object.keys(draft)) if (!['report', 'feedback', 'packs', 'explain'].includes(k)) fail(`draft: unknown field ${k}`)
 
   const feedback = (draft.feedback ?? []).map((f) => {
     const a = pending.get(f.answer)
@@ -603,6 +633,16 @@ function finish(repo, date, kind = 'week') {
   const left = kind !== 'week' ? [...pending.values()].filter((a) => a.context.found && !feedback.some((f) => f.answer === a.id)) : []
   if (left.length) fail(`no feedback yet on ${left.map((a) => `${a.id} (${a.item})`).join(', ')}: every answer of this run needs it. Nothing was closed`)
 
+  // A personal explanation is only for an idea that stuck.json of this run lists. checkResult below checks that it is whole.
+  const stuckPath = join(runDir, 'stuck.json')
+  const stuck = draft.explain?.length && existsSync(stuckPath) ? readJson(stuckPath) : []
+  const explain = (draft.explain ?? []).map((x, i) => {
+    const s = stuck.find((y) => y.course === x.course && y.skill === x.skill)
+    if (!s) fail(`explain ${i + 1}: "${x.skill}" is not in stuck.json of this run`)
+    if ((draft.explain ?? []).findIndex((y) => y.course === x.course && y.skill === x.skill) !== i) fail(`explain ${i + 1}: "${x.skill}" appears twice`)
+    return { ...x, id: `explain-${run}-${i + 1}`, lesson: s.lesson }
+  })
+
   // Every pack draft goes through scripts/pack.mjs: the course's checks and the app's import check, then the stamp.
   const tmp = join(tmpdir(), `academy-pack-${process.pid}`)
   mkdirSync(tmp, { recursive: true })
@@ -619,7 +659,7 @@ function finish(repo, date, kind = 'week') {
   })
 
   const now = new Date().toISOString()
-  const result = { schema: 'academy-review-result', version: 1, id: kind === 'week' ? `review-${run}` : run, created: now, deep, report: draft.report ?? [], feedback, packs }
+  const result = { schema: 'academy-review-result', version: 1, id: kind === 'week' ? `review-${run}` : run, created: now, deep, report: draft.report ?? [], feedback, packs, ...(explain.length ? { explain } : {}) }
   const c = checkResult(result, now)
   if (!c.ok) fail(`the result would be refused by the app: ${c.why}`)
   writeJson(join(runDir, 'result.json'), result)
@@ -636,7 +676,7 @@ function finish(repo, date, kind = 'week') {
   }
   writeJson(givenPath(repo), [...new Set([...given(repo), ...feedback.map((f) => f.answer)])].sort())
   rmSync(lockPath(repo), { force: true })
-  console.log(`result ${result.id}: ${result.report.length} course reports, ${feedback.length} feedback, ${packs.length} packs. Ready to commit and push.`)
+  console.log(`result ${result.id}: ${result.report.length} course reports, ${feedback.length} feedback, ${packs.length} packs, ${explain.length} explanations. Ready to commit and push.`)
 }
 
 const [, , cmd, repo, date] = process.argv
