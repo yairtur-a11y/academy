@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 import { findCourse } from './content'
 import { Inline, ltr, OptionWhy } from './Text'
 import { BackBar } from './ui'
-import { answerById, answerExplain, feedbackFor, markOpened, unreadCount, useReviewInbox } from './review-channel'
+import { answerById, answerExplain, checkForReview, feedbackFor, markOpened, unreadCount, useReviewInbox } from './review-channel'
 import { explainList, newestFirst, nextUnread, type ExplainEntry, type FeedbackEntry, type Verdict } from './review-channel-core.ts'
 
 const VERDICT: Record<Verdict, string> = {
@@ -43,6 +43,8 @@ export function FeedbackPage({ open }: { open?: string }) {
   const one = open && open !== 'report' ? inbox.feedback[open] : undefined
   const explained = open ? inbox.explain[open] : undefined
   const shown = open === 'report' ? !!inbox.latest : !!one || !!explained
+  // Whoever opens this screen wants the newest: it does not wait for the next regular check.
+  useEffect(() => void checkForReview(true), [])
   useEffect(() => {
     if (!open || !shown) return
     markOpened(open)

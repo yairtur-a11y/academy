@@ -100,8 +100,12 @@ test('in the app, daily feedback arrives beside the week\'s report and does not 
 
 test('two weeks of daily checks and their reviews fit in the file of recent results', () => {
   assert.ok(MAX_RECENT >= 16)
-  const days = Array.from({ length: 30 }, (_, i) => result(`daily-${i}`, new Date(Date.UTC(2027, 0, 1 + i)).toISOString()))
+  const days = Array.from({ length: 60 }, (_, i) => result(`daily-${i}`, new Date(Date.UTC(2026, 11, 1 + i)).toISOString()))
   const read = readRecent(recentFile(days), '2027-02-10T09:00:00.000Z')!
   assert.equal(read.results.length, MAX_RECENT)
-  assert.equal(read.results.at(-1)!.id, 'daily-29')
+  assert.equal(read.results.at(-1)!.id, 'daily-59')
+  // Whoever took them all in is not shown any of them again: more ids are remembered than the file holds.
+  let inbox = emptyInbox()
+  for (const r of read.results) inbox = takeIn(inbox, r, '2027-02-10T09:00:00.000Z').inbox
+  assert.ok(read.results.every((r) => !takeIn(inbox, r, '2027-02-10T09:00:00.000Z').fresh))
 })

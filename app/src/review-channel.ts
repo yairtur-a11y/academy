@@ -17,6 +17,7 @@ import { importPackText } from './packs'
 import { progressIn } from './progress'
 import {
   answersBody,
+  awaitingFeedback,
   checkAnswer,
   emptyInbox,
   isDevice,
@@ -53,6 +54,10 @@ const SEND_EVERY = 60 * 60_000
 // The result is one small read: checked at every opening, at most every 15 minutes, so a review pushed in the
 // morning shows the next time the app is opened (it was 3 hours, which hid a fresh review for hours).
 const CHECK_EVERY = 15 * 60_000
+// Feedback is written as soon as an answer arrives (docs/weekly-review.md, section 4), usually within a minute or two:
+// for ten minutes after an answer the app looks for it every half a minute, while it is on the screen.
+const WATCH_FOR = 10 * 60_000
+const WATCH_EVERY = 30_000
 
 const safe = <T,>(f: () => T, fallback: T): T => {
   try {
@@ -125,7 +130,10 @@ export function recordOpenAnswer(a: Omit<OpenAnswer, 'id' | 'at' | 'ticked'> & {
   const answer: OpenAnswer = { ...a, text: a.text.slice(0, 4000), id: newId(), at: new Date().toISOString(), ticked: a.ticked ?? null }
   if (!checkAnswer(answer)) return false
   const ok = writeAnswers([...readAnswers(), answer])
-  if (ok) void sendForReview(true)
+  if (ok) {
+    void sendForReview(true)
+    watchForFeedback()
+  }
   return ok
 }
 
@@ -356,6 +364,17 @@ export function checkForReview(now = false): Promise<string> {
   return checking
 }
 
+let watching: ReturnType<typeof setTimeout> | null = null
+/** Looks for the feedback on a fresh answer until it is here, the ten minutes are over, or the app left the screen. */
+function watchForFeedback() {
+  if (watching !== null || !answersReachReview() || !awaitingFeedback(readAnswers(), loadInbox(), Date.now(), WATCH_FOR)) return
+  watching = setTimeout(() => {
+    watching = null
+    if (document.visibilityState !== 'visible') return // startReviewChannel begins again when the app is back
+    void checkForReview(true).then(watchForFeedback)
+  }, WATCH_EVERY)
+}
+
 const subscribe = (f: () => void) => {
   listeners.add(f)
   const onStorage = (e: StorageEvent) => (e.key === INBOX || e.key === SWITCH) && f()
@@ -394,7 +413,8 @@ export function feedbackFor(i: ReviewInbox, course: string, item: string): Feedb
 export function startReviewChannel() {
   const run = () => {
     void sendForReview()
-    void checkForReview()
+    // Back within the ten minutes after an answer: its feedback may be here already.
+    void checkForReview(awaitingFeedback(readAnswers(), loadInbox(), Date.now(), WATCH_FOR)).then(watchForFeedback)
   }
   setTimeout(run, 4000)
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && run())

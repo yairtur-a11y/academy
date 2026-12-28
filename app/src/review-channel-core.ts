@@ -287,7 +287,7 @@ export function checkResult(raw: unknown, now: string): ResultCheck {
  * latest.json is still written for a version of the app that does not know this file.
  */
 export const RECENT_SCHEMA = 'academy-review-results'
-export const MAX_RECENT = 20
+export const MAX_RECENT = 50
 export type RecentResults = { schema: typeof RECENT_SCHEMA; version: 1; results: ReviewResult[] }
 const byCreated = (a: ReviewResult, b: ReviewResult) => (a.created < b.created ? -1 : a.created > b.created ? 1 : 0)
 
@@ -346,7 +346,7 @@ export function takeIn(inbox: ReviewInbox, r: ReviewResult, now: string): { inbo
   for (const x of r.explain ?? []) explain[x.id] = { ...x, result: r.id, received: now, read: false }
   return {
     inbox: {
-      results: [...inbox.results, r.id].slice(-60),
+      results: [...inbox.results, r.id].slice(-200),
       latest: isDaily(r.id) ? inbox.latest : { id: r.id, created: r.created, deep: r.deep, report: r.report, read: false },
       feedback,
       explain: Object.fromEntries(Object.entries(explain).sort(([, a], [, b]) => (a.received < b.received ? 1 : -1)).slice(0, KEEP_EXPLAIN)),
@@ -354,6 +354,10 @@ export function takeIn(inbox: ReviewInbox, r: ReviewResult, now: string): { inbo
     fresh: true,
   }
 }
+
+/** Is an answer written in the last `within` milliseconds still without feedback? An exam's answers wait for the exam's own check. */
+export const awaitingFeedback = (answers: OpenAnswer[], i: ReviewInbox, now: number, within: number) =>
+  answers.some((a) => a.source !== 'exam' && now - Date.parse(a.at) < within && !i.feedback[a.id])
 
 export const unread = (i: ReviewInbox) => (i.latest && !i.latest.read ? 1 : 0) + [...Object.values(i.feedback), ...Object.values(i.explain)].filter((f) => !f.read).length
 
