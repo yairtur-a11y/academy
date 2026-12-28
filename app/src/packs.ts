@@ -37,8 +37,6 @@ export function plansWithPacks(course: string | null): InterludePlan[] {
   const now = new Date().toISOString()
   return interludePlans(course).map((plan) => withPack(plan, activePack(load(), course, plan.target, now)))
 }
-/** The course's first plan with its pack, as before package י. */
-export const planWithPack = (course: string | null): InterludePlan | null => plansWithPacks(course)[0] ?? null
 
 export type ImportOutcome = { ok: boolean; message: string }
 /** Imports a pack file chosen on this device. Its course is read from the file and checked. */

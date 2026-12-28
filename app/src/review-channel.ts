@@ -24,7 +24,6 @@ import {
   emptyInbox,
   isDevice,
   markOne,
-  markRead,
   memoryBody,
   pickExplain,
   putFile,
@@ -431,7 +430,6 @@ const subscribe = (f: () => void) => {
 export const useReviewInbox = () => useSyncExternalStore(subscribe, loadInbox)
 export const useReviewSend = () => useSyncExternalStore(subscribe, reviewSendOn)
 export const unreadCount = (i: ReviewInbox) => unread(i)
-export const markReviewRead = () => saveInbox(markRead(loadInbox()))
 /** Marks what was opened as read; nothing is written when it already was. */
 export function markOpened(id: string) {
   const now = loadInbox()

@@ -26,15 +26,6 @@ async function start() {
   startAutoSync()
   // Asks the browser not to clear the progress when the device runs low on space. It may refuse; nothing depends on it.
   void navigator.storage?.persist?.().catch(() => false)
-  // Package ג4: the memory sync, off by default. A remote exists only in development, as a mock.
-  void import('./evidence-sync.ts').then(async (m) => {
-    if (import.meta.env.DEV) {
-      const mock = await import('./evidence-mock.ts')
-      m.setEvidenceRemote(mock.mockRemote())
-      Object.assign(window, { academyEvidenceMock: mock.mockControls, academyEvidenceSync: m.syncEvidenceNow })
-    }
-    m.startEvidenceSync()
-  })
   // Package ח: the weekly review through the private log repository. Without a send key nothing is sent or read.
   // In development only, a mock repository in this browser's storage stands in for it.
   void import('./review-channel.ts').then(async (m) => {

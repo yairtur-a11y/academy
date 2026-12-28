@@ -548,19 +548,6 @@ export function addSpellings(qid: string, words: string[]) {
   })
 }
 
-/** "שמור לחזרה": the item joins the review queue for today, or leaves it when tapped again. */
-export function toggleSaved(key: string) {
-  update((p) => {
-    if (p.saved.includes(key)) {
-      const srs = { ...p.srs }
-      // A question also reviewed from practice stays in review; a saved-only item leaves with the mark.
-      if (key.includes(':')) delete srs[key]
-      return { ...p, saved: p.saved.filter((k) => k !== key), srs }
-    }
-    return { ...p, saved: [...p.saved, key], srs: { ...p.srs, [key]: { box: 0, due: today(), n: p.srs[key]?.n ?? 0 } } }
-  })
-}
-
 export const setSummary = (lessonId: string, text: string) =>
   update((p) => ({ ...p, summaries: { ...p.summaries, [lessonId]: text } }))
 

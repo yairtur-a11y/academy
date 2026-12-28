@@ -203,21 +203,6 @@ export function project(batch: unknown, scope: Scope): { state: 'paused' | 'read
   return { state: 'ready', attempts: attempts.sort(byId) }
 }
 
-// ---------- for a later, optional sync (package ג4): one file per installation and month ----------
-
-export function pathFor(device: string, at: string) {
-  if (!isId(device) || !isTime(at)) invalid('bad path')
-  return `progress/evidence/${device}/${at.slice(0, 7)}.json`
-}
-
-/** The file one installation writes for one month: only its own events, after checking both sides. */
-export function prepareFile(device: string, at: string, previous: unknown, incoming: unknown): Batch {
-  const path = pathFor(device, at)
-  const result = merge(previous, incoming)
-  if (result.events.some((e) => pathFor(e.device, e.at) !== path)) invalid('another owner or month')
-  return result
-}
-
 /** A random id that passes isId. */
 export function newId(): string {
   const c = globalThis.crypto

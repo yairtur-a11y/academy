@@ -59,7 +59,6 @@ const isAlignment = (v: unknown): v is Alignment =>
   Object.values(v).every(
     (x) => isObj(x) && Object.keys(x).length === 3 && x.paused === true && isTime(x.since) && x.reason === 'restore',
   )
-export const checkAlignment = isAlignment
 
 /** The journal as saved, if this version knows it exactly; null when it does not. */
 export function readJournal(text: string): Journal | null {

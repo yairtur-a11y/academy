@@ -185,8 +185,6 @@ let loadedId: string | null = null
 const plans = new Map<string, InterludePlan[]>()
 /** Every interlude plan of a course (package י: one per target), in the order of interludes.md. */
 export const interludePlans = (course: string | null): InterludePlan[] => (course ? (plans.get(course) ?? []) : [])
-/** The course's first plan, as before package י. */
-export const interludePlan = (course: string | null) => interludePlans(course)[0] ?? null
 /** Socratic sequences (package ו, socratic.md) of every course opened so far, by course. */
 const sequences = new Map<string, Sequence[]>()
 export const socraticOf = (course: string | null): Sequence[] => (course ? (sequences.get(course) ?? []) : [])
@@ -244,8 +242,6 @@ export async function loadCourse(id: string) {
   loadedId = id
   openCourseProgress(id)
 }
-
-export const LEVEL_LABEL = { 1: 'בסיסי', 2: 'בינוני', 3: 'מאתגר' } as const
 
 export const getTerm = (term: string) => glossary.find((g) => g.term === term)
 

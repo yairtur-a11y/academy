@@ -25,7 +25,6 @@ import { BackBar } from './ui'
 import { APP_VERSION, installUpdate, publishedVersion } from './version'
 import { builtLabel, compareVersions, versionName, type Version } from './version-core'
 import { interludesOn, setInterludes } from './interlude'
-import { evidenceRemoteAvailable, evidenceSyncOn, setEvidenceSync, syncEvidenceNow } from './evidence-sync.ts'
 import { memoryEnabled } from './memory'
 import { forgetCourseDrafts } from './socratic'
 import { checkForReview, forgetCourseReview, memoryChanged, sendForReview, setReviewSend, useReviewSend } from './review-channel'
@@ -321,14 +320,13 @@ const SYNC_WORDS: Record<SyncResult, string> = {
   skipped: 'כדי לסנכרן צריך קודם להוסיף מפתח שליחה.',
 }
 
-/** Everything that also runs by itself: the progress, the answers log, the review both ways, and the memory when its sync is on. */
+/** Everything that also runs by itself: the progress, the answers log and the review both ways. */
 async function syncEverything(): Promise<string> {
   const [progress, log, , review] = await Promise.all([
     syncProgress(),
     autoSendLog(),
     sendForReview(true),
     checkForReview(true),
-    evidenceSyncOn() ? syncEvidenceNow() : null,
   ])
   const more =
     progress !== 'synced' ? '' : log === 'failed' || log === 'denied' ? ' יומן התשובות לא נשלח הפעם, והוא יישלח בפעם הבאה.' : review === 'new' ? ' הגיע משוב חדש, והוא במסך המשובים.' : ''
@@ -601,18 +599,6 @@ function Privacy() {
       <Switch on={send} onChange={setReviewSend}>
         משוב וסקירה שבועית: לשלוח לבדיקה את התשובות שכתבתי ואת זיכרון הלמידה
       </Switch>
-      {evidenceRemoteAvailable() && (
-        <Switch
-          on={evidenceSyncOn()}
-          disabled={!memoryOn}
-          onChange={(on) => {
-            setEvidenceSync(on)
-            redraw((n) => n + 1)
-          }}
-        >
-          לסנכרן את זיכרון הלמידה גם למכשירים האחרים שלי
-        </Switch>
-      )}
       <p className="meta">כיבוי עוצר מעכשיו והלאה, ולא מוחק את מה שכבר נשמר או נשלח. הכול נשלח רק למאגר הפרטי שלך.</p>
     </section>
   )

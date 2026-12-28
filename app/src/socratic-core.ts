@@ -187,9 +187,6 @@ export function nextOf(seq: Sequence, step: Step, answer: string, right: boolean
   return seq.steps[i + 1]?.id ?? 'end'
 }
 
-/** The help a step's answer came with: none, graded hints, or the explanation seen first. */
-export const assistanceOf = (hints: number) => (hints > 0 ? 'hint' : 'none') as 'hint' | 'none'
-
 /** Steps whose answer is evidence: checked here and tied to a target. Predictions and open answers never are. */
 export const scored = (seq: Sequence, step: Step) => seq.purpose !== 'predict' && (step.kind === 'choice' || step.kind === 'typed' || step.kind === 'number')
 
