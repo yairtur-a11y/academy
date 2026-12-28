@@ -9,7 +9,6 @@
 export const MEMORY_SCHEMA = 1
 
 export type Mode = 'practice' | 'quiz' | 'review' | 'interlude'
-export type Kind = 'offer' | 'help' | 'reveal' | 'skip' | 'answer' | 'erase'
 export type Outcome = 'right' | 'wrong' | 'unscored'
 export type Source = 'local' | 'self'
 export type Assistance = 'none' | 'hint' | 'solution' | 'unknown'

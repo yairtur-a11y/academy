@@ -926,15 +926,6 @@ export function releaseUnreadable() {
   listeners.forEach((l) => l())
 }
 
-/**
- * Restores a backup: reads, checks, then writes. Returns an error message, or null when it was restored.
- * Courses that are not in the backup are kept; a first-version backup holds the logic course only.
- */
-export async function importProgress(file: File): Promise<string | null> {
-  const read = await readBackup(file)
-  return read.ok ? applyBackup(read.plan) : read.error
-}
-
 /** The learner's explanation for courses an old backup does not restore. */
 export const skippedNote = (ids: string[], title: (id: string) => string, done = false) =>
   `${done ? 'לא שחזרנו' : 'לא נשחזר'} את ${ids.map((id) => `״${title(id)}״`).join(', ')}, כי התחלת ${ids.length > 1 ? 'אותם' : 'אותו'} מחדש אחרי שהגיבוי נשמר. גיבוי ישן לא מבטל התחלה מחדש.`

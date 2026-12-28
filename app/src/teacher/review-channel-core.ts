@@ -394,12 +394,6 @@ export function pickExplain(i: ReviewInbox, id: string, picked: number): ReviewI
   return x && x.picked === undefined && x.question.options[picked] ? { ...i, explain: { ...i.explain, [id]: { ...x, picked } } } : i
 }
 
-export function markRead(i: ReviewInbox): ReviewInbox {
-  const feedback: Record<string, FeedbackEntry> = {}
-  for (const [k, f] of Object.entries(i.feedback)) feedback[k] = f.read ? f : { ...f, read: true }
-  return { ...i, latest: i.latest ? { ...i.latest, read: true } : null, feedback, explain: Object.fromEntries(Object.entries(i.explain).map(([k, x]) => [k, { ...x, read: true }])) }
-}
-
 // ---------- the repository files (GitHub contents API) ----------
 
 export type Fetch = (url: string, init?: RequestInit) => Promise<Response>

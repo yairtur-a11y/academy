@@ -8,8 +8,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { stuckIdeas, type LoggedAnswer } from '../src/practice/reinforce-core.ts'
-import { checkResult, emptyInbox, explainList, markOne, markRead, nextUnread, pickExplain, readInbox, readRecent, takeIn, unread, type Explain, type ReviewResult } from '../src/teacher/review-channel-core.ts'
+import { checkResult, emptyInbox, explainList, markOne, nextUnread, pickExplain, readInbox, readRecent, takeIn, unread, type Explain, type ReviewResult } from '../src/teacher/review-channel-core.ts'
 import { examRepo } from './fixtures/exam-run.ts'
+import { markRead } from './fixtures/mark-read.ts'
 
 const day = (iso: string) => iso.slice(0, 10)
 const at = (d: number, h = 9) => `2026-12-${String(d).padStart(2, '0')}T${String(h).padStart(2, '0')}:00:00.000Z`

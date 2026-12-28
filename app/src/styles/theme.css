@@ -1,5 +1,5 @@
 /* ---------- warm theme (14.12.2026): titles, cards, buttons, progress, the owl ---------- */
-h1, h2, .course-row-title, .row-title.big, .score-num { font-family: var(--title); }
+h1, h2, .course-row-title, .score-num { font-family: var(--title); }
 h1 { font-weight: 700; letter-spacing: 0; }
 h2 { font-weight: 700; }
 .eyebrow, .unit-num, .q-num, .settings-h { color: var(--brown); }

@@ -17,7 +17,6 @@ import {
   checkResult,
   emptyInbox,
   fromBase64,
-  markRead,
   markOne,
   memoryFile,
   nextUnread,
@@ -35,6 +34,7 @@ import {
   type ReviewInbox,
   type ReviewResult,
 } from '../src/teacher/review-channel-core.ts'
+import { markRead } from './fixtures/mark-read.ts'
 
 const RUN = fileURLToPath(new URL('../scripts/weekly-run.mjs', import.meta.url))
 const LOGIC = JSON.parse(readFileSync(new URL('../src/content/courses/logic.json', import.meta.url), 'utf8'))

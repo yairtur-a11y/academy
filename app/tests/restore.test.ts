@@ -1,4 +1,4 @@
-// Package ג1: restoring a backup (progress.ts readBackup, applyBackup, importProgress).
+// Package ג1: restoring a backup (progress.ts readBackup, applyBackup).
 // Synthetic data and a fake storage only. No real progress, no network.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -13,6 +13,8 @@ const source = stripTypeScriptTypes(
     .replace(/^import .*$/gm, '')
     .replace(/^export /gm, ''),
 )
+// The two steps of a restore, one after the other: reads and checks, then writes.
+const IMPORT = 'async function importProgress(file){const read=await readBackup(file);return read.ok?applyBackup(read.plan):read.error}'
 const NAMES = 'readBackup,applyBackup,importProgress,coursesKept,currentSettings,syncPayload,mergeRemote,openCourseProgress,useProgress,getStorageProblem,setNote,progressIn,lastCourseId,resetProgress,unreadableText,progressWritable,releaseUnreadable,setSetting,progressInaccessible,exportProgress,reviewAnswer,dueQuestionIds,nextReviewDate,startSitting,submitSitting,practiseIdea'
 
 type Api = Record<string, (...a: any[]) => any> // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -47,7 +49,7 @@ function bootOne(saved?: unknown, shared?: Shared) {
     },
     useSyncExternalStore: (sub: (cb: () => void) => void, get: () => unknown) => ((subscribe = sub), get()),
   })
-  const raw = new vm.Script(`(()=>{${source};return {${NAMES}}})()`).runInContext(context) as Api
+  const raw = new vm.Script(`(()=>{${source};${IMPORT};return {${NAMES}}})()`).runInContext(context) as Api
   // Values made inside the sandbox have its own Array and Object; copy them out so deepEqual compares content.
   const out = (v: unknown) => (v === undefined ? v : JSON.parse(JSON.stringify(v)))
   const isThenable = (v: unknown): v is Promise<unknown> => typeof (v as { then?: unknown })?.then === 'function'
