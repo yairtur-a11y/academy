@@ -41,7 +41,7 @@ import { TimelinePage } from './Timeline'
 import { GlossaryPage, NotesPage, ReviewPage, SummariesPage, TermSheet } from './Tools'
 import { HomeButton, HomeOwl, LevelBadge, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton, go, href } from './ui'
 
-// Hash routes: #/ (academy home) · #/courses · #/practice · #/feedback[/<answer>|/report] · #/settings · #/search[/<course>[/<words>]], and inside a course (#/<course>/…):
+// Hash routes: #/ (academy home) · #/courses · #/practice[/daily|/free|/exams] · #/feedback[/<answer>|/report] · #/settings · #/search[/<course>[/<words>]], and inside a course (#/<course>/…):
 //   #/<course> · /syllabus · /glossary · /timeline · /summaries · /notes · /review · /free · /reinforce/<unit>
 //   /lesson/<id>/<step>[/find/<section>/<words>] · /lesson/<id>/done · /exam/<id> · /exam/<id>/<a|b>/<part>
 function useRoute() {
@@ -148,7 +148,7 @@ export default function App() {
   if (isAcademy) view = <AcademyHome />
   else if (route[0] === 'search') view = <SearchPage from={route[1]} typed={route[2]} />
   else if (route[0] === 'courses') view = <CoursesPage />
-  else if (route[0] === 'practice') view = <PracticePage />
+  else if (route[0] === 'practice') view = <PracticePage part={route[1]} />
   else if (route[0] === 'feedback') view = <FeedbackPage open={route[1] && decode(route[1])} />
   else if (isSettings) view = <SettingsPage />
   else if (rest[0] === 'lesson' && rest[1] && getLesson(rest[1])) {

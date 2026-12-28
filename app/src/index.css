@@ -1845,8 +1845,8 @@ button.arg-claim:focus-visible { outline: 3px solid var(--accent); outline-offse
   color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
 }
 
-/* The practice tab: three parts, each on a panel of its own. */
-.practice-part { margin-block: 16px; padding: 16px 14px; border-radius: 16px; background: var(--surface-2); }
-.practice-part > h2 { margin: 0 0 8px; font-size: 1.2rem; }
-.practice-part > p { margin: 0; }
-.practice-part > .row-list, .practice-part > .disclosure:last-child { margin-block-end: 0; }
+/* The practice tab: three buttons, each opening a screen of its own. */
+.practice-ways { display: grid; gap: 12px; margin-block: 16px; }
+.practice-ways .tool-tile { min-block-size: 88px; justify-content: center; text-align: center; }
+.practice-ways .badge { inset-block: 0; inset-inline-end: 16px; margin-block: auto; }
+.practice-ways .tool-name { font-size: 1.2rem; }

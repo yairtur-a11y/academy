@@ -189,84 +189,100 @@ function CourseRow({ c }: { c: CourseMeta }) {
   )
 }
 
-/** #/practice - every question that waits, by course, and the exams of the courses already started. */
-export function PracticePage() {
+const PRACTICE = [
+  { id: 'daily', name: 'תרגול יומי' },
+  { id: 'free', name: 'תרגול חופשי' },
+  { id: 'exams', name: 'מבחנים' },
+] as const
+
+/** #/practice - three buttons: the daily practice, the free practice and the exams (the owner, 28.12.2026). Each one
+ *  opens a screen of its own (#/practice/daily, /free, /exams); the practice tab leads back to the buttons. */
+export function PracticePage({ part }: { part?: string }) {
   useProgress()
-  const courses = [...practised()].sort(lastFirst)
-  const due = courses.map((c) => ({ c, n: dueIn(c) })).filter((x) => x.n > 0)
-  const total = due.reduce((n, x) => n + x.n, 0)
-  const started = courses.filter(isStarted)
-  const withExams = started.filter((c) => c.exams.length > 0)
+  const open = PRACTICE.find((x) => x.id === part)
+  const due = dueTotal()
   return (
     <main className="page tool">
-      <BackBar title="תרגול" top />
-      <section className="practice-part" aria-labelledby="due-h">
-        <h2 id="due-h">
-          תרגול יומי
-        </h2>
-        {total === 0 ? (
-          <p>אין שאלות להיום. שאלות שתענה עליהן בשיעורים יחזרו לכאן כשיגיע הזמן לחזור עליהן.</p>
-        ) : (
-          <>
-            <p className="meta">{questionsLeft(total)}. אפשר לענות על חלק מהן ולהמשיך ביום אחר.</p>
-            <ul className="row-list">
-              {due.map(({ c, n }) => (
-                <li key={c.id}>
-                  <a href={`#/${c.id}/review`} aria-label={`${c.title}, ${questionsLeft(n)}`}>
-                    <span className="row-title">{c.title}</span>
-                    <span className="count">{n}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </section>
-      <section className="practice-part" aria-labelledby="free-h">
-        <h2 id="free-h">
-          תרגול חופשי
-        </h2>
-        {started.length === 0 ? (
-          <p>אחרי שתסיים שיעור ראשון בקורס, תוכל לתרגל כאן שאלות אקראיות ממנו מתי שתרצה.</p>
-        ) : (
-          <ul className="row-list">
-            {started.map((c) => (
-              <li key={c.id}>
-                <a href={`#/${c.id}/free`}>
-                  <span className="row-title">{c.title}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-      <section className="practice-part" aria-labelledby="exams-h">
-        <h2 id="exams-h">מבחנים</h2>
-        {withExams.length === 0 ? (
-          <p>המבחנים של קורס יופיעו כאן אחרי שתסיים בו שיעור ראשון.</p>
-        ) : (
-          withExams.map((c) => (
-            <details key={c.id} className="disclosure">
-              <summary>{c.title}</summary>
-              <ul className="row-list in">
-                {c.exams.map((e) => {
-                  const s = examState(progressIn(c.id).tools, e.id)
-                  return (
-                    <li key={e.id}>
-                      <a href={`#/${c.id}/exam/${e.id}`}>
-                        <span className="row-title">{e.title}</span>
-                        <span className="meta">{openSitting(s) ? 'בתהליך' : s.a?.end || s.b?.end ? 'הוגש' : `שיעורים ${e.from}-${e.to}`}</span>
-                      </a>
-                    </li>
-                  )
-                })}
-              </ul>
-            </details>
-          ))
-        )}
-      </section>
+      <BackBar title={open?.name ?? 'תרגול'} top />
+      {!open ? (
+        <nav className="practice-ways" aria-label="סוגי תרגול">
+          {PRACTICE.map(({ id, name }) => (
+            <Way key={id} to={`practice/${id}`} name={name} n={id === 'daily' ? due : 0} said={questionsLeft(due)} />
+          ))}
+        </nav>
+      ) : open.id === 'daily' ? (
+        <DailyCourses />
+      ) : open.id === 'free' ? (
+        <FreeCourses />
+      ) : (
+        <ExamCourses />
+      )}
     </main>
   )
+}
+
+const practisedStarted = () => [...practised()].sort(lastFirst).filter(isStarted)
+
+/** Every question that waits, by course. */
+function DailyCourses() {
+  const due = [...practised()].sort(lastFirst).map((c) => ({ c, n: dueIn(c) })).filter((x) => x.n > 0)
+  const total = due.reduce((n, x) => n + x.n, 0)
+  if (total === 0) return <p>אין שאלות להיום. שאלות שתענה עליהן בשיעורים יחזרו לכאן כשיגיע הזמן לחזור עליהן.</p>
+  return (
+    <>
+      <p className="meta">{questionsLeft(total)}. אפשר לענות על חלק מהן ולהמשיך ביום אחר.</p>
+      <ul className="row-list">
+        {due.map(({ c, n }) => (
+          <li key={c.id}>
+            <a href={`#/${c.id}/review`} aria-label={`${c.title}, ${questionsLeft(n)}`}>
+              <span className="row-title">{c.title}</span>
+              <span className="count">{n}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
+function FreeCourses() {
+  const started = practisedStarted()
+  if (started.length === 0) return <p>אחרי שתסיים שיעור ראשון בקורס, תוכל לתרגל כאן שאלות אקראיות ממנו מתי שתרצה.</p>
+  return (
+    <ul className="row-list">
+      {started.map((c) => (
+        <li key={c.id}>
+          <a href={`#/${c.id}/free`}>
+            <span className="row-title">{c.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** The exams of the courses already started. */
+function ExamCourses() {
+  const withExams = practisedStarted().filter((c) => c.exams.length > 0)
+  if (withExams.length === 0) return <p>המבחנים של קורס יופיעו כאן אחרי שתסיים בו שיעור ראשון.</p>
+  return withExams.map((c) => (
+    <details key={c.id} className="disclosure">
+      <summary>{c.title}</summary>
+      <ul className="row-list in">
+        {c.exams.map((e) => {
+          const s = examState(progressIn(c.id).tools, e.id)
+          return (
+            <li key={e.id}>
+              <a href={`#/${c.id}/exam/${e.id}`}>
+                <span className="row-title">{e.title}</span>
+                <span className="meta">{openSitting(s) ? 'בתהליך' : s.a?.end || s.b?.end ? 'הוגש' : `שיעורים ${e.from}-${e.to}`}</span>
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </details>
+  ))
 }
 
 // ---------- the bar at the bottom ----------
