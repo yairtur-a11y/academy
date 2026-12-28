@@ -131,7 +131,7 @@ export function Sheet({
     return () => {
       removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
-      prev?.focus?.()
+      prev?.focus?.({ preventScroll: true }) // the page stays where the reader was
     }
   }, [open, onClose, typing])
   if (!open) return null

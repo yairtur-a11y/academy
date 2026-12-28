@@ -192,7 +192,7 @@ td.num { font-variant-numeric: tabular-nums; }
   background: var(--bg);
   border-block-start: 1px solid var(--line);
 }
-.step-nav .btn { flex: 1; max-inline-size: calc(var(--measure) / 2); }
+.step-nav .btn { flex: 1 1 0; min-inline-size: max-content; padding-inline: 10px; max-inline-size: calc(var(--measure) / 2); }
 .step-side, .step-side-hint { display: none; }
 .nav-hint { flex-basis: 100%; margin: 0; text-align: center; font-size: 0.8rem; color: var(--ink-2); }
 

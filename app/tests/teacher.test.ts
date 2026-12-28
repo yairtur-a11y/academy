@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { checkQuestion, emptyTeacher, MAX_REPLIES, questionsBody, readReplies, readTeacher, repliesFile, takeReplies, threadsOf, unanswered, type TeacherQuestion, type TeacherReply } from '../src/teacher/teacher-core.ts'
+import { checkQuestion, emptyTeacher, MAX_QUESTION, MAX_REPLIES, placeOf, questionsBody, quoteOf, withQuote, readReplies, readTeacher, repliesFile, takeReplies, threadsOf, unanswered, type TeacherQuestion, type TeacherReply } from '../src/teacher/teacher-core.ts'
 
 const now = new Date()
 const ago = (minutes: number) => new Date(now.getTime() - minutes * 60_000).toISOString()
@@ -17,6 +17,17 @@ const reply = (x: TeacherQuestion, more: Partial<TeacherReply> = {}): TeacherRep
   question: x.id, thread: x.thread, course: x.course, lesson: x.lesson, asked: x.text, askedAt: x.at, text: 'תשובה', created: ago(1), ...more,
 })
 const none = () => ''
+
+test('marked text: one line, cut at a word, and never too long to be sent with a question', () => {
+  assert.equal(quoteOf('  אם יורד גשם,\n\nהכביש  רטוב. '), 'אם יורד גשם, הכביש רטוב.')
+  assert.equal(quoteOf(' \n - '), null)
+  const long = quoteOf('מילה '.repeat(300))!
+  assert.ok(long.length <= 401 && long.endsWith('מילה…'))
+  const text = withQuote('א'.repeat(MAX_QUESTION - withQuote('', long).length), long)
+  assert.ok(checkQuestion(q('a', { text, place: placeOf('הסבר', 'כ'.repeat(200)) })))
+  assert.equal(withQuote('למה?', 'קטע'), 'למה?\n\nעל הקטע: ״קטע״')
+  assert.equal(withQuote('למה?', null), 'למה?')
+})
 
 test('the questions file keeps what is there, drops what is from before a reset, and never replaces a file it cannot read', () => {
   const there = questionsBody('dev1', [q('a')], { exists: false }, now.toISOString(), none)!

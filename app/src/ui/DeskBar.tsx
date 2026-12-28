@@ -1,6 +1,7 @@
 import { getLesson, getUnit } from '../content'
 import { useProgress } from '../storage/progress'
 import { ViewMenu } from '../lesson/Book'
+import { AskButton } from '../teacher/AskAnywhere'
 import { HomeButton, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton } from './ui'
 
 /**
@@ -38,6 +39,7 @@ export function DeskBar({ isAcademy, isCourseHome, lessonId, noteHere }: { isAca
         </div>
       )}
       <div className="top-actions">
+        {lesson && <AskButton />}
         {lesson && noteHere && (
           <NoteButton hasNote={!!p.notes[lesson.id]?.trim()} onClick={() => dispatchEvent(new Event(OPEN_NOTE))} />
         )}

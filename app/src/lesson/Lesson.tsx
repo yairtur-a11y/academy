@@ -10,6 +10,7 @@ import { interludeAt, type Offered } from '../memory/interlude'
 import { captureReadPos, readPos, restoreReadPos, useSaveReadPos } from './Book'
 import { showFound } from '../screens/Search'
 import type { Find } from '../screens/search-core'
+import { AskButton } from '../teacher/AskAnywhere'
 import { AskTeacher } from '../teacher/Teacher'
 import { LevelBadge, OPEN_NOTE, go } from '../ui/ui'
 import { onwardFrom, useAutoHideNav, ReadProgress, LessonTop } from './LessonFrame'
@@ -226,6 +227,7 @@ export function LessonView({ lesson, step, find }: { lesson: Lesson; step: numbe
       {screen && !showing && (
         <footer className={`step-nav${screen.kind === 'practice' || screen.kind === 'submit' ? ' at-questions' : ''}`}>
           {prevButton}
+          <AskButton />
           {nextButton}
           {blockNext && (
             <p id="next-hint" className="nav-hint">

@@ -5,10 +5,11 @@ import { createPortal } from 'react-dom'
 import { courseMeta, exams, findCourse, isAnswered, screenStep, STEP_LABEL, type Lesson, type Screen } from '../content'
 import { openSitting, examState, secondsLeft } from '../practice/exam-core.ts'
 import { Paras } from './Feedback'
+import { AskAboutMarked, useOpener, type Asked } from './AskAnywhere'
 import { useProgress } from '../storage/progress'
 import { answersReachReview, askTeacher, checkForReview, sendAgain } from './review-channel'
 import { markRepliesRead, unreadReplies, useTeacher } from './questions'
-import { MAX_QUESTION, threadsOf, type Thread, type Turn } from './teacher-core.ts'
+import { MAX_QUESTION, placeOf, threadsOf, withQuote, type Thread, type Turn } from './teacher-core.ts'
 import { Empty } from '../ui/Owl'
 import { BackBar, BackLink, Sheet } from '../ui/ui'
 
@@ -25,14 +26,14 @@ const timeOf = (iso: string) => {
 
 type Place = { course: string; lesson: string; place: string; item: string | null; answered: boolean }
 
-function Ask({ label, button, onAsk }: { label: string; button: string; onAsk: (text: string) => boolean }) {
+function Ask({ label, button, room = 0, onAsk }: { label: string; button: string; /** Characters taken by the quote. */ room?: number; onAsk: (text: string) => boolean }) {
   const [text, setText] = useState('')
   const [failed, setFailed] = useState(false)
   const id = useId()
   return (
     <div className="ask">
       <label htmlFor={id}>{label}</label>
-      <textarea id={id} className="writing" dir="auto" rows={3} maxLength={MAX_QUESTION} value={text} onChange={(e) => setText(e.target.value)} />
+      <textarea id={id} className="writing" dir="auto" rows={3} maxLength={MAX_QUESTION - room} value={text} onChange={(e) => setText(e.target.value)} />
       <button
         className="btn primary"
         disabled={!text.trim()}
@@ -133,17 +134,26 @@ function useExamOpen(): boolean {
   })
 }
 
-/** At the end of a lesson screen. Not in a test that was not handed in yet, and not when nothing can be sent. */
-export function AskTeacher({ lesson, screen }: { lesson: Lesson; screen: Screen | null }) {
+/** At the end of a lesson screen, and from its middle (AskAnywhere.tsx). Not in a test that was not handed in yet, and not when nothing can be sent. */
+export function AskTeacher(props: { lesson: Lesson; screen: Screen | null }) {
+  const p = useProgress()
+  useTeacher()
+  if (!answersReachReview() || (props.lesson.mode === 'check' && !p.submitted[props.lesson.id])) return null
+  return <AskHere {...props} />
+}
+
+function AskHere({ lesson, screen }: { lesson: Lesson; screen: Screen | null }) {
   const p = useProgress()
   const s = useTeacher()
   const exam = useExamOpen()
-  const [open, setOpen] = useState(false)
-  const close = useCallback(() => setOpen(false), [])
+  const [asked, setAsked] = useState<Asked | null>(null)
+  const open = !!asked
+  const quote = asked?.quote ?? null
+  const close = useCallback(() => setAsked(null), [])
+  useOpener(setAsked)
   useEffect(() => {
     if (open) void checkForReview(true)
   }, [open])
-  if (!answersReachReview() || (lesson.mode === 'check' && !p.submitted[lesson.id])) return null
   const threads = threadsOf(s).filter((t) => t.course === courseMeta.id && t.lesson === lesson.id)
   const unread = threads.reduce((n, t) => n + t.unread, 0)
   const q = screen?.kind === 'practice' ? lesson.questions[screen.q] : null
@@ -153,19 +163,41 @@ export function AskTeacher({ lesson, screen }: { lesson: Lesson; screen: Screen 
   const at: Place = {
     course: courseMeta.id,
     lesson: lesson.id,
-    place: screen ? (q ? `${STEP_LABEL[screenStep(screen)]}, שאלה ${lesson.questions.indexOf(q) + 1}` : STEP_LABEL[screenStep(screen)]) : 'סוף השיעור',
+    place: screen ? (q ? `${STEP_LABEL[screenStep(screen)]}, שאלה ${lesson.questions.indexOf(q) + 1}` : placeOf(STEP_LABEL[screenStep(screen)], asked?.heading ?? null)) : 'סוף השיעור',
     item: q?.id ?? null,
     answered,
   }
   return (
     <div className="ask-teacher">
-      <button className="btn small" onClick={() => setOpen(true)}>
+      <button className="btn small" onClick={() => setAsked({ quote: null, heading: null })}>
         {unread ? 'המורה ענה לך' : 'שאלה למורה'}
         {unread > 0 && <span className="count">חדש</span>}
       </button>
+      <AskAboutMarked onAsk={setAsked} />
       {createPortal(
         <Sheet open={open} onClose={close} typing={false} title={`שאלה למורה · שיעור ${lesson.number}`}>
-          {exam ? <p>יש לך מבחן פתוח בקורס, ולכן המורה סגור עד שתגיש אותו.</p> : <Ask label="מה לא ברור, או מה מעניין אותך לדעת?" button="שלח למורה" onAsk={(text) => askTeacher({ ...at, text })} />}
+          {exam ? (
+            <p>יש לך מבחן פתוח בקורס, ולכן המורה סגור עד שתגיש אותו.</p>
+          ) : (
+            <>
+              {quote && (
+                <div className="my-answer ask-quote">
+                  <p className="verdict-line">הקטע שסימנת</p>
+                  <p dir="auto">{quote}</p>
+                </div>
+              )}
+              <Ask
+                label={quote ? 'מה לשאול על הקטע?' : 'מה לא ברור, או מה מעניין אותך לדעת?'}
+                button="שלח למורה"
+                room={withQuote('', quote).length}
+                onAsk={(text) => {
+                  const ok = askTeacher({ ...at, text: withQuote(text, quote) })
+                  if (ok) setAsked({ quote: null, heading: asked?.heading ?? null })
+                  return ok
+                }}
+              />
+            </>
+          )}
           {!exam && threads.map((t) => <Exchange key={t.id} t={t} />)}
         </Sheet>,
         document.body,
@@ -238,7 +270,7 @@ export function TeacherPage({ open }: { open?: string }) {
     <main className="page tool feedback-page">
       <BackBar title="השאלות שלי" top />
       <BackLink to="feedback">לכל המשובים</BackLink>
-      {!threads.length && <Empty>עוד לא שאלת. בסוף כל מסך בשיעור יש כפתור ״שאלה למורה״.</Empty>}
+      {!threads.length && <Empty>עוד לא שאלת. בכל שיעור יש כפתור ״שאלה למורה״, ואפשר גם לסמן טקסט ולשאול עליו.</Empty>}
       <ul className="row-list">
         {threads.map((t) => (
           <li key={t.id}>

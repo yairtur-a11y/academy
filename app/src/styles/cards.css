@@ -280,6 +280,24 @@
 /* Questions to the teacher (docs/teacher.md): the button at the end of a lesson screen, and the exchanges. */
 .ask-teacher { margin-block: 24px 8px; text-align: center; }
 .ask-teacher .btn { display: inline-flex; align-items: center; gap: 8px; }
+/* From the middle of a screen: in the phone's bottom bar, between previous and next, and on marked text. */
+.step-nav .icon-btn { flex: none; color: var(--accent); }
+.step-nav .icon-btn svg { display: block; margin: auto; }
+.ask-marked {
+  position: fixed; z-index: 15; inset-block-end: calc(84px + env(safe-area-inset-bottom)); inset-inline: 0; margin-inline: auto; inline-size: fit-content;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25); user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+@media (min-width: 900px) and (hover: hover) {
+  .step-nav .icon-btn { display: none; } /* it is in the bar at the top */
+  .ask-marked { position: absolute; inset: calc(var(--y) + 8px) auto auto var(--x); margin: 0; translate: -50%; white-space: nowrap; }
+}
+/* Four buttons beside the lesson's name: they sit closer, and the gear goes without its word, so a long name has room. */
+@media (min-width: 900px) and (max-width: 1699px) and (hover: hover) {
+  .desk-bar.in-lesson .top-actions:last-child { gap: 2px; }
+  .desk-bar.in-lesson .top-actions:last-child .icon-btn { padding-inline: 10px; }
+  .desk-bar.in-lesson .top-actions:last-child > .icon-btn:last-child .icon-text { display: none; }
+}
+.ask-quote { max-block-size: 30vh; overflow-y: auto; margin-block-end: 12px; }
 .ask { display: grid; gap: 8px; justify-items: start; }
 .ask .writing { min-block-size: 96px; }
 .exchange { margin-block: 14px; }

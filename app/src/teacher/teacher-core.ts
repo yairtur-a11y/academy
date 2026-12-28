@@ -12,6 +12,17 @@ const text = (v: unknown, max: number): v is string => typeof v === 'string' && 
 
 export const MAX_QUESTION = 1000
 export const MAX_REPLY = 5000
+const MAX_QUOTE = 400
+/** Marked text as it is quoted: one line, cut at a word when it is long. Null when no word was marked. */
+export function quoteOf(marked: string): string | null {
+  const one = marked.replace(/\s+/g, ' ').trim()
+  if (!/[\p{L}\p{N}]/u.test(one)) return null
+  return one.length <= MAX_QUOTE ? one : `${one.slice(0, MAX_QUOTE).replace(/\s\S*$/, '')}…`
+}
+/** The question comes first, because lists show its opening words. The quote is part of the text, so every device shows it. */
+export const withQuote = (question: string, quote: string | null) => (quote ? `${question.trim()}\n\nעל הקטע: ״${quote}״` : question)
+/** Where it was asked, with the heading of the section that was in view. */
+export const placeOf = (step: string, heading: string | null) => (heading ? `${step}, בקטע ״${heading.slice(0, 60)}״` : step)
 /** Answers in the file the app reads. Every answer ever given is in review/teacher/replies.json. */
 export const MAX_REPLIES = 60
 
