@@ -350,7 +350,11 @@ bdi { unicode-bidi: isolate; }
   inline-size: 100%; max-inline-size: calc(var(--measure) + 32px); max-block-size: 85vh; overflow-y: auto;
   background: var(--surface); border-radius: 18px 18px 0 0; outline: none;
   padding: 8px max(16px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-  animation: rise 0.2s ease-out;
+  animation: rise 0.2s ease-out; transition: transform 0.2s ease-out; overscroll-behavior: contain;
+}
+/* The bar at the top of the sheet says it can be pulled down (usePullDown). */
+@media (hover: none) {
+  .sheet::before { content: ''; display: block; inline-size: 40px; block-size: 5px; margin: 0 auto; border-radius: 99px; background: var(--line); }
 }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-block: 8px; }
 .sheet-head h2 { margin: 0; font-size: 1.1rem; }

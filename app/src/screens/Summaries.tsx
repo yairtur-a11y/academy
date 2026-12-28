@@ -63,11 +63,7 @@ export function RecallSummary({ lesson }: { lesson: Lesson }) {
       <p className="eyebrow">סיכום מהזיכרון</p>
       <p>{RECALL_PROMPT}</p>
       <textarea className="writing" dir="auto" rows={3} maxLength={4000} value={text} aria-label="הסיכום שלך" onChange={(e) => setText(e.target.value)} />
-      <p className="meta">
-        {answersReachReview()
-          ? 'אחרי שתכתוב יוצגו עיקרי השיעור. הסיכום יישלח גם לבדיקה, ותקבל עליו משוב.'
-          : 'אחרי שתכתוב יוצגו עיקרי השיעור. הסיכום יישמר, אבל לא יישלח לבדיקה.'}
-      </p>
+      {!answersReachReview() && <p className="meta">הסיכום יישמר, אבל לא יישלח לבדיקה.</p>}
       <div className="recall-actions">
         <button className="btn primary" disabled={!text.trim()} onClick={submit}>
           כתבתי, הצג את עיקרי השיעור

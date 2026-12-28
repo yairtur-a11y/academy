@@ -226,7 +226,7 @@ function Transfer({ lesson }: { lesson: Lesson }) {
             dir="rtl"
             rows={8}
             value={text}
-            placeholder="כתוב כאן. הטקסט נשמר במכשיר תוך כדי כתיבה."
+            placeholder="כתוב כאן"
             onChange={(e) => setWriting(lesson.id, e.target.value)}
           />
         </>

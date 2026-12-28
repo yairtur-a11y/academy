@@ -91,7 +91,6 @@ export function ReinforceOffer({ unit }: { unit: Unit }) {
           <button className="btn block" onClick={() => go(`reinforce/${unit.id}`)}>
             לשיעור החיזוק
           </button>
-          <p className="meta">אפשר גם להמשיך ליחידה הבאה ולחזור לשיעור הזה מתי שתרצה, דרך מפת הקורס.</p>
         </>
       ) : r.later.length > 0 ? (
         <p>תרגלת היום. מחר יחכה כאן סבב נוסף על מה שעוד לא התחזק.</p>
@@ -132,7 +131,6 @@ export function ReinforcePage({ unit }: { unit: Unit }) {
         <p className="lede">שיעור החיזוק נפתח כשמסיימים את היחידה.</p>
       ) : now.length > 0 ? (
         <>
-          <p className="lede">השיעור בנוי מהתשובות שלך ביחידה. בכל נושא יופיעו הטעות שלך, ההסבר מהשיעור ושאלות לתרגול.</p>
           <ul className="row-list reinforce-list">
             {now.map(({ weak }) => (
               <li key={weak.label}>

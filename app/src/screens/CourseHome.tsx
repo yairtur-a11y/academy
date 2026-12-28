@@ -152,7 +152,6 @@ export function Syllabus() {
           </button>
         ))}
       </div>
-      <p className="meta hint">לחיצה על יחידה פותחת את השיעורים שלה. לחיצה על העיגול מסמנת שיעור כנלמד, או מבטלת את הסימון.</p>
 
       {visibleUnits.length === 0 && (
         <Empty mood={filter === 'done' ? 'curious' : 'celebrate'}>{filter === 'done' ? 'עדיין לא סימנת שיעורים כנלמדים.' : 'כל השיעורים נלמדו. כל הכבוד!'}</Empty>

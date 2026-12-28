@@ -220,7 +220,6 @@
 .question.waiting { opacity: 0.45; filter: grayscale(0.4); transition: opacity 0.25s; }
 .question.waiting * { cursor: default; }
 .question-waiting { margin: 0 0 8px; padding: 8px 12px; border-inline-start: 3px solid var(--accent); background: var(--accent-soft); border-radius: var(--r-s); font-weight: 500; }
-.socratic-lead { margin: 0 0 6px; }
 /* Package ח: the weekly review - the line on the academy home, the review screen, and feedback in a card. */
 .review-notice { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 14px 0 0; padding: 12px 14px; border-radius: var(--r-m); background: var(--accent-soft); color: var(--ink); text-decoration: none; font-weight: 600; min-block-size: 44px; box-sizing: border-box; }
 .review-notice.warn { background: var(--warn-soft); font-weight: 500; }
@@ -279,6 +278,7 @@
 .card-feedback { margin-block-start: 12px; }
 /* Questions to the teacher (docs/teacher.md): the button at the end of a lesson screen, and the exchanges. */
 .ask-teacher { margin-block: 24px 8px; text-align: center; }
+@media (min-width: 900px) and (hover: hover) { .ask-teacher { display: none; } } /* the owl is in the bar at the top */
 .ask-teacher .btn { display: inline-flex; align-items: center; gap: 8px; }
 /* From the middle of a screen: in the phone's bottom bar, between previous and next, and on marked text. */
 .step-nav .icon-btn { flex: none; padding: 0; }

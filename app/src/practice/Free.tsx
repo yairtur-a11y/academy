@@ -65,7 +65,6 @@ export function FreePage() {
     <main className="page exam free">
       <BackBar title={TITLE} />
       <h1>{courseMeta.title}</h1>
-      <p className="lede">השאלות נבחרות באקראי מתוך מה שכבר למדת, וקודם מופיעות שאלות שעוד לא ראית. כל שיעור שתסיים יוסיף לכאן שאלות.</p>
       {open.size > 0 && (
         <>
           <p className="free-label" id="free-what">

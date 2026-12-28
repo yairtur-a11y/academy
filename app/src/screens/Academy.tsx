@@ -232,7 +232,7 @@ function DailyCourses() {
   if (total === 0) return <Empty mood="celebrate">אין שאלות להיום. שאלות שתענה עליהן בשיעורים יחזרו לכאן כשיגיע הזמן לחזור עליהן.</Empty>
   return (
     <>
-      <p className="meta">{questionsLeft(total)}. אפשר לענות על חלק מהן ולהמשיך ביום אחר.</p>
+      <p className="meta">{questionsLeft(total)}</p>
       <ul className="row-list">
         {due.map(({ c, n }) => (
           <li key={c.id}>

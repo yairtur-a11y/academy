@@ -219,7 +219,7 @@ export function LessonView({ lesson, step, find }: { lesson: Lesson; step: numbe
                 <ScreenBody lesson={lesson} screen={screen} goTo={goTo} screens={screens} />
               </Onward.Provider>
             )}
-            {!showing && <AskTeacher key={String(step)} lesson={lesson} screen={screen} />}
+            {!showing && <AskTeacher key={String(step)} lesson={lesson} screen={screen} inBar />}
           </>
         )}
       </main>

@@ -370,7 +370,6 @@ export function PracticeTable({ q }: { q: Question }) {
             <p className="verdict-line">
               {wrongCount === 1 ? 'תא אחד שגוי, והוא מסומן באדום.' : `${wrongCount} תאים שגויים, והם מסומנים באדום.`} נסה לתקן.
             </p>
-            <p className="meta">נשאר לך עוד ניסיון אחד.</p>
           </div>
         )}
         {solved && (

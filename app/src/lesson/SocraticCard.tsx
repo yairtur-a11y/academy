@@ -144,9 +144,6 @@ export function SocraticCard({ seq }: { seq: Sequence }) {
           </button>
         )}
       </div>
-      {!ended && 'on' in seq.at && seq.at.on !== 'wrong' && done.length === 0 && (
-        <p className="meta socratic-lead">שאלת המשך קצרה, לפני שממשיכים בשיעור. אפשר גם לדלג.</p>
-      )}
       <div className="prose socratic-intro">
         <Paras text={seq.intro} />
       </div>
@@ -166,9 +163,6 @@ export function SocraticCard({ seq }: { seq: Sequence }) {
         />
       )}
 
-      {ended && !state.skipped && (
-        <p className="meta socratic-end">סיימת את שאלות ההמשך. אפשר להמשיך בשיעור.</p>
-      )}
       {ended && onward && (
         <button className="btn primary socratic-next" onClick={onward.go}>
           {onward.label}

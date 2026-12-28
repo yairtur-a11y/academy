@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useSyncExternalStore, type ReactNode, type RefObject } from 'react'
 import homeOwl from '../assets/owl/welcome.svg'
 import { loadedCourseId } from '../content'
 
@@ -103,7 +103,59 @@ export const useOpenTerm = () =>
     () => openTermValue,
   )
 
-/** Bottom sheet: slides over the page, closes on the backdrop, the close button or Escape. */
+/**
+ * A finger pulling the sheet down closes it. Not while something under the finger is scrolled down (the pull scrolls it
+ * back up), not from a text field, and not while text is being marked. A short pull lets the sheet go back up.
+ */
+function usePullDown(ref: RefObject<HTMLDivElement | null>, open: boolean, onClose: () => void) {
+  useEffect(() => {
+    const el = ref.current
+    if (!open || !el) return
+    let from: { x: number; y: number; at: number } | null = null
+    let pulled = 0
+    const start = (e: TouchEvent) => {
+      from = null
+      const target = e.target as Element
+      if (e.touches.length !== 1 || target.closest('textarea, input')) return
+      for (let n: Element | null = target; n && n !== el.parentElement; n = n.parentElement) if (n.scrollTop > 0) return
+      from = { x: e.touches[0].clientX, y: e.touches[0].clientY, at: e.timeStamp }
+      pulled = 0
+    }
+    const move = (e: TouchEvent) => {
+      if (!from) return
+      const down = e.touches[0].clientY - from.y
+      const side = Math.abs(e.touches[0].clientX - from.x)
+      if (!pulled && (down <= 0 || side > down || e.touches.length > 1 || !getSelection()?.isCollapsed)) {
+        if (down < 0 || side > 10 || e.touches.length > 1) from = null // a scroll or a sideways move: left to the browser
+        return
+      }
+      if (e.cancelable) e.preventDefault()
+      pulled = Math.max(1, down)
+      el.style.transition = 'none'
+      el.style.transform = `translateY(${pulled}px)`
+    }
+    const end = (e: TouchEvent) => {
+      if (!from || !pulled) return
+      const fast = pulled > 30 && pulled / (e.timeStamp - from.at) > 0.5
+      from = null
+      if (e.type === 'touchend' && (pulled > 100 || fast)) return onClose()
+      el.style.transition = ''
+      el.style.transform = ''
+    }
+    el.addEventListener('touchstart', start, { passive: true })
+    el.addEventListener('touchmove', move, { passive: false })
+    el.addEventListener('touchend', end)
+    el.addEventListener('touchcancel', end)
+    return () => {
+      el.removeEventListener('touchstart', start)
+      el.removeEventListener('touchmove', move)
+      el.removeEventListener('touchend', end)
+      el.removeEventListener('touchcancel', end)
+    }
+  }, [ref, open, onClose])
+}
+
+/** Bottom sheet: slides over the page, closes by pulling it down, on the backdrop, the close button or Escape. */
 export function Sheet({
   open,
   onClose,
@@ -134,6 +186,7 @@ export function Sheet({
       prev?.focus?.({ preventScroll: true }) // the page stays where the reader was
     }
   }, [open, onClose, typing])
+  usePullDown(ref, open, onClose)
   if (!open) return null
   return (
     <div className="sheet-backdrop" onClick={onClose}>

@@ -31,7 +31,6 @@
 }
 .row-link:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 .in-progress { color: var(--accent); font-weight: 700; }
-.hint { margin-block: 4px 0; }
 .link.center { align-self: center; }
 
 .settings-h { font-size: 0.88rem; color: var(--accent); margin-block: 28px 4px; letter-spacing: 0.02em; }

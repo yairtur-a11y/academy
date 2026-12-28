@@ -87,7 +87,6 @@ export function PracticeQuestion({ q, n, total }: { q: Question; n: number; tota
             <VerdictOwl right={false} />
             <p className="verdict-line">לא מדויק. נסה שוב.</p>
             {stepBack ? <p>לפני הניסיון השני, שאלה קטנה אחת למטה. ההסבר על מה שבחרת יופיע אחריה.</p> : <OptionWhy items={why(wrongs)} />}
-            <p className="meta">נשאר לך עוד ניסיון אחד.</p>
           </div>
         )}
         {solved && (
@@ -129,7 +128,6 @@ export function QuizQuestion({ q, n, total }: { q: Question; n: number; total: n
     return (
       <div className="card question tt-question">
         <QuizTable q={q} reveal={submitted} />
-        {!submitted && <p className="meta">המשוב יוצג אחרי הגשת המבדק.</p>}
       </div>
     )
   return <QuestionCard q={q} n={n} total={total} mode={submitted ? 'reveal' : 'quiz'} />
@@ -306,7 +304,7 @@ export function QuestionCard({ q, n, total, mode }: { q: Question; n: number; to
           )}
         </div>
       )}
-      {mode === 'quiz' && <p className="meta">{chosen ? 'הבחירה נשמרה. אפשר לשנות עד ההגשה.' : 'המשוב יוצג אחרי הגשת המבדק.'}</p>}
+      {mode === 'quiz' && chosen && <p className="meta">הבחירה נשמרה. אפשר לשנות עד ההגשה.</p>}
     </fieldset>
   )
 }

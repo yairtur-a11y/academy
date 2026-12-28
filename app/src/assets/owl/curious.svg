@@ -18,5 +18,5 @@
     <circle cx="315" cy="261" r="4.5" fill="#fff"/></g>
     <path d="M238 290 Q256 282 274 290 Q264 312 256 326 Q248 312 238 290 Z" fill="#f2b134"/>
     <path d="M212 440 q8 18 16 0 q8 18 16 0 z M268 440 q8 18 16 0 q8 18 16 0 z" fill="#f2b134"/>
-  <path d="M381 101c-5-55 83-57 72-5-4 21-35 20-35 46m0 33v1" stroke="#155e50" stroke-width="20" fill="none"/></g>
+  <path d="M381 101c-5-55 83-57 72-5-4 21-35 20-35 46m0 33v1" stroke="#155e50" stroke-width="22" stroke-linecap="round" fill="none"/></g>
 </svg>

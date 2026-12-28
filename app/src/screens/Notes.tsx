@@ -21,7 +21,6 @@ export function NoteSheet({ lesson, open, onClose }: { lesson: Lesson; open: boo
         placeholder="מה חשוב לזכור, מה לא ברור, שאלה לבדוק..."
         onChange={(e) => setNote(lesson.id, e.target.value)}
       />
-      <p className="meta">נשמר במכשיר תוך כדי כתיבה. כל ההערות מופיעות גם במסך ״הערות״.</p>
     </Sheet>
   )
 }

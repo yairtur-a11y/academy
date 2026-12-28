@@ -1,6 +1,6 @@
 // Questions to the teacher (docs/teacher.md): the button at the end of every lesson screen, its sheet, and the screen of all
 // the questions (#/feedback/questions, and #/feedback/ask-<exchange> for one). The answer comes within a minute or two.
-import { useCallback, useEffect, useId, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { courseMeta, exams, findCourse, isAnswered, screenStep, STEP_LABEL, type Lesson, type Screen } from '../content'
 import { openSitting, examState, secondsLeft } from '../practice/exam-core.ts'
@@ -26,21 +26,25 @@ const timeOf = (iso: string) => {
 
 type Place = { course: string; lesson: string; place: string; item: string | null; answered: boolean }
 
-function Ask({ label, button, room = 0, onAsk }: { label: string; button: string; /** Characters taken by the quote. */ room?: number; onAsk: (text: string) => boolean }) {
-  const [text, setText] = useState('')
+function Ask({ label, button, room = 0, draft, onAsk }: { label: string; button: string; /** Characters taken by the quote. */ room?: number; /** Keeps what was typed when the sheet closes. */ draft?: RefObject<string>; onAsk: (text: string) => boolean }) {
+  const [text, setText] = useState(draft?.current ?? '')
+  const write = (t: string) => {
+    setText(t)
+    if (draft) draft.current = t
+  }
   const [failed, setFailed] = useState(false)
   const id = useId()
   return (
     <div className="ask">
       <label htmlFor={id}>{label}</label>
-      <textarea id={id} className="writing" dir="auto" rows={3} maxLength={MAX_QUESTION - room} value={text} onChange={(e) => setText(e.target.value)} />
+      <textarea id={id} className="writing" dir="auto" rows={3} maxLength={MAX_QUESTION - room} value={text} onChange={(e) => write(e.target.value)} />
       <button
         className="btn primary"
         disabled={!text.trim()}
         onClick={() => {
           const ok = onAsk(text)
           setFailed(!ok)
-          if (ok) setText('')
+          if (ok) write('')
         }}
       >
         {button}
@@ -134,19 +138,21 @@ function useExamOpen(): boolean {
   })
 }
 
-/** At the end of a lesson screen, and from its middle (AskAnywhere.tsx). Not in a test that was not handed in yet, and not when nothing can be sent. */
-export function AskTeacher(props: { lesson: Lesson; screen: Screen | null }) {
+/** At the end of a lesson screen, and from its middle (AskAnywhere.tsx). `inBar`: the owl is in the bar below, so there is no button at the end.
+ * On a computer the owl is always in the bar at the top. Not in a test that was not handed in yet, and not when nothing can be sent. */
+export function AskTeacher(props: { lesson: Lesson; screen: Screen | null; inBar?: boolean }) {
   const p = useProgress()
   useTeacher()
   if (!answersReachReview() || (props.lesson.mode === 'check' && !p.submitted[props.lesson.id])) return null
   return <AskHere {...props} />
 }
 
-function AskHere({ lesson, screen }: { lesson: Lesson; screen: Screen | null }) {
+function AskHere({ lesson, screen, inBar }: { lesson: Lesson; screen: Screen | null; inBar?: boolean }) {
   const p = useProgress()
   const s = useTeacher()
   const exam = useExamOpen()
   const [asked, setAsked] = useState<Asked | null>(null)
+  const draft = useRef('')
   const open = !!asked
   const quote = asked?.quote ?? null
   const close = useCallback(() => setAsked(null), [])
@@ -168,11 +174,15 @@ function AskHere({ lesson, screen }: { lesson: Lesson; screen: Screen | null }) 
     answered,
   }
   return (
-    <div className="ask-teacher">
-      <button className="btn small" onClick={() => setAsked({ quote: null, heading: null })}>
-        {unread ? 'המורה ענה לך' : 'שאלה למורה'}
-        {unread > 0 && <span className="count">חדש</span>}
-      </button>
+    <>
+      {!inBar && (
+        <div className="ask-teacher">
+          <button className="btn small" onClick={() => setAsked({ quote: null, heading: null })}>
+            {unread ? 'המורה ענה לך' : 'שאלה למורה'}
+            {unread > 0 && <span className="count">חדש</span>}
+          </button>
+        </div>
+      )}
       <AskAboutMarked onAsk={setAsked} />
       {createPortal(
         <Sheet open={open} onClose={close} typing={false} title={`שאלה למורה · שיעור ${lesson.number}`}>
@@ -189,6 +199,7 @@ function AskHere({ lesson, screen }: { lesson: Lesson; screen: Screen | null }) 
               <Ask
                 label={quote ? 'מה לשאול על הקטע?' : 'מה לא ברור, או מה מעניין אותך לדעת?'}
                 button="שלח למורה"
+                draft={draft}
                 room={withQuote('', quote).length}
                 onAsk={(text) => {
                   const ok = askTeacher({ ...at, text: withQuote(text, quote) })
@@ -202,7 +213,7 @@ function AskHere({ lesson, screen }: { lesson: Lesson; screen: Screen | null }) 
         </Sheet>,
         document.body,
       )}
-    </div>
+    </>
   )
 }
 
@@ -270,7 +281,7 @@ export function TeacherPage({ open }: { open?: string }) {
     <main className="page tool feedback-page">
       <BackBar title="השאלות שלי" top />
       <BackLink to="feedback">לכל המשובים</BackLink>
-      {!threads.length && <Empty>עוד לא שאלת. בכל שיעור יש כפתור ״שאלה למורה״, ואפשר גם לסמן טקסט ולשאול עליו.</Empty>}
+      {!threads.length && <Empty>עוד לא שאלת. לחיצה על הינשוף שבשיעור פותחת שאלה למורה, ואפשר גם לסמן טקסט ולשאול עליו.</Empty>}
       <ul className="row-list">
         {threads.map((t) => (
           <li key={t.id}>

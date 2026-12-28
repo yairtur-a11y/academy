@@ -138,7 +138,7 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
           <p className="lede">
             {right} מתוך {queue.length} נכונות
           </p>
-          {waiting && <p className="meta">{waiting}. אפשר להמשיך עכשיו או ביום אחר.</p>}
+          {waiting && <p className="meta">{waiting}</p>}
           <div className="done-actions">
             {waiting && (
               <button className="btn primary block" onClick={onAgain}>
