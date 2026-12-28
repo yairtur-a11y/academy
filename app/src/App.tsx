@@ -191,7 +191,7 @@ export default function App() {
       )}
       {/* A lesson in the book look has its own quiet header instead of the bar. */}
       {!(p.bookLook && !isAcademy && !isSettings && rest[0] === 'lesson') && <DeskBar
-        isAcademy={isAcademy || isTab}
+        isAcademy={isAcademy || (isSettings && !(route[0] === 'search' && findCourse(route[1])))}
         isCourseHome={view.type === Home}
         lessonId={!isAcademy && !isSettings && rest[0] === 'lesson' && getLesson(rest[1]) ? rest[1] : null}
         noteHere={rest[2] !== 'done'}

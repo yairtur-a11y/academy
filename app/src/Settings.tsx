@@ -41,7 +41,7 @@ export function SettingsPage({ part }: { part?: string }) {
   const open = part && Object.hasOwn(PARTS, part) ? (part as Part) : null
   return (
     <main className="page tool settings">
-      <BackBar title={open ? PARTS[open] : 'הגדרות'} settings={false} />
+      <BackBar title={open ? PARTS[open] : 'הגדרות'} settings={false} top />
       {open && (
         <a className="btn small go settings-back" href="#/settings">
           <span aria-hidden="true">→</span> לכל ההגדרות
