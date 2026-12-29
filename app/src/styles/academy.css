@@ -3,7 +3,6 @@
   margin-inline-start: 8px; padding: 1px 8px; border-radius: 99px;
   background: var(--warn-soft); color: var(--ink-2); font-weight: 600;
 }
-.course-tag { color: var(--ink-2); font-weight: 600; }
 
 /* Academy home: the owl with a greeting and a line that changes. */
 .home-top { display: flex; align-items: center; gap: 12px; padding-block: calc(18px + env(safe-area-inset-top)) 12px; }

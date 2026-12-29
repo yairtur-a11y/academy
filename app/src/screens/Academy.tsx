@@ -29,13 +29,13 @@ const isStarted = (c: CourseMeta) => progressIn(c.id).completed.some((id) => c.i
 const lastFirst = (a: CourseMeta, b: CourseMeta) => Number(b.id === lastCourseId()) - Number(a.id === lastCourseId())
 
 /** The lesson to pick up in a course, as a card with a start or continue button. */
-export function ContinueCard({ courseId, index, courseTitle }: { courseId: string; index: LessonInfo[]; courseTitle?: string }) {
+export function ContinueCard({ courseId, index }: { courseId: string; index: LessonInfo[] }) {
   const cp = progressIn(courseId)
   const point = continuePoint(index, cp)
   if (!point) {
     return (
       <section className="card continue" aria-labelledby="cont-h">
-        <h2 id="cont-h">סיימת את כל השיעורים{courseTitle ? ` בקורס ״${courseTitle}״` : ''}</h2>
+        <h2 id="cont-h">סיימת את כל השיעורים</h2>
         <p className="meta">אפשר לחזור לכל שיעור ממפת הקורס.</p>
       </section>
     )
@@ -46,7 +46,6 @@ export function ContinueCard({ courseId, index, courseTitle }: { courseId: strin
     <section className="card continue" aria-labelledby="cont-h">
       <p className="eyebrow" id="cont-h">
         {label}
-        {courseTitle && <span className="course-tag"> · {courseTitle}</span>}
       </p>
       <h2>
         {lesson.number}. {lesson.title}
@@ -90,16 +89,34 @@ function Welcome({ due, unread }: { due: number; unread: number }) {
 const doneIn = (c: CourseMeta) => progressIn(c.id).completed.filter((id) => c.index.some((l) => l.id === id)).length
 const total = () => catalog.reduce((n, c) => n + doneIn(c), 0)
 
-/** #/ - one thing to go on with, then what waits, then the courses in the middle. */
+/** A course in the middle: its name leads to the course, and under it is the next lesson. */
+function CourseCard({ c }: { c: CourseMeta }) {
+  const { lesson, step, inProgress } = continuePoint(c.index, progressIn(c.id))!
+  return (
+    <div className="map-unit">
+      <Rows>
+        <RowLink to={`#/${c.id}`} title={c.title} sub={`${doneIn(c)} מתוך ${c.lessons} שיעורים`} part={doneIn(c) / Math.max(c.lessons, 1)} />
+        <RowLink
+          to={`#/${c.id}/lesson/${lesson.id}/${step}`}
+          title={`${lesson.number}. ${lesson.title}`}
+          sub={`${lesson.mode === 'check' ? 'מבדק · ' : ''}כ-${lesson.minutes} דקות`}
+          go={inProgress ? 'להמשיך' : 'להתחיל'}
+          main
+        />
+      </Rows>
+    </div>
+  )
+}
+
+/** #/ - the courses in the middle, each with its next lesson, then what waits. */
 export function AcademyHome() {
   useProgress() // re-render when progress changes
   const unread = unreadCount(useReviewInbox()) + unreadReplies(useTeacher())
   const published = practised()
   const waiting = published.filter((c) => dueIn(c) > 0)
   const due = dueTotal()
-  const started = published.filter(isStarted).sort(lastFirst)
-  // The course opened last, or another one in the middle when that one is done.
-  const current = started.find((c) => continuePoint(c.index, progressIn(c.id))) ?? started[0] ?? published[0]
+  // Every course in the middle, the one opened last first: the learner chooses what to learn (the owner, 29.12.2026).
+  const open = published.filter((c) => isStarted(c) && continuePoint(c.index, progressIn(c.id))).sort(lastFirst)
   // Pressing home here goes up, looks for new feedback, and draws the screen in again, so the press is seen.
   const [again, setAgain] = useState(0)
   useEffect(() => {
@@ -116,8 +133,18 @@ export function AcademyHome() {
     <main key={again} className={`page home${again ? ' again' : ''}`}>
       <Welcome due={due} unread={unread} />
       <SyncNotice />
-      {started.length > 0 && current ? (
-        <ContinueCard courseId={current.id} index={current.index} courseTitle={current.title} />
+      {open.length > 0 ? (
+        <section aria-labelledby="home-courses">
+          <div className="home-courses">
+            <h2 id="home-courses" className="group-h">
+              הקורסים שלי
+            </h2>
+            <span className="meta">{lessonsDone === 1 ? 'שיעור אחד הושלם' : `${lessonsDone} שיעורים הושלמו`}</span>
+          </div>
+          {open.map((c) => (
+            <CourseCard key={c.id} c={c} />
+          ))}
+        </section>
       ) : (
         <a className="btn primary block home-pick" href="#/courses">
           לבחור קורס ולהתחיל
@@ -140,24 +167,6 @@ export function AcademyHome() {
                 />
               )}
               {unread > 0 && <RowLink to="#/feedback" icon="question" title="משובים" sub={unread === 1 ? 'אחד חדש' : `${unread} חדשים`} go="לקריאה" />}
-            </Rows>
-          </div>
-        </section>
-      )}
-      {started.length > 0 && (
-        <section aria-labelledby="home-courses">
-          <div className="home-courses">
-            <h2 id="home-courses" className="group-h">
-              הקורסים שלי
-            </h2>
-            <span className="meta">{lessonsDone === 1 ? 'שיעור אחד הושלם' : `${lessonsDone} שיעורים הושלמו`}</span>
-          </div>
-          <div className="map-unit">
-            <Rows>
-              {started.map((c) => (
-                <RowLink key={c.id} to={`#/${c.id}`} title={c.title} sub={`${doneIn(c)} מתוך ${c.lessons} שיעורים`} part={doneIn(c) / Math.max(c.lessons, 1)} />
-              ))}
-              <RowLink to="#/courses" title="לכל הקורסים" />
             </Rows>
           </div>
         </section>
