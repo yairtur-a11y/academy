@@ -1,18 +1,17 @@
 // Package ו: a Socratic sequence inside a practice lesson, right after the question it follows (or at the top
-// of the explanation, for a prediction). Its steps are written in advance; the card says plainly which steps
-// the app checks and which the learner checks alone against a model answer. It can always be skipped, and
-// the lesson never waits for it: the lesson's own buttons stay where they are.
-import { AnswerFields } from './AnswerFields'
-import { numberedTail } from './answer-fields'
-import { paragraphs } from '../ui/paragraphs.ts'
-import { createContext, useContext, useEffect, useRef, useState } from 'react'
-import { VerdictOwl } from '../ui/Owl'
-import { Inline, ltr } from '../ui/Text'
-import { chooseAfter, fresh, grade, nextOf, shownOrder, type SeqState, type Sequence, type Step } from '../memory/socratic-core.ts'
-import { draftOf, isFinished, lessonSequences, saveDraft, useAlreadyReasoned, useSeqState, useStepAttempt } from '../memory/socratic'
-import { currentCourseId } from '../storage/progress'
-import { answersReachReview, recordOpenAnswer, updateTicks } from '../teacher/review-channel'
-import { CardFeedback } from '../teacher/Feedback'
+// of the explanation, for a prediction). Its steps are written in advance; each says plainly whether the app
+// checks it or the learner checks it alone against a model answer. It can always be skipped, and the lesson
+// never waits for it.
+//
+// One question is a card under the practice question. Several are a part of their own, "העמקה" (Yair, 29.12.2026:
+// in one long card it was not clear how many there are, what is asked, where one is and where the practice goes
+// on): a card that says how many and of what kind, then one question on the screen at a time, then a summary.
+// Meanwhile the bar at the bottom belongs to it, so there is one way on and it says where it leads.
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { AskButton } from '../teacher/AskAnywhere'
+import { chooseAfter, fresh, nextAfter, pathFrom, type SeqState, type Sequence, type Step } from '../memory/socratic-core.ts'
+import { isFinished, lessonSequences, useAlreadyReasoned, useSeqState, useStepAttempt } from '../memory/socratic'
+import { CurrentStep, Paras, PastStep, markOf } from './SocraticStep'
 
 /** Where the lesson goes after this question, given by the lesson view: the last button of a card that follows a
  *  question moves on there, so the learner is not left at the end of a folded card looking for the way out. */
@@ -20,42 +19,21 @@ export const Onward = createContext<{ label: string; go: () => void } | null>(nu
 /** A step back before the second try returns to its question, and a prediction to the reading; neither moves on. */
 const useOnward = (seq: Sequence) => {
   const onward = useContext(Onward)
-  return 'on' in seq.at && seq.at.on !== 'wrong' ? onward : null
+  return isStepBack(seq) || !('on' in seq.at) ? null : onward
 }
+const isStepBack = (seq: Sequence) => 'on' in seq.at && seq.at.on === 'wrong'
 
-const LABEL: Record<Sequence['purpose'], string> = {
-  predict: 'לפני שקוראים',
-  reason: 'למה זה נכון?',
-  step: 'צעד אחד אחורה',
-  assumption: 'מה מניחים כאן?',
-  counter: 'ואם נשנה נתון אחד?',
-  whatif: 'ואם נשנה נתון אחד?',
-  transfer: 'אותו עיקרון במקרה חדש',
-  recommend: 'מה היית ממליץ?',
-}
+/** Whose bar is at the bottom: the lesson's, or the follow-up's ('ahead': offered under the question; 'inside': on the screen alone). */
+export type Followup = 'none' | 'ahead' | 'inside'
+export const FollowupContext = createContext<{ at: Followup; set: (f: Followup) => void }>({ at: 'none', set: () => undefined })
 
-/** The option letters, as in the lesson's own questions (א׳, ב׳ ...), by the option's place as shown. */
-const LETTER = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳']
-const optionsOf = (seq: Sequence, step: Step) => (step.kind === 'choice' ? shownOrder(seq.id, step.id, step.options) : [])
-const letterOf = (seq: Sequence, step: Step, id: string) => LETTER[optionsOf(seq, step).findIndex((o) => o.id === id)] ?? ''
-
-/** Paragraphs split by a blank line; a paragraph in English alone stands on its own line, left to right. */
-function Paras({ text }: { text: string }) {
-  return (
-    <>
-      {paragraphs(text).map((t, i) => (
-        <p key={i} {...ltr(t)}>
-          <Inline text={t} />
-        </p>
-      ))}
-    </>
-  )
-}
+/** The practice question a sequence follows: its number, and how many there are. */
+type Place = { n: number; total: number }
 
 /** The sequences that follow a practice question, once its tries open them. */
-export function SocraticAfter({ lessonId, questionId, tries, answerId }: { lessonId: string; questionId: string; tries: string[]; answerId: string }) {
+export function SocraticAfter({ lessonId, questionId, tries, answerId, place }: { lessonId: string; questionId: string; tries: string[]; answerId: string; place: Place }) {
   const seq = chooseAfter(lessonSequences(lessonId), questionId, tries, answerId)
-  return seq ? <Gate key={seq.id} seq={seq} /> : null
+  return seq ? <Gate key={seq.id} seq={seq} place={place} /> : null
 }
 
 /** A prediction at the top of the explanation, before it is read. */
@@ -71,75 +49,90 @@ export function SocraticBefore({ lessonId }: { lessonId: string }) {
 }
 
 /** A "why" the learner already gave alone in another sitting is left out, unless it was started here. */
-function Gate({ seq }: { seq: Sequence }) {
+function Gate({ seq, place }: { seq: Sequence; place?: Place }) {
   const [saved] = useSeqState(seq)
   const known = useAlreadyReasoned(seq)
   if (known && !saved) return null
-  return <SocraticCard seq={seq} />
+  return place && pathFrom(seq, seq.steps[0].id).length > 1 ? <Deepening seq={seq} place={place} /> : <SocraticCard seq={seq} />
 }
 
-export function SocraticCard({ seq }: { seq: Sequence }) {
+/** The state of a sequence, and its steps already answered, in the order they are asked. */
+function useSequence(seq: Sequence) {
   const [saved, save] = useSeqState(seq)
   const state: SeqState = saved ?? fresh(seq)
   const ended = isFinished(saved)
-  const [open, setOpen] = useState(!ended)
-  const onward = useOnward(seq)
   const current = seq.steps.find((s) => s.id === state.step)
-  const attempt = useStepAttempt(seq, current, !ended && !!current && !(current.id in state.answers))
-  const top = useRef<HTMLElement>(null)
-  // A card that opens now, after an answer, is brought into view so the learner sees it is the next step.
-  // A step back comes to the top (its question waits above it, dimmed); a card after a right answer is
-  // brought up only as far as needed, so the explanation of the answer stays in view above it.
-  const arrived = useRef(saved === undefined && 'question' in seq.at)
+  const done = seq.steps.filter((s) => s.id in state.answers && s.id !== state.step)
+  const update = (s: Partial<SeqState>) => save({ ...state, ...s })
+  return { saved, state, ended, current, done, update }
+}
+
+// A card that opens now, after an answer, is brought into view so the learner sees it is the next step.
+// A step back comes to the top (its question waits above it, dimmed); a card after a right answer is
+// brought up only as far as needed, so the explanation of the answer stays in view above it.
+function useArrival(seq: Sequence, top: React.RefObject<HTMLElement | null>, isNew: boolean) {
+  const arrived = useRef(isNew && 'question' in seq.at)
   useEffect(() => {
     if (!arrived.current) return
-    const back = 'on' in seq.at && seq.at.on === 'wrong'
     const t = setTimeout(() => {
       arrived.current = false
       const el = top.current
       if (!el) return
-      if (back) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      if (isStepBack(seq)) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
       else {
         const r = el.getBoundingClientRect()
         if (r.top > innerHeight * 0.6) scrollBy({ top: r.top - innerHeight * 0.55, behavior: 'smooth' })
       }
     }, 350)
     return () => clearTimeout(t)
-  }, [seq])
+  }, [seq, top])
+}
+
+/** One question: a card under the practice question, which stays on the screen above it. */
+function SocraticCard({ seq }: { seq: Sequence }) {
+  const { saved, state, ended, current, done, update: put } = useSequence(seq)
+  const [open, setOpen] = useState(!ended)
+  const onward = useOnward(seq)
+  const attempt = useStepAttempt(seq, current, !ended && !!current && !(current.id in state.answers))
+  const top = useRef<HTMLElement>(null)
+  useArrival(seq, top, saved === undefined)
 
   const update = (s: Partial<SeqState>) => {
-    save({ ...state, ...s })
+    put(s)
     // A step back before the second try ends by returning to the question, which is just above the card.
     // It waits for the screen to update: the note above the question goes away and the question moves up.
-    if (s.step === 'end' && 'on' in seq.at && seq.at.on === 'wrong') {
+    if (s.step === 'end' && isStepBack(seq)) {
       const question = top.current?.previousElementSibling
       setTimeout(() => question?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60)
     }
   }
-  const done = seq.steps.filter((s) => s.id in state.answers && s.id !== state.step)
+  const title = 'explain' in seq.at ? 'לפני שקוראים' : isStepBack(seq) ? 'שאלה אחת לפני הניסיון השני' : 'שאלת המשך אחת'
 
-  const skip = () => {
-    attempt.mark('skip')
-    update({ skipped: true })
-    setOpen(false)
-  }
-
-  if (ended && !open) {
+  if (ended && !open)
     return (
-      <div className="socratic-closed">
-        <button className="btn ghost small" onClick={() => setOpen(true)}>
-          {state.skipped ? `${LABEL[seq.purpose]} (דילגת)` : `${LABEL[seq.purpose]} (הושלם)`} · פתח שוב
-        </button>
-      </div>
+      <Closed
+        title={title}
+        skipped={state.skipped}
+        onOpen={() => {
+          if (state.skipped) put({ skipped: false })
+          setOpen(true)
+        }}
+      />
     )
-  }
 
   return (
-    <section ref={top} className="card socratic" aria-label={LABEL[seq.purpose]}>
+    <section ref={top} className="card socratic" aria-label={title}>
       <div className="socratic-head">
-        <p className="eyebrow">{LABEL[seq.purpose]}</p>
+        <p className="eyebrow">{title}</p>
         {!ended && (
-          <button className="btn ghost small" onClick={skip}>
+          <button
+            className="btn ghost small"
+            onClick={() => {
+              attempt.mark('skip')
+              put({ skipped: true })
+              setOpen(false)
+            }}
+          >
             דלג וחזור לשיעור
           </button>
         )}
@@ -149,7 +142,7 @@ export function SocraticCard({ seq }: { seq: Sequence }) {
       </div>
 
       {done.map((s) => (
-        <PastStep key={s.id} seq={seq} step={s} state={state} />
+        <PastStep key={s.id} seq={seq} step={s} n={null} state={state} onState={put} />
       ))}
 
       {current && !ended && (
@@ -160,6 +153,13 @@ export function SocraticCard({ seq }: { seq: Sequence }) {
           state={state}
           attempt={attempt}
           onState={update}
+          onNext={{
+            label: onward?.label ?? 'סיום',
+            go: () => {
+              update({ step: 'end' })
+              onward?.go()
+            },
+          }}
         />
       )}
 
@@ -177,379 +177,191 @@ export function SocraticCard({ seq }: { seq: Sequence }) {
   )
 }
 
-type Attempt = ReturnType<typeof useStepAttempt>
-
-function Change({ text }: { text: string }) {
+function Closed({ title, skipped, onOpen }: { title: string; skipped?: boolean; onOpen: () => void }) {
   return (
-    <div className="socratic-change">
-      <p className="socratic-change-label">שינוי אחד במקרה:</p>
-      <Paras text={text} />
+    <div className="socratic-closed">
+      <button className="btn ghost small" onClick={onOpen}>
+        {title} ({skipped ? 'דילגת' : 'הושלם'}) · פתח שוב
+      </button>
     </div>
   )
 }
 
-/** A step already answered: its question and what the learner chose, short. */
-function PastStep({ seq, step, state }: { seq: Sequence; step: Step; state: SeqState }) {
-  const a = state.answers[step.id]
-  let line = ''
-  if (step.kind === 'choice') {
-    const o = step.options.find((x) => x.id === a)
-    line = o ? `${letterOf(seq, step, o.id)} ${o.text}` : ''
+const KIND: Record<Step['kind'], [one: string, many: string]> = {
+  choice: ['שאלת בחירה', 'שאלות בחירה'],
+  number: ['שאלת חישוב', 'שאלות חישוב'],
+  typed: ['שאלת השלמה', 'שאלות השלמה'],
+  open: ['שאלת כתיבה', 'שאלות כתיבה'],
+  reveal: ['שאלה למחשבה', 'שאלות למחשבה'],
+}
+/** "2 שאלות בחירה · שאלת כתיבה אחת" */
+const kindsOf = (steps: Step[]) =>
+  [...new Set(steps.map((s) => s.kind))]
+    .map((k) => {
+      const n = steps.filter((s) => s.kind === k).length
+      return n === 1 ? `${KIND[k][0]} אחת` : `${n} ${KIND[k][1]}`
+    })
+    .join(' · ')
+
+/** Several questions: offered under the practice question, then on the screen alone, one at a time, then a summary. */
+function Deepening({ seq, place }: { seq: Sequence; place: Place }) {
+  const { saved, state, ended, current, done, update } = useSequence(seq)
+  const [inside, setInside] = useState(false)
+  const { set } = useContext(FollowupContext)
+  const at: Followup = inside ? 'inside' : ended ? 'none' : 'ahead'
+  useLayoutEffect(() => {
+    set(at)
+    return () => set('none')
+  }, [at, set])
+  const answered = !!current && current.id in state.answers
+  const attempt = useStepAttempt(seq, current, inside && !ended && !!current && !answered)
+  const onward = useOnward(seq)
+  const back = isStepBack(seq)
+
+  // Each question, and the way in and out, starts at the top of the screen.
+  const shown = `${inside}/${inside && state.step}`
+  const was = useRef(shown)
+  const top = useRef<HTMLElement>(null)
+  const card = useRef<HTMLElement>(null)
+  useArrival(seq, card, saved === undefined)
+  useLayoutEffect(() => {
+    if (was.current === shown) return
+    was.current = shown
+    scrollTo(0, 0)
+    top.current?.focus({ preventScroll: true })
+  }, [shown])
+
+  // Every way through a sequence asks the same number of questions, also when an answer chooses the next one.
+  const rest = current ? pathFrom(seq, current.id) : []
+  const steps = [...done, ...rest]
+  const n = done.length + 1
+  const title = `העמקה ${back ? 'לפני הניסיון השני' : `אחרי שאלה ${place.n}`}`
+  const nextQuestion = place.n < place.total ? place.n + 1 : null
+  const leave = () => {
+    setInside(false)
+    onward?.go()
   }
-  else if (a === 'right') line = 'ענית נכון.'
-  else if (a === 'wrong') line = 'לא מדויק, וראית את ההסבר.'
-  else if (a === 'self') line = 'כתבת והשווית לתשובת מופת.'
-  else if (a === 'revealed') line = 'ראית את התשובה.'
-  else line = 'ראית את ההסבר.'
-  return (
-    <details className="disclosure socratic-past">
-      <summary>
-        <Inline text={step.prompt.split('\n')[0]} />
-      </summary>
+  const skip = () => {
+    attempt.mark('skip')
+    update({ skipped: true })
+    leave()
+  }
+  const skipButton = (
+    <button className="btn" onClick={skip}>
+      {back || !nextQuestion ? 'לדלג' : `לדלג לשאלה ${nextQuestion}`}
+    </button>
+  )
+
+  if (!inside) {
+    if (ended)
+      return (
+        <Closed
+          title={title}
+          skipped={state.skipped}
+          onOpen={() => {
+            if (state.skipped) update({ skipped: false })
+            setInside(true)
+          }}
+        />
+      )
+    return (
+      <>
+        <section ref={card} className="card socratic" aria-label={title}>
+          <p className="eyebrow">{title}</p>
+          <h2 className="socratic-title">{steps.length} שאלות המשך</h2>
+          <Paras text={seq.intro} />
+          <p className="meta">{kindsOf(steps)}</p>
+        </section>
+        <Bar>
+          {skipButton}
+          <AskButton />
+          <button className="btn primary" onClick={() => setInside(true)}>
+            {done.length || answered ? `להמשיך משאלה ${n}` : 'להתחיל'} <span aria-hidden="true">←</span>
+          </button>
+        </Bar>
+      </>
+    )
+  }
+
+  const next = current && answered ? nextAfter(seq, current, state.answers[current.id]) : null
+  // The opening was just read on the way in. One that holds facts the questions need stays open above them.
+  const facts = seq.intro.length > 160 || /\d/.test(seq.intro)
+  const opening = (
+    <details className="disclosure" open={facts}>
+      <summary>הפתיחה</summary>
       <div className="disclosure-body">
-        {step.change && <Change text={step.change} />}
-        <Paras text={step.prompt} />
-        <p className="meta" {...ltr(line)}>
-          <Inline text={line} />
-        </p>
+        <Paras text={seq.intro} />
       </div>
     </details>
   )
-}
-
-function Hints({ step, used, onMore }: { step: Step; used: number; onMore: () => void }) {
-  if (!('hints' in step) || !step.hints?.length) return null
-  const hints = step.hints
   return (
-    <div className="socratic-hints">
-      {hints.slice(0, used).map((h, i) => (
-        <div key={i} className="socratic-hint">
-          <p className="socratic-hint-label">{hints.length > 1 ? `רמז ${i + 1}` : 'רמז'}</p>
-          <Paras text={h} />
-        </div>
-      ))}
-      {used < hints.length && (
-        <button className="btn ghost small" onClick={onMore}>
-          {used === 0 ? 'רמז' : 'רמז נוסף'}
-        </button>
-      )}
-    </div>
-  )
-}
-
-function CurrentStep({
-  seq,
-  step,
-  state,
-  attempt,
-  onState,
-}: {
-  seq: Sequence
-  step: Step
-  state: SeqState
-  attempt: Attempt
-  onState: (s: Partial<SeqState>) => void
-}) {
-  const answered = step.id in state.answers
-  const onward = useOnward(seq)
-  const hints = state.hints[step.id] ?? 0
-  const [typed, setTyped] = useState('')
-  /** A number written in another unit: the learner is asked to write it again; nothing is counted. */
-  const [unitNote, setUnitNote] = useState<string | null>(null)
-  const [written, setWritten] = useState(() => (step.kind === 'open' ? draftOf(currentCourseId() ?? '', `${seq.id}:${step.id}`) : ''))
-  const [kept, setKept] = useState(true)
-  const verdict = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (answered) verdict.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-  }, [answered])
-
-  const moreHint = () => {
-    attempt.mark('help')
-    onState({ hints: { ...state.hints, [step.id]: hints + 1 } })
-  }
-  const settle = (value: string, right: boolean | null) => {
-    if (answered) return
-    attempt.answer(seq.purpose === 'predict' ? null : right, hints)
-    onState({ answers: { ...state.answers, [step.id]: value } })
-  }
-  const value = state.answers[step.id]
-  const right =
-    value === 'right' ? true : value === 'wrong' ? false : step.kind === 'choice' ? (step.options.find((o) => o.id === value)?.valid ?? null) : null
-  const to = answered ? nextOf(seq, step, value, right) : 'end'
-
-  // An open step that ends with numbered questions gets an answer field per question.
-  const asked = step.kind === 'open' ? numberedTail(step.prompt) : { lead: step.prompt, items: [] }
-
-  return (
-    <div className="socratic-step">
-      {step.change && <Change text={step.change} />}
-      <div className="prose q-prompt">
-        <Paras text={asked.items.length ? asked.lead : step.prompt} />
-      </div>
-
-      {step.kind === 'choice' && (
-        <div className="options" role="radiogroup">
-          {optionsOf(seq, step).map((o, i) => {
-            const chosen = value === o.id
-            const predict = seq.purpose === 'predict'
-            const state = !answered ? '' : chosen ? (predict ? 'picked' : o.valid ? 'right' : 'wrong') : o.valid ? 'right-other' : 'other'
-            return (
-              <div key={o.id} className={`option ${state}`}>
-                <button
-                  role="radio"
-                  aria-checked={chosen}
-                  aria-label={`${LETTER[i] ?? ''} ${o.text.replace(/\*\*/g, '')}`}
-                  disabled={answered}
-                  className="option-btn"
-                  onClick={() => settle(o.id, o.valid)}
-                >
-                  <span className="opt-label" aria-hidden="true">
-                    {LETTER[i]}
-                  </span>
-                  <span className="opt-text" {...ltr(o.text)}>
-                    <Inline text={o.text} />
-                  </span>
-                </button>
-              </div>
-            )
-          })}
-        </div>
-      )}
-
-      {(step.kind === 'typed' || step.kind === 'number') && (
-        <form
-          className="interlude-type"
-          onSubmit={(e) => {
-            e.preventDefault()
-            if (!typed.trim() || answered) return
-            const g = grade(step, typed)
-            if (g.clash) return setUnitNote(g.feedback ?? null)
-            setUnitNote(null)
-            settle(g.right ? 'right' : 'wrong', g.right)
-          }}
-        >
-          <input
-            dir="ltr"
-            lang={step.kind === 'typed' ? 'en' : undefined}
-            inputMode={step.kind === 'number' ? 'decimal' : undefined}
-            autoCapitalize="none"
-            autoCorrect="off"
-            spellCheck={false}
-            aria-label="התשובה שלך"
-            value={typed}
-            readOnly={answered}
-            onChange={(e) => {
-              setTyped(e.target.value)
-              setUnitNote(null)
-            }}
-          />
-          {step.kind === 'number' && step.unit && <span className="socratic-unit">{step.unit}</span>}
-          {unitNote && (
-            <p className="meta socratic-unit-note" role="status">
-              {unitNote}
-            </p>
-          )}
-          {!answered && (
-            <button className="btn primary" disabled={!typed.trim()}>
-              בדיקה
-            </button>
-          )}
-        </form>
-      )}
-
-      {step.kind === 'open' && (
-        <>
-          {asked.items.length ? (
-            <AnswerFields
-              questions={asked.items}
-              className="interlude-write"
-              value={written}
-              readOnly={answered}
-              onChange={(v) => {
-                setWritten(v)
-                setKept(saveDraft(currentCourseId() ?? '', `${seq.id}:${step.id}`, v))
-              }}
-            />
-          ) : (
-            <textarea
-              className="interlude-write"
-              rows={5}
-              aria-label="התשובה שלך"
-              value={written}
-              readOnly={answered}
-              onChange={(e) => {
-                setWritten(e.target.value)
-                setKept(saveDraft(currentCourseId() ?? '', `${seq.id}:${step.id}`, e.target.value))
-              }}
-            />
-          )}
-          {!answered && (
-            <>
-              <p className="meta">
-                {!kept
-                  ? 'המכשיר לא שומר כרגע טיוטות: מה שתכתוב יישאר רק על המסך.'
-                  : answersReachReview()
-                    ? 'אחרי שתכתוב תשווה את התשובה לתשובת מופת. היא תישלח גם לבדיקה, ותקבל עליה משוב.'
-                    : 'מה שתכתוב נשמר רק במכשיר הזה, לא נבדק ולא נשלח לשום מקום. אחר כך תשווה אותו לתשובת מופת.'}
-              </p>
-              <div className="socratic-actions">
-                <button
-                  className="btn primary"
-                  disabled={!written.trim()}
-                  onClick={() => {
-                    const course = currentCourseId()
-                    if (course) recordOpenAnswer({ course, source: 'socratic', item: `${seq.id}:${step.id}`, lesson: seq.lesson, text: written })
-                    settle('self', null)
-                  }}
-                >
-                  כתבתי, הצג תשובת מופת
-                </button>
-                <button
-                  className="btn ghost small"
-                  onClick={() => {
-                    attempt.mark('reveal')
-                    onState({ answers: { ...state.answers, [step.id]: 'revealed' } })
-                  }}
-                >
-                  הצג בלי לכתוב
-                </button>
-              </div>
-            </>
-          )}
-        </>
-      )}
-
-      {step.kind === 'reveal' && !answered && (
-        <button className="btn primary" onClick={() => settle('seen', null)}>
-          חשבתי, הצג
-        </button>
-      )}
-
-      {!answered && <Hints step={step} used={hints} onMore={moreHint} />}
-
-      <div ref={verdict} aria-live="polite">
-        {answered && <Verdict seq={seq} step={step} value={value} state={state} onState={onState} unseen={!written.trim()} />}
-      </div>
-      {answered && (
-        <button
-          className="btn primary socratic-next"
-          onClick={() => {
-            onState({ step: to })
-            if (to === 'end') onward?.go()
-          }}
-        >
-          {to === 'end' ? (onward?.label ?? 'סיום') : 'להמשיך'}
-        </button>
-      )}
-    </div>
-  )
-}
-
-function Verdict({
-  seq,
-  step,
-  value,
-  state,
-  onState,
-  unseen,
-}: {
-  seq: Sequence
-  step: Step
-  value: string
-  state: SeqState
-  onState: (s: Partial<SeqState>) => void
-  /** The card does not show what was written: it was written on another device. */
-  unseen: boolean
-}) {
-  if (step.kind === 'choice') {
-    const o = step.options.find((x) => x.id === value)
-    if (!o) return null
-    if (seq.purpose === 'predict')
-      return (
-        <div className="verdict open">
-          <Paras text={o.feedback} />
-          {step.explanation && <Paras text={step.explanation} />}
-        </div>
-      )
-    return (
-      <div className={`verdict ${o.valid ? 'right' : 'wrong'} has-owl`}>
-        <VerdictOwl right={o.valid} />
-        <p className="verdict-line">{o.valid ? 'נכון.' : 'לא בדיוק.'}</p>
-        <Paras text={o.feedback} />
-        {step.explanation && <Paras text={step.explanation} />}
-      </div>
-    )
-  }
-  if (step.kind === 'typed' || step.kind === 'number') {
-    const right = value === 'right'
-    return (
-      <div className={`verdict ${right ? 'right' : 'wrong'} has-owl`}>
-        <VerdictOwl right={right} />
-        <p className="verdict-line">{right ? 'נכון!' : 'לא מדויק.'}</p>
-        <Paras text={step.explanation} />
-      </div>
-    )
-  }
-  if (step.kind === 'reveal')
-    return (
-      <div className="verdict open">
-        <Paras text={step.answer} />
-      </div>
-    )
-  // An open step: a model answer, other reasonable answers, and a rubric the learner ticks alone.
-  const ticked = state.self[step.id] ?? []
-  const toggle = (i: number) => {
-    const next = ticked.includes(i) ? ticked.filter((x) => x !== i) : [...ticked, i].sort()
-    onState({ self: { ...state.self, [step.id]: next } })
-    const course = currentCourseId()
-    if (course) updateTicks(course, `${seq.id}:${step.id}`, next)
-  }
-  return (
-    <div className="verdict open">
-      <p className="verdict-line">תשובת מופת</p>
-      <Paras text={step.model} />
-      {step.alternatives && (
-        <>
-          <p className="interlude-check">תשובות אחרות שאולי כתבת:</p>
-          <ul className="socratic-alts">
-            {step.alternatives.map((a, i) => (
-              <li key={i}>
-                <Inline text={a.text} /> <span className="meta">({a.when})</span>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      {value === 'self' && (
-        <>
-          <p className="interlude-check">סמן מה יש בתשובה שלך. זו הערכה שלך, והאפליקציה לא בודקת אותה:</p>
-          <ul className="socratic-rubric">
-            {step.rubric.map((r, i) => (
-              <li key={i}>
-                <label>
-                  <input type="checkbox" checked={ticked.includes(i)} onChange={() => toggle(i)} /> <Inline text={r} />
-                </label>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      {value === 'revealed' && (
-        <ul className="interlude-rubric">
-          {step.rubric.map((r, i) => (
-            <li key={i}>
-              <Inline text={r} />
-            </li>
-          ))}
-        </ul>
-      )}
-      {step.escalate && (
-        <p className="socratic-escalate">
-          <strong>כאן כדאי בדיקה מקצועית נוספת</strong>:{' '}
-          <Inline text={step.escalate} />
+    <section ref={top} tabIndex={-1} className="socratic-screen" aria-label={title}>
+      <div className="q-progress">
+        <p className="eyebrow" aria-live="polite">
+          העמקה · {ended ? 'הושלמה' : `שאלה ${n} מתוך ${steps.length}`}
         </p>
+      </div>
+      <ol className="socratic-bars" aria-hidden="true">
+        {steps.map((s) => (
+          <li key={s.id} className={`${markOf(s, state.answers[s.id])}${!ended && s.id === state.step ? ' current' : ''}`} />
+        ))}
+      </ol>
+
+      {ended ? (
+        <>
+          <h2 className="socratic-title">סיימת את ההעמקה</h2>
+          {done.map((s, i) => (
+            <PastStep key={s.id} seq={seq} step={s} n={i + 1} state={state} onState={update} />
+          ))}
+          <p className="meta">
+            {back
+              ? `עכשיו חוזרים לשאלה ${place.n}, לניסיון השני.`
+              : nextQuestion
+                ? `עכשיו חוזרים לתרגול. ${place.total - place.n === 1 ? 'נשארה בו שאלה אחת.' : `נשארו בו ${place.total - place.n} שאלות.`}`
+                : 'זו הייתה השאלה האחרונה בתרגול.'}
+          </p>
+        </>
+      ) : (
+        <>
+          {done.map((s, i) => (
+            <PastStep key={s.id} seq={seq} step={s} n={i + 1} state={state} onState={update} />
+          ))}
+          {facts && opening}
+          {current && (
+            <div className="card socratic">
+              <CurrentStep key={current.id} seq={seq} step={current} state={state} attempt={attempt} onState={update} />
+            </div>
+          )}
+          {!facts && opening}
+        </>
       )}
-      <CardFeedback course={currentCourseId()} item={`${seq.id}:${step.id}`} unseen={unseen} />
-    </div>
+
+      <Bar>
+        {!ended ? (
+          next !== 'end' && skipButton
+        ) : (
+          !back && (
+            <button className="btn" onClick={() => setInside(false)}>
+              חזרה לשאלה {place.n}
+            </button>
+          )
+        )}
+        <AskButton />
+        {ended ? (
+          <button className="btn primary" onClick={leave}>
+            {back ? 'לניסיון השני' : nextQuestion ? `לשאלה ${nextQuestion}` : (onward?.label ?? 'סיום')} <span aria-hidden="true">←</span>
+          </button>
+        ) : (
+          <button className="btn primary" disabled={!next} onClick={() => next && update({ step: next })}>
+            {(next ? next === 'end' : rest.length === 1) ? 'לסיכום' : 'הבא'} <span aria-hidden="true">←</span>
+          </button>
+        )}
+      </Bar>
+    </section>
   )
+}
+
+/** The bar at the bottom, in the place of the lesson's own. */
+function Bar({ children }: { children: React.ReactNode }) {
+  return <footer className="step-nav at-questions">{children}</footer>
 }

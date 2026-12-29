@@ -1,11 +1,11 @@
 import { AnswerFields } from './AnswerFields'
-import { useMemo } from 'react'
+import { useContext, useMemo } from 'react'
 import { Owl, owlLine } from '../ui/Owl'
 import { type Lesson, type Screen } from '../content'
 import { setWriting, toggleCriterion, useProgress } from '../storage/progress'
 import { Blocks, Inline, markTerms } from '../ui/Text'
 import { PracticeTable } from './TruthTable'
-import { SocraticBefore } from './SocraticCard'
+import { FollowupContext, SocraticBefore } from './SocraticCard'
 import { BookBlocks, explainParts } from './Book'
 import { QuestionProgress } from './LessonFrame'
 import { PracticeQuestion, QuizQuestion, QuizSubmit } from './LessonQuestions'
@@ -24,6 +24,7 @@ export function ScreenBody({
   /** Book mode: which page of this screen. Undefined shows the whole screen. */
   part?: number
 }) {
+  const followup = useContext(FollowupContext)
   switch (screen.kind) {
     case 'opening':
       return (
@@ -82,10 +83,10 @@ export function ScreenBody({
       const total = lesson.questions.length
       return (
         <section aria-label={`שאלה ${n} מתוך ${total}`}>
-          {screen.q === 0 && lesson.mode === 'practice' && (
+          {screen.q === 0 && lesson.mode === 'practice' && followup.at !== 'inside' && (
             <Owl mood="thinking" size={72} start line={owlLine('Your turn!', 'עכשיו תורך!')} />
           )}
-          <QuestionProgress lesson={lesson} current={screen.q} screens={screens} goTo={goTo} />
+          {followup.at !== 'inside' && <QuestionProgress lesson={lesson} current={screen.q} screens={screens} goTo={goTo} />}
           {/* Book mode: the case is a page of its own, so each question can open it in place. */}
           {part !== undefined && lesson.caseText.length > 0 && (
             <details className="disclosure case-peek">

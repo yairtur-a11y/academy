@@ -3,7 +3,7 @@ import { NoteSheet } from '../screens/Notes'
 import { STEP_LABEL, courseMeta, getUnit, lessonScreens, lessonSteps, isAnswered, screenStep, type Lesson } from '../content'
 import { completeLesson, practiceState, setActive, useProgress } from '../storage/progress'
 import { Inline } from '../ui/Text'
-import { Onward } from './SocraticCard'
+import { FollowupContext, Onward, type Followup } from './SocraticCard'
 import { Interlude } from './InterludeCard'
 import { interludeAt, type Offered } from '../memory/interlude'
 import { bookPages, captureReadPos, explainParts, readPos, restoreReadPos, usePageTurn, useSaveReadPos } from './Book'
@@ -106,6 +106,9 @@ export function BookLessonView({ lesson, step, part: asked, find }: { lesson: Le
   const here = page ? `${page.step}.${page.part}` : 'done'
   const showing = inter && inter.at === here ? inter : null
   const asking = useRef(false)
+  // As in the regular view: follow-up questions bring their own bar.
+  const [aside, set] = useState<Followup>('none')
+  const followup = useMemo(() => ({ at: aside, set }), [aside])
   const next = () => {
     if (!page || blockNext || showing || asking.current) return
     if (isLast) return finish()
@@ -128,7 +131,7 @@ export function BookLessonView({ lesson, step, part: asked, find }: { lesson: Le
     if (step === 'done') return goPage(pages.length - 1)
     if (index > 0) goPage(index - 1)
   }
-  usePageTurn(next, prev, noteOpen || !!showing)
+  usePageTurn(next, prev, noteOpen || !!showing || aside !== 'none')
 
   // The count at the bottom is per tab (פתיחה, הסבר, דוגמה...), so it says how many cards this part has.
   const tabPages = page ? pages.filter((p) => screenStep(screens[p.step]) === screenStep(screens[page.step])) : []
@@ -210,13 +213,15 @@ export function BookLessonView({ lesson, step, part: asked, find }: { lesson: Le
               />
             ) : (
               <Onward.Provider value={onwardFrom(screens, page.step, blockNext, next)}>
-                <ScreenBody
-                  lesson={lesson}
-                  screen={screen}
-                  screens={screens}
-                  goTo={(i) => go(`lesson/${lesson.id}/${i}.0`)}
-                  part={page.part}
-                />
+                <FollowupContext.Provider value={followup}>
+                  <ScreenBody
+                    lesson={lesson}
+                    screen={screen}
+                    screens={screens}
+                    goTo={(i) => go(`lesson/${lesson.id}/${i}.0`)}
+                    part={page.part}
+                  />
+                </FollowupContext.Provider>
               </Onward.Provider>
             )}
             {!showing && <AskTeacher key={String(step)} lesson={lesson} screen={screen} />}
@@ -224,7 +229,7 @@ export function BookLessonView({ lesson, step, part: asked, find }: { lesson: Le
         )}
       </main>
 
-      {!showing && (
+      {!showing && aside === 'none' && (
       <BookNav
         count={step === 'done' ? 'סוף השיעור' : tabCount}
         label={screen ? STEP_LABEL[screenStep(screen)] : ''}

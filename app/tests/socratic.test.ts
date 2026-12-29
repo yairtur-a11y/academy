@@ -7,14 +7,17 @@ import { readFileSync } from 'node:fs'
 import { compileSocratic } from '../scripts/socratic.mjs'
 import {
   alreadyReasoned,
+  caseAndQuestion,
   chooseAfter,
   finished,
   fresh,
   grade,
   itemOf,
+  nextAfter,
   nextOf,
   opensAt,
   parseNumber,
+  pathFrom,
   scored,
   stillThere,
   type Sequence,
@@ -159,6 +162,26 @@ test('branching runs forward and always ends', () => {
     }
     reach(fresh(seq).step, 0)
   }
+})
+
+test('the count shown to the learner is the number of questions really asked, whatever is answered', () => {
+  // "שאלה 2 מתוך 3" is counted ahead of the answers, so no answer may lead to a longer or a shorter way.
+  for (const id of ['english-2', 'financial-statements', 'game-theory', 'logic', 'mergers-acquisitions', 'philosophy'])
+    for (const seq of built(id).socratic as Sequence[]) {
+      const lengths = (at: string): number[] => {
+        const step = seq.steps.find((s) => s.id === at)
+        if (!step) return [0]
+        const answers = step.kind === 'choice' ? step.options.map((o) => o.id) : ['right', 'wrong', 'self']
+        return answers.flatMap((a) => lengths(nextAfter(seq, step, a))).map((n) => n + 1)
+      }
+      assert.deepEqual([...new Set(lengths(seq.steps[0].id))], [pathFrom(seq, seq.steps[0].id).length], `${id} ${seq.id}`)
+    }
+})
+
+test('the case is told apart from the question only when the prompt ends with a question', () => {
+  assert.deepEqual(caseAndQuestion('עובדה.\n\nעוד עובדה.\n\nמה נכון?'), { given: 'עובדה.\n\nעוד עובדה.', question: 'מה נכון?' })
+  assert.deepEqual(caseAndQuestion('מה נכון?'), { given: null, question: 'מה נכון?' })
+  assert.deepEqual(caseAndQuestion('מה נכון כאן?\n\nThe box is here.'), { given: null, question: 'מה נכון כאן?\n\nThe box is here.' })
 })
 
 test('what counts as evidence: checked steps of a non-prediction; ids never collide with questions', () => {

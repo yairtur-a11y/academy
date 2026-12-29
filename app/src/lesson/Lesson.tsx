@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { NoteSheet } from '../screens/Notes'
 import { Owl, owlLine } from '../ui/Owl'
 import { STEP_LABEL, courseMeta, getUnit, lessonScreens, lessonSteps, isAnswered, screenStep, type Lesson } from '../content'
 import { completeLesson, practiceState, setActive, useProgress } from '../storage/progress'
 import { Inline } from '../ui/Text'
-import { Onward } from './SocraticCard'
+import { FollowupContext, Onward, type Followup } from './SocraticCard'
 import { Interlude } from './InterludeCard'
 import { interludeAt, type Offered } from '../memory/interlude'
 import { captureReadPos, readPos, restoreReadPos, useSaveReadPos } from './Book'
@@ -80,6 +80,9 @@ export function LessonView({ lesson, step, find }: { lesson: Lesson; step: numbe
   const [inter, setInter] = useState<{ o: Offered; to: number; at: number | 'done' } | null>(null)
   const showing = inter && inter.at === step ? inter : null
   const asking = useRef(false)
+  // Follow-up questions bring their own bar, which says where it leads; the lesson's waits meanwhile.
+  const [at, set] = useState<Followup>('none')
+  const followup = useMemo(() => ({ at, set }), [at])
   const goNext = () => {
     if (step === 'done' || step + 1 !== firstQuestion) return goTo((step as number) + 1)
     const to = resumeAt()
@@ -136,7 +139,7 @@ export function LessonView({ lesson, step, find }: { lesson: Lesson; step: numbe
             aria-label="שלבי השיעור"
             onFocus={() => setNavHidden(false)}
           >
-            <div className="step-side">{prevButton}</div>
+            <div className="step-side">{at === 'none' && prevButton}</div>
             <ol>
               {steps.map((s, i) => {
                 const current = steps.indexOf(screenStep(screen))
@@ -156,8 +159,8 @@ export function LessonView({ lesson, step, find }: { lesson: Lesson; step: numbe
                 )
               })}
             </ol>
-            <div className="step-side">{nextButton}</div>
-            {blockNext && <p className="nav-hint step-side-hint">{blockNext}</p>}
+            <div className="step-side">{at === 'none' && nextButton}</div>
+            {blockNext && at === 'none' && <p className="nav-hint step-side-hint">{blockNext}</p>}
             {screen.kind !== 'practice' && screen.kind !== 'submit' && <ReadProgress key={screen.kind} />}
           </nav>
         </div>
@@ -216,7 +219,9 @@ export function LessonView({ lesson, step, find }: { lesson: Lesson; step: numbe
               />
             ) : (
               <Onward.Provider value={onwardFrom(screens, step as number, blockNext, isLast ? finish : goNext)}>
-                <ScreenBody lesson={lesson} screen={screen} goTo={goTo} screens={screens} />
+                <FollowupContext.Provider value={followup}>
+                  <ScreenBody lesson={lesson} screen={screen} goTo={goTo} screens={screens} />
+                </FollowupContext.Provider>
               </Onward.Provider>
             )}
             {!showing && <AskTeacher key={String(step)} lesson={lesson} screen={screen} inBar />}
@@ -224,7 +229,7 @@ export function LessonView({ lesson, step, find }: { lesson: Lesson; step: numbe
         )}
       </main>
 
-      {screen && !showing && (
+      {screen && !showing && at === 'none' && (
         <footer className={`step-nav${screen.kind === 'practice' || screen.kind === 'submit' ? ' at-questions' : ''}`}>
           {prevButton}
           <AskButton />

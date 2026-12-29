@@ -187,6 +187,32 @@ export function nextOf(seq: Sequence, step: Step, answer: string, right: boolean
   return seq.steps[i + 1]?.id ?? 'end'
 }
 
+/** Where a saved answer leads: the step after it, or 'end'. */
+export function nextAfter(seq: Sequence, step: Step, answer: string): string {
+  const right = answer === 'right' ? true : answer === 'wrong' ? false : step.kind === 'choice' ? (step.options.find((o) => o.id === answer)?.valid ?? null) : null
+  return nextOf(seq, step, answer, right)
+}
+
+/** The steps still to be asked from this one on, itself included, when each choice is answered right. */
+export function pathFrom(seq: Sequence, id: string): Step[] {
+  const out: Step[] = []
+  let step = seq.steps.find((s) => s.id === id)
+  while (step && !out.includes(step)) {
+    out.push(step)
+    const to: string = nextAfter(seq, step, step.kind === 'choice' ? (step.options.find((o) => o.valid)?.id ?? '') : 'right')
+    step = seq.steps.find((s) => s.id === to)
+  }
+  return out
+}
+
+/** The facts of a prompt apart from its question, when it ends with one; otherwise all of it is the question. */
+export function caseAndQuestion(text: string): { given: string | null; question: string } {
+  const parts = text.split(/\n\s*\n/)
+  const last = parts.at(-1) ?? ''
+  if (parts.length < 2 || !last.includes('?')) return { given: null, question: text }
+  return { given: parts.slice(0, -1).join('\n\n'), question: last }
+}
+
 /** Steps whose answer is evidence: checked here and tied to a target. Predictions and open answers never are. */
 export const scored = (seq: Sequence, step: Step) => seq.purpose !== 'predict' && (step.kind === 'choice' || step.kind === 'typed' || step.kind === 'number')
 

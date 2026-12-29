@@ -187,14 +187,24 @@
 }
 .socratic .interlude-type input { inline-size: 10em; max-inline-size: 60%; font-size: 1.1rem; }
 .socratic-step { margin-block-start: 10px; }
-.socratic-change { background: var(--surface-2); border-radius: var(--r-s); padding: 8px 12px; margin-block: 6px 10px; }
-.socratic-change p { margin-block: 4px; }
-.socratic-change-label { font-weight: 700; }
+/* The parts of a question, each under its name: the case or what changed, the question, a hint, the answer given. */
+.socratic-label { margin: 0 0 4px; font-size: 0.8rem; font-weight: 700; color: var(--brown); }
+.socratic-given { background: var(--surface-2); border-radius: var(--r-s); padding: 10px 12px; margin-block: 0 12px; }
+.socratic-given p { margin-block: 4px; }
+.socratic-mine { margin-block: 12px; }
+.socratic-mine p { margin-block: 0 4px; white-space: pre-line; }
+.socratic-title { margin: 4px 0 10px; font-size: 1.25rem; }
+/* Several follow-up questions, on the screen alone. */
+.socratic-screen { outline: none; }
+.socratic-bars { list-style: none; display: flex; gap: 6px; margin: 0 0 16px; padding: 0; }
+.socratic-bars li { flex: 1; block-size: 6px; border-radius: 3px; background: var(--line); }
+.socratic-bars .unmarked, .socratic-bars .current { background: var(--accent); }
+.socratic-bars .right { background: var(--right); }
+.socratic-bars .wrong { background: var(--wrong); }
 .socratic-hints { margin-block: 10px; }
 .socratic-hint { background: var(--surface-2); border-radius: var(--r-s); padding: 6px 12px; margin-block-end: 8px; }
 .socratic-hint p { margin-block: 4px; }
-.socratic-hint-label { font-weight: 700; font-size: 0.88rem; }
-.socratic-past summary { font-size: 1rem; }
+.socratic-past { margin-block: 8px; }
 .socratic-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .socratic-next { margin-block-start: 12px; }
 .socratic-rubric { list-style: none; padding: 0; margin: 0 0 10px; }

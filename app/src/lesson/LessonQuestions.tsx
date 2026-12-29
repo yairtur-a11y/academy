@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useContext, useEffect, useRef } from 'react'
 import { VerdictOwl } from '../ui/Owl'
 import { isAnswered, type Lesson, type Question, type Screen } from '../content'
 import { choose, newQuizAttempt, practiceState, submitQuiz, addSpellings, tryAnswer, activeLessonId, useProgress } from '../storage/progress'
@@ -7,7 +7,7 @@ import { QuizTable, logTableAnswer } from './TruthTable'
 import { slipWords, tableCorrect } from './table-marks.ts'
 import { logChoice } from '../storage/log'
 import { recordQuiz, useAttempt } from '../memory/memory'
-import { SocraticAfter } from './SocraticCard'
+import { FollowupContext, SocraticAfter } from './SocraticCard'
 import { useStepBackPending } from '../memory/socratic'
 import { QuestionFold } from './QuestionFold'
 
@@ -33,13 +33,16 @@ export function PracticeQuestion({ q, n, total }: { q: Question; n: number; tota
 
   const lessonId = activeLessonId()
   const stepBack = useStepBackPending(lessonId, q.id, tries, q.answerId)
+  // Follow-up questions that are on the screen alone: the question comes back when they end.
+  const aside = useContext(FollowupContext).at === 'inside'
   return (
     <>
-    {stepBack && (
+    {stepBack && !aside && (
       <p className="question-waiting" role="status">
-        השאלה ממתינה. ענה קודם על השאלה הקטנה שלמטה, ואחר כך תחזור לכאן לניסיון השני.
+        השאלה ממתינה. ענה קודם על ההמשך שלמטה, ואחר כך תחזור לכאן לניסיון השני.
       </p>
     )}
+    {!aside && (
     <fieldset className={stepBack ? 'card question waiting' : 'card question'} disabled={stepBack} aria-disabled={stepBack}>
       <legend className="sr-only">
         שאלה {n} מתוך {total}
@@ -86,7 +89,7 @@ export function PracticeQuestion({ q, n, total }: { q: Question; n: number; tota
           <div className="verdict wrong has-owl">
             <VerdictOwl right={false} />
             <p className="verdict-line">לא מדויק. נסה שוב.</p>
-            {stepBack ? <p>לפני הניסיון השני, שאלה קטנה אחת למטה. ההסבר על מה שבחרת יופיע אחריה.</p> : <OptionWhy items={why(wrongs)} />}
+            {stepBack ? <p>ההסבר על מה שבחרת יופיע אחרי ההמשך שלמטה.</p> : <OptionWhy items={why(wrongs)} />}
           </div>
         )}
         {solved && (
@@ -111,7 +114,8 @@ export function PracticeQuestion({ q, n, total }: { q: Question; n: number; tota
         )}
       </div>
     </fieldset>
-    {lessonId && <SocraticAfter lessonId={lessonId} questionId={q.id} tries={tries} answerId={q.answerId} />}
+    )}
+    {lessonId && <SocraticAfter lessonId={lessonId} questionId={q.id} tries={tries} answerId={q.answerId} place={{ n, total }} />}
     </>
   )
 }
