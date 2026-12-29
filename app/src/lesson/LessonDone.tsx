@@ -1,7 +1,8 @@
 import { ReinforceOffer } from '../practice/Reinforce'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { RecallSummary, SummaryCard } from '../screens/Summaries'
-import { Owl, owlLine } from '../ui/Owl'
+import { Owl } from '../ui/Owl'
+import { RowLink, Rows } from '../ui/Rows'
 import { getUnit, isLastInUnit, lessonScreens, nextLessonId, getLesson, type Lesson } from '../content'
 import { practiceState, setCompleted, useProgress } from '../storage/progress'
 import { Inline } from '../ui/Text'
@@ -10,7 +11,7 @@ import { autoSendLog, type SendState } from '../storage/log'
 import { sendForReview } from '../teacher/review-channel'
 import { syncProgress } from '../storage/sync'
 import { AskTeacher } from '../teacher/Teacher'
-import { go, goApp } from '../ui/ui'
+import { go, goApp, href } from '../ui/ui'
 
 /**
  * The practice score on the lesson's last screen: a question right on the first try is a point, and a table that was
@@ -42,28 +43,38 @@ function PracticeScore({ lesson }: { lesson: Lesson }) {
     }
   }
   const open = total - first - second - missed
-  const good = points >= Math.ceil(total * 0.8)
+  const tries = [first && `${first} נכונות בניסיון הראשון`, second && `${second} בשני`, missed && `${missed} לא נפתרו`, open && `${open} לא נענו`].filter(Boolean)
   return (
-    <div className={`card score ${good ? 'good' : 'warn'}`} role="status">
-      <p className="eyebrow">ציון התרגול</p>
-      <p className="score-num">
-        {points}/{total}
-      </p>
-      <p className="meta">
-        נכון בניסיון הראשון: {first}
-        {second ? ` · בניסיון השני: ${second}` : ''}
-        {missed ? ` · לא נפתרו: ${missed}` : ''}
-        {open ? ` · לא נענו: ${open}` : ''}
-      </p>
-      {halves > 0 && <p className="meta">{halves === 1 ? 'חצי נקודה על טבלה שנפתרה חלקית בניסיון הראשון.' : `חצי נקודה על כל אחת מ-${halves} טבלאות שנפתרו חלקית בניסיון הראשון.`}</p>}
+    <>
+      <Score name="ציון התרגול" points={points} total={total} sub={tries.join(', ')}>
+        {halves > 0 && <span className="meta">{halves === 1 ? 'חצי נקודה על טבלה שנפתרה חלקית בניסיון הראשון.' : `חצי נקודה על כל אחת מ-${halves} טבלאות שנפתרו חלקית בניסיון הראשון.`}</span>}
+      </Score>
       {weak.length > 0 && (
-        <p>
-          <strong>כדאי לחזור על</strong>: <Inline text={weak.join(' · ')} />
-        </p>
+        <li className="map-lesson">
+          <span className="map-text">
+            <span className="map-title">כדאי לחזור על</span>
+            <span className="meta">
+              <Inline text={weak.join(' · ')} />
+            </span>
+          </span>
+        </li>
       )}
-    </div>
+    </>
   )
 }
+
+const Score = ({ name, points, total, sub, children }: { name: string; points: number; total: number; sub?: string; children?: ReactNode }) => (
+  <li className="map-lesson" role="status">
+    <span className="map-text">
+      <span className="map-title">{name}</span>
+      {sub && <span className="meta">{sub}</span>}
+      {children}
+    </span>
+    <span className={`score-num${points >= Math.ceil(total * 0.8) ? ' good' : ''}`}>
+      {points}/{total}
+    </span>
+  </li>
+)
 
 /** At the end of a lesson the answer log goes to Claude by itself (when a send key is saved). */
 function AutoSend() {
@@ -98,46 +109,37 @@ export function Done({ lesson }: { lesson: Lesson }) {
   const unit = getUnit(lesson.unitId)
   const unitEnd = isLastInUnit(lesson) && unit && unit.number > 0
   const q = p.quiz[lesson.id]
+  const learned = p.completed.includes(lesson.id)
   const unitDone = unit ? unit.lessonIds.filter((id) => p.completed.includes(id)).length : 0
   // The answers stay open to look at after the lesson is over.
   const screens = lessonScreens(lesson)
   const quizAt = p.submitted[lesson.id] ? screens.findIndex((s) => s.kind === 'submit') : -1
   const taskAt = lesson.mode === 'check' && !p.submitted[lesson.id] ? -1 : screens.findIndex((s) => s.kind === 'transfer')
 
+  const hasScore = !!q || (lesson.mode === 'practice' && lesson.questions.length > 0) || taskAt >= 0
+
   return (
     <section className="done" aria-live="polite">
-      {unitEnd ? (
-        <Owl mood="graduate" size={140} line={owlLine('Unit complete!', 'היחידה הושלמה!')} />
-      ) : q && q.last / q.total < 0.8 ? (
-        <Owl mood="encourage" size={140} line={owlLine('Almost there!', 'כמעט!')} />
-      ) : (
-        <Owl mood="celebrate" size={140} line={owlLine('Well done!', 'כל הכבוד!')} />
-      )}
-      <h1>{unitEnd ? `סיימת את יחידה ${unit!.number}` : 'השיעור הושלם'}</h1>
-      <p className="lede">{lesson.title}</p>
-      {q && (
-        <p className="meta">
-          ציון המבדק {q.last}/{q.total}
-          {q.attempts > 1 ? ` · מיטבי ${q.best}/${q.total}` : ''}
-        </p>
-      )}
-      {lesson.mode === 'practice' && <PracticeScore lesson={lesson} />}
-      {(quizAt >= 0 || taskAt >= 0) && (
-        <nav className="look-again" aria-label="צפייה חוזרת">
-          {quizAt >= 0 && (
-            <button className="btn block" onClick={() => go(`lesson/${lesson.id}/${quizAt}`)}>
-              לשאלות המבדק ולתשובות
-            </button>
-          )}
-          {taskAt >= 0 && (
-            <button className="btn block" onClick={() => go(`lesson/${lesson.id}/${taskAt}`)}>
-              למשימת היישום ולפתרון
-            </button>
-          )}
-        </nav>
+      <header className="done-head">
+        <Owl mood={unitEnd ? 'graduate' : q && q.last / q.total < 0.8 ? 'encourage' : 'celebrate'} size={86} />
+        <div>
+          <h1>{unitEnd ? `סיימת את יחידה ${unit!.number}` : 'השיעור הושלם'}</h1>
+          <p className="meta">
+            {lesson.number}. {lesson.title}
+          </p>
+        </div>
+      </header>
+      {hasScore && (
+        <div className="map-unit">
+          <Rows>
+            {q && <Score name="ציון המבדק" points={q.last} total={q.total} sub={q.attempts > 1 ? `מיטבי ${q.best}/${q.total}` : undefined} />}
+            {lesson.mode === 'practice' && <PracticeScore lesson={lesson} />}
+            {quizAt >= 0 && <RowLink to={href(`lesson/${lesson.id}/${quizAt}`)} title="לשאלות המבדק ולתשובות" />}
+            {taskAt >= 0 && <RowLink to={href(`lesson/${lesson.id}/${taskAt}`)} title="למשימת היישום ולפתרון" />}
+          </Rows>
+        </div>
       )}
       <AutoSend />
-      <AskTeacher lesson={lesson} screen={null} />
       {/* A test is already recall, so only a practice lesson asks for a summary. */}
       {lesson.mode === 'practice' ? <RecallSummary key={lesson.id} lesson={lesson} /> : <SummaryCard lesson={lesson} />}
       {unitEnd && (
@@ -152,28 +154,29 @@ export function Done({ lesson }: { lesson: Lesson }) {
         </div>
       )}
       {unitEnd && <ReinforceOffer unit={unit!} />}
-      <div className="done-actions">
-        {next && (
+      {next && (
+        <section className="card" aria-labelledby="done-next">
+          <p className="eyebrow" id="done-next">השיעור הבא</p>
+          <h2>
+            {next.number}. {next.title}
+          </h2>
           <button className="btn primary block" onClick={() => go(`lesson/${next.id}/0`)}>
-            לשיעור {next.number}: {next.title}
+            להתחיל
           </button>
-        )}
-        <button className="btn block" onClick={() => go('syllabus')}>
-          למפת הקורס
+        </section>
+      )}
+      <div className="done-ways">
+        <button className="btn" onClick={() => go('syllabus')}>
+          מפת הקורס
         </button>
-        <button className="btn block" onClick={() => goApp('')}>
+        <AskTeacher lesson={lesson} screen={null} />
+        <button className="btn" onClick={() => goApp('')}>
           לבית
         </button>
-        {p.completed.includes(lesson.id) ? (
-          <button className="link center" onClick={() => setCompleted(lesson.id, false)}>
-            ביטול הסימון ״נלמד״
-          </button>
-        ) : (
-          <button className="link center" onClick={() => setCompleted(lesson.id, true)}>
-            סמן שוב כנלמד
-          </button>
-        )}
       </div>
+      <button className="link center" onClick={() => setCompleted(lesson.id, !learned)}>
+        {learned ? 'ביטול הסימון ״נלמד״' : 'סמן שוב כנלמד'}
+      </button>
     </section>
   )
 }

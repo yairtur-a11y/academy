@@ -4,7 +4,7 @@ import { setSummary, useProgress, currentCourseId } from '../storage/progress'
 import { Inline } from '../ui/Text'
 import { Empty } from '../ui/Owl'
 import { answersReachReview, recordOpenAnswer } from '../teacher/review-channel'
-import { RECALL_PROMPT, recallItem } from '../teacher/review-channel-core.ts'
+import { recallItem } from '../teacher/review-channel-core.ts'
 import { CardFeedback } from '../teacher/Feedback'
 import { BackBar, href } from '../ui/ui'
 
@@ -60,16 +60,16 @@ export function RecallSummary({ lesson }: { lesson: Lesson }) {
   }
   return (
     <div className="card recall-summary">
-      <p className="eyebrow">סיכום מהזיכרון</p>
-      <p>{RECALL_PROMPT}</p>
+      <h2>מה הרעיון המרכזי של השיעור?</h2>
+      <p className="meta">משפט או שניים, בלי להציץ</p>
       <textarea className="writing" dir="auto" rows={3} maxLength={4000} value={text} aria-label="הסיכום שלך" onChange={(e) => setText(e.target.value)} />
       {!answersReachReview() && <p className="meta">הסיכום יישמר, אבל לא יישלח לבדיקה.</p>}
       <div className="recall-actions">
         <button className="btn primary" disabled={!text.trim()} onClick={submit}>
-          כתבתי, הצג את עיקרי השיעור
+          להציג את עיקרי השיעור
         </button>
         <button className="link" onClick={() => setSkipped(true)}>
-          דלג והצג
+          לדלג
         </button>
       </div>
     </div>

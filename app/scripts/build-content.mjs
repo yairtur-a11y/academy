@@ -784,7 +784,7 @@ for (const { id, meta, units, lessons, glossary, pathways, interludes, interlude
   // A short lesson list, so the academy home can show progress and the next lesson without loading the course.
   const index = lessons.map((l) => ({ id: l.id, number: l.number, title: l.title, subtitle: l.subtitle, minutes: l.minutes, level: l.level, mode: l.mode, q: l.questions.length, r: l.reviewQuestions.length, s: l.explain.length }))
   if (meta.status === 'published') searchIndex.push(searchCourse({ id, lessons, glossary }))
-  catalog.push({ id, ...meta, lessons: lessons.length, units: units.length, index, terms: glossary.map((g) => g.term), exams: exams.map((e) => ({ id: e.id, title: e.title, from: e.from, to: e.to })) })
+  catalog.push({ id, ...meta, lessons: lessons.length, units: units.length, index, terms: glossary.map((g) => g.term), exams: exams.map((e) => ({ id: e.id, title: e.title, from: e.from, to: e.to, minutes: e.minutes })) })
   console.log(
     `${id}: ${lessons.length} lessons, ${q} questions, ${units.length} units, ${glossary.length} glossary terms${meta.status === 'published' ? '' : ` (${meta.status})`}`,
   )

@@ -2,88 +2,83 @@ import { useState } from 'react'
 import { continuePoint, courseMeta, exams, getLesson, lessons, timeline, units, type Unit } from '../content'
 import { useProgress } from '../storage/progress'
 import { ContinueCard, dueIn } from './Academy'
-import { badge, questionsLeft } from '../practice/due-core'
-import { Owl, owlLine } from '../ui/Owl'
-import { ExamLine, ExamNote, ExamTiles } from '../practice/Exam'
-import { ReinforceRow, useReinforceStatus } from '../practice/Reinforce'
-import { HomeButton, HomeOwl, SettingsButton, go, href } from '../ui/ui'
+import { examState, openSitting } from '../practice/exam-core'
+import { ExamLine, ExamNote } from '../practice/Exam'
+import { useReinforceReady, useReinforceStatus } from '../practice/Reinforce'
+import { Icon, RowLink, Rows, type IconName } from '../ui/Rows'
+import { HomeButton, SettingsButton, href } from '../ui/ui'
 
 export function Home() {
   const p = useProgress()
   const done = p.completed.length
-  const pct = Math.round((done / lessons.length) * 100)
   const due = dueIn(courseMeta)
-  const notes = Object.values(p.notes).filter((t) => t.trim()).length
-
+  const tools: { to: string; icon: IconName; name: string }[] = [
+    { to: 'glossary', icon: 'book', name: 'מילון' },
+    { to: 'summaries', icon: 'lines', name: 'סיכומים' },
+    { to: 'notes', icon: 'pen', name: 'הערות' },
+    ...(timeline ? [{ to: 'timeline', icon: 'time' as const, name: 'ציר הזמן' }] : []),
+  ]
   return (
     <main className="page home">
-      <header className="academy-band course-band">
-        <a className="band-back" href="#/">
-          <HomeOwl />
-          כל הקורסים
-        </a>
+      <header className="topbar">
+        <HomeButton top />
         <SettingsButton />
-        <Owl
-          mood="curious"
-          size={96}
-          line={done || continuePoint(lessons, p)?.inProgress ? owlLine("Let's keep going.", 'ממשיכים?') : owlLine('Ready to learn?', 'מוכנים להתחיל?')}
-        />
-        {courseMeta.kind && <p className="band-kind">{courseMeta.kind}</p>}
-        <h1>{courseMeta.title}</h1>
       </header>
-      {courseMeta.description && <p className="lede course-lede">{courseMeta.description}</p>}
-
-      <ContinueCard courseId={courseMeta.id} index={lessons} />
-
+      <h1>{courseMeta.title}</h1>
       <section className="progress-summary" aria-label="התקדמות">
-        <div className="bar" role="progressbar" aria-valuenow={done} aria-valuemin={0} aria-valuemax={lessons.length}>
-          <span style={{ inlineSize: `${pct}%` }} />
-        </div>
         <p className="meta">
-          {done} מתוך {lessons.length} שיעורים הושלמו
+          {done} מתוך {lessons.length} שיעורים
         </p>
+        <div className="bar" role="progressbar" aria-valuenow={done} aria-valuemin={0} aria-valuemax={lessons.length}>
+          <span style={{ inlineSize: `${Math.round((done / lessons.length) * 100)}%` }} />
+        </div>
       </section>
 
-      <button className="btn block" onClick={() => go('syllabus')}>
-        מפת הקורס וכל השיעורים
-      </button>
+      <ContinueCard courseId={courseMeta.id} index={lessons} />
+      <div className="map-unit">
+        <Rows>
+          <RowLink to={href('syllabus')} icon="map" title="מפת הקורס" sub={exams.length ? 'כל השיעורים והמבחנים' : 'כל השיעורים'} />
+        </Rows>
+      </div>
 
-      {units.map((u) => (
-        <ReinforceRow key={u.id} unit={u} />
-      ))}
+      <Waiting due={due} />
 
-      <ExamTiles />
-
-      <nav className="tools" aria-label="כלי למידה">
-        <a href={href('review')} className="tool-tile">
-          <span className="tool-icon" aria-hidden="true">↻</span>
-          <span className="tool-name">תרגול יומי</span>
-          <span className="meta">{due > 0 ? questionsLeft(due) : 'אין שאלות להיום'}</span>
-          {due > 0 && <span className="badge" aria-hidden="true">{badge(due)}</span>}
-        </a>
-        <a href={href('glossary')} className="tool-tile">
-          <span className="tool-icon" aria-hidden="true">א</span>
-          <span className="tool-name">מילון</span>
-          <span className="meta">מונחי הקורס</span>
-        </a>
-        <a href={href('summaries')} className="tool-tile">
-          <span className="tool-icon" aria-hidden="true">≡</span>
-          <span className="tool-name">סיכומים</span>
-          <span className="meta">עיקרי כל שיעור</span>
-        </a>
-        <a href={href('notes')} className="tool-tile">
-          <span className="tool-icon" aria-hidden="true">✎</span>
-          <span className="tool-name">הערות</span>
-          <span className="meta">{notes ? `${notes} הערות` : 'ההערות שלך'}</span>
-        </a>
-        {timeline && (
-          <a href={href('timeline')} className="tool-tile tile-wide">
-            <span className="tool-name">ציר הזמן</span>
-            <span className="meta">מי חי מתי, ולמי הוא הגיב</span>
+      <h2 className="group-h">עזרים</h2>
+      <nav className={`tools${tools.length === 4 ? ' four' : ''}`} aria-label="עזרים">
+        {tools.map((t) => (
+          <a key={t.to} href={href(t.to)} className="tool-tile">
+            <span className="tool-icon">
+              <Icon name={t.icon} size={22} />
+            </span>
+            <span className="tool-name">{t.name}</span>
           </a>
-        )}
+        ))}
       </nav>
     </main>
+  )
+}
+
+/** What can be done now besides the next lesson: an exam whose clock is running, the daily practice, reinforcement. */
+function Waiting({ due }: { due: number }) {
+  const p = useProgress()
+  const running = exams.filter((e) => openSitting(examState(p.tools, e.id)))
+  const weak = useReinforceReady()
+  if (!due && !running.length && !weak.length) return null
+  return (
+    <>
+      <h2 className="group-h">מחכה לך</h2>
+      <div className="map-unit">
+        <Rows>
+          {running.map((e) => (
+            <RowLink key={e.id} to={href(`exam/${e.id}`)} icon="exam" title={e.title} sub="בתהליך" go="להמשיך" />
+          ))}
+          {due > 0 && <RowLink to={href('review')} icon="again" title="תרגול יומי" sub={due === 1 ? 'שאלה אחת' : `${due} שאלות`} go="להתחיל" />}
+          {weak.map((x) => (
+            <RowLink key={x.unit.id} to={href(`reinforce/${x.unit.id}`)} mark={x.unit.number || '↻'} title={x.title} sub={x.text} go="להתחיל" />
+          ))}
+        </Rows>
+      </div>
+    </>
   )
 }
 

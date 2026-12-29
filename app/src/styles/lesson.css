@@ -1,11 +1,11 @@
 /* ---------- home ---------- */
 .continue h2 { margin: 0.3em 0 0.1em; }
 .continue .btn { margin-block-start: 14px; }
-.lesson-num { color: var(--ink-2); font-weight: 500; }
 
 .bar { block-size: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
 .bar span { display: block; block-size: 100%; background: var(--accent); border-radius: 99px; }
-.progress-summary { margin-block: 8px 24px; }
+.progress-summary { margin-block: 0 16px; }
+.progress-summary .meta { margin: 2px 0 8px; }
 
 /* ---------- syllabus ---------- */
 
@@ -144,11 +144,8 @@ td.num { font-variant-numeric: tabular-nums; }
 .principle-list { padding-inline-start: 1.2em; }
 .principle-list li + li { margin-block-start: 0.2em; }
 
-.score { text-align: center; }
-.score.good { background: var(--right-soft); border-color: transparent; }
-.score.warn { background: var(--warn-soft); border-color: transparent; }
-.score-num { font-size: 2rem; font-weight: 800; margin: 0; font-variant-numeric: tabular-nums; }
-.score p { margin-block: 4px; }
+.score-num { flex: none; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.score-num.good { color: var(--right); }
 
 /* writing */
 .write-label { display: block; font-weight: 600; margin-block: 16px 6px; }
@@ -184,9 +181,13 @@ td.num { font-variant-numeric: tabular-nums; }
 .nav-hint { flex-basis: 100%; margin: 0; text-align: center; font-size: 0.8rem; color: var(--ink-2); }
 
 /* done */
-.done { text-align: center; padding-block-start: 40px; }
-.unit-summary { text-align: start; }
-.done-actions { display: flex; flex-direction: column; gap: 10px; margin-block-start: 24px; }
+.done { padding-block-start: 20px; }
+.done-head { display: flex; align-items: center; gap: 14px; margin-block-end: 14px; }
+.done-head h1, .done-head p { margin: 0; }
+.done .card h2 { margin: 0 0 10px; font-size: 1.1rem; }
+.done-ways { display: flex; gap: 10px; margin-block: 14px 8px; }
+.done-ways > * { flex: 1 1 0; margin: 0; }
+.done-ways .btn { inline-size: 100%; block-size: 100%; padding: 6px; min-block-size: 48px; justify-content: center; font-size: 0.88rem; }
 
 .banner {
   display: flex; gap: 12px; align-items: center; justify-content: space-between;
@@ -267,7 +268,10 @@ bdi { unicode-bidi: isolate; }
 
 /* ---------- learning tools ---------- */
 
-.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block: 20px 8px; }
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-block: 8px; }
+.tools.four { grid-template-columns: 1fr 1fr; }
+.tools .tool-tile { align-items: center; justify-content: center; gap: 4px; padding: 12px 6px; min-block-size: 76px; }
+.tools .tool-icon { color: var(--accent); }
 .tool-tile {
   position: relative; display: flex; flex-direction: column; gap: 2px;
   padding: 14px; min-block-size: 96px; border-radius: var(--radius);
@@ -290,11 +294,8 @@ bdi { unicode-bidi: isolate; }
   border-radius: var(--r-m); border: 1.5px solid var(--line); background: var(--surface); font-size: 1rem;
 }
 .search:focus { outline: none; border-color: var(--accent); }
-.glossary { margin: 8px 0; }
-.g-entry { padding-block: 14px; border-block-end: 1px solid var(--line); }
-.g-entry dt { font-weight: 700; font-size: 1.1rem; }
-.g-entry dd { margin: 4px 0 0; }
-.g-entry .prose p { margin-block-end: 0.5em; }
+.g-name { flex-flow: row wrap; align-items: baseline; gap: 0 8px; }
+.g-name + .meta { flex: none; }
 .en { font-weight: 500; font-size: 0.85em; color: var(--ink-2); }
 
 .term {
@@ -308,7 +309,6 @@ bdi { unicode-bidi: isolate; }
 
 .summary ul, .summary-list { padding-inline-start: 1.2em; margin: 6px 0 4px; }
 .summary li, .summary-list li { margin-block-end: 0.4em; }
-.done .summary { text-align: start; }
 .unit-title { display: flex; flex-direction: column; margin-block: 8px; }
 
 .segmented { display: flex; gap: 4px; padding: 4px; border-radius: var(--r-m); background: var(--surface-2); margin-block: 8px 12px; }

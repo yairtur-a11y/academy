@@ -143,7 +143,7 @@ export type CourseMeta = {
   index: (LessonInfo & { q: number; r: number; s: number })[]
   /** The glossary's terms, by name: a term saved for review is counted without loading the course. */
   terms: string[]
-  exams: Pick<Exam, 'id' | 'title' | 'from' | 'to'>[]
+  exams: Pick<Exam, 'id' | 'title' | 'from' | 'to' | 'minutes'>[]
 }
 
 export type LessonInfo = Pick<Lesson, 'id' | 'number' | 'title' | 'minutes' | 'level' | 'mode'>

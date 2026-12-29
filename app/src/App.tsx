@@ -23,7 +23,7 @@ import { DeskBar } from './ui/DeskBar'
 import { Home, Syllabus } from './screens/CourseHome'
 import { useIsAnswering } from './ui/ui'
 
-// Hash routes: #/ (academy home) · #/courses · #/practice[/daily|/free|/exams] · #/feedback[/<answer>|/report|/questions|/ask-<exchange>] · #/settings[/display|/learn|/sync|/advanced] · #/search[/<course>[/<words>]], and inside a course (#/<course>/…):
+// Hash routes: #/ (academy home) · #/courses · #/practice[/exams] · #/feedback[/<answer>|/report|/questions|/ask-<exchange>] · #/settings[/display|/learn|/sync|/advanced] · #/search[/<course>[/<words>]], and inside a course (#/<course>/…):
 //   #/<course> · /syllabus · /glossary · /timeline · /summaries · /notes · /review · /free · /reinforce/<unit>
 //   /lesson/<id>/<step>[/find/<section>/<words>] · /lesson/<id>/done · /exam/<id> · /exam/<id>/<a|b>/<part>
 function useRoute() {

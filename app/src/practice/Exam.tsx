@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { QuestionCard } from '../lesson/LessonQuestions'
 import { CardFeedback } from '../teacher/Feedback'
-import { courseQuestions, exams, findQuestion, getLesson, isAnswered, lessons, units, type Lesson } from '../content'
+import { courseMeta, courseQuestions, findQuestion, getLesson, isAnswered, lessons, units, type Lesson } from '../content'
 import {
   PASS,
   SITTING_LABEL,
@@ -33,6 +33,7 @@ import { QuestionFold, type FoldState } from '../lesson/QuestionFold'
 import { LoneQuestion } from './Review'
 import { QuizTable, logTableAnswer } from '../lesson/TruthTable'
 import { tableMarks, tableOutcomes } from '../lesson/table-marks.ts'
+import { Icon, RowFold, RowLink, Rows } from '../ui/Rows'
 import { BackBar, go, goApp, href, useAnswering } from '../ui/ui'
 
 const partsOf = (exam: Exam, id: SittingId) => exam.sittings.find((s) => s.id === id)!.parts
@@ -142,8 +143,8 @@ function Preparation({ exam }: { exam: Exam }) {
   return (
     <main className="page exam">
       <BackBar title={exam.title} />
-      <p className="lede">
-        המבחן בודק את מה שלמדת בשיעורים {exam.from}-{exam.to}, בשאלות חדשות.
+      <p className="meta exam-about">
+        {courseMeta.title} · שיעורים {exam.from}-{exam.to}
       </p>
 
       {done.map((x) => (
@@ -166,82 +167,106 @@ function Preparation({ exam }: { exam: Exam }) {
 
       {!open && next && (
         <>
-          <section aria-labelledby="exam-what">
-            <h2 id="exam-what">מה יש במבחן</h2>
-            <ul className="exam-parts">
-              {parts.map((x) => (
-                <li key={x.title}>
-                  <span>{x.title}</span>
-                  <span className="meta">{x.points} נקודות</span>
-                </li>
-              ))}
-            </ul>
+          <ul className="exam-facts">
+            <Fact n={exam.minutes} name="דקות" />
+            <Fact n={parts.length} name={parts.length === 1 ? 'חלק' : 'חלקים'} />
+            <Fact n={PASS} name="ציון עובר" />
+          </ul>
+          <section className="card" aria-labelledby="exam-before">
+            <h2 id="exam-before">לפני שמתחילים</h2>
             <ul className="exam-rules">
-              <li>המבחן נמשך {exam.minutes} דקות. השעון ממשיך לרוץ גם אם יוצאים מהאפליקציה, ולכן כדאי להתחיל רק כשיש לך זמן פנוי.</li>
-              <li>במהלך המבחן אפשר לעבור בין החלקים ולשנות תשובות. ההסברים מוצגים רק אחרי ההגשה.</li>
-              <li>כשהזמן נגמר, המבחן מוגש אוטומטית, עם התשובות שכבר מילאת.</li>
-              {typed && <li>שגיאת כתיב קטנה בדרך כלל לא נחשבת טעות.</li>}
-              {writing ? (
-                <>
-                  <li>אחרי ההגשה מוצג מיד הציון של השאלות הסגורות.</li>
-                  <li>
-                    את שאלות הכתיבה תבדוק בעצמך מול תשובה לדוגמה, ותקבל ציון זמני.
-                    {answersReachReview() ? ' הציון הסופי נקבע אחרי בדיקה של מה שכתבת.' : ''}
-                  </li>
-                  <li>ציון עובר הוא {PASS}.</li>
-                </>
-              ) : (
-                <li>הציון מוצג מיד, וציון עובר הוא {PASS}.</li>
-              )}
-              <li>אם יהיו לך טעויות, תקבל רשימה של שיעורים שכדאי לחזור אליהם. אפשר להמשיך ללמוד בכל מקרה.</li>
-              <li>{next === 'a' ? 'אחרי מועד א׳ אפשר לגשת גם למועד ב׳, עם שאלות אחרות.' : 'זה המועד האחרון של המבחן.'}</li>
+              <li>השעון ממשיך לרוץ גם אם יוצאים מהאפליקציה.</li>
+              <li>אפשר לעבור בין החלקים ולשנות תשובות עד ההגשה.</li>
+              <li>כשהזמן נגמר, המבחן מוגש לבד.</li>
+              {next === 'b' && <li>זה המועד האחרון של המבחן.</li>}
+              {left.length > 5 && <li>נשאר לך לסיים {left.length} מתוך השיעורים שבמבחן. כדאי לסיים אותם קודם.</li>}
             </ul>
+            <button
+              className="btn primary block"
+              onClick={() => {
+                startSitting(exam.id, next)
+                go(`exam/${exam.id}/${next}/0`)
+              }}
+            >
+              להתחיל את {SITTING_LABEL[next]}
+            </button>
           </section>
 
-          <section aria-labelledby="exam-prep">
-            <h2 id="exam-prep">איך להתכונן</h2>
-            <div className="prose">
-              <Blocks blocks={exam.prep} />
-            </div>
-            {left.length > 0 && (
-              <>
-                <p>
-                  {left.length === 1 ? 'נשאר לך לסיים שיעור אחד מתוך השיעורים שבמבחן' : `נשאר לך לסיים ${left.length} מתוך השיעורים שבמבחן`}
-                  {left.length > 5 ? '. כדאי לסיים אותם לפני שניגשים.' : ':'}
-                </p>
-                {left.length <= 5 && <LessonLinks items={left.map((l) => ({ l }))} />}
-              </>
-            )}
-            {weak.length > 0 && (
-              <>
-                <p>בשיעורים האלה היו לך טעויות בתרגול או במבדק, ולכן כדאי להתחיל בהם את החזרה:</p>
-                <LessonLinks items={weak.map(({ l, n }) => ({ l, note: n === 1 ? 'טעות אחת' : `${n} טעויות` }))} />
-              </>
-            )}
-          </section>
-
-          {exam.samples.length > 0 && (
-            <section aria-labelledby="exam-samples">
-              <h2 id="exam-samples">שאלות לדוגמה</h2>
-              <p className="meta">השאלות האלה לא מופיעות במבחן, והן לא נכנסות לציון.</p>
-              {exam.samples.map((q, i) => (
-                <Sample key={q.id} q={q} n={i + 1} total={exam.samples.length} />
-              ))}
-            </section>
-          )}
-
-          <button
-            className="btn primary block"
-            onClick={() => {
-              startSitting(exam.id, next)
-              go(`exam/${exam.id}/${next}/0`)
-            }}
-          >
-            להתחיל את {SITTING_LABEL[next]}
-          </button>
+          <h2 className="group-h">להתכונן</h2>
+          <div className="map-unit">
+            <Rows>
+              {left.length > 0 && left.length <= 5 && (
+                <LessonsRow mark={left.length} one="נשאר לסיים את" many={`נשאר לסיים ${left.length} שיעורים`} items={left.map((l) => ({ l }))} />
+              )}
+              {weak.length > 0 && (
+                <LessonsRow
+                  mark={weak.length}
+                  one="כדאי לחזור על"
+                  many={`כדאי לחזור על ${weak.length} שיעורים`}
+                  items={weak.map(({ l, n }) => ({ l, note: n === 1 ? 'טעות אחת' : `${n} טעויות` }))}
+                />
+              )}
+              <RowFold icon="lines" title="נושאי המבחן">
+                <div className="prose">
+                  <Blocks blocks={exam.prep} />
+                </div>
+              </RowFold>
+              {exam.samples.length > 0 && (
+                <RowFold icon="question" title="שאלות לדוגמה" sub={exam.samples.length === 1 ? 'שאלה אחת' : `${exam.samples.length} שאלות`}>
+                  <p className="meta">השאלות האלה לא מופיעות במבחן, והן לא נכנסות לציון.</p>
+                  {exam.samples.map((q, i) => (
+                    <Sample key={q.id} q={q} n={i + 1} total={exam.samples.length} />
+                  ))}
+                </RowFold>
+              )}
+              <RowFold icon="exam" title="חלקי המבחן והניקוד">
+                <ul className="exam-parts">
+                  {parts.map((x) => (
+                    <li key={x.title}>
+                      <span>{x.title}</span>
+                      <span className="meta">{x.points} נקודות</span>
+                    </li>
+                  ))}
+                </ul>
+                <ul className="exam-rules">
+                  {typed && <li>שגיאת כתיב קטנה בדרך כלל לא נחשבת טעות.</li>}
+                  {writing ? (
+                    <>
+                      <li>אחרי ההגשה מוצג מיד הציון של השאלות הסגורות.</li>
+                      <li>
+                        את שאלות הכתיבה תבדוק בעצמך מול תשובה לדוגמה, ותקבל ציון זמני.
+                        {answersReachReview() ? ' הציון הסופי נקבע אחרי בדיקה של מה שכתבת.' : ''}
+                      </li>
+                    </>
+                  ) : (
+                    <li>הציון וההסברים מוצגים מיד אחרי ההגשה.</li>
+                  )}
+                  {next === 'a' && <li>אחרי מועד א׳ אפשר לגשת גם למועד ב׳, עם שאלות אחרות.</li>}
+                </ul>
+              </RowFold>
+            </Rows>
+          </div>
         </>
       )}
     </main>
+  )
+}
+
+const Fact = ({ n, name }: { n: number; name: string }) => (
+  <li className="card">
+    <strong>{n}</strong>
+    <span className="meta">{name}</span>
+  </li>
+)
+
+/** One lesson: a row that opens it. More than one: a row that opens their list. */
+function LessonsRow({ mark, one, many, items }: { mark: number; one: string; many: string; items: { l: Lesson; note?: string }[] }) {
+  const [first] = items
+  if (items.length === 1) return <RowLink to={href(`lesson/${first.l.id}/0`)} mark={mark} title={`${one} שיעור ${first.l.number}`} sub={first.note ?? first.l.title} />
+  return (
+    <RowFold mark={mark} title={many}>
+      <LessonLinks items={items} />
+    </RowFold>
   )
 }
 
@@ -679,17 +704,6 @@ function useExamStatus(exam: Exam) {
   return { open: !!openSitting(s), score: best && `ציון ${scoreText(best)}` }
 }
 
-/** The exam's row on the course's home. */
-function ExamRow({ exam }: { exam: Exam }) {
-  const { open, score } = useExamStatus(exam)
-  return (
-    <a className="exam-row" href={href(`exam/${exam.id}`)}>
-      <span className="row-title">{exam.title}</span>
-      <span className="meta">{open ? 'בתהליך' : (score ?? `שיעורים ${exam.from}-${exam.to}, ${exam.minutes} דקות`)}</span>
-    </a>
-  )
-}
-
 /** What the unit's card on the course map says about its exam, also when the card is closed. */
 export function ExamNote({ exam }: { exam: Exam }) {
   const { open, score } = useExamStatus(exam)
@@ -707,9 +721,7 @@ export function ExamLine({ exam }: { exam: Exam }) {
   return (
     <a className="map-lesson" href={href(`exam/${exam.id}`)}>
       <span className="map-num map-icon">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M8 4h8v3H8zM8 5H5v16h14V5h-3M9 14l2 2 4-4" />
-        </svg>
+        <Icon name="exam" />
       </span>
       <span className="map-text">
         {exam.title}
@@ -721,14 +733,3 @@ export function ExamLine({ exam }: { exam: Exam }) {
     </a>
   )
 }
-
-/** The exams of the course, on its home screen. */
-export const ExamTiles = () =>
-  exams.length === 0 ? null : (
-    <section className="exam-tiles" aria-label="מבחנים">
-      <h2>מבחנים</h2>
-      {exams.map((e) => (
-        <ExamRow key={e.id} exam={e} />
-      ))}
-    </section>
-  )

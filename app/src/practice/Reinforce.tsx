@@ -2,19 +2,20 @@
 // the section of the lesson that teaches it, and two other questions. The app puts it together from the marks in the lessons, so it
 // exists only in courses that were marked. It is an offer: nothing waits for it, and it is not one of the course's lessons.
 import { useEffect, useState } from 'react'
-import { courseQuestions, findQuestion, getLesson, lessons, reinforce, type Question, type Unit } from '../content'
+import { courseQuestions, findQuestion, getLesson, lessons, reinforce, units, type Question, type Unit } from '../content'
 import { FeedbackItem } from '../teacher/Feedback'
 import { autoSendLog, lastAnswered } from '../storage/log'
-import { currentCourseId, reinforceSkill, skipSkill, today, useProgress } from '../storage/progress'
+import { currentCourseId, reinforceSkill, skipSkill, today, useProgress, type Progress } from '../storage/progress'
 import { attemptsIn, EXAMPLE, recordsOf, ROUND_SKILLS, roundQuestions, SECTIONS_SHOWN, sectionsFor, unitOver, weakSkills, withoutExercises, type Mistake, type ReinforceSkill, type TeachingSection, type WeakSkill } from './reinforce-core.ts'
 import { answersWaiting, useReviewInbox } from '../teacher/review-channel'
+import type { ReviewInbox } from '../teacher/review-channel-core.ts'
 import { reviewContext } from './review-select.ts'
 import { syncProgress } from '../storage/sync'
 import { tableMarks } from '../lesson/table-marks.ts'
 import { Blocks, Inline, ltr, OptionWhy, Principle } from '../ui/Text'
 import { LoneQuestion } from './Review'
 import { QuizTable } from '../lesson/TruthTable'
-import { BackBar, go, goApp, href, useAnswering } from '../ui/ui'
+import { BackBar, go, goApp, useAnswering } from '../ui/ui'
 
 const isRight = (q: Question, choice: string | undefined) =>
   q.type === 'choice' ? choice === q.answerId : !tableMarks(q, choice).includes(false)
@@ -29,9 +30,7 @@ const planOf = (unit: Unit) => reinforce.find((r) => r.unit === unit.id)
 type Item = { weak: WeakSkill; plan: ReinforceSkill; questions: string[] }
 
 /** What the lesson of this unit holds now; null when none was prepared, or the unit is not over. */
-function useReinforce(unit: Unit) {
-  const p = useProgress()
-  const inbox = useReviewInbox()
+function reinforcementOf(unit: Unit, p: Progress, inbox: ReviewInbox) {
   const plan = planOf(unit)
   if (!plan || !unitOver(unit, lessons, p)) return null
   const course = currentCourseId() ?? ''
@@ -52,6 +51,7 @@ function useReinforce(unit: Unit) {
     inbox,
   }
 }
+const useReinforce = (unit: Unit) => reinforcementOf(unit, useProgress(), useReviewInbox())
 
 const titleOf = (unit: Unit) => (unit.number === 0 ? 'שיעור חיזוק - מבוא' : `שיעור חיזוק - יחידה ${unit.number}`)
 const topics = (n: number) => (n === 1 ? 'נושא אחד לחיזוק' : n === 2 ? 'שני נושאים לחיזוק' : `${n} נושאים לחיזוק`)
@@ -69,16 +69,14 @@ export function useReinforceStatus(unit: Unit) {
   return { ready, text: ready ? topics(r.now.length) : r.later.length ? 'סבב נוסף מחר' : r.practised ? 'הושלם' : r.waiting ? 'מחכה למשוב' : 'אין מה לחזק כרגע' }
 }
 
-/** The lesson's row on the course's home, while there is something to strengthen. */
-export function ReinforceRow({ unit }: { unit: Unit }) {
-  const status = useReinforceStatus(unit)
-  if (!status?.ready) return null
-  return (
-    <a className="exam-row" href={href(`reinforce/${unit.id}`)}>
-      <span className="row-title">{titleOf(unit)}</span>
-      <span className="meta">{status.text}</span>
-    </a>
-  )
+/** The units with something to strengthen now, for the course's home. */
+export function useReinforceReady() {
+  const p = useProgress()
+  const inbox = useReviewInbox()
+  return units.flatMap((unit) => {
+    const n = reinforcementOf(unit, p, inbox)?.now.length
+    return n ? [{ unit, title: titleOf(unit), text: topics(n) }] : []
+  })
 }
 
 /** After the unit's test: what to strengthen, or that the unit is solid. */

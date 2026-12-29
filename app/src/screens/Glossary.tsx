@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { getLesson, getTerm, glossary, type Lesson } from '../content'
 import { Blocks } from '../ui/Text'
+import { Rows } from '../ui/Rows'
 import { BackBar, Sheet, go, href, openTerm, useOpenTerm } from '../ui/ui'
 
 // ---------- glossary ----------
@@ -77,27 +78,39 @@ export function GlossaryPage({ term }: { term?: string }) {
       <p className="meta">
         {list.length} מונחים{needle ? ' נמצאו' : ''}
       </p>
-      <dl className="glossary">
-        {list.map((g) => (
-          <div key={g.term} className="g-entry">
-            <dt>
-              <span className="g-term">{g.term}</span>{' '}
-              <bdi dir="ltr" className="en">
-                {g.en}
-              </bdi>
-            </dt>
-            <dd>
-              <div className="prose">
-                <Blocks blocks={g.blocks} />
-              </div>
-              <a className="btn small go" href={href(`lesson/${g.lessonId}/0`)}>
-                שיעור {g.lesson}: {getLesson(g.lessonId)?.title}
-              </a>
-              <AppearsIn ids={g.appearsIn} />
-            </dd>
-          </div>
-        ))}
-      </dl>
+      {list.length > 0 && (
+        <div className="map-unit">
+          <Rows>
+            {list.map((g) => (
+              <li key={g.term}>
+                <details className="row-open" open={g.term === term || list.length === 1}>
+                  <summary className="map-lesson">
+                    <span className="map-text g-name">
+                      <span className="map-title">{g.term}</span>
+                      <bdi dir="ltr" className="en">
+                        {g.en}
+                      </bdi>
+                    </span>
+                    <span className="meta">שיעור {g.lesson}</span>
+                    <span className="map-arrow" aria-hidden="true">
+                      ⌄
+                    </span>
+                  </summary>
+                  <div className="row-open-body">
+                    <div className="prose">
+                      <Blocks blocks={g.blocks} />
+                    </div>
+                    <a className="btn small go" href={href(`lesson/${g.lessonId}/0`)}>
+                      שיעור {g.lesson}: {getLesson(g.lessonId)?.title}
+                    </a>
+                    <AppearsIn ids={g.appearsIn} />
+                  </div>
+                </details>
+              </li>
+            ))}
+          </Rows>
+        </div>
+      )}
     </main>
   )
 }
