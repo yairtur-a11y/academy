@@ -1,16 +1,16 @@
 // The screens of the academy, outside any course: the home (#/), the courses (#/courses), the practice of all
 // courses (#/practice), and the bar at the bottom that leads to them and to the feedback (#/feedback).
 // They show what can be done now. A day without learning is fine: no streaks, no daily goal, no reproach.
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { catalog, continuePoint, type CourseMeta, type LessonInfo, APP_NAME } from '../content'
 import { badge, canShow, questionsLeft } from '../practice/due-core'
 import { examState, openSitting } from '../practice/exam-core'
 import { Empty, Owl } from '../ui/Owl'
 import { dueQuestionIds, lastCourseId, progressIn, useProgress } from '../storage/progress'
-import { unreadCount, useReviewInbox } from '../teacher/review-channel'
+import { checkForReview, unreadCount, useReviewInbox } from '../teacher/review-channel'
 import { unreadReplies, useTeacher } from '../teacher/questions'
 import { useSyncStopped } from '../storage/sync'
-import { BackBar, BackLink, LevelBadge, SettingsButton, goApp } from '../ui/ui'
+import { BackBar, BackLink, HOME_AGAIN, LevelBadge, SettingsButton, goApp, homeAgain } from '../ui/ui'
 
 /** The review items of a course that can be answered now. */
 export function dueIn(c: CourseMeta): number {
@@ -70,9 +70,20 @@ export function AcademyHome() {
   const started = published.filter(isStarted).sort(lastFirst)
   // The course opened last, or another one in the middle when that one is done.
   const current = started.find((c) => continuePoint(c.index, progressIn(c.id))) ?? started[0] ?? published[0]
+  // Pressing home here goes up, looks for new feedback, and draws the screen in again, so the press is seen.
+  const [again, setAgain] = useState(0)
+  useEffect(() => {
+    const on = () => {
+      scrollTo(0, 0)
+      setAgain((n) => n + 1)
+      void checkForReview(true)
+    }
+    addEventListener(HOME_AGAIN, on)
+    return () => removeEventListener(HOME_AGAIN, on)
+  }, [])
   const total = catalog.reduce((n, c) => n + progressIn(c.id).completed.filter((id) => c.index.some((l) => l.id === id)).length, 0)
   return (
-    <main className="page home academy">
+    <main key={again} className={`page home academy${again ? ' again' : ''}`}>
       <header className="academy-band">
         <SettingsButton />
         <Owl mood="welcome" line={started.length ? 'Welcome back!' : 'Ready to learn?'} size={112} />
@@ -315,7 +326,7 @@ export function TabBar({ at, course }: { at: string | null; course?: string }) {
         const n = waits[t.id] ?? 0
         const said = t.id === 'practice' ? questionsLeft(n) : `${n} חדשים`
         return (
-          <a key={t.id} href={`#/${t.id}${t.id === 'search' && course ? `/${course}` : ''}`} aria-current={at === t.id ? 'page' : undefined} aria-label={n ? `${t.name}, ${said}` : t.name}>
+          <a key={t.id} href={`#/${t.id}${t.id === 'search' && course ? `/${course}` : ''}`} aria-current={at === t.id ? 'page' : undefined} onClick={t.id ? undefined : homeAgain} aria-label={n ? `${t.name}, ${said}` : t.name}>
             <span className="tab-art">
               {t.art}
               {n > 0 && (

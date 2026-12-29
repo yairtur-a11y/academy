@@ -17,6 +17,12 @@ export const goApp = (path: string) => {
   location.hash = '#/' + path
 }
 
+/** Home was pressed while the academy home is already open: the address stays the same, so the screen answers by itself. */
+export const HOME_AGAIN = 'academy:home-again'
+export const homeAgain = () => {
+  if (/^#?\/?$/.test(location.hash)) dispatchEvent(new Event(HOME_AGAIN))
+}
+
 /** Link target inside the open course. */
 export const href = (path: string) => '#/' + coursePath(path)
 
@@ -53,7 +59,14 @@ export const HomeOwl = () => <img className="home-owl" src={homeOwl} alt="" widt
  * The address is checked too: a very quick second tap comes before the course home is on screen.
  */
 export const HomeButton = ({ top }: { top?: boolean }) => (
-  <IconButton label="בית" onClick={() => (top || location.hash === href('') ? goApp('') : go(''))}>
+  <IconButton
+    label="בית"
+    onClick={() => {
+      homeAgain()
+      if (top || location.hash === href('')) goApp('')
+      else go('')
+    }}
+  >
     <HomeOwl />
   </IconButton>
 )
