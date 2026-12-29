@@ -205,14 +205,14 @@ registerHooks({
       )
 
     build()
-    const original = snapshot()
+    let original = snapshot()
     // Same output as the real build of the same sources.
     for (const [f, text] of Object.entries(original)) assert.equal(text, readFileSync(join(APP, 'src', 'content', f), 'utf8'), f)
 
     const planFile = join(tmp, 'courses', 'english-2', 'pathways.md')
     writeFileSync(planFile, wrap(plan()))
     build()
-    const withPlan = snapshot()
+    let withPlan = snapshot()
     for (const f of Object.keys(original)) {
       if (f === 'courses/english-2.json') {
         const { pathways, ...rest } = JSON.parse(withPlan[f])
@@ -220,6 +220,20 @@ registerHooks({
         assert.deepEqual(rest, JSON.parse(original[f]))
       } else assert.equal(withPlan[f], original[f], `${f} changed`)
     }
+
+    // Every course was compared, with the plan and without it. The five builds that follow need only the course of the
+    // plan and a small one beside it. (The list of older lessons names courses that are not here any more.)
+    for (const d of readdirSync(join(tmp, 'courses'), { withFileTypes: true }))
+      if (d.isDirectory() && d.name !== 'english-2' && d.name !== 'tools-demo') rmSync(join(tmp, 'courses', d.name), { recursive: true })
+    const baseline = join(tmp, 'courses', 'quality-baseline.json')
+    const rules = JSON.parse(readFileSync(baseline, 'utf8')) as Record<string, { lessons?: string[] }>
+    for (const r of Object.values(rules)) r.lessons = r.lessons?.filter((k) => /^(english-2|tools-demo):/.test(k))
+    writeFileSync(baseline, JSON.stringify(rules))
+    const small = (all: Record<string, string>) => Object.fromEntries(Object.entries(all).filter(([f]) => /(english-2|tools-demo)\.json$/.test(f)))
+    build()
+    assert.deepEqual(small(snapshot()), small(withPlan))
+    original = small(original)
+    withPlan = snapshot()
 
     for (const broken of [
       (p: Plan) => (p.slots[0].lesson = 'u09-l99'),
@@ -242,7 +256,7 @@ registerHooks({
 
     rmSync(planFile)
     build()
-    assert.deepEqual(snapshot(), original)
+    assert.deepEqual(small(snapshot()), original)
   } finally {
     rmSync(tmp, { recursive: true, force: true })
   }

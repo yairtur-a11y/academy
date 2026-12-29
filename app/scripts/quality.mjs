@@ -24,20 +24,26 @@ export function checkBaseline() {
         fail('quality-baseline.json', `${key} now meets "${rule}" (or no longer exists): take it off the list`)
 }
 
+/** The first match, with up to `before` characters that come before it. (Asking the pattern itself for them is many times slower.) */
+const found = (text, pattern, before) => {
+  const m = text.match(pattern)
+  return m && text.slice(Math.max(0, m.index - before), m.index) + m[0]
+}
+
 // Punctuation and layout (docs/teaching-standard.md, סעיפים 4 ו-7). `x` is any built content: a lesson, a glossary.
 export function checkWriting(x, where) {
   const text = JSON.stringify(x)
-  const inside = text.match(/.{0,40}(?<!\.)\.(\*\*)?״/) ?? text.match(/.{0,40}(?<!\.)\.\)(?!\s?[,.;:?!])/)
-  if (inside) ruleBroken('period-inside', where, `the full stop comes after the closing quotation mark or bracket: "${inside[0]}"`)
+  const inside = found(text, /(?<!\.)\.(\*\*)?״/, 40) ?? found(text, /(?<!\.)\.\)(?!\s?[,.;:?!])/, 40)
+  if (inside) ruleBroken('period-inside', where, `the full stop comes after the closing quotation mark or bracket: "${inside}"`)
   // The owner's spelling, 23.12.2026: דו״ח and דו״חות, never דוח.
-  const report = text.match(/.{0,30}(?<![א-ת])[ושכמבלה]{0,4}דוח(ות)?(?![א-ת])/)
-  if (report) ruleBroken('report-spelling', where, `write דו״ח, not דוח: "${report[0]}"`)
+  const report = found(text, /(?<![א-ת])[ושכמבלה]{0,4}דוח(ות)?(?![א-ת])/, 30)
+  if (report) ruleBroken('report-spelling', where, `write דו״ח, not דוח: "${report}"`)
   // A bold word is bold from its first letter: **שמישהו**, not ש**מישהו**.
   const half = text.match(/(?<![א-ת*])[א-ת]{1,3}\*\*(?=[א-ת])[^*]{1,60}\*\*/)
   if (half) ruleBroken('whole-word-bold', where, `a bold word is bold from its first letter: "${half[0]}"`)
   // A reference names the thing: "the second question" alone makes the reader recall which one that was.
-  const ordinal = text.match(/.{0,30}השאלה (הראשונה|השנייה|השלישית)(?!,| היא | שואלת|:| \()/)
-  if (ordinal) ruleBroken('ordinal-reference', where, `say what the question is, not only its number: "${ordinal[0]}"`)
+  const ordinal = found(text, /השאלה (הראשונה|השנייה|השלישית)(?!,| היא | שואלת|:| \()/, 30)
+  if (ordinal) ruleBroken('ordinal-reference', where, `say what the question is, not only its number: "${ordinal}"`)
 }
 /** An exercise: a quoted sentence ends its paragraph, and in a long paragraph the question starts a new one. */
 export function checkExercise(blocks, where) {
