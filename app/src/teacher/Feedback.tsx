@@ -8,7 +8,7 @@ import { Inline, ltr, OptionWhy } from '../ui/Text'
 import { QuestionsLink } from './Teacher'
 import { Empty } from '../ui/Owl'
 import { BackBar, BackLink } from '../ui/ui'
-import { answerById, answerExplain, checkForReview, feedbackFor, markOpened, unreadCount, useReviewInbox } from './review-channel'
+import { answerExplain, answerTo, checkForReview, feedbackFor, markOpened, unreadCount, useReviewInbox } from './review-channel'
 import { explainList, newestFirst, nextUnread, type ExplainEntry, type FeedbackEntry, type Verdict } from './review-channel-core.ts'
 
 const VERDICT: Record<Verdict, string> = {
@@ -65,7 +65,12 @@ export function FeedbackPage({ open }: { open?: string }) {
             למשוב הבא <span aria-hidden="true">←</span>
           </a>
         ) : (
-          <p className="meta">קראת את כל המשובים.</p>
+          <>
+            <p className="meta">קראת את כל המשובים.</p>
+            <a className="btn primary block" href="#/">
+              לבית
+            </a>
+          </>
         )}
       </main>
     )
@@ -89,7 +94,7 @@ export function FeedbackPage({ open }: { open?: string }) {
         <>
           <div className="segmented" role="group" aria-label="אילו משובים להציג">
             <button aria-pressed={onlyNew} onClick={() => setOnlyNew(true)}>
-              לא נקראו{n ? ` (${n})` : ''}
+              חדשים{n ? ` (${n})` : ''}
             </button>
             <button aria-pressed={!onlyNew} onClick={() => setOnlyNew(false)}>
               הכול
@@ -108,7 +113,7 @@ export function FeedbackPage({ open }: { open?: string }) {
               </select>
             </label>
           )}
-          {!report && !list.length && !personal.length && <Empty mood="celebrate">{n ? 'אין כאן משובים שעוד לא קראת.' : 'קראת את הכול.'}</Empty>}
+          {!report && !list.length && !personal.length && <Empty mood="celebrate">{n ? 'אין כאן משובים חדשים.' : 'קראת את הכול.'}</Empty>}
           <ul className="row-list">
             {report && (
               <li>
@@ -247,7 +252,6 @@ function Explanation({ x }: { x: ExplainEntry }) {
 }
 
 export function FeedbackItem({ f }: { f: FeedbackEntry }) {
-  const mine = answerById(f.answer)
   const course = findCourse(f.course)
   return (
     <article className="card feedback-item">
@@ -259,20 +263,24 @@ export function FeedbackItem({ f }: { f: FeedbackEntry }) {
           </a>
         )}
       </div>
+      {/* Always the three parts, open and in this order: days later the learner no longer remembers the question or
+          what they wrote. */}
+      <h2 className="feedback-part">השאלה</h2>
       <div className="prose">
         <Paras text={f.prompt} />
       </div>
-      {/* Open, not folded: days later the learner no longer remembers what they wrote. */}
-      {mine && (
-        <div className="my-answer">
-          <p className="verdict-line">מה שכתבת</p>
-          <Paras text={mine.text} />
-        </div>
-      )}
+      <h2 className="feedback-part">התשובה שלך</h2>
+      <MyAnswer f={f} />
+      <h2 className="feedback-part">המשוב</h2>
       <FeedbackBody f={f} />
       {!!f.skills?.length && f.verdict !== 'good' && <p className="meta">לחיזוק: {f.skills.join(', ')}</p>}
     </article>
   )
+}
+
+function MyAnswer({ f }: { f: FeedbackEntry }) {
+  const mine = answerTo(f)
+  return <div className="my-answer">{mine ? <Paras text={mine} /> : <p>התשובה שכתבת לא נמצאת במכשיר הזה.</p>}</div>
 }
 
 function FeedbackBody({ f }: { f: FeedbackEntry }) {
@@ -284,13 +292,22 @@ function FeedbackBody({ f }: { f: FeedbackEntry }) {
   )
 }
 
-/** Inside a card, under the model answer: the review's feedback on what the learner wrote there, if any. */
-export function CardFeedback({ course, item }: { course: string | null; item: string }) {
+/**
+ * Inside a card, under the model answer: the review's feedback on what the learner wrote there, if any. The card shows
+ * the question; `unseen` when it does not show what was written (it was written on another device), so it is shown here.
+ */
+export function CardFeedback({ course, item, unseen }: { course: string | null; item: string; unseen?: boolean }) {
   const inbox = useReviewInbox()
   const f = course ? feedbackFor(inbox, course, item) : null
   if (!f) return null
   return (
     <div className="card-feedback">
+      {unseen && (
+        <>
+          <p className="interlude-check">מה שכתבת:</p>
+          <MyAnswer f={f} />
+        </>
+      )}
       <p className="interlude-check">משוב על מה שכתבת:</p>
       <FeedbackBody f={f} />
     </div>

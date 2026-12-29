@@ -428,7 +428,7 @@ function CurrentStep({
       {!answered && <Hints step={step} used={hints} onMore={moreHint} />}
 
       <div ref={verdict} aria-live="polite">
-        {answered && <Verdict seq={seq} step={step} value={value} state={state} onState={onState} />}
+        {answered && <Verdict seq={seq} step={step} value={value} state={state} onState={onState} unseen={!written.trim()} />}
       </div>
       {answered && (
         <button
@@ -451,12 +451,15 @@ function Verdict({
   value,
   state,
   onState,
+  unseen,
 }: {
   seq: Sequence
   step: Step
   value: string
   state: SeqState
   onState: (s: Partial<SeqState>) => void
+  /** The card does not show what was written: it was written on another device. */
+  unseen: boolean
 }) {
   if (step.kind === 'choice') {
     const o = step.options.find((x) => x.id === value)
@@ -546,7 +549,7 @@ function Verdict({
           <Inline text={step.escalate} />
         </p>
       )}
-      <CardFeedback course={currentCourseId()} item={`${seq.id}:${step.id}`} />
+      <CardFeedback course={currentCourseId()} item={`${seq.id}:${step.id}`} unseen={unseen} />
     </div>
   )
 }

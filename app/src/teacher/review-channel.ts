@@ -23,6 +23,7 @@ import {
   checkAnswer,
   emptyInbox,
   isDevice,
+  keepMine,
   markOne,
   memoryBody,
   pickExplain,
@@ -30,10 +31,12 @@ import {
   readAnswerList,
   readFile,
   readInbox,
+  readOtherAnswers,
   readRecent,
   RECENT_SCHEMA,
   takeIn,
   unread,
+  withoutMine,
   type Fetch,
   type FeedbackEntry,
   type OpenAnswer,
@@ -173,7 +176,8 @@ export function answersWaiting(i: ReviewInbox, course: string, lessons: string[]
   return [...items.values()].filter((id) => !i.feedback[id]).length
 }
 
-export const answerById = (id: string) => readAnswers().find((a) => a.id === id) ?? null
+/** What the learner wrote: kept beside the feedback, or in this device's own list until then. */
+export const answerTo = (f: FeedbackEntry) => f.mine ?? readAnswers().find((a) => a.id === f.answer)?.text ?? null
 
 /**
  * After "התחלה מחדש" in a course: its open answers and their feedback leave this device, and the next send
@@ -206,7 +210,8 @@ function repo(): Repo | null {
   return key ? { fetch: (u, i) => fetch(u, i), base: BASE, key } : null
 }
 
-type State = { sent?: number; checked?: number; bodies?: Record<string, string>; last?: string }
+/** `sought`: answers that no installation has (too old, or never sent), so they are not looked for again. */
+type State = { sent?: number; checked?: number; bodies?: Record<string, string>; last?: string; sought?: string[] }
 const readState = (): State => safe(() => JSON.parse(localStorage.getItem(STATE) ?? '{}') as State, {})
 const saveState = (s: State) => safe(() => localStorage.setItem(STATE, JSON.stringify(s)), undefined)
 
@@ -340,6 +345,20 @@ function saveInbox(i: ReviewInbox): boolean {
   return ok
 }
 
+/** Puts what the learner wrote beside each feedback: from this device, and what is missing from their other ones. */
+async function bringAnswers(r: Repo) {
+  const put = (answers: OpenAnswer[]) => {
+    const now = loadInbox()
+    const next = keepMine(now, answers)
+    return next === now || saveInbox(next)
+  }
+  put(readAnswers())
+  const sought = readState().sought ?? []
+  if (!withoutMine(loadInbox()).some((id) => !sought.includes(id))) return
+  const others = await readOtherAnswers(r, installId() ?? '')
+  if (put(others)) saveState({ ...readState(), sought: withoutMine(loadInbox()).slice(-200) })
+}
+
 let checking: Promise<string> | null = null
 /** Reads the recent review results and takes in, oldest first, each one not taken in yet. Never throws. */
 export function checkForReview(now = false): Promise<string> {
@@ -392,6 +411,8 @@ export function checkForReview(now = false): Promise<string> {
       saveState({ ...readState(), last: left ? `${result.id}: ${left} of ${result.packs.length} packs left out` : result.id })
       outcome = 'new'
     }
+    // Offline in the middle of this: the feedback is here, and the next check looks for the answers again.
+    await bringAnswers(r).catch(() => {})
     return outcome
   })()
     .catch(() => 'offline')

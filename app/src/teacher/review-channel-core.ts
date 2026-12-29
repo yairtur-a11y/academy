@@ -307,7 +307,8 @@ export function readRecent(raw: unknown, now: string): { results: ReviewResult[]
 
 // ---------- what the device keeps of the results ----------
 
-export type FeedbackEntry = Feedback & { result: string; received: string; read: boolean }
+/** `mine`: what the learner wrote, kept beside the feedback, since the answer itself may be on another device. */
+export type FeedbackEntry = Feedback & { result: string; received: string; read: boolean; mine?: string }
 /** `picked`: the first answer to its question. It stays on this device and is no part of the progress. */
 export type ExplainEntry = Explain & { result: string; received: string; read: boolean; picked?: number }
 export type ReviewInbox = {
@@ -341,7 +342,10 @@ export function takeIn(inbox: ReviewInbox, r: ReviewResult, now: string): { inbo
   if (inbox.results.includes(r.id)) return { inbox, fresh: false }
   if (inbox.latest && r.created < inbox.latest.created) return { inbox, fresh: false }
   const feedback = { ...inbox.feedback }
-  for (const f of r.feedback) feedback[f.answer] = { ...f, result: r.id, received: now, read: false }
+  for (const f of r.feedback) {
+    const mine = inbox.feedback[f.answer]?.mine
+    feedback[f.answer] = { ...f, result: r.id, received: now, read: false, ...(mine ? { mine } : {}) }
+  }
   const explain = { ...inbox.explain }
   for (const x of r.explain ?? []) explain[x.id] = { ...x, result: r.id, received: now, read: false }
   return {
@@ -353,6 +357,16 @@ export function takeIn(inbox: ReviewInbox, r: ReviewResult, now: string): { inbo
     },
     fresh: true,
   }
+}
+
+/** The answers whose feedback is here while what the learner wrote is not. */
+export const withoutMine = (i: ReviewInbox) => Object.values(i.feedback).filter((f) => !f.mine).map((f) => f.answer)
+
+/** Puts what the learner wrote beside its feedback. The same inbox when nothing was missing or found. */
+export function keepMine(i: ReviewInbox, answers: OpenAnswer[]): ReviewInbox {
+  const found = answers.filter((a) => i.feedback[a.id] && !i.feedback[a.id].mine)
+  if (!found.length) return i
+  return { ...i, feedback: { ...i.feedback, ...Object.fromEntries(found.map((a) => [a.id, { ...i.feedback[a.id], mine: a.text }])) } }
 }
 
 /** Is an answer written in the last `within` milliseconds still without feedback? An exam's answers wait for the exam's own check. */
@@ -477,4 +491,25 @@ export async function readFile(r: Repo, path: string): Promise<string | null> {
   if (!now.sha) return null
   if (now.text === undefined) throw new Error('offline')
   return now.text
+}
+
+/**
+ * The open answers of the learner's other installations, only read: feedback on what was written on the phone is
+ * also read on the computer. A file that is not a list of answers is passed over. Throws Error('denied' | 'offline').
+ */
+export async function readOtherAnswers(r: Repo, device: string): Promise<OpenAnswer[]> {
+  const res = await r.fetch(`${r.base}/review/inbox`, { headers: headers(r.key), cache: 'no-store' })
+  if (res.status === 404) return []
+  if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? 'denied' : 'offline')
+  const list = (await res.json()) as { name?: unknown; type?: unknown }[]
+  const others = (Array.isArray(list) ? list : []).flatMap((d) => (d?.type === 'dir' && isDevice(d.name) && d.name !== device ? [d.name] : []))
+  const files = await Promise.all(others.map((d) => readFile(r, `review/inbox/${d}/answers.json`)))
+  return files.flatMap((raw) => {
+    try {
+      const f = JSON.parse(raw ?? 'null')
+      return isObj(f) && Array.isArray(f.answers) ? f.answers.filter(checkAnswer) : []
+    } catch {
+      return []
+    }
+  })
 }

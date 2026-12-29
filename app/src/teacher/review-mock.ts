@@ -16,7 +16,10 @@ export const mockFetch: Fetch = async (url, init) => {
   const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status })
   if (!init?.method || init.method === 'GET') {
     const f = files[path]
-    if (!f) return json(404, { message: 'Not Found' })
+    if (!f) {
+      const inside = [...new Set(Object.keys(files).flatMap((p) => (p.startsWith(`${path}/`) ? [p.slice(path.length + 1).split('/')[0]] : [])))]
+      return inside.length ? json(200, inside.map((name) => ({ name, type: files[`${path}/${name}`] ? 'file' : 'dir' }))) : json(404, { message: 'Not Found' })
+    }
     const accept = (init?.headers as Record<string, string> | undefined)?.Accept ?? ''
     if (accept.includes('raw')) return new Response(f.text, { status: 200 })
     return json(200, { sha: f.sha, content: toBase64(f.text) })

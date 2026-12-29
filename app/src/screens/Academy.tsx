@@ -90,7 +90,7 @@ export function AcademyHome() {
       )}
       <nav className="home-ways" aria-label="תרגול ומשובים">
         <Way to="practice" name="תרגול" n={due} said={questionsLeft(due)} />
-        <Way to="feedback" name="משובים" n={unread} said={`${unread} שעוד לא נקראו`} />
+        <Way to="feedback" name="משובים" n={unread} said={`${unread} חדשים`} />
       </nav>
     </main>
   )
@@ -313,7 +313,7 @@ export function TabBar({ at, course }: { at: string | null; course?: string }) {
     <nav className="tab-bar" aria-label="מסכי האקדמיה">
       {TABS.map((t) => {
         const n = waits[t.id] ?? 0
-        const said = t.id === 'practice' ? questionsLeft(n) : `${n} שעוד לא נקראו`
+        const said = t.id === 'practice' ? questionsLeft(n) : `${n} חדשים`
         return (
           <a key={t.id} href={`#/${t.id}${t.id === 'search' && course ? `/${course}` : ''}`} aria-current={at === t.id ? 'page' : undefined} aria-label={n ? `${t.name}, ${said}` : t.name}>
             <span className="tab-art">
