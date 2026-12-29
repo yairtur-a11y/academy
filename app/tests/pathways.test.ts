@@ -3,9 +3,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { compilePlan } from '../scripts/pathways.mjs'
 import { reviewVersions, type Located, type ReviewState } from '../src/practice/review-select.ts'
 import type { Lesson } from '../src/content.ts'
@@ -174,18 +175,30 @@ test('with a plan, the questions review can draw from are exactly the old ones, 
 // ---------- end to end: the real converter, in an isolated copy ----------
 
 test('converter: add a plan, reject a bad one without touching the output, remove it and get the original back', () => {
-  // Inside app/ so the copied script finds app/node_modules by walking up; "*.local" is git-ignored, and the
-  // folder is removed at the end. Not inside node_modules, which may be a link that recursive mkdir can't cross.
-  const tmp = join(APP, 'pathways-e2e.local')
-  rmSync(tmp, { recursive: true, force: true })
+  // In the system temp folder, not inside app/: the project sits in OneDrive, which would sync every copied file
+  // and then ask about hundreds of deletions. The copy has no node_modules, so a small hook looks packages up
+  // from app/ instead. Not a link to node_modules: the recursive delete at the end must never reach the real one.
+  const tmp = mkdtempSync(join(tmpdir(), 'academy-pathways-'))
   try {
     mkdirSync(join(tmp, 'app'), { recursive: true })
+    const hook = join(tmp, 'packages-from-app.mjs')
+    writeFileSync(
+      hook,
+      `import { registerHooks } from 'node:module'
+const parentURL = ${JSON.stringify(pathToFileURL(join(APP, 'package.json')).href)}
+const inCopy = (url) => url?.includes('/academy-pathways-')
+registerHooks({
+  resolve: (name, context, next) =>
+    next(name, /^(\\.|\\/|node:|file:)/.test(name) || !inCopy(context.parentURL) ? context : { ...context, parentURL }),
+})
+`,
+    )
     cpSync(join(ROOT, 'courses'), join(tmp, 'courses'), { recursive: true })
     cpSync(join(APP, 'scripts'), join(tmp, 'app', 'scripts'), { recursive: true })
     // The converter shares these rules with the screen: paragraphs (proofreading), and the games with their formulas.
     for (const f of ['ui/paragraphs.ts', 'tools/game-core.ts', 'tools/argument-core.ts', 'screens/timeline-core.ts', 'tools/formula.ts']) cpSync(join(APP, 'src', f), join(tmp, 'app', 'src', f))
     const out = join(tmp, 'app', 'src', 'content')
-    const build = () => execFileSync(process.execPath, [join(tmp, 'app', 'scripts', 'build-content.mjs')], { cwd: join(tmp, 'app'), stdio: 'pipe' })
+    const build = () => execFileSync(process.execPath, ['--import', pathToFileURL(hook).href, join(tmp, 'app', 'scripts', 'build-content.mjs')], { cwd: join(tmp, 'app'), stdio: 'pipe' })
     const snapshot = () =>
       Object.fromEntries(
         ['catalog.json', ...readdirSync(join(out, 'courses')).map((f) => `courses/${f}`)].map((f) => [f, readFileSync(join(out, f), 'utf8')]),
