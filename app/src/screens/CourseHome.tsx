@@ -1,12 +1,12 @@
-import { useState } from 'react'
-import { continuePoint, courseMeta, exams, getLesson, lessons, timeline, units } from '../content'
-import { setCompleted, useProgress } from '../storage/progress'
+import { Fragment, useState } from 'react'
+import { continuePoint, courseMeta, exams, getLesson, lessons, timeline, units, type Unit } from '../content'
+import { useProgress } from '../storage/progress'
 import { ContinueCard, dueIn } from './Academy'
 import { badge, questionsLeft } from '../practice/due-core'
-import { Empty, Owl, owlLine } from '../ui/Owl'
-import { ExamRow, ExamTiles } from '../practice/Exam'
-import { ReinforceRow } from '../practice/Reinforce'
-import { HomeButton, HomeOwl, LevelBadge, SettingsButton, go, href } from '../ui/ui'
+import { Owl, owlLine } from '../ui/Owl'
+import { ExamStop, ExamTiles } from '../practice/Exam'
+import { ReinforceRow, useReinforceStatus } from '../practice/Reinforce'
+import { HomeButton, HomeOwl, SettingsButton, go, href } from '../ui/ui'
 
 export function Home() {
   const p = useProgress()
@@ -49,7 +49,7 @@ export function Home() {
       </button>
 
       {units.map((u) => (
-        <ReinforceRow key={u.id} unit={u} onlyReady />
+        <ReinforceRow key={u.id} unit={u} />
       ))}
 
       <ExamTiles />
@@ -87,31 +87,85 @@ export function Home() {
   )
 }
 
-type Filter = 'all' | 'todo' | 'done'
+/** One card per unit: its lessons, and last its reinforcement lesson. */
+function UnitCard({ unit: u, next, isOpen, onToggle }: { unit: Unit; next?: string; isOpen: boolean; onToggle: () => void }) {
+  const p = useProgress()
+  const reinforcement = useReinforceStatus(u)
+  const total = u.lessonIds.length
+  const done = u.lessonIds.filter((id) => p.completed.includes(id)).length
+  const here = !!next && u.lessonIds.includes(next)
+  const count = total === 1 ? 'שיעור אחד' : `${total} שיעורים`
+  return (
+    <section className={`map-unit${here ? ' here' : ''}`} aria-labelledby={`${u.id}-h`}>
+      <h2 id={`${u.id}-h`} className="map-h">
+        <button className="map-row" aria-expanded={isOpen} onClick={onToggle}>
+          <span className={`map-mark${done === total ? ' learned' : ''}`} aria-hidden="true">
+            {done === total ? '✓' : u.number}
+          </span>
+          <span className="map-text">
+            <span className="map-title">{u.number === 0 ? 'מבוא' : `${u.number}. ${u.title}`}</span>
+            <span className="meta">
+              {here && 'אתה כאן · '}
+              {done === total ? count : done > 0 || here ? `${done} מתוך ${count}` : count}
+              {done === total && <span className="sr-only">, כולם נלמדו</span>}
+              {reinforcement?.ready && <span className="map-weak"> · {reinforcement.text}</span>}
+            </span>
+          </span>
+          <span className="map-arrow" aria-hidden="true">
+            ⌄
+          </span>
+        </button>
+      </h2>
+      {isOpen && (
+        <>
+          {u.note && <p className="unit-note">{u.note}</p>}
+          <ol className="map-lessons">
+            {u.lessonIds.map((id) => {
+              const l = getLesson(id)!
+              const learned = p.completed.includes(id)
+              const active = p.active?.lessonId === id && !learned
+              return (
+                <li key={id}>
+                  <a href={href(`lesson/${id}/${active ? p.active!.step : 0}`)} className={`map-lesson${id === next ? ' next' : ''}`}>
+                    <span className="map-num">{l.number}</span>
+                    <span className="map-text">
+                      {l.title}
+                      {active && <span className="meta">בתהליך</span>}
+                    </span>
+                    {learned && (
+                      <span className="map-done">
+                        <span aria-hidden="true">✓</span>
+                        <span className="sr-only">נלמד</span>
+                      </span>
+                    )}
+                  </a>
+                </li>
+              )
+            })}
+            {reinforcement && (
+              <li>
+                <a href={href(`reinforce/${u.id}`)} className={`map-lesson${reinforcement.ready ? ' weak' : ''}`}>
+                  <span className="map-num" aria-hidden="true">
+                    ↻
+                  </span>
+                  <span className="map-text">
+                    שיעור חיזוק
+                    <span className="meta">{reinforcement.text}</span>
+                  </span>
+                </a>
+              </li>
+            )}
+          </ol>
+        </>
+      )}
+    </section>
+  )
+}
 
 export function Syllabus() {
   const p = useProgress()
-  const [filter, setFilter] = useState<Filter>(() => {
-    try {
-      return (sessionStorage.getItem('syllabus-filter') as Filter) || 'all'
-    } catch {
-      return 'all'
-    }
-  })
-  const pick = (f: Filter) => {
-    setFilter(f)
-    try {
-      sessionStorage.setItem('syllabus-filter', f)
-    } catch {
-      /* ignore */
-    }
-  }
-  const show = (id: string) =>
-    filter === 'all' || (filter === 'done' ? p.completed.includes(id) : !p.completed.includes(id))
-  const visibleUnits = units.filter((u) => u.lessonIds.some(show))
-
-  const point = continuePoint(lessons, p)
-  const here = point && getLesson(point.lesson.id)?.unitId
+  const next = continuePoint(lessons, p)?.lesson.id
+  const here = next && getLesson(next)?.unitId
   // Which units are open. Until the learner opens or closes one, the unit they are in is open.
   const key = `map-open:${courseMeta.id}`
   const [open, setOpen] = useState<string[]>(() => {
@@ -122,10 +176,10 @@ export function Syllabus() {
     }
   })
   const toggle = (id: string) => {
-    const next = open.includes(id) ? open.filter((x) => x !== id) : [...open, id]
-    setOpen(next)
+    const now = open.includes(id) ? open.filter((x) => x !== id) : [...open, id]
+    setOpen(now)
     try {
-      sessionStorage.setItem(key, JSON.stringify(next))
+      sessionStorage.setItem(key, JSON.stringify(now))
     } catch {
       /* ignore */
     }
@@ -138,110 +192,17 @@ export function Syllabus() {
         <h1>מפת הקורס</h1>
         <SettingsButton />
       </header>
-
-      <div className="segmented" role="radiogroup" aria-label="אילו שיעורים להציג">
-        {(
-          [
-            ['all', `הכול (${lessons.length})`],
-            ['todo', `לא נלמדו (${lessons.length - p.completed.length})`],
-            ['done', `נלמדו (${p.completed.length})`],
-          ] as const
-        ).map(([f, label]) => (
-          <button key={f} role="radio" aria-checked={filter === f} onClick={() => pick(f)}>
-            {label}
-          </button>
-        ))}
-      </div>
-
-      {visibleUnits.length === 0 && (
-        <Empty mood={filter === 'done' ? 'curious' : 'celebrate'}>{filter === 'done' ? 'עדיין לא סימנת שיעורים כנלמדים.' : 'כל השיעורים נלמדו. כל הכבוד!'}</Empty>
-      )}
-
-      {visibleUnits.map((u) => {
-        const doneInUnit = u.lessonIds.filter((id) => p.completed.includes(id)).length
-        const whole = doneInUnit === u.lessonIds.length
-        // A filter is a list to go over, so it shows its lessons at once.
-        const isOpen = filter !== 'all' || open.includes(u.id)
-        return (
-          <section key={u.id} className="unit map-unit" aria-labelledby={`${u.id}-h`}>
-            <h2 id={`${u.id}-h`} className="map-h">
-              <button
-                className={`map-row${u.id === here ? ' here' : ''}`}
-                aria-expanded={isOpen}
-                disabled={filter !== 'all'}
-                onClick={() => toggle(u.id)}
-              >
-                <span className="map-text">
-                  <span className="unit-num">
-                    {u.number === 0 ? 'פתיחה' : `יחידה ${u.number}`}
-                    {u.id === here && <span className="map-here">אתה כאן</span>}
-                  </span>
-                  <span className="map-title">{u.number === 0 ? 'מבוא' : u.title}</span>
-                  <span className="bar" aria-hidden="true">
-                    <span style={{ inlineSize: `${(doneInUnit / u.lessonIds.length) * 100}%` }} />
-                  </span>
-                </span>
-                <span className="map-count">
-                  {whole ? '✓' : `${doneInUnit}/${u.lessonIds.length}`}
-                  <span className="sr-only">{whole ? 'כל השיעורים נלמדו' : 'שיעורים נלמדו'}</span>
-                </span>
-                {filter === 'all' && (
-                  <span className="map-arrow" aria-hidden="true">
-                    ⌄
-                  </span>
-                )}
-              </button>
-            </h2>
-            {isOpen && <>
-            {u.note && <p className="unit-note">{u.note}</p>}
-            <ol className="lesson-list">
-              {u.lessonIds.filter(show).map((id) => {
-                const l = getLesson(id)!
-                const done = p.completed.includes(id)
-                const active = p.active?.lessonId === id && !done
-                const q = p.quiz[id]
-                const step = active ? p.active!.step : 0
-                return (
-                  <li key={id} className={`lesson-row${done ? ' done' : ''}${active ? ' active' : ''}`}>
-                    {/* the lesson's number, outside the card to its right, done or not (the circle only marks done) */}
-                    <span className="row-num" aria-hidden="true">
-                      {l.number}
-                    </span>
-                    <button
-                      className="status"
-                      role="checkbox"
-                      aria-checked={done}
-                      aria-label={`שיעור ${l.number}: ${done ? 'נלמד. לחץ לביטול הסימון' : 'סמן כנלמד'}`}
-                      onClick={() => setCompleted(id, !done)}
-                    >
-                      <span aria-hidden="true">{done ? '✓' : ''}</span>
-                    </button>
-                    <a href={href(`lesson/${id}/${step}`)} className="row-link">
-                      <span className="row-title">{l.title}</span>
-                      <span className="meta row-meta">
-                        <span>כ-{l.minutes} דק׳</span>
-                        {l.mode === 'check' && <span>מבדק</span>}
-                        <LevelBadge level={l.level} />
-                        {q && (
-                          <span>
-                            ציון {q.last}/{q.total}
-                            {q.attempts > 1 ? `, מיטבי ${q.best}/${q.total}` : ''}
-                          </span>
-                        )}
-                        {active && <span className="in-progress">בתהליך</span>}
-                      </span>
-                    </a>
-                  </li>
-                )
-              })}
-            </ol>
-            {u.number > 0 && filter === 'all' && <p className="final-task">משימת הסיום: {u.finalTask}</p>}
-            </>}
-            {filter === 'all' && <ReinforceRow unit={u} />}
-            {filter === 'all' && exams.filter((e) => e.afterUnit === u.number).map((e) => <ExamRow key={e.id} exam={e} />)}
-          </section>
-        )
-      })}
+      <p className="meta map-sum">
+        {p.completed.length} מתוך {lessons.length} שיעורים נלמדו
+      </p>
+      {units.map((u) => (
+        <Fragment key={u.id}>
+          <UnitCard unit={u} next={next} isOpen={open.includes(u.id)} onToggle={() => toggle(u.id)} />
+          {exams.filter((e) => e.afterUnit === u.number).map((e) => (
+            <ExamStop key={e.id} exam={e} />
+          ))}
+        </Fragment>
+      ))}
     </main>
   )
 }

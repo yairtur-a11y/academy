@@ -13,20 +13,7 @@
 .unit-num { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
 .lesson-list { list-style: none; margin: 8px 0; padding: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
 .lesson-list li + li { border-block-start: 1px solid var(--line); }
-.lesson-row {
-  display: flex; align-items: center; gap: 12px;
-  padding: 12px 14px; min-block-size: 56px;
-  background: var(--surface); color: inherit; text-decoration: none;
-}
-.lesson-row .status {
-  flex: none; inline-size: 30px; block-size: 30px; border-radius: 50%;
-  display: grid; place-items: center; font-size: 0.8rem; font-weight: 700;
-  background: var(--surface-2); color: var(--ink-2);
-}
-.lesson-row.done .status { background: var(--right-soft); color: var(--right); }
-.lesson-row.active .status { background: var(--accent); color: var(--accent-ink); }
 .row-title { font-weight: 600; line-height: 1.4; }
-.final-task { font-size: 0.88rem; color: var(--ink-2); margin: 6px 4px 0; }
 
 /* ---------- lesson ---------- */
 

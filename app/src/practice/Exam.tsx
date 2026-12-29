@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { QuestionCard } from '../lesson/LessonQuestions'
 import { CardFeedback } from '../teacher/Feedback'
-import { courseQuestions, exams, findQuestion, isAnswered, lessons, type Lesson } from '../content'
+import { courseQuestions, exams, findQuestion, getLesson, isAnswered, lessons, units, type Lesson } from '../content'
 import {
   PASS,
   SITTING_LABEL,
@@ -666,8 +666,8 @@ function Practice({ exam, id }: { exam: Exam; id: SittingId }) {
   )
 }
 
-/** The exam's row in the lesson list, after the last unit it covers. */
-export function ExamRow({ exam }: { exam: Exam }) {
+/** Where the exam stands: open now, or its best score; undefined before the first sitting. */
+function useExamStatus(exam: Exam) {
   const p = useProgress()
   const inbox = useReviewInbox()
   const s = examState(p.tools, exam.id)
@@ -676,11 +676,40 @@ export function ExamRow({ exam }: { exam: Exam }) {
     .filter((id) => s[id]?.end)
     .map((id) => resultOf(exam, id, p, inbox))
     .sort((x, y) => y.max - x.max || y.score - x.score)[0]
+  return openSitting(s) ? 'בתהליך' : best ? `ציון ${scoreText(best)}` : undefined
+}
+
+/** The exam's row on the course's home. */
+function ExamRow({ exam }: { exam: Exam }) {
+  const status = useExamStatus(exam)
   return (
     <a className="exam-row" href={href(`exam/${exam.id}`)}>
       <span className="row-title">{exam.title}</span>
-      <span className="meta">
-        {openSitting(s) ? 'בתהליך' : best ? `ציון ${scoreText(best)}` : `שיעורים ${exam.from}-${exam.to}, ${exam.minutes} דקות`}
+      <span className="meta">{status ?? `שיעורים ${exam.from}-${exam.to}, ${exam.minutes} דקות`}</span>
+    </a>
+  )
+}
+
+/** The exam on the course map: a station between the units, after the last unit it covers. */
+export function ExamStop({ exam }: { exam: Exam }) {
+  const status = useExamStatus(exam)
+  const covered = units.filter((u) => u.number > 0 && u.lessonIds.some((id) => {
+    const n = getLesson(id)!.number
+    return n >= exam.from && n <= exam.to
+  }))
+  const [first, last] = [covered[0].number, covered[covered.length - 1].number]
+  return (
+    <a className="map-exam" href={href(`exam/${exam.id}`)}>
+      <span className="map-mark">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M8 4h8v3H8zM8 5H5v16h14V5h-3M9 14l2 2 4-4" />
+        </svg>
+      </span>
+      <span className="map-text">
+        <span className="map-title">{exam.title}</span>
+        <span className="map-exam-meta">
+          {first === last ? `על יחידה ${first}` : `על יחידות ${first}-${last}`} · {status ?? `${exam.minutes} דקות`}
+        </span>
       </span>
     </a>
   )

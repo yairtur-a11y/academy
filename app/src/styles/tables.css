@@ -21,7 +21,7 @@
 .tt-cell:disabled { cursor: default; opacity: 1; }
 .tt-question .btn.primary { margin-block-start: 12px; }
 .tt-legend { margin-block: 4px 8px; }
-.unit-note { font-size: 0.88rem; color: var(--accent); margin: 2px 4px 6px; }
+.unit-note { font-size: 0.88rem; color: var(--accent); margin: 0 14px 10px; }
 
 .backup { margin-block-start: 24px; }
 .backup-actions { display: flex; gap: 10px; flex-wrap: wrap; }

@@ -58,15 +58,25 @@ const topics = (n: number) => (n === 1 ? 'נושא אחד לחיזוק' : n === 
 const waitingText = (n: number) =>
   n === 1 ? 'תשובה פתוחה אחת שלך עוד מחכה למשוב. אם המשוב יראה שיש עוד מה לחזק, הנושא יתווסף לכאן.' : `${n} תשובות פתוחות שלך עוד מחכות למשוב. אם המשוב יראה שיש עוד מה לחזק, הנושא יתווסף לכאן.`
 
-/** The lesson's row: under its unit on the course map, and on the course's home while there is something to strengthen. */
-export function ReinforceRow({ unit, onlyReady }: { unit: Unit; onlyReady?: boolean }) {
+/**
+ * What the course map says about the lesson of this unit; null while the unit is not over. The map shows it also when
+ * nothing needs strengthening: a missing row looks like a fault (the owner, 26.12.2026).
+ */
+export function useReinforceStatus(unit: Unit) {
   const r = useReinforce(unit)
-  // The map shows the row also when nothing needs strengthening: a missing row looks like a fault (the owner, 26.12.2026).
-  if (!r || (onlyReady && !r.now.length)) return null
+  if (!r) return null
+  const ready = r.now.length > 0
+  return { ready, text: ready ? topics(r.now.length) : r.later.length ? 'סבב נוסף מחר' : r.practised ? 'הושלם' : r.waiting ? 'מחכה למשוב' : 'אין מה לחזק כרגע' }
+}
+
+/** The lesson's row on the course's home, while there is something to strengthen. */
+export function ReinforceRow({ unit }: { unit: Unit }) {
+  const status = useReinforceStatus(unit)
+  if (!status?.ready) return null
   return (
     <a className="exam-row" href={href(`reinforce/${unit.id}`)}>
       <span className="row-title">{titleOf(unit)}</span>
-      <span className="meta">{r.now.length ? topics(r.now.length) : r.later.length ? 'סבב נוסף מחר' : r.practised ? 'הושלם' : r.waiting ? 'מחכה למשוב' : 'אין מה לחזק כרגע'}</span>
+      <span className="meta">{status.text}</span>
     </a>
   )
 }

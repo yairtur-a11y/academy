@@ -90,7 +90,7 @@ button.arg-claim:focus-visible { outline: 3px solid var(--accent); outline-offse
 
 /* ---------- search over all the courses ---------- */
 
-.hit:focus-visible, .map-row:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hit:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .hits { margin-block: 18px; }
 .hits h2 { margin: 0; font-size: 1.1rem; }
 .hits .lesson-list { background: var(--surface); margin-inline: 0; }
@@ -101,23 +101,41 @@ button.arg-claim:focus-visible { outline: 3px solid var(--accent); outline-offse
 /* The paragraph a search led to, marked for a moment. */
 .found { background: var(--gold); border-radius: 6px; box-shadow: 0 0 0 6px var(--gold); }
 
-/* ---------- the course map: one row per unit ---------- */
+/* ---------- the course map: one card per unit with everything in it, and the exams between them ---------- */
 
-.map-unit { margin-block: 10px; }
+.map-sum { margin: 0 0 14px; text-align: center; }
+.map-unit { margin-block: 10px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.map-unit.here { border: 2px solid var(--accent); }
 .map-h { margin: 0; font-size: 1rem; }
-.map-row {
-  display: flex; align-items: center; gap: 12px; inline-size: 100%; padding: 12px 14px; text-align: start; font: inherit; color: inherit;
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer;
+.map-row, .map-lesson, .map-exam { display: flex; align-items: center; gap: 12px; padding: 12px 14px; color: inherit; text-decoration: none; }
+.map-row { inline-size: 100%; border: 0; background: none; font: inherit; text-align: start; cursor: pointer; }
+.map-mark {
+  flex: none; display: grid; place-items: center; inline-size: 36px; block-size: 36px; border-radius: 50%;
+  background: var(--surface-2); color: var(--ink-2); font-weight: 700;
 }
-.map-row:disabled { cursor: default; opacity: 1; }
-.map-row.here { border: 2px solid var(--accent); }
-.map-text { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: 3px; }
+.map-mark.learned { background: var(--right-soft); color: var(--right); }
+.map-unit.here .map-mark { background: var(--accent); color: var(--accent-ink); }
+.map-text { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.4; }
 .map-title { font-weight: 700; line-height: 1.35; }
-.map-text .bar { block-size: 5px; margin-block-start: 4px; }
-.map-here { margin-inline-start: 8px; padding: 1px 8px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); }
-.map-count { flex: none; font-size: 0.88rem; font-weight: 600; color: var(--ink-2); }
+.map-text .meta { font-weight: 400; }
+.map-text .map-weak, .map-lesson.weak .meta { color: var(--brown); font-weight: 600; }
 .map-arrow { flex: none; color: var(--accent); font-size: 1.2rem; line-height: 1; }
 .map-row[aria-expanded='true'] .map-arrow { transform: rotate(180deg); }
+.map-lessons { list-style: none; margin: 0; padding: 0; }
+.map-lessons > li { border-block-start: 1px solid var(--line); }
+.map-lesson { min-block-size: 50px; box-sizing: border-box; }
+.map-num { flex: none; inline-size: 36px; text-align: center; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.map-done { flex: none; color: var(--right); font-weight: 700; }
+.map-lesson.next { background: var(--accent-soft); font-weight: 700; }
+.map-lesson.weak { background: var(--gold); }
+.map-lesson.next::after, .map-lesson.weak::after, .map-exam::after { content: '←'; flex: none; color: var(--accent); font-weight: 700; }
+/* An exam is a station of its own, so it is the one filled card on the map (the owner, 29.12.2026). */
+.map-exam { margin-block: 10px; min-block-size: 68px; box-sizing: border-box; border-radius: var(--radius); background: var(--band); color: #fff; box-shadow: var(--shadow); }
+.map-exam .map-mark { background: #fff; color: #395b79; }
+.map-exam-meta { font-size: 0.88rem; }
+.map-exam::after { color: inherit; }
+.map-lesson:focus-visible, .map-unit .map-row:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.map-exam:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* The reinforcement lesson: an idea on the list, with the button that takes it off beside it. */
 .reinforce-list > li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; margin-block: 8px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }

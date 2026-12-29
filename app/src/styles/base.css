@@ -169,7 +169,7 @@ a.btn { color: var(--ink); text-decoration: none; }
 .btn.block { inline-size: 100%; }
 .btn:disabled { opacity: 0.45; cursor: default; }
 .btn:focus-visible, .option-btn:focus-visible, .link:focus-visible, .icon-btn:focus-visible,
-.step-chip:focus-visible, .lesson-row:focus-visible, summary:focus-visible {
+.step-chip:focus-visible, summary:focus-visible {
   outline: 3px solid var(--accent); outline-offset: 2px;
 }
 

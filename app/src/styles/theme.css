@@ -33,7 +33,7 @@ h2 { font-weight: 700; }
 .course-row-go { background: var(--accent); color: var(--accent-ink); }
 .verdict { border-radius: var(--r-m); }
 .tool-icon { color: var(--brown); }
-.lesson-row.active .status, .badge { background: var(--accent); }
+.badge { background: var(--accent); }
 
 /* The owl: decorative (alt=""), one per screen, with an optional short line in a bubble. */
 .owl { display: flex; align-items: center; justify-content: center; gap: 10px; margin-block: 0 10px; }
