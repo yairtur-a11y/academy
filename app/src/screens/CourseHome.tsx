@@ -130,8 +130,8 @@ function UnitCard({ unit: u, next, isOpen, onToggle }: { unit: Unit; next?: stri
                     <span className="map-num">{l.number}</span>
                     <span className="map-text">
                       {l.title}
-                      {active && <span className="meta">בתהליך</span>}
                     </span>
+                    {(id === next || active) && <span className="map-go main">{active ? 'להמשיך' : 'להתחיל'}</span>}
                     {learned && (
                       <span className="map-done">
                         <span aria-hidden="true">✓</span>
@@ -144,14 +144,15 @@ function UnitCard({ unit: u, next, isOpen, onToggle }: { unit: Unit; next?: stri
             })}
             {reinforcement && (
               <li>
-                <a href={href(`reinforce/${u.id}`)} className={`map-lesson${reinforcement.ready ? ' weak' : ''}`}>
+                <a href={href(`reinforce/${u.id}`)} className="map-lesson">
                   <span className="map-num" aria-hidden="true">
                     ↻
                   </span>
                   <span className="map-text">
                     שיעור חיזוק
-                    <span className="meta">{reinforcement.text}</span>
+                    <span className={reinforcement.ready ? 'meta map-weak' : 'meta'}>{reinforcement.text}</span>
                   </span>
+                  {reinforcement.ready && <span className="map-go">להתחיל</span>}
                 </a>
               </li>
             )}

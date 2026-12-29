@@ -101,7 +101,7 @@ button.arg-claim:focus-visible { outline: 3px solid var(--accent); outline-offse
 /* The paragraph a search led to, marked for a moment. */
 .found { background: var(--gold); border-radius: 6px; box-shadow: 0 0 0 6px var(--gold); }
 
-/* ---------- the course map: one card per unit with everything in it, and the exams between them ---------- */
+/* ---------- the course map: one card per unit with everything in it, and one per exam between them ---------- */
 
 .map-sum { margin: 0 0 14px; text-align: center; }
 .map-unit { margin-block: 10px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -118,7 +118,7 @@ button.arg-claim:focus-visible { outline: 3px solid var(--accent); outline-offse
 .map-text { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.4; }
 .map-title { font-weight: 700; line-height: 1.35; }
 .map-text .meta { font-weight: 400; }
-.map-text .map-weak, .map-lesson.weak .meta { color: var(--brown); font-weight: 600; }
+.map-text .map-weak { color: var(--brown); font-weight: 600; }
 .map-arrow { flex: none; color: var(--accent); font-size: 1.2rem; line-height: 1; }
 .map-row[aria-expanded='true'] .map-arrow { transform: rotate(180deg); }
 .map-lessons { list-style: none; margin: 0; padding: 0; }
@@ -127,13 +127,9 @@ button.arg-claim:focus-visible { outline: 3px solid var(--accent); outline-offse
 .map-num { flex: none; inline-size: 36px; text-align: center; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .map-done { flex: none; color: var(--right); font-weight: 700; }
 .map-lesson.next { background: var(--accent-soft); font-weight: 700; }
-.map-lesson.weak { background: var(--gold); }
-.map-lesson.next::after, .map-lesson.weak::after, .map-exam::after { content: '←'; flex: none; color: var(--accent); font-weight: 700; }
-/* An exam is a station of its own, so it is the one filled card on the map (the owner, 29.12.2026). */
-.map-exam { margin-block: 10px; min-block-size: 68px; box-sizing: border-box; border-radius: var(--radius); background: var(--band); color: #fff; box-shadow: var(--shadow); }
-.map-exam .map-mark { background: #fff; color: #395b79; }
-.map-exam-meta { font-size: 0.88rem; }
-.map-exam::after { color: inherit; }
+/* The whole row is the link; this only looks like a button, and says what a tap does. */
+.map-go { flex: none; padding: 6px 14px; border: 1.5px solid var(--field-line); border-radius: var(--r-s); color: var(--accent); font-size: 0.88rem; font-weight: 700; }
+.map-go.main { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
 .map-lesson:focus-visible, .map-unit .map-row:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 .map-exam:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
