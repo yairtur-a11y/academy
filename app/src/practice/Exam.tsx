@@ -690,8 +690,14 @@ function ExamRow({ exam }: { exam: Exam }) {
   )
 }
 
-/** The exam on the course map: a card like the units' cards, after the last unit it covers. */
-export function ExamStop({ exam }: { exam: Exam }) {
+/** What the unit's card on the course map says about its exam, also when the card is closed. */
+export function ExamNote({ exam }: { exam: Exam }) {
+  const { open, score } = useExamStatus(exam)
+  return <> · <span className="map-exam">{exam.title}{open ? ' (בתהליך)' : score ? ` (${score})` : ''}</span></>
+}
+
+/** The exam on the course map: the last row in the card of the last unit it covers. */
+export function ExamLine({ exam }: { exam: Exam }) {
   const { open, score } = useExamStatus(exam)
   const covered = units.filter((u) => u.number > 0 && u.lessonIds.some((id) => {
     const n = getLesson(id)!.number
@@ -699,14 +705,14 @@ export function ExamStop({ exam }: { exam: Exam }) {
   }))
   const [first, last] = [covered[0].number, covered[covered.length - 1].number]
   return (
-    <a className="map-unit map-exam" href={href(`exam/${exam.id}`)}>
-      <span className="map-mark">
+    <a className="map-lesson" href={href(`exam/${exam.id}`)}>
+      <span className="map-num map-icon">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M8 4h8v3H8zM8 5H5v16h14V5h-3M9 14l2 2 4-4" />
         </svg>
       </span>
       <span className="map-text">
-        <span className="map-title">{exam.title}</span>
+        {exam.title}
         <span className="meta">
           {first === last ? `על יחידה ${first}` : `על יחידות ${first}-${last}`} · {score ?? `${exam.minutes} דקות`}
         </span>

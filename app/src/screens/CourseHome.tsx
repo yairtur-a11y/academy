@@ -1,10 +1,10 @@
-import { Fragment, useState } from 'react'
+import { useState } from 'react'
 import { continuePoint, courseMeta, exams, getLesson, lessons, timeline, units, type Unit } from '../content'
 import { useProgress } from '../storage/progress'
 import { ContinueCard, dueIn } from './Academy'
 import { badge, questionsLeft } from '../practice/due-core'
 import { Owl, owlLine } from '../ui/Owl'
-import { ExamStop, ExamTiles } from '../practice/Exam'
+import { ExamLine, ExamNote, ExamTiles } from '../practice/Exam'
 import { ReinforceRow, useReinforceStatus } from '../practice/Reinforce'
 import { HomeButton, HomeOwl, SettingsButton, go, href } from '../ui/ui'
 
@@ -87,10 +87,11 @@ export function Home() {
   )
 }
 
-/** One card per unit: its lessons, and last its reinforcement lesson. */
+/** One card per unit: its lessons, its reinforcement lesson, and the exam that comes after it. */
 function UnitCard({ unit: u, next, isOpen, onToggle }: { unit: Unit; next?: string; isOpen: boolean; onToggle: () => void }) {
   const p = useProgress()
   const reinforcement = useReinforceStatus(u)
+  const unitExams = exams.filter((e) => e.afterUnit === u.number)
   const total = u.lessonIds.length
   const done = u.lessonIds.filter((id) => p.completed.includes(id)).length
   const here = !!next && u.lessonIds.includes(next)
@@ -109,6 +110,9 @@ function UnitCard({ unit: u, next, isOpen, onToggle }: { unit: Unit; next?: stri
               {done === total ? count : done > 0 || here ? `${done} מתוך ${count}` : count}
               {done === total && <span className="sr-only">, כולם נלמדו</span>}
               {reinforcement?.ready && <span className="map-weak"> · {reinforcement.text}</span>}
+              {unitExams.map((e) => (
+                <ExamNote key={e.id} exam={e} />
+              ))}
             </span>
           </span>
           <span className="map-arrow" aria-hidden="true">
@@ -156,6 +160,11 @@ function UnitCard({ unit: u, next, isOpen, onToggle }: { unit: Unit; next?: stri
                 </a>
               </li>
             )}
+            {unitExams.map((e) => (
+              <li key={e.id}>
+                <ExamLine exam={e} />
+              </li>
+            ))}
           </ol>
         </>
       )}
@@ -197,12 +206,7 @@ export function Syllabus() {
         {p.completed.length} מתוך {lessons.length} שיעורים נלמדו
       </p>
       {units.map((u) => (
-        <Fragment key={u.id}>
-          <UnitCard unit={u} next={next} isOpen={open.includes(u.id)} onToggle={() => toggle(u.id)} />
-          {exams.filter((e) => e.afterUnit === u.number).map((e) => (
-            <ExamStop key={e.id} exam={e} />
-          ))}
-        </Fragment>
+        <UnitCard key={u.id} unit={u} next={next} isOpen={open.includes(u.id)} onToggle={() => toggle(u.id)} />
       ))}
     </main>
   )
