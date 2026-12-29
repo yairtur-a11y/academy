@@ -4,13 +4,13 @@
 import { useEffect, useState } from 'react'
 import { courseMeta, courseQuestions, findBankQuestion, findQuestion, lessons, loadBank, units } from '../content'
 import { freePool, freeRound, isNewTo, ROUND_SIZES, toReview } from './free-core.ts'
-import { autoSendLog, lastAnswered } from '../storage/log'
+import { lastAnswered } from '../storage/log'
 import { missedInFree, useProgress } from '../storage/progress'
 import type { Located } from './review-select.ts'
-import { syncProgress } from '../storage/sync'
-import { Inline } from '../ui/Text'
+import { askedIn } from '../lesson/QuestionFold'
 import { LoneQuestion } from './Review'
-import { BackBar, goApp, href, useAnswering } from '../ui/ui'
+import { Round, useRound } from './Round'
+import { BackBar, goApp } from '../ui/ui'
 
 const TITLE = 'תרגול חופשי'
 const seenOn = () => {
@@ -18,7 +18,6 @@ const seenOn = () => {
   return (id: string) => map.get(id) ?? ''
 }
 const find = (id: string): Located => (findQuestion(id) ?? findBankQuestion(id))!
-const questions = (n: number) => (n === 1 ? 'שאלה אחת' : `${n} שאלות`)
 
 /** #/<course>/free */
 export function FreePage() {
@@ -51,7 +50,7 @@ export function FreePage() {
     setRound((r) => ({ n: (r?.n ?? 0) + 1, ids: freeRound(freePool(all, p, scope, advanced), p, seenOn(), size) }))
     scrollTo(0, 0)
   }
-  if (round) return <Round key={round.n} ids={round.ids} onAgain={start} onChoose={() => setRound(null)} />
+  if (round) return <FreeRound key={round.n} ids={round.ids} onAgain={start} onChoose={() => setRound(null)} />
 
   const open = new Set(freePool(all, p, '').map((x) => x.lesson.id))
   const pool = freePool(all, p, scope, advanced)
@@ -138,70 +137,9 @@ export function FreePage() {
   )
 }
 
-function Round({ ids, onAgain, onChoose }: { ids: string[]; onAgain: () => void; onChoose: () => void }) {
-  const [i, setI] = useState(0)
-  /** The furthest question reached: the learner may go back to the ones before it. */
-  const [last, setLast] = useState(0)
+function FreeRound({ ids, onAgain, onChoose }: { ids: string[]; onAgain: () => void; onChoose: () => void }) {
+  const at = useRound(ids.length)
   const [results, setResults] = useState<Record<string, boolean>>({})
-  const finished = i >= ids.length
-  useAnswering(!finished)
-  useEffect(() => {
-    scrollTo(0, 0)
-  }, [i])
-  useEffect(() => {
-    if (!finished) return
-    void autoSendLog()
-    void syncProgress()
-  }, [finished])
-
-  if (finished) {
-    const missed = ids.filter((id) => results[id] === false).map(find)
-    // One line for each idea, with the lesson that teaches it.
-    const ideas = [...new Map(missed.map((x) => [x.question.skill ?? x.lesson.id, x])).values()]
-    return (
-      <main className="page exam free">
-        <BackBar title={TITLE} />
-        <h1>סיימת את הסבב</h1>
-        <p className="lede">
-          ענית נכון על {ids.length - missed.length} מתוך {questions(ids.length)}.
-        </p>
-        {ideas.length > 0 && (
-          <section aria-labelledby="free-missed">
-            <h2 id="free-missed">כדאי לחזק</h2>
-            <ul className="row-list">
-              {ideas.map((x) => (
-                <li key={x.question.id}>
-                  <a href={href(`lesson/${x.lesson.id}/0`)}>
-                    <span className="row-title">
-                      <Inline text={x.question.skill ?? x.lesson.title} />
-                    </span>
-                    <span className="meta">שיעור {x.lesson.number}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="meta">הנושאים שטעית בהם יחזרו מחר בתרגול היומי.</p>
-          </section>
-        )}
-        <div className="done-actions">
-          <button className="btn primary block" onClick={onAgain}>
-            לסבב נוסף
-          </button>
-          <button className="btn block" onClick={onChoose}>
-            לבחירה אחרת
-          </button>
-          <button className="btn block" onClick={() => goApp('')}>
-            לבית
-          </button>
-        </div>
-      </main>
-    )
-  }
-
-  const show = (to: number) => {
-    setI(to)
-    setLast(Math.max(last, to))
-  }
   const answer = (id: string, ok: boolean) => {
     if (id in results) return
     setResults((r) => ({ ...r, [id]: ok }))
@@ -210,37 +148,39 @@ function Round({ ids, onAgain, onChoose }: { ids: string[]; onAgain: () => void;
     missedInFree(back.ids, back.show)
   }
   return (
-    <div className="lesson-shell">
-      <BackBar title={TITLE} />
-      <main className="page lesson">
-        <div className="q-progress">
-          <p className="eyebrow">
-            שאלה {i + 1} מתוך {ids.length} · שיעור {find(ids[i]).lesson.number}
-          </p>
-          <ol className="dots" aria-hidden="true">
-            {ids.map((id, k) => (
-              <li key={id} className={`${id in results ? (results[id] ? 'right' : 'wrong') : ''}${k === i ? ' current' : ''}`} />
-            ))}
-          </ol>
-        </div>
-        {/* The questions already seen stay drawn, out of sight, so going back finds the answer and its explanation. */}
-        {ids.slice(0, last + 1).map((id, k) => (
-          <div key={id} hidden={k !== i}>
-            <LoneQuestion located={find(id)} kind="free" onAnswer={(ok) => answer(id, ok)} />
-          </div>
-        ))}
-      </main>
-      <footer className="step-nav at-questions">
-        <button className="btn" disabled={i === 0} onClick={() => show(i - 1)}>
-          <span aria-hidden="true">→</span> הקודם
-        </button>
-        <button className="btn" onClick={() => goApp('')}>
-          לבית
-        </button>
-        <button className="btn primary" disabled={!(ids[i] in results)} onClick={() => show(i + 1)}>
-          {i + 1 < ids.length ? 'הבא' : 'סיום'} <span aria-hidden="true">←</span>
-        </button>
-      </footer>
-    </div>
+    <Round
+      bar={TITLE}
+      at={at}
+      steps={ids.map((id, k) => {
+        const located = find(id)
+        return {
+          key: id,
+          where: `שאלה ${k + 1} מתוך ${ids.length} · שיעור ${located.lesson.number}`,
+          body: <LoneQuestion located={located} kind="free" onAnswer={(ok) => answer(id, ok)} />,
+          ok: results[id],
+          asked: askedIn(located.question.prompt),
+          topic: located.question.skill,
+          lesson: located.lesson,
+        }
+      })}
+      end={{
+        title: 'סיימת את הסבב',
+        about: `${TITLE} · ${courseMeta.title}`,
+        note: ids.some((id) => results[id] === false) && 'הנושאים שטעית בהם יחזרו מחר בתרגול היומי.',
+        actions: (
+          <>
+            <button className="btn primary block" onClick={onAgain}>
+              לעוד סבב
+            </button>
+            <button className="btn" onClick={onChoose}>
+              לבחירה אחרת
+            </button>
+            <button className="btn" onClick={() => goApp('')}>
+              לבית
+            </button>
+          </>
+        ),
+      }}
+    />
   )
 }

@@ -21,9 +21,10 @@ export const Icon = ({ name, size = 20 }: { name: IconName; size?: number }) => 
   </svg>
 )
 
-type Row = { icon?: IconName; mark?: ReactNode; title: ReactNode; sub?: ReactNode }
+/** `part`: how much of it is done, from 0 to 1, as a bar. */
+type Row = { icon?: IconName; mark?: ReactNode; title: ReactNode; sub?: ReactNode; part?: number }
 
-const Text = ({ icon, mark, title, sub }: Row) => (
+const Text = ({ icon, mark, title, sub, part }: Row) => (
   <>
     {(icon || mark !== undefined) && (
       <span className="map-mark" aria-hidden="true">
@@ -33,8 +34,22 @@ const Text = ({ icon, mark, title, sub }: Row) => (
     <span className="map-text">
       <span className="map-title">{title}</span>
       {sub && <span className="meta">{sub}</span>}
+      {part !== undefined && (
+        <span className="bar" aria-hidden="true">
+          <span style={{ inlineSize: `${Math.round(part * 100)}%` }} />
+        </span>
+      )}
     </span>
   </>
+)
+
+/** At the end of a row that opens in place. Drawn, since the character for it looks like a letter on the phone. */
+export const Chevron = () => (
+  <span className="map-arrow" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  </span>
 )
 
 export const Rows = ({ children }: { children: ReactNode }) => <ul className="map-lessons">{children}</ul>
@@ -61,9 +76,7 @@ export const RowFold = ({ children, ...row }: Row & { children: ReactNode }) => 
     <details className="row-open">
       <summary className="map-lesson">
         <Text {...row} />
-        <span className="map-arrow" aria-hidden="true">
-          ⌄
-        </span>
+        <Chevron />
       </summary>
       <div className="row-open-body">{children}</div>
     </details>

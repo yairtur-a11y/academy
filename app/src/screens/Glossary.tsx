@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { getLesson, getTerm, glossary, type Lesson } from '../content'
+import { getLesson, getTerm, glossary, type Lesson, type GlossaryEntry } from '../content'
 import { Blocks } from '../ui/Text'
-import { Rows } from '../ui/Rows'
+import { Chevron, Rows } from '../ui/Rows'
 import { BackBar, Sheet, go, href, openTerm, useOpenTerm } from '../ui/ui'
 
 // ---------- glossary ----------
@@ -16,7 +16,7 @@ export function TermSheet() {
       title={
         <>
           {g?.term}{' '}
-          <bdi dir="ltr" className="en">
+          <bdi dir="auto" className="en">
             {g?.en}
           </bdi>
         </>
@@ -78,42 +78,65 @@ export function GlossaryPage({ term }: { term?: string }) {
       <p className="meta">
         {list.length} מונחים{needle ? ' נמצאו' : ''}
       </p>
-      {list.length > 0 && (
-        <div className="map-unit">
-          <Rows>
-            {list.map((g) => (
-              <li key={g.term}>
-                <details className="row-open" open={g.term === term || list.length === 1}>
-                  <summary className="map-lesson">
-                    <span className="map-text g-name">
-                      <span className="map-title">{g.term}</span>
-                      <bdi dir="ltr" className="en">
-                        {g.en}
-                      </bdi>
-                    </span>
-                    <span className="meta">שיעור {g.lesson}</span>
-                    <span className="map-arrow" aria-hidden="true">
-                      ⌄
-                    </span>
-                  </summary>
-                  <div className="row-open-body">
-                    <div className="prose">
-                      <Blocks blocks={g.blocks} />
-                    </div>
-                    <a className="btn small go" href={href(`lesson/${g.lessonId}/0`)}>
-                      שיעור {g.lesson}: {getLesson(g.lessonId)?.title}
-                    </a>
-                    <AppearsIn ids={g.appearsIn} />
-                  </div>
-                </details>
-              </li>
-            ))}
-          </Rows>
-        </div>
-      )}
+      {/* A search shows its results together; the whole glossary is in cards, one for each letter. */}
+      {(needle ? [{ letter: '', terms: list }] : byLetter(list)).map(({ letter, terms }) => (
+        <section key={letter} aria-label={letter || 'תוצאות'}>
+          {letter && <h2 className="group-h">{letter}</h2>}
+          {terms.length > 0 && (
+            <div className="map-unit">
+              <Rows>
+                {terms.map((g) => (
+                  <Entry key={g.term} g={g} open={g.term === term || list.length === 1} />
+                ))}
+              </Rows>
+            </div>
+          )}
+        </section>
+      ))}
     </main>
   )
 }
+
+/** The terms under their first letter, and the English ones together at the end. */
+function byLetter(list: GlossaryEntry[]) {
+  const groups: { letter: string; terms: GlossaryEntry[] }[] = []
+  for (const g of list) {
+    const first = g.term.match(/[א-ת]|[a-z]/i)?.[0] ?? ''
+    const letter = /[א-ת]/.test(first) ? first : 'A-Z'
+    const group = groups.find((x) => x.letter === letter)
+    if (group) group.terms.push(g)
+    else groups.push({ letter, terms: [g] })
+  }
+  return groups
+}
+
+/** One term: its name, and a tap opens what it means and where it is taught. */
+const Entry = ({ g, open }: { g: GlossaryEntry; open: boolean }) => (
+  <li>
+    <details className="row-open" open={open}>
+      <summary className="map-lesson">
+        <span className="map-text">
+          <span className="map-title">{g.term}</span>
+          {g.en && (
+            <span className="meta">
+              <bdi dir="auto">{g.en}</bdi>
+            </span>
+          )}
+        </span>
+        <Chevron />
+      </summary>
+      <div className="row-open-body">
+        <div className="prose">
+          <Blocks blocks={g.blocks} />
+        </div>
+        <a className="btn small go" href={href(`lesson/${g.lessonId}/0`)}>
+          שיעור {g.lesson}: {getLesson(g.lessonId)?.title}
+        </a>
+        <AppearsIn ids={g.appearsIn} />
+      </div>
+    </details>
+  </li>
+)
 
 /** Other lessons a term appears in, as links. */
 function AppearsIn({ ids, onGo }: { ids: string[]; onGo?: () => void }) {

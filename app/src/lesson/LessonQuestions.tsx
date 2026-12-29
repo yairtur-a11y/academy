@@ -9,7 +9,8 @@ import { logChoice } from '../storage/log'
 import { recordQuiz, useAttempt } from '../memory/memory'
 import { FollowupContext, SocraticAfter } from './SocraticCard'
 import { useStepBackPending } from '../memory/socratic'
-import { QuestionFold } from './QuestionFold'
+import { askedIn, QuestionFold } from './QuestionFold'
+import { Rows } from '../ui/Rows'
 
 /**
  * Practice: tapping an option answers at once. A wrong answer gets one more try;
@@ -219,18 +220,21 @@ export function QuizSubmit({ lesson, screens, goTo }: { lesson: Lesson; screens:
         </div>
       )}
       <h3>השאלות והתשובות</h3>
-      <p className="meta">לחיצה על שאלה פותחת את התשובה המלאה.</p>
-      {lesson.questions.map((q, i) => (
-        <QuestionFold key={q.id} n={i + 1} prompt={q.prompt} state={right(q) ? 'right' : 'wrong'}>
-          {q.type !== 'choice' ? (
-            <div className="card question tt-question">
-              <QuizTable q={q} reveal />
-            </div>
-          ) : (
-            <QuestionCard q={q} n={i + 1} total={total} mode="reveal" />
-          )}
-        </QuestionFold>
-      ))}
+      <div className="map-unit">
+        <Rows>
+          {lesson.questions.map((q, i) => (
+            <QuestionFold key={q.id} title={`שאלה ${i + 1}`} sub={askedIn(q.prompt)} state={right(q) ? 'right' : 'wrong'}>
+              {q.type !== 'choice' ? (
+                <div className="card question tt-question">
+                  <QuizTable q={q} reveal />
+                </div>
+              ) : (
+                <QuestionCard q={q} n={i + 1} total={total} mode="reveal" />
+              )}
+            </QuestionFold>
+          ))}
+        </Rows>
+      </div>
       {lesson.advice && (
         <section className="card advice" aria-labelledby="quiz-advice">
           <h3 id="quiz-advice">המלצה להתקדמות</h3>

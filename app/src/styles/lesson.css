@@ -294,8 +294,6 @@ bdi { unicode-bidi: isolate; }
   border-radius: var(--r-m); border: 1.5px solid var(--line); background: var(--surface); font-size: 1rem;
 }
 .search:focus { outline: none; border-color: var(--accent); }
-.g-name { flex-flow: row wrap; align-items: baseline; gap: 0 8px; }
-.g-name + .meta { flex: none; }
 .en { font-weight: 500; font-size: 0.85em; color: var(--ink-2); }
 
 .term {

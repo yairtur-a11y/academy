@@ -5,7 +5,7 @@ import { ContinueCard, dueIn } from './Academy'
 import { examState, openSitting } from '../practice/exam-core'
 import { ExamLine, ExamNote } from '../practice/Exam'
 import { useReinforceReady, useReinforceStatus } from '../practice/Reinforce'
-import { Icon, RowLink, Rows, type IconName } from '../ui/Rows'
+import { Chevron, Icon, RowLink, Rows, type IconName } from '../ui/Rows'
 import { HomeButton, SettingsButton, href } from '../ui/ui'
 
 export function Home() {
@@ -110,9 +110,7 @@ function UnitCard({ unit: u, next, isOpen, onToggle }: { unit: Unit; next?: stri
               ))}
             </span>
           </span>
-          <span className="map-arrow" aria-hidden="true">
-            ⌄
-          </span>
+          <Chevron />
         </button>
       </h2>
       {isOpen && (

@@ -1,8 +1,8 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react'
-import { findQuestion, findSection, getTerm, courseQuestions, type Question } from '../content'
+import { courseMeta, findQuestion, findSection, getTerm, courseQuestions, type Lesson, type Question } from '../content'
 import { dueQuestionIds, isRetired, nextReviewDate, reviewAnswer, useProgress } from '../storage/progress'
 import { Blocks, Inline, OptionWhy, Principle, ltr } from '../ui/Text'
-import { dueTotal } from '../screens/Academy'
+import { dueIn, dueTotal } from '../screens/Academy'
 import { Owl, owlLine } from '../ui/Owl'
 import { ReviewSpelling, ReviewTable, spellingItem } from '../lesson/TruthTable'
 import { lastAnswered, logChoice, type LogKind } from '../storage/log'
@@ -19,7 +19,9 @@ import {
   type Located,
   type ReviewState,
 } from './review-select'
-import { BackBar, goApp, useAnswering } from '../ui/ui'
+import { askedIn } from '../lesson/QuestionFold'
+import { Round, useRound, type RoundStep } from './Round'
+import { BackBar, goApp } from '../ui/ui'
 
 const formatDate = (iso: string) => {
   const [y, m, d] = iso.split('-').map(Number)
@@ -86,15 +88,11 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
   const [queue] = useState(() => reviewSession(dueQuestionIds(p), p, p.reviewSize ?? SESSION_SIZE))
   // An answer moves its queue item once: a second tap before the screen updates does nothing.
   const answeredKeys = useRef(new Set<string>())
-  const [i, setI] = useState(0)
-  /** The furthest item reached: the learner may go back to the ones before it. */
-  const [last, setLast] = useState(0)
+  const at = useRound(queue.length)
   const [results, setResults] = useState<Record<string, boolean>>({})
-  const topRef = useRef<HTMLDivElement>(null)
-  useAnswering(i < queue.length)
   // Learning memory (off by default): the question shown, and the queue item it was shown for.
   // Going back shows an earlier answer and opens no new attempt, so this follows the furthest item, not the screen.
-  const shown = queue[last]
+  const shown = queue[at.last]
   const remember = useAttempt(
     shown?.kind === 'q' && !(shown.key in results) ? { item: shown.show, mode: 'review', queue: shown.key } : null,
   )
@@ -124,46 +122,6 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
     )
   }
 
-  const right = Object.values(results).filter(Boolean).length
-  if (i >= queue.length) {
-    const waiting = moreLabel(readyItems(dueQuestionIds(p), p).length)
-    // Practice is offered only while something waits; when all is done the screen says so, and leads home.
-    const elsewhere = !waiting && dueTotal() > 0
-    return (
-      <main className="page tool">
-        <BackBar title="תרגול יומי" />
-        <div className="done">
-          <Owl mood="review" size={140} line={owlLine('Nice work!', 'עבודה יפה!')} />
-          <h1>{waiting ? 'סיימת את הסבב' : elsewhere ? 'סיימת את התרגול היומי בקורס הזה' : 'לא נותרו שאלות להיום'}</h1>
-          <p className="lede">
-            {right} מתוך {queue.length} נכונות
-          </p>
-          {waiting && <p className="meta">{waiting}</p>}
-          <div className="done-actions">
-            {waiting && (
-              <button className="btn primary block" onClick={onAgain}>
-                לעוד סבב
-              </button>
-            )}
-            {elsewhere && (
-              <button className="btn primary block" onClick={() => goApp('practice')}>
-                לשאלות בקורסים אחרים
-              </button>
-            )}
-            <button className={`btn block${waiting || elsewhere ? '' : ' primary'}`} onClick={() => goApp('')}>
-              לבית
-            </button>
-          </div>
-        </div>
-      </main>
-    )
-  }
-
-  const show = (to: number) => {
-    setI(to)
-    setLast(Math.max(last, to))
-    scrollTo(0, 0)
-  }
   const record = (item: ReviewItem, ok: boolean) => {
     if (answeredKeys.current.has(item.key)) return
     answeredKeys.current.add(item.key)
@@ -172,21 +130,28 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
     reviewAnswer(item.key, ok)
   }
 
-  const draw = (item: ReviewItem): { where: string; body: ReactNode } => {
+  const draw = (item: ReviewItem): Pick<RoundStep, 'body' | 'asked' | 'topic' | 'lesson'> & { from: string } => {
     const answered = item.key in results
     const onAnswer = (ok: boolean) => record(item, ok)
     let body: ReactNode
-    let where = ''
+    let from = ''
+    let asked: ReactNode = ''
+    let topic: string | undefined
+    let lesson: Lesson | undefined
     if (item.kind === 'q') {
       const located = findQuestion(item.show)!
-      where = `שיעור ${located.lesson.number}`
+      lesson = located.lesson
+      from = `שיעור ${lesson.number}`
+      asked = askedIn(located.question.prompt)
+      topic = located.question.skill
       body = <LoneQuestion located={located} kind="review" onAnswer={onAnswer} />
     } else if (item.kind === 'spell') {
-      where = 'איות'
+      from = asked = 'איות'
       body = <ReviewSpelling {...spelling(item.key)!} onAnswer={onAnswer} />
     } else if (item.kind === 'term') {
       const g = getTerm(item.term)!
-      where = 'מושג'
+      from = 'מושג'
+      asked = g.term
       body = (
         <RecallCard
           prompt={
@@ -206,13 +171,15 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
         </RecallCard>
       )
     } else {
-      const { lesson, section } = findSection(item.key.slice(4))!
-      where = `שיעור ${lesson.number}`
+      const { lesson: of, section } = findSection(item.key.slice(4))!
+      lesson = of
+      from = `שיעור ${of.number}`
+      asked = section.heading.replace(/\*\*/g, '')
       body = (
         <RecallCard
           prompt={
             <>
-              נסה להיזכר: מה עיקר הקטע <strong>״{section.heading.replace(/\*\*/g, '')}״</strong> מהשיעור ״{lesson.title}״?
+              נסה להיזכר: מה עיקר הקטע <strong>״{section.heading.replace(/\*\*/g, '')}״</strong> מהשיעור ״{of.title}״?
             </>
           }
           reveal="הצג את הקטע"
@@ -223,47 +190,46 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
         </RecallCard>
       )
     }
-    return { where, body }
+    return { from, body, asked, topic, lesson }
   }
 
+  const waiting = readyItems(dueQuestionIds(p), p).length
+  const elsewhere = dueTotal() > dueIn(courseMeta)
+  const toOthers = (main: boolean) => (
+    <button className={`btn${main ? ' primary block' : ''}`} onClick={() => goApp('practice')}>
+      תרגול בקורס אחר
+    </button>
+  )
   return (
-    <div className="lesson-shell">
-      <BackBar title="תרגול יומי" />
-      <main className="page lesson" ref={topRef}>
-        {i === 0 && <Owl mood="review" size={88} line={owlLine('Remember this one?', 'זוכרים את זה?')} />}
-        <div className="q-progress">
-          <p className="eyebrow">
-            פריט {i + 1} מתוך {queue.length} · {draw(queue[i]).where}
-          </p>
-          <ol className="dots" aria-hidden="true">
-            {queue.map((x, k) => (
-              <li
-                key={x.key}
-                className={`${x.key in results ? (results[x.key] ? 'right' : 'wrong') : ''}${k === i ? ' current' : ''}`}
-              />
-            ))}
-          </ol>
-        </div>
-        {/* The items already seen stay drawn, out of sight, so going back finds the answer and its explanation. */}
-        {queue.slice(0, last + 1).map((x, k) => (
-          <div key={x.key} hidden={k !== i}>
-            {draw(x).body}
-          </div>
-        ))}
-      </main>
-      {/* at-questions: on a computer the plain bar is hidden, since a lesson has its buttons at the top; here it is the only way on. */}
-      <footer className="step-nav at-questions">
-        <button className="btn" disabled={i === 0} onClick={() => show(i - 1)}>
-          <span aria-hidden="true">→</span> הקודם
-        </button>
-        <button className="btn" onClick={() => goApp('')}>
-          לבית
-        </button>
-        <button className="btn primary" disabled={!(queue[i].key in results)} onClick={() => show(i + 1)}>
-          {i + 1 < queue.length ? 'הבא' : 'סיום'} <span aria-hidden="true">←</span>
-        </button>
-      </footer>
-    </div>
+    <Round
+      bar="תרגול יומי"
+      at={at}
+      intro={<Owl mood="review" size={88} line={owlLine('Remember this one?', 'זוכרים את זה?')} />}
+      steps={queue.map((x, k) => {
+        const { from, ...d } = draw(x)
+        return { key: x.key, where: `פריט ${k + 1} מתוך ${queue.length} · ${from}`, ok: results[x.key], ...d }
+      })}
+      end={{
+        title: 'סיימת את הסבב',
+        about: `תרגול יומי · ${courseMeta.title}`,
+        left: moreLabel(waiting) || 'לא נותרו שאלות להיום',
+        actions: (
+          <>
+            {waiting > 0 ? (
+              <button className="btn primary block" onClick={onAgain}>
+                לעוד סבב
+              </button>
+            ) : (
+              elsewhere && toOthers(true)
+            )}
+            {waiting > 0 && elsewhere && toOthers(false)}
+            <button className={`btn${waiting > 0 || elsewhere ? '' : ' primary block'}`} onClick={() => goApp('')}>
+              לבית
+            </button>
+          </>
+        ),
+      }}
+    />
   )
 }
 

@@ -1,21 +1,22 @@
 // The reinforcement lesson after a unit (reinforce-core.ts). For each idea the learner should strengthen: the mistake,
 // the section of the lesson that teaches it, and two other questions. The app puts it together from the marks in the lessons, so it
 // exists only in courses that were marked. It is an offer: nothing waits for it, and it is not one of the course's lessons.
-import { useEffect, useState } from 'react'
-import { courseQuestions, findQuestion, getLesson, lessons, reinforce, units, type Question, type Unit } from '../content'
+import { useState } from 'react'
+import { courseMeta, courseQuestions, findQuestion, getLesson, lessons, reinforce, units, type Question, type Unit } from '../content'
 import { FeedbackItem } from '../teacher/Feedback'
-import { autoSendLog, lastAnswered } from '../storage/log'
+import { lastAnswered } from '../storage/log'
 import { currentCourseId, reinforceSkill, skipSkill, today, useProgress, type Progress } from '../storage/progress'
 import { attemptsIn, EXAMPLE, recordsOf, ROUND_SKILLS, roundQuestions, SECTIONS_SHOWN, sectionsFor, unitOver, weakSkills, withoutExercises, type Mistake, type ReinforceSkill, type TeachingSection, type WeakSkill } from './reinforce-core.ts'
 import { answersWaiting, useReviewInbox } from '../teacher/review-channel'
 import type { ReviewInbox } from '../teacher/review-channel-core.ts'
 import { reviewContext } from './review-select.ts'
-import { syncProgress } from '../storage/sync'
 import { tableMarks } from '../lesson/table-marks.ts'
 import { Blocks, Inline, ltr, OptionWhy, Principle } from '../ui/Text'
+import { askedIn } from '../lesson/QuestionFold'
 import { LoneQuestion } from './Review'
+import { Round, useRound } from './Round'
 import { QuizTable } from '../lesson/TruthTable'
-import { BackBar, go, goApp, useAnswering } from '../ui/ui'
+import { BackBar, go, goApp } from '../ui/ui'
 
 const isRight = (q: Question, choice: string | undefined) =>
   q.type === 'choice' ? choice === q.answerId : !tableMarks(q, choice).includes(false)
@@ -128,7 +129,7 @@ export function ReinforcePage({ unit }: { unit: Unit }) {
   const p = useProgress()
   // Fixed when the round starts: every idea that is finished leaves the live list.
   const [round, setRound] = useState<Item[] | null>(null)
-  if (round) return <Round unit={unit} items={round} />
+  if (round) return <ReinforceRound unit={unit} items={round} />
   const now = r?.now.slice(0, ROUND_SKILLS) ?? []
   const more = (r?.now.length ?? 0) - now.length
   return (
@@ -192,58 +193,17 @@ export function ReinforcePage({ unit }: { unit: Unit }) {
 
 type Step = { item: Item; question?: string }
 
-function Round({ unit, items }: { unit: Unit; items: Item[] }) {
+function ReinforceRound({ unit, items }: { unit: Unit; items: Item[] }) {
   const p = useProgress()
   const [steps] = useState<Step[]>(() => items.flatMap((item) => [{ item }, ...item.questions.map((question) => ({ item, question }))]))
-  const [i, setI] = useState(0)
-  const [last, setLast] = useState(0)
+  const at = useRound(steps.length)
   const [results, setResults] = useState<Record<string, boolean>>({})
-  const finished = i >= steps.length
-  useAnswering(!finished)
-  useEffect(() => {
-    scrollTo(0, 0)
-  }, [i])
-  useEffect(() => {
-    if (!finished) return
-    void autoSendLog()
-    void syncProgress()
-  }, [finished])
-
-  if (finished) {
-    const ok = items.filter((x) => x.questions.every((id) => results[id]))
-    const left = items.filter((x) => !ok.includes(x))
-    return (
-      <main className="page exam">
-        <BackBar title="שיעור חיזוק" />
-        <h1>סיימת את שיעור החיזוק</h1>
-        {ok.length > 0 && <Outcome title="התחזק" items={ok} />}
-        {left.length > 0 && (
-          <>
-            <Outcome title="עוד לא התחזק" items={left} />
-            <p>ממחר יחכה כאן סבב קצר נוסף על {left.length === 1 ? 'הנושא הזה' : 'הנושאים האלה'}.</p>
-          </>
-        )}
-        <p>מחר יופיעו בתרגול היומי שאלות על כל מה שתרגלת, גם אם ענית נכון. כך אפשר לבדוק אם אתה זוכר את החומר גם אחרי זמן.</p>
-        <div className="done-actions">
-          <button className="btn primary block" onClick={() => go('syllabus')}>
-            למפת הקורס
-          </button>
-          <button className="btn block" onClick={() => goApp('')}>
-            לבית
-          </button>
-        </div>
-      </main>
-    )
-  }
-
-  const show = (to: number) => {
-    setI(to)
-    setLast(Math.max(last, to))
-  }
-  const answer = (step: Step, ok: boolean) => {
+  const ok = items.filter((x) => x.questions.every((id) => results[id]))
+  const left = items.filter((x) => !ok.includes(x))
+  const answer = (step: Step, right: boolean) => {
     const { item, question } = step
     if (question! in results) return
-    const next = { ...results, [question!]: ok }
+    const next = { ...results, [question!]: right }
     setResults(next)
     if (!item.questions.every((id) => id in next)) return
     const ids = [...courseQuestions()].filter((x) => x.question.skill === item.weak.label).map((x) => x.question.id)
@@ -253,50 +213,60 @@ function Round({ unit, items }: { unit: Unit; items: Item[] }) {
       feedback: item.weak.feedback,
     })
   }
-  const at = steps[i]
   return (
-    <div className="lesson-shell">
-      <BackBar title="שיעור חיזוק" />
-      <main className="page lesson">
-        <div className="q-progress">
-          <p className="eyebrow">
-            נושא {items.indexOf(at.item) + 1} מתוך {items.length}
-            {at.question && ` · שאלה ${at.item.questions.indexOf(at.question) + 1} מתוך ${at.item.questions.length}`}
-          </p>
-        </div>
-        {/* What was already seen stays drawn, out of sight, so going back finds the answer and its explanation. */}
-        {steps.slice(0, last + 1).map((s, k) => (
-          <div key={k} hidden={k !== i}>
-            {s.question ? <LoneQuestion located={findQuestion(s.question)!} kind="reinforce" onAnswer={(ok) => answer(s, ok)} /> : <Why item={s.item} unit={unit} />}
-          </div>
-        ))}
-      </main>
-      <footer className="step-nav at-questions">
-        <button className="btn" disabled={i === 0} onClick={() => show(i - 1)}>
-          <span aria-hidden="true">→</span> הקודם
-        </button>
-        <button className="btn" onClick={() => goApp('')}>
-          לבית
-        </button>
-        <button className="btn primary" disabled={!!at.question && !(at.question in results)} onClick={() => show(i + 1)}>
-          {i + 1 < steps.length ? (at.question ? 'הבא' : 'לתרגול') : 'סיום'} <span aria-hidden="true">←</span>
-        </button>
-      </footer>
-    </div>
+    <Round
+      bar="שיעור חיזוק"
+      at={at}
+      steps={steps.map((s, k) => {
+        const topic = `נושא ${items.indexOf(s.item) + 1} מתוך ${items.length}`
+        // No way out to the lessons from here (the owner, 27.12.2026), so the steps name no lesson.
+        if (!s.question) return { key: `why-${k}`, where: topic, reading: true, asked: '', body: <Why item={s.item} unit={unit} /> }
+        const located = findQuestion(s.question)!
+        return {
+          key: `${k}-${s.question}`,
+          where: `${topic} · שאלה ${s.item.questions.indexOf(s.question) + 1} מתוך ${s.item.questions.length}`,
+          body: <LoneQuestion located={located} kind="reinforce" onAnswer={(right) => answer(s, right)} />,
+          ok: results[s.question],
+          asked: askedIn(located.question.prompt),
+          topic: s.item.weak.label,
+        }
+      })}
+      end={{
+        title: 'סיימת את שיעור החיזוק',
+        about: `${unit.number === 0 ? 'מבוא' : `יחידה ${unit.number}`} · ${courseMeta.title}`,
+        rows: (
+          <>
+            {ok.length > 0 && <Outcome title="התחזק" items={ok} />}
+            {left.length > 0 && <Outcome title="עוד לא התחזק" items={left} />}
+          </>
+        ),
+        note: left.length > 0 ? 'מחר יחכה כאן סבב קצר נוסף, ומה שתרגלת יחזור גם בתרגול היומי.' : 'מחר יחזור מה שתרגלת בתרגול היומי, כדי לבדוק מה נשאר בזיכרון.',
+        actions: (
+          <>
+            <button className="btn primary block" onClick={() => go('syllabus')}>
+              למפת הקורס
+            </button>
+            <button className="btn" onClick={() => goApp('')}>
+              לבית
+            </button>
+          </>
+        ),
+      }}
+    />
   )
 }
 
 const Outcome = ({ title, items }: { title: string; items: Item[] }) => (
-  <section aria-label={title}>
-    <h2>{title}</h2>
-    <ul>
+  <li className="map-lesson">
+    <span className="map-text">
+      <span className="map-title">{title}</span>
       {items.map((x) => (
-        <li key={x.weak.label}>
+        <span key={x.weak.label} className="meta">
           <Inline text={x.weak.label} />
-        </li>
+        </span>
       ))}
-    </ul>
-  </section>
+    </span>
+  </li>
 )
 
 /**

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { QuestionCard } from '../lesson/LessonQuestions'
 import { CardFeedback } from '../teacher/Feedback'
 import { courseMeta, courseQuestions, findQuestion, getLesson, isAnswered, lessons, units, type Lesson } from '../content'
@@ -29,8 +29,9 @@ import { answersReachReview, feedbackFor, recordOpenAnswer, updateTicks, useRevi
 import { MAX_ANSWER, type ReviewInbox } from '../teacher/review-channel-core.ts'
 import { syncProgress } from '../storage/sync'
 import { Blocks, Inline } from '../ui/Text'
-import { QuestionFold, type FoldState } from '../lesson/QuestionFold'
+import { askedIn, QuestionFold, type FoldState } from '../lesson/QuestionFold'
 import { LoneQuestion } from './Review'
+import { Round, useRound } from './Round'
 import { QuizTable, logTableAnswer } from '../lesson/TruthTable'
 import { tableMarks, tableOutcomes } from '../lesson/table-marks.ts'
 import { Icon, RowFold, RowLink, Rows } from '../ui/Rows'
@@ -495,69 +496,106 @@ function Results({ exam, id }: { exam: Exam; id: SittingId }) {
     const l = lessons.find((x) => x.number === number)
     return l ? [{ l, note: missed === 1 ? 'טעות אחת' : `${missed} טעויות` }] : []
   })
+  const round = roundOf(exam, id, p)
+  const all = parts.flatMap((x) => x.questions)
+  const states = new Map(all.map((q) => [q.id, foldState(p, q)]))
+  const count = (tab: Tab) => all.filter((q) => inTab(tab, states.get(q.id)!)).length
+  const [tab, setTab] = useState<Tab>(() => (waiting ? 'writing' : count('missed') ? 'missed' : 'all'))
+  const tabs = (['missed', 'writing', 'all'] as const).filter((t) => count(t) > 0)
   useEffect(() => {
     scrollTo(0, 0)
   }, [])
-  const all = parts.flatMap((x) => x.questions)
+  const steps: ((n: number) => ReactNode)[] = [
+    ...(round.length
+      ? [(n: number) => <RowLink key="practice" to={href(`exam/${exam.id}/${id}/practice`)} mark={n} title={round.some((x) => x.wrong) ? 'תרגול קצר על הטעויות' : 'תרגול קצר'} sub={round.length === 1 ? 'שאלה אחת' : `${round.length} שאלות`} go="להתחיל" main />]
+      : []),
+    ...(review.length ? [(n: number) => <LessonsRow key="lessons" mark={n} one="לחזור על" many={`לחזור על ${review.length} שיעורים`} items={review} />] : []),
+    ...(again ? [(n: number) => <RowLink key="again" to={href(`exam/${exam.id}`)} mark={n} title={SITTING_LABEL[again]} sub={passed ? 'תרגול נוסף, בשאלות אחרות' : 'שאלות אחרות, אחרי כמה ימים'} />] : []),
+  ]
 
   return (
     <main className="page exam">
-      <BackBar title={`${exam.title} · ${SITTING_LABEL[id]}`} />
-      <div className={`card score ${passed ? 'good' : waiting ? '' : 'warn'}`} role="status">
-        {ranOut(state[id]!, exam.minutes) && <p>הזמן נגמר, והמבחן הוגש עם התשובות שכבר מילאת.</p>}
-        {hasWriting(parts) && <p>{waiting ? 'השאלות הסגורות' : final ? 'הציון הסופי' : 'ציון זמני'}</p>}
-        <p className="score-num">{waiting ? `${score} מתוך ${max}` : score}</p>
-        {waiting ? (
-          <p>כדי לקבל ציון זמני למבחן כולו, בדוק בהמשך העמוד את מה שכתבת מול התשובה לדוגמה.</p>
-        ) : (
-          !final && answersReachReview() && <p>הציון הסופי ייקבע אחרי בדיקה של מה שכתבת.</p>
-        )}
-        <p hidden={waiting}>{passed ? 'עברת את המבחן.' : `הציון נמוך מ-${PASS}. כדאי לחזור לשיעורים שברשימה${again ? ', ואחרי כמה ימים לגשת למועד ב׳' : ''}. אפשר להמשיך ללמוד בכל מקרה.`}</p>
-      </div>
-      <ul className="exam-parts">
-        {result.parts.map((x, i) => (
-          <li key={x.title}>
-            <span>{x.title}</span>
-            <span className="meta">
-              {x.right === null
-                ? 'עוד לא נבדק'
-                : parts[i].questions[0].type === 'writing'
-                  ? `${Math.round((x.points * x.right) / x.total)} מתוך ${x.points} נקודות`
-                  : `תשובות נכונות: ${x.right} מתוך ${x.total}`}
+      <BackBar title={exam.title} />
+      <p className="meta exam-about">
+        {courseMeta.title} · {SITTING_LABEL[id]}
+      </p>
+      <div className="map-unit" role="status">
+        <Rows>
+          <li className="map-lesson exam-score">
+            <strong>{score}</strong>
+            <span className="map-text">
+              <span className="map-title">{waiting ? `מתוך ${max}, בשאלות הסגורות` : passed ? 'עברת את המבחן' : missing(PASS - score)}</span>
+              <span className="meta">
+                {waiting ? 'לציון זמני, בדוק למטה את מה שכתבת מול התשובה לדוגמה.' : `ציון עובר: ${PASS}`}
+                {!waiting && !final && (answersReachReview() ? '. זה ציון זמני, עד שהכתיבה שלך תיבדק.' : '. זה ציון זמני.')}
+              </span>
+              {ranOut(state[id]!, exam.minutes) && <span className="meta">הזמן נגמר, והמבחן הוגש עם התשובות שמילאת.</span>}
             </span>
           </li>
-        ))}
-      </ul>
-      <PracticeOffer exam={exam} id={id} />
-      {review.length > 0 && (
-        <section aria-labelledby="exam-review">
-          <h2 id="exam-review">שיעורים שכדאי לחזור אליהם</h2>
-          <LessonLinks items={review} />
+          {result.parts.map((x, i) => {
+            const points = parts[i].questions[0].type === 'writing'
+            return (
+              <li key={x.title} className="map-lesson exam-part">
+                <span className="map-text">
+                  <span className="map-title">{x.title}</span>
+                  <span className="bar" aria-hidden="true">
+                    <span style={{ inlineSize: `${x.right === null || !x.total ? 0 : Math.round((x.right / x.total) * 100)}%` }} />
+                  </span>
+                </span>
+                <span className="meta">
+                  {x.right === null ? 'עוד לא נבדק' : points ? `${Math.round((x.points * x.right) / x.total)} מתוך ${x.points}` : `${x.right} מתוך ${x.total}`}
+                </span>
+              </li>
+            )
+          })}
+        </Rows>
+      </div>
+
+      {steps.length > 0 && (
+        <section aria-labelledby="exam-now">
+          <h2 id="exam-now" className="group-h">
+            מה עכשיו
+          </h2>
+          <div className="map-unit">
+            <Rows>{steps.map((draw, i) => draw(i + 1))}</Rows>
+          </div>
         </section>
       )}
-      {again && (
-        <a className="btn block" href={href(`exam/${exam.id}`)}>
-          {passed ? 'מועד ב׳, כתרגול נוסף' : 'הכנה למועד ב׳'}
-        </a>
-      )}
-      <h2>התשובות וההסברים</h2>
-      <p className="meta">לחיצה על שאלה פותחת את התשובה המלאה.</p>
-      {parts.map((part) => (
-        <section key={part.title} aria-label={part.title}>
-          <h3>{part.title}</h3>
-          {/* The case the questions are about, when the part has one. */}
-          {part.intro.some((b) => b.t === 'quote') && (
-            <div className="prose">
-              <Blocks blocks={part.intro} />
-            </div>
-          )}
-          {part.questions.map((q) => (
-            <QuestionFold key={q.id} n={all.indexOf(q) + 1} prompt={q.prompt} state={foldState(p, q)}>
-              <ExamCard q={q} n={all.indexOf(q) + 1} total={all.length} reveal each={linePoints(part)} />
-            </QuestionFold>
+
+      <h2 className="group-h">התשובות שלך</h2>
+      {tabs.length > 1 && (
+        <div className="segmented" role="group" aria-label="אילו שאלות להציג">
+          {tabs.map((t) => (
+            <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>
+              {TAB[t]}
+              {t === 'all' ? '' : ` (${count(t)})`}
+            </button>
           ))}
-        </section>
-      ))}
+        </div>
+      )}
+      {parts.map((part) => {
+        const shown = part.questions.filter((q) => inTab(tab, states.get(q.id)!))
+        if (!shown.length) return null
+        return (
+          <section key={part.title} className="map-unit" aria-label={part.title}>
+            <Rows>
+              {/* The case the questions are about, when the part has one. */}
+              {part.intro.some((b) => b.t === 'quote') && (
+                <RowFold icon="lines" title="המקרה" sub={part.title}>
+                  <div className="prose">
+                    <Blocks blocks={part.intro} />
+                  </div>
+                </RowFold>
+              )}
+              {shown.map((q) => (
+                <QuestionFold key={q.id} title={`שאלה ${all.indexOf(q) + 1}`} sub={askedIn(q.prompt)} state={states.get(q.id)!}>
+                  <ExamCard q={q} n={all.indexOf(q) + 1} total={all.length} reveal each={linePoints(part)} />
+                </QuestionFold>
+              ))}
+            </Rows>
+          </section>
+        )
+      })}
       <button className="btn block" onClick={() => goApp('')}>
         לבית
       </button>
@@ -565,106 +603,44 @@ function Results({ exam, id }: { exam: Exam; id: SittingId }) {
   )
 }
 
-/** In the results: one tap opens a short round on the mistakes. Without the tap nothing is added to the learner's day. */
-function PracticeOffer({ exam, id }: { exam: Exam; id: SittingId }) {
-  const p = useProgress()
-  const round = roundOf(exam, id, p)
-  const before = practisedIdeas(p.tools, exam.id, id).length > 0
-  if (!round.length && !before) return null
-  const wrong = round.some((x) => x.wrong)
-  const empty = round.some((x) => !x.wrong)
-  const about = wrong && empty ? 'על מה שטעית בו ועל שאלות שלא ענית עליהן' : wrong ? 'על מה שטעית בו' : 'על שאלות שלא ענית עליהן'
-  return (
-    <section aria-labelledby="exam-practice">
-      <h2 id="exam-practice">תרגול קצר</h2>
-      {round.length > 0 ? (
-        <>
-          <p>
-            {['', 'שאלה אחת', 'שתי שאלות', 'שלוש שאלות'][round.length]} {about}. השאלות לא לקוחות מהמבחן, והן לא משנות את הציון.
-          </p>
-          <button className="btn primary block" onClick={() => go(`exam/${exam.id}/${id}/practice`)}>
-            {before ? 'לתרגול נוסף' : 'לתרגול'}
-          </button>
-        </>
-      ) : (
-        <p>סיימת את התרגול שאחרי המבחן. מה שתרגלת יופיע שוב בתרגול היומי.</p>
-      )}
-    </section>
-  )
-}
+/** Which answers the results list: what was missed, what was written, or everything. */
+type Tab = 'missed' | 'writing' | 'all'
+const TAB: Record<Tab, string> = { missed: 'טעויות', writing: 'כתיבה', all: 'הכול' }
+const inTab = (tab: Tab, s: FoldState) => tab === 'all' || (tab === 'writing' ? s === 'open' : s === 'wrong' || s === 'part')
+/** Close to the pass mark the number helps; far from it, it only stings. */
+const missing = (n: number) => (n === 1 ? 'חסרה נקודה אחת לציון עובר' : n <= 15 ? `חסרות ${n} נקודות לציון עובר` : 'הפעם עוד לא עברת')
 
 /** The round itself. Apart from the spaced review: it is logged as practice, and each idea returns to review tomorrow. */
 function Practice({ exam, id }: { exam: Exam; id: SittingId }) {
   const p = useProgress()
   // Fixed when the round starts: every answer takes its idea off the list of what is left.
   const [round] = useState(() => roundOf(exam, id, p))
-  const [i, setI] = useState(0)
-  /** The furthest question reached: the learner may go back to the ones before it. */
-  const [last, setLast] = useState(0)
+  const at = useRound(round.length)
   const [results, setResults] = useState<boolean[]>([])
-  const back = `exam/${exam.id}/${id}`
-  const finished = i >= round.length
-  useAnswering(!finished)
-  useEffect(() => {
-    scrollTo(0, 0)
-  }, [i])
-  useEffect(() => {
-    if (!finished || !round.length) return
-    void autoSendLog()
-    void syncProgress()
-  }, [finished, round])
-
-  if (finished) {
-    const right = results.filter(Boolean).length
-    const missed = [...new Map(round.flatMap((x, k) => (results[k] ? [] : [findQuestion(x.show)!.lesson])).map((l) => [l.id, l])).values()]
+  const back = () => go(`exam/${exam.id}/${id}`)
+  if (!round.length)
     return (
       <main className="page exam">
         <BackBar title="תרגול אחרי המבחן" />
-        {round.length === 0 ? (
-          <p className="lede">אין כרגע שאלות לתרגול אחרי המבחן הזה.</p>
-        ) : (
-          <>
-            <h1>סיימת את התרגול</h1>
-            <p className="lede">{right === round.length ? 'כל התשובות נכונות.' : `תשובות נכונות: ${right} מתוך ${round.length}.`}</p>
-            <p>מחר יופיעו בתרגול היומי שאלות על אותם נושאים, גם אם ענית נכון. כך אפשר לבדוק אם אתה זוכר אותם גם אחרי זמן.</p>
-            {missed.length > 0 && (
-              <>
-                <p>{missed.length === 1 ? 'כדאי לחזור לשיעור הזה:' : 'כדאי לחזור לשיעורים האלה:'}</p>
-                <LessonLinks items={missed.map((l) => ({ l }))} />
-              </>
-            )}
-          </>
-        )}
-        <div className="done-actions">
-          <button className="btn primary block" onClick={() => go(back)}>
-            לתוצאות המבחן
-          </button>
-          <button className="btn block" onClick={() => goApp('')}>
-            לבית
-          </button>
-        </div>
+        <p className="lede">אין כרגע שאלות לתרגול אחרי המבחן הזה.</p>
+        <button className="btn primary block" onClick={back}>
+          לתוצאות המבחן
+        </button>
       </main>
     )
-  }
-
-  const show = (to: number) => {
-    setI(to)
-    setLast(Math.max(last, to))
-  }
   return (
-    <div className="lesson-shell">
-      <BackBar title="תרגול אחרי המבחן" />
-      <main className="page lesson">
-        <div className="q-progress">
-          <p className="eyebrow">
-            שאלה {i + 1} מתוך {round.length} · שיעור {findQuestion(round[i].show)!.lesson.number}
-          </p>
-        </div>
-        {/* The questions already seen stay drawn, out of sight, so going back finds the answer and its explanation. */}
-        {round.slice(0, last + 1).map((item, k) => (
-          <div key={item.show} hidden={k !== i}>
+    <Round
+      bar="תרגול אחרי המבחן"
+      at={at}
+      leave={{ name: 'לתוצאות', go: back }}
+      steps={round.map((item, k) => {
+        const located = findQuestion(item.show)!
+        return {
+          key: item.show,
+          where: `שאלה ${k + 1} מתוך ${round.length} · שיעור ${located.lesson.number}`,
+          body: (
             <LoneQuestion
-              located={findQuestion(item.show)!}
+              located={located}
               kind="exam-practice"
               onAnswer={(ok) => {
                 if (results.length > k) return
@@ -673,21 +649,29 @@ function Practice({ exam, id }: { exam: Exam; id: SittingId }) {
                 practiseIdea(exam.id, id, item.idea, ids, item.show)
               }}
             />
-          </div>
-        ))}
-      </main>
-      <footer className="step-nav at-questions">
-        <button className="btn" disabled={i === 0} onClick={() => show(i - 1)}>
-          <span aria-hidden="true">→</span> הקודם
-        </button>
-        <button className="btn" onClick={() => go(back)}>
-          לתוצאות
-        </button>
-        <button className="btn primary" disabled={results.length <= i} onClick={() => show(i + 1)}>
-          {i + 1 < round.length ? 'הבא' : 'סיום'} <span aria-hidden="true">←</span>
-        </button>
-      </footer>
-    </div>
+          ),
+          ok: results[k],
+          asked: askedIn(located.question.prompt),
+          topic: item.idea,
+          lesson: located.lesson,
+        }
+      })}
+      end={{
+        title: 'סיימת את התרגול',
+        about: `${exam.title} · ${courseMeta.title}`,
+        note: 'מחר יחזרו אותם נושאים בתרגול היומי, כדי לבדוק מה נשאר בזיכרון.',
+        actions: (
+          <>
+            <button className="btn primary block" onClick={back}>
+              לתוצאות המבחן
+            </button>
+            <button className="btn" onClick={() => goApp('')}>
+              לבית
+            </button>
+          </>
+        ),
+      }}
+    />
   )
 }
 

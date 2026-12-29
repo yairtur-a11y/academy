@@ -2,11 +2,12 @@
 // courses (#/practice), and the bar at the bottom that leads to them and to the feedback (#/feedback).
 // They show what can be done now. A day without learning is fine: no streaks, no daily goal, no reproach.
 import { useEffect, useState, type ReactNode } from 'react'
-import { catalog, continuePoint, type CourseMeta, type LessonInfo, APP_NAME } from '../content'
+import { catalog, continuePoint, type CourseMeta, type LessonInfo } from '../content'
 import { badge, canShow, questionsLeft } from '../practice/due-core'
 import { examState, nextSitting, openSitting } from '../practice/exam-core'
 import { Empty, Owl } from '../ui/Owl'
 import { RowLink, Rows } from '../ui/Rows'
+import { nextLine } from '../ui/owl-lines'
 import { dueQuestionIds, lastCourseId, progressIn, useProgress } from '../storage/progress'
 import { checkForReview, unreadCount, useReviewInbox } from '../teacher/review-channel'
 import { unreadReplies, useTeacher } from '../teacher/questions'
@@ -61,12 +62,41 @@ export function ContinueCard({ courseId, index, courseTitle }: { courseId: strin
   )
 }
 
-/** #/ - one thing to go on with, then what waits: practice and feedback. */
+const greeting = (hour: number) => (hour >= 5 && hour < 12 ? 'בוקר טוב' : hour >= 12 && hour < 17 ? 'צהריים טובים' : 'ערב טוב')
+
+/** The owl, a greeting for the hour, and a line that changes each time the home is opened (ui/owl-lines.ts). */
+function Welcome({ due, unread }: { due: number; unread: number }) {
+  const [hour] = useState(() => new Date().getHours())
+  const [line] = useState(() =>
+    nextLine([
+      'any',
+      ...(hour >= 5 && hour < 11 ? (['morning'] as const) : hour >= 19 || hour < 5 ? (['evening'] as const) : []),
+      ...(due >= 20 ? (['many'] as const) : due === 0 && total() > 0 ? (['clear'] as const) : []),
+      ...(unread > 0 ? (['feedback'] as const) : []),
+    ]),
+  )
+  return (
+    <header className="home-top">
+      <Owl mood="welcome" size={92} />
+      <div>
+        <h1>{greeting(hour)}, יאיר</h1>
+        <p className="owl-bubble">{line}</p>
+      </div>
+      <SettingsButton />
+    </header>
+  )
+}
+
+const doneIn = (c: CourseMeta) => progressIn(c.id).completed.filter((id) => c.index.some((l) => l.id === id)).length
+const total = () => catalog.reduce((n, c) => n + doneIn(c), 0)
+
+/** #/ - one thing to go on with, then what waits, then the courses in the middle. */
 export function AcademyHome() {
   useProgress() // re-render when progress changes
   const unread = unreadCount(useReviewInbox()) + unreadReplies(useTeacher())
-  const due = dueTotal()
   const published = practised()
+  const waiting = published.filter((c) => dueIn(c) > 0)
+  const due = dueTotal()
   const started = published.filter(isStarted).sort(lastFirst)
   // The course opened last, or another one in the middle when that one is done.
   const current = started.find((c) => continuePoint(c.index, progressIn(c.id))) ?? started[0] ?? published[0]
@@ -81,16 +111,10 @@ export function AcademyHome() {
     addEventListener(HOME_AGAIN, on)
     return () => removeEventListener(HOME_AGAIN, on)
   }, [])
-  const total = catalog.reduce((n, c) => n + progressIn(c.id).completed.filter((id) => c.index.some((l) => l.id === id)).length, 0)
+  const lessonsDone = total()
   return (
-    <main key={again} className={`page home academy${again ? ' again' : ''}`}>
-      <header className="academy-band">
-        <SettingsButton />
-        <Owl mood="welcome" line={started.length ? 'Welcome back!' : 'Ready to learn?'} size={112} />
-        <h1>{APP_NAME}</h1>
-        {total > 0 && <p>{total === 1 ? 'שיעור אחד הושלם' : `${total} שיעורים הושלמו`}</p>}
-      </header>
-
+    <main key={again} className={`page home${again ? ' again' : ''}`}>
+      <Welcome due={due} unread={unread} />
       <SyncNotice />
       {started.length > 0 && current ? (
         <ContinueCard courseId={current.id} index={current.index} courseTitle={current.title} />
@@ -99,25 +123,48 @@ export function AcademyHome() {
           לבחור קורס ולהתחיל
         </a>
       )}
-      <nav className="home-ways" aria-label="תרגול ומשובים">
-        <Way to="practice" name="תרגול" n={due} said={questionsLeft(due)} />
-        <Way to="feedback" name="משובים" n={unread} said={`${unread} חדשים`} />
-      </nav>
+      {(due > 0 || unread > 0) && (
+        <section aria-labelledby="home-waits">
+          <h2 id="home-waits" className="group-h">
+            מחכה לך
+          </h2>
+          <div className="map-unit">
+            <Rows>
+              {due > 0 && (
+                <RowLink
+                  to={waiting.length === 1 ? `#/${waiting[0].id}/review` : '#/practice'}
+                  icon="again"
+                  title="תרגול יומי"
+                  sub={`${due === 1 ? 'שאלה אחת' : `${due} שאלות`}${waiting.length === 2 ? ' בשני קורסים' : waiting.length > 2 ? ` ב-${waiting.length} קורסים` : ''}`}
+                  go="להתחיל"
+                />
+              )}
+              {unread > 0 && <RowLink to="#/feedback" icon="question" title="משובים" sub={unread === 1 ? 'אחד חדש' : `${unread} חדשים`} go="לקריאה" />}
+            </Rows>
+          </div>
+        </section>
+      )}
+      {started.length > 0 && (
+        <section aria-labelledby="home-courses">
+          <div className="home-courses">
+            <h2 id="home-courses" className="group-h">
+              הקורסים שלי
+            </h2>
+            <span className="meta">{lessonsDone === 1 ? 'שיעור אחד הושלם' : `${lessonsDone} שיעורים הושלמו`}</span>
+          </div>
+          <div className="map-unit">
+            <Rows>
+              {started.map((c) => (
+                <RowLink key={c.id} to={`#/${c.id}`} title={c.title} sub={`${doneIn(c)} מתוך ${c.lessons} שיעורים`} part={doneIn(c) / Math.max(c.lessons, 1)} />
+              ))}
+              <RowLink to="#/courses" title="לכל הקורסים" />
+            </Rows>
+          </div>
+        </section>
+      )}
     </main>
   )
 }
-
-/** Only the name and the number; `said` is the number in words, for a screen reader. */
-const Way = ({ to, name, n, said }: { to: string; name: string; n: number; said: string }) => (
-  <a className="tool-tile" href={`#/${to}`} aria-label={n ? `${name}, ${said}` : name}>
-    <span className="tool-name">{name}</span>
-    {n > 0 && (
-      <span className="badge" aria-hidden="true">
-        {badge(n)}
-      </span>
-    )}
-  </a>
-)
 
 /** Shown when the online backup stopped and only the learner can start it again (a key that expired, most of all). */
 function SyncNotice() {
@@ -168,7 +215,7 @@ const CourseGroup = ({ title, list }: { title: string; list: CourseMeta[] }) =>
 /** A course in the list: its name and where you are lead to the course; the arrow continues its next lesson. */
 function CourseRow({ c }: { c: CourseMeta }) {
   const cp = progressIn(c.id)
-  const done = cp.completed.filter((id) => c.index.some((l) => l.id === id)).length
+  const done = doneIn(c)
   const pct = Math.round((done / Math.max(c.lessons, 1)) * 100)
   const point = continuePoint(c.index, cp)
   const where = !point
@@ -238,13 +285,13 @@ export function PracticePage({ part }: { part?: string }) {
           <RowLink key={c.id} to={`#/${c.id}/review`} mark={badge(n)} title={c.title} go="להתחיל" main label={`${c.title}, ${questionsLeft(n)}`} />
         ))}
       </Group>
-      <Group name="תרגול חופשי" says="שאלות מכל מה שלמדת">
+      <Group name="תרגול חופשי">
         {started.map((c) => (
           <RowLink key={c.id} to={`#/${c.id}/free`} icon="mix" title={c.title} />
         ))}
       </Group>
       {started.some((c) => c.exams.length > 0) && (
-        <Group name="מבחנים" says={next.length ? 'המבחן הבא בכל קורס' : 'ניגשת לכל המבחנים'}>
+        <Group name="מבחנים" says={next.length ? undefined : 'ניגשת לכל המבחנים'}>
           {next.map(({ c, e, running }) => (
             <RowLink key={c.id} to={`#/${c.id}/exam/${e.id}`} icon="exam" title={e.title} sub={`${c.title} · ${running ? 'בתהליך' : `${e.minutes} דקות`}`} />
           ))}
@@ -255,12 +302,12 @@ export function PracticePage({ part }: { part?: string }) {
   )
 }
 
-/** One kind of practice: its name, what there is in it, and a row for each course. */
-const Group = ({ name, says, children }: { name: string; says: string; children: ReactNode }) => (
+/** One kind of practice: its name, and a row for each course. `says` is only for what the rows do not show. */
+const Group = ({ name, says, children }: { name: string; says?: string; children: ReactNode }) => (
   <section className="map-unit" aria-label={name}>
     <div className="group-top">
-      <p className="eyebrow">{name}</p>
-      <h2>{says}</h2>
+      <h2>{name}</h2>
+      {says && <p className="meta">{says}</p>}
     </div>
     <Rows>{children}</Rows>
   </section>
