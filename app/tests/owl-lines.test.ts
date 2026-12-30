@@ -17,7 +17,7 @@ test('a line does not come back while it is remembered, whatever fits now', () =
   const now: When[] = ['any', 'evening', 'many', 'feedback']
   const said: string[] = []
   for (let i = 0; i < 200; i++) {
-    const recent = said.slice(-40)
+    const recent = said.slice(-65)
     const line = pickLine(now, recent)
     assert.ok(!recent.includes(line), line)
     said.push(line)
