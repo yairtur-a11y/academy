@@ -78,12 +78,17 @@
   @keyframes o-away { 8%, 92% { opacity: 0; } }
 
   /* The eyes: an open one and a shut one are drawn in the same place, and only one of them is seen, with no fading between them. */
-  .do-blink .o-open { animation: o-hide 0.5s step-end; }
-  .do-blink .o-shut { animation: o-show 0.5s step-end; }
+  /* It blinks every few seconds for as long as it is on the screen, also after its movement. */
+  .owl-live .o-open { animation: o-idle-hide 4.8s step-end infinite; }
+  .owl-live .o-shut { animation: o-idle-show 4.8s step-end infinite; }
+  @keyframes o-idle-hide { 80% { opacity: 0; } 84% { opacity: 0; animation-timing-function: step-start; } }
+  @keyframes o-idle-show { 80% { opacity: 1; } 84% { opacity: 1; animation-timing-function: step-start; } }
+  .do-blink .o-open { animation: o-hide 0.5s step-end, o-idle-hide 4.8s step-end infinite; }
+  .do-blink .o-shut { animation: o-show 0.5s step-end, o-idle-show 4.8s step-end infinite; }
   @keyframes o-hide { 25% { opacity: 0; } 60% { opacity: 0; animation-timing-function: step-start; } }
   @keyframes o-show { 25% { opacity: 1; } 60% { opacity: 1; animation-timing-function: step-start; } }
-  .do-wink .o-eye-r .o-open { animation: o-wink-open 1.2s step-end; }
-  .do-wink .o-eye-r .o-shut { animation: o-wink-shut 1.2s step-end; }
+  .do-wink .o-eye-r .o-open { animation: o-wink-open 1.2s step-end, o-idle-hide 4.8s step-end infinite; }
+  .do-wink .o-eye-r .o-shut { animation: o-wink-shut 1.2s step-end, o-idle-show 4.8s step-end infinite; }
   @keyframes o-wink-open { 0% { opacity: 1; } 32% { opacity: 0; } 75% { opacity: 0; animation-timing-function: step-start; } }
   @keyframes o-wink-shut { 0% { opacity: 0; } 32% { opacity: 1; } 75% { opacity: 1; animation-timing-function: step-start; } }
   .do-wink svg { animation: o-lean 1.2s ease-in-out; transform-origin: 50% 88%; }

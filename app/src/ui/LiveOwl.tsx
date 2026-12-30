@@ -26,7 +26,7 @@ const NAPE =
   '<path class="o-nape" opacity="0" fill="none" stroke="#a8633a" stroke-width="9" stroke-linecap="round" d="M212 196q16 16 32 0M268 196q16 16 32 0M184 232q16 16 32 0M240 232q16 16 32 0M296 232q16 16 32 0M212 268q16 16 32 0M268 268q16 16 32 0M240 304q16 16 32 0"/>'
 const turning = (svg: string) => svg.replace(BODY, TURNING_BODY).replace('<g class="o-head">', `<g class="o-head" clip-path="url(#owl-round)">${NAPE}`)
 
-/** The owl drawn in the page itself and not as a picture, so that its parts can move. It makes `move` once, when it appears. */
+/** The owl drawn in the page itself and not as a picture, so that its parts can move. It makes `move` once, when it appears, and then only blinks. */
 export function LiveOwl({ mood, move, size }: { mood: LiveMood; move?: Move; size: number }) {
   const at = drawings[mood].lastIndexOf('</g>')
   const whole = drawings[mood].slice(0, at) + EXTRA + drawings[mood].slice(at)
