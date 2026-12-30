@@ -127,7 +127,7 @@ export function Done({ lesson }: { lesson: Lesson }) {
         <div>
           <h1>{unitEnd ? `סיימת את יחידה ${unit!.number}` : 'השיעור הושלם'}</h1>
           <p className="meta">
-            {lesson.number}. {lesson.title}
+            שיעור {lesson.number}: {lesson.title}
           </p>
         </div>
       </header>
@@ -161,7 +161,7 @@ export function Done({ lesson }: { lesson: Lesson }) {
         <section className="card" aria-labelledby="done-next">
           <p className="eyebrow" id="done-next">השיעור הבא</p>
           <h2>
-            {next.number}. {next.title}
+            שיעור {next.number}: {next.title}
           </h2>
           <button className="btn primary block" onClick={() => go(`lesson/${next.id}/0`)}>
             להתחיל

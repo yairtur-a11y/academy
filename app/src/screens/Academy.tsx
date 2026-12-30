@@ -54,7 +54,7 @@ export function ContinueCard({ courseId, index }: { courseId: string; index: Les
         {label}
       </p>
       <h2>
-        {lesson.number}. {lesson.title}
+        שיעור {lesson.number}: {lesson.title}
       </h2>
       <p className="meta row-meta">
         <span>כ-{lesson.minutes} דקות</span>
@@ -123,7 +123,7 @@ function CourseCard({ c }: { c: CourseMeta }) {
         <RowLink to={`#/${c.id}`} title={c.title} sub={`${doneIn(c)} מתוך ${c.lessons} שיעורים`} part={doneIn(c) / Math.max(c.lessons, 1)} />
         <RowLink
           to={`#/${c.id}/lesson/${lesson.id}/${step}`}
-          title={`${lesson.number}. ${lesson.title}`}
+          title={`שיעור ${lesson.number}: ${lesson.title}`}
           sub={`${lesson.mode === 'check' ? 'מבדק · ' : ''}כ-${lesson.minutes} דקות`}
           go={inProgress ? 'להמשיך' : 'להתחיל'}
           main
