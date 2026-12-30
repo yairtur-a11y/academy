@@ -2025,7 +2025,7 @@ Despite the wind was strong, we finished the bike ride by noon.
 | משפט | השלמה |
 | --- | --- |
 | Many residents object to ___ a parking lot next to the park. | [{building / build / built / builds}] |
-| The landlord agreed to ___ the broken lock. | [{replace / replacing / replaced / replaces}] |
+| The landlord promised to ___ the broken lock. | [{replace / replacing / replaced / replaces}] |
 | In addition to ___ the guitar, my cousin sings. | [{playing / play / plays / played}] |
 | My aunt got up at five to ___ fresh bread for us. | [{bake / baking / bakes / baked}] |
 
@@ -2034,7 +2034,7 @@ Despite the wind was strong, we finished the bike ride by noon.
 
 בשורה 1 התושבים מתנגדים לבנייה של חניון. אחרי object to אפשר לשים דבר, כמו ״התוכנית״. לכן הפועל מקבל ing, וכותבים building. צורת הבסיס build היא תרגום של ״לבנות״, והצורות built ו-builds לא באות אחרי to כזאת.
 
-בשורה 2 בעל הדירה הסכים לעשות פעולה. אחרי agree הפועל בא כמו שהוא, replace, אף שאפשר לשים אחרי to גם דבר, כמו ״המחיר״. לכן replacing לא מתאים. הצורות replaced ו-replaces לא באות אחרי to.
+בשורה 2 בעל הדירה הבטיח לעשות פעולה. אחרי promise to אי אפשר לשים דבר, כמו ״המנעול״, אלא רק פועל. לכן הפועל בא כמו שהוא, replace, ו-replacing לא מתאים. הצורות replaced ו-replaces לא באות אחרי to.
 
 בשורה 3 אחרי in addition to אפשר לשים דבר, ולכן הפועל מקבל ing, וכותבים playing. הצורה play לא מתאימה, כי to אינה חלק מהפועל. גם plays ו-played לא באות אחריה.
 
