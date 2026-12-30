@@ -13,7 +13,7 @@ export type RoundStep = {
   key: string
   /** Above the question: which one it is, and from where. */
   where: string
-  /** The question's code (questionCode), small below it and in the list at the end. */
+  /** The question's code (questionCode), small at the bottom of the screen and in the list at the end. */
   code?: string
   body: ReactNode
   /** Undefined until it is answered. A step with nothing to answer (`reading`) never holds the learner back. */
@@ -65,7 +65,7 @@ export function Round({ bar, at, steps, intro, leave, end }: {
   const step = steps[i]
   // One tree for the questions and for the end: what was answered stays drawn, and turns into the list at the end.
   return (
-    <div className={finished ? undefined : 'lesson-shell'}>
+    <div className={finished ? undefined : 'lesson-shell round-shell'}>
       {!finished && <BackBar title={bar} />}
       <main className={`page ${finished ? 'round-end' : 'lesson'}`}>
         {finished && <BackBar title={bar} />}
@@ -113,7 +113,7 @@ export function Round({ bar, at, steps, intro, leave, end }: {
               <QuestionFold
                 key={s.key}
                 title={s.asked}
-                sub={[s.topic, s.code ? `קוד ${s.code}` : s.lesson && `שיעור ${s.lesson.number}`].filter(Boolean).join(' · ')}
+                sub={[s.topic, s.code ?? (s.lesson && `שיעור ${s.lesson.number}`)].filter(Boolean).join(' · ')}
                 state={s.ok ? 'right' : 'wrong'}
                 now={!finished && k === i}
                 hidden={finished ? s.reading || (s.ok && !all) : k !== i}
@@ -136,10 +136,10 @@ export function Round({ bar, at, steps, intro, leave, end }: {
             )}
           </ul>
         </div>
-        {!finished && step.code && <p className="meta q-code">קוד {step.code}</p>}
         {finished && end.note && <p className="meta">{end.note}</p>}
         {finished && <div className="round-actions">{end.actions}</div>}
       </main>
+      {!finished && step.code && <p className="meta q-code">{step.code}</p>}
       {/* at-questions: on a computer the plain bar is hidden, since a lesson has its buttons at the top; here it is the only way on. */}
       {!finished && (
         <footer className="step-nav at-questions">
