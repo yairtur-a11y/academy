@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react'
-import { courseMeta, findQuestion, findSection, getTerm, courseQuestions, type Lesson, type Question } from '../content'
+import { courseMeta, findQuestion, findSection, getTerm, type Lesson, type Question } from '../content'
 import { dueQuestionIds, isRetired, nextReviewDate, reviewAnswer, useProgress } from '../storage/progress'
 import { Blocks, Inline, OptionWhy, Principle, ltr } from '../ui/Text'
 import { dueIn, dueTotal } from '../screens/Academy'
@@ -12,7 +12,8 @@ import {
   assignShows,
   byLeastSeen,
   byLevel,
-  isReviewOnly,
+  basicItems,
+  isShared,
   moreLabel,
   reviewContext,
   reviewVersions,
@@ -23,6 +24,7 @@ import {
 import { Prompt } from '../lesson/Prompt'
 import { askedIn } from '../lesson/QuestionFold'
 import { Round, useRound, type RoundStep } from './Round'
+import { findInPool, usePool } from './usePool.ts'
 import { BackBar, goApp } from '../ui/ui'
 
 const formatDate = (iso: string) => {
@@ -41,36 +43,36 @@ type ReviewItem = { key: string; kind: 'q'; show: string } | { key: string; kind
 const spelling = (key: string) => spellingItem(key, (id) => findQuestion(id)?.question)
 
 /** The due items that can be shown now, in queue order: an item gone from the course, or in an open quiz, is left out. */
-function readyItems(keys: string[], s: ReviewState) {
+function readyItems(keys: string[], s: ReviewState, pool: Located[]) {
   const alternates = features().reviewAlternates
   return keys.flatMap((key): { key: string; card?: ReviewItem; versions: string[] }[] => {
     if (key.startsWith('term:')) return getTerm(key.slice(5)) ? [{ key, card: { key, kind: 'term', term: key.slice(5) }, versions: [] }] : []
     if (key.startsWith('sec:')) return findSection(key.slice(4)) ? [{ key, card: { key, kind: 'sec' }, versions: [] }] : []
     if (key.startsWith('spell:')) return spelling(key) ? [{ key, card: { key, kind: 'spell' }, versions: [] }] : []
     // Only questions the learner has already met take part (review-select.ts).
-    const versions = reviewVersions(key, findQuestion, courseQuestions(), s, { alternates })
+    const versions = reviewVersions(key, findQuestion, pool, s, { alternates })
     return versions.length ? [{ key, versions }] : []
   })
 }
 
 /**
  * One session: the first `size` items ready. Each question item shows, among the questions with the same skill,
- * the one not seen for the longest, at the level the item reached (byLevel), and no question is shown twice. `key` is the queue item that the answer
- * schedules; `show` is the question on screen.
+ * the one not seen for the longest, at the level of the item (basicItems, byLevel), and no question is shown twice. `key` is
+ * the queue item that the answer schedules; `show` is the question on screen.
  */
-function reviewSession(keys: string[], s: ReviewState & { srs: Record<string, { box: number }> }, size: number): ReviewItem[] {
+function reviewSession(keys: string[], s: ReviewState & { srs: Record<string, { box: number }> }, size: number, pool: Located[]): ReviewItem[] {
   const boxOf = (key: string) => s.srs[key]?.box ?? 0
-  const items = readyItems(keys, s).slice(0, size)
+  const items = readyItems(keys, s, pool).slice(0, size)
+  const questions = items.filter((x) => !x.card)
+  const basic = basicItems(questions.map((x) => boxOf(x.key)))
   const answered = lastAnswered()
   const seen = (id: string) => answered.get(id) ?? ''
-  const advanced = (id: string) => !!findQuestion(id)?.question.advanced
+  const advanced = (id: string) => !!findInPool(id)?.question.advanced
   const shows = assignShows(
-    items
-      .filter((x) => !x.card)
-      .map((x) => ({
-        key: x.key,
-        versions: byLevel(byLeastSeen(x.versions, seen, (id) => isReviewOnly(findQuestion(id))), boxOf(x.key), advanced, seen),
-      })),
+    questions.map((x, i) => ({
+      key: x.key,
+      versions: byLevel(byLeastSeen(x.versions, seen, (id) => isShared(findInPool(id))), basic[i] ? 0 : boxOf(x.key), advanced, seen),
+    })),
   )
   return items.flatMap((x): ReviewItem[] => {
     if (x.card) return [x.card]
@@ -81,13 +83,20 @@ function reviewSession(keys: string[], s: ReviewState & { srs: Record<string, { 
 
 export function ReviewPage() {
   const [round, setRound] = useState(0)
-  return <ReviewRound key={round} onAgain={() => setRound(round + 1)} />
+  const pool = usePool()
+  if (!pool)
+    return (
+      <main className="page tool">
+        <BackBar title="תרגול יומי" />
+      </main>
+    )
+  return <ReviewRound key={round} pool={pool} onAgain={() => setRound(round + 1)} />
 }
 
-function ReviewRound({ onAgain }: { onAgain: () => void }) {
+function ReviewRound({ pool, onAgain }: { pool: Located[]; onAgain: () => void }) {
   const p = useProgress()
   // The session's items are fixed when it starts, so answering doesn't reshuffle the queue.
-  const [queue] = useState(() => reviewSession(dueQuestionIds(p), p, p.reviewSize ?? SESSION_SIZE))
+  const [queue] = useState(() => reviewSession(dueQuestionIds(p), p, p.reviewSize ?? SESSION_SIZE, pool))
   // An answer moves its queue item once: a second tap before the screen updates does nothing.
   const answeredKeys = useRef(new Set<string>())
   const at = useRound(queue.length)
@@ -142,7 +151,7 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
     let code: string | undefined
     let lesson: Lesson | undefined
     if (item.kind === 'q') {
-      const located = findQuestion(item.show)!
+      const located = findInPool(item.show)!
       lesson = located.lesson
       code = questionCode(item.show)
       asked = askedIn(located.question.prompt)
@@ -196,7 +205,7 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
     return { from, body, asked, topic, lesson, code }
   }
 
-  const waiting = readyItems(dueQuestionIds(p), p).length
+  const waiting = readyItems(dueQuestionIds(p), p, []).length
   const elsewhere = dueTotal() > dueIn(courseMeta)
   const toOthers = (main: boolean) => (
     <button className={`btn${main ? ' primary block' : ''}`} onClick={() => goApp('practice')}>

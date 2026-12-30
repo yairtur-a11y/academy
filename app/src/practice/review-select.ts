@@ -20,7 +20,7 @@ export type ReviewState = {
   submitted: Record<string, boolean>
 }
 
-/** `bank`: a question of the bank, asked only in free practice. It holds all its facts. */
+/** `bank`: a question of the bank, asked in the daily and the free practice. It holds all its facts. */
 export type Located = { lesson: Lesson; question: Question; bank?: true }
 
 /**
@@ -116,9 +116,12 @@ export function contextRevealsAnswer(x: Located): boolean {
 
 const ORDER = (x: Located) => (isDedicated(x) ? 0 : x.lesson.mode === 'check' ? 2 : 1)
 
+/** Written for practice after the lesson: a review question or one of the bank. A lesson's own questions are not (30.12.2026). */
+export const isShared = (x: Located | undefined) => !!x && (!!x.bank || isDedicated(x))
+
 /**
  * The questions review takes turns through for a due question, the due question first.
- * `all` is the open course only, so another course (or an archived one) is never drawn from.
+ * `all` is the open course only, with its bank, so another course (or an archived one) is never drawn from.
  * Returns [] when the item should be skipped.
  */
 export function reviewVersions(
@@ -148,7 +151,8 @@ export type LastSeen = (id: string) => string
 /**
  * The versions of a due question in the order review prefers them: what the learner has not seen for the longest
  * comes first, so the answer comes from the idea and not from the memory of one question.
- * - a review-only question never answered comes before everything: it is new;
+ * - a new question comes before everything: one of the shared pool (isShared) never answered. So a lesson's own questions
+ *   return only when the new ones of the idea are used up (the owner, 30.12.2026);
  * - then by the day last answered, the oldest first. A practice or quiz question with no record was answered
  *   long ago, or on another device, and counts as the oldest;
  * - on the same day, the due question itself comes last: right after its lesson it is the one remembered best.
@@ -178,6 +182,20 @@ export function byLevel(ordered: string[], box: number, isAdvanced: (id: string)
   const group = (id: string) => (!isAdvanced(id) ? 1 : box > 0 && seen(id) < since ? 0 : 2)
   return [0, 1, 2].flatMap((g) => ordered.filter((id) => group(id) === g))
 }
+
+/** In a round about a third of the questions are basic and the rest advanced (the owner, 30.12.2026). */
+export const basicIn = (n: number) => Math.round(n / 3)
+
+/**
+ * Which items of a daily round get a basic question, by their boxes. A mistake (box 0) always does. When these are fewer
+ * than a third, the items that were right the fewest times join them.
+ */
+export function basicItems(boxes: number[]): boolean[] {
+  const order = boxes.map((box, i) => ({ box, i })).sort((a, b) => a.box - b.box || a.i - b.i)
+  const basic = new Set(order.slice(0, basicIn(boxes.length)).map((x) => x.i))
+  return boxes.map((box, i) => box <= 0 || basic.has(i))
+}
+
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
 
 /** True for a question written for review only, which the learner meets first in review. */

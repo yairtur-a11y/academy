@@ -4,7 +4,7 @@
 // What a round may ask: only what was already learned (hasMet), so every lesson that is completed adds its questions. A
 // later lesson stays closed (the owner, 26.12.2026): without its explanation an answer is a guess, and it uses up the
 // lesson's own questions. A quiz that was not handed in stays closed too.
-import { contextRevealsAnswer, hasMet, isReviewOnly, type LastSeen, type Located, type ReviewState } from './review-select.ts'
+import { basicIn, contextRevealsAnswer, hasMet, isShared, type LastSeen, type Located, type ReviewState } from './review-select.ts'
 
 export const ROUND_SIZES = [5, 10, 20] as const
 
@@ -25,7 +25,7 @@ export function freePool(all: Iterable<Located>, s: FreeState, scope: string, ad
 export const isNewTo = (x: Located, s: FreeState, seen: LastSeen) =>
   !seen(x.question.id) &&
   !s.srs[x.question.id] &&
-  (!!x.bank || isReviewOnly(x))
+  isShared(x)
 
 /**
  * What a mistake brings back to the daily review: the course's questions on the idea, and the one to show when none of
@@ -35,21 +35,23 @@ export function toReview(x: Located, course: Iterable<Located>): { ids: string[]
   const { skill, id } = x.question
   const same = skill ? [...course].filter((y) => y.question.skill === skill) : []
   const near = same.filter((y) => y.lesson.id === x.lesson.id)
-  const stand = x.bank ? (near.find(isReviewOnly) ?? near[0]) : x
+  const stand = x.bank ? (near.find(isShared) ?? near[0]) : x
   return { ids: same.length ? same.map((y) => y.question.id) : [id], show: stand?.question.id ?? id }
 }
 
 /**
  * The questions of a round: the new ones first, then by the day last seen, the oldest first. Among equals the choice is
- * random. The order on screen is mixed again, so the new questions do not all come at the start.
+ * random. About a third are basic (basicIn), and a level that runs out is filled from the other.
+ * The order on screen is mixed again, so the new questions do not all come at the start.
  */
 export function freeRound(pool: Located[], s: FreeState, seen: LastSeen, size: number, random: () => number = Math.random): string[] {
   const day = (x: Located) => (isNewTo(x, s, seen) ? '' : seen(x.question.id).slice(0, 10) || '0')
-  const picked = shuffle(pool, random)
-    .map((x) => ({ id: x.question.id, day: day(x) }))
+  const sorted = shuffle(pool, random)
+    .map((x) => ({ id: x.question.id, day: day(x), advanced: !!x.question.advanced }))
     .sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0))
-    .slice(0, size)
-  return shuffle(picked, random).map((x) => x.id)
+  const hard = sorted.filter((x) => x.advanced)
+  const basic = sorted.filter((x) => !x.advanced).slice(0, Math.max(basicIn(size), size - hard.length))
+  return shuffle([...basic, ...hard.slice(0, size - basic.length)], random).map((x) => x.id)
 }
 
 function shuffle<T>(list: T[], random: () => number): T[] {

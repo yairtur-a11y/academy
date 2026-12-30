@@ -166,7 +166,7 @@ export const findCourse = (id: string | undefined) => catalog.find((c) => c.id =
 const loaders = import.meta.glob<{ default: unknown }>('./content/courses/*.json')
 const loaderFor = (id: string) => loaders[`./content/courses/${id}.json`]
 
-// The question bank of each course that has one: {lesson id: questions}. Loaded only when free practice opens.
+// The question bank of each course that has one: {lesson id: questions}. Loaded when the daily or the free practice opens.
 const bankLoaders = import.meta.glob<{ default: Record<string, Question[]> }>('./content/bank/*.json')
 
 // The open course. These are live bindings: importers see the new values after loadCourse.
@@ -257,8 +257,8 @@ export const findQuestion = (qid: string) => questionIndex.get(qid)
 export const courseQuestions = () => questionIndex.values()
 
 /**
- * The bank questions of the open course, for free practice only. They stay out of courseQuestions, so the review, the
- * exams and the reinforcement lessons never ask them.
+ * The bank questions of the open course, for the daily and the free practice (usePool). They stay out of courseQuestions,
+ * so the exams and the reinforcement lessons never ask them.
  */
 export async function loadBank() {
   const id = loadedId

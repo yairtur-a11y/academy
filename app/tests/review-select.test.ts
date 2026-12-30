@@ -6,9 +6,11 @@ import { readFileSync } from 'node:fs'
 import type { Lesson } from '../src/content.ts'
 import {
   assignShows,
+  basicItems,
   byLeastSeen,
   byLevel,
   contextRevealsAnswer,
+  isShared,
   reviewContext,
   reviewVersions,
   type Located,
@@ -316,6 +318,42 @@ test('a right answer brings an advanced question, a mistake a basic one, and a r
   assert.deepEqual(order(0), ['b1', 'b2', 'hardSeen', 'hardNew', 'hardOld'])
   assert.deepEqual(byLevel(['x', 'y'], 3, () => false, () => '', now), ['x', 'y'])
 })
+
+test('about a third of a round is basic: every mistake, and then what was right the fewest times', () => {
+  const count = (boxes: number[]) => basicItems(boxes).filter(Boolean).length
+  assert.equal(count([1, 1, 1, 1, 1, 1, 1, 1, 1, 1]), 3)
+  assert.deepEqual(basicItems([4, 1, 3]), [false, true, false])
+  assert.deepEqual(basicItems([0, 2, 5, 1, 3, 4]), [true, false, false, true, false, false])
+  assert.equal(count([0, 0, 0, 0, 1, 1]), 4)
+  assert.deepEqual(basicItems([]), [])
+})
+
+// The daily practice draws from the bank too (30.12.2026).
+for (const course of ['english-2', 'mergers-acquisitions', 'philosophy', 'financial-statements', 'game-theory', 'logic']) {
+  test(`${course}: with the bank, a due question shows a new one of the pool, at both levels, only from learned lessons`, () => {
+    const c = load(course)
+    const bank = JSON.parse(readFileSync(new URL(`../src/content/bank/${course}.json`, import.meta.url), 'utf8')) as Record<string, Located['question'][]>
+    const pool: Located[] = [...c.all, ...c.lessons.flatMap((lesson) => (bank[lesson.id] ?? []).map((question) => ({ lesson, question, bank: true as const })))]
+    const index = new Map(pool.map((x) => [x.question.id, x]))
+    const learned = c.lessons.filter((l) => l.number >= 1 && l.number <= 12)
+    const s = doneWith(c, learned.map((l) => l.number))
+    let fromBank = 0
+    for (const q of learned.flatMap((l) => l.questions)) {
+      const v = reviewVersions(q.id, c.find, pool, s)
+      assert.ok(v.every((id) => index.get(id)!.lesson.number <= 12), q.id)
+      const least = byLeastSeen(v, () => '', (id) => isShared(index.get(id)))
+      for (const box of [0, 1]) {
+        const first = index.get(byLevel(least, box, (id) => !!index.get(id)!.question.advanced, () => '')[0])!
+        if (v.some((id) => isShared(index.get(id)) && !!index.get(id)!.question.advanced === !!box)) {
+          assert.ok(isShared(first), q.id)
+          assert.equal(!!first.question.advanced, !!box, q.id)
+        }
+      }
+      if (v.some((id) => index.get(id)!.bank)) fromBank++
+    }
+    assert.ok(fromBank > 0)
+  })
+}
 
 // The last lesson of each course whose ideas already have advanced questions.
 for (const [course, last] of [['logic', 48], ['english-2', 35], ['game-theory', 27], ['financial-statements', 30], ['philosophy', 37], ['mergers-acquisitions', 104]] as const) {

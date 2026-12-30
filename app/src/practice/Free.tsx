@@ -1,15 +1,16 @@
 // Free practice (free-core.ts): all that was learned in the course, or one unit or lesson of it, at any time.
 // A mistake brings the idea back to the daily review tomorrow. A right answer changes nothing there: it does not
 // postpone what the review planned.
-import { useEffect, useState } from 'react'
-import { courseMeta, courseQuestions, findBankQuestion, findQuestion, lessons, loadBank, units } from '../content'
+import { useState } from 'react'
+import { courseMeta, courseQuestions, lessons, units } from '../content'
 import { freePool, freeRound, isNewTo, ROUND_SIZES, toReview } from './free-core.ts'
 import { lastAnswered } from '../storage/log'
 import { missedInFree, useProgress } from '../storage/progress'
-import { questionCode, type Located } from './review-select.ts'
+import { questionCode } from './review-select.ts'
 import { askedIn } from '../lesson/QuestionFold'
 import { LoneQuestion } from './Review'
 import { Round, useRound } from './Round'
+import { findInPool, usePool } from './usePool.ts'
 import { BackBar, goApp } from '../ui/ui'
 
 const TITLE = 'תרגול חופשי'
@@ -17,7 +18,6 @@ const seenOn = () => {
   const map = lastAnswered()
   return (id: string) => map.get(id) ?? ''
 }
-const find = (id: string): Located => (findQuestion(id) ?? findBankQuestion(id))!
 
 /** #/<course>/free */
 export function FreePage() {
@@ -29,20 +29,8 @@ export function FreePage() {
   // Fixed when the round starts, so answering does not change it.
   const [round, setRound] = useState<{ n: number; ids: string[] } | null>(null)
 
-  /** The question bank; null while it loads. Without it (a failed load) the course's own questions are still here. */
-  const [bank, setBank] = useState<Located[] | null>(null)
-  useEffect(() => {
-    let here = true
-    loadBank().then(
-      (b) => here && setBank(b),
-      () => here && setBank([]),
-    )
-    return () => {
-      here = false
-    }
-  }, [])
-
-  const all: Located[] = [...courseQuestions(), ...(bank ?? [])]
+  const loaded = usePool()
+  const all = loaded ?? [...courseQuestions()]
   // The level is a choice only where there are advanced questions.
   const anyHard = freePool(all, p, scope, true).length > 0
   const advanced = hard && anyHard
@@ -119,14 +107,14 @@ export function FreePage() {
         </>
       )}
       <p className="meta" aria-live="polite">
-        {!bank
+        {!loaded
           ? 'השאלות נטענות.'
           : pool.length === 0
           ? 'עוד אין כאן שאלות. הן ייפתחו אחרי שתסיים שיעור בקורס.'
           : `${pool.length === 1 ? 'יש כאן שאלה אחת' : `יש כאן ${pool.length} שאלות`}${fresh === 0 ? '.' : fresh === pool.length ? ', ועוד לא ראית אף אחת מהן.' : fresh === 1 ? ', ואחת מהן עוד לא ראית.' : `, ו-${fresh} מהן עוד לא ראית.`}${pool.length < size ? ' הסבב יכלול את כולן.' : ''}`}
       </p>
       <div className="done-actions">
-        <button className="btn primary block" disabled={!bank || !pool.length} onClick={start}>
+        <button className="btn primary block" disabled={!loaded || !pool.length} onClick={start}>
           להתחיל
         </button>
         <button className="btn block" onClick={() => goApp('')}>
@@ -144,7 +132,7 @@ function FreeRound({ ids, onAgain, onChoose }: { ids: string[]; onAgain: () => v
     if (id in results) return
     setResults((r) => ({ ...r, [id]: ok }))
     if (ok) return
-    const back = toReview(find(id), courseQuestions())
+    const back = toReview(findInPool(id)!, courseQuestions())
     missedInFree(back.ids, back.show)
   }
   return (
@@ -152,7 +140,7 @@ function FreeRound({ ids, onAgain, onChoose }: { ids: string[]; onAgain: () => v
       bar={TITLE}
       at={at}
       steps={ids.map((id, k) => {
-        const located = find(id)
+        const located = findInPool(id)!
         return {
           key: id,
           where: `שאלה ${k + 1} מתוך ${ids.length}`,

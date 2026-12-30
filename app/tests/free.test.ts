@@ -74,6 +74,17 @@ test('only the advanced questions, when asked for', () => {
   assert.equal(freePool(marked, state(), '').length, 4)
 })
 
+test('a round of all levels is about a third basic, and a level that runs out is filled from the other', () => {
+  const make = (basic: number, hard: number) =>
+    Array.from({ length: basic + hard }, (_, i) => ({ lesson: lessons[0], question: { ...q(`${i < basic ? 'b' : 'h'}${i}`), advanced: i >= basic || undefined } }) as Located)
+  const basics = (pool: Located[], size: number) => freeRound(pool, state(), never, size).filter((id) => id.startsWith('b')).length
+  assert.equal(basics(make(30, 30), 10), 3)
+  assert.equal(basics(make(30, 30), 5), 2)
+  assert.equal(basics(make(30, 4), 10), 6)
+  assert.equal(basics(make(1, 30), 10), 1)
+  assert.equal(freeRound(make(2, 3), state(), never, 10).length, 5)
+})
+
 test('a bank question opens with its lesson, is new until answered, and shows no context', () => {
   const quiz = { ...lessons[1], caseText: [{ t: 'p', text: 'מקרה' }] } as Lesson
   const bank: Located[] = [lessons[0], quiz, lessons[2]].map((l) => ({ lesson: l, question: q(`${l.id}-b1`), bank: true }))
