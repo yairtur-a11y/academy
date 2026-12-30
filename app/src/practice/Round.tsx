@@ -13,7 +13,7 @@ export type RoundStep = {
   key: string
   /** Above the question: which one it is, and from where. */
   where: string
-  /** The question's code (questionCode), above it and in the list at the end. */
+  /** The question's code (questionCode), small below it and in the list at the end. */
   code?: string
   body: ReactNode
   /** Undefined until it is answered. A step with nothing to answer (`reading`) never holds the learner back. */
@@ -98,7 +98,7 @@ export function Round({ bar, at, steps, intro, leave, end }: {
           <>
             {i === 0 && intro}
             <div className="q-progress">
-              <p>{[step.where, step.code && `קוד ${step.code}`].filter(Boolean).join(' · ')}</p>
+              <p>{step.where}</p>
               <ol className="dots" aria-hidden="true">
                 {asked.map((s) => (
                   <li key={s.key} className={`${s.ok === undefined ? '' : s.ok ? 'right' : 'wrong'}${s === step ? ' current' : ''}`} />
@@ -136,6 +136,7 @@ export function Round({ bar, at, steps, intro, leave, end }: {
             )}
           </ul>
         </div>
+        {!finished && step.code && <p className="meta q-code">קוד {step.code}</p>}
         {finished && end.note && <p className="meta">{end.note}</p>}
         {finished && <div className="round-actions">{end.actions}</div>}
       </main>

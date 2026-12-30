@@ -228,6 +228,7 @@ bdi { unicode-bidi: isolate; }
 
 /* one question per screen */
 .q-progress { display: flex; align-items: center; gap: 14px; margin-block: 12px 10px; }
+.q-code { margin: 8px 4px 0; font-size: 0.75rem; text-align: end; }
 .q-progress > p { flex: none; margin: 0; font-size: 0.88rem; font-weight: 700; }
 /* Each bar is a button with a finger-high tap area; the bar itself is drawn inside it. */
 .dots { flex: 1; min-inline-size: 0; list-style: none; margin: 0; padding: 0; display: flex; }

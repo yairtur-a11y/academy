@@ -219,7 +219,7 @@ function ReviewRound({ pool, onAgain }: { pool: Located[]; onAgain: () => void }
       intro={<Owl mood="review" size={88} line={owlLine('Remember this one?', 'זוכרים את זה?')} />}
       steps={queue.map((x, k) => {
         const { from, ...d } = draw(x)
-        return { key: x.key, where: [`פריט ${k + 1} מתוך ${queue.length}`, from].filter(Boolean).join(' · '), ok: results[x.key], ...d }
+        return { key: x.key, where: [`שאלה ${k + 1} מתוך ${queue.length}`, from].filter(Boolean).join(' · '), ok: results[x.key], ...d }
       })}
       end={{
         title: 'סיימת את הסבב',
@@ -415,7 +415,7 @@ function ReviewStats() {
   const labels = ['חדשות', 'בתרגול', 'מתבססות', 'יציבות', 'שולטות']
   return (
     <section className="card" aria-label="מצב השאלות בחזרה">
-      <p className="eyebrow">{total} פריטים בחזרה</p>
+      <p className="eyebrow">{total} שאלות בחזרה</p>
       <ul className="box-stats">
         {boxes.map((n, i) => (
           <li key={i}>
@@ -424,7 +424,7 @@ function ReviewStats() {
           </li>
         ))}
       </ul>
-      {retired > 0 && <p className="meta">{retired === 1 ? 'פריט אחד סיים' : `${retired} פריטים סיימו`} את מחזור החזרות.</p>}
+      {retired > 0 && <p className="meta">{retired === 1 ? 'שאלה אחת סיימה' : `${retired} שאלות סיימו`} את מחזור החזרות.</p>}
     </section>
   )
 }
