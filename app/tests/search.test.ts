@@ -53,12 +53,12 @@ const small: SearchCourse[] = [
 
 test('a title comes before a mention, the course at hand comes first, and every word is needed', () => {
   const q = parseQuery('מוניטין')!
-  const hits = search(small, q, 'b')
+  const hits = search(small, q, ['b'])
   assert.deepEqual(hits.map((c) => c.id), ['b', 'a'])
   assert.deepEqual(hits[1].lessons.map((h) => h.lesson.id), ['a2', 'a1'])
   assert.equal(hits[0].terms.length, 1)
-  assert.equal(search(small, parseQuery('goodwill')!, null)[0].terms.length, 1)
-  assert.deepEqual(search(small, parseQuery('מחיר מוניטין')!, null).map((c) => c.id), ['b'])
+  assert.equal(search(small, parseQuery('goodwill')!)[0].terms.length, 1)
+  assert.deepEqual(search(small, parseQuery('מחיר מוניטין')!).map((c) => c.id), ['b'])
 })
 
 test('a snippet is short, and holds the word', () => {
@@ -67,7 +67,7 @@ test('a snippet is short, and holds the word', () => {
 })
 
 test('the address of a hit leads back to its section and words', () => {
-  const h = search(small, parseQuery('מוניטין')!, null)[0].lessons[0]
+  const h = search(small, parseQuery('מוניטין')!)[0].lessons[0]
   const path = hitPath(h, 'מה/זה 100% ')
   assert.deepEqual(parseFind(path.split('/').slice(3)), { sec: -1, text: 'מה/זה 100%' })
   assert.equal(parseFind([]), undefined)
@@ -111,6 +111,6 @@ test('every published course is in the index, and each place is a real screen an
 
 test('a common word in all the courses is found quickly', () => {
   const t = performance.now()
-  assert.ok(search(index, parseQuery('חברה')!, null).length > 1)
+  assert.ok(search(index, parseQuery('חברה')!).length > 1)
   assert.ok(performance.now() - t < 1500)
 })

@@ -6,7 +6,7 @@ import { catalog, continuePoint, type CourseMeta, type LessonInfo } from '../con
 import { badge, canShow, questionsLeft } from '../practice/due-core'
 import { examState, nextSitting, openSitting } from '../practice/exam-core'
 import { Empty, Owl } from '../ui/Owl'
-import { RowLink, Rows } from '../ui/Rows'
+import { RowLink, RowTwo, Rows } from '../ui/Rows'
 import { nextLine } from '../ui/owl-lines'
 import { dueQuestionIds, lastCourseId, progressIn, useProgress } from '../storage/progress'
 import { checkForReview, unreadCount, useReviewInbox } from '../teacher/review-channel'
@@ -27,6 +27,9 @@ export const dueTotal = () => practised().reduce((n, c) => n + dueIn(c), 0)
 /** A course is started once a lesson in it was completed: opening one to look at it does not count. */
 const isStarted = (c: CourseMeta) => progressIn(c.id).completed.some((id) => c.index.some((l) => l.id === id))
 const lastFirst = (a: CourseMeta, b: CourseMeta) => Number(b.id === lastCourseId()) - Number(a.id === lastCourseId())
+
+/** The courses in the order they matter to the learner: the one opened last, the ones in the middle, and the others. */
+export const courseOrder = () => [...practised()].sort((a, b) => lastFirst(a, b) || Number(isStarted(b)) - Number(isStarted(a))).map((c) => c.id)
 
 /** The lesson to pick up in a course, as a card with a start or continue button. */
 export function ContinueCard({ courseId, index }: { courseId: string; index: LessonInfo[] }) {
@@ -213,47 +216,30 @@ const CourseGroup = ({ title, list }: { title: string; list: CourseMeta[] }) =>
   list.length === 0 ? null : (
     <section aria-label={title}>
       <h2 className="group-h">{title}</h2>
-      <ul className="course-rows">
-        {list.map((c) => (
-          <CourseRow key={c.id} c={c} />
-        ))}
-      </ul>
+      <div className="map-unit">
+        <Rows>
+          {list.map((c) => (
+            <CourseRow key={c.id} c={c} />
+          ))}
+        </Rows>
+      </div>
     </section>
   )
 
-/** A course in the list: its name and where you are lead to the course; the arrow continues its next lesson. */
+/** A course in the list. In the middle of one, the button beside its name goes on with its next lesson. */
 function CourseRow({ c }: { c: CourseMeta }) {
-  const cp = progressIn(c.id)
-  const done = doneIn(c)
-  const pct = Math.round((done / Math.max(c.lessons, 1)) * 100)
-  const point = continuePoint(c.index, cp)
-  const where = !point
-    ? 'סיימת את הקורס'
-    : done === 0
-      ? `עוד לא התחלת · ${c.lessons} שיעורים`
-      : `שיעור ${point.lesson.number} מתוך ${c.lessons}`
+  const point = continuePoint(c.index, progressIn(c.id))
+  if (!point || !isStarted(c) || c.status !== 'published') return <RowLink to={`#/${c.id}`} title={c.title} sub={`${c.lessons} שיעורים`} />
   return (
-    <li className="course-row">
-      <a className="course-row-main" href={`#/${c.id}`}>
-        <span className="course-row-title">
-          {c.title}
-          {c.status !== 'published' && <span className="draft-tag">{c.status === 'draft' ? 'טיוטה' : 'ארכיון'}</span>}
-        </span>
-        <span className="course-row-where">{where}</span>
-        <span className="bar" role="progressbar" aria-label="התקדמות" aria-valuenow={done} aria-valuemin={0} aria-valuemax={c.lessons}>
-          <span style={{ inlineSize: `${pct}%` }} />
-        </span>
-      </a>
-      {point && (
-        <button
-          className="course-row-go"
-          aria-label={`${point.inProgress ? 'להמשיך' : 'להתחיל'} את שיעור ${point.lesson.number}: ${point.lesson.title}`}
-          onClick={() => goApp(`${c.id}/lesson/${point.lesson.id}/${point.step}`)}
-        >
-          ←
-        </button>
-      )}
-    </li>
+    <RowTwo
+      to={`#/${c.id}`}
+      title={c.title}
+      sub={`${doneIn(c)} מתוך ${c.lessons} שיעורים`}
+      part={doneIn(c) / Math.max(c.lessons, 1)}
+      go="להמשיך"
+      goTo={`#/${c.id}/lesson/${point.lesson.id}/${point.step}`}
+      goLabel={`להמשיך ב${c.title}, שיעור ${point.lesson.number}: ${point.lesson.title}`}
+    />
   )
 }
 

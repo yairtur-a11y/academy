@@ -92,14 +92,14 @@ button.arg-claim:focus-visible { outline: 3px solid var(--accent); outline-offse
 
 /* ---------- search over all the courses ---------- */
 
-.hit:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.hits { margin-block: 18px; }
-.hits h2 { margin: 0; font-size: 1.1rem; }
-.hits .lesson-list { background: var(--surface); margin-inline: 0; }
-.hit { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; color: inherit; text-decoration: none; }
-.hit:focus-visible { outline-offset: -3px; }
-.hit-text { font-size: 0.88rem; line-height: 1.55; color: var(--ink-2); overflow-wrap: anywhere; }
-.hit mark { background: var(--gold); color: var(--ink); border-radius: 3px; }
+/* The courses with results, on one line that slides sideways to the edge of the screen. */
+.hit-courses { display: flex; gap: 8px; margin: 10px -16px 0; padding: 2px 16px; overflow-x: auto; scrollbar-width: none; }
+.hit-courses .chip { flex: none; min-block-size: 44px; }
+.hit-courses .chip.on { background: var(--accent); color: var(--accent-ink); }
+.hit-courses .chip.on .meta { color: inherit; }
+/* Cut between words: cutting inside an English word in a Hebrew line hides its beginning. */
+.hit-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; overflow-wrap: anywhere; }
+.hits mark { background: var(--gold); color: var(--ink); border-radius: 3px; }
 /* The paragraph a search led to, marked for a moment. */
 .found { background: var(--gold); border-radius: 6px; box-shadow: 0 0 0 6px var(--gold); }
 
@@ -135,6 +135,12 @@ button.arg-claim:focus-visible { outline: 3px solid var(--accent); outline-offse
 .map-go { flex: none; padding: 6px 14px; border: 1.5px solid var(--field-line); border-radius: var(--r-s); color: var(--accent); font-size: 0.88rem; font-weight: 700; }
 .map-go.main { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
 .map-lesson:focus-visible, .map-unit .map-row:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+/* A row with two ways: its name, and a button of its own beside it. */
+.row-two { display: flex; align-items: center; gap: 4px; padding-inline-end: 14px; }
+.row-two > .map-lesson { flex: 1; min-inline-size: 0; }
+.row-two > .map-go { display: grid; place-items: center; min-block-size: 44px; padding-block: 0; text-decoration: none; }
+.row-two > .map-go:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* The same rows in a card of any screen (ui/Rows.tsx): one that opens a screen, and one that opens in place. */
 .row-arrow { flex: none; color: var(--accent); font-weight: 700; }

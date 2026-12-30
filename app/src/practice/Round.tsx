@@ -96,7 +96,7 @@ export function Round({ bar, at, steps, intro, leave, end }: {
           <>
             {i === 0 && intro}
             <div className="q-progress">
-              <p className="eyebrow">{step.where}</p>
+              <p>{step.where}</p>
               <ol className="dots" aria-hidden="true">
                 {asked.map((s) => (
                   <li key={s.key} className={`${s.ok === undefined ? '' : s.ok ? 'right' : 'wrong'}${s === step ? ' current' : ''}`} />

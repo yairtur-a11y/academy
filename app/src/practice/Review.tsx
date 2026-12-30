@@ -19,6 +19,7 @@ import {
   type Located,
   type ReviewState,
 } from './review-select'
+import { Prompt } from '../lesson/Prompt'
 import { askedIn } from '../lesson/QuestionFold'
 import { Round, useRound, type RoundStep } from './Round'
 import { BackBar, goApp } from '../ui/ui'
@@ -296,9 +297,7 @@ function ReviewChoice({ q, chosen, onPick }: { q: Question; chosen: string | und
   return (
     <fieldset className="card question">
       <legend className="sr-only">שאלת חזרה</legend>
-      <div className="prose q-prompt">
-        <Blocks blocks={q.prompt} />
-      </div>
+      <Prompt blocks={q.prompt} />
       <div className="options" role="radiogroup" aria-label="תשובות">
         {q.options.map((o) => {
           const isAnswer = o.id === q.answerId

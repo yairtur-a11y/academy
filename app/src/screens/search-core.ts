@@ -71,7 +71,9 @@ export function ranges(q: Query, s: string): [number, number][] {
   return all.filter((r, i) => i === 0 || r[0] >= Math.max(...all.slice(0, i).map((x) => x[1])))
 }
 
-const AROUND = 55
+/** Little before the word and more after it: on the screen a result has one line. */
+const BEFORE = 14
+const AFTER = 110
 /** The paragraph that answers best, cut at whole words around the first match. */
 export function snippetOf(q: Query, text: string): string {
   let best = ''
@@ -82,8 +84,8 @@ export function snippetOf(q: Query, text: string): string {
   }
   if (!best) return ''
   const at = ranges(q, best)[0]?.[0] ?? 0
-  let from = Math.max(0, at - AROUND)
-  let to = Math.min(best.length, at + AROUND * 2)
+  let from = Math.max(0, at - BEFORE)
+  let to = Math.min(best.length, at + AFTER)
   if (from > 0) from = best.indexOf(' ', from) + 1
   if (from > at) from = at
   if (to < best.length) to = Math.max(best.lastIndexOf(' ', to), at + 1)
@@ -109,10 +111,11 @@ function searchLesson(q: Query, l: SearchLesson): LessonHit | null {
   return { lesson: l, step, sec, heading, snippet: snippetOf(q, text), score: (hasAll(q, title) ? 10_000 : 0) + top * 10 + Math.min(total, 99) }
 }
 
-/** Every course with a hit, `first` before the others; in a course, the best lessons first. */
-export function search(index: SearchCourse[], q: Query, first: string | null): CourseHits[] {
+/** Every course with a hit, in the given order of courses; in a course, the best lessons first. */
+export function search(index: SearchCourse[], q: Query, order: string[] = []): CourseHits[] {
+  const place = (id: string) => (order.includes(id) ? order.indexOf(id) : order.length)
   return [...index]
-    .sort((a, b) => Number(b.id === first) - Number(a.id === first))
+    .sort((a, b) => place(a.id) - place(b.id))
     .map((c) => ({
       id: c.id,
       lessons: c.lessons

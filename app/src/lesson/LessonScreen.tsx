@@ -83,9 +83,6 @@ export function ScreenBody({
       const total = lesson.questions.length
       return (
         <section aria-label={`שאלה ${n} מתוך ${total}`}>
-          {screen.q === 0 && lesson.mode === 'practice' && followup.at !== 'inside' && (
-            <Owl mood="thinking" size={72} start line={owlLine('Your turn!', 'עכשיו תורך!')} />
-          )}
           {followup.at !== 'inside' && <QuestionProgress lesson={lesson} current={screen.q} screens={screens} goTo={goTo} />}
           {/* Book mode: the case is a page of its own, so each question can open it in place. */}
           {part !== undefined && lesson.caseText.length > 0 && (

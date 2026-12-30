@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { NoteSheet } from '../screens/Notes'
-import { Owl, owlLine } from '../ui/Owl'
-import { STEP_LABEL, courseMeta, getUnit, lessonScreens, lessonSteps, isAnswered, screenStep, type Lesson } from '../content'
+import { STEP_LABEL, courseMeta, lessonScreens, lessonSteps, isAnswered, screenStep, type Lesson } from '../content'
 import { completeLesson, practiceState, setActive, useProgress } from '../storage/progress'
-import { Inline } from '../ui/Text'
 import { FollowupContext, Onward, type Followup } from './SocraticCard'
 import { Interlude } from './InterludeCard'
 import { interludeAt, type Offered } from '../memory/interlude'
@@ -12,8 +10,8 @@ import { showFound } from '../screens/Search'
 import type { Find } from '../screens/search-core'
 import { AskButton } from '../teacher/AskAnywhere'
 import { AskTeacher } from '../teacher/Teacher'
-import { LevelBadge, OPEN_NOTE, go } from '../ui/ui'
-import { onwardFrom, useAutoHideNav, ReadProgress, LessonTop } from './LessonFrame'
+import { OPEN_NOTE, go } from '../ui/ui'
+import { onwardFrom, useAutoHideNav, ReadProgress, LessonHead, LessonTop, NOT_ANSWERED } from './LessonFrame'
 import { ScreenBody } from './LessonScreen'
 import { Done } from './LessonDone'
 
@@ -30,7 +28,6 @@ export function LessonView({ lesson, step, find }: { lesson: Lesson; step: numbe
     return () => removeEventListener(OPEN_NOTE, open)
   }, [])
   const hasNote = !!p.notes[lesson.id]?.trim()
-  const unit = getUnit(lesson.unitId)
   const posKey = `${courseMeta.id}:${lesson.id}`
 
   // The first time the lesson opens here (from the list, after reopening the app, or after switching from cards),
@@ -100,7 +97,7 @@ export function LessonView({ lesson, step, find }: { lesson: Lesson; step: numbe
   let blockNext: string | null = null
   if (screen?.kind === 'practice' && lesson.mode === 'practice') {
     const q = lesson.questions[screen.q]
-    if (!practiceState(p.tries[q.id] ?? [], q.answerId).done) blockNext = 'בחר תשובה כדי להמשיך'
+    if (!practiceState(p.tries[q.id] ?? [], q.answerId).done) blockNext = NOT_ANSWERED
   }
   if (screen?.kind === 'submit' && quizLocked)
     blockNext = lesson.transfer ? 'משימת היישום נפתחת אחרי הגשת המבדק' : 'הגש את המבדק כדי לסיים'
@@ -117,11 +114,11 @@ export function LessonView({ lesson, step, find }: { lesson: Lesson; step: numbe
     </button>
   )
   const nextButton = isLast ? (
-    <button className="btn primary" disabled={!!blockNext} onClick={finish} aria-describedby={blockNext ? 'next-hint' : undefined}>
+    <button className="btn primary" disabled={!!blockNext} onClick={finish} aria-describedby={blockNext && blockNext !== NOT_ANSWERED ? 'next-hint' : undefined}>
       סיום השיעור <span aria-hidden="true">✓</span>
     </button>
   ) : (
-    <button className="btn primary" disabled={!!blockNext} onClick={goNext} aria-describedby={blockNext ? 'next-hint' : undefined}>
+    <button className="btn primary" disabled={!!blockNext} onClick={goNext} aria-describedby={blockNext && blockNext !== NOT_ANSWERED ? 'next-hint' : undefined}>
       הבא <span aria-hidden="true">←</span>
     </button>
   )
@@ -160,7 +157,7 @@ export function LessonView({ lesson, step, find }: { lesson: Lesson; step: numbe
               })}
             </ol>
             <div className="step-side">{at === 'none' && nextButton}</div>
-            {blockNext && at === 'none' && <p className="nav-hint step-side-hint">{blockNext}</p>}
+            {blockNext && blockNext !== NOT_ANSWERED && at === 'none' && <p className="nav-hint step-side-hint">{blockNext}</p>}
             {screen.kind !== 'practice' && screen.kind !== 'submit' && <ReadProgress key={screen.kind} />}
           </nav>
         </div>
@@ -175,40 +172,7 @@ export function LessonView({ lesson, step, find }: { lesson: Lesson; step: numbe
           <Done lesson={lesson} />
         ) : (
           <>
-            {step === 0 && (
-              <header className="lesson-head">
-                {lesson.mode === 'check' ? (
-                  <Owl mood="thinking" size={96} line={owlLine('Your turn!', 'עכשיו תורך!')} />
-                ) : (
-                  <Owl mood="reading" size={96} line={owlLine("Let's look closely.", 'נקרא יחד.')} />
-                )}
-                <h1>{lesson.title}</h1>
-                {lesson.subtitle && (
-                  <p className="lesson-sub" dir="ltr" lang="en">
-                    {lesson.subtitle}
-                  </p>
-                )}
-                <p className="meta row-meta">
-                  <span>כ-{lesson.minutes} דקות</span>
-                  <span>{unit?.number ? `יחידה ${unit.number}: ${unit.title}` : 'מבוא'}</span>
-                  <LevelBadge level={lesson.level} />
-                </p>
-                <div className="objective">
-                  <p>
-                    <strong>מטרת השיעור</strong> · <Inline text={lesson.objective} />
-                  </p>
-                  {lesson.objectiveList?.length ? (
-                    <ol>
-                      {lesson.objectiveList.map((it, i) => (
-                        <li key={i}>
-                          <Inline text={it} />
-                        </li>
-                      ))}
-                    </ol>
-                  ) : null}
-                </div>
-              </header>
-            )}
+            {step === 0 && <LessonHead lesson={lesson} />}
             {showing ? (
               <Interlude
                 offered={showing.o}
@@ -234,7 +198,7 @@ export function LessonView({ lesson, step, find }: { lesson: Lesson; step: numbe
           {prevButton}
           <AskButton />
           {nextButton}
-          {blockNext && (
+          {blockNext && blockNext !== NOT_ANSWERED && (
             <p id="next-hint" className="nav-hint">
               {blockNext}
             </p>

@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { NoteSheet } from '../screens/Notes'
-import { STEP_LABEL, courseMeta, getUnit, lessonScreens, lessonSteps, isAnswered, screenStep, type Lesson } from '../content'
+import { STEP_LABEL, courseMeta, lessonScreens, lessonSteps, isAnswered, screenStep, type Lesson } from '../content'
 import { completeLesson, practiceState, setActive, useProgress } from '../storage/progress'
-import { Inline } from '../ui/Text'
 import { FollowupContext, Onward, type Followup } from './SocraticCard'
 import { Interlude } from './InterludeCard'
 import { interludeAt, type Offered } from '../memory/interlude'
@@ -11,7 +10,7 @@ import { showFound } from '../screens/Search'
 import type { Find } from '../screens/search-core'
 import { AskTeacher } from '../teacher/Teacher'
 import { OPEN_NOTE, go } from '../ui/ui'
-import { onwardFrom, LessonTop } from './LessonFrame'
+import { onwardFrom, LessonHead, LessonTop, NOT_ANSWERED } from './LessonFrame'
 import { ScreenBody } from './LessonScreen'
 import { Done } from './LessonDone'
 
@@ -33,7 +32,6 @@ export function BookLessonView({ lesson, step, part: asked, find }: { lesson: Le
   }, [])
   const mainRef = useRef<HTMLElement>(null)
   const hasNote = !!p.notes[lesson.id]?.trim()
-  const unit = getUnit(lesson.unitId)
 
   // Opened from the search: the card that holds the section that was found (enrichment is on the last one).
   const part =
@@ -92,7 +90,7 @@ export function BookLessonView({ lesson, step, part: asked, find }: { lesson: Le
   let blockNext: string | null = null
   if (screen?.kind === 'practice' && lesson.mode === 'practice') {
     const q = lesson.questions[screen.q]
-    if (!practiceState(p.tries[q.id] ?? [], q.answerId).done) blockNext = 'בחר תשובה כדי להמשיך'
+    if (!practiceState(p.tries[q.id] ?? [], q.answerId).done) blockNext = NOT_ANSWERED
   }
   if (screen?.kind === 'submit' && quizLocked)
     blockNext = lesson.transfer ? 'משימת היישום נפתחת אחרי הגשת המבדק' : 'הגש את המבדק כדי לסיים'
@@ -175,34 +173,7 @@ export function BookLessonView({ lesson, step, part: asked, find }: { lesson: Le
           <Done lesson={lesson} />
         ) : (
           <>
-            {index === 0 && (
-              <header className="lesson-head">
-                <h1>{lesson.title}</h1>
-                {lesson.subtitle && (
-                  <p className="lesson-sub" dir="ltr" lang="en">
-                    {lesson.subtitle}
-                  </p>
-                )}
-                <p className="meta row-meta">
-                  <span>כ-{lesson.minutes} דקות</span>
-                  <span>{unit?.number ? `יחידה ${unit.number}: ${unit.title}` : 'מבוא'}</span>
-                </p>
-                <div className="objective">
-                  <p>
-                    <strong>מטרת השיעור</strong> · <Inline text={lesson.objective} />
-                  </p>
-                  {lesson.objectiveList?.length ? (
-                    <ol>
-                      {lesson.objectiveList.map((it, i) => (
-                        <li key={i}>
-                          <Inline text={it} />
-                        </li>
-                      ))}
-                    </ol>
-                  ) : null}
-                </div>
-              </header>
-            )}
+            {index === 0 && <LessonHead lesson={lesson} />}
             {showing ? (
               <Interlude
                 offered={showing.o}
@@ -269,11 +240,11 @@ function BookNav(props: {
       {done ? (
         <span className="book-turn-spacer" aria-hidden="true" />
       ) : (
-        <button className="book-turn next" disabled={!!blockNext} onClick={onNext} aria-describedby={blockNext ? 'book-hint' : undefined}>
+        <button className="book-turn next" disabled={!!blockNext} onClick={onNext} aria-describedby={blockNext && blockNext !== NOT_ANSWERED ? 'book-hint' : undefined}>
           {isLast ? 'סיום' : 'הבא'} <span aria-hidden="true">{isLast ? '✓' : '←'}</span>
         </button>
       )}
-      {blockNext && (
+      {blockNext && blockNext !== NOT_ANSWERED && (
         <p id="book-hint" className="book-hint">
           {blockNext}
         </p>

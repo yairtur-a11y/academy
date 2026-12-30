@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react'
 import { STEP_LABEL, getUnit, isAnswered, screenStep, type Lesson, type Screen } from '../content'
 import { practiceState, useProgress } from '../storage/progress'
-import { HomeButton, NoteButton, SettingsButton, SyllabusButton } from '../ui/ui'
+import { art } from '../ui/Owl'
+import { RowFold, Rows } from '../ui/Rows'
+import { Inline } from '../ui/Text'
+import { HomeButton, LEVELS, NoteButton, SettingsButton, SyllabusButton } from '../ui/ui'
+
+/** Why the next button waits at a question. The question and its answers say it already, so it is not written under the button. */
+export const NOT_ANSWERED = 'עוד לא נענתה'
 
 /** What the last button of a follow-up card says and does: on to the next question, the next part, or the end. */
 export function onwardFrom(screens: Screen[], step: number, blocked: string | null, move: () => void) {
@@ -81,7 +87,7 @@ export function ReadProgress({ desk = false }: { desk?: boolean }) {
 }
 
 /**
- * Row of dots, one per question: answered/settled questions are filled. A dot opens its question.
+ * Which question it is, and a row of short bars, one per question: answered ones are filled. A bar opens its question.
  * Practice opens questions up to the first one not settled yet, like the next button; a quiz opens them all.
  */
 export function QuestionProgress({
@@ -101,8 +107,8 @@ export function QuestionProgress({
   const reach = firstOpen < 0 ? lesson.questions.length - 1 : firstOpen
   return (
     <div className="q-progress">
-      <p className="eyebrow">
-        {lesson.mode === 'check' ? 'שאלות המבדק' : 'תרגול'} · שאלה {current + 1} מתוך {lesson.questions.length}
+      <p>
+        שאלה {current + 1} מתוך {lesson.questions.length}
       </p>
       <ol className="dots">
         {lesson.questions.map((q, i) => {
@@ -130,6 +136,50 @@ export function QuestionProgress({
         })}
       </ol>
     </div>
+  )
+}
+
+/** The top of a lesson's first screen: its name, how long it takes, and what it teaches, folded, so the lesson itself starts at once. */
+export function LessonHead({ lesson }: { lesson: Lesson }) {
+  const aims = lesson.objectiveList ?? []
+  return (
+    <header className="lesson-head">
+      <div className="lesson-name">
+        <img src={lesson.mode === 'check' ? art.thinking : art.reading} alt="" width={68} height={68} />
+        <div>
+          <h1>{lesson.title}</h1>
+          {lesson.subtitle && (
+            <p className="lesson-sub" dir="ltr" lang="en">
+              {lesson.subtitle}
+            </p>
+          )}
+          <p className="meta">
+            כ-{lesson.minutes} דקות · <span className="sr-only">רמת קושי: </span>
+            {LEVELS[lesson.level]}
+          </p>
+        </div>
+      </div>
+      <div className="map-unit">
+        <Rows>
+          <RowFold title={lesson.mode === 'check' ? 'מה המבדק בודק' : 'מה תדע בסוף השיעור'} sub={aims.length > 1 ? `${aims.length} מטרות` : undefined}>
+            <div className="prose objective">
+              <p>
+                <Inline text={lesson.objective} />
+              </p>
+              {aims.length > 0 && (
+                <ol>
+                  {aims.map((it, i) => (
+                    <li key={i}>
+                      <Inline text={it} />
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          </RowFold>
+        </Rows>
+      </div>
+    </header>
   )
 }
 

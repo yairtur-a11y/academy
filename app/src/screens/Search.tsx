@@ -1,7 +1,9 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import { catalog, findCourse } from '../content'
 import { decode, hitPath, parseQuery, ranges, search, strength, type CourseHits, type Find, type Query, type SearchCourse } from './search-core'
+import { RowLink, Rows } from '../ui/Rows'
 import { HomeButton, SettingsButton } from '../ui/ui'
+import { courseOrder } from './Academy'
 import { Owl, owlLine } from '../ui/Owl'
 
 // One chunk of its own: downloaded with the app for offline use, and read only when the search opens.
@@ -24,6 +26,9 @@ function Marked({ q, text }: { q: Query; text: string }) {
   )
 }
 
+/** The course whose results are shown, kept while the app is open: coming back from a lesson shows the same ones. */
+let chosen: string | null = null
+
 /** #/search[/<course>[/<words>]] - the course it was opened from comes first. The words stay in the address, so
  *  coming back from a lesson shows the same results. */
 export function SearchPage({ from, typed }: { from?: string; typed?: string }) {
@@ -36,12 +41,16 @@ export function SearchPage({ from, typed }: { from?: string; typed?: string }) {
   }, [])
   const later = useDeferredValue(text)
   const q = useMemo(() => parseQuery(later), [later])
-  const hits = useMemo(() => (index && q ? search(index, q, course) : []), [index, q, course])
+  const [order] = useState(() => [...new Set([...(course ? [course] : []), ...courseOrder()])])
+  const hits = useMemo(() => (index && q ? search(index, q, order) : []), [index, q, order])
+  const [picked, setPicked] = useState(typed ? chosen : null)
+  const pick = (id: string) => setPicked((chosen = id))
+  const shown = hits.find((c) => c.id === picked) ?? hits[0]
   const change = (value: string) => {
     setText(value)
     history.replaceState(null, '', `#/search/${course ?? 'all'}${value.trim() ? `/${encodeURIComponent(value.trim())}` : ''}`)
   }
-  const total = hits.reduce((n, c) => n + c.lessons.length, 0)
+
 
   return (
     <main className="page tool search-page">
@@ -76,65 +85,98 @@ export function SearchPage({ from, typed }: { from?: string; typed?: string }) {
         <p className="empty">טוען…</p>
       ) : (
         <>
-          <p className="meta" role="status">
-            {hits.length === 0 ? 'לא נמצאו תוצאות. אפשר לנסות מילה אחרת או פחות מילים.' : total === 1 ? 'נמצא שיעור אחד' : `נמצאו ${total} שיעורים`}
+          <p className={hits.length ? 'sr-only' : 'meta'} role="status">
+            {hits.length ? `נמצאו תוצאות ב${hits.length === 1 ? 'קורס אחד' : `-${hits.length} קורסים`}` : 'לא נמצאו תוצאות. אפשר לנסות מילה אחרת או פחות מילים.'}
           </p>
-          {hits.map((c) => (
-            <CourseResults key={`${c.id} ${later}`} hits={c} q={q} typed={later} />
-          ))}
+          {shown && (
+            <>
+              <div className="hit-courses" role="group" aria-label="באיזה קורס">
+                {hits.map((c) => (
+                  <button key={c.id} className={`chip${c === shown ? ' on' : ''}`} aria-pressed={c === shown} onClick={() => pick(c.id)}>
+                    {catalog.find((x) => x.id === c.id)?.short} <span className="meta">{c.lessons.length + c.terms.length}</span>
+                  </button>
+                ))}
+              </div>
+              <CourseResults key={`${shown.id} ${later}`} hits={shown} q={q} typed={later} />
+            </>
+          )}
         </>
       )}
     </main>
   )
 }
 
-const SHOWN = 4
+const TERMS = 3
+const LESSONS = 8
 
+/** The results in one course: the glossary, and then the lessons, the best ones first. */
 function CourseResults({ hits, q, typed }: { hits: CourseHits; q: Query; typed: string }) {
   const [all, setAll] = useState(false)
-  const lessons = all ? hits.lessons : hits.lessons.slice(0, SHOWN)
-  const more = hits.lessons.length - lessons.length
+  const terms = all ? hits.terms : hits.terms.slice(0, TERMS)
+  const lessons = all ? hits.lessons : hits.lessons.slice(0, LESSONS)
+  const more = hits.terms.length + hits.lessons.length - terms.length - lessons.length
   return (
-    <section className="hits" aria-label={catalog.find((c) => c.id === hits.id)?.title}>
-      <h2>
-        {catalog.find((c) => c.id === hits.id)?.title} <span className="meta">{hits.lessons.length || ''}</span>
-      </h2>
-      <ul className="lesson-list">
-        {hits.terms.slice(0, all ? undefined : 2).map((t) => (
-          <li key={t.term}>
-            <a className="hit" href={`#/${hits.id}/glossary/${encodeURIComponent(t.term)}`}>
-              <span className="meta">מילון</span>
-              <span className="row-title">
-                <Marked q={q} text={t.term} />{' '}
-                <bdi dir="ltr" className="en">
-                  <Marked q={q} text={t.en} />
-                </bdi>
-              </span>
-            </a>
-          </li>
-        ))}
-        {lessons.map((h) => (
-          <li key={h.lesson.id}>
-            <a className="hit" href={`#/${hits.id}/${hitPath(h, typed)}`}>
-              <span className="meta">שיעור {h.lesson.n}</span>
-              <span className="row-title">
-                <Marked q={q} text={h.lesson.title} />
-              </span>
-              {h.snippet && (
-                <span className="hit-text">
-                  <Marked q={q} text={h.snippet} />
-                </span>
-              )}
-            </a>
-          </li>
-        ))}
-      </ul>
+    <div className="hits">
+      {terms.length > 0 && (
+        <section aria-labelledby="hits-terms">
+          <h2 id="hits-terms" className="group-h">
+            מילון
+          </h2>
+          <div className="map-unit">
+            <Rows>
+              {terms.map((t) => (
+                <RowLink
+                  key={t.term}
+                  to={`#/${hits.id}/glossary/${encodeURIComponent(t.term)}`}
+                  title={<Marked q={q} text={t.term} />}
+                  sub={
+                    <bdi dir="auto">
+                      <Marked q={q} text={t.en} />
+                    </bdi>
+                  }
+                />
+              ))}
+            </Rows>
+          </div>
+        </section>
+      )}
+      {lessons.length > 0 && (
+        <section aria-labelledby="hits-lessons">
+          <h2 id="hits-lessons" className="group-h">
+            שיעורים
+          </h2>
+          <div className="map-unit">
+            <Rows>
+              {lessons.map((h) => (
+                <RowLink
+                  key={h.lesson.id}
+                  to={`#/${hits.id}/${hitPath(h, typed)}`}
+                  mark={h.lesson.n}
+                  title={
+                    <>
+                      <span className="sr-only">שיעור {h.lesson.n}: </span>
+                      <Marked q={q} text={h.lesson.title} />
+                    </>
+                  }
+                  sub={
+                    h.snippet && (
+                      <span className="hit-text">
+                        <Marked q={q} text={h.snippet} />
+                      </span>
+                    )
+                  }
+                />
+              ))}
+            </Rows>
+          </div>
+        </section>
+      )}
       {more > 0 && (
         <button className="btn block" onClick={() => setAll(true)}>
-          עוד {more === 1 ? 'שיעור אחד' : `${more} שיעורים`}
+          {more === 1 ? 'עוד תוצאה אחת' : `עוד ${more} תוצאות`}
         </button>
       )}
-    </section>
+    </div>
   )
 }
 

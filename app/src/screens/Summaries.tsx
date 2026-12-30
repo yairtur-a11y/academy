@@ -3,6 +3,7 @@ import { getLesson, lessonSummary, units, type Lesson } from '../content'
 import { setSummary, useProgress, currentCourseId } from '../storage/progress'
 import { Inline } from '../ui/Text'
 import { Empty } from '../ui/Owl'
+import { RowFold, Rows } from '../ui/Rows'
 import { answersReachReview, recordOpenAnswer } from '../teacher/review-channel'
 import { recallItem } from '../teacher/review-channel-core.ts'
 import { CardFeedback } from '../teacher/Feedback'
@@ -76,39 +77,26 @@ export function RecallSummary({ lesson }: { lesson: Lesson }) {
   )
 }
 
+/** #/<course>/summaries - a card per unit, with the lessons learned in it. Each opens on its key points. */
 export function SummariesPage() {
   const p = useProgress()
-  const [all, setAll] = useState(false)
+  const learned = units.map((u) => ({ u, ids: u.lessonIds.filter((id) => p.completed.includes(id)) })).filter((x) => x.ids.length > 0)
   return (
     <main className="page tool">
       <BackBar title="סיכומים" />
-      <div className="segmented" role="group" aria-label="אילו שיעורים להציג">
-        <button aria-pressed={!all} onClick={() => setAll(false)}>
-          שיעורים שהשלמתי
-        </button>
-        <button aria-pressed={all} onClick={() => setAll(true)}>
-          כל השיעורים
-        </button>
-      </div>
-      {units.map((u) => {
-        const ids = u.lessonIds.filter((id) => all || p.completed.includes(id))
-        if (!ids.length) return null
-        return (
-          <section key={u.id} className="unit">
-            <h2 className="unit-title">
-              <span className="unit-num">{u.number === 0 ? 'מבוא' : `יחידה ${u.number}`}</span>
-              {u.number === 0 ? '' : u.title}
-            </h2>
-            {ids.map((id) => {
-              const l = getLesson(id)!
-              return (
-                <details key={id} className="disclosure row-fold">
-                  <summary>
-                    <span className="row-title">
-                      שיעור {l.number}: {l.title}
-                    </span>
-                  </summary>
-                  <div className="disclosure-body">
+      {learned.length === 0 && <Empty mood="reading">כאן יופיעו סיכומים של שיעורים שהשלמת.</Empty>}
+      {learned.map(({ u, ids }) => (
+        <section key={u.id} aria-labelledby={`sum-${u.id}`}>
+          <h2 id={`sum-${u.id}`} className="group-h">
+            {u.number === 0 ? 'מבוא' : `יחידה ${u.number}: ${u.title}`}
+          </h2>
+          <div className="map-unit">
+            <Rows>
+              {ids.map((id) => {
+                const l = getLesson(id)!
+                const mine = p.summaries[id]?.trim()
+                return (
+                  <RowFold key={id} mark={l.number} title={l.title}>
                     <ul className="summary-list">
                       {lessonSummary(l).map((s, i) => (
                         <li key={i}>
@@ -116,23 +104,22 @@ export function SummariesPage() {
                         </li>
                       ))}
                     </ul>
-                    {p.summaries[id]?.trim() && (
+                    {mine && (
                       <div className="my-summary">
-                        <p className="eyebrow">הסיכום שלך</p>
-                        <p className="note-text">{p.summaries[id]}</p>
+                        <strong>הסיכום שלך</strong>
+                        <p className="note-text">{mine}</p>
                       </div>
                     )}
                     <a className="btn small go" href={href(`lesson/${id}/0`)}>
                       לשיעור <span aria-hidden="true">←</span>
                     </a>
-                  </div>
-                </details>
-              )
-            })}
-          </section>
-        )
-      })}
-      {!all && p.completed.length === 0 && <Empty mood="reading">כאן יופיעו סיכומים של שיעורים שהשלמת.</Empty>}
+                  </RowFold>
+                )
+              })}
+            </Rows>
+          </div>
+        </section>
+      ))}
     </main>
   )
 }

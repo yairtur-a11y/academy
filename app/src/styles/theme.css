@@ -1,13 +1,12 @@
 /* ---------- warm theme (14.12.2026): titles, cards, buttons, progress, the owl ---------- */
-h1, h2, .course-row-title, .score-num { font-family: var(--title); }
+h1, h2, .score-num { font-family: var(--title); }
 h1 { font-weight: 700; letter-spacing: 0; }
 h2 { font-weight: 700; }
-.eyebrow, .unit-num, .q-num, .settings-h { color: var(--brown); }
-.card, .course-row, .tool-tile, .question, .lesson-list, .disclosure, .table-wrap {
+.eyebrow, .q-num, .settings-h { color: var(--brown); }
+.card, .tool-tile, .question, .disclosure, .table-wrap {
   border-radius: var(--radius); box-shadow: var(--shadow);
 }
 .card { padding: 18px; }
-.objective { border-radius: var(--r-m); }
 
 .btn { border-radius: var(--r-m); font-weight: 700; transition: background-color 0.15s, transform 0.1s; }
 .btn:not(:disabled):active { transform: translateY(1px); }
@@ -25,10 +24,8 @@ h2 { font-weight: 700; }
 
 .bar { block-size: 10px; background: var(--accent-soft); }
 .bar span { background: var(--accent); }
-.course-row .bar { block-size: 6px; }
 .progress-summary .meta { font-variant-numeric: tabular-nums; }
 
-.course-row-go { background: var(--accent); color: var(--accent-ink); }
 .verdict { border-radius: var(--r-m); }
 .tool-icon { color: var(--brown); }
 .badge { background: var(--accent); }
@@ -43,9 +40,8 @@ h2 { font-weight: 700; }
 .verdict.has-owl { position: relative; }
 .verdict.has-owl .verdict-line { padding-inline-end: 62px; min-block-size: 48px; }
 .verdict-owl { position: absolute; inset-block-start: 6px; inset-inline-end: 8px; inline-size: 56px; block-size: 56px; }
-.lesson-head .owl { justify-content: flex-start; margin-block: 4px 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .owl img, .verdict-owl { animation: owl-arrive 0.2s ease-out; }
+  .owl img, .lesson-name img, .verdict-owl { animation: owl-arrive 0.2s ease-out; }
   @keyframes owl-arrive { from { transform: translateY(4px); opacity: 0.6; } }
   /* Home pressed at home: the owl hops, and the cards come in again one after the other. */
   .again .owl img { animation: owl-hop 0.5s ease-out; }

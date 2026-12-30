@@ -193,7 +193,8 @@ span.fill-cell.spell .fill-was { color: var(--ink-2); }
 .recall-summary .writing { min-block-size: 96px; }
 .recall-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-block-start: 8px; }
 .recall-summary .summary { margin-block-end: 6px; }
-.my-summary { margin-block-start: 10px; padding: 10px 12px; border-radius: var(--r-s); background: var(--quote); }
+.my-summary { margin-block: 10px 12px; padding: 10px 14px; border-radius: var(--r-m); background: var(--gold); }
+.my-summary p { margin: 0; }
 .recall-card .btn { margin-block-start: 8px; }
 .recall-body { margin-block: 10px; padding: 10px 12px; border-radius: var(--r-s); background: var(--quote); }
 .recall-grade { display: flex; gap: 8px; }
@@ -212,15 +213,6 @@ mark.hl.bad { background: #f6c8c2; }
 .send-key { margin-block-start: 0.75rem; }
 .send-key input { width: 100%; box-sizing: border-box; margin-block: 0.5rem; padding: 0.5rem; font: inherit; border: 1px solid var(--line, #ccc); border-radius: var(--r-s); background: var(--surface); color: inherit; }
 
-/* Difficulty gauge: three arcs (easy, medium, hard); the current one is full colour, the needle points at it. */
-.level-gauge { display: block; overflow: visible; }
-.level-gauge .arc { fill: none; stroke-width: 3; stroke-linecap: butt; opacity: 0.3; }
-.level-gauge .arc.on { opacity: 1; }
-.level-gauge .arc-1 { stroke: var(--right); }
-.level-gauge .arc-2 { stroke: #c99a2e; }
-.level-gauge .arc-3 { stroke: var(--wrong); }
-.level-gauge .needle { stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
-.level-gauge .hub { fill: var(--ink); }
 
 /* Top bar buttons: icon only on a phone; on a computer larger, with their name. */
 .icon-text { display: none; }

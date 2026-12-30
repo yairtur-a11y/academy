@@ -224,31 +224,8 @@ export function Sheet({
   )
 }
 
-const LEVELS = { 1: 'בסיסי', 2: 'בינוני', 3: 'מאתגר' } as const
-
-// Gauge geometry: a half circle from easy (bottom left) to hard (bottom right), centre (12,12), radius 9.
-const GAUGE_ARCS = ['M3 12A9 9 0 0 1 7.5 4.2', 'M7.5 4.2A9 9 0 0 1 16.5 4.2', 'M16.5 4.2A9 9 0 0 1 21 12']
-const GAUGE_NEEDLE = { 1: '6 8.5', 2: '12 5', 3: '18 8.5' } as const
-
-/** Difficulty as a small gauge plus a word: the needle points left for basic, up for medium, right for hard. */
-export function LevelBadge({ level }: { level: 1 | 2 | 3 }) {
-  const [x, y] = GAUGE_NEEDLE[level].split(' ')
-  return (
-    <span className={`level level-${level}`}>
-      <svg className="level-gauge" viewBox="0 0 24 14" width="34" height="20" aria-hidden="true">
-        {GAUGE_ARCS.map((d, i) => (
-          <path key={i} d={d} className={`arc arc-${i + 1}${i + 1 === level ? ' on' : ''}`} />
-        ))}
-        <line x1="12" y1="12" x2={x} y2={y} className="needle" />
-        <circle cx="12" cy="12" r="1.6" className="hub" />
-      </svg>
-      <span>
-        <span className="sr-only">רמת קושי: </span>
-        {LEVELS[level]}
-      </span>
-    </span>
-  )
-}
+/** How hard a lesson is, in a word. */
+export const LEVELS = { 1: 'בסיסי', 2: 'בינוני', 3: 'מאתגר' } as const
 
 /** Top bar for the tool pages: home on the right, title, settings on the left. */
 export function BackBar({ title, settings = true, top }: { title: string; settings?: boolean; top?: boolean }) {

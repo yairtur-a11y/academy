@@ -4,6 +4,7 @@ import { oneAnswer, rowNotes } from './table-core.ts'
 import { cellOk, complete, decode, expected, isFill, slip, slips, tableCorrect } from './table-marks.ts'
 import { addSpellings, choose, practiceState, tryAnswer, useProgress } from '../storage/progress'
 import { Blocks, Inline, Principle, englishOnly, ltr } from '../ui/Text'
+import { Prompt } from './Prompt'
 import { logTable, type LogKind } from '../storage/log'
 import { useAttempt } from '../memory/memory'
 
@@ -340,9 +341,7 @@ export function PracticeTable({ q }: { q: Question }) {
 
   return (
     <div className="card question tt-question">
-      <div className="prose q-prompt">
-        <Blocks blocks={q.prompt} />
-      </div>
+      <Prompt blocks={q.prompt} />
       {!done && <Legend q={q} />}
       <Grid q={q} values={draft} marks={marks} locked={done} onChange={(i, x) => setDraft((d) => setAt(d, i, x))} />
       {q.after && q.after.length > 0 && (
@@ -401,9 +400,7 @@ export function QuizTable({ q, reveal, answer }: { q: Question; reveal?: boolean
   const correct = tableCorrect(q, given)
   return (
     <>
-      <div className="prose q-prompt">
-        <Blocks blocks={q.prompt} />
-      </div>
+      <Prompt blocks={q.prompt} />
       {!reveal && <Legend q={q} />}
       <Grid
         q={q}
@@ -437,9 +434,7 @@ export function ReviewTable({ q, kind, onAnswer }: { q: Question; kind: LogKind;
   const full = complete(q, draft)
   return (
     <div className="card question tt-question">
-      <div className="prose q-prompt">
-        <Blocks blocks={q.prompt} />
-      </div>
+      <Prompt blocks={q.prompt} />
       {!checked && <Legend q={q} />}
       <Grid q={q} values={draft} marks={marks} locked={checked} onChange={(i, x) => setDraft((d) => setAt(d, i, x))} />
       {!checked ? (

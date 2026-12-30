@@ -10,9 +10,6 @@
 /* ---------- syllabus ---------- */
 
 .unit { margin-block: 20px 28px; }
-.unit-num { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
-.lesson-list { list-style: none; margin: 8px 0; padding: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
-.lesson-list li + li { border-block-start: 1px solid var(--line); }
 .row-title { font-weight: 600; line-height: 1.4; }
 
 /* ---------- lesson ---------- */
@@ -38,15 +35,15 @@
 .step-chip:disabled { opacity: 0.4; }
 
 .lesson-head { padding-block-start: 12px; }
-.objective {
-  background: var(--accent-soft); border-radius: var(--r-m); padding: 12px 14px;
-  font-size: 0.88rem; margin-block: 12px 4px;
-}
-.objective p { margin: 0; }
-.objective ol { margin-block: 6px 0; padding-inline-start: 1.4em; }
-.objective li { margin-block-end: 4px; }
-.objective li:last-child { margin-block-end: 0; }
-.objective li::marker { color: var(--accent); font-weight: 700; }
+.lesson-name { display: flex; align-items: center; gap: 12px; }
+.lesson-name > img { flex: none; }
+.lesson-name > div { flex: 1; min-inline-size: 0; }
+.lesson-name h1 { margin: 0; font-size: 1.5rem; line-height: 1.25; }
+.lesson-name .meta { margin: 4px 0 0; }
+.lesson-head .lesson-name .lesson-sub { margin: 4px 0 0; font-size: 0.88rem; line-height: 1.4; }
+.lesson-head .map-unit { margin-block: 14px 18px; }
+.objective { font-size: 0.95rem; }
+.objective :is(p, ol, li):last-child { margin-block-end: 0; }
 .step-title { margin-block: 20px 8px; }
 
 /* reading */
@@ -107,7 +104,9 @@ td.num { font-variant-numeric: tabular-nums; }
 /* questions */
 .question { border: 1px solid var(--line); padding: 16px; margin-inline: 0; min-inline-size: 0; }
 .q-num { font-size: 0.8rem; font-weight: 700; color: var(--accent); padding: 0; float: inline-start; inline-size: 100%; margin-block-end: 6px; }
-.q-prompt { clear: both; font-weight: 500; }
+.q-prompt { clear: both; }
+/* What is asked stands out from the facts (lesson/Prompt.tsx). */
+.q-ask { font-size: 1.1rem; font-weight: 700; line-height: 1.5; }
 .options { display: flex; flex-direction: column; gap: 8px; margin-block: 12px; }
 .option-btn {
   inline-size: 100%; text-align: start; cursor: pointer;
@@ -228,24 +227,21 @@ bdi { unicode-bidi: isolate; }
 .calculation-sign { color: var(--accent); font-weight: 700; text-align: center; }
 
 /* one question per screen */
-.q-progress { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block: 20px 4px; }
-/* Each dot is a button with a finger-sized tap area; the visible dot is drawn inside it. */
-.dots { list-style: none; margin: 0 -8px; padding: 0; display: flex; flex-wrap: wrap; }
-.dots li { display: flex; }
-.dots button {
-  inline-size: 26px; block-size: 32px; padding: 0; border: 0; background: none; cursor: pointer;
-  display: grid; place-items: center; -webkit-tap-highlight-color: transparent;
-}
-.dots button::before {
-  content: ''; inline-size: 10px; block-size: 10px; border-radius: 50%; box-sizing: border-box;
-  background: var(--surface-2); border: 1.5px solid var(--line);
-}
-.dots button:disabled { cursor: default; opacity: 0.55; }
-.dots li.filled button::before { background: var(--accent); border-color: var(--accent); }
-.dots li.right button::before { background: var(--right); border-color: var(--right); }
-.dots li.wrong button::before { background: var(--wrong); border-color: var(--wrong); }
-.dots li.current button::before { outline: 2px solid var(--accent); outline-offset: 2px; }
-.dots button:focus-visible::before { outline: 2px solid var(--ink); outline-offset: 2px; }
+.q-progress { display: flex; align-items: center; gap: 14px; margin-block: 12px 10px; }
+.q-progress > p { flex: none; margin: 0; font-size: 0.88rem; font-weight: 700; }
+/* Each bar is a button with a finger-high tap area; the bar itself is drawn inside it. */
+.dots { flex: 1; min-inline-size: 0; list-style: none; margin: 0; padding: 0; display: flex; }
+.dots li { flex: 1; display: grid; align-items: center; min-block-size: 32px; }
+.dots button { inline-size: 100%; block-size: 32px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; align-items: center; -webkit-tap-highlight-color: transparent; }
+.dots button::before, .dots li:not(:has(button))::before { content: ''; block-size: 6px; margin-inline: 2px; border-radius: 99px; background: var(--line); }
+.dots button:disabled { cursor: default; }
+.dots li.filled { --bar: var(--accent); }
+.dots li.current { --bar: var(--accent); }
+.dots li.right { --bar: var(--right); }
+.dots li.wrong { --bar: var(--wrong); }
+.dots li:is(.filled, .current, .right, .wrong) button::before, .dots li:is(.current, .right, .wrong):not(:has(button))::before { background: var(--bar); }
+.dots li.current button::before, .dots li.current:not(:has(button))::before { block-size: 10px; }
+.dots button:focus-visible { outline: 2px solid var(--ink); border-radius: var(--r-s); }
 
 /* A writing task with several questions: one answer field under each question. */
 .answer-fields { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 16px; }
@@ -254,7 +250,6 @@ bdi { unicode-bidi: isolate; }
 .answer-n { color: var(--accent); }
 .answer-fields .writing { min-block-size: 5em; }
 .answer-fields .interlude-write { margin-block: 0; }
-.question .q-prompt { font-size: 1.1rem; }
 .option.wrong .option-btn:disabled, .option.right .option-btn:disabled { opacity: 1; }
 
 .answer-list { list-style: none; padding: 0; margin: 12px 0 16px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
@@ -305,9 +300,8 @@ bdi { unicode-bidi: isolate; }
 .mark-ok { color: var(--right); }
 .mark-bad { color: var(--wrong); }
 
-.summary ul, .summary-list { padding-inline-start: 1.2em; margin: 6px 0 4px; }
+.summary ul, .summary-list { list-style: disc; padding-inline-start: 1.2em; margin: 6px 0 4px; }
 .summary li, .summary-list li { margin-block-end: 0.4em; }
-.unit-title { display: flex; flex-direction: column; margin-block: 8px; }
 
 .segmented { display: flex; gap: 4px; padding: 4px; border-radius: var(--r-m); background: var(--surface-2); margin-block: 8px 12px; }
 .segmented button {

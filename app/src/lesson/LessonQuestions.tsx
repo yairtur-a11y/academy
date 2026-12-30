@@ -10,6 +10,7 @@ import { recordQuiz, useAttempt } from '../memory/memory'
 import { FollowupContext, SocraticAfter } from './SocraticCard'
 import { useStepBackPending } from '../memory/socratic'
 import { askedIn, QuestionFold } from './QuestionFold'
+import { Prompt } from './Prompt'
 import { Rows } from '../ui/Rows'
 
 /**
@@ -49,9 +50,7 @@ export function PracticeQuestion({ q, n, total }: { q: Question; n: number; tota
         שאלה {n} מתוך {total}
       </legend>
       {q.advanced && <p className="q-level">שאלה מתקדמת</p>}
-      <div className="prose q-prompt">
-        <Blocks blocks={q.prompt} />
-      </div>
+      <Prompt blocks={q.prompt} />
       <div className="options" role="radiogroup" aria-label={`תשובות לשאלה ${n}`}>
         {q.options.map((o) => {
           const isAnswer = o.id === q.answerId
@@ -272,9 +271,7 @@ export function QuestionCard({ q, n, total, mode }: { q: Question; n: number; to
           שאלה {n} מתוך {total}
         </legend>
       )}
-      <div className="prose q-prompt">
-        <Blocks blocks={q.prompt} />
-      </div>
+      <Prompt blocks={q.prompt} />
       <div className="options" role="radiogroup" aria-label={`תשובות לשאלה ${n}`}>
         {q.options.map((o) => {
           const isChosen = chosen === o.id

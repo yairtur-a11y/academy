@@ -221,7 +221,6 @@
 /* The academy screens: home, courses, practice, feedback, and the tab bar that joins them. */
 .home-pick { margin-block: 18px 0; text-align: center; }
 .group-h { margin-block: 20px 6px; font-size: 1.1rem; }
-.group-h + .course-rows { margin-block-start: 8px; }
 .row-list { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 10px; }
 /* One look for every row that opens something: a light card, its name, what there is to know, and an arrow at the end. */
 .row-list a {

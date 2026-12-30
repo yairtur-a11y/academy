@@ -70,6 +70,18 @@ export const RowLink = ({ to, go, main, label, ...row }: Row & { to: string; go?
   </li>
 )
 
+/** Two ways in one row: its name opens one screen, and the button beside it another. */
+export const RowTwo = ({ to, go, goTo, goLabel, ...row }: Row & { to: string; go: string; goTo: string; goLabel: string }) => (
+  <li className="row-two">
+    <a className="map-lesson" href={to}>
+      <Text {...row} />
+    </a>
+    <a className="map-go main" href={goTo} aria-label={goLabel}>
+      {go}
+    </a>
+  </li>
+)
+
 /** Opens in place. */
 export const RowFold = ({ children, ...row }: Row & { children: ReactNode }) => (
   <li>
