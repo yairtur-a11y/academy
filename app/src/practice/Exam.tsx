@@ -35,7 +35,7 @@ import { LoneQuestion } from './Review'
 import { Round, useRound } from './Round'
 import { QuizTable, logTableAnswer } from '../lesson/TruthTable'
 import { tableMarks, tableOutcomes } from '../lesson/table-marks.ts'
-import { Owl } from '../ui/Owl'
+import { ActingOwl } from '../ui/Owl'
 import { nextQuip } from '../ui/owl-quips.ts'
 import { Icon, RowFold, RowLink, Rows } from '../ui/Rows'
 import { BackBar, go, goApp, href, useAnswering } from '../ui/ui'
@@ -186,8 +186,9 @@ function Preparation({ exam }: { exam: Exam }) {
               {next === 'b' && <li>זה המועד האחרון של המבחן.</li>}
               {left.length > 5 && <li>נשאר לך לסיים {left.length} מתוך השיעורים שבמבחן. כדאי לסיים אותם קודם.</li>}
             </ul>
-            <div className="owl-says">
-              <Owl mood="thinking" size={56} line={line} start />
+            <div className="owl owl-start owl-says owl-exam">
+              <ActingOwl mood="thinking" kind="exam" size={56} />
+              <p className="owl-bubble">{line}</p>
             </div>
             <button
               className="btn primary block"

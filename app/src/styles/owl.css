@@ -1,0 +1,141 @@
+/* The movements of the owl (ui/LiveOwl.tsx draws it, ui/owl-moves.ts chooses). Every movement ends where it began.
+   The parts are named inside the drawings in assets/owl, and their positions are in the units of the drawing (512 wide).
+   For whoever asked the device for less motion, nothing here moves. */
+.owl-live { display: block; flex: none; }
+.owl-live svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+.o-wing-l, .o-raised { transform-origin: 125px 292px; }
+.o-wing-r { transform-origin: 387px 292px; }
+.o-face { transform-origin: 256px 300px; }
+.o-arm { transform-origin: 128px 318px; }
+.o-hand { transform-origin: 138px 386px; }
+.o-cap { transform-origin: 256px 130px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .do-hop svg { animation: o-hop 0.7s ease-out; transform-origin: 50% 90%; }
+  @keyframes o-hop {
+    15% { transform: scale(1.08, 0.88); }
+    40% { transform: translateY(-24%) scale(0.96, 1.06); }
+    65% { transform: scale(1.07, 0.92); }
+    82% { transform: translateY(-6%); }
+  }
+  .do-tilt svg { animation: o-tilt 1.3s ease-in-out; transform-origin: 50% 88%; }
+  @keyframes o-tilt { 25%, 70% { transform: rotate(-15deg); } }
+  .do-sway svg { animation: o-sway 1.2s ease-in-out; transform-origin: 50% 88%; }
+  @keyframes o-sway { 20%, 60% { transform: rotate(-9deg); } 40%, 80% { transform: rotate(9deg); } }
+  .do-flip svg { animation: o-flip 1s ease-in-out; transform-origin: 50% 55%; }
+  @keyframes o-flip {
+    14% { transform: scale(1.1, 0.84); }
+    50% { transform: translateY(-34%) rotate(-190deg); }
+    80% { transform: translateY(0) rotate(-360deg) scale(1.08, 0.9); }
+    100% { transform: rotate(-360deg); }
+  }
+  .do-spin svg { animation: o-spin 1.5s ease-in-out; transform-origin: 50% 88%; }
+  @keyframes o-spin {
+    12% { transform: scaleX(-1); } 24% { transform: scaleX(1); } 36% { transform: scaleX(-1); } 48% { transform: scaleX(1) rotate(0); }
+    62% { transform: rotate(13deg); } 76% { transform: rotate(-10deg); } 89% { transform: rotate(5deg); }
+  }
+  .do-fall svg { animation: o-fall 1.5s ease-in-out; transform-origin: 62% 90%; }
+  @keyframes o-fall {
+    12% { transform: rotate(-7deg); } 32% { transform: translateX(-24%) rotate(80deg); } 38% { transform: translateX(-24%) rotate(72deg); }
+    44%, 62% { transform: translateX(-24%) rotate(78deg); }
+    84% { transform: rotate(-6deg); }
+  }
+  .do-peek { overflow: hidden; }
+  .do-peek svg { animation: o-peek 1.7s ease-in-out; }
+  @keyframes o-peek { 22%, 34% { transform: translateY(105%); } 48%, 66% { transform: translateY(48%); } 80% { transform: translateY(-3%); } }
+
+  .do-flap svg { animation: o-lift 1s ease-in-out; }
+  @keyframes o-lift { 25%, 75% { transform: translateY(-12%); } 50% { transform: translateY(-8%); } }
+  .do-flap .o-wing-l { animation: o-flap-l 1s ease-in-out; }
+  .do-flap .o-wing-r { animation: o-flap-r 1s ease-in-out; }
+  @keyframes o-flap-l { 14%, 42%, 70% { transform: rotate(82deg); } 28%, 56%, 84% { transform: rotate(18deg); } }
+  @keyframes o-flap-r { 14%, 42%, 70% { transform: rotate(-82deg); } 28%, 56%, 84% { transform: rotate(-18deg); } }
+  .do-flap .o-raised, .do-wave .o-raised { animation: o-wave 1s ease-in-out; }
+  @keyframes o-wave { 14%, 42%, 70% { transform: rotate(-24deg); } 28%, 56%, 84% { transform: rotate(12deg); } }
+
+  .do-clap .o-hand { animation: o-clap 1.4s ease-in; }
+  @keyframes o-clap {
+    0% { opacity: 0; transform: rotate(-24deg); }
+    10% { opacity: 1; transform: rotate(-24deg); }
+    20%, 40%, 60%, 80% { transform: translate(36px, 34px) rotate(36deg); animation-timing-function: ease-out; }
+    30%, 50%, 70% { transform: rotate(-10deg); }
+    92% { opacity: 1; transform: rotate(-24deg); }
+    100% { opacity: 0; transform: rotate(-24deg); }
+  }
+  .do-clap svg { animation: o-beat 1.4s ease-in-out; transform-origin: 50% 90%; }
+  @keyframes o-beat { 10%, 30%, 50%, 70% { transform: scale(0.98, 1.03); } 20%, 40%, 60%, 80% { transform: scale(1.03, 0.97); } }
+  .do-cover .o-arm { animation: o-cover 1.7s ease-in-out; }
+  @keyframes o-cover {
+    0% { opacity: 0; transform: rotate(30deg); }
+    8% { opacity: 1; }
+    22%, 72% { transform: translateY(-38px) rotate(-50deg) scale(1.22, 1.5); }
+    92% { opacity: 1; }
+    100% { opacity: 0; transform: rotate(30deg); }
+  }
+
+  .do-clap :is(.o-raised, .o-wings), .do-cover .o-raised { animation: o-away 1.4s; } /* two wings are enough */
+  .do-cover .o-raised { animation-duration: 1.7s; }
+  @keyframes o-away { 8%, 92% { opacity: 0; } }
+
+  /* The eyes: an open one and a shut one are drawn in the same place, and only one of them is seen, with no fading between them. */
+  .do-blink .o-open { animation: o-hide 0.5s step-end; }
+  .do-blink .o-shut { animation: o-show 0.5s step-end; }
+  @keyframes o-hide { 25% { opacity: 0; } 60% { opacity: 0; animation-timing-function: step-start; } }
+  @keyframes o-show { 25% { opacity: 1; } 60% { opacity: 1; animation-timing-function: step-start; } }
+  .do-wink .o-eye-r .o-open { animation: o-wink-open 1.2s step-end; }
+  .do-wink .o-eye-r .o-shut { animation: o-wink-shut 1.2s step-end; }
+  @keyframes o-wink-open { 0% { opacity: 1; } 32% { opacity: 0; } 75% { opacity: 0; animation-timing-function: step-start; } }
+  @keyframes o-wink-shut { 0% { opacity: 0; } 32% { opacity: 1; } 75% { opacity: 1; animation-timing-function: step-start; } }
+  .do-wink svg { animation: o-lean 1.2s ease-in-out; transform-origin: 50% 88%; }
+  @keyframes o-lean { 36%, 75% { transform: rotate(6deg); } }
+  .do-look .o-pupil { animation: o-look 1.5s ease-in-out; }
+  @keyframes o-look { 18%, 40% { transform: translateX(-13px); } 58%, 82% { transform: translateX(13px); } }
+  .do-brow .o-brow { animation: o-brow 1.4s ease-out; }
+  @keyframes o-brow { 0% { opacity: 0; transform: translateY(16px); } 18%, 75% { opacity: 1; transform: translateY(-12px); } }
+  .do-brow .o-face { animation: o-nod 1.4s ease-in-out; }
+  @keyframes o-nod { 18%, 75% { transform: rotate(5deg); } }
+  /* All the way round, as owls do. Every frame is the same angle for the face, the ears and the feathers on the back:
+     a part at angle a moves sideways by 135 * sin(a) and narrows by cos(a). */
+  .do-turn :is(.o-face, .o-nape, .o-ears) { transform-origin: 256px 300px; }
+  .do-turn .o-face { animation: o-turn-face 2s linear; }
+  .do-turn .o-nape { animation: o-turn-nape 2s linear; }
+  .do-turn .o-ears { animation: o-turn-ears 2s linear; }
+  @keyframes o-turn-face {
+    0% { transform: translateX(0px) scaleX(1); } 5% { transform: translateX(6.15px) scaleX(1); } 10% { transform: translateX(23.63px) scaleX(0.98); }
+    15% { transform: translateX(50.29px) scaleX(0.93); } 20% { transform: translateX(82.07px) scaleX(0.79); } 25% { transform: translateX(112.25px) scaleX(0.56); }
+    30% { transform: translateX(131.93px) scaleX(0.21); } 35% { transform: translateX(132.32px) scaleX(0); } 40% { transform: translateX(108.21px) scaleX(0); }
+    45% { transform: translateX(61.1px) scaleX(0); } 50% { transform: translateX(0px) scaleX(0); } 55% { transform: translateX(-61.1px) scaleX(0); }
+    60% { transform: translateX(-108.21px) scaleX(0); } 65% { transform: translateX(-132.32px) scaleX(0); } 70% { transform: translateX(-131.93px) scaleX(0.21); }
+    75% { transform: translateX(-112.25px) scaleX(0.56); } 80% { transform: translateX(-82.07px) scaleX(0.79); } 85% { transform: translateX(-50.29px) scaleX(0.93); }
+    90% { transform: translateX(-23.63px) scaleX(0.98); } 95% { transform: translateX(-6.15px) scaleX(1); } 100% { transform: translateX(0px) scaleX(1); }
+  }
+  @keyframes o-turn-nape {
+    0% { opacity: 1; transform: translateX(0px) scaleX(0); } 5% { opacity: 1; transform: translateX(-6.15px) scaleX(0); } 10% { opacity: 1; transform: translateX(-23.63px) scaleX(0); }
+    15% { opacity: 1; transform: translateX(-50.29px) scaleX(0); } 20% { opacity: 1; transform: translateX(-82.07px) scaleX(0); } 25% { opacity: 1; transform: translateX(-112.25px) scaleX(0); }
+    30% { opacity: 1; transform: translateX(-131.93px) scaleX(0); } 35% { opacity: 1; transform: translateX(-132.32px) scaleX(0.2); } 40% { opacity: 1; transform: translateX(-108.21px) scaleX(0.6); }
+    45% { opacity: 1; transform: translateX(-61.1px) scaleX(0.89); } 50% { opacity: 1; transform: translateX(0px) scaleX(1); } 55% { opacity: 1; transform: translateX(61.1px) scaleX(0.89); }
+    60% { opacity: 1; transform: translateX(108.21px) scaleX(0.6); } 65% { opacity: 1; transform: translateX(132.32px) scaleX(0.2); } 70% { opacity: 1; transform: translateX(131.93px) scaleX(0); }
+    75% { opacity: 1; transform: translateX(112.25px) scaleX(0); } 80% { opacity: 1; transform: translateX(82.07px) scaleX(0); } 85% { opacity: 1; transform: translateX(50.29px) scaleX(0); }
+    90% { opacity: 1; transform: translateX(23.63px) scaleX(0); } 95% { opacity: 1; transform: translateX(6.15px) scaleX(0); } 100% { opacity: 1; transform: translateX(0px) scaleX(0); }
+  }
+  @keyframes o-turn-ears {
+    0% { transform: scaleX(1); } 5% { transform: scaleX(1); } 10% { transform: scaleX(0.99); }
+    15% { transform: scaleX(0.95); } 20% { transform: scaleX(0.85); } 25% { transform: scaleX(0.67); }
+    30% { transform: scaleX(0.41); } 35% { transform: scaleX(0.4); } 40% { transform: scaleX(0.7); }
+    45% { transform: scaleX(0.92); } 50% { transform: scaleX(1); } 55% { transform: scaleX(0.92); }
+    60% { transform: scaleX(0.7); } 65% { transform: scaleX(0.4); } 70% { transform: scaleX(0.41); }
+    75% { transform: scaleX(0.67); } 80% { transform: scaleX(0.85); } 85% { transform: scaleX(0.95); }
+    90% { transform: scaleX(0.99); } 95% { transform: scaleX(1); } 100% { transform: scaleX(1); }
+  }
+
+  .do-cap .o-cap { animation: o-cap 1.5s cubic-bezier(0.3, 0, 0.6, 1); }
+  @keyframes o-cap {
+    10% { transform: translateY(14px); }
+    45% { transform: translateY(-190px) rotate(200deg); }
+    80% { transform: translateY(0) rotate(360deg); }
+    88% { transform: translateY(14px) rotate(360deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .owl-says .owl-live :is(svg, svg *) { animation-delay: 0.5s; } /* first it jumps in, then it moves */
+}

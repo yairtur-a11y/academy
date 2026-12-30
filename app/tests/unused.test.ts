@@ -60,7 +60,8 @@ test('every export is used in the app or in a script', () => {
 })
 
 test('every style class is used on a screen', () => {
-  const text = [...code.values(), ...scripts, read(join(app, 'index.html'))].join('\n')
+  const drawings = filesIn(join(src, 'assets'), /\.svg$/).map(read) // the parts of the owl that move
+  const text = [...code.values(), ...scripts, ...drawings, read(join(app, 'index.html'))].join('\n')
   const words = new Set(text.match(/[A-Za-z][\w-]*/g))
   // Classes that are built in the code, such as `level-${n}`: the part before the ${ is enough.
   const starts = [...text.matchAll(/([A-Za-z][\w-]*-)\$\{/g)].map(match => match[1])

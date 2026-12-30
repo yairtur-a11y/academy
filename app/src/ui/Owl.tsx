@@ -10,6 +10,8 @@ import reading from '../assets/owl/reading.svg'
 import review from '../assets/owl/review.svg'
 import thinking from '../assets/owl/thinking.svg'
 import welcome from '../assets/owl/welcome.svg'
+import { LiveOwl, type LiveMood } from './LiveOwl'
+import { moveFor, type Move } from './owl-moves.ts'
 import { afterAnswer, NEW_RUN, nextQuip, type Quip } from './owl-quips.ts'
 
 export const art = { welcome, curious, reading, thinking, hint, celebrate, graduate, correct, encourage, review }
@@ -38,20 +40,27 @@ export function VerdictOwl({ right }: { right: boolean }) {
 }
 
 let run = NEW_RUN
+let lastMove: Move | undefined
+/** The owl at a moment of its own: it makes one movement that fits, when it appears. */
+export function ActingOwl({ mood, kind, size }: { mood: LiveMood; kind: Quip; size: number }) {
+  const [move] = useState(() => (lastMove = moveFor(kind, lastMove)))
+  return <LiveOwl mood={mood} move={move} size={size} />
+}
+
 /**
  * The owl jumps in now and then after an answer, with a line of its own (owl-quips.ts). `react` is called once per answer, and
  * `says` is drawn between the options and the explanation. It is not kept: a question opened again later has no line.
  */
 export function useOwl() {
-  const [said, setSaid] = useState<{ line: string; ok: boolean } | null>(null)
+  const [said, setSaid] = useState<{ line: string; ok: boolean; kind: Quip } | null>(null)
   const react = (ok: boolean, hard = false) => {
     const next = afterAnswer(run, ok, hard)
     run = next.run
-    setSaid(next.quip && { line: nextQuip(next.quip), ok })
+    setSaid(next.quip && { line: nextQuip(next.quip), ok, kind: next.quip })
   }
   const says = said && (
     <div className="owl owl-start owl-says" key={said.line}>
-      <img src={said.ok ? art.correct : art.encourage} alt="" width={56} height={56} />
+      <ActingOwl mood={said.ok ? 'correct' : 'encourage'} kind={said.kind} size={56} />
       <p className="owl-bubble">{said.line}</p>
     </div>
   )

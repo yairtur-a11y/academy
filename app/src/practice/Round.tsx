@@ -5,7 +5,8 @@ import type { Lesson } from '../content'
 import { QuestionFold } from '../lesson/QuestionFold'
 import { autoSendLog } from '../storage/log'
 import { syncProgress } from '../storage/sync'
-import { Owl, OwlSays, type Mood } from '../ui/Owl'
+import type { LiveMood } from '../ui/LiveOwl'
+import { ActingOwl, OwlSays } from '../ui/Owl'
 import { roundQuip } from '../ui/owl-quips.ts'
 import { Chevron, Rows } from '../ui/Rows'
 import { BackBar, goApp, href, useAnswering } from '../ui/ui'
@@ -62,7 +63,7 @@ export function Round({ bar, at, steps, intro, leave, end }: {
   const asked = steps.filter((s) => !s.reading)
   const right = asked.filter((s) => s.ok).length
   const missed = asked.length - right
-  const mood: Mood = right / asked.length < 0.6 ? 'encourage' : missed ? 'review' : 'celebrate'
+  const mood: LiveMood = right / asked.length < 0.6 ? 'encourage' : missed ? 'review' : 'celebrate'
   const step = steps[i]
   // One tree for the questions and for the end: what was answered stays drawn, and turns into the list at the end.
   return (
@@ -73,7 +74,7 @@ export function Round({ bar, at, steps, intro, leave, end }: {
         {finished ? (
           <>
             <header className="done-head">
-              <Owl mood={mood} size={86} />
+              <ActingOwl mood={mood} kind={asked.length ? roundQuip(right, asked.length) : 'lesson'} size={86} />
               <div>
                 <h1>{end.title}</h1>
                 <p className="meta">{end.about}</p>

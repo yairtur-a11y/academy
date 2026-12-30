@@ -5,7 +5,9 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { catalog, continuePoint, type CourseMeta, type LessonInfo } from '../content'
 import { badge, canShow, questionsLeft } from '../practice/due-core'
 import { examState, nextSitting, openSitting } from '../practice/exam-core'
-import { Empty, Owl } from '../ui/Owl'
+import { Empty } from '../ui/Owl'
+import { LiveOwl } from '../ui/LiveOwl'
+import { idleMove, moveFor, type Move } from '../ui/owl-moves.ts'
 import { RowLink, RowTwo, Rows } from '../ui/Rows'
 import { nextLine } from '../ui/owl-lines'
 import { nextQuip } from '../ui/owl-quips.ts'
@@ -79,15 +81,24 @@ function Welcome({ due, unread }: { due: number; unread: number }) {
     ])
   const [line, setLine] = useState(say)
   const [taps, setTaps] = useState(0)
+  // `n` counts the movements: a new number draws the owl again, and that starts the movement.
+  const [act, setAct] = useState<{ move: Move; n: number }>({ move: 'wave', n: 0 })
+  // Left alone, it blinks or looks around every few seconds.
+  useEffect(() => {
+    const timer = setTimeout(() => setAct({ move: idleMove(), n: act.n + 1 }), 5000 + Math.random() * 5000)
+    return () => clearTimeout(timer)
+  }, [act])
   // Every other tap gets an answer to the tap itself, and from the sixth one the owl wonders about it.
   const tap = () => {
-    setLine(taps % 2 ? say() : nextQuip(taps >= 5 ? 'nag' : 'poke'))
+    const kind = taps >= 5 ? 'nag' : 'poke'
+    setLine(taps % 2 ? say() : nextQuip(kind))
+    setAct({ move: moveFor(kind, act.move), n: act.n + 1 })
     setTaps(taps + 1)
   }
   return (
     <header className="home-top">
-      <button key={taps} className={`owl-tap${taps ? ' hop' : ''}`} aria-label="עוד משפט מהינשוף" onClick={tap}>
-        <Owl mood="welcome" size={92} />
+      <button className="owl-tap" aria-label="עוד משפט מהינשוף" onClick={tap}>
+        <LiveOwl key={act.n} mood="welcome" move={act.move} size={92} />
       </button>
       <div>
         <h1>{greeting(hour)}, יאיר</h1>

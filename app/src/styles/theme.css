@@ -39,7 +39,7 @@ h2 { font-weight: 700; }
 }
 /* The owl that jumps in: after an answer, and with a line under the heading of a screen that ends or opens something. */
 .owl.owl-says { margin-block: 12px 0; }
-.owl-says .owl.owl-start { margin-block: 14px; } /* before an exam: the button comes right after it */
+.owl.owl-says.owl-exam { margin-block: 14px; } /* before an exam: the button comes right after it */
 .owl-says .owl-bubble, .owl-under { font-family: inherit; font-weight: 500; font-size: 0.95rem; line-height: 1.45; padding: 9px 14px; }
 .owl-under { inline-size: fit-content; margin-block-end: 14px; border-radius: 18px 4px 18px 18px; }
 .map-unit .owl-says { display: none; } /* not in the list of answers at the end */
@@ -50,11 +50,8 @@ h2 { font-weight: 700; }
   .owl img, .lesson-name img, .verdict-owl { animation: owl-arrive 0.2s ease-out; }
   .owl-says { animation: owl-jump 0.55s ease-out; }
   @keyframes owl-jump { 0% { transform: translateY(34px); opacity: 0; } 45% { transform: translateY(-10px) rotate(-2deg); opacity: 1; } 75% { transform: translateY(0) rotate(1deg); } }
-  .owl-tap.hop img { animation: owl-hop 0.5s ease-out; }
   @keyframes owl-arrive { from { transform: translateY(4px); opacity: 0.6; } }
-  /* Home pressed at home: the owl hops, and the cards come in again one after the other. */
-  .again .owl img { animation: owl-hop 0.5s ease-out; }
-  @keyframes owl-hop { 30% { transform: translateY(-12px) rotate(-4deg); } 60% { transform: translateY(0) rotate(3deg); } 80% { transform: translateY(-4px); } }
+  /* Home pressed at home: the cards come in again one after the other. */
   .again > :not(header) { animation: come-in 0.35s ease-out backwards; }
   .again > :last-child { animation-delay: 0.08s; }
   @keyframes come-in { from { transform: translateY(14px); opacity: 0; } }

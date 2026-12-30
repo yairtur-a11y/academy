@@ -6,7 +6,7 @@
 .home-top .owl { margin: 0; }
 .home-top h1 { margin: 0 0 6px; font-size: 1.5rem; }
 .home-top .owl-bubble { inline-size: fit-content; padding: 9px 14px; font-family: inherit; font-weight: 500; font-size: 0.95rem; line-height: 1.45; }
-/* The owl at home is a button: a tap makes it hop and say something else. */
+/* The owl at home is a button: a tap makes it move and say something else. */
 .owl-tap { flex: none; padding: 0; border: 0; border-radius: var(--radius); background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .home-top .icon-btn { align-self: flex-start; }
 .home-courses { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }

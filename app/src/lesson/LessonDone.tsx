@@ -1,7 +1,7 @@
 import { ReinforceOffer } from '../practice/Reinforce'
 import { useEffect, useState, type ReactNode } from 'react'
 import { RecallSummary, SummaryCard } from '../screens/Summaries'
-import { Owl, OwlSays } from '../ui/Owl'
+import { ActingOwl, OwlSays } from '../ui/Owl'
 import { RowLink, Rows } from '../ui/Rows'
 import { getUnit, isLastInUnit, lessonScreens, nextLessonId, getLesson, type Lesson } from '../content'
 import { practiceState, setCompleted, useProgress } from '../storage/progress'
@@ -119,10 +119,11 @@ export function Done({ lesson }: { lesson: Lesson }) {
   const hasScore = !!q || (lesson.mode === 'practice' && lesson.questions.length > 0) || taskAt >= 0
 
   const low = !!q && q.last / q.total < 0.8
+  const kind = low ? 'lowTest' : unitEnd ? 'unit' : 'lesson'
   return (
     <section className="done" aria-live="polite">
       <header className="done-head">
-        <Owl mood={unitEnd ? 'graduate' : low ? 'encourage' : 'celebrate'} size={86} />
+        <ActingOwl mood={low ? 'encourage' : unitEnd ? 'graduate' : 'celebrate'} kind={kind} size={86} />
         <div>
           <h1>{unitEnd ? `סיימת את יחידה ${unit!.number}` : 'השיעור הושלם'}</h1>
           <p className="meta">
@@ -130,7 +131,7 @@ export function Done({ lesson }: { lesson: Lesson }) {
           </p>
         </div>
       </header>
-      <OwlSays kind={low ? 'lowTest' : unitEnd ? 'unit' : 'lesson'} />
+      <OwlSays kind={kind} />
       {hasScore && (
         <div className="map-unit">
           <Rows>
