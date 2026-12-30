@@ -18,6 +18,7 @@ import {
   reviewVersions,
   type Located,
   type ReviewState,
+  questionCode,
 } from './review-select'
 import { Prompt } from '../lesson/Prompt'
 import { askedIn } from '../lesson/QuestionFold'
@@ -131,18 +132,19 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
     reviewAnswer(item.key, ok)
   }
 
-  const draw = (item: ReviewItem): Pick<RoundStep, 'body' | 'asked' | 'topic' | 'lesson'> & { from: string } => {
+  const draw = (item: ReviewItem): Pick<RoundStep, 'body' | 'asked' | 'topic' | 'lesson' | 'code'> & { from: string } => {
     const answered = item.key in results
     const onAnswer = (ok: boolean) => record(item, ok)
     let body: ReactNode
     let from = ''
     let asked: ReactNode = ''
     let topic: string | undefined
+    let code: string | undefined
     let lesson: Lesson | undefined
     if (item.kind === 'q') {
       const located = findQuestion(item.show)!
       lesson = located.lesson
-      from = `שיעור ${lesson.number}`
+      code = questionCode(item.show)
       asked = askedIn(located.question.prompt)
       topic = located.question.skill
       body = <LoneQuestion located={located} kind="review" onAnswer={onAnswer} />
@@ -191,7 +193,7 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
         </RecallCard>
       )
     }
-    return { from, body, asked, topic, lesson }
+    return { from, body, asked, topic, lesson, code }
   }
 
   const waiting = readyItems(dueQuestionIds(p), p).length
@@ -208,7 +210,7 @@ function ReviewRound({ onAgain }: { onAgain: () => void }) {
       intro={<Owl mood="review" size={88} line={owlLine('Remember this one?', 'זוכרים את זה?')} />}
       steps={queue.map((x, k) => {
         const { from, ...d } = draw(x)
-        return { key: x.key, where: `פריט ${k + 1} מתוך ${queue.length} · ${from}`, ok: results[x.key], ...d }
+        return { key: x.key, where: [`פריט ${k + 1} מתוך ${queue.length}`, from].filter(Boolean).join(' · '), ok: results[x.key], ...d }
       })}
       end={{
         title: 'סיימת את הסבב',

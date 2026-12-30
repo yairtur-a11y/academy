@@ -23,6 +23,15 @@ export type ReviewState = {
 /** `bank`: a question of the bank, asked only in free practice. It holds all its facts. */
 export type Located = { lesson: Lesson; question: Question; bank?: true }
 
+/**
+ * The code the learner names a question by, and Claude finds it by (the owner, 30.12.2026): the lesson, then the question.
+ * 24-11 is question 11 of lesson 24 in the bank. The lesson's own questions count from 101, its review questions from 201.
+ */
+export function questionCode(id: string): string {
+  const [, lesson, kind, n] = /-l(\d+)-([bqr])(\d+)$/.exec(id) ?? []
+  return kind ? `${Number(lesson)}-${Number(n) + { b: 0, q: 100, r: 200 }[kind as 'b' | 'q' | 'r']}` : ''
+}
+
 /** Same rule as practiceState in progress.ts: settled when right, or after two tries. */
 const settled = (tries: string[] | undefined, answerId: string) =>
   !!tries && (tries[tries.length - 1] === answerId || tries.length >= 2)

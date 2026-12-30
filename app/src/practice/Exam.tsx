@@ -30,6 +30,7 @@ import { MAX_ANSWER, type ReviewInbox } from '../teacher/review-channel-core.ts'
 import { syncProgress } from '../storage/sync'
 import { Blocks, Inline } from '../ui/Text'
 import { askedIn, QuestionFold, type FoldState } from '../lesson/QuestionFold'
+import { questionCode } from './review-select.ts'
 import { LoneQuestion } from './Review'
 import { Round, useRound } from './Round'
 import { QuizTable, logTableAnswer } from '../lesson/TruthTable'
@@ -637,7 +638,8 @@ function Practice({ exam, id }: { exam: Exam; id: SittingId }) {
         const located = findQuestion(item.show)!
         return {
           key: item.show,
-          where: `שאלה ${k + 1} מתוך ${round.length} · שיעור ${located.lesson.number}`,
+          where: `שאלה ${k + 1} מתוך ${round.length}`,
+          code: questionCode(item.show),
           body: (
             <LoneQuestion
               located={located}

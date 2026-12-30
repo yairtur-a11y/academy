@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import type { Lesson, Question } from '../src/content.ts'
 import { freePool, freeRound, isNewTo, toReview, type FreeState } from '../src/practice/free-core.ts'
-import { reviewContext, type Located } from '../src/practice/review-select.ts'
+import { questionCode, reviewContext, type Located } from '../src/practice/review-select.ts'
 
 const q = (id: string) => ({ id, type: 'choice', prompt: [], options: [], answerId: 'a', feedback: {}, principle: '' }) as unknown as Question
 const lesson = (id: string, unitId: string, mode: string, own: string[], review: string[]) =>
@@ -107,5 +107,23 @@ test('the built banks: ids of their own, and every idea is asked in the same les
         assert.equal(course.find((x) => x.question.id === show)?.lesson.id, id, question.id)
       }
     }
+  }
+})
+
+test('every question of every course has its own code, by its lesson', () => {
+  assert.equal(questionCode('u04-l24-b11'), '24-11')
+  assert.equal(questionCode('u04-l24-q3'), '24-103')
+  assert.equal(questionCode('u04-l24-r3'), '24-203')
+  const dir = new URL('../src/content/', import.meta.url)
+  for (const f of readdirSync(new URL('courses/', dir))) {
+    const { lessons: list } = JSON.parse(readFileSync(new URL(`courses/${f}`, dir), 'utf8')) as { lessons: Lesson[] }
+    const bank = readdirSync(new URL('bank/', dir)).includes(f) ? (JSON.parse(readFileSync(new URL(`bank/${f}`, dir), 'utf8')) as Record<string, Question[]>) : {}
+    const codes = list.flatMap((l) =>
+      [...l.questions, ...l.reviewQuestions, ...(bank[l.id] ?? [])].map((x) => {
+        assert.ok(questionCode(x.id).startsWith(`${l.number}-`), `${f}: ${x.id}`)
+        return questionCode(x.id)
+      }),
+    )
+    assert.equal(new Set(codes).size, codes.length, f)
   }
 })

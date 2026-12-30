@@ -6,7 +6,7 @@ import { courseMeta, courseQuestions, findBankQuestion, findQuestion, lessons, l
 import { freePool, freeRound, isNewTo, ROUND_SIZES, toReview } from './free-core.ts'
 import { lastAnswered } from '../storage/log'
 import { missedInFree, useProgress } from '../storage/progress'
-import type { Located } from './review-select.ts'
+import { questionCode, type Located } from './review-select.ts'
 import { askedIn } from '../lesson/QuestionFold'
 import { LoneQuestion } from './Review'
 import { Round, useRound } from './Round'
@@ -155,7 +155,8 @@ function FreeRound({ ids, onAgain, onChoose }: { ids: string[]; onAgain: () => v
         const located = find(id)
         return {
           key: id,
-          where: `שאלה ${k + 1} מתוך ${ids.length} · שיעור ${located.lesson.number}`,
+          where: `שאלה ${k + 1} מתוך ${ids.length}`,
+          code: questionCode(id),
           body: <LoneQuestion located={located} kind="free" onAnswer={(ok) => answer(id, ok)} />,
           ok: results[id],
           asked: askedIn(located.question.prompt),
