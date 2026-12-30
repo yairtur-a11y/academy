@@ -7,6 +7,7 @@ import { Blocks, Inline, Principle, englishOnly, ltr } from '../ui/Text'
 import { Prompt } from './Prompt'
 import { logTable, type LogKind } from '../storage/log'
 import { useAttempt } from '../memory/memory'
+import { useOwl } from '../ui/Owl'
 
 // Tables to fill, in two kinds:
 // - Truth table: the learner taps each empty cell to set it to א (true) or ש (false).
@@ -338,6 +339,7 @@ export function PracticeTable({ q }: { q: Question }) {
   const wrongCount = lastV && !done ? lastV.filter((_, i) => !cellOk(q, lastV, i)).length : 0
   const full = complete(q, draft)
   const same = last === encodeTry(q, draft)
+  const owl = useOwl()
 
   return (
     <div className="card question tt-question">
@@ -358,11 +360,13 @@ export function PracticeTable({ q }: { q: Question }) {
             remember(practiceTry(q, draft) === q.answerId, tries.length ? 'hint' : 'none')
             tryAnswer(q.id, practiceTry(q, draft), q.answerId)
             addSpellings(q.id, slips(q, draft).filter((w) => !lastV?.some((x) => x.includes(w))))
+            owl.react(practiceTry(q, draft) === q.answerId, q.advanced)
           }}
         >
           {!full ? 'מלא את כל התאים' : same ? 'שנה תא כדי לבדוק שוב' : 'בדיקה'}
         </button>
       )}
+      {owl.says}
       <div ref={verdictRef} aria-live="polite">
         {tries.length > 0 && !done && (
           <div className="verdict wrong">
@@ -432,6 +436,7 @@ export function ReviewTable({ q, kind, onAnswer }: { q: Question; kind: LogKind;
   const correct = draft.every((_, i) => cellOk(q, draft, i))
   const marks: Mark[] | undefined = checked ? checkedMarks(q, draft) : undefined
   const full = complete(q, draft)
+  const owl = useOwl()
   return (
     <div className="card question tt-question">
       <Prompt blocks={q.prompt} />
@@ -446,16 +451,20 @@ export function ReviewTable({ q, kind, onAnswer }: { q: Question; kind: LogKind;
             logTableAnswer(q, kind, draft)
             addSpellings(q.id, slips(q, draft))
             onAnswer(correct)
+            owl.react(correct, q.advanced)
           }}
         >
           {full ? 'בדיקה' : 'מלא את כל התאים'}
         </button>
       ) : (
-        <div className={`verdict ${correct ? 'right' : 'wrong'}`} aria-live="polite">
-          <p className="verdict-line">{correct ? 'נכון!' : revealLine(q)}</p>
-          <SpellingNote q={q} values={draft} />
-          <MissedRows q={q} values={draft} />
-        </div>
+        <>
+          {owl.says}
+          <div className={`verdict ${correct ? 'right' : 'wrong'}`} aria-live="polite">
+            <p className="verdict-line">{correct ? 'נכון!' : revealLine(q)}</p>
+            <SpellingNote q={q} values={draft} />
+            <MissedRows q={q} values={draft} />
+          </div>
+        </>
       )}
     </div>
   )

@@ -3,7 +3,7 @@ import { courseMeta, findQuestion, findSection, getTerm, type Lesson, type Quest
 import { dueQuestionIds, isRetired, nextReviewDate, reviewAnswer, useProgress } from '../storage/progress'
 import { Blocks, Inline, OptionWhy, Principle, ltr } from '../ui/Text'
 import { dueIn, dueTotal } from '../screens/Academy'
-import { Owl, owlLine } from '../ui/Owl'
+import { Owl, owlLine, useOwl } from '../ui/Owl'
 import { ReviewSpelling, ReviewTable, spellingItem } from '../lesson/TruthTable'
 import { lastAnswered, logChoice, type LogKind } from '../storage/log'
 import { useAttempt } from '../memory/memory'
@@ -305,6 +305,7 @@ export function LoneQuestion({ located, kind, onAnswer }: { located: Located; ki
 function ReviewChoice({ q, chosen, onPick }: { q: Question; chosen: string | undefined; onPick: (id: string) => void }) {
   const answered = !!chosen
   const correct = chosen === q.answerId
+  const owl = useOwl()
   return (
     <fieldset className="card question">
       <legend className="sr-only">שאלת חזרה</legend>
@@ -321,7 +322,10 @@ function ReviewChoice({ q, chosen, onPick }: { q: Question; chosen: string | und
                 aria-label={`${o.label} ${o.text.replace(/\*\*/g, '')}`}
                 disabled={answered}
                 className="option-btn"
-                onClick={() => onPick(o.id)}
+                onClick={() => {
+                  onPick(o.id)
+                  owl.react(o.id === q.answerId, q.advanced)
+                }}
               >
                 <span className="opt-label" aria-hidden="true">
                   {o.label}
@@ -336,6 +340,7 @@ function ReviewChoice({ q, chosen, onPick }: { q: Question; chosen: string | und
           )
         })}
       </div>
+      {owl.says}
       {answered && (
         <div className={`verdict ${correct ? 'right' : 'wrong'}`} aria-live="polite">
           <p className="verdict-line">{correct ? 'נכון!' : 'לא מדויק.'}</p>

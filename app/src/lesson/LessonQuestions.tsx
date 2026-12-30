@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef } from 'react'
-import { VerdictOwl } from '../ui/Owl'
+import { VerdictOwl, useOwl } from '../ui/Owl'
 import { isAnswered, type Lesson, type Question, type Screen } from '../content'
 import { choose, newQuizAttempt, practiceState, submitQuiz, addSpellings, tryAnswer, activeLessonId, useProgress } from '../storage/progress'
 import { Blocks, Inline, OptionWhy, Principle, ltr } from '../ui/Text'
@@ -33,6 +33,7 @@ export function PracticeQuestion({ q, n, total }: { q: Question; n: number; tota
     if (tries.length) verdictRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
   }, [tries.length])
 
+  const owl = useOwl()
   const lessonId = activeLessonId()
   const stepBack = useStepBackPending(lessonId, q.id, tries, q.answerId)
   // Follow-up questions that are on the screen alone: the question comes back when they end.
@@ -68,6 +69,7 @@ export function PracticeQuestion({ q, n, total }: { q: Question; n: number; tota
                   logChoice(q, 'practice', o.id, tries.length + 1)
                   remember(o.id === q.answerId, tries.length ? 'hint' : 'none')
                   tryAnswer(q.id, o.id, q.answerId)
+                  owl.react(o.id === q.answerId, q.advanced)
                 }}
               >
                 <span className="opt-label" aria-hidden="true">
@@ -84,17 +86,18 @@ export function PracticeQuestion({ q, n, total }: { q: Question; n: number; tota
         })}
       </div>
 
+      {owl.says}
       <div ref={verdictRef} aria-live="polite">
         {tries.length > 0 && !done && (
-          <div className="verdict wrong has-owl">
-            <VerdictOwl right={false} />
+          <div className={owl.says ? 'verdict wrong' : 'verdict wrong has-owl'}>
+            {!owl.says && <VerdictOwl right={false} />}
             <p className="verdict-line">לא מדויק. נסה שוב.</p>
             {stepBack ? <p>ההסבר על מה שבחרת יופיע אחרי ההמשך שלמטה.</p> : <OptionWhy items={why(wrongs)} />}
           </div>
         )}
         {solved && (
-          <div className="verdict right has-owl">
-            <VerdictOwl right />
+          <div className={owl.says ? 'verdict right' : 'verdict right has-owl'}>
+            {!owl.says && <VerdictOwl right />}
             <p className="verdict-line">{tries.length === 1 ? 'נכון!' : 'נכון, בניסיון השני.'}</p>
             <OptionWhy items={why(tries)} />
             {q.principle && (
@@ -103,8 +106,8 @@ export function PracticeQuestion({ q, n, total }: { q: Question; n: number; tota
           </div>
         )}
         {failed && (
-          <div className="verdict wrong has-owl">
-            <VerdictOwl right={false} />
+          <div className={owl.says ? 'verdict wrong' : 'verdict wrong has-owl'}>
+            {!owl.says && <VerdictOwl right={false} />}
             <p className="verdict-line">התשובה הנכונה מסומנת בירוק.</p>
             <OptionWhy items={why(q.options.map((o) => o.id))} />
             {q.principle && (

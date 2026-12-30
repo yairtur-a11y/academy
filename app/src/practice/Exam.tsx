@@ -35,6 +35,8 @@ import { LoneQuestion } from './Review'
 import { Round, useRound } from './Round'
 import { QuizTable, logTableAnswer } from '../lesson/TruthTable'
 import { tableMarks, tableOutcomes } from '../lesson/table-marks.ts'
+import { Owl } from '../ui/Owl'
+import { nextQuip } from '../ui/owl-quips.ts'
 import { Icon, RowFold, RowLink, Rows } from '../ui/Rows'
 import { BackBar, go, goApp, href, useAnswering } from '../ui/ui'
 
@@ -141,6 +143,7 @@ function Preparation({ exam }: { exam: Exam }) {
   const parts = partsOf(exam, next ?? open ?? 'a')
   const writing = hasWriting(parts)
   const typed = parts.some((x) => x.questions.some((q) => q.type === 'fillTable'))
+  const [line] = useState(() => nextQuip('exam'))
 
   return (
     <main className="page exam">
@@ -183,6 +186,9 @@ function Preparation({ exam }: { exam: Exam }) {
               {next === 'b' && <li>זה המועד האחרון של המבחן.</li>}
               {left.length > 5 && <li>נשאר לך לסיים {left.length} מתוך השיעורים שבמבחן. כדאי לסיים אותם קודם.</li>}
             </ul>
+            <div className="owl-says">
+              <Owl mood="thinking" size={56} line={line} start />
+            </div>
             <button
               className="btn primary block"
               onClick={() => {

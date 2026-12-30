@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import { courseMeta } from '../content'
 import celebrate from '../assets/owl/celebrate.svg'
 import correct from '../assets/owl/correct.svg'
@@ -10,6 +10,7 @@ import reading from '../assets/owl/reading.svg'
 import review from '../assets/owl/review.svg'
 import thinking from '../assets/owl/thinking.svg'
 import welcome from '../assets/owl/welcome.svg'
+import { afterAnswer, NEW_RUN, nextQuip, type Quip } from './owl-quips.ts'
 
 export const art = { welcome, curious, reading, thinking, hint, celebrate, graduate, correct, encourage, review }
 export type Mood = keyof typeof art
@@ -34,6 +35,33 @@ export function Owl({ mood, line, size = 84, start }: { mood: Mood; line?: strin
 /** A small owl beside a verdict: no words, the verdict already says it. */
 export function VerdictOwl({ right }: { right: boolean }) {
   return <img className="verdict-owl" src={right ? art.correct : art.encourage} alt="" width={56} height={56} />
+}
+
+let run = NEW_RUN
+/**
+ * The owl jumps in now and then after an answer, with a line of its own (owl-quips.ts). `react` is called once per answer, and
+ * `says` is drawn between the options and the explanation. It is not kept: a question opened again later has no line.
+ */
+export function useOwl() {
+  const [said, setSaid] = useState<{ line: string; ok: boolean } | null>(null)
+  const react = (ok: boolean, hard = false) => {
+    const next = afterAnswer(run, ok, hard)
+    run = next.run
+    setSaid(next.quip && { line: nextQuip(next.quip), ok })
+  }
+  const says = said && (
+    <div className="owl owl-start owl-says" key={said.line}>
+      <img src={said.ok ? art.correct : art.encourage} alt="" width={56} height={56} />
+      <p className="owl-bubble">{said.line}</p>
+    </div>
+  )
+  return { react, says }
+}
+
+/** A line under the heading of a screen that already has its owl: the end of a round or of a lesson. */
+export function OwlSays({ kind }: { kind: Quip }) {
+  const [line] = useState(() => nextQuip(kind))
+  return <p className="owl-bubble owl-under">{line}</p>
 }
 
 /** The owl speaks the language the course teaches (course.md, "שפת הלימוד"), and Hebrew otherwise. */

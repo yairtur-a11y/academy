@@ -8,6 +8,7 @@ import { examState, nextSitting, openSitting } from '../practice/exam-core'
 import { Empty, Owl } from '../ui/Owl'
 import { RowLink, RowTwo, Rows } from '../ui/Rows'
 import { nextLine } from '../ui/owl-lines'
+import { nextQuip } from '../ui/owl-quips.ts'
 import { dueQuestionIds, lastCourseId, progressIn, useProgress } from '../storage/progress'
 import { checkForReview, unreadCount, useReviewInbox } from '../teacher/review-channel'
 import { unreadReplies, useTeacher } from '../teacher/questions'
@@ -66,23 +67,33 @@ export function ContinueCard({ courseId, index }: { courseId: string; index: Les
 
 const greeting = (hour: number) => (hour >= 5 && hour < 12 ? 'בוקר טוב' : hour >= 12 && hour < 17 ? 'צהריים טובים' : 'ערב טוב')
 
-/** The owl, a greeting for the hour, and a line that changes each time the home is opened (ui/owl-lines.ts). */
+/** The owl, a greeting for the hour, and a line that changes each time the home is opened (ui/owl-lines.ts) and at a tap on the owl. */
 function Welcome({ due, unread }: { due: number; unread: number }) {
   const [hour] = useState(() => new Date().getHours())
-  const [line] = useState(() =>
+  const say = () =>
     nextLine([
       'any',
       ...(hour >= 5 && hour < 11 ? (['morning'] as const) : hour >= 19 || hour < 5 ? (['evening'] as const) : []),
       ...(due >= 20 ? (['many'] as const) : due === 0 && total() > 0 ? (['clear'] as const) : []),
       ...(unread > 0 ? (['feedback'] as const) : []),
-    ]),
-  )
+    ])
+  const [line, setLine] = useState(say)
+  const [taps, setTaps] = useState(0)
+  // Every other tap gets an answer to the tap itself, and from the sixth one the owl wonders about it.
+  const tap = () => {
+    setLine(taps % 2 ? say() : nextQuip(taps >= 5 ? 'nag' : 'poke'))
+    setTaps(taps + 1)
+  }
   return (
     <header className="home-top">
-      <Owl mood="welcome" size={92} />
+      <button key={taps} className={`owl-tap${taps ? ' hop' : ''}`} aria-label="עוד משפט מהינשוף" onClick={tap}>
+        <Owl mood="welcome" size={92} />
+      </button>
       <div>
         <h1>{greeting(hour)}, יאיר</h1>
-        <p className="owl-bubble">{line}</p>
+        <p className="owl-bubble" aria-live="polite">
+          {line}
+        </p>
       </div>
       <SettingsButton />
     </header>

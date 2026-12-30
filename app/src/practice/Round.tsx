@@ -5,7 +5,8 @@ import type { Lesson } from '../content'
 import { QuestionFold } from '../lesson/QuestionFold'
 import { autoSendLog } from '../storage/log'
 import { syncProgress } from '../storage/sync'
-import { Owl, type Mood } from '../ui/Owl'
+import { Owl, OwlSays, type Mood } from '../ui/Owl'
+import { roundQuip } from '../ui/owl-quips.ts'
 import { Chevron, Rows } from '../ui/Rows'
 import { BackBar, goApp, href, useAnswering } from '../ui/ui'
 
@@ -78,6 +79,7 @@ export function Round({ bar, at, steps, intro, leave, end }: {
                 <p className="meta">{end.about}</p>
               </div>
             </header>
+            {asked.length > 0 && <OwlSays kind={roundQuip(right, asked.length)} />}
             <div className="map-unit" role="status">
               <Rows>
                 <li className="map-lesson">
