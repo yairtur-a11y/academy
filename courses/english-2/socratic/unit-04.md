@@ -67,7 +67,7 @@
           "id": "s2",
           "kind": "open",
           "prompt": "כתוב באנגלית שני משפטים למייל לעורך הדין של הצד השני. ההסכם עוד לא נחתם, והלקוח שלך שאל אתמול על המסמכים המקוריים.\n\nאפשר להיעזר במילים האלה: let me know, sign the agreement, the original documents.\n\n1. איך תבקש ממנו בנימוס לדעת מתי הלקוח שלו יחתום על ההסכם?\n2. איך תספר לו שהלקוח שלך שאל אתמול איפה המסמכים המקוריים?",
-          "model": "Could you let me know when your client will sign the agreement?\n\nYesterday our client asked where the original documents were.",
+          "model": "1. Could you let me know when your client will sign the agreement?\n\n2. Yesterday our client asked where the original documents were.",
           "rubric": [
             "במשפט הראשון, אחרי when, בא קודם your client, ואחריו will sign.",
             "במשפט הראשון אין do או did אחרי when, ו-will לא נעלם.",
@@ -119,7 +119,7 @@
               "id": "c",
               "text": "שנבטל את הפגישה בכל מקרה.",
               "valid": false,
-              "feedback": "יש כאן תנאי, ולכן הביטול לא יקרה בכל מקרה. המילה unless פירושה ״אם לא״, ו-doesn't מוסיף שלילה שנייה. שתי השלילות יחד משאירות תנאי אחד: נבטל אם הלקוח יחתום. עכשיו חזור לטיוטה על השוכר, ובדוק אם היא אומרת את מה שהכותב רוצה לומר."
+              "feedback": "יש כאן תנאי, ולכן הביטול לא יקרה בכל מקרה. המילה unless פירושה ״אם לא״, ו-doesn't מוסיף שלילה שנייה. שתי השלילות מבטלות זו את זו, ולכן התנאי הוא חיובי: נבטל אם הלקוח יחתום. עכשיו חזור לטיוטה על השוכר, ובדוק אם היא אומרת את מה שהכותב רוצה לומר."
             }
           ]
         }
@@ -144,7 +144,7 @@
           "id": "s2",
           "kind": "open",
           "prompt": "תרגם לאנגלית שני משפטים ממייל ללקוח. את המשפט על ההלוואה כתוב עם unless.\n\nאפשר להיעזר במילים האלה: approve the loan, ask for an extension, the signed contract, the buyer.\n\n1. ״אם הבנק לא יאשר את ההלוואה עד יום שישי, נבקש דחייה״.\n2. ״נשלח לך את החוזה החתום ברגע שהקונה יחתום עליו״.",
-          "model": "Unless the bank approves the loan by Friday, we will ask for an extension.\n\nWe will send you the signed contract as soon as the buyer signs it.",
+          "model": "1. Unless the bank approves the loan by Friday, we will ask for an extension.\n\n2. We will send you the signed contract as soon as the buyer signs it.",
           "rubric": [
             "אחרי unless הפועל בהווה, approves, ובלי שלילה, כי unless כבר אומרת ״אם לא״.",
             "אחרי as soon as הפועל בהווה, signs, עם s, כי הקונה הוא אדם אחד.",
@@ -181,7 +181,7 @@
         {
           "id": "s1",
           "kind": "choice",
-          "prompt": "מה מראה שבמשפט הזה צריך will אחרי if?\n\nWe don't know yet if the court will accept the appeal next month.",
+          "prompt": "מה מראה שבמשפט הזה צריך will אחרי if?\n\nWe don't know yet if the court will grant the appeal next month.",
           "options": [
             {
               "id": "a",
@@ -193,13 +193,13 @@
               "id": "b",
               "text": "המשפט נפתח בשלילה, don't know, ואחרי שלילה כותבים will.",
               "valid": false,
-              "feedback": "השלילה לא קובעת את זה. במשפט הבא יש שלילה, ובכל זאת אחרי if בא הווה:\n\nWe won't sign if the bank rejects the loan. ✓\n\nכאן ״האם״ במקום if לא יוצר משפט הגיוני, ולכן if פותחת תנאי. מה שקובע הוא הפירוש של if, ולא השלילה."
+              "feedback": "השלילה לא קובעת אם כותבים will. במשפט הבא יש שלילה, ובכל זאת אחרי if בא הווה:\n\nWe won't sign if the bank rejects the loan. ✓\n\nכאן ״האם״ במקום if לא יוצר משפט הגיוני, ולכן if פותחת תנאי. מה שקובע הוא הפירוש של if, ולא השלילה."
             },
             {
               "id": "c",
               "text": "המילים next month מראות שמדובר בעתיד, ולכן כותבים will.",
               "valid": false,
-              "feedback": "גם בתנאי מדברים לפעמים על העתיד, ובכל זאת כותבים בו הווה:\n\nIf the court accepts the appeal next month, the client will get his money back. ✓\n\nהעתיד לבדו לא מכריע. מה שמכריע הוא אם if פירושה ״האם״ או ״אם״."
+              "feedback": "גם בתנאי מדברים לפעמים על העתיד, ובכל זאת כותבים בו הווה:\n\nIf the court grants the appeal next month, the client will get his money back. ✓\n\nהעתיד לבדו לא מכריע. מה שמכריע הוא הפירוש של if: כשפירושה ״האם״ היא פותחת שאלה, וכותבים will, וכשהיא פותחת תנאי כותבים הווה."
             }
           ]
         }
@@ -224,7 +224,7 @@
           "id": "s2",
           "kind": "open",
           "prompt": "אתה כותב מייל לעורך הדין של הצד השני, ורוצה לכתוב בו שני משפטים באנגלית: שאלה מנומסת והבטחה.\n\nאפשר להיעזר במילים האלה: attend the meeting, send, the minutes, end.\n\n1. איך תשאל אותו באנגלית, בנימוס, האם הלקוח שלו יגיע לפגישה ביום שלישי?\n2. איך תבטיח לו באנגלית שתשלח לו את הפרוטוקול כאשר הפגישה תסתיים?\n3. מה פירוש המילה שקבעה את צורת הפועל בכל אחד משני המשפטים שכתבת? ענה בעברית, במשפט אחד.",
-          "model": "Could you let me know whether your client will attend the meeting on Tuesday?\n\nI will send you the minutes when the meeting ends.\n\nבמשפט הראשון whether פירושה ״האם״, ולכן כותבים will attend, ובמשפט השני when פירושה ״כאשר״, ולכן כותבים אחריה הווה, ends.",
+          "model": "1. Could you let me know whether your client will attend the meeting on Tuesday?\n\n2. I will send you the minutes when the meeting ends.\n\n3. במשפט הראשון whether פירושה ״האם״, ולכן כותבים will attend, ובמשפט השני when פירושה ״כאשר״, ולכן כותבים אחריה הווה, ends.",
           "rubric": [
             "במשפט הראשון יש whether או if שפירושה ״האם״, ואחריה צורה שמתאימה לעתיד: will attend, או is attending.",
             "במשפט הראשון your client בא לפני הפועל, בסדר של משפט רגיל.",
@@ -278,7 +278,7 @@
               "id": "b",
               "text": "הצורה does, כי בית המשפט הוא גוף אחד.",
               "valid": false,
-              "feedback": "את does כותבים בהווה, כמו ב-She works here. במשפט הזה הפועל rejected הוא בעבר, ולכן כותבים did. עכשיו בדוק שוב את האפשרויות: המשפט חיובי, ועל בית המשפט כותבים it."
+              "feedback": "את does כותבים כשהפועל בהווה:\n\nShe works here, doesn't she? ✓\n\nבמשפט על בית המשפט הפועל rejected הוא בעבר, ולכן כותבים did. עכשיו בדוק שוב את האפשרויות: המשפט חיובי, ועל בית המשפט כותבים it."
             },
             {
               "id": "c",
@@ -309,7 +309,7 @@
           "id": "s2",
           "kind": "open",
           "prompt": "אתה כותב מייל רשמי לעורכת הדין של הקונה. אתה חושב שהקונה כבר קיבל את טיוטת החוזה, ואתה רק רוצה אישור לכך. לעומת זאת, אתה לא יודע אם הקונה כבר שילם את המקדמה.\n\nכתוב באנגלית שתי בקשות. את הבקשה על המקדמה פתח במילים We would be grateful if you could confirm.\n\nאפשר להיעזר במילים האלה: confirm, receive, the draft agreement, pay the deposit.\n\n1. איך תבקש אישור לכך שהקונה קיבל את טיוטת החוזה?\n2. איך תשאל אם הקונה כבר שילם את המקדמה?",
-          "model": "Could you please confirm that your client received the draft agreement?\n\nWe would be grateful if you could confirm whether your client has paid the deposit.",
+          "model": "1. Could you please confirm that your client received the draft agreement?\n\n2. We would be grateful if you could confirm whether your client has paid the deposit.",
           "rubric": [
             "בבקשה הראשונה כתוב confirm that, כי אתה חושב שאתה יודע את התשובה.",
             "בבקשה השנייה כתוב confirm whether, כי אתה באמת לא יודע.",
@@ -327,7 +327,7 @@
             },
             {
               "text": "We would be grateful if you could confirm whether your client paid the deposit.",
-              "when": "גם עבר פשוט תקין. הצורה has paid מדגישה אם התשלום נעשה עד עכשיו"
+              "when": "גם עבר פשוט תקין. הצורה has paid מדגישה שהשאלה היא אם התשלום נעשה עד עכשיו"
             }
           ]
         }
