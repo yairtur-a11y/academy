@@ -22,9 +22,9 @@ export function formatValue(v: number, unit: string): string {
   return unit ? `${s} ${unit}` : s
 }
 
-// A Hebrew unit ("מיליון ש״ח") reads right to left, so the number comes first; "$200M" and "25%" stay left to right.
+// A Hebrew unit ("מיליון ש״ח") reads right to left, so the number comes first; "$200M" and "25%" stay left to right. The mark before a loss keeps its minus on the left of the number.
 const Num = ({ v, unit }: { v: number; unit: string }) => (
-  <bdi dir={/[\u0590-\u05FF]/.test(unit) ? 'rtl' : 'ltr'}>{formatValue(v, unit)}</bdi>
+  <bdi dir={/[\u0590-\u05FF]/.test(unit) ? 'rtl' : 'ltr'}>{v < 0 && '\u200E'}{formatValue(v, unit)}</bdi>
 )
 
 type State = { answer: string; shown: boolean }

@@ -34,3 +34,27 @@ test('path: every question but the last has one answer that goes on', () => {
   assert.equal(typeof PICTURES.path('1. ראשונה?\n   כן: סוף.\n   לא: ממשיכים'), 'string', 'one question')
   assert.equal(pictureLines({ t: 'p' }), null)
 })
+
+const TABLE = '| | שוק | נמל |\n| --- | --- | --- |\n| שוק | 2, 7 | 9, 4 |\n| נמל | 6, 8 | 3, 5 |'
+const payoff = (mark: string, table = TABLE) => PICTURES.payoff(`שמות: אני / המתחרה\nמסמנים: ${mark}\n${table}`)
+const best = (b: ReturnType<typeof payoff>) => (typeof b === 'string' || b.t !== 'payoff' ? b : b.rows.map((r) => r.map((c) => c.best.map(Number).join(''))))
+
+test('payoff: the best number of each side is worked out, not written', () => {
+  assert.deepEqual(best(payoff('המתחרה')), [['01', '00'], ['01', '00']], 'theirs: compared along a row')
+  assert.deepEqual(best(payoff('אני')), [['00', '10'], ['10', '00']], 'mine: compared down a column')
+  assert.deepEqual(best(payoff('יציב')), [['01', '10'], ['11', '00']])
+  const lines = pictureLines(payoff('יציב') as { t: string })
+  assert.equal(lines?.[2], 'אני: נמל, המתחרה: שוק - 6, 8 (יציב)')
+  assert.deepEqual(best(payoff('אני', TABLE.replace(/, \d/g, ''))), [['0', '1'], ['1', '0']].map((r) => r.map((c) => `${c}0`)), 'one number in a cell')
+  assert.equal(typeof payoff('יציב', TABLE.replace(/, \d/g, '')), 'string', 'stable cells need both numbers')
+  assert.equal(typeof payoff('מישהו אחר'), 'string')
+  assert.equal(typeof payoff('אני', TABLE.replace('9, 4', '9')), 'string', 'a cell with a number missing')
+})
+
+test('turns: from the last decision to the first, and the best option of each', () => {
+  const b = PICTURES.turns('1. החברה | להסכים?\n   להסכים: -10\n   לסרב: -30\n2. הלקוח | כמה לשלם?\n   50: 40\n   20: 70 | החברה תסכים')
+  assert.deepEqual(typeof b !== 'string' && b.t === 'turns' && b.steps.map((s) => s.options.map((o) => o.best)), [[true, false], [false, true]])
+  assert.deepEqual(pictureLines(b as { t: string })?.slice(3), ['הלקוח: כמה לשלם?', '50: 40', '20: 70, החברה תסכים (עדיף)'])
+  assert.equal(typeof PICTURES.turns('1. א | ב?\n   כן: 1\n   לא: 2'), 'string', 'one decision')
+  assert.equal(typeof PICTURES.turns('1. א | ב?\n   כן: 1\n   לא: 1\n2. א | ב?\n   כן: 1\n   לא: 2'), 'string', 'a tie')
+})

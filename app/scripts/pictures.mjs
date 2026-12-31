@@ -4,6 +4,10 @@
  *   ```states   which situations a claim allows: a row of squares, "x" is marked and "-" is empty
  *   ```links    who is connected to whom
  *   ```path     what to check, in order: yes/no questions, each with one answer that ends the path
+ *   ```payoff   a table of results for two sides, with the best number of each side marked, and the stable cells
+ *   ```turns    decisions one after the other, from the last to the first, with what each one gives whoever decides
+ *
+ * In payoff and turns the best number is worked out here, never written by the author.
  *
  * Each returns its block, or a string that says what is wrong.
  */
@@ -72,11 +76,60 @@ function path(src) {
   return { t: 'path', steps }
 }
 
-export const PICTURES = { states, links, path }
+const NUMBER = /^-?\d+(?:\.\d+)?$/
+const cells = (l) => l.replace(/^\||\|$/g, '').split('|').map((c) => c.trim())
+
+function payoff(src) {
+  const all = lines(src)
+  const field = (k) => all.find((l) => l.startsWith(`${k}: `))?.slice(k.length + 2).trim()
+  const names = (field('שמות') ?? '').split('/').map((x) => x.trim())
+  const mark = (field('מסמנים') ?? '').split(',').map((x) => x.trim())
+  const [head, , ...body] = all.filter((l) => l.startsWith('|')).map(cells)
+  if (names.length !== 2 || names.some((n) => !n)) return 'payoff: "שמות:" needs two names, mine and theirs, separated by " / "'
+  if (!mark.every((m) => m === 'יציב' || names.includes(m))) return `payoff: "מסמנים:" is ${names.join(' / ')}, both with a comma, or יציב`
+  if (!head || head.length < 3 || head.length > 4 || body.length < 2 || body.length > 3 || body.some((r) => r.length !== head.length)) return 'payoff: a table with 2 or 3 options for each side'
+  const pay = body.map((r) => r.slice(1).map((c) => c.split(',').map((x) => x.trim())))
+  const two = pay[0][0].length === 2
+  if (pay.flat().some((c) => c.length !== (two ? 2 : 1) || !c.every((x) => NUMBER.test(x)))) return 'payoff: every cell holds one number, or in every cell two: mine and then theirs'
+  const stable = mark.includes('יציב')
+  if (!two && (stable || mark.includes(names[1]))) return 'payoff: marking the other side, or the stable cells, needs two numbers in every cell'
+  const n = pay.map((r) => r.map((c) => c.map(Number)))
+  const rows = n.map((r, i) =>
+    r.map((c, j) => ({
+      pay: c,
+      best: [(stable || mark.includes(names[0])) && c[0] === Math.max(...n.map((q) => q[j][0])), two && (stable || mark.includes(names[1])) && c[1] === Math.max(...n[i].map((q) => q[1]))],
+    })),
+  )
+  return { t: 'payoff', names, mark: stable ? 'stable' : mark.length === 2 ? 'both' : mark[0] === names[0] ? 'me' : 'them', mine: body.map((r) => r[0]), theirs: head.slice(1), rows }
+}
+
+function turns(src) {
+  const steps = []
+  for (const l of lines(src)) {
+    const who = l.match(/^\d+\.\s+([^|]+?)\s*\|\s*(.+)$/)
+    const option = l.match(/^(.+?):\s*(-?\d+(?:\.\d+)?)(?:\s*\|\s*(.+))?$/)
+    if (who) steps.push({ who: who[1], ask: who[2], options: [] })
+    else if (option && steps.length) steps.at(-1).options.push({ text: option[1], pay: Number(option[2]), note: option[3] ?? '' })
+    else return `turns: a line is "1. who | question" or "option: number | note", not "${l}"`
+  }
+  if (steps.length < 2 || steps.length > 4) return 'turns: 2 to 4 decisions, from the last to the first'
+  for (const s of steps) {
+    const pays = s.options.map((o) => o.pay)
+    const top = Math.max(...pays)
+    if (pays.length < 2 || pays.filter((x) => x === top).length !== 1) return `turns: "${s.ask}" needs two options or more, and one that is the best`
+    for (const o of s.options) o.best = o.pay === top
+  }
+  return { t: 'turns', steps }
+}
+
+export const PICTURES = { states, links, path, payoff, turns }
 
 /** What a picture says in words, for the search and for the texts Claude reads. Null for any other block. */
 export function pictureLines(b) {
   if (b.t === 'states' || b.t === 'links') return b.rows.flatMap((r) => [r.text, r.note]).filter(Boolean)
   if (b.t === 'path') return b.steps.flatMap((s) => [s.ask, s.yes && `כן: ${s.yes}`, s.no && `לא: ${s.no}`]).filter(Boolean)
+  if (b.t === 'payoff')
+    return b.rows.flatMap((r, i) => r.map((c, j) => `${b.names[0]}: ${b.mine[i]}, ${b.names[1]}: ${b.theirs[j]} - ${c.pay.join(', ')}${b.mark === 'stable' && c.best.every(Boolean) ? ' (יציב)' : ''}`))
+  if (b.t === 'turns') return b.steps.flatMap((s) => [`${s.who}: ${s.ask}`, ...s.options.map((o) => `${o.text}: ${o.pay}${o.note && `, ${o.note}`}${o.best ? ' (עדיף)' : ''}`)])
   return null
 }

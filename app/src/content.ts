@@ -22,6 +22,10 @@ export type Block =
   | { t: 'states'; on: string; off: string; rows: { marks: boolean[]; text: string; note: string }[] }
   | { t: 'links'; rows: { text: string; from: string[]; to: string[]; links: [number, number][]; note: string }[] }
   | { t: 'path'; steps: { ask: string; yes: string | null; no: string | null }[] }
+  /** `best`: whether my number, and theirs, is the best one against what the other side chose */
+  | { t: 'payoff'; names: string[]; mark: 'me' | 'them' | 'both' | 'stable'; mine: string[]; theirs: string[]; rows: { pay: number[]; best: boolean[] }[][] }
+  /** decisions from the last to the first */
+  | { t: 'turns'; steps: { who: string; ask: string; options: { text: string; pay: number; note: string; best: boolean }[] }[] }
   | { t: 'tool'; kind: ToolKind; id: string; data: unknown }
 
 export type ToolKind = 'evidence' | 'roles' | 'fix' | 'order' | 'compare' | 'case' | 'simulate' | 'read' | 'effect' | 'game' | 'argument'

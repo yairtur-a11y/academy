@@ -1,5 +1,5 @@
 // Pictures inside an explanation: which situations a claim allows, who is connected to whom, and what to check
-// in order. They show and ask nothing, and the text around them says the same (app/scripts/pictures.mjs).
+// in order, what each side gains, and how to think from the last decision back. They show and ask nothing, and the text around them says the same (app/scripts/pictures.mjs).
 import type { Block } from '../content'
 import { Inline } from '../ui/Text'
 
@@ -101,6 +101,102 @@ export function Path({ b }: { b: Of<'path'> }) {
           </li>
         )
       })}
+    </ol>
+  )
+}
+
+/** A loss is said in words: a minus sign gets lost next to Hebrew. */
+const amount = (n: number) => (n < 0 ? `הפסד של ${-n}` : `${n}`)
+const forWhom = (name: string) => (name === 'אני' ? 'בשבילי' : `בשביל ${name}`)
+
+export function Payoff({ b }: { b: Of<'payoff'> }) {
+  const two = b.rows[0][0].pay.length === 2
+  const stable = b.mark === 'stable'
+  const isStable = (best: boolean[]) => stable && best.every(Boolean)
+  const legend = {
+    me: `מודגש: מה הכי טוב ${forWhom(b.names[0])}, בכל עמודה.`,
+    them: `מודגש: מה הכי טוב ${forWhom(b.names[1])}, בכל שורה.`,
+    both: 'מודגש: מה הכי טוב לכל צד, מול כל בחירה של האחר.',
+    stable: b.rows.some((r) => r.some((c) => isStable(c.best))) ? 'מודגש: מה הכי טוב לכל צד. במסגרת: תא שבו שני המספרים מודגשים.' : 'מודגש: מה הכי טוב לכל צד. אין תא שבו שני המספרים מודגשים.',
+  }[b.mark]
+  return (
+    <figure className="payoff">
+      {two && (
+        <p className="payoff-names">
+          {b.names.map((n, k) => (
+            <span key={n}>
+              <i className={k ? 'them' : 'me'} />
+              {n}
+            </span>
+          ))}
+        </p>
+      )}
+      <table>
+        <thead>
+          <tr>
+            <td />
+            {b.theirs.map((h) => (
+              <th key={h} scope="col">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {b.rows.map((r, i) => (
+            <tr key={i}>
+              <th scope="row">{b.mine[i]}</th>
+              {r.map((c, j) => (
+                <td key={j} className={isStable(c.best) ? 'stable' : undefined}>
+                  <span className="payoff-pair">
+                    {c.pay.map((n, k) => {
+                      const text = <bdi dir="ltr">{n}</bdi>
+                      return c.best[k] ? (
+                        <strong key={k} className={k ? 'them' : 'me'}>
+                          {text}
+                        </strong>
+                      ) : (
+                        <span key={k}>{text}</span>
+                      )
+                    })}
+                  </span>
+                  {isStable(c.best) && <small>יציב</small>}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <figcaption className="pic-note">{legend}</figcaption>
+    </figure>
+  )
+}
+
+export function Turns({ b }: { b: Of<'turns'> }) {
+  return (
+    <ol className="path turns">
+      {b.steps.map((s, i) => (
+        <li key={i}>
+          <p className="turns-when">
+            {i === 0 ? 'ההחלטה האחרונה' : i === b.steps.length - 1 ? 'ההחלטה הראשונה' : 'ההחלטה שלפניה'} · {s.who}
+          </p>
+          <p className="path-ask">
+            <Inline text={s.ask} />
+          </p>
+          <ul>
+            {s.options.map((o) => (
+              <li key={o.text} className={o.best ? 'best' : undefined}>
+                <span>
+                  <Inline text={o.text} />
+                  {o.note && <small>{o.note}</small>}
+                </span>
+                <b>{amount(o.pay)}</b>
+                <span className="turns-mark">{o.best ? '✓ עדיף' : ''}</span>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
     </ol>
   )
 }
