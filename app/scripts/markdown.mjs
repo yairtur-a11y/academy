@@ -3,6 +3,7 @@ import { fromMarkdown } from 'mdast-util-from-markdown'
 import { gfmTable } from 'micromark-extension-gfm-table'
 import { gfmTableFromMarkdown } from 'mdast-util-gfm-table'
 import { fail } from './errors.mjs'
+import { PICTURES } from './pictures.mjs'
 
 const TOOL_KINDS = new Set(['evidence', 'roles', 'fix', 'order', 'compare', 'case', 'simulate', 'read', 'effect', 'game', 'argument'])
 
@@ -71,6 +72,13 @@ export function toBlock(n, headingShift) {
       // ```evidence, ```case … — an interactive tool, parsed when the lesson is assembled
       // ```clause — contract wording in English, shown left-to-right. Line breaks are joined into one paragraph
       if (n.lang === 'clause') return { t: 'clause', text: n.value.replace(/\s*\n\s*/g, ' ').trim() }
+      // ```states, ```links, ```path — a picture inside the explanation (pictures.mjs)
+      if (Object.hasOwn(PICTURES, n.lang ?? '')) {
+        const pic = PICTURES[n.lang](n.value)
+        if (typeof pic !== 'string') return pic
+        fail('a picture', pic)
+        return null
+      }
       return TOOL_KINDS.has(n.lang) ? { t: 'tool', kind: n.lang, src: n.value } : null
     case 'thematicBreak':
       return null

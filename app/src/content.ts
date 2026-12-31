@@ -18,6 +18,10 @@ export type Block =
   | { t: 'keep'; text: string; table?: Extract<Block, { t: 'table' }> }
   /** A quick choice in "נסה עכשיו". */
   | { t: 'pick'; options: string[]; answer: number }
+  /** pictures in the explanation (lesson/Pictures.tsx). In a path, null is "go on to the next question" */
+  | { t: 'states'; on: string; off: string; rows: { marks: boolean[]; text: string; note: string }[] }
+  | { t: 'links'; rows: { text: string; from: string[]; to: string[]; links: [number, number][]; note: string }[] }
+  | { t: 'path'; steps: { ask: string; yes: string | null; no: string | null }[] }
   | { t: 'tool'; kind: ToolKind; id: string; data: unknown }
 
 export type ToolKind = 'evidence' | 'roles' | 'fix' | 'order' | 'compare' | 'case' | 'simulate' | 'read' | 'effect' | 'game' | 'argument'

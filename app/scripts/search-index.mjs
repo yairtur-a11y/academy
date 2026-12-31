@@ -2,6 +2,8 @@
 // It holds what a lesson teaches (opening, explanation, worked example, enrichment) and the glossaries.
 // Questions, exams, learning tools and hidden answers stay out, so a search never gives an answer away.
 
+import { pictureLines } from './pictures.mjs'
+
 const plain = (s) => (s ?? '').replace(/==(?:(?:תנאי|תוצאה): )?|\*\*|`/g, '').replace(/\s+/g, ' ').trim()
 
 /** Is this folded block teaching ("להעמקה") and not an answer to a question? */
@@ -25,7 +27,7 @@ function textOf(blocks) {
       case 'details':
         return isTeaching(b) ? [plain(b.summary), ...textOf(b.blocks)] : []
       default:
-        return []
+        return (pictureLines(b) ?? []).map(plain)
     }
   }).filter(Boolean)
 }

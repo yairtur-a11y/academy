@@ -85,3 +85,39 @@ mark.part-then { background: var(--gold); }
 .calm-try { margin-block: 26px; padding: 16px; border-radius: var(--radius); background: var(--surface-2); }
 .calm-try > .calm-label { margin-block-end: 6px; font-weight: 700; }
 .calm-try > :last-child, .calm-try > div:last-child > :last-child { margin-block-end: 0; }
+
+/* Pictures in the explanation: Pictures.tsx. No frames, so the text still leads. */
+.pic-note { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--ink-2); }
+.states { display: grid; gap: 24px; margin-block: 0 24px; }
+.states > div { border-inline-start: 3px solid var(--line); padding: 2px 16px; }
+.states > div > p:first-child { margin: 0 0 10px; }
+.states-row { display: flex; gap: 8px; margin-block-end: 8px; }
+.states-row > span {
+  display: grid; place-items: center; inline-size: 34px; block-size: 40px; border: 1.5px solid var(--ink-2); border-radius: 5px;
+  font-size: 0.95rem; font-weight: 700; line-height: 1;
+}
+.states-row > .on { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.links { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-block: 0 24px; }
+.links.wide { grid-template-columns: 1fr; }
+.links figure { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 8px; margin: 0; }
+.links figcaption { line-height: 1.5; }
+.links svg { display: block; inline-size: 100%; max-inline-size: 300px; block-size: auto; }
+.links line { stroke: var(--accent); stroke-width: 3; }
+.links text { font-size: 13px; font-weight: 600; text-anchor: middle; }
+.links .who rect { fill: var(--accent); }
+.links .who text { fill: var(--accent-ink); }
+.links .off rect { fill: var(--surface-2); }
+.links .off text { fill: var(--ink-2); }
+.links .what rect { fill: var(--surface); stroke: var(--ink-2); }
+.links .what text { fill: var(--ink); }
+.prose .path { list-style: none; margin: 0 0 24px; padding: 0; counter-reset: path; }
+.prose .path > li { position: relative; counter-increment: path; margin: 0; padding-block-end: 20px; padding-inline-start: 42px; }
+.path > li::before {
+  content: counter(path); position: absolute; inset-block-start: 0; inset-inline-start: 0; display: grid; place-items: center;
+  inline-size: 28px; block-size: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 0.8rem; font-weight: 700;
+}
+.path > li:not(:last-child)::after { content: ''; position: absolute; inset-block: 32px 4px; inset-inline-start: 13px; inline-size: 2px; background: var(--line); }
+.path p { display: flex; gap: 10px; margin: 0 0 6px; }
+.path p > strong { flex: none; inline-size: 26px; color: var(--accent); }
+.path .path-ask { display: block; font-weight: 600; }
+.path .path-on { color: var(--ink-2); }

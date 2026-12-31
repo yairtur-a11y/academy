@@ -3,6 +3,7 @@ import { Fragment, type ReactNode } from 'react'
 import { glossary, type Block } from '../content'
 import { ToolBlock } from '../tools/LearningTools'
 import { openTerm } from './ui'
+import { Links, Path, States } from '../lesson/Pictures'
 
 // ---------- glossary links ----------
 // Terms are marked as [[term|text as written]] before rendering, so linking stays a pure step.
@@ -508,6 +509,12 @@ function BlockView({ b }: { b: Block }) {
     // Outside "נסה עכשיו" (a reinforcement lesson) the options are read, and the answer is in the fold after them.
     case 'pick':
       return <BlockView b={{ t: 'ul', items: b.options }} />
+    case 'states':
+      return <States b={b} />
+    case 'links':
+      return <Links b={b} />
+    case 'path':
+      return <Path b={b} />
     case 'tool':
       return <ToolBlock kind={b.kind} id={b.id} data={b.data} />
     case 'details':

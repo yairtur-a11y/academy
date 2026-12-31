@@ -27,6 +27,7 @@ import { join } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
+import { pictureLines } from './pictures.mjs'
 import { DIGEST_FIELDS, buildDigest } from '../src/teacher/review-digest.ts'
 import { reviewDraft, weeklyReview } from '../src/teacher/review-signals.ts'
 import { checkBatch, merge } from '../src/memory/memory-core.ts'
@@ -150,7 +151,7 @@ function activityStatus(repo, events, to, progress, resets, problems, partial) {
 /** The text of course blocks, one paragraph or list item after another. */
 const plain = (blocks) =>
   blocks
-    .map((b) => (b.blocks ? plain(b.blocks) : b.items ? b.items.map((x, i) => (b.t === 'ol' ? `${i + 1}. ${x}` : `- ${x}`)).join('\n') : b.rows ? [b.head, ...b.rows].map((r) => r.join(' | ')).join('\n') : (b.text ?? '')))
+    .map((b) => (pictureLines(b)?.join('\n') ?? (b.blocks ? plain(b.blocks) : b.items ? b.items.map((x, i) => (b.t === 'ol' ? `${i + 1}. ${x}` : `- ${x}`)).join('\n') : b.rows ? [b.head, ...b.rows].map((r) => r.join(' | ')).join('\n') : (b.text ?? ''))))
     .filter(Boolean)
     .join('\n\n')
 
