@@ -13,6 +13,7 @@ import { prepareTools } from './lesson-tools.mjs'
 import { checkBaseline, checkExercise, checkWriting, ruleBroken } from './quality.mjs'
 import { proofValue } from './proof.mjs'
 import { examIdeas } from './exam-ideas.mjs'
+import { chapterCards, takeChapters } from './chapters.mjs'
 import { compileReinforce, NOT_MARKED, takeMarks } from './reinforce.mjs'
 import { parseTimeline } from './timeline.mjs'
 import { compilePlan } from './pathways.mjs'
@@ -356,6 +357,8 @@ function parseLesson(title, blocks, unitNo, file) {
       if (i < 0) fail(where, `unknown difficulty "${lvl[1]}" (use ${LEVELS.join(' / ')})`)
       else lesson.level = i + 1
     }
+    const other = t.match(/^לא מונח\s*·\s*(.+)$/)
+    if (other) lesson.notTerms = other[1].split(',').map((x) => x.trim())
     const obj = t.match(/^מטרת השיעור\s*·\s*([\s\S]+)$/)
     if (obj) {
       lesson.objective = obj[1].trim()
@@ -429,10 +432,18 @@ function parseLesson(title, blocks, unitNo, file) {
       lesson.enrichments.push({ title: h.replace(/^העשרה\s*[—-]?\s*/, ''), blocks: s.blocks })
     } else lesson.explain.push({ heading: h, blocks: s.blocks })
   }
+  // Chapters, what to remember from each, and quick choices (chapters.mjs).
+  const found = takeChapters(lesson)
+  for (const m of found.errors) fail(where, m)
+
   // Which idea each section teaches ("**מלמד** · …"): for the reinforcement lessons, and never shown in the lesson.
   const taken = takeMarks(lesson)
   for (const m of taken.errors) fail(where, m)
   marksOf.set(lesson, taken.marks)
+  if (found.chapters.length) {
+    lesson.chapters = found.chapters.map((c) => c.name)
+    lesson.bookCards = chapterCards(lesson, found.chapters)
+  }
 
   const counter = { n: 0 }
   for (const part of [lesson.opening, lesson.caseText, lesson.example?.blocks ?? [], ...lesson.explain.map((s) => s.blocks), ...lesson.enrichments.map((e) => e.blocks)])
@@ -601,6 +612,7 @@ function buildCourse(dir) {
       if (!m) continue
       const l = lessons.find((x) => x.id === m[1])
       if (!l) fail('book-cards.md', `no lesson ${m[1]}`)
+      if (l?.chapters) fail('book-cards.md', `${m[1]} is divided by its chapters: take its line out`)
       const cards = m[2].split('|').map((c) =>
         c.split('+').map((item) => {
           const [n, at] = item.trim().split('@')

@@ -14,6 +14,10 @@ export type Block =
   | { t: 'ol' | 'ul'; items: string[] }
   | { t: 'table'; head: string[]; rows: string[][]; align: (string | null)[] }
   | { t: 'details'; summary: string; blocks: Block[] }
+  /** "**לזכור** · …": what to take from a chapter, with the table that grows from chapter to chapter. */
+  | { t: 'keep'; text: string; table?: Extract<Block, { t: 'table' }> }
+  /** A quick choice in "נסה עכשיו". */
+  | { t: 'pick'; options: string[]; answer: number }
   | { t: 'tool'; kind: ToolKind; id: string; data: unknown }
 
 export type ToolKind = 'evidence' | 'roles' | 'fix' | 'order' | 'compare' | 'case' | 'simulate' | 'read' | 'effect' | 'game' | 'argument'
@@ -81,6 +85,10 @@ export type Lesson = {
   summary: string[]
   enrichments: { title: string; blocks: Block[] }[]
   /** Book mode: the explanation's "###" sections grouped into cards, when the course sets it by hand (book-cards.md). */
+  /** Glossary terms that mean something else in this lesson ("**לא מונח** · …"), so they are not linked. */
+  notTerms?: string[]
+  /** The names of the chapters of the explanation, one for each of bookCards ("**פרק** · …"). */
+  chapters?: string[]
   bookCards?: { s: number; from: number; to: number }[][]
   /** Prompt for the summary written from memory; empty means the default prompt. */
   summaryPrompt: string

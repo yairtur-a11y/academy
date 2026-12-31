@@ -188,15 +188,16 @@ function withMarks(text: string, key: string, bad = false): ReactNode[] {
 function marks(text: string, key: string, bad: boolean): ReactNode[] {
   const parts = text.split(/==([^=]+)==/)
   if (parts.length === 1) return withTerms(text, key)
-  return parts.flatMap((part, i): ReactNode[] =>
-    i % 2 === 1
-      ? [
-          <mark key={`${key}-m${i}`} className={bad ? 'hl bad' : 'hl'}>
-            {withTerms(part, `${key}-m${i}`)}
-          </mark>,
-        ]
-      : withTerms(part, `${key}-${i}`),
-  )
+  return parts.flatMap((part, i): ReactNode[] => {
+    if (i % 2 === 0) return withTerms(part, `${key}-${i}`)
+    // ==תנאי: …== and ==תוצאה: …==: the two parts of a rule, each always in its own colour
+    const role = part.match(/^(תנאי|תוצאה): /)
+    return [
+      <mark key={`${key}-m${i}`} className={role ? (role[1] === 'תנאי' ? 'part-if' : 'part-then') : bad ? 'hl bad' : 'hl'}>
+        {withTerms(role ? part.slice(role[0].length) : part, `${key}-m${i}`)}
+      </mark>,
+    ]
+  })
 }
 
 // ---------- English inside Hebrew ----------
@@ -476,7 +477,7 @@ function BlockView({ b }: { b: Block }) {
             </thead>
             <tbody>
               {b.rows.map((r, i) => (
-                <tr key={i} className={r[0].startsWith('סך הכול') ? 'total' : undefined}>
+                <tr key={i} className={r[0].startsWith('סך הכול') ? 'total' : r.slice(1).every((c) => !c) ? 'ahead' : undefined}>
                   {r.map((c, j) =>
                     j === 0 ? (
                       <th key={j} scope="row" {...dirOf(c)} style={sideOf(j)}>
@@ -495,6 +496,18 @@ function BlockView({ b }: { b: Block }) {
         </div>
       )
     }
+    case 'keep':
+      return (
+        <div className="keep">
+          <p>
+            <Inline text={b.text} />
+          </p>
+          {b.table && <BlockView b={b.table} />}
+        </div>
+      )
+    // Outside "נסה עכשיו" (a reinforcement lesson) the options are read, and the answer is in the fold after them.
+    case 'pick':
+      return <BlockView b={{ t: 'ul', items: b.options }} />
     case 'tool':
       return <ToolBlock kind={b.kind} id={b.id} data={b.data} />
     case 'details':

@@ -17,6 +17,7 @@
   --warn-soft: #f6ecd5;
   --quote: #edf2f6;
   --gold: #f4e7cc;
+  --part-if: #d5e4f2; /* the condition of a rule; its result is --gold */
   --brown: #935229;
   --shadow: 0 1px 2px rgb(29 52 71 / 0.05), 0 6px 20px rgb(29 52 71 / 0.07);
   /* corners: fields and small boxes, buttons and inner boxes, cards and rows. Text sizes (rem): 0.75 0.8 0.88 1 1.1 1.2 1.35 1.6 1.8 2 */
@@ -55,6 +56,7 @@
     --warn-soft: #362f20;
     --quote: #1d2631;
     --gold: #3b3223;
+    --part-if: #28425c;
     --brown: #dba375;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.35);
     color-scheme: dark;
@@ -80,6 +82,7 @@
   --warn-soft: #362f20;
   --quote: #1d2631;
   --gold: #3b3223;
+  --part-if: #28425c;
   --brown: #dba375;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.35);
   color-scheme: dark;

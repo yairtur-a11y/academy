@@ -6,6 +6,7 @@ import { FollowupContext, Onward, type Followup } from './SocraticCard'
 import { Interlude } from './InterludeCard'
 import { interludeAt, type Offered } from '../memory/interlude'
 import { bookPages, captureReadPos, explainParts, readPos, restoreReadPos, usePageTurn, useSaveReadPos } from './Book'
+import { ChapterBar, chaptersOf, chaptersRead } from './Chapters'
 import { showFound } from '../screens/Search'
 import type { Find } from '../screens/search-core'
 import { AskTeacher } from '../teacher/Teacher'
@@ -131,12 +132,19 @@ export function BookLessonView({ lesson, step, part: asked, find }: { lesson: Le
   }
   usePageTurn(next, prev, noteOpen || !!showing || aside !== 'none')
 
+  // The chapters of the explanation. A later part of the lesson means that all of them were read.
+  const chapters = useMemo(() => chaptersOf(lesson), [lesson])
+  const explainAt = screens.findIndex((x) => x.kind === 'explain')
+  const inChapters = !!page && screen?.kind === 'explain' && chapters.length > 1
+  const behind = explainAt < 0 || find ? 0 : !page || page.step > explainAt ? chapters.length : page.step === explainAt ? page.part : 0
+  const read = useMemo(() => chaptersRead(posKey, behind), [posKey, behind])
+
   // The count at the bottom is per tab (פתיחה, הסבר, דוגמה...), so it says how many cards this part has.
   const tabPages = page ? pages.filter((p) => screenStep(screens[p.step]) === screenStep(screens[page.step])) : []
   const tabCount = page ? `${tabPages.indexOf(page) + 1} מתוך ${tabPages.length}` : ''
 
   return (
-    <div className={`lesson-shell cards-shell${lesson.subtitle ? ' has-sub' : ''}`}>
+    <div className={`lesson-shell cards-shell${lesson.subtitle ? ' has-sub' : ''}${inChapters ? ' in-chapters' : ''}`}>
       <LessonTop lesson={lesson} hasNote={hasNote} onNote={() => setNoteOpen(true)} />
       {/* The lesson's tabs, as in the regular view: each opens the first page of its part. */}
       {page && (
@@ -166,6 +174,7 @@ export function BookLessonView({ lesson, step, part: asked, find }: { lesson: Le
           </nav>
         </div>
       )}
+      {inChapters && <ChapterBar chapters={chapters} at={page.part} read={read} onGo={(i) => go(`lesson/${lesson.id}/${page.step}.${i}`)} />}
       <NoteSheet lesson={lesson} open={noteOpen} onClose={closeNote} />
 
       <main className="page lesson book-page" ref={mainRef} tabIndex={-1}>
@@ -202,8 +211,8 @@ export function BookLessonView({ lesson, step, part: asked, find }: { lesson: Le
 
       {!showing && aside === 'none' && (
       <BookNav
-        count={step === 'done' ? 'סוף השיעור' : tabCount}
-        label={screen ? STEP_LABEL[screenStep(screen)] : ''}
+        count={step === 'done' ? 'סוף השיעור' : inChapters ? '' : tabCount}
+        label={screen && !inChapters ? STEP_LABEL[screenStep(screen)] : ''}
         atStart={step !== 'done' && index <= 0}
         isLast={isLast}
         done={step === 'done'}

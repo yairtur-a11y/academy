@@ -1,0 +1,87 @@
+/* ---------- the chapters of an explanation (31.12.2026): Chapters.tsx ---------- */
+
+/* The two parts of a rule: ==תנאי: …== and ==תוצאה: …== */
+mark.part-if, mark.part-then { color: inherit; border-radius: 6px; padding: 1px 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+mark.part-if { background: var(--part-if); }
+mark.part-then { background: var(--gold); }
+
+/* A phone: one quiet line under the bar at the top. The lesson's tabs scroll away, so the text keeps its room. */
+.chapter-strip {
+  position: sticky; z-index: 4; inset-block-start: calc(var(--lesson-top-h, 60px) + env(safe-area-inset-top));
+  background: var(--bg); padding: 0 16px 6px;
+}
+.chapter-strip > * { max-inline-size: calc(var(--measure) - 32px); margin-inline: auto; }
+.chapter-strip > button {
+  display: flex; align-items: center; gap: 10px; inline-size: 100%; min-block-size: 44px; padding: 0;
+  border: 0; background: none; color: var(--ink); font: inherit; font-size: 0.88rem; font-weight: 600; text-align: start; cursor: pointer;
+}
+.chapter-now { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chapter-arrow { flex: none; inline-size: 8px; block-size: 8px; margin-block-end: 4px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.chapter-count { flex: none; margin-inline-start: auto; font-size: 0.8rem; font-weight: 400; color: var(--ink-2); }
+.chapter-parts { display: flex; gap: 4px; }
+.chapter-parts > span { flex: 1; block-size: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.chapter-parts > span > span { display: block; block-size: 100%; background: var(--accent); }
+.in-chapters .stepper { position: relative; inset-block-start: auto; }
+
+/* The map: in the sheet on a phone, at the side on a wide screen. */
+.chapter-map { list-style: none; margin: 0; padding: 0; }
+.chapter-map li { position: relative; }
+.chapter-map li:not(:last-child)::before { content: ''; position: absolute; inset-block: 38px -10px; inset-inline-start: 21px; inline-size: 2px; background: var(--line); }
+.chapter-map li.is-read:not(:last-child)::before { background: var(--accent); }
+.chapter-map button {
+  position: relative; display: flex; gap: 12px; inline-size: 100%; min-block-size: 46px; padding: 9px 8px;
+  border: 0; border-radius: var(--r-m); background: none; color: var(--ink); font: inherit; line-height: 1.35; text-align: start; cursor: pointer;
+}
+.chapter-map button:hover, .chapter-map .current button { background: var(--accent-soft); }
+.chapter-n {
+  display: grid; place-items: center; flex: none; inline-size: 28px; block-size: 28px; border: 1.5px solid var(--line); border-radius: 50%;
+  background: var(--surface); color: var(--ink-2); font-size: 0.8rem; font-weight: 700; line-height: 1;
+}
+.chapter-map .is-read .chapter-n { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.chapter-map .current .chapter-n { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.chapter-name { display: block; padding-block-start: 3px; font-weight: 500; }
+.chapter-map .current .chapter-name { font-weight: 700; }
+.chapter-keep { display: block; margin-block-start: 3px; font-size: 0.8rem; line-height: 1.45; color: var(--ink-2); }
+.chapter-strip > button:focus-visible, .chapter-map button:focus-visible, .quick button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chapter-side { display: none; }
+@media (min-width: 900px) and (hover: hover) {
+  .chapter-strip { inset-block-start: var(--desk-h); }
+  .in-chapters .stepper-dock { position: static; }
+}
+@media (min-width: 1240px) and (hover: hover) {
+  .chapter-strip { display: none; }
+  .chapter-side {
+    display: block; position: fixed; z-index: 3; inline-size: 250px; font-size: 0.88rem;
+    inset-block-start: calc(var(--desk-h) + 110px); inset-inline-start: calc(50% - var(--measure) / 2 - 274px);
+    max-block-size: calc(100vh - var(--desk-h) - 210px); overflow-y: auto;
+  }
+  .in-chapters .stepper-dock { position: sticky; }
+}
+
+/* A quick choice in "נסה עכשיו" */
+.quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; margin-block: 0 16px; }
+.quick button {
+  min-block-size: 46px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: var(--r-m);
+  background: var(--surface); color: inherit; font: inherit; line-height: 1.4; cursor: pointer;
+}
+.quick button:not(:disabled):hover { border-color: var(--accent); }
+.quick button:disabled { cursor: default; }
+.quick .right { border-color: var(--right); background: var(--right-soft); font-weight: 600; }
+.quick .wrong { border-color: var(--wrong); background: var(--wrong-soft); }
+
+/* What to remember, and the table that grows from chapter to chapter: light lines, and the new row on a soft tint. */
+.keep { margin-block-start: 32px; border-block-start: 1px solid var(--line); padding-block-start: 16px; }
+.keep > p { font-weight: 600; }
+.keep .table-wrap { border: 0; border-radius: 0; box-shadow: none; margin: 0; }
+.keep table { table-layout: fixed; background: none; font-size: 0.95rem; }
+.keep th, .keep td { text-align: center; vertical-align: middle; block-size: 44px; }
+.keep thead th { background: none; color: var(--ink-2); font-size: 0.8rem; font-weight: 400; }
+.keep tbody th { text-align: start; }
+.keep .ahead th { color: var(--ink-2); font-weight: 400; }
+.keep tbody tr:not(.ahead):is(:last-child, :has(+ .ahead)) > * { background: var(--accent-soft); }
+
+/* A lesson with chapters reads calmly: a quoted rule has a line at its side, and "נסה עכשיו" is the only box. */
+.calm blockquote { margin: 0 0 1.1em; padding: 2px 16px; border-inline-start: 3px solid var(--line); border-radius: 0; background: none; font-size: 1.1rem; line-height: 1.95; }
+.calm-try { margin-block: 26px; padding: 16px; border-radius: var(--radius); background: var(--surface-2); }
+.calm-try > .calm-label { margin-block-end: 6px; font-weight: 700; }
+.calm-try > :last-child, .calm-try > div:last-child > :last-child { margin-block-end: 0; }

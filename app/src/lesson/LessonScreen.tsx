@@ -51,7 +51,7 @@ export function ScreenBody({
     case 'explain':
       return (
         <>
-          {!part && <Owl mood="hint" size={80} start line={owlLine("Here's the key idea.", 'הנה העיקר.')} />}
+          {!part && !lesson.chapters && <Owl mood="hint" size={80} start line={owlLine("Here's the key idea.", 'הנה העיקר.')} />}
           {!part && lesson.mode === 'practice' && <SocraticBefore lessonId={lesson.id} />}
           <Explain lesson={lesson} part={part} />
         </>
@@ -124,14 +124,15 @@ export function ScreenBody({
 /** The reading step. Glossary terms link on first appearance; enrichment cards come last. */
 function Explain({ lesson, part }: { lesson: Lesson; part?: number }) {
   const sections = useMemo(() => {
-    const seen = new Set<string>()
+    const seen = new Set<string>(lesson.notTerms)
     return lesson.explain.map((s) => ({ ...s, blocks: markTerms(s.blocks, seen) }))
   }, [lesson])
+  const calm = !!lesson.chapters
   if (part !== undefined) {
     const x = explainParts(lesson)[part]
     if (!x) return null
     return (
-      <section className="prose reading book-marked" aria-label="הסבר">
+      <section className={`prose reading book-marked${calm ? ' calm' : ''}`} aria-label="הסבר">
         {x.pieces.map(({ s, from, to }) => (
           <section key={`${s}.${from}`} data-sec={s}>
             <div className="section-head">
@@ -140,7 +141,7 @@ function Explain({ lesson, part }: { lesson: Lesson; part?: number }) {
                 {from > 0 && <span className="cont"> (המשך)</span>}
               </h2>
             </div>
-            <BookBlocks blocks={sections[s].blocks.slice(from, to)} />
+            <BookBlocks blocks={sections[s].blocks.slice(from, to)} calm={calm} />
           </section>
         ))}
         {x.enrich && (
@@ -164,7 +165,7 @@ function Explain({ lesson, part }: { lesson: Lesson; part?: number }) {
     )
   }
   return (
-    <section className="prose reading" aria-label="הסבר">
+    <section className={`prose reading${calm ? ' calm' : ''}`} aria-label="הסבר">
       {sections.map((s, i) => (
         <section key={i} data-sec={i}>
           <div className="section-head">
@@ -172,7 +173,7 @@ function Explain({ lesson, part }: { lesson: Lesson; part?: number }) {
               <Inline text={s.heading} />
             </h2>
           </div>
-          <BookBlocks blocks={s.blocks} />
+          <BookBlocks blocks={s.blocks} calm={calm} />
         </section>
       ))}
       {lesson.enrichments.length > 0 && (

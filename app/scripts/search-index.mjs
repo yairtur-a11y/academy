@@ -2,7 +2,7 @@
 // It holds what a lesson teaches (opening, explanation, worked example, enrichment) and the glossaries.
 // Questions, exams, learning tools and hidden answers stay out, so a search never gives an answer away.
 
-const plain = (s) => (s ?? '').replace(/\*\*|`/g, '').replace(/\s+/g, ' ').trim()
+const plain = (s) => (s ?? '').replace(/==(?:(?:תנאי|תוצאה): )?|\*\*|`/g, '').replace(/\s+/g, ' ').trim()
 
 /** Is this folded block teaching ("להעמקה") and not an answer to a question? */
 const isTeaching = (b) => /^להעמקה/.test(b.summary)
@@ -13,6 +13,7 @@ function textOf(blocks) {
       case 'p':
       case 'h':
       case 'clause':
+      case 'keep':
         return [plain(b.text)]
       case 'quote':
         return textOf(b.blocks)

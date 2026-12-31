@@ -320,7 +320,7 @@ function units(blocks: Block[], worked: string | null): Unit[] {
       continue
     }
     if (isExtra(b) && b.t === 'details') {
-      out.push({ k: 'extra', title: b.summary.replace(/^להעמקה\s*[:：]?\s*/, ''), blocks: b.blocks })
+      out.push({ k: 'extra', title: b.summary.replace(/^להעמקה\s*[-:：]?\s*/, ''), blocks: b.blocks })
       i++
       continue
     }
@@ -364,9 +364,67 @@ function Label({ kind, text, children }: { kind: keyof typeof LOOK; text?: strin
   )
 }
 
+type TryUnit = Extract<Unit, { k: 'try' }>
+
+/** "נסה עכשיו". With quick choices, the answer opens once each of them was made; without them it is a fold. */
+function Try({ u, calm }: { u: TryUnit; calm: boolean }) {
+  const body = [...u.lead, ...u.body]
+  const picks = body.filter((b) => b.t === 'pick').length
+  const [picked, setPicked] = useState<Record<number, number>>({})
+  const answer = u.answer?.t === 'details' ? u.answer.blocks : null
+  const nodes: ReactNode[] = []
+  body.forEach((b, n) => {
+    if (b.t !== 'pick') return nodes.push(<Blocks key={n} blocks={[b]} />)
+    const mine = picked[n]
+    nodes.push(
+      <div key={n} className="quick" role="group" aria-label="בחירת תשובה">
+        {b.options.map((o, i) => {
+          const state = mine === undefined ? '' : i === b.answer ? 'right' : i === mine ? 'wrong' : ''
+          return (
+            <button key={i} className={state || undefined} disabled={mine !== undefined} onClick={() => setPicked((x) => ({ ...x, [n]: i }))}>
+              <Inline text={o} />
+              {state && (
+                <>
+                  <span aria-hidden="true"> {state === 'right' ? '✓' : '✗'}</span>
+                  <span className="sr-only">{state === 'right' ? ' (נכון)' : ' (שגוי)'}</span>
+                </>
+              )}
+            </button>
+          )
+        })}
+      </div>,
+    )
+  })
+  return (
+    <div className={calm ? 'calm-try' : 'bu bu-try'}>
+      {calm ? <p className="calm-label">{u.label}</p> : <Label kind="try" text={u.label} />}
+      {nodes}
+      {answer && picks > 0 && (
+        <div aria-live="polite">{Object.keys(picked).length === picks && <Blocks blocks={answer} />}</div>
+      )}
+      {answer && !picks && (
+        <details className="bu-answer">
+          <summary>
+            <span className="when-closed">הצג תשובה והסבר ＋</span>
+            <span className="when-open">הסתר תשובה −</span>
+          </summary>
+          <div className="bu-answer-body">
+            <Blocks blocks={answer} />
+          </div>
+        </details>
+      )}
+    </div>
+  )
+}
+
 /** Some blocks as they are read in a lesson: plain text on the page, with examples, try-it steps and deepening cards marked. */
-export function BookBlocks({ blocks, worked = null }: { blocks: Block[]; worked?: string | null }) {
-  const list = units(blocks, worked)
+export function BookBlocks({ blocks, worked = null, calm = false }: { blocks: Block[]; worked?: string | null; calm?: boolean }) {
+  // Calm, in a lesson with chapters: the text leads, a quoted rule has only a line at its side, and "נסה עכשיו" is the one box.
+  const list = calm
+    ? units(blocks, worked).flatMap((u): Unit[] =>
+        u.k === 'example' ? u.blocks.map((b) => ({ k: 'plain', b })) : u.k === 'extra' ? [{ k: 'plain', b: { t: 'details', summary: `להעמקה: ${u.title}`, blocks: u.blocks } }] : [u],
+      )
+    : units(blocks, worked)
   const plain: Block[] = []
   const nodes: ReactNode[] = []
   const flush = () => {
@@ -383,23 +441,7 @@ export function BookBlocks({ blocks, worked = null }: { blocks: Block[]; worked?
         </div>,
       )
     else if (u.k === 'try')
-      nodes.push(
-        <div key={n} className="bu bu-try">
-          <Label kind="try" text={u.label} />
-          <Blocks blocks={[...u.lead, ...u.body]} />
-          {u.answer && u.answer.t === 'details' && (
-            <details className="bu-answer">
-              <summary>
-                <span className="when-closed">הצג תשובה והסבר ＋</span>
-                <span className="when-open">הסתר תשובה −</span>
-              </summary>
-              <div className="bu-answer-body">
-                <Blocks blocks={u.answer.blocks} />
-              </div>
-            </details>
-          )}
-        </div>,
-      )
+      nodes.push(<Try key={n} u={u} calm={calm} />)
     else
       nodes.push(
         <details key={n} className="bu bu-extra">
