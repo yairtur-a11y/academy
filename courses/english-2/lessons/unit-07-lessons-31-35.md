@@ -44,6 +44,8 @@
 
 ### איזו מילה קובעת את הפועל
 
+**פרק** · מה קובע את הפועל
+
 בעברית אומרים ״קיבלנו החלטה״. אף אחד לא אומר ״עשינו החלטה״, גם אם היינו מבינים למה הכוונה. המילה ״החלטה״ באה בעברית עם הפועל ״קיבל״. גם באנגלית היא באה עם פועל מסוים, אבל זה פועל אחר, make:
 
 > We made a decision. ✓
@@ -58,7 +60,11 @@
 
 **איזה פועל בא עם המילה הזאת?**
 
+**לזכור** · את הפועל לא בוחרים לפי התרגום של ״עשה״, אלא לפי המילה שבאה אחריו. זוג קבוע כזה נקרא צירוף קבוע.
+
 ### מתי כותבים make
+
+**פרק** · מתי כותבים make
 
 אחרי שקיבלת החלטה, יש החלטה. אחרי ששילמת, יש תשלום. גם טעות נשארת אחרי שעשית אותה: אם טעית בדו״ח, אפשר להצביע על הטעות גם מחר. מילה שמתארת דבר כזה, שנוצר בפעולה ונשאר אחריה, באה בדרך כלל עם make:
 
@@ -76,7 +82,11 @@
 | make a proposal | מגישים הצעה |
 | make money | מרוויחים כסף |
 
+**לזכור** · הפועל make בא בדרך כלל עם דבר שנוצר בפעולה ונשאר אחריה, כמו החלטה, טעות או תשלום.
+
 ### מתי כותבים do
+
+**פרק** · מתי כותבים do
 
 הפועל do בא עם עבודה, משימה או פעילות. בדרך כלל אין אחרי הפעולה דבר חדש שאפשר להצביע עליו. יש רק עבודה שנעשתה:
 
@@ -95,11 +105,17 @@
 | do your best | עושים כמיטב היכולת |
 | do due diligence | עורכים בדיקת נאותות |
 
-**נסה עכשיו.** השלם כל משפט ב-make או ב-do. רק אחרי שתחליט, פתח את התשובה.
+**נסה עכשיו.** איזה פועל מתאים בכל משפט?
 
 > Can you ___ the paperwork today?
 
+- [ ] make
+- [x] do
+
 > We need to ___ a plan before Monday.
+
+- [x] make
+- [ ] do
 
 <details>
 <summary>הצג תשובה</summary>
@@ -114,7 +130,11 @@
 
 </details>
 
+**לזכור** · הפועל do בא בדרך כלל עם עבודה, משימה או פעילות, כמו מחקר או טובה.
+
 ### מה נשאר אחרי הפעולה?
+
+**פרק** · מה נשאר אחרי הפעולה
 
 **מלמד** · make או do
 
@@ -133,7 +153,11 @@
 
 אם נשאר דבר חדש, כמו החלטה או תשלום, כותבים בדרך כלל make. אם נשארה רק עבודה שנעשתה, כמו מחקר או טובה, כותבים בדרך כלל do.
 
+**לזכור** · אם אחרי הפעולה נשאר דבר חדש שאפשר להצביע עליו, כותבים בדרך כלל make. אם נשארה רק עבודה שנעשתה, כותבים בדרך כלל do.
+
 ### מתי הבדיקה לא מספיקה
+
+**פרק** · מתי זה לא מספיק
 
 **מלמד גם** · make או do
 
@@ -171,7 +195,11 @@
 
 כשאתה לא בטוח, חפש את המילה במילון, למשל ב-Cambridge Dictionary. ליד הרבה מילים מופיעים הפעלים שבאים איתן.
 
+**לזכור** · יש צירופים שזוכרים כשלמים. מאמץ, התקדמות ושיחת טלפון באים עם make, ונזק וניירת באים עם do. הצירוף take a photo פירושו ״לצלם״.
+
 ### תרגום מילולי של ״עשה״ ושל ״קיבל״
+
+**פרק** · תרגום מילולי
 
 **מלמד גם** · make או do
 
@@ -189,13 +217,22 @@
 
 אם תכתוב received במשפט על הערעור, הקורא יבין שמישהו אחר החליט לערער, ושלח לכם את ההחלטה.
 
-**נסה עכשיו.** השלם כל משפט בפועל המתאים, ורק אז פתח את התשובה:
+**נסה עכשיו.** איזה פועל מתאים בכל משפט?
 
-> I need to ___ a phone call before the meeting. (make / do)
+> I need to ___ a phone call before the meeting.
 
-> She ___ a lot of work this weekend. (did / made)
+- [x] make
+- [ ] do
 
-> The buyer ___ an offer of $2M yesterday. (made / did)
+> She ___ a lot of work this weekend.
+
+- [x] did
+- [ ] made
+
+> The buyer ___ an offer of $2M yesterday.
+
+- [x] made
+- [ ] did
 
 <details>
 <summary>הצג תשובה</summary>
@@ -211,6 +248,8 @@
 - במשפט על הקונה מדובר בהצעה. אחרי הפעולה יש הצעה על השולחן, ולכן כותבים make, ובעבר made.
 
 </details>
+
+**לזכור** · לא מתרגמים ״עשה״ תמיד ל-do: טעות ותשלום באים עם make. כשאתה עצמך מקבל החלטה, כותבים make, וכשהחלטה הגיעה אליך ממישהו אחר, כותבים receive.
 
 ### דוגמה מודרכת
 
@@ -628,6 +667,8 @@ My colleague ___ me a big favor last week: she covered my meeting with the bank.
 
 ### מתי כותבים take
 
+**פרק** · מתי כותבים take
+
 **מלמד גם** · take או have
 
 בצירופים עם make, משיעור 31, המשמעות נמצאת במילה שאחרי הפועל, והפועל רק מחבר אותה למשפט. כך גם בצירופים עם take. הפועל הזה בא עם ארבע קבוצות של מילים:
@@ -653,7 +694,11 @@ My colleague ___ me a big favor last week: she covered my meeting with the bank.
 
 > The wedding will take place in June. ✓
 
+**לזכור** · הפועל take בא עם צעדים ופעולה, אחריות, הפסקה ואמצעי תחבורה. הצירוף take place פירושו ״מתקיים״, והאירוע עצמו הוא הנושא.
+
 ### מתי כותבים have
+
+**פרק** · מתי כותבים have
 
 **מלמד גם** · take או have
 
@@ -681,7 +726,11 @@ My colleague ___ me a big favor last week: she covered my meeting with the bank.
 
 > We will ==have== a call with the client next week. ✓
 
+**לזכור** · הפועל have בא עם משהו שמשתתפים בו או חווים אותו, כמו פגישה, שיחה או ארוחה. הצירוף make a call פירושו ״להתקשר״.
+
 ### איך בוחרים אחד מארבעת הפעלים
+
+**פרק** · ארבעת הפעלים
 
 **מלמד** · take או have
 
@@ -700,7 +749,21 @@ My colleague ___ me a big favor last week: she covered my meeting with the bank.
 - הצירוף make a call, שפירושו ״להתקשר״. שיחה היא משהו שמשתתפים בו, ובכל זאת, כשמתקשרים למישהו כותבים make ולא have.
 - הצירוף take a photo, שפירושו ״לצלם״. אחרי הפעולה נשארת תמונה, ובכל זאת כותבים take ולא make.
 
+**לזכור** · קודם בודקים לאיזו קבוצה שייכת המילה שאחרי הפועל. כמה צירופים לא מתאימים לקבוצות, ואותם זוכרים כשלמים.
+
+| על מה מדברים | מה כותבים |
+| --- | --- |
+| החלטה, טעות, תשלום | make |
+| מחקר, טובה, עבודה | do |
+| צעדים, אחריות, הפסקה, מונית | take |
+| פגישה, ארוחה, שיחה שמשתתפים בה | have |
+| להתקשר למישהו | make a call |
+| לצלם | take a photo |
+| אירוע שמתקיים | take place |
+
 ### הפסקה ופגישה: לא עם do
+
+**פרק** · הפסקה ופגישה
 
 בעברית ״עושים״ הפסקה ו״עושים״ פגישה, ולכן מתפתים לכתוב do. אבל באנגלית הפסקה באה עם take, ופגישה באה עם have:
 
@@ -712,30 +775,43 @@ My colleague ___ me a big favor last week: she covered my meeting with the bank.
 
 > We ==had== a meeting with the bank. ✓
 
-**נסה עכשיו.** השלם כל משפט בפועל המתאים, ורק אז פתח את התשובה:
+**נסה עכשיו.** איזה פועל מתאים בכל משפט?
 
-> We ___ a taxi to the court. (took / made)
+> We ___ a taxi to the court.
 
-> Let's ___ lunch after the hearing. (have / do)
+- [x] took
+- [ ] made
 
-> The company must ___ action now. (take / do)
+> We ___ a long conversation after the hearing.
+
+- [x] had
+- [ ] did
+
+> The company must ___ action now.
+
+- [x] take
+- [ ] do
 
 <details>
 <summary>הצג תשובה</summary>
 
 > We took a taxi to the court. ✓
 
-> Let's have lunch after the hearing. ✓
+> We had a long conversation after the hearing. ✓
 
 > The company must take action now. ✓
 
 - במשפט על המונית נסענו לבית המשפט. מונית היא אמצעי תחבורה, ואמצעי תחבורה באים עם take. בעבר כותבים took.
-- במשפט על ארוחת הצהריים אוכלים יחד אחרי הדיון, וארוחה באה עם have. בשיחה לא רשמית אומרים גם do lunch, אבל הצירוף הרגיל, שמתאים גם לכתיבה בעבודה, הוא have lunch.
+- במשפט על השיחה דיברנו זמן רב אחרי הדיון. שיחה היא משהו שמשתתפים בו, ולכן היא באה עם have. בעבר כותבים had.
 - במשפט על החברה מדובר בפעולה שהיא צריכה לנקוט עכשיו. ״לנקוט פעולה״ הוא take action.
 
 </details>
 
+**לזכור** · בעברית ״עושים״ הפסקה ו״עושים״ פגישה. באנגלית הפסקה באה עם take, ופגישה באה עם have, ולא עם do.
+
 ### צירופים עם פועל מיוחד
+
+**פרק** · צירופים עם פועל מיוחד
 
 **מלמד** · צירופים: איזה פועל
 
@@ -794,11 +870,17 @@ My colleague ___ me a big favor last week: she covered my meeting with the bank.
 
 > Please reach out to the client. ✓
 
-**נסה עכשיו.** השלם כל משפט בפועל המתאים. רק אחרי שתחליט, פתח את התשובה.
+**נסה עכשיו.** איזה פועל מתאים בכל משפט?
 
-> We worked all weekend to ___ the deadline. (meet / stand)
+> We worked all weekend to ___ the deadline.
 
-> Please ___ attention to the second clause. (pay / put)
+- [x] meet
+- [ ] stand
+
+> Please ___ attention to the second clause.
+
+- [x] pay
+- [ ] put
 
 <details>
 <summary>הצג תשובה</summary>
@@ -855,6 +937,8 @@ My colleague ___ me a big favor last week: she covered my meeting with the bank.
 **איך בודקים כשלא בטוחים.** מחפשים בגוגל את שתי האפשרויות בתוך מירכאות, ובודקים באיזו מהן משתמשים אתרים אמינים, כמו עיתונים ואתרים של ממשלה. אפשר גם לבדוק במילון של מילים שבאות יחד, כמו המילון של Oxford.
 
 </details>
+
+**לזכור** · יש מילים שבאות עם פועל מיוחד, למשל pay עם תשומת לב ו-meet עם מועד. לא מנחשים את הפועל ולא מתרגמים אותו מעברית, אלא זוכרים את הצירוף כולו.
 
 ### דוגמה מודרכת
 
@@ -1304,6 +1388,8 @@ So far, nobody has ___ responsibility for the reporting error.
 
 ### למה לא כותבים לפי האוזן
 
+**פרק** · לא לפי האוזן
+
 באנגלית אותו צליל נכתב לפעמים בכמה דרכים. למשל, המילה הזאת נשמעת ׳אִפִישֶׁנְסִי׳:
 
 > efficiency ✓
@@ -1323,7 +1409,11 @@ So far, nobody has ___ responsibility for the reporting error.
 
 </details>
 
+**לזכור** · באנגלית אותו צליל נכתב לפעמים בכמה דרכים. לכן לא סומכים על האוזן, אלא על שאלה שעוזרת להחליט, או על המילון.
+
 ### מתי מכפילים את האות האחרונה
+
+**פרק** · ההברה החזקה
 
 **מלמד גם** · איות: מתי כותבים אות כפולה
 
@@ -1387,7 +1477,11 @@ So far, nobody has ___ responsibility for the reporting error.
 
 אבל הדגש לבדו לא מספיק. צריך לבדוק גם אילו אותיות יש בסוף המילה, כי לפעמים לא מכפילים אף שהדגש בסוף.
 
+**לזכור** · לפני ed או ing מכפילים את האות האחרונה רק כשההברה האחרונה היא החזקה, למשל admitted מול visited. גם סוף המילה צריך להתאים.
+
 ### תנועה אחת ואחריה עיצור אחד
+
+**פרק** · תנועה אחת ועיצור אחד
 
 גם כשההברה האחרונה נשמעת חזק, מכפילים את האות האחרונה רק אם המילה נגמרת בתנועה אחת ואחריה עיצור אחד. כדי לבדוק את זה, צריך להכיר שני מונחים:
 
@@ -1406,7 +1500,11 @@ So far, nobody has ___ responsibility for the reporting error.
 
 במילה jump יש בסוף שני עיצורים, m ו-p. במילה explain יש לפני ה-n שתי תנועות, a ו-i. אף אחת מהן לא נגמרת בתנועה אחת ואחריה עיצור אחד, ולכן כותבים jumped ו-explained בלי להכפיל.
 
+**לזכור** · מכפילים את האות האחרונה רק אם המילה נגמרת בתנועה אחת ואחריה עיצור אחד, כמו stop. אחרי שני עיצורים, או שתי תנועות ועיצור, לא מכפילים. צריך לבדוק גם שההברה האחרונה היא החזקה.
+
 ### איך מחליטים אם מכפילים
+
+**פרק** · איך מחליטים
 
 **מלמד** · איות: מתי כותבים אות כפולה
 
@@ -1441,13 +1539,36 @@ So far, nobody has ___ responsibility for the reporting error.
 
 > format → formatted · program → programmed ✓
 
-**נסה עכשיו.** כתוב כל פועל עם הסיומת ed, ורק אז פתח את התשובה:
+כך נראית הבדיקה כולה, לפי הסדר. היא לא מתאימה למילים שזוכרים בעל פה, כמו format. במילים שיש בהן qu, כמו equip, לא סופרים את האות u כתנועה:
+
+```path
+1. האם המילה נגמרת בתנועה אחת ואחריה עיצור אחד?
+   כן: ממשיכים
+   לא: לא מכפילים.
+2. האם ההברה האחרונה היא החזקה?
+   כן: ממשיכים
+   לא: לא מכפילים.
+3. האם המילה נגמרת ב-w, ב-x או ב-y, או שהסיומת מתחילה בעיצור?
+   כן: לא מכפילים.
+   לא: מכפילים את האות האחרונה.
+```
+
+**נסה עכשיו.** איך כותבים כל פועל עם הסיומת ed?
 
 > permit
 
+- [ ] permited
+- [x] permitted
+
 > limit
 
+- [x] limited
+- [ ] limitted
+
 > ship
+
+- [ ] shiped
+- [x] shipped
 
 <details>
 <summary>הצג תשובה</summary>
@@ -1499,7 +1620,11 @@ So far, nobody has ___ responsibility for the reporting error.
 
 </details>
 
+**לזכור** · בודקים קודם את סוף המילה, ואחר כך את הדגש. מכפילים כשיש בסוף תנועה אחת ועיצור אחד וההברה האחרונה חזקה. לא מכפילים w, וגם לא x או y, ולא מכפילים לפני סיומת שמתחילה בעיצור, כמו ment.
+
 ### הסדר של האותיות i ו-e
+
+**פרק** · ie או ei
 
 **מלמד** · איות: ie או ei
 
@@ -1537,11 +1662,17 @@ So far, nobody has ___ responsibility for the reporting error.
 
 > their · foreign · eight · weight ✓
 
-**נסה עכשיו.** השלם כל מילה ב-ie או ב-ei, ורק אז פתח את התשובה:
+**נסה עכשיו.** מה חסר בכל מילה?
 
 > We finally ach___ved our goal.
 
+- [x] ie
+- [ ] ei
+
 > Please keep the rec___pt.
+
+- [ ] ie
+- [x] ei
 
 <details>
 <summary>הצג תשובה</summary>
@@ -1562,6 +1693,8 @@ So far, nobody has ___ responsibility for the reporting error.
 > policy → policies · agency → agencies ✓
 
 </details>
+
+**לזכור** · כשהאותיות נשמעות ׳אִיי׳, כותבים בדרך כלל ie, ואחרי c שנשמעת ׳ס׳ כותבים ei. מילים כמו either ו-seize זוכרים בעל פה.
 
 ### דוגמה מודרכת
 
@@ -1992,6 +2125,8 @@ These bonds y___ld a small profit, but many investors perc___ve them as risky.
 
 ### הסופים ׳שֶׁל׳, ׳שֶׁנְט׳ ו׳אֵייט׳
 
+**פרק** · שלושה סופים
+
 **מלמד גם** · איות: סיומות ומילים נפוצות
 
 שלושת הסופים האלה חוזרים בהרבה מילים, ובכולם האיות שונה ממה ששומעים. לכן מי שכותב לפי האוזן טועה בהם בקלות.
@@ -2058,11 +2193,17 @@ These bonds y___ld a small profit, but many investors perc___ve them as risky.
 - אם הסוף נשמע ׳שֶׁנְט׳, כותבים cient, עם e. יוצאת הדופן הנפוצה היא המילה patient, שנכתבת tient. גם בשם העצם כותבים e, כמו ב-efficiency.
 - אם פועל של יותר מהברה אחת נגמר בצליל ׳אֵייט׳, כותבים ate, עם e בסוף. יוצא הדופן הנפוץ הוא await.
 
-**נסה עכשיו.** בחר את האיות הנכון לכל מילה, ורק אז פתח את התשובה:
+**נסה עכשיו.** מה חסר בכל מילה?
 
-> The evidence is not suffic___. (ient / ant)
+> The evidence is not suffic___.
 
-> We may need to termin___ the contract. (at / ate)
+- [ ] ant
+- [x] ient
+
+> We may need to termin___ the contract.
+
+- [x] ate
+- [ ] at
 
 <details>
 <summary>הצג תשובה</summary>
@@ -2075,7 +2216,11 @@ These bonds y___ld a small profit, but many investors perc___ve them as risky.
 
 </details>
 
+**לזכור** · הסוף ׳שֶׁנְט׳ נכתב בדרך כלל cient, עם e ולא עם a. בפועל של יותר מהברה אחת שנגמר ב׳אֵייט׳ כותבים בדרך כלל ate. בסוף ׳שֶׁל׳ בודקים במילון אם כותבים cial או tial.
+
 ### איך בוחרים בין able לבין ible
+
+**פרק** · able או ible
 
 **מלמד גם** · איות: סיומות ומילים נפוצות
 
@@ -2129,13 +2274,22 @@ These bonds y___ld a small profit, but many investors perc___ve them as risky.
 
 > applicable · inevitable ✓
 
-**נסה עכשיו.** השלם כל מילה ב-able או ב-ible, ורק אז פתח את התשובה:
+**נסה עכשיו.** מה חסר בכל מילה?
 
 > afford___
 
+- [x] able
+- [ ] ible
+
 > elig___
 
+- [ ] able
+- [x] ible
+
 > depend___
+
+- [x] able
+- [ ] ible
 
 <details>
 <summary>הצג תשובה</summary>
@@ -2150,7 +2304,11 @@ These bonds y___ld a small profit, but many investors perc___ve them as risky.
 
 </details>
 
+**לזכור** · מורידים את הסיומת. אם נשארה מילה שלמה, גם אחרי שמחזירים e, כותבים בדרך כלל able. אם לא, כותבים בדרך כלל ible. מילים כמו responsible זוכרים בעל פה.
+
 ### סופי מילים באיות האמריקאי
+
+**פרק** · סופים אמריקאיים
 
 **מלמד** · איות: סיומות ומילים נפוצות
 
@@ -2210,13 +2368,22 @@ These bonds y___ld a small profit, but many investors perc___ve them as risky.
 
 השאלה איך נשמע סוף המילה לא עוזרת במילים כמו color, וגם לא במילים center או defense. אי אפשר לדעת לפי הצליל איך לכתוב את הסופים שלהן. לכן זוכרים את המילים שבטבלה כמו שהן, ובמילה חדשה בודקים במילון.
 
-**נסה עכשיו.** בחר את המילה המתאימה לכל משפט, ורק אז פתח את התשובה:
+**נסה עכשיו.** מה מתאים בכל משפט?
 
-> We ___ you to sign only after the bank approves. (advise / advice)
+> We ___ you to sign only after the bank approves.
 
-> Thank you for your quick ___. (advise / advice)
+- [x] advise
+- [ ] advice
 
-> Please organ___ the files by date. (ize / ise)
+> Thank you for your quick ___.
+
+- [ ] advise
+- [x] advice
+
+> Please organ___ the files by date.
+
+- [x] ize
+- [ ] yze
 
 <details>
 <summary>הצג תשובה</summary>
@@ -2227,11 +2394,15 @@ These bonds y___ld a small profit, but many investors perc___ve them as risky.
 
 > Please ==organize== the files by date. ✓
 
-במשפט על אישור הבנק אנחנו מייעצים לך, וזו פעולה, ולכן כותבים advise, עם s. במשפט התודה מודים על העצה, וזה דבר, ולכן כותבים advice, עם c. במשפט על הקבצים הסוף של המילה נשמע ׳אַייז׳, והמילה organize לא נמצאת ברשימת המילים שנכתבות ise. לכן כותבים ize.
+במשפט על אישור הבנק אנחנו מייעצים לך, וזו פעולה, ולכן כותבים advise, עם s. במשפט התודה מודים על העצה, וזה דבר, ולכן כותבים advice, עם c. במשפט על הקבצים הסוף של המילה נשמע ׳אַייז׳, והמילה organize לא נמצאת בין המילים שזוכרים בנפרד, כמו analyze או advise. לכן כותבים ize.
 
 </details>
 
+**לזכור** · כשסוף המילה נשמע ׳אַייז׳, כותבים בדרך כלל ize, אבל מילים כמו advise נכתבות ise, ו-analyze נכתבת yze. המילה advise היא הפעולה, והמילה advice היא הדבר.
+
 ### מילים דומות שבודק האיות מפספס
+
+**פרק** · מילים דומות
 
 **מלמד** · איות: מילים דומות
 
@@ -2249,6 +2420,14 @@ These bonds y___ld a small profit, but many investors perc___ve them as risky.
 | counsel | עורך דין, ייעוץ | council: מועצה |
 | statute | חוק | statue: פסל |
 | precede | לבוא לפני | proceed: להמשיך |
+
+**לזכור** · בודק האיות לא תמיד מסמן מילה אמיתית שלא מתאימה למשמעות. לכן מילים דומות, כמו lose ו-loose, בודקים לבד.
+
+### זוגות של מילים שקל להחליף
+
+**פרק** · affect או effect
+
+**מלמד גם** · איות: מילים דומות
 
 #### ההבדל בין affect לבין effect
 
@@ -2287,11 +2466,17 @@ These bonds y___ld a small profit, but many investors perc___ve them as risky.
 
 במשפט הזה, אם מחליפים את its ב-it is או ב-it has, המשפט לא הגיוני. מדובר בחברות הבנות של החברה, ולכן כותבים its, ״שלה״.
 
-**נסה עכשיו.** בחר את המילה המתאימה לכל משפט, ורק אז פתח את התשובה:
+**נסה עכשיו.** איזו מילה מתאימה בכל משפט?
 
-> The firm changed ___ name last year. (its / it's)
+> The firm changed ___ name last year.
 
-> The new rule will ___ all tenants. (affect / effect)
+- [ ] it's
+- [x] its
+
+> The new rule will ___ all tenants.
+
+- [x] affect
+- [ ] effect
 
 <details>
 <summary>הצג תשובה</summary>
@@ -2304,7 +2489,11 @@ These bonds y___ld a small profit, but many investors perc___ve them as risky.
 
 </details>
 
+**לזכור** · ״להשפיע״ הוא affect, ו״השפעה״ היא effect. המילה its אומרת ״שלו״ או ״שלה״. כותבים it's רק כשאפשר לקרוא it is או it has.
+
 ### שגרת הגהה לפני שליחה
+
+**פרק** · הגהה לפני שליחה
 
 בודק האיות לא תופס את כל הטעויות, ולכן לפני ששולחים מייל עוברים עליו בשישה שלבים קבועים. כך תופסים גם טעויות איות, וגם את סוגי הטעויות שלמדת בשיעורים הקודמים בקורס.
 
@@ -2314,6 +2503,8 @@ These bonds y___ld a small profit, but many investors perc___ve them as risky.
 - שלב 4: קוראים פעם נוספת רק בשביל הפעלים. לכל פועל בהווה שואלים מי הנושא, ובודקים אם הפועל צריך s.
 - שלב 5: בכל צירוף של פועל ושם עצם, מתחילים משם העצם, שואלים איזה פועל בא איתו באנגלית, ובודקים שזה הפועל שכתבת. למשל, אם כתבת decision, הפועל שבא איתו הוא make, ולא do.
 - שלב 6: קוראים לאט, משפט אחרי משפט. שמות, סכומים ותאריכים בודקים מול המקור.
+
+**לזכור** · לפני שליחה בודקים את שפת בודק האיות ומריצים אותו. אחר כך בודקים לבד מילים דומות, פעלים וצירופים, ולבסוף קוראים לאט ומשווים שמות, סכומים ותאריכים למקור.
 
 ### דוגמה מודרכת
 

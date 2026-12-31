@@ -54,6 +54,8 @@
 
 ### שני החלקים של משפט ״אם״
 
+**פרק** · שני החלקים
+
 כדי לדעת איזו צורה כותבים בכל מקום במשפט ״אם״, צריך קודם להבחין בין שני החלקים שלו:
 
 - התנאי הוא החלק שמתחיל ב-if. הוא אומר מה צריך לקרות.
@@ -65,7 +67,11 @@
 
 אבל התנאי יכול לתאר גם משהו שלא קורה, ושאנחנו רק מדמיינים. בעברית אומרים במצב כזה ״אילו״ ו״היינו״. באנגלית הפועל משתנה בשני החלקים: בתנאי כותבים עבר, ובתוצאה כותבים would.
 
+**לזכור** · בתנאי שבאמת יכול לקרות כותבים הווה, ובתוצאה will. במשפט ״אילו״, על משהו שרק מדמיינים, כותבים בתנאי עבר, ובתוצאה would.
+
 ### איך כותבים משפט ״אילו״
+
+**פרק** · משפט ״אילו״
 
 אין לנו מספיק זמן, ולכן אנחנו לא בודקים כל סעיף:
 
@@ -101,11 +107,17 @@
 
 ייתכן שהנמען באמת קיבל את המייל בטעות. המשפט לא מדמיין, ולכן גם אין בו would. את משפט ״אילו״ מזהים לפי שני החלקים יחד: עבר בתנאי, ו-would בתוצאה.
 
-**נסה עכשיו.** השלם את שני המשפטים, ורק אז פתח את התשובה:
+**נסה עכשיו.** איזו צורה מתאימה בכל משפט?
 
-> If I ___ in New York, I would visit you more often. (live)
+> If I ___ in New York, I would visit you more often.
 
-> If we ___ more staff, we would finish faster. (have)
+- [ ] live
+- [x] lived
+
+> If we ___ more staff, we would finish faster.
+
+- [x] had
+- [ ] have
 
 <details>
 <summary>הצג תשובה</summary>
@@ -118,7 +130,11 @@
 
 </details>
 
+**לזכור** · במשפט ״אילו״ הפועל בעבר לא מספר מה קרה. הוא אומר שזה לא המצב האמיתי, או שרק מעלים רעיון.
+
 ### הביטוי ״אילו הייתי במקומך״
+
+**פרק** · ״אילו הייתי במקומך״
 
 כך נותנים עצה באנגלית:
 
@@ -134,7 +150,11 @@
 
 > If the office ==were== closer, I would walk to work. ✓
 
+**לזכור** · כשהפועל במשפט ״אילו״ הוא be, כותבים בתנאי were ולא was, גם אחרי I, גם אחרי he ו-she, וגם אחרי שם של דבר אחד.
+
 ### באיזה חלק כותבים would
+
+**פרק** · באיזה חלק כותבים would
 
 **מלמד גם** · תנאי: will, would או would have
 
@@ -164,11 +184,17 @@
 
 שני המשפטים האלה לא מדמיינים שום מצב. הם רק פונים אל הנמען בנימוס, ולכן would יכול לבוא בהם אחרי if. לעומת זאת, במשפט ״אילו״, שמדמיין משהו שאינו המצב, would נשאר בתוצאה.
 
-**נסה עכשיו.** השלם את התנאי בכל משפט, ורק אז פתח את התשובה:
+**נסה עכשיו.** איזו צורה מתאימה בתנאי של כל משפט?
 
-> If the buyer ___ the price, we would sign today. (pay)
+> If the buyer ___ the price, we would sign today.
 
-> If I ___ you, I would call the bank first. (be)
+- [ ] would pay
+- [x] paid
+
+> If I ___ you, I would call the bank first.
+
+- [x] were
+- [ ] would be
 
 <details>
 <summary>הצג תשובה</summary>
@@ -183,7 +209,11 @@
 
 </details>
 
+**לזכור** · במשפט ״אילו״ המילה would באה רק בתוצאה, ולא בחלק שמתחיל ב-if. רק בבקשה מנומסת, כמו if you would like, היא באה אחרי if.
+
 ### איך בוחרים את צורת התנאי
+
+**פרק** · איך בוחרים
 
 עכשיו אתה מכיר שני סוגים של תנאי: תנאי שבאמת יכול לקרות, ותנאי שרק מדמיינים. כדי לדעת איזו צורה לכתוב בתנאי, צריך לדעת באיזה מהם מדובר.
 
@@ -221,11 +251,28 @@
 
 אם הדבר באמת יכול לקרות, כותבים הווה בתנאי ו-will בתוצאה. אם רק מדמיינים אותו, כותבים עבר בתנאי ו-would בתוצאה.
 
-**נסה עכשיו.** הסתכל על התוצאה, והשלם את התנאי:
+לפני השאלה הזאת צריך לבדוק אם התנאי מדבר על משהו שאולי כבר קרה. זה הסדר המלא. הוא לא מתאים לבקשה מנומסת, שבה would יכול לבוא גם אחרי if:
 
-> If the client ___ the offer, we will close the deal this week. (accept)
+```path
+1. האם התנאי מדבר על משהו שאולי כבר קרה?
+   כן: עבר רגיל בתנאי, שבאמת מספר על העבר. התוצאה נכתבת לפי הזמן שלה, למשל עם will.
+   לא: ממשיכים
+2. האם זה באמת יכול לקרות, ולא רק רעיון שמעלים בזהירות?
+   כן: הווה בתנאי, ו-will בתוצאה.
+   לא: עבר בתנאי, ו-would בתוצאה.
+```
 
-> If the client ___ the offer, we would close the deal this week. (accept)
+**נסה עכשיו.** הסתכל על התוצאה. איזו צורה מתאימה בתנאי?
+
+> If the client ___ the offer, we will close the deal this week.
+
+- [ ] would accept
+- [x] accepts
+
+> If the client ___ the offer, we would close the deal this week.
+
+- [x] accepted
+- [ ] accepts
 
 <details>
 <summary>הצג תשובה</summary>
@@ -239,6 +286,8 @@
 כשבתוצאה כתוב would, הלקוח לא מקבל את ההצעה, ואנחנו רק מדמיינים שהוא מקבל אותה. לכן בתנאי כותבים עבר, accepted.
 
 </details>
+
+**לזכור** · כשהדבר באמת יכול לקרות, כותבים הווה בתנאי ו-will בתוצאה. כשרק מדמיינים אותו, או מעלים רעיון בזהירות, כותבים עבר בתנאי ו-would בתוצאה.
 
 ### דוגמה מודרכת
 
@@ -584,6 +633,8 @@ If we had a branch in London, we would handle the case there.
 
 ### הצורה השלישית של הפועל
 
+**פרק** · הצורה השלישית
+
 כדי לכתוב משפט ״אילו״ על העבר, צריך את הצורה השלישית של הפועל, שלמדנו בשיעור 10. לכל פועל באנגלית יש שלוש צורות: הצורה הבסיסית, העבר, והצורה השלישית.
 
 | הצורה הבסיסית | עבר | הצורה השלישית |
@@ -602,7 +653,11 @@ If we had a branch in London, we would handle the case there.
 
 </details>
 
+**לזכור** · לכל פועל יש צורה בסיסית, עבר וצורה שלישית, למשל go, אחריה went ואחריה gone. במשפט ״אילו״ על העבר משתמשים בצורה השלישית.
+
 ### איך כותבים ״אילו״ על העבר
+
+**פרק** · ״אילו״ על העבר
 
 **מלמד** · if על משהו שלא קרה: איזו צורה
 
@@ -634,7 +689,11 @@ If we had a branch in London, we would handle the case there.
 
 לעומת זאת, במשפטים של השיעור הזה הצורה הזאת באה אחרי if, ויש לה משמעות של ״אילו״. היא מתארת עבר דמיוני, ולא מה שקרה באמת.
 
+**לזכור** · על משהו שלא קרה בעבר כותבים בתנאי had, ובתוצאה would have, ואחרי שניהם הצורה השלישית. כל חלק אומר את ההפך ממה שקרה.
+
 ### באיזה חלק כותבים would
+
+**פרק** · באיזה חלק כותבים would
 
 **מלמד גם** · if על משהו שלא קרה: איזו צורה
 
@@ -650,7 +709,7 @@ If we had a branch in London, we would handle the case there.
 
 **נסה עכשיו.** הלקוח לא ביקש מאיתנו, ולכן לא בדקנו את חוזה השכירות.
 
-השלם את שני החלקים בצורות המתאימות של הפעלים שבסוגריים, ורק אז פתח את התשובה.
+השלם את שני החלקים בצורות המתאימות של הפעלים שבסוגריים.
 
 > If the client ___ us, we ___ the lease. (ask / check)
 
@@ -663,7 +722,11 @@ If we had a branch in London, we would handle the case there.
 
 </details>
 
+**לזכור** · גם במשפט ״אילו״ על העבר, would have באה רק בתוצאה. בחלק שמתחיל ב-if כותבים had ואחריו את הצורה השלישית.
+
 ### שלושה סוגים של משפט ״אם״
+
+**פרק** · שלושה סוגים
 
 **מלמד** · תנאי: will, would או would have
 
@@ -697,13 +760,22 @@ If we had a branch in London, we would handle the case there.
 
 > If the flight ==had landed== on time, we ==would have attended== the meeting. ✓
 
-**נסה עכשיו.** הסתכל על התוצאה, והשלם את התנאי:
+**נסה עכשיו.** הסתכל על התוצאה. איזו צורה מתאימה בתנאי?
 
-> If the client ___ the offer, we will close the deal this week. (accept)
+> If the client ___ the offer, we will close the deal this week.
 
-> If I ___ in New York, I would visit you more often. (live)
+- [ ] had accepted
+- [x] accepts
 
-> If you ___ me, I would have helped. (ask)
+> If I ___ in New York, I would visit you more often.
+
+- [x] lived
+- [ ] live
+
+> If you ___ me, I would have helped.
+
+- [ ] asked
+- [x] had asked
 
 <details>
 <summary>הצג תשובה</summary>
@@ -720,7 +792,11 @@ If we had a branch in London, we would handle the case there.
 
 </details>
 
+**לזכור** · כשהתנאי והתוצאה מדברים על אותו זמן, התוצאה מראה איזה תנאי מתאים: עם will כותבים בתנאי הווה, עם would עבר, ועם would have כותבים had ואחריו את הצורה השלישית.
+
 ### כשהתנאי והתוצאה בזמנים שונים
+
+**פרק** · זמנים שונים
 
 **מלמד גם** · תנאי: will, would או would have | if על משהו שלא קרה: איזו צורה
 
@@ -742,9 +818,12 @@ If we had a branch in London, we would handle the case there.
 
 התנאי מתאר איזה אדם השותף הוא, גם היום, ולכן הפועל be כתוב בו בעבר. כמו בשיעור 20, במשפט ״אילו״ כותבים were גם אחרי he. התוצאה מדברת על קריאה שלא קרתה בעבר, ולכן כותבים בה would have read.
 
-**נסה עכשיו.** השלם את התנאי, ורק אז פתח את התשובה:
+**נסה עכשיו.** איזו צורה מתאימה בתנאי?
 
-> If I ___ Spanish as a child, I would speak it well today. (learn)
+> If I ___ Spanish as a child, I would speak it well today.
+
+- [ ] learned
+- [x] had learned
 
 <details>
 <summary>הצג תשובה</summary>
@@ -785,6 +864,8 @@ If we had a branch in London, we would handle the case there.
 בכל זוג, המילה המסומנת עוברת לתחילת המשפט, והמילה if נעלמת.
 
 </details>
+
+**לזכור** · כשהתנאי מדבר על זמן אחד והתוצאה על זמן אחר, בוחרים את הצורה של כל חלק בנפרד, לפי הזמן שהוא מדבר עליו.
 
 ### דוגמה מודרכת
 
@@ -1179,6 +1260,8 @@ If the expert had not reviewed the figures, the company would have signed.
 
 ### שלושה מצבים של משאלה ותקווה
 
+**פרק** · משאלה על עכשיו
+
 יש שלושה מצבים שבהם כותבים ״הלוואי״ או ״אני מקווה״, ולכל אחד מהם צורה משלו. במשאלה ובחרטה כותבים wish, ועל משהו שעוד יכול לקרות כותבים hope:
 
 | המצב | המשפט |
@@ -1187,7 +1270,7 @@ If the expert had not reviewed the figures, the company would have signed.
 | חרטה על משהו שכבר קרה | I wish we ==hadn't signed== that lease. ✓ |
 | משהו שעוד יכול לקרות | I ==hope== the bank agrees. ✓ |
 
-#### 1. משאלה על המצב עכשיו
+#### משאלה על המצב עכשיו
 
 **מלמד גם** · wish: איזו צורה
 
@@ -1223,7 +1306,11 @@ If the expert had not reviewed the figures, the company would have signed.
 
 > I wish I ==lived== closer to the office. ✓
 
-#### 2. חרטה על משהו שכבר קרה
+**לזכור** · במשאלה על המצב עכשיו כותבים אחרי wish עבר פשוט, ועם הפועל be כותבים were. כשמתלוננים על מה שמישהו אחר עושה, כותבים would.
+
+### חרטה על משהו שכבר קרה
+
+**פרק** · חרטה על העבר
 
 **מלמד גם** · wish: איזו צורה
 
@@ -1241,11 +1328,17 @@ If the expert had not reviewed the figures, the company would have signed.
 - לא התקשרתי אליה אתמול, וחבל. לכן כותבים had called, בלי שלילה.
 - כתבתי את המייל, וחבל. לכן כותבים hadn't written, בשלילה. הצורה השלישית של write היא written, ולא wrote.
 
-**נסה עכשיו.** השלם בכל משפט את הצורה המתאימה של הפועל שבסוגריים, ורק אז פתח את התשובה:
+**נסה עכשיו.** איזו צורה מתאימה בכל משפט?
 
-> Our office is too small. I wish we ___ a bigger office. (have)
+> Our office is too small. I wish we ___ a bigger office.
 
-> The buyer found another apartment. I wish we ___ his offer last month. (accept)
+- [x] had
+- [ ] had had
+
+> The buyer found another apartment. I wish we ___ his offer last month.
+
+- [ ] accepted
+- [x] had accepted
 
 <details>
 <summary>הצג תשובה</summary>
@@ -1260,9 +1353,15 @@ If the expert had not reviewed the figures, the company would have signed.
 
 </details>
 
-#### 3. כשמשהו עוד יכול לקרות
+**לזכור** · בחרטה על העבר כותבים אחרי wish את had ואחריו את הצורה השלישית. המשפט אומר את ההפך ממה שקרה.
 
-כשמשהו עוד יכול לקרות, ואתה מקווה שיקרה, כותבים hope, ״אני מקווה״, ולא wish. רק כשמתלוננים שהדבר לא קורה עכשיו, כמו במשפט על הבנק שלא עונה, כותבים wish ואחריו would.
+### כשמשהו עוד יכול לקרות
+
+**פרק** · תקווה
+
+כשמשהו עוד יכול לקרות, ואתה מקווה שיקרה, כותבים hope, ״אני מקווה״, ולא wish. רק כשמתלוננים שהדבר לא קורה עכשיו, כותבים wish ואחריו would. למשל, הבנק לא עונה, ואתה מתלונן על כך:
+
+> I wish the bank would reply. ✓
 
 במשאלה העבר אומר ״זה לא המצב״. בתקווה אין צורך בעבר כזה, כי עוד לא ידוע מה המצב יהיה. לכן אחרי hope כותבים את הפועל בזמן האמיתי שלו, כלומר בזמן שמתאים לאירוע עצמו. כמו בכל משפט אחר, כותבים עבר על מה שקרה, הווה על מה שקורה, ועתיד על מה שעוד יקרה.
 
@@ -1280,7 +1379,11 @@ If the expert had not reviewed the figures, the company would have signed.
 
 הפגישה כבר הייתה, ולכן כתוב went. אבל אני עוד לא יודע איך היא עברה, ולכן כותבים hope, ולא wish.
 
-#### איך בוחרים בין wish לבין hope
+**לזכור** · כשמשהו עוד יכול לקרות, או שכבר קרה ועוד לא ידוע איך נגמר, כותבים hope. הפועל שאחריו בא בזמן שמתאים לאירוע: עבר על מה שכבר היה, והווה או עתיד על מה שעוד יקרה.
+
+### איך בוחרים בין wish לבין hope
+
+**פרק** · wish או hope
 
 **מלמד** · wish: איזו צורה
 
@@ -1296,29 +1399,17 @@ If the expert had not reviewed the figures, the company would have signed.
 
 > I wish the bank would reply. ✓
 
-#### מתי אין עבר אחרי wish
-
-שלוש השאלות שבטבלה מתאימות למשאלה, לחרטה ולתקווה. בשני מקרים אחרים כותבים wish בלי עבר אחריה: בברכה, וכשמיד אחריה בא to.
-
-בברכה, אחרי wish בא אדם, ואחריו הדבר שמאחלים לו. משפט כזה עלול להיראות שגוי, כי אין בו עבר. אבל הוא תקין לגמרי. העבר אחרי wish אומר ״זה לא המצב״, ומי שמברך לא מתכוון לומר זאת:
-
-> We wish you a pleasant holiday. ✓
-
-כך מזהים ברכה: מיד אחרי wish בא אדם, ואחריו הדבר שמאחלים לו, ולא פועל. במשפט שלמעלה האדם הוא you, והדבר שמאחלים לו הוא חג נעים.
-
-המקרה השני הוא משפט שבו מיד אחרי wish בא to ופועל. במשפט כזה המילה פירושה ״מבקש״ או ״רוצה״, בניסוח רשמי:
-
-> We wish to inform you that the hearing has been postponed. ✓
-
-גם המשפט הזה לא אומר ״זה לא המצב״. הכותב באמת רוצה להודיע שהדיון נדחה, ולכן אין עבר אחרי wish. במייל רגיל, פחות רשמי, כותבים במקומו:
-
-> We would like to inform you that the hearing has been postponed. ✓
-
-**נסה עכשיו.** השלם בכל משפט את המילה המתאימה, wish או hope:
+**נסה עכשיו.** איזו מילה מתאימה בכל משפט?
 
 > I ___ the meeting went well. I haven't heard from the client yet.
 
+- [ ] wish
+- [x] hope
+
 > I ___ I had more time to review the draft.
+
+- [x] wish
+- [ ] hope
 
 <details>
 <summary>הצג תשובה</summary>
@@ -1347,6 +1438,32 @@ If the expert had not reviewed the figures, the company would have signed.
 הוא סיפר לנו מאוחר מדי, וחבל. זו חרטה על משהו שכבר קרה, ולכן כתוב had told.
 
 </details>
+
+**לזכור** · כשהמשפט אומר ״זה לא המצב״, ״חבל שזה קרה״ או ״חבל שזה לא קרה״, כותבים wish. כשעוד לא ידוע מה יקרה או מה קרה, כותבים hope. על תלונה כותבים wish ואחריו would.
+
+### מתי אין עבר אחרי wish
+
+**פרק** · wish בלי עבר
+
+**מלמד גם** · wish: איזו צורה
+
+במשאלה ובחרטה, העבר אחרי wish אומר ״זה לא המצב״. בשני מקרים אחרים כותבים wish בלי עבר אחריה: בברכה, וכשמיד אחריה בא to.
+
+בברכה, אחרי wish בא אדם, ואחריו הדבר שמאחלים לו. משפט כזה עלול להיראות שגוי, כי אין בו עבר. אבל הוא תקין לגמרי, כי מי שמברך לא מתכוון לומר ״זה לא המצב״:
+
+> We wish you a pleasant holiday. ✓
+
+כך מזהים ברכה: מיד אחרי wish בא אדם, ואחריו הדבר שמאחלים לו, ולא פועל. במשפט שלמעלה האדם הוא you, והדבר שמאחלים לו הוא חג נעים.
+
+המקרה השני הוא משפט שבו מיד אחרי wish בא to ופועל. במשפט כזה המילה פירושה ״מבקש״ או ״רוצה״, בניסוח רשמי:
+
+> We wish to inform you that the hearing has been postponed. ✓
+
+גם המשפט הזה לא אומר ״זה לא המצב״. הכותב באמת רוצה להודיע שהדיון נדחה, ולכן אין עבר אחרי wish. במייל רגיל, פחות רשמי, כותבים במקומו:
+
+> We would like to inform you that the hearing has been postponed. ✓
+
+**לזכור** · בברכה, כמו ״אנו מאחלים לך חג נעים״, ובניסוח הרשמי wish to שפירושו ״מבקש״, אין עבר אחרי wish.
 
 ### דוגמה מודרכת
 
@@ -1783,6 +1900,8 @@ I wish our insurance covered this kind of damage.
 
 ### ״הגיע הזמן״ ו״הייתי מעדיף״ עם נושא
 
+**פרק** · כשכתוב מי יעשה
+
 **מלמד גם** · it's time ו-would rather: איזו צורה
 
 הביטוי it's time פירושו ״הגיע הזמן״. הביטוי would rather פירושו ״הייתי מעדיף״. עם I כותבים אותו בדרך כלל בקיצור, I'd rather. כאן I'd הוא קיצור של I would, ולא של I had.
@@ -1808,7 +1927,11 @@ I wish our insurance covered this kind of damage.
 
 > It's high time we ==paid== the invoice. ✓
 
+**לזכור** · כשמיד אחרי it's time או אחרי would rather בא הנושא, הפועל שלו בא בעבר פשוט, אף שהפעולה עוד לא קרתה.
+
 ### ״הגיע הזמן״ ו״הייתי מעדיף״ בלי נושא
+
+**פרק** · כשלא כתוב מי יעשה
 
 לפעמים לא כתוב מיד אחרי ״הגיע הזמן״ או ״הייתי מעדיף״ מי יעשה את הפעולה. במקרה כזה הפועל לא בא בצורת עבר, והצורה שלו תלויה בביטוי:
 
@@ -1822,7 +1945,11 @@ I wish our insurance covered this kind of damage.
 | It's time ==we told== the client. ✓ | It's time ==to tell== the client. ✓ |
 | I'd rather ==you reviewed== the draft. ✓ | I'd rather ==review== the draft myself. ✓ |
 
+**לזכור** · כשלא בא נושא מיד אחרי הביטוי, הפועל לא בא בעבר. אחרי it's time כותבים to ופועל, ואחרי would rather כותבים את הפועל בלי to.
+
 ### איך בוחרים את צורת הפועל
+
+**פרק** · איך בוחרים
 
 **מלמד** · it's time ו-would rather: איזו צורה
 
@@ -1856,11 +1983,17 @@ I wish our insurance covered this kind of damage.
 
 </details>
 
-**נסה עכשיו.** השלם בכל משפט את הצורה המתאימה של הפועל שבסוגריים, ורק אז פתח את התשובה:
+**נסה עכשיו.** איזו צורה מתאימה בכל משפט?
 
-> It's time the client ___ whether to appeal. (decide)
+> It's time the client ___ whether to appeal.
 
-> I'd rather ___ the contract myself. (draft)
+- [ ] decides
+- [x] decided
+
+> I'd rather ___ the contract myself.
+
+- [x] draft
+- [ ] to draft
 
 <details>
 <summary>הצג תשובה</summary>
@@ -1890,7 +2023,11 @@ I wish our insurance covered this kind of damage.
 
 </details>
 
+**לזכור** · אחרי it's time ואחרי would rather בודקים מה בא מיד. אם בא הנושא, הפועל שלו בא בעבר. אם לא, כותבים אחרי it's time את to ופועל, ואחרי would rather את הפועל בלי to.
+
 ### איך מנסחים בקשה מנומסת
+
+**פרק** · בקשה מנומסת
 
 **מלמד** · בקשה מנומסת: איזו צורה
 
@@ -1950,7 +2087,7 @@ I wish our insurance covered this kind of damage.
 
 > I was wondering if ==you could== send it today. ✓
 
-**נסה עכשיו.** בכל משפט יש טעות אחת. נסה לתקן, ורק אז פתח את התשובה:
+**נסה עכשיו.** בכל משפט יש טעות אחת. נסח לעצמך את התיקון.
 
 > I would like discuss the terms with you. ✗
 
@@ -1968,6 +2105,8 @@ I wish our insurance covered this kind of damage.
 במשפט על השיחה אתה שואל בעדינות אם יש לנמען זמן. זו שאלה בתוך משפט אחר, ולכן המילים באות בסדר של משפט רגיל: קודם you, ואחריו had.
 
 </details>
+
+**לזכור** · בקשה נשמעת מנומסת יותר עם could או עם would, ועם הפתיחה I was wondering if לפני מה שמבקשים. אחרי would like כותבים to ופועל, או את הדבר שמבקשים.
 
 ### דוגמה מודרכת
 
