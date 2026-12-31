@@ -45,7 +45,7 @@
               "id": "b",
               "text": "פירושו ״המספר של הלקוחות״, והוא מדבר על מספר אחד.",
               "valid": false,
-              "feedback": "זה הפירוש של צירוף אחר, שמתחיל במילה the. כאן כתוב a לפני number, ולכן הצירוף פירושו ״כמה״. מי שהתלוננו הם הלקוחות, ולא מספר, ולכן המשפט מדבר על הלקוחות עצמם."
+              "feedback": "״המספר של הלקוחות״ הוא הפירוש של צירוף אחר, the number of. במשפט על הלקוחות כתוב a לפני number, ולכן הצירוף פירושו ״כמה״. מי שהתלוננו הם הלקוחות, ולא מספר, ולכן המשפט מדבר על הלקוחות עצמם."
             },
             {
               "id": "c",
@@ -76,7 +76,7 @@
           "id": "s2",
           "kind": "open",
           "prompt": "כתוב שני משפטים באנגלית למייל ללקוח, אחרי ישיבת הדירקטוריון. בשני המשפטים בחר בין has לבין have, ואחרי כל משפט כתוב בעברית איזו מילה קבעה את הבחירה.\n\nאפשר להיעזר במילים האלה: director, receive the draft, ask for changes.\n\n1. איך תספר שכל אחד מהדירקטורים קיבל את הטיוטה? השתמש בצירוף each of.\n2. איך תספר שכמה דירקטורים ביקשו שינויים? השתמש בצירוף a number of.",
-          "model": "Each of the directors has received the draft.\n\nכל אחד מהדירקטורים קיבל את הטיוטה לחוד, ולכן has. את זה קבעה המילה each.\n\nA number of directors have asked for changes.\n\nהצירוף פירושו ״כמה״, והמשפט מדבר על הדירקטורים עצמם, ולכן have. את זה קבעה המילה a שלפני number.",
+          "model": "1. Each of the directors has received the draft.\n\nכל אחד מהדירקטורים קיבל את הטיוטה לחוד, ולכן has. את זה קבעה המילה each.\n\n2. A number of directors have asked for changes.\n\nהצירוף פירושו ״כמה״, והמשפט מדבר על הדירקטורים עצמם, ולכן have. את זה קבעה המילה a שלפני number.",
           "rubric": [
             "במשפט עם each of הפועל ביחיד, has, אף שאחרי of בא שם ברבים.",
             "במשפט עם a number of הפועל ברבים, have, כי הוא מתאים למילה שבאה אחרי of.",
@@ -157,7 +157,7 @@
           "id": "s2",
           "kind": "open",
           "prompt": "כתוב מייל קצר באנגלית ללקוח ששוכר משרד ורוצה לעזוב אותו. כתוב משפט אחד לכל סעיף, ובכל משפט בחר את פועל העזר שמתאים למשמעות.\n\nאפשר להיעזר במילים האלה: under clause 6, the Tenant, the Landlord, give 60 days' notice, send the notice, a draft of the notice.\n\n1. איך תכתוב שלפי סעיף 6 השוכר חייב לתת לבעל הבית הודעה 60 יום מראש?\n2. איך תמליץ ללקוח לשלוח את ההודעה השבוע?\n3. איך תודיע לו שמחר תשלח לו טיוטה של ההודעה?",
-          "model": "Under clause 6, the Tenant shall give the Landlord 60 days' notice.\n\nIn my view, you should send the notice this week.\n\nWe will send you a draft of the notice tomorrow.",
+          "model": "1. Under clause 6, the Tenant shall give the Landlord 60 days' notice.\n\n2. In my view, you should send the notice this week.\n\n3. We will send you a draft of the notice tomorrow.",
           "rubric": [
             "במשפט שמוסר את הסעיף כתבת shall, או must, כי הוא מטיל חובה על השוכר.",
             "במשפט שבו אתה ממליץ ללקוח כתבת should, או ניסוח אחר של המלצה, ולא shall.",
@@ -204,7 +204,7 @@
           "id": "s2",
           "kind": "open",
           "prompt": "כתוב שני משפטים באנגלית למייל ללקוח. בכל משפט צריך להיות נושא ארוך, עם תוספת בין הנושא לבין הפועל, והפועל be בזמן הווה.\n\nאפשר להיעזר במילים האלה: draft, agreement, the buyer's lawyers, send, incomplete, terms, loan, the bank, offer, clear.\n\n1. איך תכתוב באנגלית שהטיוטה של ההסכם, שעורכי הדין של הקונה שלחו אתמול, לא שלמה?\n2. איזו מילה קבעה את צורת הפועל במשפט על הטיוטה? הסבר בעברית.\n3. איך תכתוב באנגלית שהתנאים של ההלוואה, שהבנק הציע, ברורים?\n4. איזו מילה קבעה את צורת הפועל במשפט על תנאי ההלוואה? הסבר בעברית.",
-          "model": "The draft of the agreement that the buyer's lawyers sent yesterday is incomplete.\n\nהמילה draft קבעה את הפועל. מה שלא שלם הוא הטיוטה, טיוטה אחת, ולכן is.\n\nThe terms of the loan that the bank offered are clear.\n\nהמילה terms קבעה את הפועל. מה שברור הם התנאים, כמה דברים, ולכן are.",
+          "model": "1. The draft of the agreement that the buyer's lawyers sent yesterday is incomplete.\n\n2. המילה draft קבעה את הפועל. מה שלא שלם הוא הטיוטה, טיוטה אחת, ולכן is.\n\n3. The terms of the loan that the bank offered are clear.\n\n4. המילה terms קבעה את הפועל. מה שברור הם התנאים, כמה דברים, ולכן are.",
           "rubric": [
             "במשפט הראשון כתבת is, כי הנושא הוא הטיוטה, טיוטה אחת, ולא עורכי הדין.",
             "במשפט השני כתבת are, כי הנושא הוא התנאים, ולא הבנק או ההלוואה.",

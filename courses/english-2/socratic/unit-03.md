@@ -71,8 +71,8 @@
         {
           "id": "s2",
           "kind": "open",
-          "prompt": "כתוב שני משפטים באנגלית למייל ללקוח.\n\nאפשר להיעזר במילים האלה: pay the deposit, transfer the shares, the buyer.\n\n1. איך תכתוב שהפיקדון שולם אתמול?\n2. איך תכתוב שהמניות יועברו לקונה מחר?\n3. איזו מילה או איזה צירוף מראים את הזמן בכל אחד משני המשפטים? ענה בעברית.",
-          "model": "The deposit was paid yesterday. The shares will be transferred to the buyer tomorrow.\n\nבמשפט הראשון המילה was מראה שהתשלום היה בעבר. במשפט השני המילה will, שבאה לפני be, מראה שההעברה תהיה בעתיד.",
+          "prompt": "כתוב שני משפטים באנגלית למייל ללקוח.\n\nאפשר להיעזר במילים האלה: pay the deposit, transfer the shares, the buyer.\n\n1. איך תכתוב שהפיקדון שולם אתמול?\n2. איך תכתוב שהמניות יועברו לקונה מחר?\n3. איזו מילה בצורת הפועל מראה את הזמן בכל אחד משני המשפטים? ענה בעברית.",
+          "model": "1. The deposit was paid yesterday.\n\n2. The shares will be transferred to the buyer tomorrow.\n\n3. במשפט הראשון המילה was מראה שהתשלום היה בעבר. במשפט השני המילה will, שבאה לפני be, מראה שההעברה תהיה בעתיד.",
           "rubric": [
             "בשני המשפטים יש צורה של be, כי הפיקדון והמניות לא עושים את הפעולה בעצמם.",
             "במשפט על הפיקדון כתוב was, ובמשפט על המניות כתוב will be.",
@@ -149,7 +149,7 @@
           "id": "s2",
           "kind": "open",
           "prompt": "לתיאור העובדות בתיק צריך לכתוב את הדבר הזה: הלקוח הגיש את התביעה ביוני, אבל כשהוא הגיש אותה, החברה כבר חילקה את כל הכסף לבעלי המניות.\n\nאפשר להיעזר במילים האלה: file the claim, distribute the money, shareholders.\n\n1. איך תכתוב את זה באנגלית, במשפט אחד?\n2. מהו הרגע בעבר שמשווים אליו במשפט שכתבת? ענה בעברית.",
-          "model": "When the client filed the claim in June, the company had already distributed all the money to its shareholders.\n\nהרגע בעבר הוא הגשת התביעה ביוני. החלוקה לבעלי המניות כבר הייתה גמורה ברגע הזה, ולכן היא מקבלת had.",
+          "model": "1. When the client filed the claim in June, the company had already distributed all the money to its shareholders.\n\n2. הרגע בעבר הוא הגשת התביעה ביוני. החלוקה לבעלי המניות כבר הייתה גמורה ברגע הזה, ולכן היא מקבלת had.",
           "rubric": [
             "הפעולה שקרתה קודם, החלוקה לבעלי המניות, כתובה עם had ואחריו הצורה השלישית, distributed.",
             "הגשת התביעה, שהיא הרגע שמשווים אליו, כתובה בעבר פשוט, filed, בלי had.",
@@ -223,7 +223,7 @@
           "id": "s2",
           "kind": "open",
           "prompt": "כתוב ללקוח, באנגלית, לוח זמנים של שני משפטים. כל משפט אומר מה כבר יהיה גמור כשהמועד יגיע.\n\nאפשר להיעזר במילים האלה: review the draft, transfer the shares, the buyer.\n\n1. איך תכתוב שעד יום רביעי נסיים לבדוק את הטיוטה?\n2. איך תכתוב שעד יום שישי המניות יועברו לקונה?\n3. מי עושה את הפעולה בכל אחד משני המשפטים, ואיך זה משפיע על צורת הפועל? ענה בעברית.",
-          "model": "By Wednesday, we will have reviewed the draft. By Friday, the shares will have been transferred to the buyer.\n\nבמשפט הראשון אנחנו בודקים את הטיוטה בעצמנו, ולכן אין been. במשפט השני המניות לא מעבירות את עצמן: מישהו מעביר אותן, ולכן כתוב been.",
+          "model": "1. By Wednesday, we will have reviewed the draft.\n\n2. By Friday, the shares will have been transferred to the buyer.\n\n3. במשפט הראשון אנחנו בודקים את הטיוטה בעצמנו, ולכן אין been. במשפט השני המניות לא מעבירות את עצמן: מישהו מעביר אותן, ולכן כתוב been.",
           "rubric": [
             "בכל משפט יש מועד עם המילה by, שפירושה ״עד״, למשל by Wednesday, בתחילת המשפט או בסופו.",
             "אחרי will have באה הצורה השלישית, reviewed במשפט הראשון ו-transferred במשפט השני.",
@@ -233,7 +233,7 @@
           "alternatives": [
             {
               "text": "We will review the draft by Wednesday, and the shares will be transferred to the buyer by Friday.",
-              "when": "גם זה נכון: כשיש by ואחריו תאריך, גם will רגיל תקין. המשפט הזה מתאר את הפעולות עצמן, ולא מה כבר יהיה גמור בכל מועד, ולכן אין בו been: במשפט על המניות כתוב be"
+              "when": "האנגלית תקינה, כי כשיש by ואחריו תאריך אפשר לכתוב גם will רגיל. אבל המשפט אומר מה נעשה, ולא מה כבר יהיה גמור במועד, כפי שביקשה המשימה. כדי לומר את זה כותבים will have"
             },
             {
               "text": "By Wednesday, we will have finished reviewing the draft. By Friday, the shares will have been transferred to the buyer.",
@@ -286,7 +286,7 @@
         "on": "done"
       },
       "purpose": "transfer",
-      "intro": "המשפט על המסמכים שהושמדו דיווח על משהו שכבר קרה, במבנה הקצר. עכשיו כתוב בעצמך שני דיווחים כאלה, על תביעה.",
+      "intro": "המשפט על המסמכים שהושמדו דיווח על משהו שכבר קרה, במבנה הקצר. עכשיו כתוב בעצמך שני דיווחים באותו מבנה, על תביעה.",
       "target": {
         "id": "en.reporting",
         "version": 1,
@@ -297,7 +297,7 @@
           "id": "s2",
           "kind": "open",
           "prompt": "כתוב באנגלית שני משפטים לדיווח ללקוח על תביעה. כתוב אותם במבנה הקצר שמתחיל במי שמדברים עליו, עם is alleged.\n\nאפשר להיעזר במילים האלה: the defendant, transfer the funds, a foreign account, negotiate with a new buyer.\n\n1. איך תדווח שנטען שהנתבע העביר את הכספים לחשבון בחו״ל בשנה שעברה?\n2. איך תדווח שנטען שהוא מנהל עכשיו משא ומתן עם קונה חדש?\n3. מה קבע בכל משפט את הצורה שאחרי to? ענה בעברית.",
-          "model": "The defendant is alleged to have transferred the funds to a foreign account last year. He is also alleged to be negotiating with a new buyer.\n\nבמשפט הראשון ההעברה קרתה לפני הטענה, ולכן כתוב to have, ואחריו הצורה השלישית. במשפט השני המשא ומתן מתנהל ממש עכשיו, ולכן כתוב to be, ואחריו הפועל עם ing.",
+          "model": "1. The defendant is alleged to have transferred the funds to a foreign account last year.\n\n2. He is also alleged to be negotiating with a new buyer.\n\n3. במשפט הראשון ההעברה קרתה לפני הטענה, ולכן כתוב to have, ואחריו הצורה השלישית. במשפט השני המשא ומתן מתנהל ממש עכשיו, ולכן כתוב to be, ואחריו הפועל עם ing.",
           "rubric": [
             "כל משפט מתחיל במי שמדברים עליו, הנתבע, ואחריו is alleged ו-to.",
             "במשפט על ההעברה כתוב to have, ואחריו הצורה השלישית, transferred.",

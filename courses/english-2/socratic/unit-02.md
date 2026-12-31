@@ -36,7 +36,7 @@
               "id": "b",
               "text": "לא. אחרי to חייב לבוא פועל.",
               "valid": false,
-              "feedback": "זה נכון רק כשה-to היא חלק מהפועל, כמו אחרי want. כאן המשפט תקין גם עם דבר, כי ״אנחנו מצפים לתשובה שלך״ הוא משפט שלם. לכן ה-to באה לפני דבר, ופועל שבא אחריה מקבל ing, בכל זמן שבו כותבים את הצירוף."
+              "feedback": "פועל חייב לבוא אחרי to רק כשה-to היא חלק מהפועל, כמו אחרי want. כאן המשפט תקין גם עם דבר, כי ״אנחנו מצפים לתשובה שלך״ הוא משפט שלם. לכן ה-to באה לפני דבר, ופועל שבא אחריה מקבל ing, בכל זמן שבו כותבים את הצירוף."
             }
           ]
         }
@@ -61,11 +61,11 @@
           "id": "s2",
           "kind": "open",
           "prompt": "זו פסקה ממייל ללקוח. חלק מהפעלים שבאים בה אחרי to כתובים נכון, וחלקם שגויים:\n\nWe are committed to protect your interests in this deal. In addition to review the lease, we agreed to check the loan terms.\n\n1. איך נראית הפסקה המתוקנת?\n2. איך החלטת אילו פעלים לשנות ואיזה פועל להשאיר? ענה בעברית, במשפט אחד או שניים.",
-          "model": "We are committed to protecting your interests in this deal. In addition to reviewing the lease, we agreed to check the loan terms.\n\nשיניתי את שני הפעלים הראשונים, כי ה-to שלפניהם באה לפני דבר. השארתי את check כמו שהוא, כי הוא בא אחרי agree, שהיא אחת מארבע המילים של הסכמה, זכות וחובה.",
+          "model": "1. We are committed to protecting your interests in this deal. In addition to reviewing the lease, we agreed to check the loan terms.\n\n2. שיניתי את שני הפעלים הראשונים, כי ה-to שלפניהם באה לפני דבר. השארתי את check כמו שהוא, כי הוא בא אחרי agree, שהיא אחת מארבע המילים של הסכמה, זכות וחובה.",
           "rubric": [
             "כתבתי protecting אחרי committed to, כי אפשר לשים שם דבר, והצירוף הזה אינו אחת מארבע המילים של הסכמה, זכות וחובה.",
             "כתבתי reviewing אחרי in addition to, כי גם שם ה-to באה לפני דבר.",
-            "השארתי את check כמו שהיא, ולא שיניתי אותה ל-checking.",
+            "השארתי את check כמו שהוא, ולא שיניתי אותו ל-checking.",
             "בהסבר כתבתי שמה שקובע הוא הצירוף שבא לפני to, ושאחרי agree הפועל בא כמו שהוא."
           ],
           "alternatives": [
@@ -134,7 +134,7 @@
           "id": "s2",
           "kind": "open",
           "prompt": "לקוח של המשרד עבר למערכת חדשה לחתימה על מסמכים. כתוב עליו באנגלית שלושה משפטים קצרים עם used to, ואחר כך הסבר בעברית את צורת הפועל.\n\nאפשר להיעזר במילים האלה: sign documents, on paper, online, the client's team, the CFO, work with the new system.\n\n1. מה הלקוח עשה פעם, והיום כבר לא? כתוב משפט באנגלית.\n2. מה הצוות של הלקוח כבר רגיל לעשות? כתוב משפט באנגלית.\n3. מה סמנכ״ל הכספים עדיין מתרגל לעשות? כתוב משפט באנגלית.\n4. מה קבע בכל משפט את הצורה של הפועל שאחרי to? ענה בעברית, במשפט אחד.",
-          "model": "Our client used to sign documents on paper.\n\nThe client's team is already used to signing documents online.\n\nThe CFO is still getting used to working with the new system.\n\nבכל משפט, מה שבא לפני used קבע את הצורה: כשאין לפניו צורה של ״להיות״ או של get, הפועל בא כמו שהוא, וכשיש לפניו is או getting, הפועל מקבל ing.",
+          "model": "1. Our client used to sign documents on paper.\n\n2. The client's team is already used to signing documents online.\n\n3. The CFO is still getting used to working with the new system.\n\n4. בכל משפט, מה שבא לפני used קבע את הצורה: כשאין לפניו צורה של ״להיות״ או של get, הפועל בא כמו שהוא, וכשיש לפניו is או getting, הפועל מקבל ing.",
           "rubric": [
             "במשפט הראשון אין צורה של ״להיות״ לפני used, והפועל שאחרי to בא כמו שהוא.",
             "במשפט השני יש לפני used צורה של ״להיות״, כמו is או are, והפועל שאחרי to מקבל ing.",
@@ -143,8 +143,8 @@
           ],
           "alternatives": [
             {
-              "text": "We used to send the client paper copies of every agreement.",
-              "when": "גם משפט על מה שהמשרד עשה פעם מתאים, כל עוד אין לפני used צורה של ״להיות״"
+              "text": "The client used to send us paper copies of every agreement.",
+              "when": "גם משפט על הרגל אחר של הלקוח בעבר מתאים, כל עוד אין לפני used צורה של ״להיות״"
             },
             {
               "text": "The CFO is slowly getting used to approving documents online.",
@@ -211,7 +211,7 @@
           "id": "s2",
           "kind": "open",
           "prompt": "בטיוטה של מייל כתוב:\n\nWe recommend the buyer to inspect the property before signing.\n\nהמשפט הזה לא תקין. תקן אותו בשתי דרכים, והסבר מה היה שגוי.\n\n1. איך תכתוב את המשפט כשהפועל נשאר recommend, ואחריו בא that?\n2. איך תכתוב את המשפט עם פועל אחר, שבא עם אדם ואחריו to?\n3. מה לא היה תקין בטיוטה? ענה בעברית, במשפט אחד.",
-          "model": "We recommend that the buyer inspect the property before signing.\n\nWe advise the buyer to inspect the property before signing.\n\nבטיוטה כתוב אחרי recommend אדם ואחריו to, אבל הפועל recommend לא בא במבנה כזה.",
+          "model": "1. We recommend that the buyer inspect the property before signing.\n\n2. We advise the buyer to inspect the property before signing.\n\n3. בטיוטה כתוב אחרי recommend אדם ואחריו to, אבל הפועל recommend לא בא במבנה כזה.",
           "rubric": [
             "בדרך הראשונה כתבתי that אחרי recommend, ואחריו את הקונה ואת הפועל.",
             "אחרי that כתבתי את הפועל כמו שהוא, בלי to ובלי s.",
@@ -225,7 +225,7 @@
             },
             {
               "text": "We recommend inspecting the property before signing.",
-              "when": "זה תקין, אבל כך לא כתוב במשפט מי יבדוק את הנכס. אם רצית להשאיר את הקונה במשפט, צריך that"
+              "when": "המשפט תקין, אבל לא כתוב בו מי יבדוק את הנכס, ואין בו that כמו שביקשה המשימה. כדי להשאיר את הקונה במשפט, כותבים that"
             }
           ]
         }
@@ -249,8 +249,8 @@
         {
           "id": "s2",
           "kind": "open",
-          "prompt": "כתוב באנגלית שני משפטים עם insist that, ששניהם עוסקים באותו שוכר.\n\nאפשר להיעזר במילים האלה: the landlord, the tenant, leave the apartment, owe rent.\n\n1. מה בעל הבית דורש שהשוכר יעשה? כתוב משפט באנגלית.\n2. מה השוכר טוען בתוקף שהוא נכון? כתוב משפט באנגלית.\n3. מה קבע בכל משפט את הצורה של הפועל שאחרי that? ענה בעברית, במשפט אחד.",
-          "model": "The landlord insists that the tenant leave the apartment by May 1.\n\nThe tenant insists that he owes no rent.\n\nבמשפט הראשון בעל הבית דורש שמשהו ייעשה, ולכן leave בא בצורת הבסיס, ובמשפט השני השוכר רק טוען מה נכון, ולכן owes נכתב כרגיל, עם s.",
+          "prompt": "כתוב באנגלית שני משפטים עם insist that, ששניהם עוסקים באותו שוכר.\n\nאפשר להיעזר במילים האלה: the landlord, the tenant, leave the apartment, owe rent.\n\n1. מה בעל הבית דורש שהשוכר יעשה? כתוב משפט באנגלית.\n2. מה השוכר טוען בתוקף בעניין שכר הדירה? כתוב משפט באנגלית.\n3. מה קבע בכל משפט את הצורה של הפועל שאחרי that? ענה בעברית, במשפט אחד.",
+          "model": "1. The landlord insists that the tenant leave the apartment by May 1.\n\n2. The tenant insists that he owes no rent.\n\n3. במשפט הראשון בעל הבית דורש שמשהו ייעשה, ולכן leave בא בצורת הבסיס, ובמשפט השני השוכר רק טוען מה נכון, ולכן owes נכתב כרגיל, עם s.",
           "rubric": [
             "הפועל insist עצמו מתאים לנושא שלו: insists בהווה, או insisted בעבר.",
             "במשפט של הדרישה, הפועל שאחרי that בא בצורת הבסיס, בלי s, אף שהשוכר הוא נושא ביחיד.",

@@ -136,7 +136,7 @@
         {
           "id": "s1",
           "kind": "choice",
-          "prompt": "למה כתוב accept, בלי s, אף שמדובר בלקוח אחד?",
+          "prompt": "למה במשפט הזה כתוב accept, בלי s, אף שמדובר בלקוח אחד?\n\nWe recommend that the client accept the offer.",
           "options": [
             {
               "id": "a",

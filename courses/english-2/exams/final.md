@@ -175,7 +175,7 @@ The hotel was not noisy at all. ___, it was the quietest place we stayed in all 
 - **א׳.** הצירוף הזה מציג צד אחר של העניין, כמו חיסרון מול יתרון. כאן שני המשפטים אומרים אותו דבר: במלון היה שקט.
 - **ב׳.** הצירוף הזה מוסיף עוד עובדה באותו כיוון, למשל שהמלון גם היה זול. כאן לא נוספת עובדה אחרת. השקט הוא ההפך של הרעיון שנדחה.
 - **ג׳.** נכון. המשפט הראשון דוחה את הרעיון שהמלון היה רועש. אחריו בא ההפך של הרעיון הזה: הוא היה המקום הכי שקט.
-- **ד׳.** המילה הזאת פירושה ״עם זאת״, והיא מתאימה כשהרעיון השני מושך לכיוון אחר. כאן המשפט השני רק מחזק את הראשון.
+- **ד׳.** המילה However פירושה ״עם זאת״, והיא מתאימה כשהרעיון השני מושך לכיוון אחר. כאן המשפט השני רק מחזק את הראשון.
 
 </details>
 
@@ -397,7 +397,7 @@ I don't know if the plumber ___ tomorrow, but if he ___, I'll ask him to check t
 
 בשורה 4 צריך removing. אחרי objected המילה to באה לפני דבר, ולכן הפועל שאחריה מקבל ing.
 
-בשורה 5 צריך whose. הכלב שייך לשכן, והמילה הזאת פירושה ״ששלו״.
+בשורה 5 צריך whose. הכלב שייך לשכן, והמילה whose פירושה ״ששלו״.
 
 </details>
 
@@ -575,7 +575,7 @@ The bus is slow, and it is often late. On the other hand, ___.
 
 **מיומנות** · wish: איזו צורה
 
-בחדר של דניאל בעבודה אין חלון. כוונת הדובר היא להביע משאלה על המצב היום. איזה משפט מתאים?
+בחדר של דניאל בעבודה אין חלון. דניאל רוצה להביע משאלה על המצב היום. איזה משפט מתאים?
 
 - א׳. I wish my office had a window.
 - ב׳. I wish my office had had a window.
@@ -775,7 +775,7 @@ The owner of the bakery is said to live above the shop.
 | 1. If the driver ___ more slowly last night, the accident would not have happened. (drive) | [had driven / had been driving] |
 | 2. We will cancel tomorrow's picnic unless the weather ___ by ten. (improve) | [improves / has improved] |
 | 3. Guests have the right to ___ their booking until Friday at noon. (change) | [change] |
-| 4. My wife would rather we ___ at home next weekend. (stay) | [stayed / were staying] |
+| 4. My wife would rather we ___ at home next weekend. (stay) | [stayed / were staying / stay] |
 | 5. The company ___ built our kitchen has changed its phone number. | [that / which] |
 
 <details>
@@ -787,7 +787,7 @@ The owner of the bakery is said to live above the shop.
 
 בשורה 3 צריך change. אחרי right, ״זכות״, הפועל שאחרי to בא כמו שהוא, בלי ing. זו אחת מארבע המילים של הסכמה, זכות וחובה.
 
-בשורה 4 צריך stayed. אחרי would rather בא מיד הנושא, we, ולכן הפועל בא בעבר פשוט, אף שהמשפט מדבר על סוף השבוע הבא. גם were staying מתקבל, כי גם זו צורת עבר.
+בשורה 4 צריך stayed. אחרי would rather בא מיד הנושא, we, ולכן הפועל בא בעבר פשוט, אף שהמשפט מדבר על סוף השבוע הבא. גם were staying מתקבל, כי גם זו צורת עבר. גם stay מתקבל, כצורה רשמית ונפוצה פחות.
 
 בשורה 5 צריך that או which. חברה היא גוף ולא אדם, ולכן לא כותבים עליה who. אין פסיק לפני התיאור, ולכן שתי המילים מתאימות.
 

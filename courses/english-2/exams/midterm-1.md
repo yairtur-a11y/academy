@@ -321,10 +321,10 @@ Dana used to work at night, but now she is used to the early shift.
 
 | משפט | התשובה |
 | --- | --- |
-| 1. The airline requires that every child under twelve ___ with an adult. (travel) | [travel / should travel] |
+| 1. The airline requires that every child under twelve ___ with an adult. (travel) | [travel / should travel / be traveling] |
 | 2. The wrong key has ___ to the new tenant, and he can't get in. (give) | [been given] |
 | 3. By the end of the month, the directors will have ___ a new manager. (choose) | [chosen] |
-| 4. Your packages left the warehouse this morning. They will ___ at your home by six. (arrive) | [arrive / be arriving] |
+| 4. Your packages left the warehouse this morning. They will ___ at your home by six. (arrive) | [arrive / be arriving / have arrived] |
 | 5. The singer is believed to ___ a house in Miami last month. (buy) | [have bought] |
 
 <details>
@@ -336,7 +336,7 @@ Dana used to work at night, but now she is used to the early shift.
 
 בשורה 3 צריך chosen. המנהלים בוחרים בעצמם, ולכן אחרי will have באה מיד הצורה השלישית, בלי been.
 
-בשורה 4 צריך arrive. חבילה מגיעה, ולא ״מגיעים אותה״. לכן המשפט פעיל, ואחרי will הפועל בא כמו שהוא. גם be arriving מתאים, אבל be arrived שגוי.
+בשורה 4 צריך arrive. חבילה מגיעה, ולא ״מגיעים אותה״. לכן המשפט פעיל, ואחרי will הפועל בא כמו שהוא. גם be arriving מתאים. אפשר גם לכתוב have arrived, ואז מדגישים שהחבילות כבר יהיו אצלך בשעה שש. לעומת זאת, be arrived שגוי.
 
 בשורה 5 צריך have bought. הקנייה הייתה בחודש שעבר, לפני שאומרים את המשפט. לכן אחרי to כותבים have, ואחריה את הצורה השלישית.
 

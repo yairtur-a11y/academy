@@ -70,7 +70,7 @@
         {
           "id": "s2",
           "kind": "open",
-          "prompt": "כתוב באנגלית שני משפטים קצרים למייל לעמית:\n\n1. איך תספר שהלקוח שהחברה שלו נמכרה בשבוע שעבר רוצה להיפגש איתנו?\n2. איך תספר שההסכם שחתמנו עליו במרץ נגמר ביוני?\n\nאפשר להיעזר במילים האלה: client, company, sell, want, meet, agreement, sign, end.",
+          "prompt": "כתוב באנגלית שני משפטים קצרים למייל לעמית:\n\n1. איך תספר שהלקוח שהחברה שלו נמכרה בשבוע שעבר רוצה להיפגש איתנו?\n\n2. איך תספר שההסכם שחתמנו עליו במרץ נגמר ביוני?\n\nאפשר להיעזר במילים האלה: client, company, sell, want, meet, agreement, sign, end.",
           "model": "1. The client whose company was sold last week wants to meet with us.\n\n2. The agreement that we signed in March ends in June.",
           "rubric": [
             "במשפט הראשון כתבתי whose, ומיד אחריה את מה ששייך ללקוח, company.",
@@ -153,7 +153,7 @@
         {
           "id": "s2",
           "kind": "open",
-          "prompt": "כוונת הצדדים היא שהחברה תחזיר לעובד רק את ההוצאות שהמנהל אישר בכתב, ולא כל הוצאה.\n\n1. איך תכתוב את הסעיף באנגלית, במשפט אחד?\n2. למה יש או אין בסעיף שכתבת פסיק לפני התיאור? ענה בעברית, במשפט אחד.\n\nאפשר להיעזר במילים האלה: the Company, the Employee, the Manager, reimburse, expenses, approve, in writing.",
+          "prompt": "כוונת הצדדים היא שהחברה תחזיר לעובד רק את ההוצאות שהמנהל אישר בכתב, ולא כל הוצאה.\n\n1. איך תכתוב את הסעיף באנגלית, במשפט אחד?\n\n2. למה יש או אין בסעיף שכתבת פסיק לפני התיאור? ענה בעברית, במשפט אחד.\n\nאפשר להיעזר במילים האלה: the Company, the Employee, the Manager, reimburse, expenses, approve, in writing.",
           "model": "1. The Company shall reimburse the Employee for the expenses that the Manager has approved in writing.\n\n2. התיאור בוחר רק חלק מההוצאות, אלה שהמנהל אישר, ולכן הוא בא בלי פסיק. עם פסיק הוא היה רק מוסיף מידע, והחברה הייתה צריכה להחזיר את כל ההוצאות.",
           "rubric": [
             "אין פסיק לפני התיאור של ההוצאות.",
@@ -308,7 +308,7 @@
         {
           "id": "s2",
           "kind": "open",
-          "prompt": "זה המשפט שאתה רוצה לכתוב:\n\n״למרות העיכוב באישור של הבנק, נחתום ביום שני״.\n\n1. איך כותבים את המשפט באנגלית עם Despite?\n2. איך כותבים את אותו משפט באנגלית עם Although?\n\nאפשר להיעזר במילים האלה: the bank, approval, delay, sign, Monday.",
+          "prompt": "זה המשפט שאתה רוצה לכתוב:\n\n״למרות העיכוב באישור של הבנק, נחתום ביום שני״.\n\n1. איך כותבים את המשפט באנגלית עם Despite?\n\n2. איך כותבים את אותו משפט באנגלית עם Although?\n\nאפשר להיעזר במילים האלה: the bank, approval, delay, sign, Monday.",
           "model": "1. Despite the delay in the bank's approval, we will sign on Monday.\n\n2. Although the bank's approval was delayed, we will sign on Monday.",
           "rubric": [
             "אחרי Despite כתבתי דבר, למשל the delay, ולא משפט שלם. אם כתבתי משפט שלם, הוספתי לפניו את המילים the fact that.",

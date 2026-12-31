@@ -293,7 +293,7 @@ Some of the guests are unhappy with the photos, so I'd rather you ___ them onlin
 | 1. When will the rain stop? → At the picnic last Sunday, everyone asked me when the rain ___. (stop) | [would stop] |
 | 2. I'll wait at the gate until everyone in the group ___ a ticket. (have) | [has] |
 | 3. My grandmother doesn't use email. If she ___ it, I would send her the photos tonight. (use) | [used / did use / could use] |
-| 4. The doctor can't say yet when my father ___ able to travel again. (be) | [will be / might be / is going to be] |
+| 4. The doctor can't say yet when my father ___ able to travel again. (be) | [will be / might be / may be / should be / is going to be] |
 | 5. The new neighbors hardly ever use their car, ___? (they) | [do they] |
 
 <details>
@@ -305,7 +305,7 @@ Some of the guests are unhappy with the photos, so I'd rather you ___ them onlin
 
 בשורה 3 צריך used. הסבתא לא משתמשת במייל, ורק מדמיינים שכן. גם המילה would בתוצאה מראה את זה. לכן הפועל שבתנאי בא בעבר, אף שמדובר בערב הזה. גם could use תקין, ואז מדמיינים שהיא יודעת להשתמש במייל.
 
-בשורה 4 צריך will be. הרופא לא יודע מתי האב יוכל לנסוע. כשהמילה when פירושה ״מתי״ ומדובר בעתיד, כותבים אחריה will. גם might be תקין, ואז המשפט פחות בטוח.
+בשורה 4 צריך will be. הרופא לא יודע מתי האב יוכל לנסוע. כשהמילה when פירושה ״מתי״ ומדובר בעתיד, כותבים אחריה will. גם might be תקין, וכך גם may be, ואז המשפט פחות בטוח.
 
 בשורה 5 צריך do they. המילה hardly הופכת את המשפט לשלילי, ולכן ה״נכון?״ בא בלי שלילה. הפועל use בא בהווה, ואין לפניו מילה קטנה כמו will או have, ולכן משתמשים ב-do.
 
@@ -365,7 +365,7 @@ Some of the guests are unhappy with the photos, so I'd rather you ___ them onlin
 | 7. If we **booked** the flights back in March, we would have cheaper tickets now. | [had booked] |
 | 8. On last year's trip, the museum was closed when we got there. I wish we **checked** the opening hours first. | [had checked] |
 | 9. We leave in six weeks, so it's time we **collected** the passport details from the staff. | [collected] |
-| 10. We would like **that you send** us the full plan by Monday. | [you to send] |
+| 10. We would like **that you send** us the full plan by Monday. | [you to send / for you to send] |
 
 <details>
 <summary>משוב</summary>
@@ -667,7 +667,7 @@ I hope your mother enjoyed the flowers.
 | 2. My neighbor plays the drums every evening. I wish he ___ in a different building. (live) | [lived / were living / was living] |
 | 3. The light in the hallway has been broken since May. It's time the building manager ___ it. (replace) | [replaced] |
 | 4. If your mother would like ___ the apartment again before Friday, please call me. (see) | [to see] |
-| 5. My parents are coming to visit next week. I hope the weather ___ nice. (stay) | [stays / will stay] |
+| 5. My parents are coming to visit next week. I hope the weather ___ nice. (stay) | [stays / will stay / is going to stay] |
 
 <details>
 <summary>משוב</summary>

@@ -66,7 +66,7 @@
           "keeping"
         ]
       },
-      "explanation": "התשובה היא keeping. אפשר לשים כאן דבר במקום הפועל:\n\nOur firm is committed to its clients. ✓\n\nלכן ה-to באה לפני דבר, והפועל שאחריה מקבל ing:\n\nOur firm is committed to keeping clients informed at every stage. ✓\n\nהצירוף be committed to, ״מחויב ל-״, נשמע כמו חובה, אבל הוא לא אחד מארבעת הביטויים משיעור 5 שאחריהם הפועל בא כמו שהוא: המילה agree, המילה right, המילה obligation והצירוף be entitled to. אחרי obligation, לעומת זאת, הפועל היה בא כמו שהוא:\n\nOur firm has an obligation to keep clients informed. ✓"
+      "explanation": "התשובה היא keeping. אפשר לשים כאן דבר במקום הפועל:\n\nOur firm is committed to its clients. ✓\n\nלכן ה-to באה לפני דבר, והפועל שאחריה מקבל ing:\n\nOur firm is committed to keeping clients informed at every stage. ✓\n\nהצירוף be committed to, ״מחויב ל-״, נשמע כמו חובה, אבל הוא לא אחת מארבע המילים של הסכמה, זכות וחובה משיעור 5, שאחריהן הפועל בא כמו שהוא: המילה agree, המילה right, המילה obligation והצירוף be entitled to. אחרי obligation, לעומת זאת, הפועל היה בא כמו שהוא:\n\nOur firm has an obligation to keep clients informed. ✓"
     }
   ]
 }

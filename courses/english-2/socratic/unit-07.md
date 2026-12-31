@@ -230,7 +230,7 @@
           "id": "s1",
           "kind": "open",
           "prompt": "בפסקה הזאת יש כמה טעויות איות, וגם מילה אחת שנראית חשודה אבל כתובה נכון:\n\nThe inspection was canceled, and the landlord admited that the leak began in May. We have recieved his letter, and the repairs are planed for next week.\n\n1. איך נראית הפסקה באיות הנכון?\n2. איזו שאלה הכריעה את האיות של כל מילה שתיקנת? ענה בעברית.\n3. איזו מילה נראית חשודה אבל כתובה נכון, ולמה השארת אותה כמו שהיא? ענה בעברית.",
-          "model": "The inspection was canceled, and the landlord admitted that the leak began in May. We have received his letter, and the repairs are planned for next week.",
+          "model": "1. The inspection was canceled, and the landlord admitted that the leak began in May. We have received his letter, and the repairs are planned for next week.\n\n2. במילים admitted ו-planned שאלתי אם הפועל נגמר בתנועה אחת ועיצור אחד, ואם ההברה האחרונה נשמעת חזק. התשובה לשתי השאלות היא כן, ולכן מכפילים את האות האחרונה. במילה received שאלתי איזו אות באה לפני i ו-e. זו c שנשמעת ׳ס׳, ולכן כותבים ei.\n\n3. המילה canceled נראית חשודה אבל כתובה נכון. ההברה החזקה בה היא הראשונה, CAN-cel, ולכן כותבים l אחת.",
           "rubric": [
             "כתבת admitted עם שתי t, כי ההברה החזקה היא האחרונה, ad-MIT.",
             "תיקנת את recieved, כי אחרי c שנשמעת ׳ס׳ כותבים ei.",
@@ -291,7 +291,7 @@
           "id": "s1",
           "kind": "open",
           "prompt": "בפסקה הזאת יש כמה מילים שכתובות במקום מילים דומות, וגם מילה אחת שנראית חשודה אבל כתובה נכון:\n\nOur counsel has read the bank's letter. Its clear that the late payment will not effect the interest rate, and we advice you to pay the principle by June 1.\n\n1. איך נראית הפסקה בלי הטעויות?\n2. מה הכריע את הבחירה בכל מילה שתיקנת? ענה בעברית.\n3. איזו מילה נראית חשודה אבל כתובה נכון, ולמה השארת אותה כמו שהיא? ענה בעברית.",
-          "model": "Our counsel has read the bank's letter. It's clear that the late payment will not affect the interest rate, and we advise you to pay the principal by June 1.",
+          "model": "1. Our counsel has read the bank's letter. It's clear that the late payment will not affect the interest rate, and we advise you to pay the principal by June 1.\n\n2. כתבתי It's עם גרש, כי אפשר לקרוא במקומה it is, והמשפט הגיוני. אחרי will not צריך פעולה, ״להשפיע״, ולכן כתבתי affect. גם אחרי הנושא we צריך פעולה, ״מייעצים״, ולכן כתבתי advise. הלקוח צריך לשלם את הקרן, ולא עיקרון, ולכן כתבתי principal.\n\n3. המילה counsel נראית חשודה אבל כתובה נכון, כי מדובר בעורך הדין, ולא במועצה.",
           "rubric": [
             "כתבת It's עם גרש, כי אפשר לקרוא במקומה it is, והמשפט הגיוני.",
             "כתבת affect, כי אחרי will not צריך פעולה, ״להשפיע״.",

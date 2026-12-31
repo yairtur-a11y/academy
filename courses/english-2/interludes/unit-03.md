@@ -180,7 +180,7 @@
         "accept": [
           "will have prepared"
         ],
-        "answer": "הנוסח הנכון:\n\nBy then, our team will have prepared all the new leases. ✓\n\nהצוות שלנו הוא זה שמכין את החוזים החדשים, ולכן אין been. עד המועד ההכנה כבר תהיה גמורה, ולכן כותבים will have, ואחריו את הצורה השלישית."
+        "answer": "הנוסח הנכון:\n\nBy then, our team will have prepared all the new leases. ✓\n\nהצוות שלנו הוא זה שמכין את החוזים החדשים, ולכן אין been. עד סוף החודש ההכנה כבר תהיה גמורה, ולכן כותבים will have, ואחריו את הצורה השלישית."
       }
     },
     {
@@ -241,7 +241,7 @@
           "ההסבר אומר שהשינוי קרה לפני שאומרים את המשפט."
         ]
       },
-      "explanation": "הנוסח הנכון:\n\nThe supplier is believed to have changed the figures before the audit. ✓\n\nהספק, מי שמדברים עליו, עובר לתחילת המשפט, ואחרי is believed בא to. השינוי בנתונים קרה לפני שאומרים את המשפט, ואחרי to אי אפשר לכתוב צורת עבר כמו changed לבדה. לכן כותבים to have, ואחריו את הצורה השלישית. הצירוף to change היה מתאר משהו שקורה עכשיו או באופן קבוע."
+      "explanation": "הנוסח הנכון:\n\nThe supplier is believed to have changed the figures before the audit. ✓\n\nהספק, מי שמדברים עליו, עובר לתחילת המשפט, ואחרי is believed בא to. השינוי בנתונים קרה לפני שאומרים את המשפט, ואחרי to אי אפשר לכתוב צורת עבר כמו changed לבדה. לכן כותבים to have, ואחריו את הצורה השלישית. הצירוף to change היה מתאר משהו שהספק עושה באופן קבוע."
     },
     {
       "id": "en.reporting.contract",
