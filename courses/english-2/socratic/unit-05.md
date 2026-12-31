@@ -68,7 +68,7 @@
           "id": "s2",
           "kind": "open",
           "prompt": "הלקוח שואל אם לחתום על חוזה שכירות לחמש שנים. שכר הדירה גבוה, ובעל הנכס לא מוכן להוריד אותו. אתה חושב שכדאי לחפש נכס אחר.\n\nכתוב באנגלית שני משפטים, ואחריהם הסבר קצר בעברית.\n\nאפשר להיעזר במילים האלה:\n\nlook for, another property, the landlord, agree, a lower rent, sign.\n\n1. מה העצה שלך ללקוח? כתוב באנגלית משפט שמתחיל ב״אילו הייתי במקומך״.\n2. מה היית מייעץ, או מה היה קורה, אילו בעל הנכס היה מסכים להוריד את שכר הדירה? כתוב באנגלית משפט ״אילו״.\n3. לפי מה בחרת את צורת הפועל בתנאי? ענה בעברית, במשפט אחד.",
-          "model": "If I were you, I would look for another property. If the landlord agreed to a lower rent, I would sign for five years.\n\nבשני המשפטים אני רק מדמיין משהו שאינו המצב: אני לא באמת הלקוח, ובעל הנכס לא מסכים. לכן כתבתי בתנאי עבר: were ו-agreed.",
+          "model": "1. If I were you, I would look for another property.\n\n2. If the landlord agreed to a lower rent, I would sign for five years.\n\n3. בשני המשפטים אני רק מדמיין משהו שאינו המצב, כי אני לא באמת הלקוח ובעל הנכס לא מסכים, ולכן כתבתי בתנאי עבר: were ו-agreed.",
           "rubric": [
             "במשפט העצה כתוב If I were you, עם were אחרי I.",
             "בתנאי של המשפט השני הפועל בעבר, למשל agreed, ואין בו would.",
@@ -146,7 +146,7 @@
           "id": "s2",
           "kind": "open",
           "prompt": "באפריל הבנק לא אישר את ההלוואה, ולכן החברה לא קנתה את הבניין. היום היא עדיין משלמת שכר דירה על המשרדים שלה.\n\nכתוב באנגלית שני משפטי ״אילו״ למייל ללקוח, ואחריהם הסבר קצר בעברית.\n\nאפשר להיעזר במילים האלה:\n\napprove the loan, buy the building, pay rent.\n\n1. מה היה קורה באפריל, אילו הבנק היה מאשר את ההלוואה? כתוב משפט באנגלית.\n2. מה היה שונה היום, אילו החברה הייתה קונה את הבניין? כתוב משפט באנגלית.\n3. איך בחרת את הצורה של כל חלק במשפט שבו התוצאה מדברת על היום? ענה בעברית, במשפט אחד.",
-          "model": "If the bank had approved the loan in April, the company would have bought the building. If the company had bought the building, it would not pay rent today.\n\nבמשפט השני התנאי מדבר על הקנייה באפריל, כלומר על העבר, ולכן כתבתי בו had bought. התוצאה מדברת על היום, ולכן כתבתי בה would not pay.",
+          "model": "1. If the bank had approved the loan in April, the company would have bought the building.\n\n2. If the company had bought the building, it would not pay rent today.\n\n3. במשפט 2 התנאי מדבר על הקנייה באפריל, כלומר על העבר, ולכן כתבתי בו had bought, והתוצאה מדברת על היום, ולכן כתבתי בה would not pay.",
           "rubric": [
             "בתנאי של שני המשפטים כתוב had ואחריו הצורה השלישית, ואין would בחלק שמתחיל ב-if.",
             "בתוצאה של המשפט הראשון כתוב would have, או could have, ואחריו הצורה השלישית.",
@@ -223,7 +223,7 @@
           "id": "s2",
           "kind": "open",
           "prompt": "בחודש שעבר הלקוח הפסיד בתיק, כי חוות הדעת של המומחה הוגשה באיחור. הצוות שלכם קטן. עכשיו הוגש ערעור, וההחלטה תגיע בשבוע הבא.\n\nכתוב באנגלית שלושה משפטים קצרים, ואחריהם הסבר אחד בעברית.\n\nאפשר להיעזר במילים האלה:\n\nfile the report, on time, a larger team, the court, rule in our favor.\n\n1. איך תכתוב חרטה על האיחור בהגשה?\n2. איך תכתוב משאלה על גודל הצוות עכשיו?\n3. איך תכתוב תקווה לגבי הערעור?\n4. מה שאלת את עצמך כדי לבחור בין wish לבין hope? ענה בעברית, בקצרה.",
-          "model": "I wish we had filed the report on time. I wish we had a larger team. I hope the court rules in our favor next week.\n\nשאלתי אם הדבר עוד יכול לקרות. הערעור עוד יכול להתקבל, ולכן כתבתי hope. את האיחור כבר אי אפשר לשנות, ואת הצוות הגדול אין לנו עכשיו, ולכן כתבתי wish.",
+          "model": "1. I wish we had filed the report on time.\n\n2. I wish we had a larger team.\n\n3. I hope the court rules in our favor next week.\n\n4. שאלתי אם הדבר עוד יכול לקרות. הערעור עוד יכול להתקבל, ולכן כתבתי hope. את האיחור כבר אי אפשר לשנות, ואת הצוות הגדול אין לנו עכשיו, ולכן כתבתי wish.",
           "rubric": [
             "בחרטה על מה שכבר קרה כתוב אחרי wish את had ואחריו הצורה השלישית, למשל had filed.",
             "במשאלה על המצב עכשיו כתוב אחרי wish עבר פשוט, ואם הפועל הוא be, כתוב were.",
@@ -303,7 +303,7 @@
           "id": "s2",
           "kind": "open",
           "prompt": "הדיון נדחה, והלקוח עוד לא יודע על העיכוב. צריך גם להכין מכתב לבית המשפט.\n\nכתוב באנגלית שלושה משפטים למייל, ואחריהם הסבר אחד בעברית.\n\nאפשר להיעזר במילים האלה:\n\ntell the client, the delay, draft the letter, schedule a call.\n\n1. איך תכתוב, עם it's time, שהגיע הזמן שאנחנו נעדכן את הלקוח על העיכוב? כתוב במשפט גם מי יעדכן.\n2. איך תכתוב, עם would rather, שהיית מעדיף לנסח את המכתב בעצמך?\n3. איך תבקש בנימוס, עם would like, לקבוע שיחה מחר?\n4. מה בדקת כדי לבחור את צורת הפועל במשפט על העדכון ובמשפט על המכתב? ענה בעברית, במשפט אחד.",
-          "model": "It's time we told the client about the delay. I'd rather draft the letter to the court myself. I would like to schedule a call with you tomorrow.\n\nבדקתי מה בא מיד אחרי הביטוי: במשפט על העדכון בא הנושא, we, ולכן הפועל בעבר פשוט, ובמשפט על המכתב לא בא אף אחד, כי אני גם מי שינסח, ולכן הפועל בא בלי to ובלי עבר.",
+          "model": "1. It's time we told the client about the delay.\n\n2. I'd rather draft the letter to the court myself.\n\n3. I would like to schedule a call with you tomorrow.\n\n4. בדקתי מה בא מיד אחרי הביטוי: במשפט על העדכון בא הנושא, we, ולכן הפועל בעבר פשוט, ובמשפט על המכתב לא בא אף אחד, כי אני גם מי שינסח, ולכן הפועל בא בלי to ובלי עבר.",
           "rubric": [
             "במשפט הראשון, אחרי It's time we, הפועל בעבר פשוט, למשל told.",
             "במשפט השני, שבו אתה עצמך תנסח, הפועל בא אחרי would rather בלי to ובלי עבר, למשל draft.",

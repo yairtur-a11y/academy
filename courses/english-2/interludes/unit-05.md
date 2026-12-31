@@ -120,7 +120,7 @@
       },
       "explanation": "לא בדקנו את הרישום ולא גילינו את השעבוד, ושני הדברים שייכים לעבר. לכן בתנאי כותבים had ואחריו הצורה השלישית של check, כלומר had checked. בתוצאה כותבים would have ואחריו הצורה השלישית של find, כלומר would have found:\n\nIf we had checked the register before signing, we would have found the lien. ✓\n\nבעברית אומרים ״אילו היינו בודקים״, ולכן קל לכתוב would גם בתנאי. אבל would בא רק בתוצאה:\n\nIf we would have checked the register, we would have found the lien. ✗\n\nלכן כותבים:\n\nIf we had checked the register, we would have found the lien. ✓",
       "followUp": {
-        "question": "ועכשיו התוצאה מדברת על היום: השעבוד עדיין רשום על הנכס, ולכן הלקוח לא יכול למכור אותו היום. אילו היינו מגלים אותו בזמן, היינו דורשים להסיר אותו לפני החתימה. השלם את התוצאה. הקלד שתי מילים, והראשונה בהן היא would.",
+        "question": "ועכשיו התוצאה מדברת על היום: השעבוד עדיין רשום על הנכס, ולכן הלקוח לא יכול למכור אותו היום. אילו היינו מגלים את השעבוד בזמן, היינו דורשים להסיר אותו לפני החתימה. השלם את התוצאה. הקלד שתי מילים, והראשונה בהן היא would.",
         "prompt": "If we had found the lien, the client ___ able to sell the property today. (be)",
         "accept": [
           "would be"
@@ -178,7 +178,7 @@
       "hint": "על כל משפט שאל: האם זה עוד יכול לקרות, או שזה כבר קרה וחבל?",
       "answer": {
         "kind": "open",
-        "model": "I hope the buyer accepts the offer. I wish we had sent the financial statements with it.",
+        "model": "1. I hope the buyer accepts the offer.\n\n2. I wish we had sent the financial statements with it.",
         "rubric": [
           "במשפט הראשון כתוב hope, ואחריו הפועל בזמן האמיתי שלו, accepts או will accept.",
           "במשפט השני כתוב wish, ואחריו had והצורה השלישית, למשל had sent או had included.",
@@ -233,7 +233,7 @@
       "hint": "בכל משפט שאל: מה בא מיד אחרי הביטוי, מישהו או אף אחד?",
       "answer": {
         "kind": "open",
-        "model": "It's high time they replied. I'd rather call them myself.\n\nבמשפט עם it's high time בא הנושא מיד אחרי הביטוי, ולכן הפועל בעבר פשוט. במשפט עם would rather לא בא אף אחד, כי אני גם מי שיתקשר, ולכן הפועל בא בלי to.",
+        "model": "1. It's high time they replied.\n\n2. I'd rather call them myself.\n\n3. בדקתי מה בא מיד אחרי הביטוי: במשפט 1 בא הנושא, they, ולכן הפועל בעבר פשוט, ובמשפט 2 לא בא אף אחד, כי אני גם מי שיתקשר, ולכן הפועל בא בלי to.",
         "rubric": [
           "במשפט הראשון כתוב It's high time they replied, עם הפועל בעבר פשוט, בלי will.",
           "במשפט השני כתוב I'd rather call them myself, עם הפועל בלי to.",
