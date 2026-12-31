@@ -46,7 +46,7 @@
               "id": "c",
               "text": "רק that, כי which פותחת תיאור רק אחרי פסיק.",
               "valid": false,
-              "feedback": "זה הפוך. המילה that היא זו שלא פותחת תיאור אחרי פסיק. המילה which מתאימה לדברים גם בלי פסיקים, כמו בצירוף הזה:\n\nthe email which started the argument ✓\n\nלכן גם which וגם that נכונות כאן, כי חברה היא גוף ולא אדם."
+              "feedback": "הכלל הפוך: דווקא המילה that היא זו שלא פותחת תיאור אחרי פסיק. המילה which מתאימה לדברים גם בלי פסיקים, כמו בצירוף הזה:\n\nthe email which started the argument ✓\n\nלכן גם which וגם that נכונות כאן, כי חברה היא גוף ולא אדם."
             }
           ]
         }
@@ -71,12 +71,12 @@
           "id": "s2",
           "kind": "open",
           "prompt": "כתוב באנגלית שני משפטים קצרים למייל לעמית:\n\n1. איך תספר שהלקוח שהחברה שלו נמכרה בשבוע שעבר רוצה להיפגש איתנו?\n2. איך תספר שההסכם שחתמנו עליו במרץ נגמר ביוני?\n\nאפשר להיעזר במילים האלה: client, company, sell, want, meet, agreement, sign, end.",
-          "model": "The client whose company was sold last week wants to meet us.\n\nThe agreement that we signed in March ends in June.",
+          "model": "1. The client whose company was sold last week wants to meet with us.\n\n2. The agreement that we signed in March ends in June.",
           "rubric": [
             "במשפט הראשון כתבתי whose, ומיד אחריה את מה ששייך ללקוח, company.",
             "לא כתבתי that ואחריה his, וגם לא את הקיצור who's.",
             "במשפט השני פתחתי את התיאור של ההסכם במילה that או which, או השמטתי אותה, ולא כתבתי what.",
-            "לא הוספתי it אחרי signed, כמו המילה ״עליו״ בעברית."
+            "לא הוספתי it אחרי signed, אף שבעברית אומרים ״שחתמנו עליו״."
           ],
           "alternatives": [
             {
@@ -111,13 +111,13 @@
               "id": "a",
               "text": "כי ״אחותי״ כבר אומר על מי מדובר, והתיאור רק מוסיף מידע.",
               "valid": true,
-              "feedback": "נכון. יש לך אחות אחת. אם מוחקים את התיאור, עדיין מדובר באותה אחות, ולכן התיאור רק מוסיף מידע ובא בין פסיקים. עם שלושה אחים זה היה אחרת: שם בלי התיאור לא היה ברור על איזה אח מדובר."
+              "feedback": "נכון. יש לך אחות אחת. אם מוחקים את התיאור, עדיין מדובר באותה אחות, ולכן התיאור רק מוסיף מידע ובא בין פסיקים. לעומת זאת, במשפט על האח שגר בדנבר היו לך שלושה אחים, ובלי התיאור לא היה ברור על איזה אח מדובר."
             },
             {
               "id": "b",
               "text": "כי התיאור נמצא באמצע המשפט, ולא בסופו.",
               "valid": false,
-              "feedback": "המקום של התיאור קובע רק אם יש פסיק אחד או שניים, כשכבר צריך פסיקים. גם התיאור של האח בדנבר היה באמצע המשפט, ולא היו סביבו פסיקים. מה שהכריע הוא שיש לך אחות אחת, ולכן התיאור רק מוסיף מידע."
+              "feedback": "המקום של התיאור לא קובע אם צריך פסיקים. הוא קובע רק אם יהיה פסיק אחד או שניים, במשפט שכבר ידוע שצריך בו פסיקים. גם התיאור של האח בדנבר היה באמצע המשפט, ולא היו סביבו פסיקים. מה שהכריע הוא שיש לך אחות אחת, ולכן התיאור רק מוסיף מידע."
             },
             {
               "id": "c",
@@ -154,7 +154,7 @@
           "id": "s2",
           "kind": "open",
           "prompt": "כוונת הצדדים היא שהחברה תחזיר לעובד רק את ההוצאות שהמנהל אישר בכתב, ולא כל הוצאה.\n\n1. איך תכתוב את הסעיף באנגלית, במשפט אחד?\n2. למה יש או אין בסעיף שכתבת פסיק לפני התיאור? ענה בעברית, במשפט אחד.\n\nאפשר להיעזר במילים האלה: the Company, the Employee, the Manager, reimburse, expenses, approve, in writing.",
-          "model": "The Company shall reimburse the Employee for the expenses that the Manager has approved in writing.\n\nהתיאור בוחר רק חלק מההוצאות, אלה שהמנהל אישר, ולכן הוא בא בלי פסיק. עם פסיק הוא היה רק מוסיף מידע, והחברה הייתה צריכה להחזיר את כל ההוצאות.",
+          "model": "1. The Company shall reimburse the Employee for the expenses that the Manager has approved in writing.\n\n2. התיאור בוחר רק חלק מההוצאות, אלה שהמנהל אישר, ולכן הוא בא בלי פסיק. עם פסיק הוא היה רק מוסיף מידע, והחברה הייתה צריכה להחזיר את כל ההוצאות.",
           "rubric": [
             "אין פסיק לפני התיאור של ההוצאות.",
             "התיאור מתחיל במילה that או which, או בא בלי מילה פותחת, אבל לא מתחיל במילה what.",
@@ -235,7 +235,7 @@
           "id": "s2",
           "kind": "open",
           "prompt": "בשני המשפטים האלה, מתוך מייל לצד השני בעסקה, יש מילים קטנות שגויות:\n\nOur client is worried from the new terms. The final fee will depend in the number of hours, in accordance to clause 3.\n\n1. איך נראים שני המשפטים כשכל המילים הקטנות בהם נכונות?\n2. למה לא בוחרים את המילה הקטנה לפי העברית? ענה בעברית, במשפט אחד.",
-          "model": "Our client is worried about the new terms. The final fee will depend on the number of hours, in accordance with clause 3.\n\nהמילה הקטנה נקבעת לפי המילה שלפניה, ולא לפי המשמעות או לפי העברית, ולכן לומדים כל מילה כזו יחד עם המילה הקטנה שלה.",
+          "model": "1. Our client is worried about the new terms. The final fee will depend on the number of hours, in accordance with clause 3.\n\n2. המילה הקטנה נקבעת לפי המילה שלפניה, ולא לפי המשמעות או לפי העברית, ולכן לומדים כל מילה כזו יחד עם המילה הקטנה שלה.",
           "rubric": [
             "כתבתי worried about, ולא worried from.",
             "כתבתי depend on, ולא depend in.",
@@ -246,7 +246,7 @@
           "alternatives": [
             {
               "text": "Our client is concerned about the new terms. The final fee will depend on the number of hours, in accordance with clause 3.",
-              "when": "גם concerned about נכון, ובאותה מילה קטנה"
+              "when": "גם concerned about נכון, והמילה הקטנה היא אותה מילה"
             }
           ]
         }
@@ -309,11 +309,11 @@
           "id": "s2",
           "kind": "open",
           "prompt": "זה המשפט שאתה רוצה לכתוב:\n\n״למרות העיכוב באישור של הבנק, נחתום ביום שני״.\n\n1. איך כותבים את המשפט באנגלית עם Despite?\n2. איך כותבים את אותו משפט באנגלית עם Although?\n\nאפשר להיעזר במילים האלה: the bank, approval, delay, sign, Monday.",
-          "model": "Despite the delay in the bank's approval, we will sign on Monday.\n\nAlthough the bank's approval was delayed, we will sign on Monday.",
+          "model": "1. Despite the delay in the bank's approval, we will sign on Monday.\n\n2. Although the bank's approval was delayed, we will sign on Monday.",
           "rubric": [
             "אחרי Despite כתבתי דבר, למשל the delay, ולא משפט שלם. אם כתבתי משפט שלם, הוספתי לפניו את המילים the fact that.",
             "לא כתבתי of אחרי Despite.",
-            "אחרי Although כתבתי משפט שלם: משהו, ואחריו פועל, כמו was delayed.",
+            "אחרי Although כתבתי משפט שלם, שיש בו גם נושא וגם פועל, כמו was delayed.",
             "אחרי החלק של ״למרות״ בא פסיק, ואחריו המשפט על החתימה ביום שני."
           ],
           "alternatives": [
@@ -386,7 +386,7 @@
           "id": "s2",
           "kind": "open",
           "prompt": "בכל אחד משני המשפטים האלה, מתוך טיוטה של מייל ללקוח, יש זוג ששני החצאים שלו לא נפתחים באותה צורה:\n\nThe court criticized both the seller's conduct and for his delay.\n\nThe buyer may either cancel the order or asking for a refund.\n\n1. איך תכתוב מחדש את המשפט על בית המשפט?\n2. מה תיקנת במשפט על בית המשפט, ולמה? ענה בעברית, במשפט אחד.\n3. איך תכתוב מחדש את המשפט על הקונה?\n4. מה תיקנת במשפט על הקונה, ולמה? ענה בעברית, במשפט אחד.",
-          "model": "The court criticized both the seller's conduct and his delay.\n\nבמשפט על בית המשפט מחקתי את for, כי אחרי both בא דבר, ולכן גם אחרי and צריך לבוא דבר.\n\nThe buyer may either cancel the order or ask for a refund.\n\nבמשפט על הקונה כתבתי ask, כי אחרי either בא הפועל כמו שהוא, cancel, ולכן גם אחרי or בא הפועל כמו שהוא.",
+          "model": "1. The court criticized both the seller's conduct and his delay.\n\n2. במשפט על בית המשפט מחקתי את for, כי אחרי both בא דבר, ולכן גם אחרי and צריך לבוא דבר.\n\n3. The buyer may either cancel the order or ask for a refund.\n\n4. במשפט על הקונה כתבתי ask, כי אחרי either בא הפועל כמו שהוא, cancel, ולכן גם אחרי or בא הפועל כמו שהוא.",
           "rubric": [
             "במשפט על בית המשפט שני החצאים נפתחים באותה צורה. או שאחרי both ואחרי and בא דבר, או שכתבתי את המוכר מיד אחרי criticized, ואז שני החצאים נפתחים ב-for.",
             "במשפט על הקונה כתבתי אחרי or פועל בלי ing ובלי to, כמו cancel.",

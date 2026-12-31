@@ -93,7 +93,7 @@
       "prompt": "The Employer shall reimburse the Employee for travel expenses, which are supported by receipts.",
       "answer": {
         "kind": "open",
-        "model": "The Employer shall reimburse the Employee for travel expenses that are supported by receipts.\n\nמחקתי את הפסיק, כי התיאור צריך לבחור רק את ההוצאות שיש עליהן קבלות, וכך להגביל את הסעיף.",
+        "model": "1. The Employer shall reimburse the Employee for travel expenses that are supported by receipts.\n\n2. מחקתי את הפסיק, כי התיאור צריך לבחור רק את ההוצאות שיש עליהן קבלות, וכך להגביל את הסעיף.",
         "rubric": [
           "אין פסיק לפני התיאור.",
           "התיאור מתחיל ב-that, או ב-which בלי פסיק.",
@@ -102,7 +102,7 @@
         ]
       },
       "hint": "מחק בדמיון את התיאור. האם הסעיף עדיין חל בדיוק על אותן הוצאות שהתכוונו אליהן?",
-      "explanation": "בנוסח שבטיוטה יש פסיק לפני which, ולכן התיאור רק מוסיף מידע: כל הוצאות הנסיעה מגובות בקבלות. לפי הנוסח הזה המעסיק יחזיר את כל ההוצאות. כדי שהסעיף יחול רק על ההוצאות שיש עליהן קבלות, התיאור צריך לבחור אותן, ותיאור שבוחר בא בלי פסיק:\n\nThe Employer shall reimburse the Employee for travel expenses that are supported by receipts. ✓\n\nאחרי שמוחקים את הפסיק, אפשר להשאיר which או לכתוב that. בניסוח משפטי מעדיפים לרוב את that."
+      "explanation": "בסעיף שבשאלה יש פסיק לפני which, ולכן התיאור רק מוסיף מידע: כל הוצאות הנסיעה מגובות בקבלות. לפי הנוסח הזה המעסיק יחזיר את כל ההוצאות. כדי שהסעיף יחול רק על ההוצאות שיש עליהן קבלות, התיאור צריך לבחור אותן, ותיאור שבוחר בא בלי פסיק:\n\nThe Employer shall reimburse the Employee for travel expenses that are supported by receipts. ✓\n\nאחרי שמוחקים את הפסיק, אפשר להשאיר which או לכתוב that. בניסוח משפטי מעדיפים לרוב את that."
     },
     {
       "id": "en.relative-commas.deposits",
@@ -113,7 +113,7 @@
       "prompt": "The Seller shall refund the deposits, which were paid by bank transfer.",
       "answer": {
         "kind": "open",
-        "model": "הסעיף לא מתאים לכוונה. בגלל הפסיק, התיאור רק מוסיף מידע, ולכן המוכר יחזיר את כל הפיקדונות. כדי שהסעיף יחול רק על הפיקדונות ששולמו בהעברה בנקאית, מוחקים את הפסיק:\n\nThe Seller shall refund the deposits that were paid by bank transfer.",
+        "model": "1. הסעיף לא מתאים לכוונה. בגלל הפסיק, התיאור רק מוסיף מידע, ולכן המוכר יחזיר את כל הפיקדונות.\n\n2. כדי שהסעיף יחול רק על הפיקדונות ששולמו בהעברה בנקאית, מוחקים את הפסיק:\n\nThe Seller shall refund the deposits that were paid by bank transfer.",
         "rubric": [
           "כתבתי שהסעיף לא מתאים לכוונה.",
           "הסברתי שעם הפסיק הסעיף חל על כל הפיקדונות.",
@@ -121,7 +121,7 @@
           "התיאור בנוסח המתוקן מתחיל ב-that, או ב-which בלי פסיק."
         ]
       },
-      "explanation": "הפסיק לפני which אומר שהתיאור רק מוסיף מידע, כאילו כל הפיקדונות שולמו בהעברה בנקאית. לכן לפי הנוסח הזה המוכר יחזיר את כולם. אבל הכוונה היא להחזיר רק חלק מהם, ולכן התיאור צריך לבחור, ובא בלי פסיק:\n\nThe Seller shall refund the deposits that were paid by bank transfer. ✓\n\nכך הסעיף לא חל על פיקדון ששולם בדרך אחרת, למשל בצ׳ק."
+      "explanation": "הפסיק לפני which אומר שהתיאור רק מוסיף מידע, כאילו כל הפיקדונות שולמו בהעברה בנקאית. לכן לפי הנוסח הזה המוכר יחזיר את כולם. אבל הכוונה היא להחזיר רק חלק מהם, ולכן התיאור צריך לבחור רק את הפיקדונות ששולמו בהעברה בנקאית, ולבוא בלי פסיק:\n\nThe Seller shall refund the deposits that were paid by bank transfer. ✓\n\nכך הסעיף לא חל על פיקדון ששולם בדרך אחרת, למשל בצ׳ק."
     }
   ]
 }
@@ -227,7 +227,7 @@
           "אחרי הצירוף בא פסיק, ואחריו משפט שלם."
         ]
       },
-      "hint": "האם במשפט הראשון נדחה רעיון כלשהו? כשאותו אדם כותב את שני המשפטים, ״להפך״ מתאים אחרי רעיון שנדחה.",
+      "hint": "האם המשפט הראשון, על גודל המשרד, דוחה רעיון כלשהו? אם לא, הצירוף ״להפך״ לא מתאים כאן.",
       "explanation": "המשרד גדול, וזה יתרון. הוא רחוק מהרכבת, וזה חיסרון. שני הדברים נכונים, ואין כאן רעיון שנדחה. לכן ״לעומת זאת״ מוסיף צד אחר, ובאנגלית כותבים On the other hand או However:\n\nThe new office is big. On the contrary, it is far from the train station. ✗\n\nThe new office is big. On the other hand, it is far from the train station. ✓\n\nהצירוף On the contrary פירושו ״להפך״, והוא בא אחרי משפט שדוחה רעיון, למשל עם not, או כתשובה ״לא״ לשאלה או לטענה של אדם אחר. אפשר גם לחבר את שני החלקים למשפט אחד, עם פסיק ו-but:\n\nThe new office is big, but it is far from the train station. ✓\n\nבמילון תמצא ל״לעומת זאת״ גם את התרגום In contrast. אבל הצירוף הזה משווה בין שני דברים שונים, למשל בין המשרד הישן למשרד החדש:\n\nThe old office was small. In contrast, the new office is big. ✓\n\nכאן שני המשפטים מדברים על אותו משרד, ולכן כותבים On the other hand או However. גם In addition לא מתאים כאן, כי הוא מוסיף עוד משהו באותו כיוון, ולא צד אחר."
     },
     {
@@ -301,7 +301,7 @@
           "לא כתבתי by גם לפני both וגם אחרי and."
         ]
       },
-      "explanation": "במשפט שבטיוטה החצי הראשון נפתח במילה הקטנה by, והחצי השני נפתח בדבר, the seller. כדי ששני החצאים ייפתחו באותה צורה, כותבים את by פעם אחת לפני both, או כותבים אותה בשני החצאים:\n\nThe fee is payable by both the buyer and the seller. ✓\n\nThe fee is payable both by the buyer and by the seller. ✓"
+      "explanation": "במשפט שבשאלה החצי הראשון נפתח במילה הקטנה by, והחצי השני נפתח בדבר, the seller. כדי ששני החצאים ייפתחו באותה צורה, כותבים את by פעם אחת לפני both, או כותבים אותה בשני החצאים:\n\nThe fee is payable by both the buyer and the seller. ✓\n\nThe fee is payable both by the buyer and by the seller. ✓"
     }
   ]
 }
