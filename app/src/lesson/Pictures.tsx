@@ -49,7 +49,7 @@ export function Links({ b }: { b: Of<'links'> }) {
           <figcaption>
             <Inline text={r.text} />
           </figcaption>
-          <svg viewBox={`0 0 ${width} 118`} role="img" aria-label={`${plain(r.text)} ${r.links.map(([f, t]) => `${r.from[f]} - ${r.to[t]}`).join(', ')}`}>
+          <svg viewBox={`0 0 ${width} 118`} style={{ maxInlineSize: Math.min(300, cols * 150) }} role="img" aria-label={`${plain(r.text)} ${r.links.map(([f, t]) => `${r.from[f]} - ${r.to[t]}`).join(', ')}`}>
             {r.links.map(([f, t], j) => (
               <line key={j} x1={x(f, r.from.length)} y1={30} x2={x(t, r.to.length)} y2={88} />
             ))}

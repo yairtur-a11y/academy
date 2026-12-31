@@ -34,7 +34,7 @@ function states(src) {
 
 function links(src) {
   const rows = items(lines(src))?.map(([text, ...rest]) => {
-    const pairs = rest.filter((l) => !l.startsWith('= ')).map((l) => l.split(':').map((x) => x.trim()))
+    const pairs = rest.filter((l) => !l.startsWith('= ')).map((l) => l.split(/:(.*)/).slice(0, 2).map((x) => x.trim())) // only the first colon: a name can be a time, 10:00
     const to = [...new Set(pairs.flatMap(([, t = '']) => t.split(',').map((x) => x.trim()).filter(Boolean)))]
     return {
       text,

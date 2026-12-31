@@ -20,6 +20,8 @@ test('states: rows of marked and empty squares, each with its note', () => {
 test('links: who is connected to what, and one with no link stays in the drawing', () => {
   const b = PICTURES.links('- כותרת\n  דנה: א, ב\n  עומר:\n  = הערה')
   assert.deepEqual(b, { t: 'links', rows: [{ text: 'כותרת', from: ['דנה', 'עומר'], to: ['א', 'ב'], links: [[0, 0], [0, 1]], note: 'הערה' }] })
+  const time = PICTURES.links('- כותרת\n  נותק: 9:30')
+  assert.deepEqual(typeof time !== 'string' && time.t === 'links' && time.rows[0].to, ['9:30'], 'a name can be a time')
   assert.equal(typeof PICTURES.links('- כותרת\n  דנה:'), 'string', 'no link')
   assert.equal(typeof PICTURES.links('- כותרת\n  שם ארוך מאוד: א'), 'string', 'a name too long for a phone')
 })

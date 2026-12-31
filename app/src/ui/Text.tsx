@@ -1,5 +1,5 @@
 import { boldColon, splitEnglishQuotes } from './lead-in.ts'
-import { Fragment, type ReactNode } from 'react'
+import { Fragment, useState, type ReactNode } from 'react'
 import { glossary, type Block } from '../content'
 import { ToolBlock } from '../tools/LearningTools'
 import { openTerm } from './ui'
@@ -408,6 +408,101 @@ export const englishOnly = (s: string) =>
   (/[A-Za-z]+[^A-Za-z֐-׿]+[A-Za-z]+/.test(s) || /^[^A-Za-z]*[A-Za-z]{2,}(?:['’-][A-Za-z]+)*[^A-Za-z]*$/.test(s))
 export const ltr = (s: string) => (englishOnly(s) ? ({ dir: 'ltr', lang: 'en' } as const) : {})
 
+/** The words of a cell, for whoever listens to the screen. */
+const plain = (s: string) => s.replace(/\*\*|==|`/g, '')
+
+type TableBlock = Extract<Block, { t: 'table' }>
+type Cover = { hidden: (row: number, col: number) => boolean; show: (row: number, col: number) => void }
+
+function TableView({ b, cover }: { b: TableBlock; cover?: Cover }) {
+  // A table whose first column is English (a phrase and its meaning) reads left to right:
+  // the English on the left, the Hebrew on the right. Hebrew cells keep their own direction.
+  // A formula in code marks (`P`) is not English: such tables keep the right-to-left order.
+  const leftToRight = b.rows.length > 0 && b.rows.every((r) => englishOnly(r[0]) && !/^`[^`]*`$/.test(r[0].trim()))
+  // A column that holds both Hebrew and English cells keeps them all on the right, under each other.
+  const mixed = b.head.map((_, j) => b.rows.some((r) => englishOnly(r[j] ?? '')) && b.rows.some((r) => /[֐-׿]/.test(r[j] ?? '')))
+  const sideOf = (j: number) => (mixed[j] ? { textAlign: 'right' as const } : undefined)
+  const dirOf = (c: string) => (englishOnly(c) ? ltr(c) : leftToRight ? ({ dir: 'rtl' } as const) : {})
+  return (
+    <div className="table-wrap" role="region" aria-label="טבלה" tabIndex={0}>
+      <table {...(leftToRight ? { dir: 'ltr' } : {})}>
+        <thead>
+          <tr>
+            {b.head.map((h, i) => (
+              <th
+                key={i}
+                scope="col"
+                {...dirOf(h)}
+                style={leftToRight && !mixed[i] && englishOnly(b.rows[0][i] ?? '') ? { textAlign: 'left' } : undefined}
+              >
+                <Inline text={h} />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {b.rows.map((r, i) => (
+            <tr key={i} className={r[0].startsWith('סך הכול') ? 'total' : r.slice(1).every((c) => !c) ? 'ahead' : undefined}>
+              {r.map((c, j) =>
+                j === 0 ? (
+                  <th key={j} scope="row" {...dirOf(c)} style={sideOf(j)}>
+                    <Inline text={c} />
+                  </th>
+                ) : (
+                  <td key={j} className={[b.align[j] && 'num', c && cover?.hidden(i, j) && 'covered'].filter(Boolean).join(' ') || undefined} {...dirOf(c)} style={sideOf(j)}>
+                    {c && cover?.hidden(i, j) ? (
+                      <>
+                        {/* the answer keeps its place, so nothing on the page moves when it is shown */}
+                        <span aria-hidden="true">
+                          <Inline text={c} />
+                        </span>
+                        <button aria-label={`הצגת התשובה: ${plain(r[0])}, ${plain(b.head[j])}`} onClick={() => cover.show(i, j)}>
+                          ?
+                        </button>
+                      </>
+                    ) : (
+                      <Inline text={c} />
+                    )}
+                  </td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+/** What to remember from a chapter. The learner can cover the answers in its table and show them one by one: nothing is scored or saved. */
+function Keep({ b }: { b: Extract<Block, { t: 'keep' }> }) {
+  const [shown, setShown] = useState<string[] | null>(null) // null: not testing
+  const cells = b.table?.rows.reduce((n, r) => n + r.slice(1).filter(Boolean).length, 0) ?? 0
+  const testing = shown !== null && shown.length < cells
+  return (
+    <div className="keep">
+      <p>
+        <Inline text={b.text} />
+      </p>
+      {b.table && (
+        <>
+          <div className="keep-title">
+            <strong>{b.filled === undefined ? 'טבלת סיכום' : 'טבלה מתעדכנת'}</strong>
+            {b.filled !== undefined && (
+              <span>
+                {b.filled} מתוך {b.table.rows.length} שורות
+              </span>
+            )}
+            {cells > 0 && <button onClick={() => setShown(testing ? null : [])}>{testing ? 'הצג הכול' : 'בחן את עצמך'}</button>}
+          </div>
+          {testing && <p className="keep-hint">נסה להיזכר, ואז לחץ על סימן השאלה.</p>}
+          <TableView b={b.table} cover={testing ? { hidden: (i, j) => !shown.includes(`${i}-${j}`), show: (i, j) => setShown([...shown, `${i}-${j}`]) } : undefined} />
+        </>
+      )}
+    </div>
+  )
+}
+
 function BlockView({ b }: { b: Block }) {
   switch (b.t) {
     case 'p': {
@@ -450,74 +545,10 @@ function BlockView({ b }: { b: Block }) {
         </Tag>
       )
     }
-    case 'table': {
-      // A table whose first column is English (a phrase and its meaning) reads left to right:
-      // the English on the left, the Hebrew on the right. Hebrew cells keep their own direction.
-      // A formula in code marks (`P`) is not English: such tables keep the right-to-left order.
-      const leftToRight = b.rows.length > 0 && b.rows.every((r) => englishOnly(r[0]) && !/^`[^`]*`$/.test(r[0].trim()))
-      // A column that holds both Hebrew and English cells keeps them all on the right, under each other.
-      const mixed = b.head.map((_, j) => b.rows.some((r) => englishOnly(r[j] ?? '')) && b.rows.some((r) => /[֐-׿]/.test(r[j] ?? '')))
-      const sideOf = (j: number) => (mixed[j] ? { textAlign: 'right' as const } : undefined)
-      const dirOf = (c: string) => (englishOnly(c) ? ltr(c) : leftToRight ? ({ dir: 'rtl' } as const) : {})
-      return (
-        <div className="table-wrap" role="region" aria-label="טבלה" tabIndex={0}>
-          <table {...(leftToRight ? { dir: 'ltr' } : {})}>
-            <thead>
-              <tr>
-                {b.head.map((h, i) => (
-                  <th
-                    key={i}
-                    scope="col"
-                    {...dirOf(h)}
-                    style={leftToRight && !mixed[i] && englishOnly(b.rows[0][i] ?? '') ? { textAlign: 'left' } : undefined}
-                  >
-                    <Inline text={h} />
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {b.rows.map((r, i) => (
-                <tr key={i} className={r[0].startsWith('סך הכול') ? 'total' : r.slice(1).every((c) => !c) ? 'ahead' : undefined}>
-                  {r.map((c, j) =>
-                    j === 0 ? (
-                      <th key={j} scope="row" {...dirOf(c)} style={sideOf(j)}>
-                        <Inline text={c} />
-                      </th>
-                    ) : (
-                      <td key={j} className={b.align[j] ? 'num' : undefined} {...dirOf(c)} style={sideOf(j)}>
-                        <Inline text={c} />
-                      </td>
-                    ),
-                  )}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )
-    }
+    case 'table':
+      return <TableView b={b} />
     case 'keep':
-      return (
-        <div className="keep">
-          <p>
-            <Inline text={b.text} />
-          </p>
-          {b.table && (
-            <>
-              <div className="keep-title">
-                <strong>{b.filled === undefined ? 'טבלת סיכום' : 'טבלה מתעדכנת'}</strong>
-                {b.filled !== undefined && (
-                  <span>
-                    {b.filled} מתוך {b.table.rows.length} שורות
-                  </span>
-                )}
-              </div>
-              <BlockView b={b.table} />
-            </>
-          )}
-        </div>
-      )
+      return <Keep b={b} />
     // Outside "נסה עכשיו" (a reinforcement lesson) the options are read, and the answer is in the fold after them.
     case 'pick':
       return <BlockView b={{ t: 'ul', items: b.options }} />

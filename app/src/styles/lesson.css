@@ -83,6 +83,9 @@ th, td { padding: 8px 10px; text-align: start; border-block-end: 1px solid var(-
 thead th { background: var(--surface-2); font-weight: 600; text-align: center; vertical-align: middle; }
 td.num { white-space: nowrap; }
 tbody tr:last-child th, tbody tr:last-child td { border-block-end: 0; }
+/* Lines between the columns too (the owner, 31.12.2026). A cell can have its own direction, so both its sides get one, and "hidden" keeps the outer edge clean. */
+.table-wrap table { border: hidden; }
+.table-wrap :is(th, td) { border-inline: 1px solid var(--line); }
 tr.total th, tr.total td { font-weight: 700; background: var(--surface-2); }
 td.num { font-variant-numeric: tabular-nums; }
 
