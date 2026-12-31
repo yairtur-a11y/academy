@@ -1,5 +1,5 @@
 // Pictures inside an explanation: which situations a claim allows, who is connected to whom, and what to check
-// in order, what each side gains, and how to think from the last decision back. They show and ask nothing, and the text around them says the same (app/scripts/pictures.mjs).
+// in order, what each side gains, how to think from the last decision back, and whether there is a sum both sides agree to. They show and ask nothing, and the text around them says the same (app/scripts/pictures.mjs).
 import type { Block } from '../content'
 import { Inline } from '../ui/Text'
 
@@ -198,5 +198,46 @@ export function Turns({ b }: { b: Of<'turns'> }) {
         </li>
       ))}
     </ol>
+  )
+}
+
+/** Numbers grow from left to right, as on any number line. The side that takes "70 and up" is on top, the side that gives "up to 100" under it. */
+export function Range({ b }: { b: Of<'range'> }) {
+  return (
+    <div className="range">
+      {b.rows.map((r, i) => {
+        const [low, high] = r.from.at < r.to.at ? [r.from, r.to] : [r.to, r.from]
+        return (
+          <div key={i}>
+            <p>
+              <Inline text={r.text} />
+            </p>
+            <p className="payoff-names">
+              <span>
+                <i className="them" />
+                {r.from.name}: {r.from.at} ומעלה
+              </span>
+              <span>
+                <i className="me" />
+                {r.to.name}: עד {r.to.at}
+              </span>
+            </p>
+            <div className="range-line" aria-hidden="true">
+              <i className={low === r.from ? 'range-both' : 'range-gap'} style={{ left: `${low.pct}%`, width: `${high.pct - low.pct}%` }} />
+              <i className="them" style={{ left: `${r.from.pct}%`, right: 0 }} />
+              <i className="me" style={{ left: 0, width: `${r.to.pct}%` }} />
+              <b style={{ right: `${100 - low.pct}%` }}>{low.at}</b>
+              <b style={{ left: `${high.pct}%` }}>{high.at}</b>
+            </div>
+            <p className="range-says">{r.says}</p>
+            {r.note && (
+              <p className="pic-note">
+                <Inline text={r.note} />
+              </p>
+            )}
+          </div>
+        )
+      })}
+    </div>
   )
 }

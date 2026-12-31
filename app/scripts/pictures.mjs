@@ -6,8 +6,9 @@
  *   ```path     what to check, in order: yes/no questions, each with one answer that ends the path
  *   ```payoff   a table of results for two sides, with the best number of each side marked, and the stable cells
  *   ```turns    decisions one after the other, from the last to the first, with what each one gives whoever decides
+ *   ```range    the least one side takes and the most the other gives, on one line: is there a sum both agree to
  *
- * In payoff and turns the best number is worked out here, never written by the author.
+ * In payoff and turns the best number is worked out here, and in range the range itself, never written by the author.
  *
  * Each returns its block, or a string that says what is wrong.
  */
@@ -122,7 +123,33 @@ function turns(src) {
   return { t: 'turns', steps }
 }
 
-export const PICTURES = { states, links, path, payoff, turns }
+/** Every drawing in one block has the same scale, so a side that moved is seen moving. */
+function range(src) {
+  const rows = items(lines(src))?.map(([text, ...rest]) => {
+    const row = { text, note: rest.filter((l) => l.startsWith('= ')).map((l) => l.slice(2)).join(' ') }
+    for (const l of rest.filter((x) => !x.startsWith('= '))) {
+      const from = l.match(/^([^:]+):\s*(\d+(?:\.\d+)?) ומעלה$/)
+      const to = l.match(/^([^:]+):\s*עד (\d+(?:\.\d+)?)$/)
+      if (from && !row.from) row.from = { name: from[1], at: Number(from[2]) }
+      else if (to && !row.to) row.to = { name: to[1], at: Number(to[2]) }
+      else return null
+    }
+    return row
+  })
+  if (!rows?.length || !rows.every((r) => r?.from && r.to && r.from.at !== r.to.at)) return 'range: each drawing is "- text", and under it "who: 70 ומעלה" and "who: עד 100", two different numbers'
+  const all = rows.flatMap((r) => [r.from.at, r.to.at])
+  const low = Math.min(...all)
+  const span = Math.max(...all) - low
+  for (const r of rows) {
+    // the numbers take the middle of the line, so each one has room beside it on a phone
+    for (const side of [r.from, r.to]) side.pct = Math.round(20 + (60 * (side.at - low)) / span)
+    const width = Number((r.to.at - r.from.at).toFixed(2))
+    r.says = width > 0 ? `יש טווח: בין ${r.from.at} ל-${r.to.at}. הרוחב שלו: ${width}.` : `אין טווח. חסרים ${-width}.`
+  }
+  return { t: 'range', rows }
+}
+
+export const PICTURES = { states, links, path, payoff, turns, range }
 
 /** What a picture says in words, for the search and for the texts Claude reads. Null for any other block. */
 export function pictureLines(b) {
@@ -130,6 +157,7 @@ export function pictureLines(b) {
   if (b.t === 'path') return b.steps.flatMap((s) => [s.ask, s.yes && `כן: ${s.yes}`, s.no && `לא: ${s.no}`]).filter(Boolean)
   if (b.t === 'payoff')
     return b.rows.flatMap((r, i) => r.map((c, j) => `${b.names[0]}: ${b.mine[i]}, ${b.names[1]}: ${b.theirs[j]} - ${c.pay.join(', ')}${b.mark === 'stable' && c.best.every(Boolean) ? ' (יציב)' : ''}`))
+  if (b.t === 'range') return b.rows.flatMap((r) => [r.text, `${r.from.name}: ${r.from.at} ומעלה`, `${r.to.name}: עד ${r.to.at}`, r.says, r.note]).filter(Boolean)
   if (b.t === 'turns') return b.steps.flatMap((s) => [`${s.who}: ${s.ask}`, ...s.options.map((o) => `${o.text}: ${o.pay}${o.note && `, ${o.note}`}${o.best ? ' (עדיף)' : ''}`)])
   return null
 }

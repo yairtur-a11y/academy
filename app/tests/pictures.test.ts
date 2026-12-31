@@ -51,6 +51,17 @@ test('payoff: the best number of each side is worked out, not written', () => {
   assert.equal(typeof payoff('אני', TABLE.replace('9, 4', '9')), 'string', 'a cell with a number missing')
 })
 
+test('range: whether the two sides overlap, and by how much, is worked out', () => {
+  const b = PICTURES.range('- לפני\n  המוכר: 70 ומעלה\n  הקונה: עד 100\n  = הערה\n- אחרי\n  המוכר: 90 ומעלה\n  הקונה: עד 80')
+  assert.ok(typeof b !== 'string' && b.t === 'range')
+  assert.deepEqual(b.rows.map((r) => r.says), ['יש טווח: בין 70 ל-100. הרוחב שלו: 30.', 'אין טווח. חסרים 10.'])
+  assert.deepEqual(b.rows.map((r) => [r.from.pct, r.to.pct]), [[20, 80], [60, 40]], 'one scale for all the drawings')
+  assert.deepEqual(pictureLines(b)?.slice(0, 5), ['לפני', 'המוכר: 70 ומעלה', 'הקונה: עד 100', 'יש טווח: בין 70 ל-100. הרוחב שלו: 30.', 'הערה'])
+  assert.equal(typeof PICTURES.range('- א\n  המוכר: 70 ומעלה'), 'string', 'one side')
+  assert.equal(typeof PICTURES.range('- א\n  המוכר: 70 ומעלה\n  הקונה: עד 70'), 'string', 'the same number')
+  assert.equal(typeof PICTURES.range('- א\n  המוכר: 70 ומעלה\n  הקונה: 100'), 'string', 'which way is not said')
+})
+
 test('turns: from the last decision to the first, and the best option of each', () => {
   const b = PICTURES.turns('1. החברה | להסכים?\n   להסכים: -10\n   לסרב: -30\n2. הלקוח | כמה לשלם?\n   50: 40\n   20: 70 | החברה תסכים')
   assert.deepEqual(typeof b !== 'string' && b.t === 'turns' && b.steps.map((s) => s.options.map((o) => o.best)), [[true, false], [false, true]])

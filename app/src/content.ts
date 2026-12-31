@@ -6,6 +6,8 @@ import type { Sequence } from './memory/socratic-core.ts'
 import type { Reinforce } from './practice/reinforce-core.ts'
 import { openCourseProgress } from './storage/progress'
 
+type Threshold = { name: string; at: number; pct: number }
+
 export type Block =
   | { t: 'p'; text: string }
   | { t: 'h'; depth: number; text: string }
@@ -26,6 +28,8 @@ export type Block =
   | { t: 'payoff'; names: string[]; mark: 'me' | 'them' | 'both' | 'stable'; mine: string[]; theirs: string[]; rows: { pay: number[]; best: boolean[] }[][] }
   /** decisions from the last to the first */
   | { t: 'turns'; steps: { who: string; ask: string; options: { text: string; pay: number; note: string; best: boolean }[] }[] }
+  /** The least one side takes (`from`) and the most the other gives (`to`), with the place of each on the line in percent. */
+  | { t: 'range'; rows: { text: string; note: string; from: Threshold; to: Threshold; says: string }[] }
   | { t: 'tool'; kind: ToolKind; id: string; data: unknown }
 
 export type ToolKind = 'evidence' | 'roles' | 'fix' | 'order' | 'compare' | 'case' | 'simulate' | 'read' | 'effect' | 'game' | 'argument'
