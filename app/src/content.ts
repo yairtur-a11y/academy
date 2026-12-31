@@ -35,6 +35,12 @@ export type Block =
   | { t: 'parts'; total: string; rows: { text: string; sum: number; parts: { name: string; n: number; colour: number; width: number }[] }[] }
   /** `size`: how tall a bar is, in percent of the tallest */
   | { t: 'timing'; periods: string[]; rows: { text: string; sum: number; cells: { n: number; size: number }[] }[] }
+  /** Periods on one line of time. `line`: the place of the end that decides, in percent */
+  | { t: 'deadlines'; unit: string; rows: { text: string; from: number; to: number; at: number; width: number; decides: boolean }[]; line: number | null; says: string }
+  /** `fresh`: a line that was not in the drawing before it */
+  | { t: 'structure'; marked: boolean; rows: { text: string; note: string; levels: { name: string; lines: string[] }[][]; edges: { from: string; to: string; kind: 'holds' | 'owes'; label: string; says: string; fresh: boolean }[] }[] }
+  | { t: 'curve'; x: string; y: string; left: number; right: number; top: number; rows: { name: string; points: number[][] }[]; ticks: number[]; says: string[] }
+  | { t: 'wording'; rows: { text: string; english: boolean; pieces: { text: string; differs: boolean }[]; note: string }[] }
   | { t: 'tool'; kind: ToolKind; id: string; data: unknown }
 
 export type ToolKind = 'evidence' | 'roles' | 'fix' | 'order' | 'compare' | 'case' | 'simulate' | 'read' | 'effect' | 'game' | 'argument'

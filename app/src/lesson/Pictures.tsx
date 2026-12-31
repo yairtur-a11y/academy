@@ -1,6 +1,8 @@
 // Pictures inside an explanation: which situations a claim allows, who is connected to whom, and what to check
 // in order, what each side gains, how to think from the last decision back, whether there is a sum both sides agree to,
-// how one number becomes another, what a sum is made of, and when a profit and its money come. They show and ask nothing, and the text around them says the same (app/scripts/pictures.mjs).
+// how one number becomes another, what a sum is made of, when a profit and its money come,
+// which deadline decides, who holds whom, how much each side gets at every price, and which words of a clause differ. They show and ask nothing, and the text around them says the same (app/scripts/pictures.mjs).
+import { Fragment } from 'react'
 import type { Block } from '../content'
 import { Inline } from '../ui/Text'
 
@@ -335,5 +337,176 @@ export function Timing({ b }: { b: Of<'timing'> }) {
         </tbody>
       ))}
     </table>
+  )
+}
+
+export function Deadlines({ b }: { b: Of<'deadlines'> }) {
+  return (
+    <div className="deadlines">
+      <ul>
+        {b.rows.map((r) => (
+          <li key={r.text} className={r.decides ? 'decides' : undefined}>
+            <span>
+              <Inline text={r.text} />
+            </span>
+            <small>{r.from === r.to ? `${b.unit} ${r.from}` : `מ${b.unit} ${r.from} עד ${b.unit} ${r.to}`}</small>
+            <div aria-hidden="true">
+              <i className={r.from === r.to ? 'moment' : undefined} style={{ insetInlineStart: `${r.at}%`, inlineSize: `${r.width}%` }} />
+              {b.line !== null && <b style={{ insetInlineStart: `${b.line}%` }} />}
+            </div>
+          </li>
+        ))}
+      </ul>
+      {b.says && <p>{b.says}</p>}
+    </div>
+  )
+}
+
+const BOX = { w: 104, h: 42, row: 100, width: 336 }
+export function Structure({ b }: { b: Of<'structure'> }) {
+  return (
+    <div className="structure">
+      {b.rows.map((r, i) => {
+        // the first name in a row is on the right, as Hebrew is read
+        const place = new Map(r.levels.flatMap((l, k) => l.map((n, j) => [n.name, { x: BOX.width - ((j + 0.5) * BOX.width) / l.length, y: 1 + k * BOX.row, k }] as const)))
+        const height = (r.levels.length - 1) * BOX.row + BOX.h + 2
+        return (
+          <figure key={i}>
+            <figcaption>
+              <Inline text={r.text} />
+            </figcaption>
+            <svg viewBox={`0 0 ${BOX.width} ${height}`} role="img" aria-label={`${plain(r.text)}. ${r.edges.map((e) => e.says).join('. ')}`}>
+              {r.edges.map((e, j) => {
+                const [f, t] = [place.get(e.from)!, place.get(e.to)!]
+                const beside = f.k === t.k
+                const side = Math.sign(t.x - f.x)
+                const down = Math.sign(t.k - f.k)
+                // someone who both holds and owes the same company gets two lines, side by side
+                const twin = !beside && r.edges.some((x) => x.kind !== e.kind && [x.from, x.to].sort().join() === [e.from, e.to].sort().join())
+                const shift = twin ? (e.kind === 'holds' ? 26 : -26) : 0
+                const [x1, y1, x2, y2] = beside
+                  ? [f.x + (side * BOX.w) / 2, f.y + BOX.h / 2, t.x - (side * BOX.w) / 2, t.y + BOX.h / 2]
+                  : [f.x + shift, down > 0 ? f.y + BOX.h : f.y, t.x + shift, down > 0 ? t.y : t.y + BOX.h]
+                const turn = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI
+                return (
+                  <g key={j} className={[e.kind, e.fresh && 'fresh'].filter(Boolean).join(' ')}>
+                    <line x1={x1} y1={y1} x2={x2} y2={y2} />
+                    {e.kind === 'owes' && <path d="M0 0L-9 -5L-9 5Z" transform={`translate(${x2} ${y2}) rotate(${turn})`} />}
+                    {e.label && (
+                      <text x={x1 + (x2 - x1) * (beside ? 0.5 : 0.42)} y={beside ? y1 - 8 : y1 + (y2 - y1) * 0.42 + 4}>
+                        {e.label}
+                      </text>
+                    )}
+                  </g>
+                )
+              })}
+              {r.levels.flat().map((n) => {
+                const { x, y } = place.get(n.name)!
+                return (
+                  <g key={n.name} className="box">
+                    <rect x={x - BOX.w / 2} y={y} width={BOX.w} height={BOX.h} rx={6} />
+                    {n.lines.map((l, j) => (
+                      <text key={j} x={x} y={y + (n.lines.length > 1 ? 18 + j * 16 : 26)}>
+                        {l}
+                      </text>
+                    ))}
+                  </g>
+                )
+              })}
+            </svg>
+            {r.note && (
+              <p className="pic-note">
+                <Inline text={r.note} />
+              </p>
+            )}
+          </figure>
+        )
+      })}
+      <p className="pic-note">
+        {b.rows.some((r) => r.edges.some((e) => e.kind === 'owes')) ? 'קו רציף: מי מחזיק במי. חץ מקווקו: מי חייב למי.' : 'קו: מי שלמעלה מחזיק במי שמתחתיו.'}
+        {b.marked && ' קו עבה: מה השתנה.'}
+      </p>
+    </div>
+  )
+}
+
+/** Prices grow from left to right, as on any chart. Each line has its own pattern, so colour is not needed to tell them apart. */
+const CHART = { left: 40, right: 306, top: 12, bottom: 158 }
+export function Curve({ b }: { b: Of<'curve'> }) {
+  const x = (n: number) => CHART.left + ((n - b.left) / (b.right - b.left)) * (CHART.right - CHART.left)
+  const y = (n: number) => CHART.bottom - (n / b.top) * (CHART.bottom - CHART.top)
+  // the two ends always get their number, and the others when there is room
+  const shown: number[] = [b.left, b.right]
+  for (const t of b.ticks) if (shown.every((s) => Math.abs(x(s) - x(t)) > 24)) shown.push(t)
+  return (
+    <figure className="curve">
+      <p className="curve-names">
+        {b.rows.map((r, i) => (
+          <span key={r.name}>
+            <svg viewBox="0 0 28 8" aria-hidden="true">
+              <line className={`line-${i}`} x1={0} y1={4} x2={28} y2={4} />
+            </svg>
+            {r.name}
+          </span>
+        ))}
+      </p>
+      <p className="pic-note">לגובה: {b.y}.</p>
+      <svg viewBox="0 0 320 180" role="img" aria-label={b.says.join(' ') || `${b.x}, ${b.y}`}>
+        {b.ticks.map((t) => (
+          <line key={t} className="grid" x1={x(t)} y1={CHART.top} x2={x(t)} y2={CHART.bottom} />
+        ))}
+        <path className="axis" d={`M${CHART.left} ${CHART.top}V${CHART.bottom}H${CHART.right}`} />
+        {[...new Set([0, b.top, ...b.rows.flatMap((r) => r.points.filter((p, i) => r.points[i + 1]?.[1] === p[1]).map((p) => p[1]))])]
+          .filter((n, i, all) => i < 2 || all.slice(0, i).every((m) => Math.abs(y(m) - y(n)) > 14))
+          .map((n) => (
+            <text key={n} className="at-side" x={CHART.left - 6} y={y(n) + 4}>
+              {digits(n)}
+            </text>
+          ))}
+        {shown.map((t) => (
+          <text key={t} x={x(t)} y={CHART.bottom + 17}>
+            {digits(t)}
+          </text>
+        ))}
+        {b.rows.map((r, i) => (
+          <polyline key={r.name} className={`line-${i}`} points={r.points.map((p) => `${x(p[0])},${y(p[1])}`).join(' ')} />
+        ))}
+      </svg>
+      <p className="pic-note curve-x">לרוחב: {b.x}.</p>
+      {b.says.length > 0 && (
+        <ul>
+          {b.says.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+      )}
+    </figure>
+  )
+}
+
+export function Wording({ b }: { b: Of<'wording'> }) {
+  return (
+    <div className="wording">
+      {b.rows.map((r, i) => (
+        <div key={i}>
+          <p>
+            <Inline text={r.text} />
+          </p>
+          <blockquote className={r.english ? 'clause' : undefined} dir={r.english ? 'ltr' : undefined} lang={r.english ? 'en' : undefined}>
+            {r.pieces.map((p, j) => (
+              <Fragment key={j}>
+                {j > 0 && ' '}
+                {p.differs ? <mark>{p.text}</mark> : p.text}
+              </Fragment>
+            ))}
+          </blockquote>
+          {r.note && (
+            <p className="pic-note">
+              <Inline text={r.note} />
+            </p>
+          )}
+        </div>
+      ))}
+    </div>
   )
 }

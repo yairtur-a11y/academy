@@ -10,8 +10,13 @@
  *   ```bridge   how one number becomes another: what is taken off and added on the way, and what is left at each stop
  *   ```parts    what a sum is made of: one bar for each sum, all on the same scale
  *   ```timing   two lines over the same periods: when a profit is recorded, and when the money moves
+ *   ```deadlines  periods that run side by side on one line of time, and which end decides
+ *   ```structure  who holds whom, and who owes whom, one row under the other
+ *   ```curve    how much each side gets at every price: where it does not change, where it jumps, where two sides meet
+ *   ```wording  two wordings of one clause, with the words that differ marked
  *
  * In payoff and turns the best number is worked out here, and in range the range itself, never written by the author.
+ * In deadlines the end that decides, in curve the flat parts, and in wording the words that differ are worked out here too.
  * In bridge, parts and timing the totals are worked out here, and a total the author wrote must be the same.
  *
  * Each returns its block, or a string that says what is wrong.
@@ -208,7 +213,172 @@ function timing(src) {
   return { t: 'timing', periods, rows: rows.map((r) => ({ text: r.text, sum: sum(r.cells), cells: r.cells.map((n) => ({ n, size: round((100 * Math.abs(n)) / top) })) })) }
 }
 
-export const PICTURES = { states, links, path, payoff, turns, range, bridge, parts, timing }
+const plain = (s) => s.replaceAll('**', '')
+const notes = (list) => list.filter((l) => l.startsWith('= ')).map((l) => l.slice(2)).join(' ')
+
+function deadlines(src) {
+  const all = lines(src)
+  const unit = all[0]?.match(/^יחידה: (\S+)$/)?.[1]
+  const decides = all.map((l) => l.match(/^מכריע: (האחרון|המוקדם) \| (.+)$/)).find(Boolean)
+  const list = all.slice(1).filter((l) => !l.startsWith('מכריע: '))
+  const rows = list.map((l) => l.match(/^- (.+): (\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?$/)).map((m) => m && { text: m[1], from: Number(m[2]), to: Number(m[3] ?? m[2]) })
+  if (!unit) return 'deadlines: the first line is "יחידה: יום"'
+  if (all.length - 1 - list.length !== (decides ? 1 : 0)) return 'deadlines: "מכריע: האחרון | what it decides", or "המוקדם"'
+  if (rows.length < 2 || rows.length > 6 || rows.some((r) => !r || (r.to < r.from))) return 'deadlines: 2 to 6 lines, "- name: 0-50" for a period or "- name: 35" for one moment'
+  const low = Math.min(...rows.map((r) => r.from))
+  const span = Math.max(...rows.map((r) => r.to)) - low
+  if (!span) return 'deadlines: everything is at the same moment'
+  const pct = (x) => round((100 * (x - low)) / span)
+  const end = decides && Math[decides[1] === 'האחרון' ? 'max' : 'min'](...rows.map((r) => r.to))
+  const by = rows.filter((r) => r.to === end)
+  if (by.length > 1) return `deadlines: two lines end at ${end}, so neither decides alone`
+  return {
+    t: 'deadlines',
+    unit,
+    rows: rows.map((r) => ({ ...r, at: pct(r.from), width: round(pct(r.to) - pct(r.from)), decides: r === by[0] })),
+    line: decides ? pct(end) : null,
+    says: decides ? `${decides[2]}: ${unit} ${end}. מכריע: ${plain(by[0].text)}.` : '',
+  }
+}
+
+/** A name in a box: one line, or two that break at a space. Null when it does not fit on a phone. */
+const BOX = 14
+function boxed(name) {
+  if (name.length <= BOX) return [name]
+  const words = name.split(' ')
+  for (let i = words.length - 1; i > 0; i--) {
+    const two = [words.slice(0, i).join(' '), words.slice(i).join(' ')]
+    if (two.every((x) => x.length <= BOX)) return two
+  }
+  return null
+}
+
+function structure(src) {
+  const all = lines(src)
+  const marked = all[0] === 'מסמנים: מה השתנה'
+  const rows = []
+  for (const [text, ...rest] of items(marked ? all.slice(1) : all) ?? []) {
+    const edges = rest.filter((l) => !l.startsWith('= ')).map((l) => l.match(/^(.+?) ([>~]) ([^:]+?)(?:: (.+))?$/)).map((m) => m && { from: m[1], to: m[3], kind: m[2] === '>' ? 'holds' : 'owes', label: m[4] ?? '' })
+    if (!edges.length || !edges.every(Boolean)) return `structure: under "${text}" each line is "who > whom: 60%" for holding, or "who ~ whom: loan" for owing`
+    const names = [...new Set(edges.flatMap((e) => [e.from, e.to]))]
+    const wide = names.find((n) => !boxed(n)) ?? edges.map((e) => e.label).find((l) => l.length > 9)
+    if (wide) return `structure: too long for a phone: "${wide}". A name has two lines of ${BOX} characters, and a label has 9`
+    const holds = edges.filter((e) => e.kind === 'holds')
+    const level = new Map(names.filter((n) => holds.some((e) => e.from === n || e.to === n)).map((n) => [n, 0]))
+    for (let turn = 0; holds.some((e) => level.get(e.to) <= level.get(e.from)); turn++) {
+      if (turn > names.length) return `structure: in "${text}" a company holds itself`
+      for (const e of holds) level.set(e.to, Math.max(level.get(e.to), level.get(e.from) + 1))
+    }
+    const inRow = (k) => [...level.values()].filter((v) => v === k).length
+    // whoever only lends or owes stands beside the other side, or above it when the row is full
+    for (const e of edges) {
+      for (const [who, other] of [[e.from, e.to], [e.to, e.from]]) {
+        if (level.has(who)) continue
+        const k = level.get(other) ?? 0
+        level.set(who, inRow(k) < 2 ? k : k ? k - 1 : 1)
+      }
+    }
+    const levels = []
+    for (const n of names) (levels[level.get(n)] ??= []).push(n)
+    if (levels.length > 4 || levels.some((l) => l.length > 3)) return `structure: "${text}" has at most 4 rows, and 3 names in a row`
+    for (const e of edges) {
+      const step = Math.abs(level.get(e.from) - level.get(e.to))
+      if (step > 1) return `structure: the line from "${e.from}" to "${e.to}" would cross another row`
+      if (!step && levels[level.get(e.from)].length > 2) return `structure: "${e.from}" and "${e.to}" are in one row of three, with no room for a line between them`
+    }
+    for (const e of edges) e.says = `${e.from}, ${e.kind === 'holds' ? 'החזקה' : 'חוב'}: ${e.to}${e.label && ` (${e.label})`}`
+    const before = marked && rows.at(-1)
+    for (const e of edges) e.fresh = Boolean(before) && !before.edges.some((x) => x.from === e.from && x.to === e.to && x.kind === e.kind && x.label === e.label)
+    rows.push({ text, note: notes(rest), levels: levels.map((l) => l.map((name) => ({ name, lines: boxed(name) }))), edges })
+  }
+  if (!rows.length || rows.length > 3) return 'structure: 1 to 3 drawings, each "- text" and lines under it'
+  if (marked && rows.length < 2) return 'structure: marking what changed needs two drawings'
+  return { t: 'structure', marked, rows }
+}
+
+function curve(src) {
+  const [first = '', ...rest] = lines(src)
+  const axes = first.match(/^צירים: (ה[^/]+) \/ ([^/]+)$/)
+  if (!axes) return 'curve: the first line is "צירים: המחיר / what each side gets", and the first of the two begins with ה'
+  const rows = rest.map((l) => l.match(/^- ([^:]+): (.+)$/)).map((m) => m && { name: m[1], points: m[2].split('|').map((p) => p.trim().match(new RegExp(`^(${AMOUNT})=(${AMOUNT})$`))?.slice(1).map(amount)) })
+  const bad = (p) => p.length < 2 || !p.every(Boolean) || p.flat().some((n) => n < 0) || p.some(([x], i) => i && x < p[i - 1][0])
+  if (!rows.length || rows.length > 3 || rows.some((r) => !r || bad(r.points))) return 'curve: 1 to 3 lines, "- name: 0=0 | 10=10 | 40=10", from the lowest to the highest and none below zero. The same place twice is a jump'
+  const [left, right] = [rows[0].points[0][0], rows[0].points.at(-1)[0]]
+  if (left === right || rows.some((r) => r.points[0][0] !== left || r.points.at(-1)[0] !== right)) return 'curve: all the lines begin at one place and end at one place'
+  const top = Math.max(...rows.flatMap((r) => r.points.map((p) => p[1])))
+  if (!top) return 'curve: every number is zero'
+  const says = []
+  const inX = `ב${axes[1].slice(1)}`
+  const ticks = new Set([left, right])
+  for (const { name, points } of rows) {
+    let start = 0
+    for (let i = 1; i < points.length; i++) {
+      const [[x0, y0], [x, y]] = [points[i - 1], points[i]]
+      if (x === x0) {
+        says.push(`${name}: קפיצה מ-${y0} ל-${y}, ${inX} של ${x}.`)
+        ticks.add(x)
+      }
+      if (y !== y0) start = i
+      else if (points[i + 1]?.[1] !== y && points[start][0] !== x) {
+        says.push(`${name}: תמיד ${y}, ${inX} שבין ${points[start][0]} ל-${x}.`)
+        ticks.add(points[start][0]).add(x)
+      }
+    }
+  }
+  if (rows.length === 2 && !rows.some((r) => r.points.some(([x], i) => i && x === r.points[i - 1][0]))) {
+    const at = (points, x) => {
+      const i = Math.max(1, points.findIndex((p) => p[0] >= x))
+      const [[x0, y0], [x1, y1]] = [points[i - 1], points[i]]
+      return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0)
+    }
+    const xs = [...new Set(rows.flatMap((r) => r.points.map((p) => p[0])))].sort((a, b) => a - b)
+    const gaps = xs.map((x) => [x, at(rows[0].points, x) - at(rows[1].points, x)])
+    let last = null // the last place where the lines were apart
+    for (const [i, [x, d]] of gaps.entries()) {
+      if (Math.abs(d) < 1e-9) continue
+      if (last && last[1] * d < 0 && (last[2] === i - 1 || last[2] === i - 2)) {
+        const meet = last[2] === i - 2 ? gaps[i - 1][0] : round(last[0] + ((x - last[0]) * last[1]) / (last[1] - d))
+        says.push(`שני הקווים נפגשים ${inX} של ${meet}.`)
+        ticks.add(meet)
+      }
+      last = [x, d, i]
+    }
+  }
+  return { t: 'curve', x: axes[1], y: axes[2], left, right, top, rows, ticks: [...ticks].sort((a, b) => a - b), says }
+}
+
+/** The words both wordings share, in order (the longest common list), so that all the others are the difference. */
+function wording(src) {
+  const rows = items(lines(src))?.map(([text, ...rest]) => ({ text, words: rest.filter((l) => !l.startsWith('= ')).join(' ').split(/\s+/).filter(Boolean), note: notes(rest) }))
+  if (rows?.length !== 2 || rows.some((r) => !r.words.length)) return 'wording: two wordings, each "- name", under it the words, and "= what it means"'
+  const [a, b] = rows.map((r) => r.words.map((w) => w.toLowerCase().replace(/[.,;:]+$/, '')))
+  const best = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0))
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) best[i][j] = a[i] === b[j] ? best[i + 1][j + 1] + 1 : Math.max(best[i + 1][j], best[i][j + 1])
+  const shared = [new Set(), new Set()]
+  for (let i = 0, j = 0; i < a.length && j < b.length; ) {
+    if (a[i] === b[j]) {
+      shared[0].add(i++)
+      shared[1].add(j++)
+    } else if (best[i + 1][j] >= best[i][j + 1]) i++
+    else j++
+  }
+  if (shared[0].size === a.length && shared[1].size === b.length) return 'wording: the two wordings are the same'
+  if (shared[0].size * 2 < Math.min(a.length, b.length)) return 'wording: less than half of the words are shared, so marking the difference does not help'
+  return {
+    t: 'wording',
+    rows: rows.map((r, k) => {
+      const pieces = []
+      for (const [i, w] of r.words.entries()) {
+        const differs = !shared[k].has(i)
+        if (pieces.at(-1)?.differs === differs) pieces.at(-1).text += ` ${w}`
+        else pieces.push({ text: w, differs })
+      }
+      return { text: r.text, english: !/[א-ת]/.test(r.words.join('')), pieces, note: r.note }
+    }),
+  }
+}
+
+export const PICTURES = { states, links, path, payoff, turns, range, bridge, parts, timing, deadlines, structure, curve, wording }
 
 /** What a picture says in words, for the search and for the texts Claude reads. Null for any other block. */
 export function pictureLines(b) {
@@ -221,5 +391,9 @@ export function pictureLines(b) {
   if (b.t === 'parts') return b.rows.flatMap((r) => [`${r.text}, ${b.total}: ${r.sum}`, ...r.parts.map((p) => `${p.name}: ${p.n}`)])
   if (b.t === 'timing') return b.rows.flatMap((r) => r.cells.map((c, i) => `${r.text}, ${b.periods[i]}: ${c.n}`))
   if (b.t === 'turns') return b.steps.flatMap((s) => [`${s.who}: ${s.ask}`, ...s.options.map((o) => `${o.text}: ${o.pay}${o.note && `, ${o.note}`}${o.best ? ' (עדיף)' : ''}`)])
+  if (b.t === 'deadlines') return [...b.rows.map((r) => `${r.text}: ${b.unit} ${r.from}${r.to === r.from ? '' : ` עד ${b.unit} ${r.to}`}`), b.says].filter(Boolean)
+  if (b.t === 'structure') return b.rows.flatMap((r) => [r.text, ...r.edges.map((e) => e.says), r.note]).filter(Boolean)
+  if (b.t === 'curve') return [...b.rows.map((r) => `${r.name}, ${b.x} / ${b.y}: ${r.points.map((p) => p.join(' / ')).join(', ')}`), ...b.says]
+  if (b.t === 'wording') return b.rows.flatMap((r) => [r.text, r.pieces.map((p) => p.text).join(' '), r.note]).filter(Boolean)
   return null
 }

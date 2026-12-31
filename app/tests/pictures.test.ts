@@ -100,3 +100,61 @@ test('timing: one number for each period, and the sum of each line', () => {
   assert.equal(typeof PICTURES.timing('תקופות: א / ב\n- מזומן: 1 | 2\n- רווח: 3'), 'string', 'a period with no number')
   assert.equal(typeof PICTURES.timing('תקופות: א / ב\n- מזומן: 1 | 2'), 'string', 'one line')
 })
+
+test('deadlines: which end decides, and on what day, is worked out', () => {
+  const src = 'יחידה: יום\n- **50 ימים** מההצעה: 0-50\n- 30 ימים מהאישור: 35-65\n- אישור: 35'
+  const b = PICTURES.deadlines(`${src}\nמכריע: האחרון | אפשר להשלים`)
+  assert.ok(typeof b !== 'string' && b.t === 'deadlines')
+  assert.equal(b.says, 'אפשר להשלים: יום 65. מכריע: 30 ימים מהאישור.')
+  assert.deepEqual(b.rows.map((r) => [r.at, r.width, r.decides]), [[0, 76.92, false], [53.85, 46.15, true], [53.85, 0, false]])
+  assert.equal(b.line, 100)
+  assert.deepEqual(pictureLines(b)?.slice(1, 3), ['30 ימים מהאישור: יום 35 עד יום 65', 'אישור: יום 35'])
+  const first = PICTURES.deadlines(`${src}\nמכריע: המוקדם | הזכות פוקעת`)
+  assert.equal(typeof first !== 'string' && first.t === 'deadlines' && first.says, 'הזכות פוקעת: יום 35. מכריע: אישור.')
+  const none = PICTURES.deadlines(src)
+  assert.ok(typeof none !== 'string' && none.t === 'deadlines' && none.line === null && !none.says)
+  assert.equal(typeof PICTURES.deadlines('יחידה: יום\n- א: 0-50\n- ב: 20-50\nמכריע: האחרון | ג'), 'string', 'a tie')
+  assert.equal(typeof PICTURES.deadlines('יחידה: יום\n- א: 50-0\n- ב: 20'), 'string', 'an end before its beginning')
+  assert.equal(typeof PICTURES.deadlines('- א: 0-50\n- ב: 20'), 'string', 'no unit')
+})
+
+test('structure: a row for each level, and the lines that were not there before', () => {
+  const b = PICTURES.structure('מסמנים: מה השתנה\n- לפני\n  המייסדים > החברה: 60%\n  הקרן > החברה: 40%\n  הרוכש > חברת הבת: 100%\n- אחרי\n  הרוכש > החברה: 100%\n  הרוכש ~ המייסדים: תשלום\n  = הערה')
+  assert.ok(typeof b !== 'string' && b.t === 'structure')
+  assert.deepEqual(b.rows.map((r) => r.levels.map((l) => l.map((n) => n.name))), [[['המייסדים', 'הקרן', 'הרוכש'], ['החברה', 'חברת הבת']], [['הרוכש', 'המייסדים'], ['החברה']]])
+  assert.deepEqual(b.rows.map((r) => r.edges.map((e) => e.fresh)), [[false, false, false], [true, true]])
+  assert.deepEqual(pictureLines(b)?.slice(4), ['אחרי', 'הרוכש, החזקה: החברה (100%)', 'הרוכש, חוב: המייסדים (תשלום)', 'הערה'])
+  const long = PICTURES.structure('- א\n  בעלי המניות הרגילות > החברה')
+  assert.deepEqual(typeof long !== 'string' && long.t === 'structure' && long.rows[0].levels[0][0].lines, ['בעלי המניות', 'הרגילות'], 'a long name takes two lines')
+  assert.equal(typeof PICTURES.structure('- א\n  אחת > שתיים\n  שתיים > אחת'), 'string', 'a circle')
+  assert.equal(typeof PICTURES.structure('- א\n  אחת > שתיים\n  שתיים > שלוש\n  אחת > שלוש'), 'string', 'a line across a row')
+  assert.equal(typeof PICTURES.structure('- א\n  שםארוךבליאףרווחבאמצע > שתיים'), 'string', 'a name too long for a phone')
+  assert.equal(typeof PICTURES.structure('- א\n  אחת ושתיים'), 'string', 'no line')
+})
+
+const says = (src: string) => {
+  const b = PICTURES.curve(`צירים: המחיר / הסכום\n${src}`)
+  return typeof b === 'string' || b.t !== 'curve' ? b : b.says
+}
+test('curve: flat parts, jumps and the place where two lines meet are worked out', () => {
+  assert.deepEqual(says('- העדפה: 0=0 | 10=10 | 100=10\n- המרה: 0=0 | 100=25'), ['העדפה: תמיד 10, במחיר שבין 10 ל-100.', 'שני הקווים נפגשים במחיר של 40.'])
+  assert.deepEqual(says('- פיצוי: 0=0 | 50=0 | 50=50 | 80=80'), ['פיצוי: תמיד 0, במחיר שבין 0 ל-50.', 'פיצוי: קפיצה מ-0 ל-50, במחיר של 50.'])
+  assert.deepEqual(says('- א: 0=5 | 10=5 | 20=5 | 30=6'), ['א: תמיד 5, במחיר שבין 0 ל-20.'], 'one flat part, not two')
+  assert.deepEqual(says('- א: 0=0 | 50=20 | 100=60\n- ב: 0=10 | 50=20 | 100=30'), ['שני הקווים נפגשים במחיר של 50.'], 'they meet at a point the author wrote')
+  assert.deepEqual(says('- א: 0=0 | 50=20 | 100=60\n- ב: 0=0 | 50=20 | 100=30'), [], 'lines that part do not meet')
+  const b = PICTURES.curve('צירים: המחיר / הסכום\n- א: 0=0 | 1,000=250')
+  assert.deepEqual(pictureLines(b as { t: string }), ['א, המחיר / הסכום: 0 / 0, 1000 / 250'])
+  assert.equal(typeof says('- א: 0=0 | 50=20\n- ב: 0=0 | 60=20'), 'string', 'two different ends')
+  assert.equal(typeof says('- א: 10=0 | 5=20'), 'string', 'going back')
+})
+
+test('wording: the words that differ are found, not marked by the author', () => {
+  const b = PICTURES.wording('- סף\n  The Seller is liable for the entire amount.\n  = הכול\n- השתתפות\n  The Seller is liable only for the excess amount')
+  assert.ok(typeof b !== 'string' && b.t === 'wording')
+  assert.deepEqual(b.rows.map((r) => r.pieces.filter((p) => p.differs).map((p) => p.text)), [['entire'], ['only', 'excess']], 'a full stop is not a difference')
+  assert.deepEqual(b.rows.map((r) => r.english), [true, true])
+  assert.deepEqual(pictureLines(b), ['סף', 'The Seller is liable for the entire amount.', 'הכול', 'השתתפות', 'The Seller is liable only for the excess amount'])
+  assert.equal(typeof PICTURES.wording('- א\n  one two\n- ב\n  one two.'), 'string', 'the same words')
+  assert.equal(typeof PICTURES.wording('- א\n  one two three four\n- ב\n  one five six seven'), 'string', 'almost nothing is shared')
+  assert.equal(typeof PICTURES.wording('- א\n  one two'), 'string', 'one wording')
+})

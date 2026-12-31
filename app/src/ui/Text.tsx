@@ -3,7 +3,7 @@ import { Fragment, useState, type ReactNode } from 'react'
 import { glossary, type Block } from '../content'
 import { ToolBlock } from '../tools/LearningTools'
 import { openTerm } from './ui'
-import { Bridge, Links, Parts, Path, Payoff, Range, States, Timing, Turns } from '../lesson/Pictures'
+import { Bridge, Curve, Deadlines, Links, Parts, Path, Payoff, Range, States, Structure, Timing, Turns, Wording } from '../lesson/Pictures'
 
 // ---------- glossary links ----------
 // Terms are marked as [[term|text as written]] before rendering, so linking stays a pure step.
@@ -570,6 +570,14 @@ function BlockView({ b }: { b: Block }) {
       return <Parts b={b} />
     case 'timing':
       return <Timing b={b} />
+    case 'deadlines':
+      return <Deadlines b={b} />
+    case 'structure':
+      return <Structure b={b} />
+    case 'curve':
+      return <Curve b={b} />
+    case 'wording':
+      return <Wording b={b} />
     case 'tool':
       return <ToolBlock kind={b.kind} id={b.id} data={b.data} />
     case 'details':
