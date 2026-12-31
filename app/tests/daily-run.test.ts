@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -41,6 +41,16 @@ test('with nothing waiting, or only an exam or a question that is gone, the dail
     assert.match(out, /nothing to do/)
     assert.match(out, /exam check: 2/)
     assert.ok(!existsSync(join(repo, 'review/runs')))
+  })
+})
+
+test('the weekly run lists the questions marked unclear that week, each once', () => {
+  withRepo([], (repo) => {
+    const mark = (t: string, q: string) => ({ t, course: 'logic', lesson: 'u02-l07', kind: 'unclear', q, answer: '' })
+    mkdirSync(join(repo, 'logs'), { recursive: true })
+    const entries = [mark('2026-12-10T09:00:00.000Z', 'u02-l07-b1'), mark('2026-12-23T09:00:00.000Z', 'u02-l07-b12'), mark('2026-12-24T09:00:00.000Z', 'u02-l07-b12')]
+    writeFileSync(join(repo, 'logs/academy-log-2026-12-24T10-00-00-000Z.json'), JSON.stringify({ entries }))
+    assert.match(run('prepare', repo), /questions marked unclear: logic u02-l07-b12\n/)
   })
 })
 

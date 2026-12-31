@@ -3,20 +3,21 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import type { Lesson } from '../content'
 import { QuestionFold } from '../lesson/QuestionFold'
-import { autoSendLog } from '../storage/log'
+import { autoSendLog, logUnclear } from '../storage/log'
 import { syncProgress } from '../storage/sync'
 import type { LiveMood } from '../ui/LiveOwl'
 import { ActingOwl, OwlSays } from '../ui/Owl'
 import { roundQuip } from '../ui/owl-quips.ts'
 import { Chevron, Rows } from '../ui/Rows'
 import { BackBar, goApp, href, useAnswering } from '../ui/ui'
+import { questionCode } from './review-select.ts'
 
 export type RoundStep = {
   key: string
   /** Above the question: which one it is, and from where. */
   where: string
-  /** The question's code (questionCode), small at the bottom of the screen and in the list at the end. */
-  code?: string
+  /** The id of the question. Its code (questionCode) is small at the bottom of the screen and in the list at the end. */
+  question?: string
   body: ReactNode
   /** Undefined until it is answered. A step with nothing to answer (`reading`) never holds the learner back. */
   ok?: boolean
@@ -60,6 +61,7 @@ export function Round({ bar, at, steps, intro, leave, end }: {
 }) {
   const { i, last, show, finished } = at
   const [all, setAll] = useState(false)
+  const [unclear, setUnclear] = useState<string[]>([])
   const asked = steps.filter((s) => !s.reading)
   const right = asked.filter((s) => s.ok).length
   const missed = asked.length - right
@@ -116,7 +118,7 @@ export function Round({ bar, at, steps, intro, leave, end }: {
               <QuestionFold
                 key={s.key}
                 title={s.asked}
-                sub={[s.topic, s.code ?? (s.lesson && `שיעור ${s.lesson.number}`)].filter(Boolean).join(' · ')}
+                sub={[s.topic, s.question ? questionCode(s.question) : s.lesson && `שיעור ${s.lesson.number}`].filter(Boolean).join(' · ')}
                 state={s.ok ? 'right' : 'wrong'}
                 now={!finished && k === i}
                 hidden={finished ? s.reading || (s.ok && !all) : k !== i}
@@ -142,7 +144,22 @@ export function Round({ bar, at, steps, intro, leave, end }: {
         {finished && end.note && <p className="meta">{end.note}</p>}
         {finished && <div className="round-actions">{end.actions}</div>}
       </main>
-      {!finished && step.code && <p className="meta q-code">{step.code}</p>}
+      {!finished && step.question && (
+        <div className="q-foot">
+          {/* One tap, and the learner goes on: the questions marked here are reworded together (the owner, 31.12.2026). */}
+          <button
+            className="btn small"
+            disabled={unclear.includes(step.question)}
+            onClick={() => {
+              logUnclear(step.question!)
+              setUnclear([...unclear, step.question!])
+            }}
+          >
+            {unclear.includes(step.question) ? 'סומן כלא ברור' : 'לא ברור'}
+          </button>
+          <span className="meta q-code">{questionCode(step.question)}</span>
+        </div>
+      )}
       {/* at-questions: on a computer the plain bar is hidden, since a lesson has its buttons at the top; here it is the only way on. */}
       {!finished && (
         <footer className="step-nav at-questions">

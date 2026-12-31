@@ -6,7 +6,6 @@ import { courseMeta, courseQuestions, lessons, units } from '../content'
 import { freePool, freeRound, isNewTo, ROUND_SIZES, toReview } from './free-core.ts'
 import { lastAnswered } from '../storage/log'
 import { missedInFree, useProgress } from '../storage/progress'
-import { questionCode } from './review-select.ts'
 import { askedIn } from '../lesson/QuestionFold'
 import { LoneQuestion } from './Review'
 import { Round, useRound } from './Round'
@@ -144,7 +143,7 @@ function FreeRound({ ids, onAgain, onChoose }: { ids: string[]; onAgain: () => v
         return {
           key: id,
           where: `שאלה ${k + 1} מתוך ${ids.length}`,
-          code: questionCode(id),
+          question: id,
           body: <LoneQuestion located={located} kind="free" onAnswer={(ok) => answer(id, ok)} />,
           ok: results[id],
           asked: askedIn(located.question.prompt),

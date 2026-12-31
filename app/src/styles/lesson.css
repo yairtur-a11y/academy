@@ -228,12 +228,14 @@ bdi { unicode-bidi: isolate; }
 
 /* one question per screen */
 .q-progress { display: flex; align-items: center; gap: 14px; margin-block: 12px 10px; }
-/* The question's code: just above the bar at the bottom, or below a long question (the owner, 30.12.2026). */
+/* "Not clear" and the question's code: just above the bar at the bottom, or below a long question (the owner, 30.12.2026). */
 .round-shell { position: relative; min-block-size: calc(100dvh - var(--desk-h, 0px)); }
-.q-code {
-  position: absolute; inset-block-end: calc(80px + env(safe-area-inset-bottom)); inset-inline-end: max(18px, calc((100% - var(--measure)) / 2 + 18px));
-  margin: 0; font-size: 0.75rem; line-height: 1.2;
+.q-foot {
+  position: absolute; inset-block-end: calc(80px + env(safe-area-inset-bottom)); inset-inline: max(18px, calc((100% - var(--measure)) / 2 + 18px));
+  display: flex; align-items: center; justify-content: space-between;
 }
+.round-shell .round-now { padding-block-end: 26px; }
+.q-code { font-size: 0.75rem; line-height: 1.2; }
 .q-progress > p { flex: none; margin: 0; font-size: 0.88rem; font-weight: 700; }
 /* Each bar is a button with a finger-high tap area; the bar itself is drawn inside it. */
 .dots { flex: 1; min-inline-size: 0; list-style: none; margin: 0; padding: 0; display: flex; }

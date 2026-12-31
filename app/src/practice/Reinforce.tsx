@@ -9,7 +9,7 @@ import { currentCourseId, reinforceSkill, skipSkill, today, useProgress, type Pr
 import { attemptsIn, EXAMPLE, recordsOf, ROUND_SKILLS, roundQuestions, SECTIONS_SHOWN, sectionsFor, unitOver, weakSkills, withoutExercises, type Mistake, type ReinforceSkill, type TeachingSection, type WeakSkill } from './reinforce-core.ts'
 import { answersWaiting, useReviewInbox } from '../teacher/review-channel'
 import type { ReviewInbox } from '../teacher/review-channel-core.ts'
-import { questionCode, reviewContext } from './review-select.ts'
+import { reviewContext } from './review-select.ts'
 import { tableMarks } from '../lesson/table-marks.ts'
 import { Blocks, Inline, ltr, OptionWhy, Principle } from '../ui/Text'
 import { askedIn } from '../lesson/QuestionFold'
@@ -225,7 +225,7 @@ function ReinforceRound({ unit, items }: { unit: Unit; items: Item[] }) {
         return {
           key: `${k}-${s.question}`,
           where: `${topic} · שאלה ${s.item.questions.indexOf(s.question) + 1} מתוך ${s.item.questions.length}`,
-          code: questionCode(s.question),
+          question: s.question,
           body: <LoneQuestion located={located} kind="reinforce" onAnswer={(right) => answer(s, right)} />,
           ok: results[s.question],
           asked: askedIn(located.question.prompt),

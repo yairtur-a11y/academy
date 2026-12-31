@@ -19,7 +19,6 @@ import {
   reviewVersions,
   type Located,
   type ReviewState,
-  questionCode,
 } from './review-select'
 import { Prompt } from '../lesson/Prompt'
 import { askedIn } from '../lesson/QuestionFold'
@@ -141,19 +140,19 @@ function ReviewRound({ pool, onAgain }: { pool: Located[]; onAgain: () => void }
     reviewAnswer(item.key, ok)
   }
 
-  const draw = (item: ReviewItem): Pick<RoundStep, 'body' | 'asked' | 'topic' | 'lesson' | 'code'> & { from: string } => {
+  const draw = (item: ReviewItem): Pick<RoundStep, 'body' | 'asked' | 'topic' | 'lesson' | 'question'> & { from: string } => {
     const answered = item.key in results
     const onAnswer = (ok: boolean) => record(item, ok)
     let body: ReactNode
     let from = ''
     let asked: ReactNode = ''
     let topic: string | undefined
-    let code: string | undefined
+    let question: string | undefined
     let lesson: Lesson | undefined
     if (item.kind === 'q') {
       const located = findInPool(item.show)!
       lesson = located.lesson
-      code = questionCode(item.show)
+      question = item.show
       asked = askedIn(located.question.prompt)
       topic = located.question.skill
       body = <LoneQuestion located={located} kind="review" onAnswer={onAnswer} />
@@ -202,7 +201,7 @@ function ReviewRound({ pool, onAgain }: { pool: Located[]; onAgain: () => void }
         </RecallCard>
       )
     }
-    return { from, body, asked, topic, lesson, code }
+    return { from, body, asked, topic, lesson, question }
   }
 
   const waiting = readyItems(dueQuestionIds(p), p, []).length
