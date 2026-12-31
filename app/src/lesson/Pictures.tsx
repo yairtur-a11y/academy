@@ -1,5 +1,6 @@
 // Pictures inside an explanation: which situations a claim allows, who is connected to whom, and what to check
-// in order, what each side gains, how to think from the last decision back, and whether there is a sum both sides agree to. They show and ask nothing, and the text around them says the same (app/scripts/pictures.mjs).
+// in order, what each side gains, how to think from the last decision back, whether there is a sum both sides agree to,
+// how one number becomes another, what a sum is made of, and when a profit and its money come. They show and ask nothing, and the text around them says the same (app/scripts/pictures.mjs).
 import type { Block } from '../content'
 import { Inline } from '../ui/Text'
 
@@ -239,5 +240,100 @@ export function Range({ b }: { b: Of<'range'> }) {
         )
       })}
     </div>
+  )
+}
+
+// Numbers as in a financial report: a comma for thousands, and brackets for a sum below zero.
+const digits = (n: number) => Math.abs(n).toLocaleString('en-US')
+const report = (n: number) => (n < 0 ? `(${digits(n)})` : digits(n))
+
+/** Starts at the right, as Hebrew is read. Each step begins where the one above it ended, and a stop is measured from zero. */
+export function Bridge({ b }: { b: Of<'bridge'> }) {
+  return (
+    <ul className="bridge">
+      {b.rows.map((r, i) => (
+        <li key={i} className={r.kind}>
+          <span>
+            <Inline text={r.text} />
+          </span>
+          <bdi dir="ltr">{r.kind === 'minus' ? `-${digits(r.n)}` : r.kind === 'plus' ? `+${digits(r.n)}` : report(r.n)}</bdi>
+          <div aria-hidden="true">
+            <i style={{ insetInlineStart: `${r.at}%`, inlineSize: `${r.width}%` }} />
+            <b style={{ insetInlineStart: `${b.zero}%` }} />
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function Parts({ b }: { b: Of<'parts'> }) {
+  return (
+    <div className="parts">
+      {b.rows.map((r, i) => (
+        <div key={i}>
+          <p>
+            <span>
+              <Inline text={r.text} />
+            </span>
+            {r.parts.length > 1 && (
+              <small>
+                {b.total}: <bdi>{digits(r.sum)}</bdi>
+              </small>
+            )}
+          </p>
+          <div className="parts-bar" aria-hidden="true">
+            {r.parts.map((p) => (
+              <i key={p.name} className={`part-${p.colour}`} style={{ inlineSize: `${p.width}%` }} />
+            ))}
+          </div>
+          <ul>
+            {r.parts.map((p) => (
+              <li key={p.name}>
+                <i className={`part-${p.colour}`} />
+                {p.name}: <bdi>{digits(p.n)}</bdi>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export function Timing({ b }: { b: Of<'timing'> }) {
+  return (
+    <table className="timing">
+      <thead>
+        <tr>
+          {b.periods.map((p) => (
+            <th key={p} scope="col">
+              {p}
+            </th>
+          ))}
+          <th scope="col">סך הכול</th>
+        </tr>
+      </thead>
+      {b.rows.map((r) => (
+        <tbody key={r.text}>
+          <tr>
+            <th colSpan={b.periods.length + 1} scope="rowgroup">
+              <Inline text={r.text} />
+            </th>
+          </tr>
+          <tr>
+            {r.cells.map((c, i) => (
+              <td key={i} className={c.n < 0 ? 'down' : c.n ? 'up' : undefined}>
+                <div aria-hidden="true">{c.n !== 0 && <i style={{ blockSize: `${c.size}%` }} />}</div>
+                <bdi dir="ltr">{c.n < 0 ? `-${digits(c.n)}` : c.n ? `+${digits(c.n)}` : '0'}</bdi>
+              </td>
+            ))}
+            <td className="timing-sum">
+              <bdi dir="ltr">{r.sum < 0 ? `-${digits(r.sum)}` : r.sum ? `+${digits(r.sum)}` : '0'}</bdi>
+            </td>
+          </tr>
+        </tbody>
+      ))}
+    </table>
   )
 }

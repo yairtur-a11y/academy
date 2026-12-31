@@ -30,6 +30,11 @@ export type Block =
   | { t: 'turns'; steps: { who: string; ask: string; options: { text: string; pay: number; note: string; best: boolean }[] }[] }
   /** The least one side takes (`from`) and the most the other gives (`to`), with the place of each on the line in percent. */
   | { t: 'range'; rows: { text: string; note: string; from: Threshold; to: Threshold; says: string }[] }
+  /** From one number to another. `at` and `width` are the place of each bar in percent, and `zero` the place of zero. */
+  | { t: 'bridge'; zero: number; rows: { kind: 'start' | 'minus' | 'plus' | 'total'; text: string; n: number; at: number; width: number }[] }
+  | { t: 'parts'; total: string; rows: { text: string; sum: number; parts: { name: string; n: number; colour: number; width: number }[] }[] }
+  /** `size`: how tall a bar is, in percent of the tallest */
+  | { t: 'timing'; periods: string[]; rows: { text: string; sum: number; cells: { n: number; size: number }[] }[] }
   | { t: 'tool'; kind: ToolKind; id: string; data: unknown }
 
 export type ToolKind = 'evidence' | 'roles' | 'fix' | 'order' | 'compare' | 'case' | 'simulate' | 'read' | 'effect' | 'game' | 'argument'

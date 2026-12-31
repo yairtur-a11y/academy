@@ -72,7 +72,7 @@ export function toBlock(n, headingShift) {
       // ```evidence, ```case … — an interactive tool, parsed when the lesson is assembled
       // ```clause — contract wording in English, shown left-to-right. Line breaks are joined into one paragraph
       if (n.lang === 'clause') return { t: 'clause', text: n.value.replace(/\s*\n\s*/g, ' ').trim() }
-      // ```states, ```links, ```path, ```payoff, ```turns, ```range — a picture inside the explanation (pictures.mjs)
+      // ```states, ```links, ```path, ```payoff, ```turns, ```range, ```bridge, ```parts, ```timing — a picture inside the explanation (pictures.mjs)
       if (Object.hasOwn(PICTURES, n.lang ?? '')) {
         const pic = PICTURES[n.lang](n.value)
         if (typeof pic !== 'string') return pic

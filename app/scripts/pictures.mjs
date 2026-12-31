@@ -7,8 +7,12 @@
  *   ```payoff   a table of results for two sides, with the best number of each side marked, and the stable cells
  *   ```turns    decisions one after the other, from the last to the first, with what each one gives whoever decides
  *   ```range    the least one side takes and the most the other gives, on one line: is there a sum both agree to
+ *   ```bridge   how one number becomes another: what is taken off and added on the way, and what is left at each stop
+ *   ```parts    what a sum is made of: one bar for each sum, all on the same scale
+ *   ```timing   two lines over the same periods: when a profit is recorded, and when the money moves
  *
  * In payoff and turns the best number is worked out here, and in range the range itself, never written by the author.
+ * In bridge, parts and timing the totals are worked out here, and a total the author wrote must be the same.
  *
  * Each returns its block, or a string that says what is wrong.
  */
@@ -149,7 +153,62 @@ function range(src) {
   return { t: 'range', rows }
 }
 
-export const PICTURES = { states, links, path, payoff, turns, range }
+const AMOUNT = '-?\\d[\\d,]*(?:\\.\\d+)?'
+const amount = (s) => Number(s.replaceAll(',', ''))
+const round = (n) => Number(n.toFixed(2)) || 0 // and never -0
+const sum = (list) => round(list.reduce((a, b) => a + b, 0))
+
+function bridge(src) {
+  const rows = []
+  let at = 0
+  for (const l of lines(src)) {
+    const m = l.match(new RegExp(`^([-+=] )?([^:]+?)(?:: (${AMOUNT}))?$`))
+    const kind = !m ? null : m[1] === '- ' ? 'minus' : m[1] === '+ ' ? 'plus' : m[1] ? 'total' : 'start'
+    if (!kind || (kind === 'start') !== !rows.length || (kind !== 'total' && !m[3])) return `bridge: the first line is "name: number", and after it "- name: number", "+ name: number" or "= name", not "${l}"`
+    const n = m[3] ? amount(m[3]) : at
+    if ((kind === 'minus' || kind === 'plus') && n <= 0) return `bridge: "${m[2]}" needs a number above zero, and the sign says which way it goes`
+    if (kind === 'total' && n !== at) return `bridge: "${m[2]}" is ${at}, not ${n}`
+    const before = kind === 'start' || kind === 'total' ? 0 : at
+    at = round(kind === 'minus' ? at - n : kind === 'plus' ? at + n : n)
+    rows.push({ kind, text: m[2], n, from: Math.min(before, at), to: Math.max(before, at) })
+  }
+  if (rows.length < 3 || rows.length > 10 || rows.at(-1).kind !== 'total') return 'bridge: 3 to 10 lines, and the last one is "= name"'
+  const low = Math.min(...rows.map((r) => r.from))
+  const span = Math.max(...rows.map((r) => r.to)) - low
+  if (!span) return 'bridge: every number is zero'
+  const pct = (x) => round((100 * (x - low)) / span)
+  return { t: 'bridge', zero: pct(0), rows: rows.map(({ from, to, ...r }) => ({ ...r, at: pct(from), width: round(pct(to) - pct(from)) })) }
+}
+
+function parts(src) {
+  const all = lines(src)
+  const total = all[0]?.match(/^סכום: (.+)$/)?.[1]
+  const rows = items(total ? all.slice(1) : all)?.map(([text, ...rest]) => ({
+    text,
+    parts: rest.map((l) => l.match(new RegExp(`^([^:]+): (${AMOUNT})$`))).map((m) => m && { name: m[1], n: amount(m[2]) }),
+  }))
+  const names = [...new Set(rows?.flatMap((r) => r.parts.map((p) => p?.name)))]
+  if (!rows?.length || rows.length > 4 || rows.some((r) => !r.parts.length || r.parts.some((p) => !(p?.n > 0)))) return 'parts: 1 to 4 sums, each "- text", and under it its parts, "name: number" above zero'
+  if (names.length > 4) return 'parts: up to 4 different names, one colour for each'
+  for (const r of rows) r.sum = sum(r.parts.map((p) => p.n))
+  const top = Math.max(...rows.map((r) => r.sum))
+  for (const r of rows) for (const p of r.parts) Object.assign(p, { colour: names.indexOf(p.name), width: round((100 * p.n) / top) })
+  return { t: 'parts', total: total ?? 'סך הכול', rows }
+}
+
+function timing(src) {
+  const [first = '', ...rest] = lines(src)
+  const periods = first.match(/^תקופות: (.+)$/)?.[1].split('/').map((x) => x.trim())
+  const rows = rest.map((l) => l.match(/^- ([^:]+): (.+)$/)).map((m) => m && { text: m[1], cells: m[2].split('|').map((x) => x.trim()) })
+  if (!periods || periods.length < 2 || periods.length > 5 || periods.some((p) => !p)) return 'timing: the first line is "תקופות: a / b", 2 to 5 of them'
+  if (rows.length < 2 || rows.length > 3 || rows.some((r) => r?.cells.length !== periods.length || r.cells.some((c) => !new RegExp(`^${AMOUNT}$`).test(c)))) return 'timing: 2 or 3 lines, "- name: number | number", one number for each period'
+  for (const r of rows) r.cells = r.cells.map(amount)
+  const top = Math.max(...rows.flatMap((r) => r.cells.map(Math.abs)))
+  if (!top) return 'timing: every number is zero'
+  return { t: 'timing', periods, rows: rows.map((r) => ({ text: r.text, sum: sum(r.cells), cells: r.cells.map((n) => ({ n, size: round((100 * Math.abs(n)) / top) })) })) }
+}
+
+export const PICTURES = { states, links, path, payoff, turns, range, bridge, parts, timing }
 
 /** What a picture says in words, for the search and for the texts Claude reads. Null for any other block. */
 export function pictureLines(b) {
@@ -158,6 +217,9 @@ export function pictureLines(b) {
   if (b.t === 'payoff')
     return b.rows.flatMap((r, i) => r.map((c, j) => `${b.names[0]}: ${b.mine[i]}, ${b.names[1]}: ${b.theirs[j]} - ${c.pay.join(', ')}${b.mark === 'stable' && c.best.every(Boolean) ? ' (יציב)' : ''}`))
   if (b.t === 'range') return b.rows.flatMap((r) => [r.text, `${r.from.name}: ${r.from.at} ומעלה`, `${r.to.name}: עד ${r.to.at}`, r.says, r.note]).filter(Boolean)
+  if (b.t === 'bridge') return b.rows.map((r) => `${{ minus: 'פחות ', plus: 'ועוד ' }[r.kind] ?? ''}${r.text}: ${r.n}`)
+  if (b.t === 'parts') return b.rows.flatMap((r) => [`${r.text}, ${b.total}: ${r.sum}`, ...r.parts.map((p) => `${p.name}: ${p.n}`)])
+  if (b.t === 'timing') return b.rows.flatMap((r) => r.cells.map((c, i) => `${r.text}, ${b.periods[i]}: ${c.n}`))
   if (b.t === 'turns') return b.steps.flatMap((s) => [`${s.who}: ${s.ask}`, ...s.options.map((o) => `${o.text}: ${o.pay}${o.note && `, ${o.note}`}${o.best ? ' (עדיף)' : ''}`)])
   return null
 }

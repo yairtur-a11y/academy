@@ -69,3 +69,34 @@ test('turns: from the last decision to the first, and the best option of each', 
   assert.equal(typeof PICTURES.turns('1. א | ב?\n   כן: 1\n   לא: 2'), 'string', 'one decision')
   assert.equal(typeof PICTURES.turns('1. א | ב?\n   כן: 1\n   לא: 1\n2. א | ב?\n   כן: 1\n   לא: 2'), 'string', 'a tie')
 })
+
+test('bridge: what is left at each stop is worked out, and a wrong total is refused', () => {
+  const b = PICTURES.bridge('הכנסות: 1,000\n- עלות: 1,200\n= הפסד\n+ מכירת מבנה: 700\n= רווח: 500')
+  assert.ok(typeof b !== 'string' && b.t === 'bridge')
+  assert.deepEqual(b.rows.map((r) => r.n), [1000, 1200, -200, 700, 500])
+  assert.equal(b.zero, 16.67)
+  assert.deepEqual(b.rows.map((r) => [r.at, r.width]), [[16.67, 83.33], [0, 100], [0, 16.67], [0, 58.33], [16.67, 41.66]], 'a step begins where the last one ended')
+  assert.deepEqual(pictureLines(b)?.slice(1, 4), ['פחות עלות: 1200', 'הפסד: -200', 'ועוד מכירת מבנה: 700'])
+  assert.equal(PICTURES.bridge('א: 10\n- ב: 3\n= ג: 6'), 'bridge: "ג" is 7, not 6')
+  assert.equal(typeof PICTURES.bridge('א: 10\n- ב: 3\n- ג: 2'), 'string', 'no total at the end')
+  assert.equal(typeof PICTURES.bridge('א: 10\n- ב: -3\n= ג'), 'string', 'two signs')
+})
+
+test('parts: one scale for all the bars, and one colour for each name', () => {
+  const b = PICTURES.parts('- נכסים\n  נכסים: 1,000\n- מי מימן\n  חובות: 900\n  הון: 100\n- קטנה\n  הון: 500')
+  assert.ok(typeof b !== 'string' && b.t === 'parts')
+  assert.deepEqual(b.rows.map((r) => [r.sum, ...r.parts.map((p) => `${p.colour}:${p.width}`)]), [[1000, '0:100'], [1000, '1:90', '2:10'], [500, '2:50']])
+  assert.equal(b.total, 'סך הכול')
+  assert.deepEqual(pictureLines(PICTURES.parts('סכום: EBITDA\n- מפעל\n  פחת: 0.2\n  רווח: 4.8') as { t: string }), ['מפעל, EBITDA: 5', 'פחת: 0.2', 'רווח: 4.8'])
+  assert.equal(typeof PICTURES.parts('- א\n  הון: -100'), 'string', 'a part below zero has no length')
+  assert.equal(typeof PICTURES.parts('- א\n  a: 1\n  b: 1\n  c: 1\n  d: 1\n  e: 1'), 'string', 'five colours')
+})
+
+test('timing: one number for each period, and the sum of each line', () => {
+  const b = PICTURES.timing('תקופות: שנה 1 / שנה 2\n- מזומן: -60 | 0\n- רווח: -30 | -30')
+  assert.ok(typeof b !== 'string' && b.t === 'timing')
+  assert.deepEqual(b.rows.map((r) => [r.sum, ...r.cells.map((c) => c.size)]), [[-60, 100, 0], [-60, 50, 50]])
+  assert.deepEqual(pictureLines(b)?.slice(0, 2), ['מזומן, שנה 1: -60', 'מזומן, שנה 2: 0'])
+  assert.equal(typeof PICTURES.timing('תקופות: א / ב\n- מזומן: 1 | 2\n- רווח: 3'), 'string', 'a period with no number')
+  assert.equal(typeof PICTURES.timing('תקופות: א / ב\n- מזומן: 1 | 2'), 'string', 'one line')
+})
