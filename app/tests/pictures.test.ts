@@ -123,7 +123,7 @@ test('structure: a row for each level, and the lines that were not there before'
   assert.ok(typeof b !== 'string' && b.t === 'structure')
   assert.deepEqual(b.rows.map((r) => r.levels.map((l) => l.map((n) => n.name))), [[['המייסדים', 'הקרן', 'הרוכש'], ['החברה', 'חברת הבת']], [['הרוכש', 'המייסדים'], ['החברה']]])
   assert.deepEqual(b.rows.map((r) => r.edges.map((e) => e.fresh)), [[false, false, false], [true, true]])
-  assert.deepEqual(pictureLines(b)?.slice(4), ['אחרי', 'הרוכש, החזקה: החברה (100%)', 'הרוכש, חוב: המייסדים (תשלום)', 'הערה'])
+  assert.deepEqual(pictureLines(b)?.slice(4), ['אחרי', 'הרוכש, החזקה: החברה (100%)', 'הרוכש, קשר: המייסדים (תשלום)', 'הערה'])
   const long = PICTURES.structure('- א\n  בעלי המניות הרגילות > החברה')
   assert.deepEqual(typeof long !== 'string' && long.t === 'structure' && long.rows[0].levels[0][0].lines, ['בעלי המניות', 'הרגילות'], 'a long name takes two lines')
   assert.equal(typeof PICTURES.structure('- א\n  אחת > שתיים\n  שתיים > אחת'), 'string', 'a circle')

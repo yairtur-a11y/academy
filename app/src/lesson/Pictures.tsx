@@ -363,6 +363,16 @@ export function Deadlines({ b }: { b: Of<'deadlines'> }) {
 }
 
 const BOX = { w: 104, h: 42, row: 100, width: 336 }
+/** A dashed arrow is a debt, unless a word on it says what it is: a payment, a licence, a right that has to pass. */
+function structureLegend(b: Of<'structure'>) {
+  const edges = b.rows.flatMap((r) => r.edges)
+  const arrows = edges.filter((e) => e.kind === 'owes')
+  if (!arrows.length) return 'קו: מי שלמעלה מחזיק במי שמתחתיו.'
+  const arrow = arrows.every((e) => e.label) ? 'חץ מקווקו: קשר אחר, לפי המילה שכתובה עליו.' : 'חץ מקווקו: מי חייב למי.'
+  if (arrows.length < edges.length) return `קו רציף: מי מחזיק במי. ${arrow}`
+  return arrow.replace('קשר אחר', 'קשר')
+}
+
 export function Structure({ b }: { b: Of<'structure'> }) {
   return (
     <div className="structure">
@@ -423,7 +433,7 @@ export function Structure({ b }: { b: Of<'structure'> }) {
         )
       })}
       <p className="pic-note">
-        {b.rows.some((r) => r.edges.some((e) => e.kind === 'owes')) ? 'קו רציף: מי מחזיק במי. חץ מקווקו: מי חייב למי.' : 'קו: מי שלמעלה מחזיק במי שמתחתיו.'}
+        {structureLegend(b)}
         {b.marked && ' קו עבה: מה השתנה.'}
       </p>
     </div>

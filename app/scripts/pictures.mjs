@@ -286,7 +286,7 @@ function structure(src) {
       if (step > 1) return `structure: the line from "${e.from}" to "${e.to}" would cross another row`
       if (!step && levels[level.get(e.from)].length > 2) return `structure: "${e.from}" and "${e.to}" are in one row of three, with no room for a line between them`
     }
-    for (const e of edges) e.says = `${e.from}, ${e.kind === 'holds' ? 'החזקה' : 'חוב'}: ${e.to}${e.label && ` (${e.label})`}`
+    for (const e of edges) e.says = `${e.from}, ${e.kind === 'holds' ? 'החזקה' : e.label ? 'קשר' : 'חוב'}: ${e.to}${e.label && ` (${e.label})`}`
     const before = marked && rows.at(-1)
     for (const e of edges) e.fresh = Boolean(before) && !before.edges.some((x) => x.from === e.from && x.to === e.to && x.kind === e.kind && x.label === e.label)
     rows.push({ text, note: notes(rest), levels: levels.map((l) => l.map((name) => ({ name, lines: boxed(name) }))), edges })
