@@ -14,8 +14,8 @@ export type Block =
   | { t: 'ol' | 'ul'; items: string[] }
   | { t: 'table'; head: string[]; rows: string[][]; align: (string | null)[] }
   | { t: 'details'; summary: string; blocks: Block[] }
-  /** "**לזכור** · …": what to take from a chapter, with the table that grows from chapter to chapter. */
-  | { t: 'keep'; text: string; table?: Extract<Block, { t: 'table' }> }
+  /** "**לזכור** · …": what to take from a chapter, with its summary table. `filled`: the rows filled so far, in a table that grows from chapter to chapter. */
+  | { t: 'keep'; text: string; table?: Extract<Block, { t: 'table' }>; filled?: number }
   /** A quick choice in "נסה עכשיו". */
   | { t: 'pick'; options: string[]; answer: number }
   /** pictures in the explanation (lesson/Pictures.tsx). In a path, null is "go on to the next question" */

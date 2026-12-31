@@ -72,6 +72,8 @@ mark.part-then { background: var(--gold); }
 /* What to remember, and the table that grows from chapter to chapter: light lines, and the new row on a soft tint. */
 .keep { margin-block-start: 32px; border-block-start: 1px solid var(--line); padding-block-start: 16px; }
 .keep > p { font-weight: 600; }
+.keep-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin-block: 20px 4px; font-size: 0.88rem; }
+.keep-title > span { color: var(--ink-2); font-size: 0.8rem; }
 .keep .table-wrap { border: 0; border-radius: 0; box-shadow: none; margin: 0; }
 .keep table { table-layout: fixed; background: none; font-size: 0.95rem; }
 .keep th, .keep td { text-align: center; vertical-align: middle; block-size: 44px; }

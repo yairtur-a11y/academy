@@ -29,6 +29,17 @@ test('sections without a mark join the chapter before them, and the marks leave 
   ])
 })
 
+test('a table that grows from chapter to chapter says how many rows are filled, and a table that stands alone does not', () => {
+  const grown = (...rows: string[][]): B => ({ t: 'table', head: ['כלל', 'מתקיים'], rows })
+  const l = lesson(
+    [p('**פרק** · ראשון'), p('**לזכור** · משפט.'), grown(['אם', 'מבטיח'], ['רק אם', ''])],
+    [p('**פרק** · שני'), p('**לזכור** · משפט.'), grown(['אם', 'מבטיח'], ['רק אם', 'שותק'])],
+    [p('**פרק** · שלישי'), p('**לזכור** · משפט.'), { t: 'table', head: ['סימן', 'קוראים'], rows: [['P', 'טענה']] }],
+  )
+  assert.deepEqual(takeChapters(l).errors, [])
+  assert.deepEqual(l.explain.map((s) => s.blocks.at(-1)?.filled), [1, 2, undefined])
+})
+
 test('a quick choice becomes buttons, and a regular list stays a list', () => {
   const l = lesson([p('**נסה עכשיו.** מה נכון?'), ul('[ ] ידוע', '[x] לא ידוע'), answer, ul('פריט')])
   assert.deepEqual(takeChapters(l).errors, [])

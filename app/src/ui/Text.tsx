@@ -503,7 +503,19 @@ function BlockView({ b }: { b: Block }) {
           <p>
             <Inline text={b.text} />
           </p>
-          {b.table && <BlockView b={b.table} />}
+          {b.table && (
+            <>
+              <div className="keep-title">
+                <strong>{b.filled === undefined ? 'טבלת סיכום' : 'טבלה מתעדכנת'}</strong>
+                {b.filled !== undefined && (
+                  <span>
+                    {b.filled} מתוך {b.table.rows.length} שורות
+                  </span>
+                )}
+              </div>
+              <BlockView b={b.table} />
+            </>
+          )}
         </div>
       )
     // Outside "נסה עכשיו" (a reinforcement lesson) the options are read, and the answer is in the fold after them.

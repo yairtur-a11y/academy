@@ -55,6 +55,12 @@ export function takeChapters(lesson) {
     if (picks) errors.push(`${where}: a quick choice is followed by "<summary>הצג תשובה</summary>"`)
     s.blocks = out
   })
+  // The same table in a few chapters, with rows still empty in the first: the screen says how many were filled so far.
+  const tables = lesson.explain.flatMap((s) => s.blocks.filter((b) => b.t === 'keep' && b.table))
+  const filled = (b) => b.table.rows.filter((r) => r.length < 2 || r.slice(1).some(Boolean)).length
+  for (const b of tables)
+    if (tables.some((x) => x.table.head.join('|') === b.table.head.join('|') && filled(x) < x.table.rows.length)) b.filled = filled(b)
+
   const keeps = (sections) => sections.flatMap((i) => lesson.explain[i].blocks.filter((b) => b.t === 'keep')).length
   for (const c of chapters) {
     if (keeps(c.sections) !== 1 || lesson.explain[c.sections.at(-1)].blocks.at(-1)?.t !== 'keep') errors.push(`chapter "${c.name}": ends with one "**לזכור** · …"`)
