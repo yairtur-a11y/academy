@@ -47,7 +47,7 @@ export function AskButton() {
 }
 
 /** The two buttons, as drawn (.marked-tools in cards.css), and the bars they stay away from. */
-const TOOLS = { width: 54, height: 124, gap: 24, top: 64, bottom: 96 }
+const TOOLS = { width: 54, height: 124, gap: 72, top: 64, bottom: 96 }
 
 /**
  * The buttons for marked text, always at its left and away from it (the owner, 31.12.2026): on a computer outside the
@@ -104,14 +104,14 @@ export function MarkedText({ onAsk, onUnclear }: { /** Null when the teacher is 
       {onAsk && (
         <button onClick={use(onAsk)} aria-label="לשאול את המורה על הקטע">
           <img src={curiousOwl} alt="" width={30} height={30} />
-          למורה
+          <span className="marked-name">למורה</span>
         </button>
       )}
       <button onClick={use(onUnclear)} aria-label="לסמן שהקטע לא ברור">
         <span className="marked-sign" aria-hidden="true">
           ?
         </span>
-        לא ברור
+        <span className="marked-name">לא ברור</span>
       </button>
     </div>,
     document.body,

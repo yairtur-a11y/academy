@@ -281,12 +281,17 @@
   border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
   user-select: none; -webkit-user-select: none; touch-action: manipulation;
 }
-@media (max-width: 899px) { .marked-tools { border-inline-end: 0; border-start-end-radius: 0; border-end-end-radius: 0; } } /* against the edge */
 .marked-tools button {
   display: grid; place-items: center; gap: 2px; min-block-size: 60px; padding: 6px 2px; border: 0; background: none; color: inherit;
   font: inherit; font-size: 0.72rem; font-weight: 600; line-height: 1.2; cursor: pointer;
 }
 .marked-tools button + button { border-block-start: 1px solid var(--line); }
+/* On a phone the margin is narrow: against the edge, and only the pictures, so the text stays free. */
+@media (max-width: 899px) {
+  .marked-tools { inline-size: 38px; border-inline-end: 0; border-start-end-radius: 0; border-end-end-radius: 0; }
+  .marked-tools button { min-block-size: 50px; padding-inline: 0; }
+  .marked-name { display: none; }
+}
 .marked-sign { display: grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: 50%; background: var(--accent); color: var(--surface); font-size: 1.05rem; }
 @media (min-width: 900px) and (hover: hover) {
   .step-nav .icon-btn { display: none; } /* it is in the bar at the top */
