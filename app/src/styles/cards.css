@@ -277,13 +277,14 @@
 .step-nav .icon-btn { flex: none; padding: 0; }
 .step-nav .icon-btn .home-owl { margin: auto; inline-size: 38px; block-size: 38px; }
 .marked-tools {
-  position: absolute; z-index: 15; inline-size: 64px; display: grid; overflow: hidden;
+  position: absolute; z-index: 15; inline-size: 54px; display: grid; overflow: hidden;
   border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
   user-select: none; -webkit-user-select: none; touch-action: manipulation;
 }
+@media (max-width: 899px) { .marked-tools { border-inline-end: 0; border-start-end-radius: 0; border-end-end-radius: 0; } } /* against the edge */
 .marked-tools button {
   display: grid; place-items: center; gap: 2px; min-block-size: 60px; padding: 6px 2px; border: 0; background: none; color: inherit;
-  font: inherit; font-size: 0.75rem; font-weight: 600; line-height: 1.2; cursor: pointer;
+  font: inherit; font-size: 0.72rem; font-weight: 600; line-height: 1.2; cursor: pointer;
 }
 .marked-tools button + button { border-block-start: 1px solid var(--line); }
 .marked-sign { display: grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: 50%; background: var(--accent); color: var(--surface); font-size: 1.05rem; }

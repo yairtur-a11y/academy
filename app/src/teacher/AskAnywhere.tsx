@@ -47,11 +47,11 @@ export function AskButton() {
 }
 
 /** The two buttons, as drawn (.marked-tools in cards.css), and the bars they stay away from. */
-const TOOLS = { width: 64, height: 124, top: 64, bottom: 96 }
+const TOOLS = { width: 54, height: 124, gap: 24, top: 64, bottom: 96 }
 
 /**
- * The buttons for marked text, beside it and not under it (the owner, 31.12.2026): at the side where the marking leaves more
- * room, level with its first line, so the phone's own menu (copy, look up), which opens above or under the text, stays free.
+ * The buttons for marked text, always at its left and away from it (the owner, 31.12.2026): on a computer outside the
+ * page, on a phone at the very edge of the screen. They are level with the first marked line, so the phone's own menu (copy, look up), which opens above or under the text, stays free.
  * They leave a moment after the marking does, because a tap on them clears the marking first.
  */
 export function MarkedText({ onAsk, onUnclear }: { /** Null when the teacher is closed here. */ onAsk: ((a: Asked) => void) | null; onUnclear: (a: Asked) => void }) {
@@ -68,10 +68,9 @@ export function MarkedText({ onAsk, onUnclear }: { /** Null when the teacher is 
       if (!main || !range || !quote) return setMarked(null)
       const box = range.getBoundingClientRect()
       const page = main.getBoundingClientRect()
-      const width = document.documentElement.clientWidth
       const from = range.startContainer
       const section = (from instanceof Element ? from : from.parentElement)?.closest('[data-sec]')
-      const x = box.left - page.left >= page.right - box.right ? Math.max(4, page.left - TOOLS.width) : Math.min(width - TOOLS.width - 4, page.right)
+      const x = Math.max(0, page.left - TOOLS.width - TOOLS.gap)
       const y = Math.max(TOOLS.top, Math.min(box.top, innerHeight - TOOLS.height - TOOLS.bottom))
       setMarked({ quote, heading: headingIn(section), x: x + scrollX, y: y + scrollY })
     }
