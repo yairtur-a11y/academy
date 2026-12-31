@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { NoteSheet } from '../screens/Notes'
-import { STEP_LABEL, courseMeta, lessonScreens, lessonSteps, isAnswered, screenStep, type Lesson } from '../content'
+import { STEP_LABEL, courseMeta, isLook, lessons, lessonScreens, lessonSteps, isAnswered, screenStep, type Lesson } from '../content'
 import { completeLesson, practiceState, setActive, useProgress } from '../storage/progress'
 import { FollowupContext, Onward, type Followup } from './SocraticCard'
 import { Interlude } from './InterludeCard'
@@ -64,7 +64,7 @@ export function BookLessonView({ lesson, step, part: asked, find }: { lesson: Le
       showFound(find)
       return mainRef.current?.focus({ preventScroll: true })
     }
-    setActive(lesson.id, page.step)
+    setActive(lesson.id, page.step, isLook(lessons, p, lesson.id, page.step))
     if (first.current && restoring && saved) restoreReadPos(saved, true)
     else {
       scrollTo(0, 0)

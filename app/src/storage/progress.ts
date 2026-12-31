@@ -428,13 +428,16 @@ export function update(fn: (p: Progress) => Progress) {
 export function openCourseProgress(id: string) {
   refresh()
   current = id
+  looking = null
   commit({ ...stored, lastCourse: id })
 }
 
 export const lastCourseId = () => stored.lastCourse
 export const currentCourseId = () => current
+/** A lesson opened only to look at it (isLook in lesson/continue-core.ts). It is not saved. */
+let looking: string | null = null
 /** The lesson open in the current course, if any. */
-export const activeLessonId = () => view.active?.lessonId ?? null
+export const activeLessonId = () => looking ?? view.active?.lessonId ?? null
 
 /** Saved progress in any course, open or not. Read it during render under useProgress, which re-renders on changes. */
 export const progressIn = (id: string): CourseProgress => ({ ...emptyCourse(), ...stored.courses[id] })
@@ -457,8 +460,12 @@ export const dismissStorageProblem = () => {
 
 // ---------- actions ----------
 
-export const setActive = (lessonId: string, step: number) =>
-  update((p) => ({ ...p, active: { lessonId, step } }))
+export function setActive(lessonId: string, step: number, look = false) {
+  looking = look ? lessonId : null
+  if (!look) return update((p) => ({ ...p, active: { lessonId, step } }))
+  view = { ...view } // nothing to save, but the screen asks again which lesson is open
+  listeners.forEach((l) => l())
+}
 
 export const choose = (qid: string, optionId: string) =>
   update((p) => ({ ...p, choices: { ...p.choices, [qid]: optionId } }))

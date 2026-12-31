@@ -27,6 +27,9 @@ export type LogEntry = {
   answer: string
   /** The right answer, when it is not the answer given. */
   expected?: string
+  /** In an `unclear` entry from a lesson: the screen and the section, and the text that was marked in it. */
+  place?: string
+  quote?: string
   /** Missing in an `unclear` entry, which is not an answer. */
   correct?: boolean
   /** Words misspelled in an answer whose form is right, as they should be written. */
@@ -138,6 +141,12 @@ export function logTool(toolId: string, kind: LogKind, answer: string, correct: 
 /** The learner marked how a question is worded as unclear. Not an answer: whatever counts answers skips it. */
 export function logUnclear(qid: string) {
   append({ t: new Date().toISOString(), ...whereQuestion(qid), kind: 'unclear', q: qid, answer: '' })
+}
+
+/** The same for a lesson: a screen, or the text marked in it. Sent at once, since a lesson may take days. */
+export function logUnclearIn(lesson: Lesson, place: string, qid: string | null, quote: string | null) {
+  append({ t: new Date().toISOString(), ...where(lesson), kind: 'unclear', q: qid ?? lesson.id, answer: '', place, ...(quote ? { quote } : {}) })
+  void autoSendLog()
 }
 
 /** When each question of the open course was last answered on this device (ISO time), in practice, a quiz or review. */

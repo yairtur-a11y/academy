@@ -4,7 +4,7 @@ import type { InterludePlan } from './memory/interlude-core.ts'
 import type { Exam } from './practice/exam-core.ts'
 import type { Sequence } from './memory/socratic-core.ts'
 import type { Reinforce } from './practice/reinforce-core.ts'
-import { openCourseProgress, type CourseProgress } from './storage/progress'
+import { openCourseProgress } from './storage/progress'
 
 export type Block =
   | { t: 'p'; text: string }
@@ -25,6 +25,7 @@ export type Option = { id: string; label: string; text: string }
 export type TableCell = { text: string; blank: boolean; v?: string; choices?: string[] }
 
 export { acceptedValues, normalizeCell } from './lesson/table-core.ts'
+export { continuePoint, isLook } from './lesson/continue-core.ts'
 
 export type Question = {
   id: string
@@ -147,17 +148,6 @@ export type CourseMeta = {
 }
 
 export type LessonInfo = Pick<Lesson, 'id' | 'number' | 'title' | 'minutes' | 'level' | 'mode'>
-
-/** Where to pick a course up: the lesson in progress, otherwise the first one not done. Null when all are done. */
-export function continuePoint(
-  index: LessonInfo[],
-  p: Pick<CourseProgress, 'active' | 'completed'>,
-): { lesson: LessonInfo; step: number; inProgress: boolean } | null {
-  const active = p.active && index.find((l) => l.id === p.active!.lessonId)
-  if (active && !p.completed.includes(active.id)) return { lesson: active, step: p.active!.step, inProgress: true }
-  const next = index.find((l) => !p.completed.includes(l.id))
-  return next ? { lesson: next, step: 0, inProgress: false } : null
-}
 
 /** Draft and archived courses show only in development. Archived progress stays in storage. */
 export const catalog = (catalogRaw as CourseMeta[]).filter((c) => c.status === 'published' || import.meta.env.DEV)

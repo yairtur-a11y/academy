@@ -38,6 +38,7 @@ import { decode, expected, tableOutcomes } from '../src/lesson/table-marks.ts'
 import { readSkills } from './coverage.mjs'
 import { courseNames } from './course-names.mjs'
 import { answerLog, inbox } from './run-data.mjs'
+import { lineOf, updateRegister } from './unclear.mjs'
 
 const fail = (m) => {
   console.error(m)
@@ -353,9 +354,8 @@ function prepare(repo, date) {
   const stuck = stuckNow(repo, dateOf(to), to, progress, resets, problems)
   writeJson(join(runDir, 'stuck.json'), stuck)
 
-  // The questions the learner marked as unclear this week (the button under every practice question).
-  const unclear = [...new Set(answerLog(repo, to, resets, []).filter((e) => e.kind === 'unclear' && dayOf(e.t) > to - 7 && dayOf(e.t) <= to).map((e) => `${e.course} ${e.q}`))]
-  writeJson(join(runDir, 'unclear.json'), unclear)
+  // What the learner marked as unclear and nobody dealt with yet, from any week (unclear.mjs).
+  const unclear = updateRegister(repo).filter((m) => !m.done)
 
   const lines = [
     `week ${status.week.from} .. ${status.week.to}${review.deep ? ' (deep review)' : ''}${status.partial ? ' (partial data)' : ''}`,
@@ -363,7 +363,8 @@ function prepare(repo, date) {
     ...Object.entries(status.courses).map(([id, c]) => `${id}: ${c.state}${c.unsure ? ' (unsure: data missing)' : ''}, ${c.activeDays} days this week, last ${c.lastActive}`),
     `open answers waiting for feedback: ${pending.length}`,
     `ideas that may get a personal explanation: ${stuck.length}`,
-    `questions marked unclear: ${unclear.join(', ') || 'none'}`,
+    `marked unclear, still open: ${unclear.length || 'none'}`,
+    ...unclear.map((m) => `  ${lineOf(m)}`),
     ...problems.map((p) => `problem: ${p}`),
     `next: write ${join(runDir, 'result.draft.json')}, then run finish`,
   ]

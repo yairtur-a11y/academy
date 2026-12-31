@@ -1,5 +1,6 @@
 // "שאלה למורה" from the middle of a lesson screen (docs/teacher.md): a button in the bar that is always in view, and one that
-// shows up once text is marked. Both open the sheet of AskTeacher (Teacher.tsx), which says when a question may be asked.
+// shows up once text is marked, together with "לא ברור". Both open the sheet of AskTeacher (Teacher.tsx), which says when a
+// question may be asked.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import curiousOwl from '../assets/owl/curious.svg'
@@ -16,7 +17,7 @@ const set = (f: typeof opener) => {
   listeners.forEach((l) => l())
 }
 /** Lets the buttons open this screen's sheet, for as long as it is on the screen. */
-export function useOpener(open: (a: Asked) => void) {
+export function useOpener(open: ((a: Asked) => void) | null) {
   useEffect(() => {
     set(open)
     return () => set(null)
@@ -25,7 +26,7 @@ export function useOpener(open: (a: Asked) => void) {
 
 const headingIn = (section: Element | null | undefined) => section?.querySelector('h2')?.textContent?.replace(' (המשך)', '').trim() || null
 /** The section being read: the last one that starts above the middle of the window. */
-const headingInView = () =>
+export const headingInView = () =>
   headingIn([...document.querySelectorAll('main.lesson [data-sec]')].filter((s) => s.getBoundingClientRect().top < innerHeight / 2).at(-1))
 
 /** In the bar at the bottom on a phone, and in the fixed bar at the top on a computer. */
@@ -45,11 +46,15 @@ export function AskButton() {
   )
 }
 
+/** The two buttons, as drawn (.marked-tools in cards.css), and the bars they stay away from. */
+const TOOLS = { width: 64, height: 124, top: 64, bottom: 96 }
+
 /**
- * The button for marked text. On a phone it is above the bottom bar, away from the phone's own menu (copy, look up); on a
- * computer it is under the marked text. It leaves a moment after the marking does, because a tap on it clears the marking first.
+ * The buttons for marked text, beside it and not under it (the owner, 31.12.2026): at the side where the marking leaves more
+ * room, level with its first line, so the phone's own menu (copy, look up), which opens above or under the text, stays free.
+ * They leave a moment after the marking does, because a tap on them clears the marking first.
  */
-export function AskAboutMarked({ onAsk }: { onAsk: (a: Asked) => void }) {
+export function MarkedText({ onAsk, onUnclear }: { /** Null when the teacher is closed here. */ onAsk: ((a: Asked) => void) | null; onUnclear: (a: Asked) => void }) {
   const [marked, setMarked] = useState<(Asked & { x: number; y: number }) | null>(null)
   const pressed = useRef(false)
   useEffect(() => {
@@ -60,11 +65,15 @@ export function AskAboutMarked({ onAsk }: { onAsk: (a: Asked) => void }) {
       const main = document.querySelector('main.lesson')
       const range = s && s.rangeCount && !s.isCollapsed ? s.getRangeAt(0) : null
       const quote = range && main?.contains(range.commonAncestorContainer) ? quoteOf(s!.toString()) : null
-      if (!range || !quote) return setMarked(null)
+      if (!main || !range || !quote) return setMarked(null)
       const box = range.getBoundingClientRect()
+      const page = main.getBoundingClientRect()
+      const width = document.documentElement.clientWidth
       const from = range.startContainer
       const section = (from instanceof Element ? from : from.parentElement)?.closest('[data-sec]')
-      setMarked({ quote, heading: headingIn(section), x: box.left + box.width / 2 + scrollX, y: box.bottom + scrollY })
+      const x = box.left - page.left >= page.right - box.right ? Math.max(4, page.left - TOOLS.width) : Math.min(width - TOOLS.width - 4, page.right)
+      const y = Math.max(TOOLS.top, Math.min(box.top, innerHeight - TOOLS.height - TOOLS.bottom))
+      setMarked({ quote, heading: headingIn(section), x: x + scrollX, y: y + scrollY })
     }
     const later = () => {
       clearTimeout(timer)
@@ -77,22 +86,35 @@ export function AskAboutMarked({ onAsk }: { onAsk: (a: Asked) => void }) {
     }
   }, [])
   if (!marked) return null
+  const use = (f: (a: Asked) => void) => () => {
+    pressed.current = false
+    getSelection()?.removeAllRanges()
+    setMarked(null)
+    f({ quote: marked.quote, heading: marked.heading })
+  }
   return createPortal(
-    <button
-      className="btn primary ask-marked"
-      style={{ '--x': `${marked.x}px`, '--y': `${marked.y}px` } as React.CSSProperties}
+    <div
+      className="marked-tools"
+      role="group"
+      aria-label="הטקסט שסימנת"
+      style={{ left: marked.x, top: marked.y }}
       onPointerDown={() => (pressed.current = true)}
       onPointerCancel={() => (pressed.current = false)}
       onPointerLeave={() => (pressed.current = false)}
-      onClick={() => {
-        pressed.current = false
-        getSelection()?.removeAllRanges()
-        setMarked(null)
-        onAsk({ quote: marked.quote, heading: marked.heading })
-      }}
     >
-      לשאול את המורה על הקטע
-    </button>,
+      {onAsk && (
+        <button onClick={use(onAsk)} aria-label="לשאול את המורה על הקטע">
+          <img src={curiousOwl} alt="" width={30} height={30} />
+          למורה
+        </button>
+      )}
+      <button onClick={use(onUnclear)} aria-label="לסמן שהקטע לא ברור">
+        <span className="marked-sign" aria-hidden="true">
+          ?
+        </span>
+        לא ברור
+      </button>
+    </div>,
     document.body,
   )
 }

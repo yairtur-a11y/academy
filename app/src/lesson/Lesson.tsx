@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { NoteSheet } from '../screens/Notes'
-import { STEP_LABEL, courseMeta, lessonScreens, lessonSteps, isAnswered, screenStep, type Lesson } from '../content'
+import { STEP_LABEL, courseMeta, isLook, lessons, lessonScreens, lessonSteps, isAnswered, screenStep, type Lesson } from '../content'
 import { completeLesson, practiceState, setActive, useProgress } from '../storage/progress'
 import { FollowupContext, Onward, type Followup } from './SocraticCard'
 import { Interlude } from './InterludeCard'
@@ -41,7 +41,7 @@ export function LessonView({ lesson, step, find }: { lesson: Lesson; step: numbe
       showFound(find)
       return mainRef.current?.focus({ preventScroll: true })
     }
-    if (step !== 'done') setActive(lesson.id, step)
+    if (step !== 'done') setActive(lesson.id, step, isLook(lessons, p, lesson.id, step))
     const saved = first.current ? readPos(posKey) : null
     first.current = false
     if (saved && saved.step === step) restoreReadPos(saved, false)

@@ -44,13 +44,13 @@ test('with nothing waiting, or only an exam or a question that is gone, the dail
   })
 })
 
-test('the weekly run lists the questions marked unclear that week, each once', () => {
+test('the weekly run lists what was marked unclear and is still open, from any week, each once', () => {
   withRepo([], (repo) => {
-    const mark = (t: string, q: string) => ({ t, course: 'logic', lesson: 'u02-l07', kind: 'unclear', q, answer: '' })
+    const mark = (t: string, q: string) => ({ t, course: 'logic', lesson: 'u02-l07', lessonNo: 7, kind: 'unclear', q, answer: '' })
     mkdirSync(join(repo, 'logs'), { recursive: true })
     const entries = [mark('2026-12-10T09:00:00.000Z', 'u02-l07-b1'), mark('2026-12-23T09:00:00.000Z', 'u02-l07-b12'), mark('2026-12-24T09:00:00.000Z', 'u02-l07-b12')]
     writeFileSync(join(repo, 'logs/academy-log-2026-12-24T10-00-00-000Z.json'), JSON.stringify({ entries }))
-    assert.match(run('prepare', repo), /questions marked unclear: logic u02-l07-b12\n/)
+    assert.match(run('prepare', repo), /still open: 2\n {2}#1 logic lesson 7 u02-l07-b1\n {2}#2 logic lesson 7 u02-l07-b12 \(2 times\)\n/)
   })
 })
 
