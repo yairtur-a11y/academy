@@ -138,14 +138,14 @@ export function logTool(toolId: string, kind: LogKind, answer: string, correct: 
   })
 }
 
-/** The learner marked how a question is worded as unclear. Not an answer: whatever counts answers skips it. */
-export function logUnclear(qid: string) {
-  append({ t: new Date().toISOString(), ...whereQuestion(qid), kind: 'unclear', q: qid, answer: '' })
+/** The learner marked text in a question as unclear. Not an answer: whatever counts answers skips it. */
+export function logUnclear(qid: string, quote: string) {
+  append({ t: new Date().toISOString(), ...whereQuestion(qid), kind: 'unclear', q: qid, answer: '', quote })
 }
 
-/** The same for a lesson: a screen, or the text marked in it. Sent at once, since a lesson may take days. */
-export function logUnclearIn(lesson: Lesson, place: string, qid: string | null, quote: string | null) {
-  append({ t: new Date().toISOString(), ...where(lesson), kind: 'unclear', q: qid ?? lesson.id, answer: '', place, ...(quote ? { quote } : {}) })
+/** The same in a lesson. Sent at once, since a lesson may take days. */
+export function logUnclearIn(lesson: Lesson, place: string, qid: string | null, quote: string) {
+  append({ t: new Date().toISOString(), ...where(lesson), kind: 'unclear', q: qid ?? lesson.id, answer: '', place, quote })
   void autoSendLog()
 }
 

@@ -228,11 +228,11 @@ bdi { unicode-bidi: isolate; }
 
 /* one question per screen */
 .q-progress { display: flex; align-items: center; gap: 14px; margin-block: 12px 10px; }
-/* "Not clear" and the question's code: just above the bar at the bottom, or below a long question (the owner, 30.12.2026). */
+/* The question's code: just above the bar at the bottom, or below a long question (the owner, 30.12.2026). */
 .round-shell { position: relative; min-block-size: calc(100dvh - var(--desk-h, 0px)); }
 .q-foot {
   position: absolute; inset-block-end: calc(80px + env(safe-area-inset-bottom)); inset-inline: max(18px, calc((100% - var(--measure)) / 2 + 18px));
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; justify-content: flex-end;
 }
 .round-shell .round-now { padding-block-end: 26px; }
 .q-code { font-size: 0.75rem; line-height: 1.2; }

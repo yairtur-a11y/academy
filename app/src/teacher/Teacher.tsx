@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom'
 import { courseMeta, exams, findCourse, isAnswered, screenStep, STEP_LABEL, type Lesson, type Screen } from '../content'
 import { openSitting, examState, secondsLeft } from '../practice/exam-core.ts'
 import { Paras } from './Feedback'
-import { headingInView, MarkedText, useOpener, type Asked } from './AskAnywhere'
+import { MarkedText, useOpener, type Asked } from './AskAnywhere'
 import { useProgress } from '../storage/progress'
 import { logUnclearIn } from '../storage/log'
 import { answersReachReview, askTeacher, checkForReview, sendAgain } from './review-channel'
@@ -139,7 +139,7 @@ function useExamOpen(): boolean {
   })
 }
 
-/** At the end of a lesson screen, and from its middle (AskAnywhere.tsx): a question to the teacher, and "not clear".
+/** At the end of a lesson screen, and from its middle (AskAnywhere.tsx): a question to the teacher. "Not clear" is only on marked text.
  * `inBar`: the owl is in the bar below, so the teacher has no button at the end. On a computer the owl is always in the bar at
  * the top. The teacher is closed in a test that was not handed in yet, and when nothing can be sent; "not clear" is always open. */
 export function AskTeacher({ lesson, screen, inBar }: { lesson: Lesson; screen: Screen | null; inBar?: boolean }) {
@@ -148,13 +148,6 @@ export function AskTeacher({ lesson, screen, inBar }: { lesson: Lesson; screen: 
   const exam = useExamOpen()
   const teacher = answersReachReview() && (lesson.mode !== 'check' || !!p.submitted[lesson.id])
   const [asked, setAsked] = useState<Asked | null>(null)
-  const [screenUnclear, setScreenUnclear] = useState(false)
-  const [said, setSaid] = useState(0)
-  useEffect(() => {
-    if (!said) return
-    const t = setTimeout(() => setSaid(0), 2500)
-    return () => clearTimeout(t)
-  }, [said])
   const draft = useRef('')
   const open = !!asked
   const quote = asked?.quote ?? null
@@ -179,40 +172,15 @@ export function AskTeacher({ lesson, screen, inBar }: { lesson: Lesson; screen: 
   }
   return (
     <>
-      <div className="screen-foot">
-        {!inBar && teacher && (
-          <button className="btn small ask-teacher" onClick={() => setAsked({ quote: null, heading: null })}>
+      {!inBar && teacher && (
+        <div className="ask-teacher">
+          <button className="btn small" onClick={() => setAsked({ quote: null, heading: null })}>
             {unread ? 'המורה ענה לך' : 'שאלה למורה'}
             {unread > 0 && <span className="count">חדש</span>}
           </button>
-        )}
-        {screen && (
-          <button
-            className="btn small"
-            disabled={screenUnclear}
-            onClick={() => {
-              logUnclearIn(lesson, placeAt(headingInView()), q?.id ?? null, null)
-              setScreenUnclear(true)
-            }}
-          >
-            {screenUnclear ? 'סומן כלא ברור' : 'לא ברור'}
-          </button>
-        )}
-      </div>
-      <MarkedText
-        onAsk={teacher ? setAsked : null}
-        onUnclear={(m) => {
-          logUnclearIn(lesson, placeAt(m.heading), q?.id ?? null, m.quote)
-          setSaid(Date.now())
-        }}
-      />
-      {said > 0 &&
-        createPortal(
-          <div className="toast" role="status">
-            <span>הקטע סומן כלא ברור.</span>
-          </div>,
-          document.body,
-        )}
+        </div>
+      )}
+      <MarkedText onAsk={teacher ? setAsked : null} onUnclear={(m) => logUnclearIn(lesson, placeAt(m.heading), q?.id ?? null, m.quote)} />
       {createPortal(
         <Sheet open={open} onClose={close} typing={false} title={`שאלה למורה · שיעור ${lesson.number}`}>
           {exam ? (

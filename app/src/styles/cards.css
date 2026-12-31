@@ -268,11 +268,11 @@
 .review-feedback p { margin-block: 6px; }
 .card-feedback { margin-block-start: 12px; }
 /* Questions to the teacher (docs/teacher.md): the button at the end of a lesson screen, and the exchanges. */
-.screen-foot { display: flex; justify-content: center; gap: 10px; margin-block: 24px 8px; }
-.ask-teacher { display: inline-flex; align-items: center; gap: 8px; }
-.done-ways > .screen-foot { margin: 0; }
-.done-ways .ask-teacher { padding: 6px; white-space: nowrap; }
-@media (min-width: 900px) and (hover: hover) { .ask-teacher, .screen-foot:empty, .done-ways > .screen-foot { display: none; } } /* the owl is in the bar at the top */
+.ask-teacher { margin-block: 24px 8px; text-align: center; }
+@media (min-width: 900px) and (hover: hover) { .ask-teacher { display: none; } } /* the owl is in the bar at the top */
+.done-ways > .ask-teacher { margin: 0; }
+.done-ways > .ask-teacher > .btn { padding: 6px; white-space: nowrap; }
+.ask-teacher .btn { display: inline-flex; align-items: center; gap: 8px; }
 /* From the middle of a screen: in the phone's bottom bar, between previous and next, and on marked text. */
 .step-nav .icon-btn { flex: none; padding: 0; }
 .step-nav .icon-btn .home-owl { margin: auto; inline-size: 38px; block-size: 38px; }

@@ -9,6 +9,7 @@ import { quoteOf } from './teacher-core.ts'
 
 /** What was marked (null: nothing), and the heading of the section in view. */
 export type Asked = { quote: string | null; heading: string | null }
+type Marked = Asked & { quote: string }
 
 let opener: ((a: Asked) => void) | null = null
 const listeners = new Set<() => void>()
@@ -26,7 +27,7 @@ export function useOpener(open: ((a: Asked) => void) | null) {
 
 const headingIn = (section: Element | null | undefined) => section?.querySelector('h2')?.textContent?.replace(' (המשך)', '').trim() || null
 /** The section being read: the last one that starts above the middle of the window. */
-export const headingInView = () =>
+const headingInView = () =>
   headingIn([...document.querySelectorAll('main.lesson [data-sec]')].filter((s) => s.getBoundingClientRect().top < innerHeight / 2).at(-1))
 
 /** In the bar at the bottom on a phone, and in the fixed bar at the top on a computer. */
@@ -54,8 +55,14 @@ const TOOLS = { width: 54, height: 124, gap: 72, top: 64, bottom: 96 }
  * page, on a phone at the very edge of the screen. They are level with the first marked line, so the phone's own menu (copy, look up), which opens above or under the text, stays free.
  * They leave a moment after the marking does, because a tap on them clears the marking first.
  */
-export function MarkedText({ onAsk, onUnclear }: { /** Null when the teacher is closed here. */ onAsk: ((a: Asked) => void) | null; onUnclear: (a: Asked) => void }) {
-  const [marked, setMarked] = useState<(Asked & { x: number; y: number }) | null>(null)
+export function MarkedText({ onAsk, onUnclear }: { /** Null when the teacher is closed here. */ onAsk: ((a: Asked) => void) | null; onUnclear: (a: Marked) => void }) {
+  const [marked, setMarked] = useState<(Marked & { x: number; y: number }) | null>(null)
+  const [said, setSaid] = useState(0)
+  useEffect(() => {
+    if (!said) return
+    const t = setTimeout(() => setSaid(0), 2500)
+    return () => clearTimeout(t)
+  }, [said])
   const pressed = useRef(false)
   useEffect(() => {
     let timer = 0
@@ -84,8 +91,16 @@ export function MarkedText({ onAsk, onUnclear }: { /** Null when the teacher is 
       document.removeEventListener('selectionchange', later)
     }
   }, [])
-  if (!marked) return null
-  const use = (f: (a: Asked) => void) => () => {
+  if (!marked)
+    return said
+      ? createPortal(
+          <div className="toast" role="status">
+            <span>הקטע סומן כלא ברור.</span>
+          </div>,
+          document.body,
+        )
+      : null
+  const use = (f: (a: Marked) => void) => () => {
     pressed.current = false
     getSelection()?.removeAllRanges()
     setMarked(null)
@@ -107,7 +122,13 @@ export function MarkedText({ onAsk, onUnclear }: { /** Null when the teacher is 
           <span className="marked-name">למורה</span>
         </button>
       )}
-      <button onClick={use(onUnclear)} aria-label="לסמן שהקטע לא ברור">
+      <button
+        onClick={use((a) => {
+          onUnclear(a)
+          setSaid(Date.now())
+        })}
+        aria-label="לסמן שהקטע לא ברור"
+      >
         <span className="marked-sign" aria-hidden="true">
           ?
         </span>

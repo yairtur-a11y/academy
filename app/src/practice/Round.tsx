@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import type { Lesson } from '../content'
 import { QuestionFold } from '../lesson/QuestionFold'
 import { autoSendLog, logUnclear } from '../storage/log'
+import { MarkedText } from '../teacher/AskAnywhere'
 import { syncProgress } from '../storage/sync'
 import type { LiveMood } from '../ui/LiveOwl'
 import { ActingOwl, OwlSays } from '../ui/Owl'
@@ -61,7 +62,6 @@ export function Round({ bar, at, steps, intro, leave, end }: {
 }) {
   const { i, last, show, finished } = at
   const [all, setAll] = useState(false)
-  const [unclear, setUnclear] = useState<string[]>([])
   const asked = steps.filter((s) => !s.reading)
   const right = asked.filter((s) => s.ok).length
   const missed = asked.length - right
@@ -146,20 +146,11 @@ export function Round({ bar, at, steps, intro, leave, end }: {
       </main>
       {!finished && step.question && (
         <div className="q-foot">
-          {/* One tap, and the learner goes on: the questions marked here are reworded together (the owner, 31.12.2026). */}
-          <button
-            className="btn small"
-            disabled={unclear.includes(step.question)}
-            onClick={() => {
-              logUnclear(step.question!)
-              setUnclear([...unclear, step.question!])
-            }}
-          >
-            {unclear.includes(step.question) ? 'סומן כלא ברור' : 'לא ברור'}
-          </button>
           <span className="meta q-code">{questionCode(step.question)}</span>
         </div>
       )}
+      {/* Marked text can be reported as unclear; what was marked is reworded together (the owner, 31.12.2026). */}
+      {!finished && <MarkedText onAsk={null} onUnclear={(m) => logUnclear(step.question ?? step.key, m.quote)} />}
       {/* at-questions: on a computer the plain bar is hidden, since a lesson has its buttons at the top; here it is the only way on. */}
       {!finished && (
         <footer className="step-nav at-questions">
