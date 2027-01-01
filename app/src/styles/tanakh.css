@@ -39,7 +39,7 @@
 .tn-said { color: var(--accent); }
 .tn-said.near { margin-inline-start: -0.28em; } /* a comma follows the word before it, without the space between them */
 .tn-written { font-size: 0.7em; font-weight: 400; color: var(--ink-2); }
-.tn-lead { margin: 14px 4px 4px; font-weight: 600; color: var(--brown); }
+.tn-lead { margin: 22px 4px 10px; padding-inline-start: 12px; border-inline-start: 3px solid var(--brown); line-height: 1.7; }
 
 /* The background and the expansions: a small title that opens. */
 .tn-fold { margin-block: 4px; scroll-margin-block-start: 10px; }
