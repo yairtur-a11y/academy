@@ -27,6 +27,14 @@ export type Commentary = {
 /** A page of its own that is not a chapter: the kings, the parallel stories and so on. */
 export type PageEntry = { id: string; title: string; sub: string }
 
+/** The chapter before or after this one, also in the book next to it. Null at the two ends of the Tanakh. */
+export function beside(id: string, chapter: number, step: 1 | -1): { book: string; chapter: number } | null {
+  const to = chapter + step
+  if (to >= 1 && to <= entryOf(id).chapters) return { book: id, chapter: to }
+  const book = BOOKS[BOOKS.findIndex((b) => b.id === id) + step]?.id
+  return book ? { book, chapter: step === 1 ? 1 : entryOf(book).chapters } : null
+}
+
 type Entry = { chapters: number; written: number[]; intro: boolean }
 export const PAGES = pageIndex as PageEntry[]
 export const bookOf = (id?: string) => BOOKS.find((b) => b.id === id)

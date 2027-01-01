@@ -4,7 +4,7 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useSta
 import { RowLink, Rows } from '../ui/Rows'
 import { BackBar, BackLink, Sheet } from '../ui/ui'
 import { BOOKS, hebrewNumber } from './books-core.ts'
-import { bookOf, chapterName, entryOf, keep, kept, loadCommentary, loadIntro, loadPage, loadText, PAGES, type Block, type Commentary, type Fold } from './library'
+import { beside, bookOf, chapterName, entryOf, keep, kept, loadCommentary, loadIntro, loadPage, loadText, PAGES, type Block, type Commentary, type Fold } from './library'
 import FindPage from './FindPage'
 import { BlockView, FoldBody, Words } from './Parts'
 import { bringOwn, ownBook, ownName, removeOwn } from './own.ts'
@@ -146,16 +146,56 @@ function BookPage({ id }: { id: string }) {
         </div>
       )}
       <h2 className="group-h">פרקים</h2>
-      <ul className="tn-chapters">
-        {Array.from({ length: chapters }, (_, i) => i + 1).map((n) => (
-          <li key={n}>
-            <a className="tn-pick" href={`#/tanakh/${id}/${n}`} aria-label={`פרק ${hebrewNumber(n)}`}>
-              {hebrewNumber(n)}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <Chapters id={id} count={chapters} />
     </main>
+  )
+}
+
+const Chapters = ({ id, count, at, onPick }: { id: string; count: number; at?: number; onPick?: () => void }) => (
+  <ul className="tn-chapters">
+    {Array.from({ length: count }, (_, i) => i + 1).map((n) => (
+      <li key={n}>
+        <a className="tn-pick" href={`#/tanakh/${id}/${n}`} aria-label={`פרק ${hebrewNumber(n)}`} aria-current={n === at ? 'page' : undefined} onClick={onPick}>
+          {hebrewNumber(n)}
+        </a>
+      </li>
+    ))}
+  </ul>
+)
+
+/** Where the reader is, and the ways from here: the list of chapters, the chapter before, any chapter, the chapter after. */
+function Ways({ id, chapter }: { id: string; chapter: number }) {
+  const [open, setOpen] = useState(false)
+  const close = useCallback(() => setOpen(false), [])
+  const way = (step: 1 | -1, text: string) => {
+    const to = beside(id, chapter, step)
+    return to ? (
+      <a className="btn small" href={`#/tanakh/${to.book}/${to.chapter}`} aria-label={`${text}: ${chapterName(to.book, to.chapter)}`}>
+        {text}
+      </a>
+    ) : (
+      <button className="btn small" disabled>
+        {text}
+      </button>
+    )
+  }
+  return (
+    <nav className="tn-ways" aria-label="מעבר בין פרקים">
+      <BackLink to={`tanakh/${id}`}>חזרה</BackLink>
+      {way(-1, 'הקודם')}
+      <button className="btn small" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        פרק {hebrewNumber(chapter)} <span aria-hidden="true">▾</span>
+      </button>
+      {way(1, 'הבא')}
+      <Sheet open={open} onClose={close} title={bookOf(id)!.name}>
+        <Chapters id={id} count={entryOf(id).chapters} at={chapter} onPick={close} />
+        <div className="sheet-actions">
+          <a className="btn" href="#/tanakh" onClick={close}>
+            לכל הספרים
+          </a>
+        </div>
+      </Sheet>
+    </nav>
   )
 }
 
@@ -259,37 +299,40 @@ function ChapterPage({ id, chapter, verse }: { id: string; chapter: number; vers
   return (
     <main className="page tool tn-chapter">
       <BackBar title={chapterName(id, chapter)} up={`tanakh/${id}`} />
-      <div className="tn-bar" role="group" aria-label="כלים לפרק">
-        {(c || own) && (
-          <button className="btn small" aria-pressed={all} onClick={toggleAll}>
-            פירוש
+      <div className="tn-top">
+        <Ways id={id} chapter={chapter} />
+        <div className="tn-bar" role="group" aria-label="כלים לפרק">
+          {(c || own) && (
+            <button className="btn small" aria-pressed={all} onClick={toggleAll}>
+              פירוש
+            </button>
+          )}
+          <button
+            className="btn small"
+            aria-pressed={taamim}
+            onClick={() => {
+              keep({ taamim: !taamim })
+              setTaamim(!taamim)
+            }}
+          >
+            טעמים
           </button>
-        )}
-        <button
-          className="btn small"
-          aria-pressed={taamim}
-          onClick={() => {
-            keep({ taamim: !taamim })
-            setTaamim(!taamim)
-          }}
-        >
-          טעמים
-        </button>
-        {c?.map && (
-          <button className="btn small" onClick={() => setTool('map')}>
-            מפה
-          </button>
-        )}
-        {c?.time && (
-          <button className="btn small" onClick={() => setTool('time')}>
-            ציר זמן
-          </button>
-        )}
-        {aids.map((a) => (
-          <button key={a.block.title} className="btn small" onClick={() => setTool(a)}>
-            {a.block.title}
-          </button>
-        ))}
+          {c?.map && (
+            <button className="btn small" onClick={() => setTool('map')}>
+              מפה
+            </button>
+          )}
+          {c?.time && (
+            <button className="btn small" onClick={() => setTool('time')}>
+              ציר זמן
+            </button>
+          )}
+          {aids.map((a) => (
+            <button key={a.block.title} className="btn small" onClick={() => setTool(a)}>
+              {a.block.title}
+            </button>
+          ))}
+        </div>
       </div>
       {c?.background && openFold('background', c.background)}
       {sections.map((s) => (
@@ -388,7 +431,7 @@ function Verse({ n, verse, said, own, open, onTap, taamim }: { n: number; verse:
 }
 
 /** The first verse that is not hidden under the bars at the top. */
-const topVerse = () => [...document.querySelectorAll('[data-verse]')].find((el) => el.getBoundingClientRect().bottom > 130)
+const topVerse = () => [...document.querySelectorAll('[data-verse]')].find((el) => el.getBoundingClientRect().bottom > 180)
 
 /** Keeps the place in the chapter, for "להמשיך" above the list of books. */
 function usePlace(book: string, chapter: number, ready: boolean) {
