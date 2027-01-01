@@ -79,7 +79,10 @@ export function draw(canvas: HTMLCanvasElement, layer: MapLayer, v: View, again:
   const img = imageOf(v.base, v.look, again)
   if (img) {
     g.imageSmoothingQuality = 'high'
-    g.drawImage(img, -v.x * v.k + w / 2, -v.y * v.k + h / 2, b.W * v.k, b.H * v.k)
+    const top = -v.y * v.k + h / 2
+    // Above the picture (behind the bars) its first line goes on, so no edge is seen.
+    if (top > 0) g.drawImage(img, 0, 0, img.width, 1, -v.x * v.k + w / 2, 0, b.W * v.k, top + 1)
+    g.drawImage(img, -v.x * v.k + w / 2, top, b.W * v.k, b.H * v.k)
   }
   const stroke = (points: number[][], width: number, colour: string, dashed = false) => {
     g.lineWidth = width
