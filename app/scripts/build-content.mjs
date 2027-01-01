@@ -21,6 +21,7 @@ import { compileInterludes } from './interludes.mjs'
 import { compileSocratic } from './socratic.mjs'
 import { standsOut } from './option-length.mjs'
 import { searchCourse } from './search-index.mjs'
+import { buildTanakh } from './tanakh.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 // courses/<id>/course.md (title, status), syllabus.md (unit titles), glossary.md, lessons/*.md
@@ -762,6 +763,7 @@ for (const id of ids) {
 openCourse('')
 if (!built.length) fail('courses', 'no courses found')
 checkBaseline()
+buildTanakh(fail) // checked here, and written below, after the old files are removed
 
 if (errors.length) {
   console.error(`Content errors (${errors.length}):\n- ` + errors.join('\n- '))
@@ -805,6 +807,8 @@ writeFileSync(join(OUT_DIR, 'catalog.json'), JSON.stringify(catalog, null, 1))
 writeFileSync(join(OUT_DIR, 'search.json'), JSON.stringify(searchIndex))
 console.log(`-> src/content/ (${catalog.length} courses)`)
 if (warnings.length) console.log(`To improve (${warnings.length}), see docs/authoring-guide.md:\n- ` + warnings.join('\n- '))
+
+buildTanakh(fail, join(OUT_DIR, 'tanakh'))
 
 // Proofreading: English words that merge across punctuation in a Hebrew sentence (see proof.mjs).
 const proof = []

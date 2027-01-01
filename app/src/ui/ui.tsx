@@ -57,13 +57,15 @@ export const HomeOwl = () => <img className="home-owl" src={homeOwl} alt="" widt
  * The owl goes one level up: from a page in a course to the course home, and from there (`top`) to the academy home.
  * The course home has its own owl at the same place (CourseHome.tsx), so two taps in a row reach the academy from anywhere.
  * The address is checked too: a very quick second tap comes before the course home is on screen.
+ * `up`: the screen above this one, in a part of the academy that is not a course (the Tanakh).
  */
-export const HomeButton = ({ top }: { top?: boolean }) => (
+export const HomeButton = ({ top, up }: { top?: boolean; up?: string }) => (
   <IconButton
     label="בית"
     onClick={() => {
       homeAgain()
-      if (top || location.hash === href('')) goApp('')
+      if (up) goApp(up)
+      else if (top || location.hash === href('')) goApp('')
       else go('')
     }}
   >
@@ -228,10 +230,10 @@ export function Sheet({
 export const LEVELS = { 1: 'בסיסי', 2: 'בינוני', 3: 'מאתגר' } as const
 
 /** Top bar for the tool pages: home on the right, title, settings on the left. */
-export function BackBar({ title, settings = true, top }: { title: string; settings?: boolean; top?: boolean }) {
+export function BackBar({ title, settings = true, top, up }: { title: string; settings?: boolean; top?: boolean; up?: string }) {
   return (
     <header className="topbar">
-      <HomeButton top={top} />
+      <HomeButton top={top} up={up} />
       <h1>{title}</h1>
       {settings ? <SettingsButton /> : <span className="icon-spacer" aria-hidden="true" />}
     </header>

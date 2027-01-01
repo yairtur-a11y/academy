@@ -52,8 +52,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // woff2: the bundled Hebrew fonts (only the Hebrew and Latin subsets are imported)
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        // woff2: the bundled Hebrew fonts (only the Hebrew and Latin subsets are imported). jpg: the map of the Tanakh.
+        globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff2}'],
         navigateFallback: 'index.html',
         // Each course is one chunk, and it must be cached to work offline. With the Socratic
         // sequences and interlude plans of packages יא-יג a course passed the 2 MiB default.

@@ -1,0 +1,197 @@
+{
+  "genesis": {
+    "chapters": 50,
+    "verses": 1533,
+    "sha256": "dcb6fa084c889d9c263df6c1ef25603d6355f6fe910b718695f2b1c2d9ba42ce"
+  },
+  "exodus": {
+    "chapters": 40,
+    "verses": 1210,
+    "sha256": "4f297adcfcaac015d399c729c0cbae681309a01307c15be070d885cb41466b91"
+  },
+  "leviticus": {
+    "chapters": 27,
+    "verses": 859,
+    "sha256": "393e88d5da9eb4e77616e04389b90b94a686b1fac72ae150a0ce60eb737db6f7"
+  },
+  "numbers": {
+    "chapters": 36,
+    "verses": 1288,
+    "sha256": "3df520acfdd8c866ce60a1fc5858918bd323fe771fb9e1b60bfc0baf87df79e1"
+  },
+  "deuteronomy": {
+    "chapters": 34,
+    "verses": 956,
+    "sha256": "d55586759f912c0d646d2a1e72c61e635e74c0df13a08c5c8b9c3b4d92c453ef"
+  },
+  "joshua": {
+    "chapters": 24,
+    "verses": 658,
+    "sha256": "68cb8c0625c7c22176b93681f17bcee6292f96be821f43510aea105b592bca8d"
+  },
+  "judges": {
+    "chapters": 21,
+    "verses": 618,
+    "sha256": "f4a74aea878389b5f612a4b7e6b0c69f039975d30e8713cefe1350cb3f672725"
+  },
+  "1-samuel": {
+    "chapters": 31,
+    "verses": 811,
+    "sha256": "05434fee2361c6c759ed9db9a5dcf003740fbbc4770a5b97f04965384bc07299"
+  },
+  "2-samuel": {
+    "chapters": 24,
+    "verses": 695,
+    "sha256": "8f52b6cbb0dc6a277a754e4fa3219e25a9db84ccbf742f1a4e2105f71a8dcdc7"
+  },
+  "1-kings": {
+    "chapters": 22,
+    "verses": 817,
+    "sha256": "42688f6dd4fb57638f345d88ba9e2cb76335420c297074e0f4da1ef7aef70af1"
+  },
+  "2-kings": {
+    "chapters": 25,
+    "verses": 719,
+    "sha256": "882fce53e1504ddfd915fb0045f266ed20d3b556b2d4cd139ba5334803620fca"
+  },
+  "isaiah": {
+    "chapters": 66,
+    "verses": 1291,
+    "sha256": "f9926acfdf723cd95a74fa0206e7aef1b63fb5318fd80929713169802db58ce0"
+  },
+  "jeremiah": {
+    "chapters": 52,
+    "verses": 1364,
+    "sha256": "b3f0b87175e2744e8ff0b653b73e57f539ff4055535522bbf8502520cc6b2891"
+  },
+  "ezekiel": {
+    "chapters": 48,
+    "verses": 1273,
+    "sha256": "a5357b751bfdebce4c85eb89da79f7272b349553fc24264602c36d7a40b5f1b1"
+  },
+  "hosea": {
+    "chapters": 14,
+    "verses": 197,
+    "sha256": "20a4a3062414a0ade77556f9b225f1c0cd546b64115c8c5b2fd1686969d7ebb0"
+  },
+  "joel": {
+    "chapters": 4,
+    "verses": 73,
+    "sha256": "dfc886d35f4a156ef1dea09cffeabbfcfba530c5ab53c45f9552462213949433"
+  },
+  "amos": {
+    "chapters": 9,
+    "verses": 146,
+    "sha256": "f5f2ee0a96a1b360ed8abe7c5dd17db9c4c001730efedd31a79a23287d9e7314"
+  },
+  "obadiah": {
+    "chapters": 1,
+    "verses": 21,
+    "sha256": "f52cf0a45ef71b23fe42267e721bd20c77a81bc60c2dda622a89911d479b26f1"
+  },
+  "jonah": {
+    "chapters": 4,
+    "verses": 48,
+    "sha256": "ee21e9fed5fb459f6efc343d0b7fe72b7d8b502eaa53674653529d795acb7a42"
+  },
+  "micah": {
+    "chapters": 7,
+    "verses": 105,
+    "sha256": "2d8e2d43aca7884883150f0f971b954d007c4e76c6f6ab4a34c0ec676cd01615"
+  },
+  "nahum": {
+    "chapters": 3,
+    "verses": 47,
+    "sha256": "ca01f909bb1874ec0709cbb1e684be11432fa983d7ee006e6034a3470317db8e"
+  },
+  "habakkuk": {
+    "chapters": 3,
+    "verses": 56,
+    "sha256": "bc5c599db8b5694971883990493bf5f32816006f380d81a175bd2a86cb1cdf32"
+  },
+  "zephaniah": {
+    "chapters": 3,
+    "verses": 53,
+    "sha256": "fe5f8a7eaeeb1d746efbb69f2c07d108423490573ca6e6f11b8abf65cb4b251b"
+  },
+  "haggai": {
+    "chapters": 2,
+    "verses": 38,
+    "sha256": "35056290aecca0c758771a15af2ccc615206d43af44279403790ea3bbbcac3b6"
+  },
+  "zechariah": {
+    "chapters": 14,
+    "verses": 211,
+    "sha256": "e9d34965cbab52579c64621caad1e578752322ba8da0491334413324f3d92127"
+  },
+  "malachi": {
+    "chapters": 3,
+    "verses": 55,
+    "sha256": "97662945e8c3eff70c55a75879ede19fceab629fba11ac2c854b2c1d267cb4f7"
+  },
+  "psalms": {
+    "chapters": 150,
+    "verses": 2527,
+    "sha256": "a7e72fe15ba03870528e7106748fee5153d3f462722de65e31ac969c847ffaa6"
+  },
+  "proverbs": {
+    "chapters": 31,
+    "verses": 915,
+    "sha256": "a5361d80c3a74299c402c76fa698497ed05b22d530e079a76c26f1ee66382967"
+  },
+  "job": {
+    "chapters": 42,
+    "verses": 1070,
+    "sha256": "99556c1fe65d9c057ea3c3f3d5685953ebe06be9f1cef4e729517823c22d3e1a"
+  },
+  "song-of-songs": {
+    "chapters": 8,
+    "verses": 117,
+    "sha256": "a27a352400872e91d95e090f8407973b72045984a623add9320cdbe6abe43b3a"
+  },
+  "ruth": {
+    "chapters": 4,
+    "verses": 85,
+    "sha256": "4a5bfb034f390c34b0013d92b17af2289db95eb2c7f71ffebeee50ab36612655"
+  },
+  "lamentations": {
+    "chapters": 5,
+    "verses": 154,
+    "sha256": "58c7b5f0cf3554a860cee69c698de2378f5d0ae9a2a771926c551ca8923ece9c"
+  },
+  "ecclesiastes": {
+    "chapters": 12,
+    "verses": 222,
+    "sha256": "cc4a8692c5716c37083f18b726ae6a2c7b5bd6506ebb1ae0463ef2999f6c98e7"
+  },
+  "esther": {
+    "chapters": 10,
+    "verses": 167,
+    "sha256": "915002d424edfa4f1a2011da167eb1b7a2177fbbf07b8cb6c3596480ecfe5cf0"
+  },
+  "daniel": {
+    "chapters": 12,
+    "verses": 357,
+    "sha256": "ad5e41c0e01735dd9be5b231c5d12289f1d4a0ad59fd9a8f1fe5bbf8615a939f"
+  },
+  "ezra": {
+    "chapters": 10,
+    "verses": 280,
+    "sha256": "62aa64f85909a8327956216b947a554a9413c8aa510313b8731c50417782a5ea"
+  },
+  "nehemiah": {
+    "chapters": 13,
+    "verses": 405,
+    "sha256": "6453b692cc17bca1de65695bb2809452a069acc6d2314991b7a956496d2ffdfd"
+  },
+  "1-chronicles": {
+    "chapters": 29,
+    "verses": 943,
+    "sha256": "c1fc66016098203e36f2dd7bd53787f8b1e315ff69732a7ed2fc3f1c2299a9cf"
+  },
+  "2-chronicles": {
+    "chapters": 36,
+    "verses": 822,
+    "sha256": "9e441de79599e72bdd518dca99798bdfc716d35478b8080c44ba37a6186ba2af"
+  }
+}

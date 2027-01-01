@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { APP_NAME, catalog, courseMeta, exams, findCourse, getLesson, lessonScreens, loadCourse, loadedCourseId, timeline, units } from './content'
 import { dismissStorageProblem, exportProgress, getStorageProblem, lastCourseId, useProgress } from './storage/progress'
@@ -23,7 +23,9 @@ import { DeskBar } from './ui/DeskBar'
 import { Home, Syllabus } from './screens/CourseHome'
 import { useIsAnswering } from './ui/ui'
 
-// Hash routes: #/ (academy home) · #/courses · #/practice[/exams] · #/feedback[/<answer>|/report|/questions|/ask-<exchange>] · #/settings[/display|/learn|/sync|/advanced] · #/search[/<course>[/<words>]], and inside a course (#/<course>/…):
+const TanakhPage = lazy(() => import('./tanakh/Tanakh'))
+
+// Hash routes: #/ (academy home) · #/courses · #/practice[/exams] · #/feedback[/<answer>|/report|/questions|/ask-<exchange>] · #/settings[/display|/learn|/sync|/advanced] · #/search[/<course>[/<words>]] · #/tanakh[/<book>[/intro|/<chapter>[/<verse>]]], and inside a course (#/<course>/…):
 //   #/<course> · /syllabus · /glossary · /timeline · /summaries · /notes · /review · /free · /reinforce/<unit>
 //   /lesson/<id>/<step>[/find/<section>/<words>] · /lesson/<id>/done · /exam/<id> · /exam/<id>/<a|b>/<part>
 function useRoute() {
@@ -86,7 +88,7 @@ export default function App() {
   // #/ is the academy home and needs no course. The settings and the search load the open course.
   const isAcademy = route.length === 0
   // Screens of the academy, outside any course. The settings and the search use the open course; the tabs need none.
-  const isTab = route[0] === 'courses' || route[0] === 'practice' || route[0] === 'feedback'
+  const isTab = route[0] === 'courses' || route[0] === 'practice' || route[0] === 'feedback' || route[0] === 'tanakh'
   const isSettings = isTab || route[0] === 'settings' || route[0] === 'search'
   const routeCourse = findCourse(route[0])?.id
   const fallback = findCourse(loadedCourseId() ?? lastCourseId() ?? undefined)?.id ?? catalog[0]?.id
@@ -118,6 +120,12 @@ export default function App() {
   else if (route[0] === 'search') view = <SearchPage from={route[1]} typed={route[2]} />
   else if (route[0] === 'courses') view = <CoursesPage />
   else if (route[0] === 'practice') view = <PracticePage part={route[1]} />
+  else if (route[0] === 'tanakh')
+    view = (
+      <Suspense fallback={null}>
+        <TanakhPage route={route.slice(1)} />
+      </Suspense>
+    )
   else if (route[0] === 'feedback' && (route[1] === 'questions' || route[1]?.startsWith('ask-')))
     view = <TeacherPage open={route[1] === 'questions' ? undefined : decode(route[1].slice(4))} />
   else if (route[0] === 'feedback') view = <FeedbackPage open={route[1] && decode(route[1])} />
@@ -146,9 +154,9 @@ export default function App() {
   else if (rest[0] === 'review') view = <ReviewPage key={location.hash} />
   else view = <Home />
 
-  // The tabs leave the screen where the learner reads (a lesson) or answers (useAnswering in ui.tsx).
-  const focused = inLesson || isAnswering
-  const tab = isAcademy ? '' : isTab || route[0] === 'search' ? route[0] : isSettings ? null : 'courses'
+  // The tabs leave the screen where the learner reads (a lesson, a chapter of the Tanakh) or answers (useAnswering in ui.tsx).
+  const focused = inLesson || isAnswering || (route[0] === 'tanakh' && route.length > 2)
+  const tab = isAcademy ? '' : route[0] === 'tanakh' ? 'courses' : isTab || route[0] === 'search' ? route[0] : isSettings ? null : 'courses'
 
   // The teacher's answers wait quietly where they are shown anyway, and in a test that was not handed in yet.
   const lessonHere = inLesson ? getLesson(rest[1]) : null
@@ -167,6 +175,8 @@ export default function App() {
       )}
       <DeskBar
         isAcademy={isAcademy || (isSettings && !(route[0] === 'search' && findCourse(route[1])))}
+        // One level up inside the Tanakh: from a chapter to its book, and from the book to all of them.
+        up={route[0] === 'tanakh' && route.length > 1 ? route.slice(0, route.length > 2 ? 2 : 1).join('/') : undefined}
         isCourseHome={view.type === Home}
         lessonId={!isAcademy && !isSettings && rest[0] === 'lesson' && getLesson(rest[1]) ? rest[1] : null}
         noteHere={rest[2] !== 'done'}

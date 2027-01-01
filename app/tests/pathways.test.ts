@@ -197,6 +197,9 @@ registerHooks({
     cpSync(join(APP, 'scripts'), join(tmp, 'app', 'scripts'), { recursive: true })
     // The converter shares these rules with the screen: paragraphs (proofreading), and the games with their formulas.
     for (const f of ['ui/paragraphs.ts', 'tools/game-core.ts', 'tools/argument-core.ts', 'screens/timeline-core.ts', 'tools/formula.ts']) cpSync(join(APP, 'src', f), join(tmp, 'app', 'src', f))
+    // And the Tanakh: its text and commentary, the words and the names it shares with the screen, and the places on its map.
+    cpSync(join(ROOT, 'tanakh'), join(tmp, 'tanakh'), { recursive: true })
+    for (const f of ['tanakh/text-core.ts', 'tanakh/books-core.ts', 'assets/map/places.json', 'assets/map/core.json', 'assets/map/wide.json']) cpSync(join(APP, 'src', f), join(tmp, 'app', 'src', f))
     const out = join(tmp, 'app', 'src', 'content')
     const build = () => execFileSync(process.execPath, ['--import', pathToFileURL(hook).href, join(tmp, 'app', 'scripts', 'build-content.mjs')], { cwd: join(tmp, 'app'), stdio: 'pipe' })
     const snapshot = () =>

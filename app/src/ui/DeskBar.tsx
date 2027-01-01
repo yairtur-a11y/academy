@@ -9,14 +9,14 @@ import { HomeButton, NoteButton, OPEN_NOTE, SettingsButton, SyllabusButton } fro
  * (home, lesson list and settings on the right; in a lesson, settings moves to the left beside the note). The screens' own top buttons are
  * hidden there by the CSS; on a phone this bar is hidden and the screens keep their buttons.
  */
-export function DeskBar({ isAcademy, isCourseHome, lessonId, noteHere }: { isAcademy: boolean; isCourseHome: boolean; lessonId: string | null; noteHere: boolean }) {
+export function DeskBar({ isAcademy, up, isCourseHome, lessonId, noteHere }: { isAcademy: boolean; up?: string; isCourseHome: boolean; lessonId: string | null; noteHere: boolean }) {
   const p = useProgress()
   const lesson = lessonId ? getLesson(lessonId) : null
   const unit = lesson ? getUnit(lesson.unitId) : null
   return (
     <nav className={`desk-bar${lesson ? ' in-lesson' : ''}`} aria-label="ניווט ראשי">
       <div className="top-actions">
-        <HomeButton top={isAcademy || isCourseHome} />
+        <HomeButton top={isAcademy || isCourseHome} up={up} />
         {!isAcademy && <SyllabusButton />}
         {!lesson && <SettingsButton />}
       </div>

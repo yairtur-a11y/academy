@@ -1,0 +1,121 @@
+/* ---------- the Tanakh (src/tanakh): loaded with its screens ---------- */
+
+/* Books and chapters. What already has commentary carries a small dot. */
+.tn-books, .tn-chapters { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.tn-books { grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); }
+.tn-chapters { grid-template-columns: repeat(auto-fill, minmax(3.2rem, 1fr)); }
+.tn-pick {
+  position: relative; display: grid; place-items: center; min-block-size: 48px; padding: 4px 8px; text-align: center; line-height: 1.3;
+  color: var(--ink); text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m);
+}
+.tn-pick:active { background: var(--accent-soft); }
+.tn-pick:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tn-pick.has::after { content: ''; position: absolute; inset-block-start: 7px; inset-inline-end: 7px; inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--brown); }
+.tn-key { display: flex; align-items: center; gap: 8px; }
+.tn-key .tn-pick { min-block-size: 0; inline-size: 7px; block-size: 7px; padding: 0; border: 0; background: none; }
+.tn-key .tn-pick::after { inset: 0; }
+
+/* The tools of a chapter stay under the title while reading. */
+.tn-bar {
+  position: sticky; z-index: 4; inset-block-start: calc(60px + env(safe-area-inset-top));
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding: 4px 16px 10px; background: var(--bg); border-block-end: 1px solid var(--line);
+}
+.tn-bar .btn { flex: none; }
+.tn-bar .btn[aria-pressed='true'], .tn-map .btn[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+@media (min-width: 900px) and (hover: hover) { .tn-bar { inset-block-start: calc(var(--desk-h) + 40px); } } /* below the title */
+
+/* A verse: its number at the side, and the words of the Tanakh in the book font. */
+.tn-section { margin-block: 10px 18px; }
+.tn-verse { position: relative; margin: 0; padding: 4px 34px 4px 4px; border-radius: var(--r-s); scroll-margin-block-start: 10px; line-height: 1.75; }
+.tn-verse.tap { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tn-verse.tap:focus-visible { outline: 2px solid var(--accent); }
+.tn-verse.open { background: var(--surface); padding-block: 8px; margin-block: 6px; box-shadow: inset 0 0 0 1px var(--line); }
+.tn-num { position: absolute; inset-inline-start: 4px; inset-block-start: 0.75em; font-size: 0.75rem; line-height: 1.6; color: var(--ink-2); }
+.tn-verse.open .tn-num { inset-block-start: 1em; }
+.tn-words { font-family: 'Frank Ruhl Libre', 'Times New Roman', serif; font-size: 1.28em; }
+/* No font of the app has the cantillation marks, so with them the text is in a font of the device. */
+.taamim .tn-words { font-family: 'SBL Hebrew', 'Ezra SIL', 'Times New Roman', 'Noto Serif Hebrew', serif; line-height: 2; }
+.tn-verse.open .tn-words { font-weight: 700; font-size: 1.2em; }
+.tn-said { color: var(--accent); }
+.tn-said.near { margin-inline-start: -0.28em; } /* a comma follows the word before it, without the space between them */
+.tn-written { font-size: 0.7em; font-weight: 400; color: var(--ink-2); }
+.tn-lead { margin: 14px 4px 4px; font-weight: 600; color: var(--brown); }
+
+/* The background and the expansions: a small title that opens. */
+.tn-fold { margin-block: 4px; scroll-margin-block-start: 10px; }
+.tn-fold:not(.open) { border-color: transparent; background: none; box-shadow: none; }
+.tn-fold.open { margin-block: 8px; }
+.tn-fold-h {
+  inline-size: 100%; min-block-size: 44px; display: flex; align-items: center; gap: 8px; padding: 8px 14px; text-align: start;
+  border: 0; background: none; color: var(--accent); font-weight: 600; font-size: 0.95rem; cursor: pointer; border-radius: inherit;
+}
+.tn-fold-h::before { content: '‹'; font-size: 1.2em; transition: transform 0.15s; }
+.tn-fold.open .tn-fold-h::before { transform: rotate(-90deg); }
+.tn-fold-h:focus-visible { outline: 2px solid var(--accent); }
+.tn-fold.world .tn-fold-h { color: var(--brown); }
+.tn-prose p { margin: 0 0 0.8em; }
+.tn-sources { font-size: 0.88rem; }
+.tn-sources summary { min-block-size: 36px; display: inline-flex; align-items: center; color: var(--ink-2); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.tn-sources ul { margin: 0; padding-inline-start: 1.1em; }
+.tn-sources a { color: var(--accent); overflow-wrap: anywhere; }
+.tn-next { display: grid; gap: 12px; margin-block: 24px 0; justify-items: center; }
+.tn-next .btn { text-decoration: none; }
+.tn-next .block { inline-size: 100%; }
+
+/* Tables, pictures and family trees. */
+.tn-figure { margin: 12px 0; }
+.tn-figure figcaption { font-size: 0.88rem; color: var(--ink-2); text-align: center; margin-block-start: 6px; }
+[role="dialog"] .tn-figure figcaption { display: none; } /* the sheet already has this title */
+.tn-figure table { inline-size: 100%; }
+.tn-figure svg { display: block; inline-size: 100%; block-size: auto; border-radius: var(--r-m); }
+.tn-figure text { font: 600 15px var(--font); fill: #1d3447; text-anchor: middle; }
+.tn-sea { fill: #8fb6d3; }
+.tn-sky { fill: #dcebf6; }
+.tn-dome { fill: none; stroke: #486d8d; stroke-width: 5; }
+.tn-land { fill: #d3bf97; }
+.tn-sun { fill: #e0b450; }
+.tn-moon { fill: #fffefa; stroke: #8ea7bb; }
+.tn-tree { overflow-x: auto; }
+.tn-tree ul { list-style: none; margin: 0; padding: 0; }
+.tn-tree ul ul { margin-inline-start: 12px; padding-inline-start: 14px; border-inline-start: 2px solid var(--line); }
+.tn-tree li > span { display: inline-block; margin-block: 3px; padding: 3px 12px; border-radius: var(--r-s); background: var(--accent-soft); }
+
+/* The timeline. */
+.tn-time p { margin: 0 0 6px; }
+.tn-time .btn { padding-inline: 8px; }
+.tn-time h3 { margin: 14px 0 2px; font-size: 0.88rem; color: var(--ink-2); }
+.tn-time input { inline-size: 100%; min-block-size: 36px; accent-color: var(--accent); }
+.tn-year strong { font-size: 2rem; line-height: 1.2; color: var(--accent); }
+.tn-strip { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--bg); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.tn-strip > i { position: absolute; inset-block: 0; inset-inline-start: 50%; inline-size: 2px; background: var(--brown); }
+.tn-lane { position: relative; block-size: 56px; border-block-end: 1px solid var(--line); }
+.tn-lane:nth-last-of-type(1) { border: 0; }
+.tn-lane em { position: absolute; z-index: 1; inset-inline-start: 8px; inset-block-start: 0; font-style: normal; font-size: 0.75rem; color: var(--ink-2); }
+.tn-reign { position: absolute; inset-block-start: 22px; block-size: 28px; line-height: 26px; overflow: hidden; white-space: nowrap; text-align: center; font-size: 13px; border: 1px solid var(--surface); border-radius: 7px; background: var(--accent-soft); }
+.tn-reign.low { inset-block-start: 28px; block-size: 20px; line-height: 18px; }
+.tn-reign.on { background: var(--accent); color: var(--accent-ink); }
+.tn-event { position: absolute; inset-block-start: 28px; margin-inline-start: -5px; inline-size: 11px; block-size: 11px; border-radius: 50%; background: var(--brown); }
+.tn-event.out { background: var(--surface); border: 2px solid var(--brown); }
+.tn-happened { margin-block: 10px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r-m); }
+
+/* The map covers the screen. Its own colours are light in both themes, like the picture under them. */
+.tn-map { inline-size: 100%; block-size: 100dvh; max-inline-size: none; max-block-size: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #b7d3e6; color: #1d3447; }
+.tn-map canvas { display: block; inline-size: 100%; block-size: 100%; touch-action: none; cursor: grab; outline: 0; }
+.tn-map-top { position: absolute; inset: calc(10px + env(safe-area-inset-top)) 10px auto; display: flex; flex-wrap: wrap; gap: 8px; padding-inline-end: 54px; }
+.tn-map .segmented { margin: 0; padding: 0; gap: 0; overflow: hidden; background: #fffdf7; box-shadow: 0 1px 5px #0003; }
+.tn-map .segmented button { min-block-size: 44px; padding-inline: 13px; border-radius: 0; color: #23405a; white-space: nowrap; }
+.tn-map .segmented button[aria-pressed='true'], .tn-map .btn[aria-pressed='true'] { background: #395b79; color: #fff; }
+.tn-map .btn, .tn-map .icon-btn { min-block-size: 44px; background: #fffdf7; color: #23405a; border: 0; box-shadow: 0 1px 5px #0003; }
+.tn-map-close { position: absolute; inset-block-start: calc(10px + env(safe-area-inset-top)); inset-inline-end: 10px; }
+.tn-map-zoom { position: absolute; inset-inline-end: 10px; inset-block-end: calc(36px + env(safe-area-inset-bottom)); display: grid; justify-items: end; gap: 8px; }
+.tn-map-box { position: absolute; inset-block-end: calc(36px + env(safe-area-inset-bottom)); border-radius: var(--r-m); background: #fffdf7f2; box-shadow: 0 1px 5px #0003; }
+.tn-map-box p { margin: 3px 0; }
+.tn-map-box .meta { color: #566879; }
+.tn-legend { inset-inline-start: 10px; max-inline-size: min(290px, calc(100% - 110px)); padding: 8px 12px; font-size: 14px; line-height: 1.4; pointer-events: none; }
+.tn-legend p { display: flex; gap: 8px; }
+.tn-legend .meta { font-size: 13px; }
+.tn-legend svg { flex: none; margin-block-start: 5px; }
+.tn-place { z-index: 1; inset-inline: 10px; max-inline-size: 430px; max-block-size: 42%; overflow: auto; padding: 12px 16px; line-height: 1.55; }
+.tn-place h2 { margin: 0; font-size: 1.2rem; }
+.tn-place .icon-btn { float: inline-end; box-shadow: none; }
+.tn-map-credit { position: absolute; inset: auto 0 0; margin: 0; padding: 3px 10px calc(3px + env(safe-area-inset-bottom)); font-size: 11px; text-align: center; white-space: nowrap; color: #33485a; background: #fffdf7cc; }
