@@ -49,9 +49,8 @@ function BooksPage() {
           <ul className="tn-books">
             {BOOKS.filter((b) => b.part === p).map((b) => (
               <li key={b.id}>
-                <a className={`tn-pick${entryOf(b.id).written.length ? ' has' : ''}`} href={`#/tanakh/${b.id}`}>
+                <a className="tn-pick" href={`#/tanakh/${b.id}`}>
                   {b.name}
-                  {entryOf(b.id).written.length > 0 && <span className="sr-only">, יש הרחבות</span>}
                 </a>
               </li>
             ))}
@@ -134,7 +133,7 @@ function OwnCommentary() {
 }
 
 function BookPage({ id }: { id: string }) {
-  const { chapters, written, intro } = entryOf(id)
+  const { chapters, intro } = entryOf(id)
   return (
     <main className="page tool">
       <BackBar title={bookOf(id)!.name} up="tanakh" />
@@ -150,17 +149,12 @@ function BookPage({ id }: { id: string }) {
       <ul className="tn-chapters">
         {Array.from({ length: chapters }, (_, i) => i + 1).map((n) => (
           <li key={n}>
-            <a className={`tn-pick${written.includes(n) ? ' has' : ''}`} href={`#/tanakh/${id}/${n}`} aria-label={`פרק ${hebrewNumber(n)}${written.includes(n) ? ', יש הרחבות' : ''}`}>
+            <a className="tn-pick" href={`#/tanakh/${id}/${n}`} aria-label={`פרק ${hebrewNumber(n)}`}>
               {hebrewNumber(n)}
             </a>
           </li>
         ))}
       </ul>
-      {written.length > 0 && written.length < chapters && (
-        <p className="meta tn-key">
-          <span className="tn-pick has" aria-hidden="true" /> יש הרחבות
-        </p>
-      )}
     </main>
   )
 }

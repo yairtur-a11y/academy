@@ -16,7 +16,6 @@ import { checkForReview, unreadCount, useReviewInbox } from '../teacher/review-c
 import { unreadReplies, useTeacher } from '../teacher/questions'
 import { useSyncStopped } from '../storage/sync'
 import { BackBar, BackLink, HOME_AGAIN, SettingsButton, goApp, homeAgain } from '../ui/ui'
-import { chapterName, kept } from '../tanakh/library'
 
 /** The review items of a course that can be answered now. */
 export function dueIn(c: CourseMeta): number {
@@ -155,7 +154,6 @@ export function AcademyHome() {
     return () => removeEventListener(HOME_AGAIN, on)
   }, [])
   const lessonsDone = total()
-  const reading = kept().at
   return (
     <main key={again} className={`page home${again ? ' again' : ''}`}>
       <Welcome due={due} unread={unread} />
@@ -176,13 +174,6 @@ export function AcademyHome() {
         <a className="btn primary block home-pick" href="#/courses">
           לבחור קורס ולהתחיל
         </a>
-      )}
-      {reading && (
-        <div className="map-unit">
-          <Rows>
-            <RowLink to={`#/tanakh/${reading.book}/${reading.chapter}/${reading.verse}`} icon="book" title="תנ״ך" sub={chapterName(reading.book, reading.chapter)} go="להמשיך" />
-          </Rows>
-        </div>
       )}
       {(due > 0 || unread > 0) && (
         <section aria-labelledby="home-waits">
