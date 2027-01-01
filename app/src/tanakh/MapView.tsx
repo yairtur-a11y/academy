@@ -3,29 +3,36 @@ import { useEffect, useRef, useState, type PointerEvent as Pointer } from 'react
 import { keep, kept, type MapLayer } from './library'
 import { BASES, draw, fit, project, type Hit, type View } from './map-draw.ts'
 
+/** The height of the buttons above the map. */
+const BARS = 115
 const NAMES = { core: 'הארץ', wide: 'האזור כולו' } as const
 
 export default function MapView({ layer, onClose }: { layer: MapLayer; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
+  const legend = useRef<HTMLDivElement>(null)
+  const covered = useRef(0) // how much of the bottom the legend hides
   const hits = useRef<Hit[]>([])
   const [view, setView] = useState<View>(() => ({ base: layer.base, look: kept().map ?? 'relief', marks: true, x: 0, y: 0, k: 1 }))
   const [chosen, setChosen] = useState<Hit | null>(null)
 
-  /** The map never leaves the screen: the scale and the middle stay inside the picture. Only its top edge may come down below the bars, or the far north would stay hidden behind them. */
+  /** The map never leaves the screen: the scale and the middle stay inside the picture. Only its top edge may come down to the bars and its bottom edge up to the legend, or what is there would stay hidden behind them. */
   const inside = (v: View): View => {
     const b = BASES[v.base]
     const w = canvas.current?.clientWidth || 1
     const h = canvas.current?.clientHeight || 1
-    const k = Math.max(w / b.W, h / b.H, Math.min(4, v.k))
-    const mid = (at: number, half: number, size: number, above = 0) => Math.max(half - above, Math.min(size - half, at))
-    return { ...v, k, x: mid(v.x, w / 2 / k, b.W), y: mid(v.y, h / 2 / k, b.H, 115 / k) }
+    const k = Math.max(w / b.W, (h - BARS - covered.current) / b.H, Math.min(4, v.k))
+    const mid = (at: number, half: number, size: number, above = 0, below = 0) => Math.max(half - above, Math.min(size - half + below, at))
+    return { ...v, k, x: mid(v.x, w / 2 / k, b.W), y: mid(v.y, h / 2 / k, b.H, BARS / k, covered.current / k) }
   }
   const change = (next: (v: View) => View) => setView((v) => inside(next(v)))
   const home = () => {
     setChosen(null)
-    // The bars at the top and the legend at the bottom take room from the picture.
-    change((v) => ({ ...v, base: layer.base, ...fit(layer, canvas.current!.clientWidth, canvas.current!.clientHeight - 110) }))
+    const { clientWidth: w, clientHeight: h } = canvas.current!
+    if (legend.current) covered.current = h - legend.current.offsetTop
+    // The chapter goes in the middle of what is left between the bars and the legend.
+    const area = fit(layer, w, h - BARS - covered.current)
+    change((v) => ({ ...v, base: layer.base, ...area, y: area.y + (covered.current - BARS) / 2 / area.k }))
   }
   const zoom = (by: number, x?: number, y?: number) =>
     change((v) => {
@@ -183,7 +190,7 @@ export default function MapView({ layer, onClose }: { layer: MapLayer; onClose: 
         </button>
       </div>
       {view.marks && view.base === layer.base && !chosen && (layer.lines.length > 0 || layer.note) && (
-        <div className="tn-map-box tn-legend">
+        <div ref={legend} className="tn-map-box tn-legend">
           {layer.lines.map((l) => (
             <p key={l.label}>
               <svg width="30" height="10" aria-hidden="true">

@@ -80,8 +80,10 @@ export function draw(canvas: HTMLCanvasElement, layer: MapLayer, v: View, again:
   if (img) {
     g.imageSmoothingQuality = 'high'
     const top = -v.y * v.k + h / 2
-    // Above the picture (behind the bars) its first line goes on, so no edge is seen.
+    const end = top + b.H * v.k
+    // Above the picture (behind the bars) its first line goes on, and below it (behind the legend) its last, so no edge is seen.
     if (top > 0) g.drawImage(img, 0, 0, img.width, 1, -v.x * v.k + w / 2, 0, b.W * v.k, top + 1)
+    if (end < h) g.drawImage(img, 0, img.height - 1, img.width, 1, -v.x * v.k + w / 2, end - 1, b.W * v.k, h - end + 1)
     g.drawImage(img, -v.x * v.k + w / 2, top, b.W * v.k, b.H * v.k)
   }
   const stroke = (points: number[][], width: number, colour: string, dashed = false) => {
