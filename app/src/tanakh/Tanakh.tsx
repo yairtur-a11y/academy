@@ -4,8 +4,11 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useSta
 import { RowLink, Rows } from '../ui/Rows'
 import { BackBar, BackLink, Sheet } from '../ui/ui'
 import { BOOKS, hebrewNumber } from './books-core.ts'
-import { bookOf, chapterName, entryOf, keep, kept, loadCommentary, loadIntro, loadText, type Block, type Commentary, type Fold } from './library'
+import { bookOf, chapterName, entryOf, keep, kept, loadCommentary, loadIntro, loadPage, loadText, PAGES, type Block, type Commentary, type Fold } from './library'
+import FindPage from './FindPage'
 import { BlockView, FoldBody, Words } from './Parts'
+import { bringOwn, ownBook, ownName, removeOwn } from './own.ts'
+import { partsOf } from './own-core.ts'
 import '../styles/tanakh.css'
 
 // The map and the timeline are heavy, and most chapters are read without them: each is loaded when it is opened.
@@ -16,8 +19,11 @@ export default function TanakhPage({ route }: { route: string[] }) {
   const [id, part, verse] = route
   const book = bookOf(id)
   const chapter = Number(part)
+  const page = PAGES.find((p) => p.id === part)
+  if (id === 'find') return <FindPage />
+  if (id === 'page' && page) return <ReadPage key={page.id} title={page.title} up="tanakh" back="לכל הספרים" home="" load={() => loadPage(page.id)} />
   if (!book) return <BooksPage />
-  if (part === 'intro' && entryOf(id).intro) return <IntroPage key={id} id={id} />
+  if (part === 'intro' && entryOf(id).intro) return <ReadPage key={id} title={`הקדמה ל${book.name}`} up={`tanakh/${id}`} back="לפרקים" home={id} load={() => loadIntro(id)} next />
   if (Number.isInteger(chapter) && chapter >= 1 && chapter <= entryOf(id).chapters) return <ChapterPage key={`${id}/${part}`} id={id} chapter={chapter} verse={Number(verse) || 0} />
   return <BookPage id={id} />
 }
@@ -34,6 +40,9 @@ function BooksPage() {
           </Rows>
         </div>
       )}
+      <a className="btn block" href="#/tanakh/find">
+        חיפוש בתנ״ך
+      </a>
       {(['תורה', 'נביאים', 'כתובים'] as const).map((p) => (
         <section key={p} aria-label={p}>
           <h2 className="group-h">{p}</h2>
@@ -42,14 +51,85 @@ function BooksPage() {
               <li key={b.id}>
                 <a className={`tn-pick${entryOf(b.id).written.length ? ' has' : ''}`} href={`#/tanakh/${b.id}`}>
                   {b.name}
-                  {entryOf(b.id).written.length > 0 && <span className="sr-only">, יש פירוש</span>}
+                  {entryOf(b.id).written.length > 0 && <span className="sr-only">, יש הרחבות</span>}
                 </a>
               </li>
             ))}
           </ul>
         </section>
       ))}
+      {PAGES.length > 0 && (
+        <section aria-label="דפי עזר">
+          <h2 className="group-h">דפי עזר</h2>
+          <div className="map-unit">
+            <Rows>
+              {PAGES.map((p) => (
+                <RowLink key={p.id} to={`#/tanakh/page/${p.id}`} icon="lines" title={p.title} sub={p.sub} />
+              ))}
+            </Rows>
+          </div>
+        </section>
+      )}
+      <OwnCommentary />
     </main>
+  )
+}
+
+/** A whole commentary from a file, kept on this device only. */
+function OwnCommentary() {
+  const [name, setName] = useState<string | null>()
+  const [say, setSay] = useState('')
+  useEffect(() => void ownName().then(setName), [])
+  const bring = async (file: File) => {
+    setSay('טוען את הקובץ…')
+    try {
+      setName(await bringOwn(file, Object.fromEntries(BOOKS.map((b) => [b.id, entryOf(b.id).chapters]))))
+      setSay('הפירוש נשמר במכשיר. לחיצה על פסוק תפתח אותו.')
+    } catch {
+      setSay('הקובץ לא נטען. צריך לבחור את קובץ הפירוש של התנ״ך.')
+    }
+  }
+  if (name === undefined) return null
+  return (
+    <section aria-labelledby="tn-own">
+      <h2 id="tn-own" className="group-h">
+        פירוש מקובץ
+      </h2>
+      <p className="meta">{name ? `${name} שמור במכשיר הזה, ועובד גם בלי אינטרנט.` : 'אפשר לטעון פירוש שלם מקובץ. הוא נשמר רק במכשיר הזה.'}</p>
+      <div className="backup-actions">
+        <label className="btn">
+          {name ? 'להחליף קובץ' : 'לבחור קובץ'}
+          <input
+            type="file"
+            accept="application/json,.json"
+            className="sr-only"
+            onChange={(e) => {
+              const f = e.target.files?.[0]
+              e.target.value = ''
+              if (f) void bring(f)
+            }}
+          />
+        </label>
+        {name && (
+          <button
+            className="btn"
+            onClick={() =>
+              void removeOwn().then(
+                () => (setName(null), setSay('הפירוש הוסר מהמכשיר. הקובץ עצמו לא נמחק.')),
+                () => setSay('הפירוש לא הוסר. כדאי לנסות שוב.'),
+              )
+            }
+          >
+            להסיר
+          </button>
+        )}
+      </div>
+      {say && (
+        <p className="meta" role="status">
+          {say}
+        </p>
+      )}
+    </section>
   )
 }
 
@@ -70,7 +150,7 @@ function BookPage({ id }: { id: string }) {
       <ul className="tn-chapters">
         {Array.from({ length: chapters }, (_, i) => i + 1).map((n) => (
           <li key={n}>
-            <a className={`tn-pick${written.includes(n) ? ' has' : ''}`} href={`#/tanakh/${id}/${n}`} aria-label={`פרק ${hebrewNumber(n)}${written.includes(n) ? ', יש פירוש' : ''}`}>
+            <a className={`tn-pick${written.includes(n) ? ' has' : ''}`} href={`#/tanakh/${id}/${n}`} aria-label={`פרק ${hebrewNumber(n)}${written.includes(n) ? ', יש הרחבות' : ''}`}>
               {hebrewNumber(n)}
             </a>
           </li>
@@ -78,28 +158,30 @@ function BookPage({ id }: { id: string }) {
       </ul>
       {written.length > 0 && written.length < chapters && (
         <p className="meta tn-key">
-          <span className="tn-pick has" aria-hidden="true" /> יש פירוש
+          <span className="tn-pick has" aria-hidden="true" /> יש הרחבות
         </p>
       )}
     </main>
   )
 }
 
-function IntroPage({ id }: { id: string }) {
+/** A page that is only read: the introduction to a book, or a page that goes across the books. */
+function ReadPage({ title, up, back, home, load, next }: { title: string; up: string; back: string; home: string; load: () => Promise<Fold[]>; next?: boolean }) {
   const [parts, setParts] = useState<Fold[]>([])
-  useEffect(() => void loadIntro(id).then(setParts), [id])
+  const [from] = useState(() => load)
+  useEffect(() => void from().then(setParts), [from])
   return (
     <main className="page tool">
-      <BackBar title={`הקדמה ל${bookOf(id)!.name}`} up={`tanakh/${id}`} />
-      <BackLink to={`tanakh/${id}`}>לפרקים</BackLink>
+      <BackBar title={title} up={up} />
+      <BackLink to={up}>{back}</BackLink>
       {parts.map((f) => (
         <section key={f.title} className="tn-prose">
           <h2>{f.title}</h2>
-          <FoldBody fold={f} home={id} />
+          <FoldBody fold={f} home={home} />
         </section>
       ))}
-      {parts.length > 0 && (
-        <a className="btn primary block" href={`#/tanakh/${id}/1`}>
+      {next && parts.length > 0 && (
+        <a className="btn primary block" href={`#/tanakh/${home}/1`}>
           לפרק א׳
         </a>
       )}
@@ -115,6 +197,8 @@ const aidsOf = (c: Commentary): Aid[] =>
 function ChapterPage({ id, chapter, verse }: { id: string; chapter: number; verse: number }) {
   const [verses, setVerses] = useState<string[]>([])
   const [c, setC] = useState<Commentary | null>(null)
+  // The reader's own commentary on this chapter. It comes before ours, verse by verse.
+  const [own, setOwn] = useState<string[] | undefined>()
   const [taamim, setTaamim] = useState(() => !!kept().taamim)
   // What is open: everything or nothing, and what was tapped since (a verse by its number, an expansion by its id).
   const [all, setAll] = useState(false)
@@ -125,8 +209,9 @@ function ChapterPage({ id, chapter, verse }: { id: string; chapter: number; vers
   const turn = (key: string) => setTurned((was) => new Set(was.has(key) ? [...was].filter((k) => k !== key) : [...was, key]))
 
   useEffect(() => {
-    void Promise.all([loadText(id), loadCommentary(id, chapter)]).then(([text, said]) => {
+    void Promise.all([loadText(id), loadCommentary(id, chapter), ownBook(id)]).then(([text, said, mine]) => {
       setC(said)
+      setOwn(mine?.[chapter - 1])
       setVerses(text[chapter - 1])
     })
   }, [id, chapter])
@@ -181,7 +266,7 @@ function ChapterPage({ id, chapter, verse }: { id: string; chapter: number; vers
     <main className="page tool tn-chapter">
       <BackBar title={chapterName(id, chapter)} up={`tanakh/${id}`} />
       <div className="tn-bar" role="group" aria-label="כלים לפרק">
-        {c && (
+        {(c || own) && (
           <button className="btn small" aria-pressed={all} onClick={toggleAll}>
             פירוש
           </button>
@@ -218,7 +303,7 @@ function ChapterPage({ id, chapter, verse }: { id: string; chapter: number; vers
           {all && s.lead && <p className="tn-lead">{s.lead}</p>}
           {verses.slice(s.from - 1, s.to).map((v, i) => {
             const n = s.from + i
-            return <Verse key={n} n={n} verse={v} said={c?.verses[n - 1]} open={isOpen(`v${n}`)} onTap={() => turn(`v${n}`)} taamim={taamim} />
+            return <Verse key={n} n={n} verse={v} said={c?.verses[n - 1]} own={own?.[n - 1]} open={isOpen(`v${n}`)} onTap={() => turn(`v${n}`)} taamim={taamim} />
           })}
           {s.folds.map((f, i) => openFold(`f${s.from}-${i}`, f))}
         </section>
@@ -256,9 +341,9 @@ function ChapterPage({ id, chapter, verse }: { id: string; chapter: number; vers
 }
 
 /** One verse. Open, it reads as one sentence: the words of the Tanakh, and the explanation between them. */
-function Verse({ n, verse, said, open, onTap, taamim }: { n: number; verse: string; said?: [number, string][]; open: boolean; onTap: () => void; taamim: boolean }) {
+function Verse({ n, verse, said, own, open, onTap, taamim }: { n: number; verse: string; said?: [number, string][]; own?: string; open: boolean; onTap: () => void; taamim: boolean }) {
   const number = <span className="tn-num">{hebrewNumber(n)}</span>
-  if (!said)
+  if (!said && !own)
     return (
       <p id={`v${n}`} data-verse={n} className={`tn-verse${taamim ? ' taamim' : ''}`}>
         {number}
@@ -284,7 +369,13 @@ function Verse({ n, verse, said, open, onTap, taamim }: { n: number; verse: stri
       }}
     >
       {number}
-      {open ? (
+      {open && own ? (
+        partsOf(own).map((p, i) => (
+          <span key={i} className={p.words ? 'tn-words' : 'tn-said'}>
+            {p.text}
+          </span>
+        ))
+      ) : open && said ? (
         said.map(([to, text], i) => (
           <span key={i}>
             <span className="tn-words">

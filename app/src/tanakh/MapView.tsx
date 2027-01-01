@@ -119,7 +119,7 @@ export default function MapView({ layer, onClose }: { layer: MapLayer; onClose: 
   }
 
   const other = chosen?.place.r ?? []
-  const routes = layer.lines.some((l) => l.points)
+  const routes = layer.lines.some((l) => l.points && !l.still)
   return (
     <dialog ref={dialog} className="tn-map" aria-label="מפה" onClose={onClose}>
       <canvas
@@ -191,7 +191,8 @@ export default function MapView({ layer, onClose }: { layer: MapLayer; onClose: 
       </div>
       {view.marks && view.base === layer.base && !chosen && (layer.lines.length > 0 || layer.note) && (
         <div ref={legend} className="tn-map-box tn-legend">
-          {layer.lines.map((l) => (
+          {/* The name of an area is written on it, so it needs no row here. */}
+          {layer.lines.filter((l) => l.still !== 'area').map((l) => (
             <p key={l.label}>
               <svg width="30" height="10" aria-hidden="true">
                 <path d="M1 5H29" stroke={l.colour} strokeWidth="3.5" strokeDasharray={l.dashed ? '6 5' : undefined} />

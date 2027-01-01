@@ -169,7 +169,9 @@ function parseMap(lines, places, rivers, fail) {
       if (key === 'נהר' && !rivers[map.base]?.includes(what)) fail(`the river "${what}" is not on the map`)
       const points = key === 'קו' ? what.split(' ').map((p) => p.split(',').map(Number)) : undefined
       if (points && (points.length < 2 || points.flat().some(Number.isNaN))) fail(`a line on the map needs at least two points: "${what}"`)
-      map.lines.push({ ...(points ? { points } : { river: what }), colour, label, at: near, legend, ...(look === 'מקווקו' ? { dashed: true } : {}) })
+      if (look && look !== 'מקווקו' && look !== 'גבול') fail(`a line is "מקווקו" or "גבול", and not "${look}"`)
+      const closed = points?.length > 3 && String(points[0]) === String(points.at(-1))
+      map.lines.push({ ...(points ? { points } : { river: what }), colour, label, at: near, legend, ...(look ? { dashed: true } : {}), ...(closed ? { still: 'area' } : look === 'גבול' ? { still: 'border' } : {}) })
     } else fail(`this line of the map is not understood: "${l}"`)
   }
   const [w, e, s, n] = map.box
@@ -204,6 +206,9 @@ export function parseChapter(md, { book, chapter, text, places, rivers }, fail) 
   const depth = DEPTHS[top.map((l) => l.match(/^עומק:\s*(.+)$/)?.[1]).find(Boolean)]
   if (!depth) fail(`"עומק:" is one of ${Object.keys(DEPTHS).join(', ')}`)
   const out = { depth, sections: [], verses: [] }
+  // Only what stands around the verses: the verses themselves are explained by the reader's own commentary.
+  const around = top.includes('פסוקים: בלי פירוש')
+  let next = 1
   for (const part of parts) {
     const [lead, folds] = split(part.lines, '###')
     if (part.title.startsWith('רקע: ')) out.background = fold({ title: part.title.slice(5), lines: lead }, book, text, fail)
@@ -220,12 +225,13 @@ export function parseChapter(md, { book, chapter, text, places, rivers }, fail) 
       }
       const from = Number(range[1])
       const to = Number(range[2] ?? from)
-      if (from !== out.verses.length + 1) fail(`the section ${part.title} does not follow the one before it`)
+      if (from !== next) fail(`the section ${part.title} does not follow the one before it`)
       const section = { from, to, folds: folds.map((f) => fold(f, book, text, fail)) }
       for (const l of lead.map((x) => x.trim()).filter(Boolean)) {
         const opening = l.match(/^פתיחה:\s*(.+)$/)
         const verse = l.match(/^(\d+)\.\s+(.+)$/)
         if (opening) section.lead = opening[1]
+        else if (around) fail(`this chapter has no commentary on verses, and not "${l.slice(0, 40)}"`)
         else if (!verse || Number(verse[1]) !== out.verses.length + 1) fail(`verse ${out.verses.length + 1} was expected, and not "${l.slice(0, 40)}"`)
         else {
           const at = (m) => fail(`verse ${verse[1]}: ${m}`)
@@ -233,11 +239,13 @@ export function parseChapter(md, { book, chapter, text, places, rivers }, fail) 
           out.verses.push((source ? weave(verse[2], wordsOf(source), at) : at('there is no such verse')) ?? [])
         }
       }
-      if (to !== out.verses.length) fail(`the section ${part.title} ends at verse ${out.verses.length}`)
+      if (!around && to !== out.verses.length) fail(`the section ${part.title} ends at verse ${out.verses.length}`)
+      next = to + 1
       out.sections.push(section)
     }
   }
-  for (let v = out.verses.length + 1; v <= verses.length; v++) fail(`verse ${v} has no commentary`)
+  if (around && next !== verses.length + 1) fail(`the sections cover verses 1-${next - 1}, and the chapter has ${verses.length}`)
+  for (let v = out.verses.length + 1; !around && v <= verses.length; v++) fail(`verse ${v} has no commentary`)
   return out
 }
 
@@ -271,9 +279,22 @@ export function buildTanakh(fail, write, root = ROOT) {
     }
     index[id] = { chapters: text[id].length, written, intro }
   }
+  // Pages that go across the books: the kings, the parallel stories and so on. A reference in them always names its book.
+  const pages = []
+  const extra = join(root, 'pages')
+  for (const file of existsSync(extra) ? readdirSync(extra).sort() : []) {
+    const bad = (m) => fail(`תנ״ך › pages › ${file}`, m)
+    const [top, parts] = split(readFileSync(join(extra, file), 'utf8').replaceAll('\r\n', '\n').split('\n'), '##')
+    const [, title, sub] = top.join('\n').match(/^# (.+) \| (.+)$/m) ?? []
+    const id = file.match(/^\d+-([a-z-]+)\.md$/)?.[1]
+    if (!title || !id || !parts.length) bad('a page is named 1-name.md, and has "# title | a short line" and parts')
+    files.push([`pages/${id}.json`, parts.map((p) => fold(p, '', text, bad))])
+    pages.push({ id, title, sub })
+  }
   if (!write) return index
-  for (const d of ['text', 'intro', 'chapters']) mkdirSync(join(write, d), { recursive: true })
+  for (const d of ['text', 'intro', 'chapters', 'pages']) mkdirSync(join(write, d), { recursive: true })
   writeFileSync(join(write, 'index.json'), JSON.stringify(index))
+  writeFileSync(join(write, 'pages.json'), JSON.stringify(pages))
   for (const [path, data] of files) writeFileSync(join(write, path), JSON.stringify(data))
   const n = Object.values(index).reduce((sum, b) => sum + b.written.length, 0)
   console.log(`תנ״ך: ${Object.keys(index).length} books, ${n} chapters with commentary`)

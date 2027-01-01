@@ -117,7 +117,7 @@ export function draw(canvas: HTMLCanvasElement, layer: MapLayer, v: View, again:
       for (const points of pathsOf(l, b)) {
         stroke(points, 7, '#fffdf5cc')
         stroke(points, 3.5, l.colour, l.dashed)
-        if (l.points) arrowHead(g, at(...(points.at(-2) as [number, number])), at(...(points.at(-1) as [number, number])), l.colour)
+        if (l.points && !l.still) arrowHead(g, at(...(points.at(-2) as [number, number])), at(...(points.at(-1) as [number, number])), l.colour)
       }
     }
     for (const p of PLACES[v.base])

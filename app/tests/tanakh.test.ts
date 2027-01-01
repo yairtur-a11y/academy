@@ -3,6 +3,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { buildTanakh, parseChapter, parseRef, readText, weave } from '../scripts/tanakh.mjs'
 import { BOOKS, hebrewNumber, numberOf } from '../src/tanakh/books-core.ts'
+import { findIn, placeOf, wanted } from '../src/tanakh/search-core.ts'
+import { partsOf, readPack } from '../src/tanakh/own-core.ts'
 import { bare, withoutTaamim, wordsOf } from '../src/tanakh/text-core.ts'
 
 const text = readText(assert.fail)
@@ -78,4 +80,41 @@ test('everything that is written passes', () => {
   assert.equal(Object.keys(index).length, BOOKS.length)
   for (const n of [1, 2, 3, 4]) assert.ok(index.genesis.written.includes(n))
   assert.ok(index.genesis.intro)
+})
+
+test('a chapter may have only what stands around the verses', () => {
+  const md = (sections: string) => `# עובדיה א׳\n\nעומק: רגיל\nפסוקים: בלי פירוש\n\n${sections}`
+  assert.equal(chapterOf(md('## 1-9\n\n### כותרת\n\nטקסט.\n\n## 10-21')), '')
+  assert.match(chapterOf(md('## 1-9')), /cover verses 1-9/)
+  assert.match(chapterOf(md('## 1-9\n\n## 11-21')), /does not follow/)
+  assert.match(chapterOf(md('## 1-21\n\n1. [] הסבר.')), /no commentary on verses/)
+})
+
+test('a commentary from a file: only a whole and fitting one is taken', () => {
+  const file = (p: object) => JSON.stringify({ format: 'academy-tanakh-commentary', name: 'פירוש', books: { obadiah: [['<b>חזון</b> מראה']] }, ...p })
+  assert.equal(readPack(file({}), { obadiah: 1 }).name, 'פירוש')
+  assert.throws(() => readPack(file({ format: 'x' }), { obadiah: 1 }))
+  assert.throws(() => readPack(file({ books: {} }), { obadiah: 1 }))
+  assert.throws(() => readPack(file({}), { obadiah: 2 }), /do not fit/)
+  assert.throws(() => readPack(file({ books: { obadiah: [[1]] } }), { obadiah: 1 }), /damaged/)
+})
+
+test('the words of the Tanakh and the explanation are told apart, and nothing else is a tag', () => {
+  assert.deepEqual(partsOf('<b>א</b> ב<i>ג</i>, <b>ד</b>'), [{ words: true, text: 'א' }, { words: false, text: ' ב' }, { words: false, text: 'ג' }, { words: false, text: ', ' }, { words: true, text: 'ד' }])
+})
+
+test('search: words as they stand, and words that are scattered', () => {
+  const letters = [[bare('בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים'), bare('אֱלֹהִים אֲשֶׁר בָּרָא')]]
+  const found = findIn('genesis', letters, wanted('ברא אלהים'))
+  assert.deepEqual(found, { exact: [{ book: 'genesis', chapter: 1, verse: 1 }], loose: [{ book: 'genesis', chapter: 1, verse: 2 }] })
+  assert.equal(wanted('בֵּית־אֵל'), 'בית אל')
+})
+
+test('search: a place that was typed', () => {
+  const at = (s: string) => placeOf(s, () => 50)
+  assert.deepEqual(at('שמות כ, ח'), { book: 'exodus', chapter: 20, verse: 8 })
+  assert.deepEqual(at('שמואל א י״ז'), { book: '1-samuel', chapter: 17, verse: 1 })
+  assert.deepEqual(at('ישעיהו 2 4'), { book: 'isaiah', chapter: 2, verse: 4 })
+  assert.equal(at('שמות האנשים'), null)
+  assert.equal(at('אור'), null)
 })

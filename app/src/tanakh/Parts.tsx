@@ -65,7 +65,8 @@ function RefButton({ said, home }: { said: string; home: string }) {
 
 /** Text with **bold** and {references}. */
 const Say = ({ text, home }: { text: string; home: string }) =>
-  text.split(/(\*\*[^*]+\*\*|\{[^}]+\})/).map((s, i): ReactNode => (s.startsWith('**') ? <strong key={i}>{s.slice(2, -2)}</strong> : s.startsWith('{') ? <RefButton key={i} said={s.slice(1, -1)} home={home} /> : s))
+  // A range of years stays on one line: broken in two, it reads backwards.
+  text.replace(/(\d)-(?=\d)/g, '$1\u2060-\u2060').split(/(\*\*[^*]+\*\*|\{[^}]+\})/).map((s, i): ReactNode => (s.startsWith('**') ? <strong key={i}>{s.slice(2, -2)}</strong> : s.startsWith('{') ? <RefButton key={i} said={s.slice(1, -1)} home={home} /> : s))
 
 /** The world as the writers of Genesis 1 saw it. */
 const World = () => (

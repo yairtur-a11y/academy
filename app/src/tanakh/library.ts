@@ -1,6 +1,7 @@
 // The Tanakh on the device: which books there are, the loading of one book or one chapter, and where the reader stopped.
 // Everything here is built by scripts/tanakh.mjs. Each book and each chapter is a file of its own, loaded when it is opened.
 import index from '../content/tanakh/index.json'
+import pageIndex from '../content/tanakh/pages.json'
 import { BOOKS, hebrewNumber } from './books-core.ts'
 
 export type Block =
@@ -11,7 +12,7 @@ export type Block =
   | { t: 'tree'; title: string; tree: Kin[] }
 export type Kin = { name: string; kids: Kin[] }
 export type Fold = { title: string; world?: boolean; blocks: Block[]; sources?: { name: string; url: string }[] }
-export type MapLine = { river?: string; points?: number[][]; colour: string; label: string; at: number[]; legend: string; dashed?: boolean }
+export type MapLine = { river?: string; points?: number[][]; colour: string; label: string; at: number[]; legend: string; dashed?: boolean; still?: 'border' | 'area' }
 export type MapLayer = { base: 'core' | 'wide'; box: number[]; marks: Record<string, string>; lines: MapLine[]; note: string }
 export type Commentary = {
   depth: number
@@ -23,7 +24,11 @@ export type Commentary = {
   time?: { year: number; text: string }
 }
 
+/** A page of its own that is not a chapter: the kings, the parallel stories and so on. */
+export type PageEntry = { id: string; title: string; sub: string }
+
 type Entry = { chapters: number; written: number[]; intro: boolean }
+export const PAGES = pageIndex as PageEntry[]
 export const bookOf = (id?: string) => BOOKS.find((b) => b.id === id)
 export const entryOf = (id: string) => (index as Record<string, Entry>)[id]
 export const chapterName = (id: string, chapter: number) => `${bookOf(id)?.name} ${hebrewNumber(chapter)}`
@@ -32,6 +37,9 @@ const texts = import.meta.glob<string[][]>('../content/tanakh/text/*.json', { im
 const chapters = import.meta.glob<Commentary>('../content/tanakh/chapters/*.json', { import: 'default' })
 const intros = import.meta.glob<Fold[]>('../content/tanakh/intro/*.json', { import: 'default' })
 
+const pages = import.meta.glob<Fold[]>('../content/tanakh/pages/*.json', { import: 'default' })
+
+export const loadPage = (id: string) => pages[`../content/tanakh/pages/${id}.json`]()
 export const loadText = (id: string) => texts[`../content/tanakh/text/${id}.json`]()
 export const loadIntro = (id: string) => intros[`../content/tanakh/intro/${id}.json`]()
 export const loadCommentary = (id: string, chapter: number): Promise<Commentary | null> =>
